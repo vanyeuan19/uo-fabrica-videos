@@ -32,15 +32,24 @@ function leerEstado() {
   try { return JSON.parse(fs.readFileSync(ESTADO, 'utf8')); } catch { return {}; }
 }
 function guardarEstado(e) {
+  if (process.env.SECO === '1') { log('prueba sin publicar: el estado no se guarda'); return; }
   fs.mkdirSync(path.dirname(ESTADO), { recursive: true });
   fs.writeFileSync(ESTADO, JSON.stringify(e, null, 1));
 }
 
 async function leerOfertas() {
   if (process.env.DATOS_LOCAL) return JSON.parse(fs.readFileSync(process.env.DATOS_LOCAL, 'utf8'));
-  const r = await fetch(API, { headers: { 'User-Agent': 'UO-fabrica-videos/2.0' } });
+  const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0 Safari/537.36';
+  let r, t = '';
+  for (let i = 0; i < 3; i++) {
+    r = await fetch(API, { headers: { 'User-Agent': UA, Accept: 'application/json' } });
+    t = await r.text();
+    if (r.ok) break;
+    log(`API ${r.status} (intento ${i + 1}) server=${r.headers.get('server')} cf-mitigated=${r.headers.get('cf-mitigated')} cuerpo=${t.slice(0, 160).replace(/\s+/g, ' ')}`);
+    await new Promise(z => setTimeout(z, 5000));
+  }
   if (!r.ok) throw new Error('API ' + r.status);
-  return r.json();
+  return JSON.parse(t);
 }
 
 async function main() {
