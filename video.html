@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<style>
+  :root { --rojo:#e53935; --oscuro:#12121c; --oro:#ffd166; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { width:1080px; height:1920px; overflow:hidden; background:var(--oscuro); font-family:"DejaVu Sans", Arial, sans-serif; color:#fff; }
+  .esc { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:90px 70px; opacity:0; }
+  .fondo { position:absolute; inset:0; background:radial-gradient(circle at 50% 30%, var(--fondo1, #2b1b3d) 0%, var(--oscuro) 65%); }
+  .marca { position:absolute; top:70px; left:0; right:0; text-align:center; font-size:44px; font-weight:700; letter-spacing:1px; }
+  .marca b { color:var(--rojo); }
+  .intro h1 { font-size:120px; line-height:1.05; text-align:center; }
+  .intro p { font-size:52px; margin-top:30px; color:var(--oro); }
+  .num { position:absolute; top:170px; right:80px; font-size:40px; color:#bbb; }
+  .foto { width:860px; height:860px; background:#fff; border-radius:40px; display:flex; align-items:center; justify-content:center; overflow:hidden; box-shadow:0 30px 80px rgba(0,0,0,.5); }
+  .foto img { max-width:92%; max-height:92%; object-fit:contain; }
+  .sinfoto { width:860px; height:860px; border-radius:40px; background:linear-gradient(135deg,#3a1c71,#d76d77); display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:60px; }
+  .sinfoto .big { font-size:200px; font-weight:800; line-height:1; }
+  .sinfoto .chico { font-size:44px; margin-top:24px; }
+  .pct { position:absolute; top:300px; left:90px; background:var(--rojo); font-size:96px; font-weight:800; padding:18px 34px; border-radius:28px; transform-origin:center; }
+  .tit { font-size:54px; font-weight:700; text-align:center; margin-top:56px; line-height:1.2; max-height:200px; overflow:hidden; }
+  .precios { margin-top:40px; display:flex; align-items:baseline; gap:40px; }
+  .antes { font-size:60px; color:#aaa; text-decoration:line-through; }
+  .ahora { font-size:130px; font-weight:800; color:var(--oro); }
+  .tienda { margin-top:20px; font-size:40px; color:#ccc; }
+  .outro h2 { font-size:92px; text-align:center; line-height:1.15; }
+  .outro .url { margin-top:50px; font-size:70px; font-weight:800; color:var(--oro); }
+  .outro .tg { margin-top:30px; font-size:46px; }
+  .aviso { position:absolute; bottom:60px; left:0; right:0; text-align:center; font-size:30px; color:#999; }
+</style>
+</head>
+<body>
+<div class="fondo"></div>
+<div class="marca">Ultra<b>Ofertas</b>.mx</div>
+<div id="escenas"></div>
+<div class="aviso">#Publicidad · Precios al momento de publicar; pueden cambiar.</div>
+<script>
+// window.DATOS = { fecha, ofertas:[{titulo,precio,antes,descuento,imagen_local,tienda,sin_foto}] , tiempos }
+let T = { intro: 2.5, oferta: 4.5, outro: 3.5 };
+const fmt = n => '$' + (Math.round(n) === n ? n.toLocaleString('es-MX') : n.toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const ease = x => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3);
+function montar() {
+  const d = window.DATOS, c = document.getElementById('escenas');
+  if (d.tiempos) T = d.tiempos;
+  if (d.tema) {
+    const r = document.documentElement.style;
+    r.setProperty('--fondo1', d.tema.fondo1); r.setProperty('--oscuro', d.tema.fondo2);
+    r.setProperty('--oro', d.tema.acento); r.setProperty('--rojo', d.tema.badge);
+  }
+  const uno = d.modo === 'uno';
+  let h = uno
+    ? '<div class="esc intro" id="e0"><h1>🔥 Oferta<br>' + (d.ofertas[0].descuento >= 60 ? 'bomba' : 'del día') + '</h1><p>-' + d.ofertas[0].descuento + '% hoy</p></div>'
+    : '<div class="esc intro" id="e0"><h1>🔥 Ofertas<br>de hoy</h1><p>' + esc(d.fecha) + '</p></div>';
+  d.ofertas.forEach((o, i) => {
+    const foto = o.sin_foto
+      ? '<div class="sinfoto"><div class="big">-' + o.descuento + '%</div><div class="chico">Foto y enlace en<br>ultraofertas.mx</div></div>'
+      : '<div class="foto"><img src="' + esc(o.imagen_local) + '"></div>';
+    h += '<div class="esc oferta" id="e' + (i + 1) + '">' + (uno ? '' : '<div class="num">' + (i + 1) + '/' + d.ofertas.length + '</div>') + foto +
+      (o.sin_foto ? '' : '<div class="pct">-' + o.descuento + '%</div>') + '<div class="tit">' + esc(o.titulo) + '</div>' +
+      '<div class="precios"><span class="antes">' + fmt(o.antes) + '</span><span class="ahora">' + fmt(o.precio) + '</span></div>' +
+      (o.tienda ? '<div class="tienda">en ' + esc(o.tienda) + '</div>' : '') + '</div>';
+  });
+  h += '<div class="esc outro" id="e' + (d.ofertas.length + 1) + '"><h2>' + (uno ? 'Enlace en' : 'Enlaces y más<br>ofertas en') + '</h2><div class="url">ultraofertas.mx</div><div class="tg">Telegram: @UltraOfertasMXCanal</div></div>';
+  c.innerHTML = h;
+}
+function duracion() { return T.intro + window.DATOS.ofertas.length * T.oferta + T.outro; }
+function setT(t) {
+  const n = window.DATOS.ofertas.length;
+  const tramos = [T.intro].concat(Array(n).fill(T.oferta)).concat([T.outro]);
+  let ini = 0;
+  tramos.forEach((dur, i) => {
+    const el = document.getElementById('e' + i);
+    const lt = t - ini;
+    const vis = lt >= 0 && lt < dur;
+    el.style.opacity = vis ? String(Math.min(ease(lt / 0.35), ease((dur - lt) / 0.25))) : '0';
+    if (vis) {
+      el.style.transform = 'translateY(' + (1 - ease(lt / 0.5)) * 60 + 'px)';
+      const pct = el.querySelector('.pct');
+      if (pct) { const k = ease((lt - 0.4) / 0.35); pct.style.transform = 'scale(' + (0.3 + 0.7 * k + Math.sin(Math.min(1, k) * Math.PI) * 0.15) + ') rotate(-6deg)'; pct.style.opacity = String(k); }
+      const ah = el.querySelector('.ahora');
+      if (ah) { const k = ease((lt - 0.9) / 0.5); ah.style.opacity = String(k); ah.style.transform = 'scale(' + (0.8 + 0.2 * k) + ')'; }
+      const an = el.querySelector('.antes');
+      if (an) { an.style.opacity = String(ease((lt - 0.6) / 0.3)); }
+      const img = el.querySelector('.foto img');
+      if (img) { img.style.transform = 'scale(' + (1 + lt * 0.015) + ')'; }
+    }
+    ini += dur;
+  });
+}
+</script>
+</body>
+</html>

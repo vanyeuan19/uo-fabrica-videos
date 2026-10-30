@@ -1,0 +1,9 @@
+{
+  "name": "uo-fabrica-videos",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Video vertical diario con las mejores ofertas de UltraOfertas.mx (HTML -> MP4, gratis)",
+  "scripts": { "video": "node run.mjs" },
+  "dependencies": { "playwright": "1.47.2" }
+}
