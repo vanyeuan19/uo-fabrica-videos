@@ -10,7 +10,7 @@ on:
     inputs:
       seco:
         description: "Probar sin publicar (1 = si)"
-        default: "0"
+        default: "1"
 permissions:
   contents: write
 concurrency:
@@ -35,7 +35,8 @@ jobs:
           VOZ: "1"
           SIN_FOTOS_AMAZON: "1"
           CLIPS_POR_VUELTA: "2"
-          SECO: ${{ github.event.inputs.seco || '0' }}
+          # Nada se publica hasta que exista la variable del repositorio PUBLICAR = 1 (Settings > Variables).
+          SECO: ${{ vars.PUBLICAR == '1' && (github.event.inputs.seco || '0') || '1' }}
           TG_TOKEN: ${{ secrets.TG_TOKEN }}
           TG_CHAT: ${{ secrets.TG_CHAT }}
           META_TOKEN: ${{ secrets.META_TOKEN }}
