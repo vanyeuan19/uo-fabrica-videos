@@ -1,0 +1,63 @@
+name: Clips de ofertas (4 vueltas al dia)
+on:
+  schedule:
+    # Hora de Cancun = UTC-5 todo el ano: 9:17, 13:17, 17:17 y 20:17
+    - cron: "17 14 * * *"
+    - cron: "17 18 * * *"
+    - cron: "17 22 * * *"
+    - cron: "17 1 * * *"
+  workflow_dispatch:
+    inputs:
+      seco:
+        description: "Probar sin publicar (1 = si)"
+        default: "0"
+permissions:
+  contents: write
+concurrency:
+  group: fabrica-videos
+  cancel-in-progress: false
+jobs:
+  clips:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Dependencias
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu fonts-noto-color-emoji
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+          pip install --quiet edge-tts
+      - name: Hacer y publicar los clips
+        env:
+          VOZ: "1"
+          SIN_FOTOS_AMAZON: "1"
+          CLIPS_POR_VUELTA: "2"
+          SECO: ${{ github.event.inputs.seco || '0' }}
+          TG_TOKEN: ${{ secrets.TG_TOKEN }}
+          TG_CHAT: ${{ secrets.TG_CHAT }}
+          META_TOKEN: ${{ secrets.META_TOKEN }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          TT_CLIENT_KEY: ${{ secrets.TT_CLIENT_KEY }}
+          TT_CLIENT_SECRET: ${{ secrets.TT_CLIENT_SECRET }}
+          TT_REFRESH_TOKEN: ${{ secrets.TT_REFRESH_TOKEN }}
+        run: node run.mjs
+      - name: Guardar el estado (que no se repitan ofertas)
+        if: always()
+        run: |
+          git config user.name "fabrica-videos" && git config user.email "actions@users.noreply.github.com"
+          git add estado/estado.json 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "estado de la fabrica" && git push)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: clips-${{ github.run_id }}
+          path: salida/*.mp4
+          retention-days: 7
+          if-no-files-found: ignore
