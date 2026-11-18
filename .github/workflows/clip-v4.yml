@@ -1,0 +1,46 @@
+name: Clip v4 (lo manda el sitio)
+# El sitio (snippet UO-FABRICA) sube trabajos/<id>/ y lanza este flujo con workflow_dispatch.
+# Solo arma el MP4 y lo guarda en salida/<id>.mp4; NO publica en redes (Sergio lo aprueba antes).
+on:
+  workflow_dispatch:
+    inputs:
+      trabajo:
+        description: 'Carpeta del trabajo en trabajos/'
+        required: true
+concurrency:
+  group: clip-v4
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  clip:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Dependencias
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-color-emoji >/dev/null
+          cd v4 && npm install --silent && cd ..
+          pip install -q playwright numpy
+          python -m playwright install --with-deps chromium >/dev/null
+      - name: Armar el clip
+        run: python v4/render.py "${{ github.event.inputs.trabajo }}"
+      - name: Guardar el MP4 en el repositorio
+        run: |
+          git config user.name "fabrica-uo"
+          git config user.email "fabrica@ultraofertas.mx"
+          git add salida/*.mp4
+          git commit -m "clip ${{ github.event.inputs.trabajo }}" || echo "sin cambios"
+          git pull --rebase -q || true
+          git push
+      - uses: actions/upload-artifact@v4
+        with:
+          name: clip-${{ github.event.inputs.trabajo }}
+          path: salida/*.mp4

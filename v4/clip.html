@@ -1,0 +1,139 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<link rel="stylesheet" href="node_modules/@fontsource/noto-color-emoji/index.css">
+<style>
+@font-face{font-family:An;src:url(node_modules/@fontsource/anton/files/anton-latin-400-normal.woff2)}
+@font-face{font-family:AB;src:url(node_modules/@fontsource/archivo-black/files/archivo-black-latin-400-normal.woff2)}
+@font-face{font-family:In;font-weight:700;src:url(node_modules/@fontsource/inter/files/inter-latin-700-normal.woff2)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#07070b;color:#fff;font-family:AB,'Noto Color Emoji',sans-serif}
+.an{font-family:An,'Noto Color Emoji';text-transform:uppercase;line-height:1.02}
+#escena{position:absolute;inset:0;overflow:hidden}
+.capa{position:absolute;inset:0;opacity:0;will-change:transform,opacity}
+.fondo{position:absolute;inset:-60px;background-size:cover;background-position:center;filter:blur(38px) brightness(.45) saturate(1.3)}
+.glow{position:absolute;left:50%;top:42%;width:1600px;height:1600px;margin:-800px;border-radius:50%;background:radial-gradient(circle,var(--c1) 0,transparent 60%);opacity:.35}
+.foto{position:absolute;left:50%;top:40%;transform-origin:center;border-radius:36px;box-shadow:0 40px 120px #000c}
+.blanca{background:#fff;padding:30px}
+/* textos */
+.gancho{position:absolute;left:60px;right:60px;top:250px;text-align:center}
+.gancho .t{font-size:118px;text-shadow:0 8px 30px #000}
+.tachado{position:absolute;left:0;right:0;bottom:430px;text-align:center}
+.tachado span{position:relative;font-family:An;font-size:130px;color:#c9c9d6}
+.tachado i{position:absolute;left:-10px;top:52%;height:14px;width:0;background:#ff2d3d;border-radius:7px;transform:rotate(-6deg)}
+.rotulo{position:absolute;left:60px;right:60px;bottom:430px;background:#fff;color:#0b0b10;border-radius:30px;padding:30px 40px;border-left:18px solid var(--c1)}
+.rotulo .m{font-size:40px;color:#666;font-family:In}
+.rotulo .n{font-family:An;font-size:96px;text-transform:uppercase;line-height:1}
+.rotulo .d{font-family:In;font-size:40px;color:#333;margin-top:8px}
+.spec{position:absolute;left:60px;right:60px;height:210px;background:#ffffffef;color:#0b0b10;border-radius:34px;display:flex;align-items:center;padding:0 36px;gap:30px;box-shadow:0 20px 60px #0008}
+.spec .ic{font-family:An;font-size:84px;width:120px;height:120px;flex:none;border-radius:50%;background:var(--c1);color:#000;display:flex;align-items:center;justify-content:center}
+.spec .k{font-family:An;text-transform:uppercase;font-size:64px;line-height:1}
+.spec .v{font-family:In;font-size:36px;color:#444;margin-top:6px}
+.chips{position:absolute;left:0;right:0;bottom:470px;display:flex;justify-content:center;gap:24px}
+.chip{font-family:An;text-transform:uppercase;font-size:64px;background:var(--c1);color:#000;padding:14px 34px;border-radius:999px}
+.ideal{position:absolute;left:0;right:0;top:250px;text-align:center;font-size:96px}
+.pr{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-bottom:200px}
+.pr .a{font-family:An;font-size:120px;color:#c9c9d6;position:relative}
+.pr .a i{position:absolute;left:-10px;top:52%;height:14px;width:0;background:#ff2d3d;border-radius:7px;transform:rotate(-6deg)}
+.pr .h{font-family:An;font-size:84px;margin-top:40px}
+.pr .p{font-family:An;font-size:270px;color:#ffe600;line-height:1}
+.pr .s{background:#ff2d3d;font-family:An;font-size:120px;padding:4px 40px 12px;border-radius:26px;transform:rotate(-5deg);margin-top:20px}
+.pr .ah{font-family:An;font-size:96px;color:#22e584;margin-top:40px}
+.ci{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 60px 260px}
+.ci .x{font-family:An;font-size:96px;text-transform:uppercase}
+.ci .u{font-family:An;font-size:140px;color:#ffe600;margin-top:10px}
+.ci .tg{font-family:In;font-size:52px;margin-top:40px}
+.ci .tg b{color:#3fb6ff}
+.ci .flecha{font-size:120px;margin-top:30px}
+/* fijos */
+#marca{position:absolute;top:70px;left:0;right:0;text-align:center;font-size:46px;letter-spacing:1px;text-shadow:0 4px 16px #000}
+#marca b{color:#ff2d3d}
+#prog{position:absolute;top:0;left:0;height:12px;background:var(--c1)}
+#sub{position:absolute;left:50px;right:50px;bottom:200px;text-align:center;font-family:In;font-size:54px;line-height:1.25;text-shadow:0 4px 14px #000,0 0 4px #000}
+#sub span{opacity:.55;transition:none}
+#sub span.on{opacity:1;color:#ffe600}
+#pie{position:absolute;bottom:60px;left:60px;right:60px;text-align:center;font-family:In;font-size:26px;color:#bbb;line-height:1.3}
+
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;mix-blend-mode:screen}
+.brillo{position:absolute;inset:0;overflow:hidden;border-radius:36px;pointer-events:none}
+.brillo i{position:absolute;top:-20%;bottom:-20%;width:28%;background:linear-gradient(100deg,transparent,#ffffffaa,transparent);transform:skewX(-18deg)}
+.sello{position:absolute;right:40px;top:520px;width:260px;height:260px;display:flex;align-items:center;justify-content:center;flex-direction:column;background:#ff2d3d;color:#fff;font-family:An;text-transform:uppercase;line-height:.95;clip-path:polygon(50% 0,61% 12%,75% 6%,79% 21%,94% 25%,88% 39%,100% 50%,88% 61%,94% 75%,79% 79%,75% 94%,61% 88%,50% 100%,39% 88%,25% 94%,21% 79%,6% 75%,12% 61%,0 50%,12% 39%,6% 25%,21% 21%,25% 6%,39% 12%)}
+.sello b{font-size:76px}.sello small{font-size:40px}
+.conf{position:absolute;width:22px;height:34px;border-radius:4px;opacity:0}
+.corre{position:absolute;left:50%;top:330px;transform:translateX(-50%);font-family:An;font-size:64px;background:#ff2d3d;padding:8px 36px;border-radius:999px;white-space:nowrap}
+#sub span.on.act{background:#ffe600;color:#000;border-radius:12px;padding:0 8px;display:inline-block;transform:scale(1.12)}
+.glitch{text-shadow:6px 0 #ff2d3d,-6px 0 #3fb6ff,0 8px 30px #000 !important}
+</style></head><body>
+<div id="escena"></div>
+<div id="prog"></div><div id="flash"></div>
+<div id="marca">Ultra<b>Ofertas</b>.mx</div>
+<div id="sub"></div>
+<div id="pie">#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.</div>
+<script>
+const ease=x=>{x=Math.min(1,Math.max(0,x));return 1-Math.pow(1-x,3)};
+const back=x=>{x=Math.min(1,Math.max(0,x));const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const fmt=n=>'$'+Math.round(n).toLocaleString('en-US');
+let D,SEG;
+function montar(d){D=d;document.body.style.setProperty('--c1',d.color);if(d.pie)document.getElementById('pie').textContent=d.pie;
+ SEG=d.segs; let h='';
+ SEG.forEach((s,i)=>{let x='';const bg=s.img?`<div class=fondo style="background-image:url(${s.img})"></div>`:'';
+  if(s.tipo=='gancho') x=`${bg}<div class=glow></div><img class="foto ${s.blanca?'blanca':''}" id=f${i} src="${s.img}"><div class=gancho><div class="an t" id=g${i}>${s.titulo}</div></div><div class=tachado><span>${fmt(d.antes)}<i id=tc${i}></i></span></div><div class=sello id=se${i}><small>Oferta</small><b>-${Math.round(100*(1-d.precio/d.antes))}%</b></div>`;
+  if(s.tipo=='foto') x=`${bg}<div class=foto id=f${i} style="overflow:hidden"><img src="${s.img}" style="width:100%;height:100%;display:block"><div class=brillo><i id=bi${i}></i></div></div><div class=rotulo id=r${i}><div class=m>${d.marca}</div><div class=n>${s.rotulo}</div><div class=d>${s.detalle}</div></div>`;
+  if(s.tipo=='specs') x=`${bg}<div class=glow></div><img class=foto id=f${i} src="${s.img}">`+s.specs.map((p,k)=>`<div class=spec id=s${i}_${k} style="top:${330+k*250}px"><div class=ic>${k+1}</div><div><div class=k>${p[1]}</div><div class=v>${p[2]}</div></div></div>`).join('');
+  if(s.tipo=='ideal') x=`${bg}<div class=glow></div><img class=foto id=f${i} src="${s.img}"><div class="an ideal" id=g${i}>Ideal para</div><div class=chips>`+s.chips.map((c,k)=>`<div class=chip id=c${i}_${k}>${c}</div>`).join('')+`</div>`;
+  if(s.tipo=='precio') x=`<div class=glow style="opacity:.5"></div><div class=pr><div class=a>${fmt(d.antes)}<i id=tp${i}></i></div><div class=h>Hoy está en</div><div class=p id=p${i}>${fmt(d.antes)}</div><div class=s id=st${i}>-${Math.round(100*(1-d.precio/d.antes))}%</div><div class=ah id=ah${i}>Te ahorras ${fmt(d.antes-d.precio)}</div></div>`+Array.from({length:46},(_,k)=>`<div class=conf id=cf${i}_${k} style="background:${['#ffe600','#ff2d3d','#22e584','#3fb6ff','#fff',d.color][k%6]}"></div>`).join('')+``;
+  if(s.tipo=='cierre') x=`<div class=glow style="opacity:.5"></div><div class=corre id=co${i}>¡Corre, vuela!</div><div class=ci><div class=x>El enlace está en</div><div class=u>ultraofertas.mx</div><div class=tg>y en Telegram <b>@UltraOfertasMXCanal</b></div><div class=flecha id=fl${i} style="font-family:An;color:#ffe600">▲ ▲ ▲</div></div>`;
+  h+=`<div class=capa id=e${i}>${x}</div>`});
+ escena.innerHTML=h;
+ sub.innerHTML='';
+}
+function fotoSize(el,maxW,maxH){const im=el.tagName=='IMG'?el:el.querySelector('img');const r=im.naturalWidth/im.naturalHeight;let w=maxW,h=w/r;if(h>maxH){h=maxH;w=h*r}el.style.width=w+'px';el.style.height=h+'px';el.style.marginLeft=(-w/2)+'px';el.style.marginTop=(-h/2)+'px'}
+function prep(){SEG.forEach((s,i)=>{const f=document.getElementById('f'+i);if(!f)return;
+ if(s.tipo=='gancho'){fotoSize(f,760,700);f.style.top='47%'}if(s.tipo=='foto')fotoSize(f,980,1150);if(s.tipo=='specs'){fotoSize(f,560,520);f.style.top='68%'}if(s.tipo=='ideal'){fotoSize(f,700,760);f.style.top='47%'}})}
+function setT(t){const tot=D.total;prog.style.width=(100*t/tot)+'%';
+ SEG.forEach((s,i)=>{const el=document.getElementById('e'+i);const a=s.t0,b=s.t1,l=t-a,du=b-a;
+  const vis=t>=a-0.001&&t<b+0.25;let op=0;if(vis){op=Math.min(1,l/0.22);if(t>b)op=1-(t-b)/0.25;op=Math.max(0,Math.min(1,op))}
+  el.style.opacity=op;if(!vis)return;
+  const k=back(l/0.45);el.style.transform=`scale(${0.94+0.06*k})`;
+  const f=document.getElementById('f'+i);
+  if(s.tipo=='gancho'){f.style.transform=`scale(${1.25-0.2*ease(l/0.6)+0.04*l/du}) rotate(${-3+3*ease(l/0.6)}deg)`;
+   document.getElementById('g'+i).style.transform=`translateY(${(1-back(l/0.5))*-200}px)`;
+   document.getElementById('tc'+i).style.width=(ease((l-du*0.55)/0.35)*110)+'%';}
+  if(s.tipo=='foto'){const z=1.0+0.18*(l/du);f.style.transform=`scale(${z}) translate(${-30*l/du}px,${-20*l/du}px)`;
+   const r=document.getElementById('r'+i);r.style.transform=`translateX(${(1-ease((l-0.4)/0.5))*-1100}px)`;}
+  if(s.tipo=='specs'){f.style.transform=`scale(${1+0.1*l/du}) rotate(${4*Math.sin(l*0.8)}deg)`;
+   s.specs.forEach((p,k)=>{const c=document.getElementById('s'+i+'_'+k);const tk=s.ks[k]-a;const e=back((l-tk)/0.45);
+    c.style.opacity=l>=tk?1:0;c.style.transform=`translateX(${(1-e)*(k%2?1100:-1100)}px) scale(${l>=tk&&l<tk+0.3?1.04:1})`;})}
+  if(s.tipo=='ideal'){f.style.transform=`scale(${1.05+0.12*l/du})`;
+   s.chips.forEach((c,k)=>{const ch=document.getElementById('c'+i+'_'+k);const tk=0.5+k*0.45;const e=back((l-tk)/0.35);ch.style.opacity=l>=tk?1:0;ch.style.transform=`scale(${l>=tk?e:0})`})}
+  if(s.tipo=='precio'){document.getElementById('tp'+i).style.width=(ease((l-0.8)/0.35)*110)+'%';
+   const k2=ease((l-1.6)/1.8),n=D.antes+(D.precio-D.antes)*k2;document.getElementById('p'+i).textContent=fmt(k2>=1?D.precio:n);
+   const st=document.getElementById('st'+i),ts=3.5;st.style.opacity=l>ts?1:0;const sc=back((l-ts)/0.3);st.style.transform=`rotate(-5deg) scale(${l>ts?2.2-1.2*sc:1})`;
+   const sh=l>ts&&l<ts+0.3?(ts+0.3-l)*50:0;escena.style.transform=`translate(${Math.sin(l*90)*sh}px,${Math.cos(l*70)*sh}px)`;
+   const ah=document.getElementById('ah'+i);ah.style.opacity=ease((l-4.6)/0.4);ah.style.transform=`translateY(${(1-ease((l-4.6)/0.4))*60}px)`;}
+  else if(s.tipo!='precio'&&vis&&op==1)escena.style.transform='';
+  if(s.tipo=='cierre'){document.getElementById('fl'+i).style.transform=`translateY(${-30*Math.abs(Math.sin(l*4))}px)`}
+ });
+
+ // latido al ritmo (116 bpm) y destello en cada cambio de escena
+ const beat=60/116, ph=(t%beat)/beat, pulso=Math.exp(-ph*6);
+ document.querySelectorAll('.glow').forEach(g=>g.style.transform=`scale(${1+0.10*pulso})`);
+ let fl=0; SEG.forEach(s=>{const d=t-s.t0; if(d>=0&&d<0.16) fl=Math.max(fl,1-d/0.16)}); flash.style.opacity=fl*0.85;
+ SEG.forEach((s,i)=>{const l=t-s.t0,du=s.t1-s.t0; if(t<s.t0-0.01||t>s.t1+0.25) return;
+  if(s.tipo=='gancho'){const se=document.getElementById('se'+i);const k=back((l-0.9)/0.4);se.style.opacity=l>0.9?1:0;se.style.transform=`rotate(${-12+8*Math.sin(l*2.5)}deg) scale(${l>0.9?k*(1+0.06*pulso):0})`;
+   const g=document.getElementById('g'+i); g.classList.toggle('glitch', l<0.35 || (l%1.7)<0.06);}
+  if(s.tipo=='foto'){document.getElementById('bi'+i).style.left=(-40+170*(((l-0.3)%2.2)/2.2))+'%';}
+  if(s.tipo=='precio'){const ts=3.5;for(let k=0;k<46;k++){const c=document.getElementById('cf'+i+'_'+k);const dt=l-ts;if(dt<0||dt>2.6){c.style.opacity=0;continue}
+    const a=(k*137.5)*Math.PI/180, v=520+((k*53)%420), x=540+Math.cos(a)*v*dt, y=820+Math.sin(a)*v*dt*0.9+520*dt*dt;
+    c.style.opacity=Math.max(0,1-dt/2.6);c.style.left=x+'px';c.style.top=y+'px';c.style.transform=`rotate(${k*40+dt*720}deg)`;}}
+  if(s.tipo=='cierre'){const co=document.getElementById('co'+i);co.style.transform=`translateX(-50%) scale(${1+0.08*pulso})`;co.style.opacity=(Math.floor(l*3)%2)?1:0.85;}
+ });
+ // palabra activa con fondo
+ const spa=[...sub.children]; let ult=-1; spa.forEach((e,k)=>{if(e.className.indexOf('on')>=0)ult=k}); spa.forEach((e,k)=>{if(k===ult)e.classList.add('act');else e.classList.remove('act')});
+ // subtitulos palabra por palabra
+ let seg=SEG.find(s=>t>=s.t0&&t<s.t1+0.25)||SEG[SEG.length-1];
+ if(sub.dataset.k!=seg.t0){sub.dataset.k=seg.t0;sub.innerHTML=seg.palabras.map(p=>`<span>${p.w}</span>`).join(' ')}
+ const sp=sub.children;seg.palabras.forEach((p,k)=>{sp[k].className=t>=p.t?'on':''});
+ // ventana: solo ~9 palabras alrededor de la actual
+ let cur=0;seg.palabras.forEach((p,k)=>{if(t>=p.t)cur=k});const ini=Math.floor(cur/8)*8;
+ [...sp].forEach((e,k)=>{e.style.display=(k>=ini&&k<ini+8)?'':'none'; e.classList.toggle('act',k===cur&&t>=seg.palabras[k].t)});
+}
+</script></body></html>
