@@ -32,15 +32,15 @@ jobs:
           python -m playwright install --with-deps chromium >/dev/null
       - name: Armar el clip
         run: python v4/render.py "${{ github.event.inputs.trabajo }}"
-      - name: Guardar el MP4 en el repositorio
-        run: |
-          git config user.name "fabrica-uo"
-          git config user.email "fabrica@ultraofertas.mx"
-          git add salida/*.mp4
-          git commit -m "clip ${{ github.event.inputs.trabajo }}" || echo "sin cambios"
-          git pull --rebase -q || true
-          git push
       - uses: actions/upload-artifact@v4
         with:
           name: clip-${{ github.event.inputs.trabajo }}
           path: salida/*.mp4
+      - name: Guardar el MP4 en el repositorio
+        run: |
+          git config user.name "fabrica-uo"
+          git config user.email "fabrica@ultraofertas.mx"
+          git add -f salida/*.mp4
+          git commit -m "clip ${{ github.event.inputs.trabajo }}" || echo "sin cambios"
+          git pull --rebase -q || true
+          git push
