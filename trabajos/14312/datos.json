@@ -1,0 +1,78 @@
+{
+    "id": 14312,
+    "marca": "Oster",
+    "modelo": "Freidora Aire Digital XL",
+    "antes": 1930,
+    "precio": 1190,
+    "color": "#3fb6ff",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/31uzXlzhc4L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41KdyYFf4hL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/413fgWpEAyL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas freidora grande y fácil de limpiar?",
+            "voz": "¿Quieres cocinar porciones grandes sin batallar con la grasa?",
+            "sub": "¿Quieres cocinar porciones grandes sin batallar con la grasa?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Freidora Aire Digital XL",
+            "detalle": "Capacidad de siete punto cinco litros",
+            "voz": "Conoce la freidora de aire digital Oster de siete punto cinco litros, perfecta para familias medianas que quieren comer rico.",
+            "sub": "Conoce la freidora de aire digital Oster de 7.5L, perfecta para familias medianas que quieren comer rico."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Gran capacidad",
+                    "Siete punto cinco litros para un pollo de tres punto sesenta y tres kilos"
+                ],
+                [
+                    "",
+                    "Diez programas",
+                    "Facilitan cocinar papas alitas carne y postres sin complicaciones"
+                ],
+                [
+                    "",
+                    "DiamondForce",
+                    "Recubrimiento hasta quince veces más fácil de limpiar y resistente"
+                ]
+            ],
+            "voz": "Tiene una tina de siete punto cinco litros para un pollo entero, diez programas automáticos para diferentes platillos y recubrimiento DiamondForce que facilita mucho la limpieza y resiste rayaduras.",
+            "sub": "Tiene una tina de 7.5L para un pollo entero, 10 programas automáticos y recubrimiento DiamondForce que facilita mucho la limpieza y resiste rayaduras."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Pollo entero",
+                "Papas fritas",
+                "Postres"
+            ],
+            "voz": "Consíguela hoy en UltraOfertas para ahorrar aceite y disfrutar comidas crujientes con menos esfuerzo diario.",
+            "sub": "Consíguela hoy en UltraOfertas para ahorrar aceite y disfrutar comidas crujientes con menos esfuerzo diario."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba mil novecientos treinta pesos. Hoy está en mil ciento noventa pesos. Te ahorras setecientos cuarenta.",
+            "sub": "Antes $1,930. Hoy $1,190. Te ahorras $740."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
