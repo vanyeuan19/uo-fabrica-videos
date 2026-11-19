@@ -20,11 +20,49 @@ def leer_wav(path):
     with wave.open(tmp) as w:
         a = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32) / 32768
     os.remove(tmp)
-    # recorta silencios al principio y al final (Gemini deja colas)
+    return recortar(a)  # recorta silencios al principio y al final (Gemini deja colas)
+
+
+def recortar(a):
     idx = np.where(np.abs(a) > 0.02)[0]
     if len(idx):
         a = a[max(0, idx[0] - int(0.05 * SR)): idx[-1] + int(0.12 * SR)]
     return a
+
+
+def dividir(a, segs):
+    """Corta un solo audio (todo el guion) en tantos trozos como segmentos, en los silencios mas largos."""
+    n = len(segs)
+    fr = int(0.02 * SR)
+    rms = np.array([np.sqrt(np.mean(a[i:i + fr] ** 2)) for i in range(0, len(a) - fr, fr)])
+    silencio = rms < max(0.008, np.percentile(rms, 20) * 1.5)
+    huecos = []  # (duracion, centro en muestras)
+    i = 0
+    while i < len(silencio):
+        if silencio[i]:
+            j = i
+            while j < len(silencio) and silencio[j]:
+                j += 1
+            if (j - i) * 0.02 >= 0.28 and i > 0 and j < len(silencio):
+                huecos.append(((j - i), ((i + j) // 2) * fr))
+            i = j
+        else:
+            i += 1
+    if len(huecos) >= n - 1:
+        cortes = sorted(c for _, c in sorted(huecos, reverse=True)[:n - 1])
+    else:  # respaldo: reparto por longitud del texto
+        pesos = np.array([max(1, len(s['voz'])) for s in segs], dtype=float)
+        acum = np.cumsum(pesos)[:-1] / pesos.sum()
+        cortes = [int(x * len(a)) for x in acum]
+        print('aviso: pocos silencios, reparto por texto', len(huecos))
+    trozos, ini = [], 0
+    for c in cortes + [len(a)]:
+        trozos.append(recortar(a[ini:c])); ini = c
+    return trozos
+
+
+def voz_edge(texto, voz, out):
+    subprocess.run(['edge-tts', '--voice', voz, '--rate=+8%', '--text', texto, '--write-media', out], check=True)
 
 
 def musica(dur):
@@ -82,11 +120,22 @@ def construir(trab):
     base = os.path.join(RAIZ, 'trabajos', trab)
     c = json.load(open(os.path.join(base, 'datos.json'), encoding='utf-8'))
     rel = os.path.relpath(base, V4).replace(os.sep, '/')
+    # voces: un solo audio de Gemini (audio_unico), voces de Microsoft (tts=edge) o un audio por segmento
+    if c.get('audio_unico'):
+        audios = dividir(leer_wav(os.path.join(base, c['audio_unico'])), c['segs'])
+    elif c.get('tts') == 'edge':
+        audios = []
+        for i, s in enumerate(c['segs']):
+            mp3 = os.path.join(base, 'edge_%d.mp3' % i)
+            voz_edge(s['voz'], c.get('voz_edge', 'es-MX-JorgeNeural'), mp3)
+            audios.append(leer_wav(mp3))
+    else:
+        audios = [leer_wav(os.path.join(base, s['audio'])) for s in c['segs']]
     t = 0.35; voces = []
     for i, s in enumerate(c['segs']):
         if s.get('img'):
             s['img'] = rel + '/' + s['img']
-        a = leer_wav(os.path.join(base, s['audio']))
+        a = audios[i]
         du = len(a) / SR
         if s['tipo'] == 'precio': du = max(du, 5.6)
         if s['tipo'] == 'specs': du = max(du, 4.5)
