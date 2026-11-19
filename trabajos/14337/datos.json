@@ -18,8 +18,7 @@
             "img": "img_0.jpg",
             "titulo": "¿Buscas audio y diseño únicos?",
             "voz": "¿Buscas audio y diseño únicos para tu hogar?",
-            "sub": "¿Buscas audio y diseño únicos para tu hogar?",
-            "audio": "voz_0.wav"
+            "sub": "¿Buscas audio y diseño únicos para tu hogar?"
         },
         {
             "tipo": "foto",
@@ -27,8 +26,7 @@
             "rotulo": "Aura Studio 5 Negro",
             "detalle": "Sonido de alta fidelidad y luces",
             "voz": "Conoce la bocina inalámbrica Harman Kardon Aura Studio cinco en color negro, ideal para quienes buscan rendimiento acústico y estética en interiores.",
-            "sub": "Conoce la bocina inalámbrica Harman Kardon Aura Studio 5 en color negro, ideal para quienes buscan rendimiento acústico y estética en interiores.",
-            "audio": "voz_1.wav"
+            "sub": "Conoce la bocina inalámbrica Harman Kardon Aura Studio 5 en color negro, ideal para quienes buscan rendimiento acústico y estética en interiores."
         },
         {
             "tipo": "specs",
@@ -51,8 +49,7 @@
                 ]
             ],
             "voz": "Disfruta sonido envolvente de alta fidelidad con canales dos punto uno y tecnología Constant Sound Field. Cuenta con iluminación ambiental que se sincroniza con la música y conectividad Bluetooth cinco punto cuatro estable. Es muy buena para ambientar tus espacios interiores con gran calidad.",
-            "sub": "Disfruta sonido envolvente de alta fidelidad con canales 2.1 y tecnología Constant Sound Field. Cuenta con iluminación ambiental que se sincroniza con la música y conectividad Bluetooth 5.4 estable. Es muy buena para ambientar tus espacios interiores con gran calidad.",
-            "audio": "voz_2.wav"
+            "sub": "Disfruta sonido envolvente de alta fidelidad con canales 2.1 y tecnología Constant Sound Field. Cuenta con iluminación ambiental que se sincroniza con la música y conectividad Bluetooth 5.4 estable. Es muy buena para ambientar tus espacios interiores con gran calidad."
         },
         {
             "tipo": "ideal",
@@ -63,20 +60,19 @@
                 "Estudio"
             ],
             "voz": "Conviene comprarla porque combina un diseño vanguardista y materiales sostenibles con un gran rendimiento acústico para tu espacio.",
-            "sub": "Conviene comprarla porque combina un diseño vanguardista y materiales sostenibles con un gran rendimiento acústico para tu espacio.",
-            "audio": "voz_3.wav"
+            "sub": "Conviene comprarla porque combina un diseño vanguardista y materiales sostenibles con un gran rendimiento acústico para tu espacio."
         },
         {
             "tipo": "precio",
             "voz": "Antes costaba seis mil novecientos noventa y nueve pesos. Hoy está en tres mil cuatrocientos cincuenta y nueve pesos. Te ahorras tres mil quinientos cuarenta.",
-            "sub": "Antes $6,999. Hoy $3,459. Te ahorras $3,540.",
-            "audio": "voz_4.wav"
+            "sub": "Antes $6,999. Hoy $3,459. Te ahorras $3,540."
         },
         {
             "tipo": "cierre",
             "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
-            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!",
-            "audio": "voz_5.wav"
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
         }
-    ]
+    ],
+    "tts": "edge",
+    "voz_edge": "es-MX-JorgeNeural"
 }
