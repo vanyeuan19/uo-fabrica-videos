@@ -1,0 +1,78 @@
+{
+    "id": 15499,
+    "marca": "UltraOfertas.mx",
+    "modelo": "Elden Ring PS5",
+    "antes": 1704,
+    "precio": 502.02,
+    "color": "#ff3d7f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41ZVqBqFlkL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51x108Us7IL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31coPb9-SpL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Listo para el desafío en tu PS5?",
+            "voz": "¿Buscas un reto épico para tu consola?",
+            "sub": "¿Buscas un reto épico para tu consola?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Elden Ring PS5",
+            "detalle": "Juego RPG de acción para PlayStation 5",
+            "voz": "Conoce este juego de rol en mundo abierto para PlayStation cinco creado por FromSoftware y George R R Martin",
+            "sub": "Conoce este juego de rol en mundo abierto para PlayStation 5 creado por FromSoftware y George R R Martin"
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Mundo abierto",
+                    "Explora tierras vastas a pie o a caballo"
+                ],
+                [
+                    "",
+                    "Libertad total",
+                    "Define tu estilo con armas y magia"
+                ],
+                [
+                    "",
+                    "Combate profundo",
+                    "Enfrenta desafíos y enemigos complejos"
+                ]
+            ],
+            "voz": "Explora un mundo vasto a pie o a caballo. Define tu estilo con armas y magia. Enfrenta desafíos y enemigos complejos.",
+            "sub": "Explora un mundo vasto a pie o a caballo. Define tu estilo con armas y magia. Enfrenta desafíos y enemigos complejos."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "PlayStation 5",
+                "Mundo abierto",
+                "Acción RPG"
+            ],
+            "voz": "Cómpralo en UltraOfertas mx y vive una experiencia de rol profunda en tu PlayStation cinco.",
+            "sub": "Cómpralo en UltraOfertas.mx y vive una experiencia de rol profunda en tu PlayStation 5."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba mil setecientos cuatro pesos. Hoy está en quinientos dos pesos. Te ahorras mil doscientos dos.",
+            "sub": "Antes $1,704. Hoy $502. Te ahorras $1,202."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
