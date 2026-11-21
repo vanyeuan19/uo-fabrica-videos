@@ -1,0 +1,78 @@
+{
+    "id": 15962,
+    "marca": "TCL",
+    "modelo": "TCL 65A300W 65″ 4K QLED",
+    "antes": 21999,
+    "precio": 9999,
+    "color": "#22e584",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/517bhFrBE6L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/519k7Wm5utL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51aDcUTFy3L._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Quieres una tele que parezca cuadro?",
+            "voz": "¿Buscas una pantalla grande que parezca una obra de arte en tu sala?",
+            "sub": "¿Buscas una pantalla grande que parezca una obra de arte en tu sala?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "TCL 65A300W 65″ 4K QLED",
+            "detalle": "Pantalla estilo cuadro con Google TV",
+            "voz": "Conoce la TCL de sesenta y cinco pulgadas cuatro K QLED Pro con diseño estilo cuadro para tu hogar.",
+            "sub": "Conoce la TCL de 65 pulgadas 4K QLED Pro con diseño estilo cuadro para tu hogar."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Diseño estilo cuadro",
+                    "Perfil ultra delgado para tu decoración."
+                ],
+                [
+                    "",
+                    "Panel HVA mate",
+                    "Absorbe reflejos y evita destellos."
+                ],
+                [
+                    "",
+                    "Procesador AiPQ",
+                    "Optimiza imagen con inteligencia artificial."
+                ]
+            ],
+            "voz": "Disfruta su diseño estilo cuadro con perfil ultra delgado. Su panel HVA mate absorbe reflejos y evita destellos. El procesador AiPQ optimiza imagen con inteligencia artificial.",
+            "sub": "Disfruta su diseño estilo cuadro con perfil ultra delgado. Su panel HVA mate absorbe reflejos y evita destellos. El procesador AiPQ optimiza imagen con inteligencia artificial."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Sala",
+                "Arte",
+                "Google TV"
+            ],
+            "voz": "Es ideal si priorizas el diseño interior y quieres exhibir arte o fotografías en alta calidad.",
+            "sub": "Es ideal si priorizas el diseño interior y quieres exhibir arte o fotografías en alta calidad."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba veintiún mil novecientos noventa y nueve pesos. Hoy está en nueve mil novecientos noventa y nueve pesos. Te ahorras doce mil.",
+            "sub": "Antes $21,999. Hoy $9,999. Te ahorras $12,000."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
