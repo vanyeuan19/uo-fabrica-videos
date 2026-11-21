@@ -1,0 +1,78 @@
+{
+    "id": 16039,
+    "marca": "Razer",
+    "modelo": "Razer Kitsune",
+    "antes": 6999,
+    "precio": 3394.99,
+    "color": "#ff3d7f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41CnTy0h8RL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/416-ZA+cvKL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51DAXFItF8L._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Juegas peleas en PS5 o PC?",
+            "voz": "Mejora tus combos en PS5 y PC con este mando arcade sin palanca.",
+            "sub": "Mejora tus combos en PS5 y PC con este mando arcade sin palanca."
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Razer Kitsune",
+            "detalle": "Mando arcade óptico multibotón",
+            "voz": "Es el Razer Kitsune, un control plano tipo hitbox para entusiastas de juegos de pelea.",
+            "sub": "Es el Razer Kitsune, un control plano tipo hitbox para entusiastas de juegos de pelea."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Botones cuádruples",
+                    "Control superior sin errores"
+                ],
+                [
+                    "",
+                    "Switches ópticos",
+                    "Entradas rápidas y precisas"
+                ],
+                [
+                    "",
+                    "Diseño portátil",
+                    "Fácil de llevar a torneos"
+                ]
+            ],
+            "voz": "Tiene cuatro botones de movimiento para control superior. Usa switches ópticos de respuesta inmediata. Su diseño es delgado y fácil de transportar.",
+            "sub": "Tiene 4 botones de movimiento para control superior. Usa switches ópticos de respuesta inmediata. Su diseño es delgado y fácil de transportar."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "PlayStation 5",
+                "PC",
+                "Torneos"
+            ],
+            "voz": "Cómpralo en UltraOfertas punto MX para elevar tu nivel competitivo y viajar sin estorbo.",
+            "sub": "Cómpralo en UltraOfertas.mx para elevar tu nivel competitivo y viajar sin estorbo."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba seis mil novecientos noventa y nueve pesos. Hoy está en tres mil trescientos noventa y cinco pesos. Te ahorras tres mil seiscientos cuatro.",
+            "sub": "Antes $6,999. Hoy $3,395. Te ahorras $3,604."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
