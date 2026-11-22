@@ -1,0 +1,78 @@
+{
+    "id": 16236,
+    "marca": "Samsung",
+    "modelo": "Galaxy S25 Edge",
+    "antes": 28499,
+    "precio": 13999,
+    "color": "#3fb6ff",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/31sqnalXjOL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41UL4XtHc9L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41LGQG2ZLEL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas un celular ultra delgado?",
+            "voz": "¿Quieres el teléfono Samsung más delgado y potente que existe?",
+            "sub": "¿Quieres el teléfono Samsung más delgado y potente que existe?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Galaxy S25 Edge",
+            "detalle": "256GB y diseño de 5.8 mm",
+            "voz": "Conoce el Samsung Galaxy S25 Edge color negro con doscientos cincuenta y seis gigabytes, ideal para quienes buscan diseño premium.",
+            "sub": "Conoce el Samsung Galaxy S25 Edge color negro con 256GB, ideal para quienes buscan diseño premium."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Grosor de solo 5.8 mm",
+                    "Marco de titanio y peso de 163 gramos"
+                ],
+                [
+                    "",
+                    "Cámara principal de 200 MP",
+                    "Graba video en 8K y cuatro K a ciento veinte fps"
+                ],
+                [
+                    "",
+                    "Pantalla de 6.7 pulgadas",
+                    "Dynamic AMOLED 2X con 120 Hz de fluidez"
+                ]
+            ],
+            "voz": "Tiene un cuerpo de cinco punto ocho milímetros con titanio, cámara de doscientos megapíxeles y pantalla de seis punto siete pulgadas a ciento veinte hertz.",
+            "sub": "Tiene un cuerpo de 5.8 mm con titanio, cámara de 200 MP y pantalla de 6.7 pulgadas a 120 Hz."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Titanio",
+                "200 MP",
+                "120 Hz"
+            ],
+            "voz": "Cómpralo en UltraOfertas punto eme equis para disfrutar potencia insuperable y siete años de actualizaciones garantizadas.",
+            "sub": "Cómpralo en UltraOfertas.mx para disfrutar potencia insuperable y 7 años de actualizaciones garantizadas."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba veintiocho mil cuatrocientos noventa y nueve pesos. Hoy está en trece mil novecientos noventa y nueve pesos. Te ahorras catorce mil quinientos.",
+            "sub": "Antes $28,499. Hoy $13,999. Te ahorras $14,500."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
