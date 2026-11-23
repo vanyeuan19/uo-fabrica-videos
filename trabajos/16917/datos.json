@@ -1,0 +1,78 @@
+{
+    "id": 16917,
+    "marca": "Hisense",
+    "modelo": "Hisense 40A4NV",
+    "antes": 6789,
+    "precio": 3579,
+    "color": "#ff8a1f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/419MXnxiE6L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41AQ4g4zA4L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51bDZRHE1kL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas pantalla para tu recámara?",
+            "voz": "¿Buscas una pantalla práctica para tu recámara?",
+            "sub": "¿Buscas una pantalla práctica para tu recámara?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Hisense 40A4NV",
+            "detalle": "Smart TV FHD de 40 pulgadas",
+            "voz": "Conoce esta Smart TV Hisense de cuarenta pulgadas con resolución Full HD ideal para espacios medianos",
+            "sub": "Conoce esta Smart TV Hisense de 40 pulgadas con resolución Full HD ideal para espacios medianos"
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Resolución Full HD",
+                    "Imágenes claras con reducción de ruido"
+                ],
+                [
+                    "",
+                    "Sonido envolvente",
+                    "Integra Dolby Audio y dtsX"
+                ],
+                [
+                    "",
+                    "Comparte sin cables",
+                    "Proyecta contenido desde tu celular"
+                ]
+            ],
+            "voz": "Disfruta resolución Full HD con reducción de ruido. Siente cada detalle con Dolby Audio y dtsX. Proyecta tu contenido directo desde el celular.",
+            "sub": "Disfruta resolución FHD con reducción de ruido. Siente cada detalle con Dolby Audio y dtsX. Proyecta tu contenido directo desde el celular."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Recámara",
+                "Estudio",
+                "Streaming"
+            ],
+            "voz": "Cómprala en UltraOfertas punto mx para disfrutar tus series y películas favoritas con excelente calidad y gran ahorro.",
+            "sub": "Cómprala en UltraOfertas.mx para disfrutar tus series y películas favoritas con excelente calidad y gran ahorro."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba seis mil setecientos ochenta y nueve pesos. Hoy está en tres mil quinientos setenta y nueve pesos. Te ahorras tres mil doscientos diez.",
+            "sub": "Antes $6,789. Hoy $3,579. Te ahorras $3,210."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
