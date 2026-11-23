@@ -1,0 +1,78 @@
+{
+    "id": 16874,
+    "marca": "Garnier",
+    "modelo": "Express Aclara 30 ml",
+    "antes": 225.01,
+    "precio": 61,
+    "color": "#22e584",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/21Ig55oeOjL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41hQMfe66ML._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41O5K+ueryL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Quieres un rostro más luminoso y uniforme?",
+            "voz": "¿Buscas iluminar tu rostro y reducir manchas sin gastar de más?",
+            "sub": "¿Buscas iluminar tu rostro y reducir manchas sin gastar de más?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Express Aclara 30 ml",
+            "detalle": "Sérum con vitamina C anti-manchas",
+            "voz": "Este sérum facial de Garnier con vitamina C ayuda a unificar el tono y aporta luminosidad a cualquier tipo de piel.",
+            "sub": "Este sérum facial de Garnier con vitamina C ayuda a unificar el tono y aporta luminosidad a cualquier tipo de piel."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Acción anti-manchas",
+                    "Ayuda a reducir manchas y unificar visiblemente el tono"
+                ],
+                [
+                    "",
+                    "Fórmula con activos",
+                    "Combina vitamina C, niacinamida y extracto de limón"
+                ],
+                [
+                    "",
+                    "Textura ligera",
+                    "Se absorbe rápido dejando un acabado mate sin grasa"
+                ]
+            ],
+            "voz": "Reduce manchas con su fórmula de vitamina C y niacinamida. Disfruta su textura ligera con acabado mate sin sensación grasosa.",
+            "sub": "Reduce manchas con su fórmula de vitamina C y niacinamida. Disfruta su textura ligera con acabado mate sin sensación grasosa."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Rostro",
+                "Cuidado diario",
+                "Todo tipo de piel"
+            ],
+            "voz": "Ideal para tu rutina diaria si buscas una piel radiante, libre de aceites y con certificación cruelty free.",
+            "sub": "Ideal para tu rutina diaria si buscas una piel radiante, libre de aceites y con certificación cruelty free."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba doscientos veinticinco pesos. Hoy está en sesenta y uno pesos. Te ahorras ciento sesenta y cuatro.",
+            "sub": "Antes $225. Hoy $61. Te ahorras $164."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
