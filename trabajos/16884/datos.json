@@ -1,0 +1,78 @@
+{
+    "id": 16884,
+    "marca": "Blink",
+    "modelo": "Kit Blink Timbre y Outdoor 4",
+    "antes": 3598,
+    "precio": 649,
+    "color": "#3fb6ff",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/31pts-9XoiL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41KG67Mg45L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51baUNNUrAL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas proteger la entrada de tu casa?",
+            "voz": "¿Buscas proteger la entrada de tu casa?",
+            "sub": "¿Buscas proteger la entrada de tu casa?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Kit Blink Timbre y Outdoor 4",
+            "detalle": "Seguridad inteligente para tu hogar",
+            "voz": "Conoce este completo kit de seguridad con timbre y cámara para vigilar tu hogar desde el celular.",
+            "sub": "Conoce este completo kit de seguridad con timbre y cámara para vigilar tu hogar desde el celular."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Batería de dos años",
+                    "Hasta dos años de cobertura continua"
+                ],
+                [
+                    "",
+                    "Video en alta definición",
+                    "Imagen clara de día y de noche"
+                ],
+                [
+                    "",
+                    "Comunicación bidireccional",
+                    "Habla con las visitas desde la app"
+                ]
+            ],
+            "voz": "Disfruta una batería de hasta dos años. Obtén video en alta definición y comunicación bidireccional directo en tu celular.",
+            "sub": "Disfruta una batería de hasta 2 años. Obtén video en alta definición y comunicación bidireccional directo en tu celular."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Entrada",
+                "Exterior",
+                "Seguridad"
+            ],
+            "voz": "Ideal para vigilar los accesos principales de tu casa de forma práctica y sin complicaciones técnicas.",
+            "sub": "Ideal para vigilar los accesos principales de tu casa de forma práctica y sin complicaciones técnicas."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba tres mil quinientos noventa y ocho pesos. Hoy está en seiscientos cuarenta y nueve pesos. Te ahorras dos mil novecientos cuarenta y nueve.",
+            "sub": "Antes $3,598. Hoy $649. Te ahorras $2,949."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
