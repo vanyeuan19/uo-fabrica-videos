@@ -168,6 +168,11 @@ def construir(trab):
     return c, audio
 
 
+# 23nov2026: los primeros ~0,5 s del clip salian en negro y las redes usan ese cuadro de portada.
+# Hasta ARRANQUE segundos se repite el cuadro de ese instante (ya se ve el producto); el audio no cambia.
+ARRANQUE = float(os.environ.get('ARRANQUE', '0.6'))
+
+
 def render(trab, c, audio):
     from playwright.sync_api import sync_playwright
     F = 30; N = int(c['total'] * F)
@@ -182,7 +187,7 @@ def render(trab, c, audio):
                                '-i', audio, '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '23', '-pix_fmt', 'yuv420p',
                                '-c:a', 'aac', '-b:a', '160k', '-shortest', '-movflags', '+faststart', out], stdin=subprocess.PIPE)
         for i in range(N):
-            pg.evaluate('t=>setT(t)', i / F)
+            pg.evaluate('t=>setT(t)', max(i / F, ARRANQUE))  # 23nov: sin cuadros negros al inicio
             ff.stdin.write(pg.screenshot(type='jpeg', quality=88))
         ff.stdin.close(); ff.wait(); b.close()
     os.remove(audio)
