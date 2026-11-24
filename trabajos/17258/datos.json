@@ -1,0 +1,78 @@
+{
+    "id": 17258,
+    "marca": "JVC",
+    "modelo": "Smart TV 50 pulg 4K Roku",
+    "antes": 8799,
+    "precio": 4999,
+    "color": "#22e584",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41NrXY-68sL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41ccDTt2gjL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51A6FRrmUYL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas un Smart TV fácil de usar?",
+            "voz": "¿Cansado de pantallas lentas y menús confusos? Conoce esta oferta.",
+            "sub": "¿Cansado de pantallas lentas y menús confusos? Conoce esta oferta."
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Smart TV 50 pulg 4K Roku",
+            "detalle": "Plataforma Roku integrada",
+            "voz": "Te presento la Smart TV JVC de cincuenta pulgadas con cuatro K y Roku, ideal para tu entretenimiento en casa.",
+            "sub": "Te presento la Smart TV JVC de 50\" con 4K y Roku, ideal para tu entretenimiento en casa."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Pantalla 50 pulg 4K",
+                    "Imágenes realistas y colores vivos"
+                ],
+                [
+                    "",
+                    "Sistema Roku integrado",
+                    "Acceso rápido a Netflix y YouTube"
+                ],
+                [
+                    "",
+                    "Control con celular",
+                    "Maneja todo desde tu teléfono"
+                ]
+            ],
+            "voz": "Tiene pantalla de cincuenta pulgadas con cuatro K, sistema Roku integrado para acceso rápido y control desde tu celular.",
+            "sub": "Tiene pantalla de 50\" con 4K, sistema Roku integrado para acceso rápido y control desde tu celular."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Netflix",
+                "Disney Plus",
+                "YouTube"
+            ],
+            "voz": "Cómprala ahora en Ultra Ofertas para disfrutar tus series favoritas sin complicaciones en una gran pantalla.",
+            "sub": "Cómprala ahora en Ultra Ofertas para disfrutar tus series favoritas sin complicaciones en una gran pantalla."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba ocho mil setecientos noventa y nueve pesos. Hoy está en cuatro mil novecientos noventa y nueve pesos. Te ahorras tres mil ochocientos.",
+            "sub": "Antes $8,799. Hoy $4,999. Te ahorras $3,800."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
