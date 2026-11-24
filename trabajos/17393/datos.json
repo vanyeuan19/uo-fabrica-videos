@@ -1,0 +1,78 @@
+{
+    "id": 17393,
+    "marca": "UltraOfertas.mx",
+    "modelo": "Acer Nitro KG251Q",
+    "antes": 3999,
+    "precio": 1765.14,
+    "color": "#ff8a1f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/51QMN8pbKcL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51mBpwFOUaL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51FDSOP0xjL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas fluidez extrema al jugar?",
+            "voz": "¿Quieres jugar sin tirones y con fluidez total?",
+            "sub": "¿Quieres jugar sin tirones y con fluidez total?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Acer Nitro KG251Q",
+            "detalle": "Monitor gamer Full HD con 180Hz",
+            "voz": "Conoce este monitor de veinticuatro punto cinco pulgadas ideal para jugadores y creadores de contenido.",
+            "sub": "Conoce este monitor de 24.5 pulgadas ideal para jugadores y creadores de contenido."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "180 Hz de actualización",
+                    "Imágenes fluidas sin retraso"
+                ],
+                [
+                    "",
+                    "1 ms de respuesta",
+                    "Sin efecto fantasma ni manchas"
+                ],
+                [
+                    "",
+                    "99% sRGB y HDR10",
+                    "Colores precisos y gran contraste"
+                ]
+            ],
+            "voz": "Tiene ciento ochenta hertz de actualización para escenas ultra suaves, un milisegundo de respuesta para mayor velocidad y cobertura del noventa y nueve por ciento sRGB.",
+            "sub": "Tiene 180Hz de actualización para escenas ultra suaves, 1ms de respuesta para mayor velocidad y cobertura del 99% sRGB."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Gaming",
+                "Oficina",
+                "Diseño"
+            ],
+            "voz": "Cómpralo ya en UltraOfertas punto eme equis para mejorar tu experiencia de juego y trabajo con la mejor tecnología.",
+            "sub": "Cómpralo ya en UltraOfertas.mx para mejorar tu experiencia de juego y trabajo con la mejor tecnología."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba tres mil novecientos noventa y nueve pesos. Hoy está en mil setecientos sesenta y cinco pesos. Te ahorras dos mil doscientos treinta y cuatro.",
+            "sub": "Antes $3,999. Hoy $1,765. Te ahorras $2,234."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
