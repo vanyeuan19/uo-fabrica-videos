@@ -1,0 +1,74 @@
+{
+    "plantilla": "top4",
+    "color": "#ffe600",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precios al momento de publicar; pueden cambiar.",
+    "tts": "edge",
+    "voz_edge": "es-MX-DaliaNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "titulo": "TOP 4",
+            "detalle": "Las mejores ofertas de hoy",
+            "voz": "Las cuatro mejores ofertas de hoy. Quédate hasta la número uno.",
+            "sub": "Las 4 mejores ofertas de hoy. Quédate hasta la número 1"
+        },
+        {
+            "tipo": "item",
+            "n": 4,
+            "img": "img_0.jpg",
+            "nombre": "DKNY Nectar Love Eau de Parfum",
+            "antes": 2348,
+            "precio": 728,
+            "pct": 69,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-GFRN",
+            "voz": "Número 4: DKNY Nectar Love Eau de Parfum, de 2,348 a 728 pesos.",
+            "sub": "Número 4: DKNY Nectar Love Eau de Parfum, de $2,348 a $728"
+        },
+        {
+            "tipo": "item",
+            "n": 3,
+            "img": "img_1.jpg",
+            "nombre": "DKNY Be Tempted Eau de Parfum",
+            "antes": 2348,
+            "precio": 728,
+            "pct": 69,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-GFWH",
+            "voz": "Número 3: DKNY Be Tempted Eau de Parfum, de 2,348 a 728 pesos.",
+            "sub": "Número 3: DKNY Be Tempted Eau de Parfum, de $2,348 a $728"
+        },
+        {
+            "tipo": "item",
+            "n": 2,
+            "img": "img_2.jpg",
+            "nombre": "DKNY Women Eau de Parfum 1.7",
+            "antes": 1878,
+            "precio": 583,
+            "pct": 69,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-GJ85",
+            "voz": "Número 2: DKNY Women Eau de Parfum 1.7, de 1,878 a 583 pesos.",
+            "sub": "Número 2: DKNY Women Eau de Parfum 1.7, de $1,878 a $583"
+        },
+        {
+            "tipo": "item",
+            "n": 1,
+            "img": "img_3.jpg",
+            "nombre": "FINAL FANTASY VII REMAKE INTERGRADE",
+            "antes": 958,
+            "precio": 289.04,
+            "pct": 70,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-GJ32",
+            "voz": "Número 1: FINAL FANTASY VII REMAKE INTERGRADE, de 958 a 289 pesos.",
+            "sub": "Número 1: FINAL FANTASY VII REMAKE INTERGRADE, de $958 a $289"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Cuál te llevas? 1, 2, 3 o 4",
+            "voz": "Los enlaces están en ultraofertas punto eme equis. ¿Cuál te llevas? Comenta su número.",
+            "sub": "Los enlaces están en ultraofertas.mx. ¿Cuál te llevas? Comenta su número"
+        }
+    ]
+}
