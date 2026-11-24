@@ -1,0 +1,78 @@
+{
+    "id": 17378,
+    "marca": "Huawei",
+    "modelo": "Huawei Mate 80 Pro",
+    "antes": 29999,
+    "precio": 15999,
+    "color": "#22e584",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/31aWi2oQ8tL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41Hl3WEx0bL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41e045FtzuL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas un gama alta resistente?",
+            "voz": "¿Buscas un gama alta con pantalla fluida y gran batería?",
+            "sub": "¿Buscas un gama alta con pantalla fluida y gran batería?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Huawei Mate 80 Pro",
+            "detalle": "Pantalla OLED de 6.75 pulgadas y 120 Hz",
+            "voz": "Conoce el Huawei Mate 80 Pro, un teléfono potente y resistente para quienes exigen lo mejor todos los días.",
+            "sub": "Conoce el Huawei Mate 80 Pro, un teléfono potente y resistente para quienes exigen lo mejor todos los días."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Pantalla OLED",
+                    "6.75 pulgadas con 120 Hz de fluidez"
+                ],
+                [
+                    "",
+                    "Batería y Carga",
+                    "5750 mAh con carga rápida de 100 W"
+                ],
+                [
+                    "",
+                    "Cámara Avanzada",
+                    "Sistema True-to-Colour para fotos reales"
+                ]
+            ],
+            "voz": "Disfruta una pantalla nítida, una batería de cinco mil setecientos cincuenta miliamperios con carga rápida de cien watts y cámaras con colores reales.",
+            "sub": "Disfruta una pantalla nítida, una batería de 5750 mAh con carga rápida de 100 W y cámaras con colores reales."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Fotografía",
+                "Multimedia",
+                "Diseño"
+            ],
+            "voz": "Ideal para quienes valoran pantallas de calidad, fotografía realista y batería de larga duración en su día a día.",
+            "sub": "Ideal para quienes valoran pantallas de calidad, fotografía realista y batería de larga duración en su día a día."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba veintinueve mil novecientos noventa y nueve pesos. Hoy está en quince mil novecientos noventa y nueve pesos. Te ahorras catorce mil.",
+            "sub": "Antes $29,999. Hoy $15,999. Te ahorras $14,000."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
