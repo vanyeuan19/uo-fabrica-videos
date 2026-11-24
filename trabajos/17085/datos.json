@@ -1,0 +1,78 @@
+{
+    "id": 17085,
+    "marca": "Sognare",
+    "modelo": "Theramed Pro",
+    "antes": 6799,
+    "precio": 3059,
+    "color": "#ff8a1f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41RxDwEYPEL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31G6ykCNbSL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/411WfbBvMbL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Dolor muscular y mucha tensión?",
+            "voz": "¿Quieres despedirte del dolor muscular y la tensión acumulada en casa?",
+            "sub": "¿Quieres despedirte del dolor muscular y la tensión acumulada en casa?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Theramed Pro",
+            "detalle": "Colchoneta Masaje 12 Motores",
+            "voz": "Conoce la colchoneta Sognare Theramed Pro con doce motores, ideal para relajar todo tu cuerpo.",
+            "sub": "Conoce la colchoneta Sognare Theramed Pro con 12 motores, ideal para relajar todo tu cuerpo."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "3 tipos de terapias",
+                    "vibración, calor infrarrojo y shiatsu"
+                ],
+                [
+                    "",
+                    "Control remoto",
+                    "cinco ajustes y cuatro zonas de masaje"
+                ],
+                [
+                    "",
+                    "Almohada removible",
+                    "libera la tensión en cabeza y cuello"
+                ]
+            ],
+            "voz": "Disfruta tres tipos de terapias de vibración, calor y shiatsu. Controla cuatro zonas fácilmente y usa su almohada removible.",
+            "sub": "Disfruta 3 tipos de terapias de vibración, calor y shiatsu. Controla 4 zonas fácilmente y usa su almohada removible."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Cama",
+                "Sillón",
+                "Piso"
+            ],
+            "voz": "Cómprala ahora en UltraOfertas punto MX para aliviar tu fatiga y descansar profundamente todos los días.",
+            "sub": "Cómprala ahora en UltraOfertas.mx para aliviar tu fatiga y descansar profundamente todos los días."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba seis mil setecientos noventa y nueve pesos. Hoy está en tres mil cincuenta y nueve pesos. Te ahorras tres mil setecientos cuarenta.",
+            "sub": "Antes $6,799. Hoy $3,059. Te ahorras $3,740."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
