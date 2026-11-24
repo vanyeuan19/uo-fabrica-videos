@@ -1,0 +1,78 @@
+{
+    "id": 17175,
+    "marca": "Amazon",
+    "modelo": "Fire TV Plus 3.1",
+    "antes": 4970,
+    "precio": 3000,
+    "color": "#ff3d7f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/31SsJgmANwL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51aeAaRHaaL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51TypsqMdsL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Quieres mejor audio en tu televisión?",
+            "voz": "¿Buscas mejorar el sonido de tu televisión sin enredarte con cables?",
+            "sub": "¿Buscas mejorar el sonido de tu televisión sin enredarte con cables?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Fire TV Plus 3.1",
+            "detalle": "Barra de sonido todo en uno con Dolby Atmos",
+            "voz": "Conoce la barra de sonido Amazon Fire TV Plus tres punto uno, perfecta para actualizar tu entretenimiento en casa.",
+            "sub": "Conoce la barra de sonido Amazon Fire TV Plus 3.1, perfecta para actualizar tu entretenimiento en casa."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Canal central",
+                    "Diálogos claros en tus series favoritas"
+                ],
+                [
+                    "",
+                    "Audio multidimensional",
+                    "Disfruta Dolby Atmos y DTS:X en casa"
+                ],
+                [
+                    "",
+                    "Instalación fácil",
+                    "Conexión rápida con un solo cable HDMI"
+                ]
+            ],
+            "voz": "Tiene canal central para diálogos claros. Disfruta Dolby Atmos y DTS:X. Su instalación es fácil con un solo cable HDMI.",
+            "sub": "Tiene canal central para diálogos claros. Disfruta Dolby Atmos y DTS:X. Su instalación es fácil con un solo cable HDMI."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Películas",
+                "Música",
+                "Deportes"
+            ],
+            "voz": "Cómprala para mejorar el sonido integrado de tu televisión con una instalación sencilla y un canal central dedicado.",
+            "sub": "Cómprala para mejorar el sonido integrado de tu televisión con una instalación sencilla y un canal central dedicado."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba cuatro mil novecientos setenta pesos. Hoy está en tres mil pesos. Te ahorras mil novecientos setenta.",
+            "sub": "Antes $4,970. Hoy $3,000. Te ahorras $1,970."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
