@@ -1,0 +1,29 @@
+/* Tema NEON (gaming y tecnologia) para clip.html. 24 nov 2026. Solo cambia el aspecto; las animaciones son las de clip.html. */
+html,body{background:#05010f}
+#escena::before{content:'';position:absolute;left:-20%;right:-20%;bottom:-10%;height:62%;background-image:linear-gradient(#00f0ff33 2px,transparent 2px),linear-gradient(90deg,#00f0ff33 2px,transparent 2px);background-size:90px 90px;transform:perspective(700px) rotateX(62deg);transform-origin:bottom;z-index:0}
+.capa{z-index:1}
+#marca,#sub,#prog,#pie,#flash{z-index:3}
+.fondo{filter:blur(46px) brightness(.32) saturate(1.6) hue-rotate(200deg)}
+.glow{background:radial-gradient(circle,#ff00e6 0,#00f0ff55 30%,transparent 62%);opacity:.45}
+.foto{border-radius:10px;border:6px solid #00f0ff;box-shadow:0 0 50px #00f0ffaa,0 0 120px #ff00e655,0 40px 100px #000c}
+.blanca{border-color:#00f0ff}
+.gancho .t{color:#fff;text-shadow:0 0 18px #ff00e6,0 0 40px #ff00e6,0 8px 30px #000}
+.tachado span{color:#8d8db8}
+.tachado i,.pr .a i{background:#ff00e6;box-shadow:0 0 18px #ff00e6}
+.rotulo{background:#0d0a24ee;color:#fff;border:3px solid #00f0ff;border-left:18px solid #ff00e6;box-shadow:0 0 40px #00f0ff55}
+.rotulo .m{color:#9adfff}.rotulo .d{color:#cfd8ff}
+.spec{background:#0d0a24ee;color:#fff;border:3px solid #00f0ff;box-shadow:0 0 30px #00f0ff55}
+.spec .ic{background:#ff00e6;color:#fff;box-shadow:0 0 24px #ff00e6}
+.spec .v{color:#9adfff}
+.chip{background:transparent;color:#00f0ff;border:5px solid #00f0ff;box-shadow:0 0 24px #00f0ff88,inset 0 0 18px #00f0ff55}
+.ideal{color:#fff;text-shadow:0 0 24px #00f0ff}
+.pr .p{color:#00f0ff;text-shadow:0 0 30px #00f0ff,0 0 80px #00f0ff88}
+.pr .s{background:#ff00e6;box-shadow:0 0 40px #ff00e6}
+.pr .ah{color:#7cff6b;text-shadow:0 0 24px #7cff6b88}
+.sello,.corre{background:#ff00e6}
+.ci .u{color:#00f0ff;text-shadow:0 0 30px #00f0ff}
+.ci .flecha{color:#ff00e6 !important}
+#marca b{color:#ff00e6}
+#prog{background:linear-gradient(90deg,#00f0ff,#ff00e6)}
+#sub span.on{color:#00f0ff}
+#sub span.on.act{background:#00f0ff;color:#05010f}
