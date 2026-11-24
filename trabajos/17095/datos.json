@@ -1,0 +1,78 @@
+{
+    "id": 17095,
+    "marca": "Apple",
+    "modelo": "iPad Air 11 M4 Cellular",
+    "antes": 22799,
+    "precio": 18331.28,
+    "color": "#ff3d7f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/31GjWQbo08L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31Ua02T5huL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41FYR16DxWL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas potencia con chip M4 hoy?",
+            "voz": "¿Buscas potencia y movilidad con el nuevo chip M4?",
+            "sub": "¿Buscas potencia y movilidad con el nuevo chip M4?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "iPad Air 11 M4 Cellular",
+            "detalle": "128GB Azul 2026",
+            "voz": "Conoce el iPad Air de once pulgadas con chip M4 y conectividad celular, ideal para trabajar y crear sin límites en cualquier lugar.",
+            "sub": "Conoce el iPad Air de 11\" con chip M4 y conectividad celular, ideal para trabajar y crear sin límites en cualquier lugar."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "P",
+                    "a"
+                ],
+                [
+                    "",
+                    "C",
+                    "h"
+                ],
+                [
+                    "",
+                    "C",
+                    "o"
+                ]
+            ],
+            "voz": "Disfruta su pantalla Liquid Retina de once pulgadas, el rendimiento avanzado del chip M4 con Apple Intelligence y conectividad Wi-Fi y cinco ge.",
+            "sub": "Disfruta su pantalla Liquid Retina de 11\", el rendimiento avanzado del chip M4 con Apple Intelligence y conectividad Wi-Fi y 5G."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Trabajo",
+                "Estudio",
+                "Movilidad"
+            ],
+            "voz": "Cómpralo en UltraOfertas punto eme equ para llevar multitareas fluidas y máxima productividad a donde sea que vayas.",
+            "sub": "Cómpralo en UltraOfertas.mx para llevar multitareas fluidas y máxima productividad a donde sea que vayas."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba veintidós mil setecientos noventa y nueve pesos. Hoy está en dieciocho mil trescientos treinta y uno pesos. Te ahorras cuatro mil cuatrocientos sesenta y ocho.",
+            "sub": "Antes $22,799. Hoy $18,331. Te ahorras $4,468."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
