@@ -1,0 +1,78 @@
+{
+    "id": 17457,
+    "marca": "Amazon",
+    "modelo": "Fire TV Stick HD",
+    "antes": 1199,
+    "precio": 349,
+    "color": "#ff8a1f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/411TDxavLAL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41a-kPvis6L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41XrmhswwoL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Tu tele es lenta y aburrida?",
+            "voz": "¿Quieres mejorar tu tele vieja sin gastar de más?",
+            "sub": "¿Quieres mejorar tu tele vieja sin gastar de más?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Fire TV Stick HD",
+            "detalle": "Streaming rápido en Full HD con Alexa",
+            "voz": "Conoce el Fire TV Stick HD dos mil veintiséis. Ideal para quienes buscan actualizar su televisión con miles de aplicaciones de entretenimiento y un diseño ultraportátil.",
+            "sub": "Conoce el Fire TV Stick HD 2026. Ideal para quienes buscan actualizar su televisión con miles de aplicaciones de entretenimiento y un diseño ultraportátil."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "R",
+                    "e"
+                ],
+                [
+                    "",
+                    "C",
+                    "o"
+                ],
+                [
+                    "",
+                    "W",
+                    "i"
+                ]
+            ],
+            "voz": "Disfruta de nítida resolución Full HD. Usa el control remoto por voz Alexa. Y conéctate rápido con red Wi-Fi seis.",
+            "sub": "Disfruta de nítida resolución Full HD. Usa el control remoto por voz Alexa. Y conéctate rápido con red Wi-Fi 6."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Películas",
+                "Series",
+                "Viajes"
+            ],
+            "voz": "Cómpralo en UltraOfertas punto eme equ para llevar tus series y películas favoritas a cualquier pantalla de forma rápida y sencilla.",
+            "sub": "Cómpralo en UltraOfertas.mx para llevar tus series y películas favoritas a cualquier pantalla de forma rápida y sencilla."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba mil ciento noventa y nueve pesos. Hoy está en trescientos cuarenta y nueve pesos. Te ahorras ochocientos cincuenta.",
+            "sub": "Antes $1,199. Hoy $349. Te ahorras $850."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
