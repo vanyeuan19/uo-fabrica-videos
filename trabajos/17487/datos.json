@@ -1,0 +1,78 @@
+{
+    "id": 17487,
+    "marca": "Logitech",
+    "modelo": "Bocinas Z407 2.1",
+    "antes": 3449,
+    "precio": 1849,
+    "color": "#ff3d7f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/31GDCb3RVJL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41P2gPaaM6L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51VNWDJvT5L._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Mal audio en tu PC?",
+            "voz": "¿Quieres mejorar el sonido de tu computadora sin complicaciones?",
+            "sub": "¿Quieres mejorar el sonido de tu computadora sin complicaciones?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Bocinas Z407 2.1",
+            "detalle": "Subwoofer y 80W RMS de potencia",
+            "voz": "Conoce estas bocinas Logitech con subwoofer para transformar tu escritorio.",
+            "sub": "Conoce estas bocinas Logitech con subwoofer para transformar tu escritorio."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Sonido Inmersivo 2.1",
+                    "Graves profundos y audio de alta fidelidad"
+                ],
+                [
+                    "",
+                    "Potencia de 80 W",
+                    "Sonido fuerte, claro y sin distorsiones"
+                ],
+                [
+                    "",
+                    "Conexión Múltiple",
+                    "Bluetooth, entrada óptica y jack de 3.5 mm"
+                ]
+            ],
+            "voz": "Tienen sonido inmersivo dos punto uno con graves profundos. Ofrecen potencia de ochenta watts para audio sin distorsión. Y cuentan con conexiones múltiples por Bluetooth, entrada óptica y jack de tres punto cinco milímetros.",
+            "sub": "Tienen sonido inmersivo 2.1 con graves profundos. Ofrecen potencia de 80 W para audio sin distorsión. Y cuentan con conexiones múltiples por Bluetooth, entrada óptica y jack de 3.5 mm."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Escritorio",
+                "Oficina",
+                "Sala"
+            ],
+            "voz": "Cómpralas en UltraOfertas para disfrutar películas, música y videojuegos con audio potente y control inalámbrico.",
+            "sub": "Cómpralas en UltraOfertas para disfrutar películas, música y videojuegos con audio potente y control inalámbrico."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba tres mil cuatrocientos cuarenta y nueve pesos. Hoy está en mil ochocientos cuarenta y nueve pesos. Te ahorras mil seiscientos.",
+            "sub": "Antes $3,449. Hoy $1,849. Te ahorras $1,600."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
