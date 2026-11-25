@@ -1,0 +1,78 @@
+{
+    "id": 17692,
+    "marca": "Wanchiy",
+    "modelo": "Tamper 58 mm 2 en 1",
+    "antes": 469,
+    "precio": 99,
+    "color": "#3fb6ff",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/4195-KsnRpL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41TW+usXlSL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41qhu++J3SL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Quieres un espresso perfecto?",
+            "voz": "¿Quieres mejorar tu espresso en casa?",
+            "sub": "¿Quieres mejorar tu espresso en casa?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Tamper 58 mm 2 en 1",
+            "detalle": "Acero Inoxidable 304",
+            "voz": "Conoce este tamper dos en uno de cincuenta y ocho milímetros, ideal para amantes del espresso.",
+            "sub": "Conoce este tamper 2 en 1 de 58 mm, ideal para amantes del espresso."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Diseño dos en uno",
+                    "Distribuye y compacta con el mismo accesorio"
+                ],
+                [
+                    "",
+                    "Presion ajustable",
+                    "Personaliza la intensidad a tu gusto"
+                ],
+                [
+                    "",
+                    "Acero inoxidable",
+                    "Fabricado con acero inoxidable 304 resistente"
+                ]
+            ],
+            "voz": "Tiene diseño dos en uno para distribuir y compactar. Cuenta con presion ajustable para personalizar tu cafe. Esta fabricado con resistente acero inoxidable.",
+            "sub": "Tiene diseño 2 en 1 para distribuir y compactar. Cuenta con presión ajustable para personalizar tu café. Está fabricado con resistente acero inoxidable."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Cafetera",
+                "Espresso",
+                "Cocina"
+            ],
+            "voz": "Consigue una extracción óptima y resultados profesionales todos los días en tu hogar.",
+            "sub": "Consigue una extracción óptima y resultados profesionales todos los días en tu hogar."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba cuatrocientos sesenta y nueve pesos. Hoy está en noventa y nueve pesos. Te ahorras trescientos setenta.",
+            "sub": "Antes $469. Hoy $99. Te ahorras $370."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
