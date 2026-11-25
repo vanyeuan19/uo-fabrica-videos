@@ -1,0 +1,78 @@
+{
+    "id": 17788,
+    "marca": "UltraOfertas.mx",
+    "modelo": "Retocador de Raíces",
+    "antes": 169,
+    "precio": 43.19,
+    "color": "#3fb6ff",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41qfvywFFlL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41sb1Cf7UUL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41JHS29q2hL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Cansada de las canas visibles?",
+            "voz": "¿Cansada de las canas visibles entre cada tinte?",
+            "sub": "¿Cansada de las canas visibles entre cada tinte?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Retocador de Raíces",
+            "detalle": "Cubre canas portátil y waterproof",
+            "voz": "Retocador de raíces portátil y waterproof para cubrir canas rápido.",
+            "sub": "Retocador de raíces portátil y waterproof para cubrir canas rápido."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Fórmula segura",
+                    "Extractos de plantas y sin olor"
+                ],
+                [
+                    "",
+                    "Diseño práctico",
+                    "Peine aplicador integrado"
+                ],
+                [
+                    "",
+                    "Resistente",
+                    "Al sudor agua y grasa"
+                ]
+            ],
+            "voz": "Tiene extractos de plantas seguros y sin olor. Incluye un práctico peine aplicador integrado. Es resistente al agua, sudor y grasa.",
+            "sub": "Tiene extractos de plantas seguros y sin olor. Incluye un práctico peine aplicador integrado. Es resistente al agua, sudor y grasa."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Viajes",
+                "Retoques",
+                "Bolso"
+            ],
+            "voz": "Cómpralo para cubrir canas rápido en cualquier lugar y mantener tu confianza intacta todos los días.",
+            "sub": "Cómpralo para cubrir canas rápido en cualquier lugar y mantener tu confianza intacta todos los días."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba ciento sesenta y nueve pesos. Hoy está en cuarenta y tres pesos. Te ahorras ciento veintiséis.",
+            "sub": "Antes $169. Hoy $43. Te ahorras $126."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
