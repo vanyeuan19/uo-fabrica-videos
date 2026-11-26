@@ -1,0 +1,78 @@
+{
+    "id": 18242,
+    "marca": "Calvin Klein",
+    "modelo": "Bóxer Brief Pack 4",
+    "antes": 1599,
+    "precio": 529.74,
+    "color": "#22e584",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/21f9uXfRxwL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31FqQOcZUUL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31SjUsO0byL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas renovar tus bóxers básicos?",
+            "voz": "¿Buscas renovar tus básicos con la mejor comodidad diaria?",
+            "sub": "¿Buscas renovar tus básicos con la mejor comodidad diaria?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Bóxer Brief Pack 4",
+            "detalle": "Pack de cuatro bóxers de algodón elástico",
+            "voz": "Conoce este pack de cuatro bóxers Calvin Klein, ideales para hombres que buscan comodidad y soporte en su ropa interior.",
+            "sub": "Conoce este pack de 4 bóxers Calvin Klein, ideales para hombres que buscan comodidad y soporte en su ropa interior."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Algodón elástico",
+                    "Tejido suave y transpirable para frescura"
+                ],
+                [
+                    "",
+                    "Corte ergonómico",
+                    "Se adapta al cuerpo sin restricciones"
+                ],
+                [
+                    "",
+                    "Elástico reforzado",
+                    "Ajuste cómodo sin apretar ni marcar"
+                ]
+            ],
+            "voz": "Disfruta su tejido suave de algodón elástico que te da frescura. Su corte ergonómico se adapta a ti sin restricciones. Y su elástico reforzado no aprieta ni marca.",
+            "sub": "Disfruta su tejido suave de algodón elástico que te da frescura. Su corte ergonómico se adapta a ti sin restricciones. Y su elástico reforzado no aprieta ni marca."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Uso diario",
+                "Trabajo",
+                "Actividades"
+            ],
+            "voz": "Conviene comprarlos para renovar tus básicos de una sola vez con calidad premium y gran suavidad.",
+            "sub": "Conviene comprarlos para renovar tus básicos de una sola vez con calidad premium y gran suavidad."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba mil quinientos noventa y nueve pesos. Hoy está en quinientos treinta pesos. Te ahorras mil sesenta y nueve.",
+            "sub": "Antes $1,599. Hoy $530. Te ahorras $1,069."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
