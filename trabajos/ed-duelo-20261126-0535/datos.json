@@ -1,0 +1,54 @@
+{
+    "plantilla": "duelo",
+    "color": "#3fb6ff",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precios al momento de publicar; pueden cambiar.",
+    "tts": "edge",
+    "voz_edge": "es-MX-DaliaNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "titulo": "DUELO",
+            "detalle": "¿Cuál es mejor oferta?",
+            "voz": "Duelo de ofertas. ¿Cuál te llevas?",
+            "sub": "Duelo de ofertas. ¿Cuál te llevas?"
+        },
+        {
+            "tipo": "item",
+            "lado": 1,
+            "img": "img_0.jpg",
+            "nombre": "Razer Kraken V3 X Auriculares para",
+            "antes": 2599.55,
+            "precio": 535,
+            "pct": 79,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-HRT3",
+            "voz": "Opción 1: Razer Kraken V3 X Auriculares para, a 535 pesos, con 79 por ciento de descuento.",
+            "sub": "Opción 1: Razer Kraken V3 X Auriculares para, a $535 (-79%)"
+        },
+        {
+            "tipo": "item",
+            "lado": 2,
+            "img": "img_1.jpg",
+            "nombre": "Turtle Beach Atlas 200 Headset PS5\/PS4",
+            "antes": 1249,
+            "precio": 589.07,
+            "pct": 53,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-HE7Y",
+            "voz": "Opción 2: Turtle Beach Atlas 200 Headset PS5\/PS4, a 589 pesos, con 53 por ciento de descuento.",
+            "sub": "Opción 2: Turtle Beach Atlas 200 Headset PS5\/PS4, a $589 (-53%)"
+        },
+        {
+            "tipo": "voto",
+            "titulo": "¿1 o 2?",
+            "voz": "Vota en comentarios: uno o dos.",
+            "sub": "Vota en comentarios: 1 o 2"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "Comenta 1 o 2",
+            "voz": "Los enlaces están en ultraofertas punto eme equis.",
+            "sub": "Los enlaces están en ultraofertas.mx"
+        }
+    ]
+}
