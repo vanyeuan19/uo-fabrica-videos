@@ -1,0 +1,78 @@
+{
+    "id": 18207,
+    "marca": "Amazon",
+    "modelo": "Ember Serie 4 43\" 4K",
+    "antes": 6999,
+    "precio": 4499,
+    "color": "#ff3d7f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/31kflrI3EOL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51EytmQgkUL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41oVk9+0LYL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Quieres una tele 4K inteligente?",
+            "voz": "¿Buscas una smart TV rápida y con control por voz en México?",
+            "sub": "¿Buscas una smart TV rápida y con control por voz en México?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Ember Serie 4 43&quot; 4K",
+            "detalle": "Smart TV con Alexa y Fire TV",
+            "voz": "Es la Amazon Ember Serie 4 de cuarenta y tres pulgadas, perfecta para renovar tu sala con la mejor tecnología.",
+            "sub": "Es la Amazon Ember Serie 4 de 43\", perfecta para renovar tu sala con la mejor tecnología."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Calidad 4K Ultra HD",
+                    "Imágenes nítidas con HDR10+."
+                ],
+                [
+                    "",
+                    "Velocidad total",
+                    "Procesador de cuatro núcleos y Wi-Fi 6."
+                ],
+                [
+                    "",
+                    "Control con Alexa",
+                    "Maneja todo con tu voz y control remoto."
+                ]
+            ],
+            "voz": "Disfruta calidad cuatro K con HDR diez más, gran velocidad con Wi-Fi seis y control total mediante voz con Alexa.",
+            "sub": "Disfruta calidad 4K con HDR10+, gran velocidad con Wi-Fi 6 y control total mediante voz con Alexa."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Streaming",
+                "Gaming",
+                "Sala"
+            ],
+            "voz": "Cómprala ahora en Ultra Ofertas para disfrutar tus series y juegos favoritos al instante sin gastar de más.",
+            "sub": "Cómprala ahora en Ultra Ofertas para disfrutar tus series y juegos favoritos al instante sin gastar de más."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba seis mil novecientos noventa y nueve pesos. Hoy está en cuatro mil cuatrocientos noventa y nueve pesos. Te ahorras dos mil quinientos.",
+            "sub": "Antes $6,999. Hoy $4,499. Te ahorras $2,500."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
