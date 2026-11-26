@@ -1,0 +1,78 @@
+{
+    "id": 18192,
+    "marca": "Bowers & Wilkins",
+    "modelo": "B&W AM-1 Monitor",
+    "antes": 18621,
+    "precio": 8497,
+    "color": "#3fb6ff",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/31uRbdXcZ6L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41UybeAUgrL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51bwh+eGP7L._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas sonido potente al aire libre?",
+            "voz": "quieres llevar audio de alta calidad a tu jardín",
+            "sub": "¿Quieres llevar audio de alta calidad a tu jardín?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "B&amp;W AM-1 Monitor",
+            "detalle": "Sonido potente para exteriores",
+            "voz": "descubre el monitor arquitectónico resistente a la intemperie ideal para patios y piscinas",
+            "sub": "Descubre el monitor arquitectónico resistente a la intemperie ideal para patios y piscinas."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Tweeter de 1 pulgada",
+                    "Cúpula de aluminio Nautilus"
+                ],
+                [
+                    "",
+                    "Woofer de 5 pulgadas",
+                    "Diafragma de fibra y radiador"
+                ],
+                [
+                    "",
+                    "Soporte ajustable",
+                    "Giro de 110 grados en la pared"
+                ]
+            ],
+            "voz": "cuenta con tweeter de uno pulgada y woofer de cinco pulgadas además de soporte con giro de ciento diez grados",
+            "sub": "Cuenta con tweeter de 1 pulgada y woofer de 5 pulgadas además de soporte con giro de 110 grados."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Patios",
+                "Jardines",
+                "Terrazas"
+            ],
+            "voz": "porque ofrece construcción robusta y sonido impecable en cualquier clima",
+            "sub": "Porque ofrece construcción robusta y sonido impecable en cualquier clima."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba dieciocho mil seiscientos veintiuno pesos. Hoy está en ocho mil cuatrocientos noventa y siete pesos. Te ahorras diez mil ciento veinticuatro.",
+            "sub": "Antes $18,621. Hoy $8,497. Te ahorras $10,124."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
