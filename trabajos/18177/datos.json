@@ -1,0 +1,78 @@
+{
+    "id": 18177,
+    "marca": "Amazon",
+    "modelo": "Blink Kit Completo",
+    "antes": 4798,
+    "precio": 1079,
+    "color": "#ff8a1f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/21jSuq7glhL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41KG67Mg45L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51baUNNUrAL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Quieres vigilar tu casa sin cables?",
+            "voz": "¿Quieres proteger tu casa sin complicarte con cables?",
+            "sub": "¿Quieres proteger tu casa sin complicarte con cables?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Blink Kit Completo",
+            "detalle": "Kit seguridad con timbre y 3 cámaras",
+            "voz": "Conoce este kit completo de Amazon con timbre y tres cámaras para cuidar tu hogar.",
+            "sub": "Conoce este kit completo de Amazon con timbre y tres cámaras para cuidar tu hogar."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Batería",
+                    "Dura hasta dos años con pilas incluidas"
+                ],
+                [
+                    "",
+                    "Video",
+                    "HD de cuerpo completo y visión nocturna"
+                ],
+                [
+                    "",
+                    "Conexión",
+                    "Sync Module Core para red WiFi"
+                ]
+            ],
+            "voz": "Disfruta una batería de hasta dos años, video en HD con visión nocturna y conexión con Sync Module Core.",
+            "sub": "Disfruta una batería de hasta 2 años, video en HD con visión nocturna y conexión con Sync Module Core."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Entrada",
+                "Patio",
+                "Garaje"
+            ],
+            "voz": "Es perfecto para tener vigilancia integral y proteger múltiples puntos de tu hogar fácilmente.",
+            "sub": "Es perfecto para tener vigilancia integral y proteger múltiples puntos de tu hogar fácilmente."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba cuatro mil setecientos noventa y ocho pesos. Hoy está en mil setenta y nueve pesos. Te ahorras tres mil setecientos diecinueve.",
+            "sub": "Antes $4,798. Hoy $1,079. Te ahorras $3,719."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
