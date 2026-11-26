@@ -1,0 +1,78 @@
+{
+    "id": 18257,
+    "marca": "Huawei",
+    "modelo": "Huawei Pura 80 12+256GB",
+    "antes": 21499,
+    "precio": 8499,
+    "color": "#ff8a1f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/413CerIHbqL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41fCBzDAPDL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41qD8l12upL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas un celular avanzado?",
+            "voz": "¿Buscas un celular avanzado con cámara potente y gran memoria?",
+            "sub": "¿Buscas un celular avanzado con cámara potente y gran memoria?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Huawei Pura 80 12+256GB",
+            "detalle": "Cámara XMAGE y batería de 5,170 mAh",
+            "voz": "Conoce el Huawei Pura 80, ideal para quienes buscan diseño elegante y carga veloz.",
+            "sub": "Conoce el Huawei Pura 80, ideal para quienes buscan diseño elegante y carga veloz."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Cámara Ultra Chroma",
+                    "Captura colores auténticos con cámara XMAGE"
+                ],
+                [
+                    "",
+                    "Batería y carga",
+                    "Batería de 5,170 mAh con Dual SuperCharge"
+                ],
+                [
+                    "",
+                    "Memoria y diseño",
+                    "Doce gigas de RAM y doscientos cincuenta y seis gigas de almacenamiento"
+                ]
+            ],
+            "voz": "Disfruta su cámara Ultra Chroma XMAGE. Equipa una batería de cinco mil ciento setenta miliamperios con carga rápida. Además, ofrece doce gigas de RAM.",
+            "sub": "Disfruta su cámara Ultra Chroma XMAGE. Equipa una batería de 5,170 mAh con carga rápida. Además, ofrece 12 GB de RAM."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Fotografía",
+                "Carga rápida",
+                "Diseño elegante"
+            ],
+            "voz": "Conviene comprarlo porque combina diseño vanguardista, gran resistencia y una experiencia fotográfica avanzada para el uso diario.",
+            "sub": "Conviene comprarlo porque combina diseño vanguardista, gran resistencia y una experiencia fotográfica avanzada para el uso diario."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba veintiún mil cuatrocientos noventa y nueve pesos. Hoy está en ocho mil cuatrocientos noventa y nueve pesos. Te ahorras trece mil.",
+            "sub": "Antes $21,499. Hoy $8,499. Te ahorras $13,000."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
