@@ -1,0 +1,78 @@
+{
+    "id": 18049,
+    "marca": "Ninja",
+    "modelo": "Ninja Crispi FN103",
+    "antes": 5999,
+    "precio": 2067,
+    "color": "#ff8a1f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/3196p-Il0LL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41PJwneUgBL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51zaD0mvonL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas freidora portátil de vidrio?",
+            "voz": "Quieres una freidora de aire portátil que use recipientes de vidrio y no ocupe espacio",
+            "sub": "¿Quieres una freidora de aire portátil que use recipientes de vidrio y no ocupe espacio?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Ninja Crispi FN103",
+            "detalle": "freidora de aire portátil 5 en 1",
+            "voz": "Conoce la freidora de aire portátil Ninja Crispi con sistema de mil quinientos watts, ideal para departamentos y espacios pequeños.",
+            "sub": "Conoce la freidora de aire portátil Ninja Crispi con sistema de 1500 W, ideal para departamentos y espacios pequeños."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "1500 W de potencia",
+                    "sistema compacto con cabezal que se acopla al vidrio"
+                ],
+                [
+                    "",
+                    "5 funciones en 1",
+                    "incluye Max Crisp y temperatura de hasta 230 °C"
+                ],
+                [
+                    "",
+                    "3 tamaños de vidrio",
+                    "recipientes de 1.4 L, 2.4 L y 3.8 L sin PFAS"
+                ]
+            ],
+            "voz": "Tiene mil quinientos watts de potencia, cinco funciones diferentes y tres recipientes de vidrio de uno punto cuatro, dos punto cuatro y tres punto ocho litros.",
+            "sub": "Tiene 1500 W de potencia, 5 funciones diferentes y 3 recipientes de vidrio de 1.4 L, 2.4 L y 3.8 L."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Oficina",
+                "Casa rodante",
+                "Departamento"
+            ],
+            "voz": "Te conviene porque puedes cocinar, servir y guardar en el mismo traste de vidrio sin usar plástico ni complicarte.",
+            "sub": "Te conviene porque puedes cocinar, servir y guardar en el mismo traste de vidrio sin usar plástico ni complicarte."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba cinco mil novecientos noventa y nueve pesos. Hoy está en dos mil sesenta y siete pesos. Te ahorras tres mil novecientos treinta y dos.",
+            "sub": "Antes $5,999. Hoy $2,067. Te ahorras $3,932."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
