@@ -1,0 +1,78 @@
+{
+    "id": 18552,
+    "marca": "Invicta",
+    "modelo": "Pro Diver 30018",
+    "antes": 3578,
+    "precio": 765.46,
+    "color": "#3fb6ff",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41sUWvkJQjL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41P3nekgLML._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41QRTk+WvDL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas un reloj metálico clásico?",
+            "voz": "¿Buscas un reloj metálico resistente para todos los días?",
+            "sub": "¿Buscas un reloj metálico resistente para todos los días?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Pro Diver 30018",
+            "detalle": "Reloj de cuarzo acero 43 mm",
+            "voz": "Conoce este reloj de cuarzo para hombre con caja de acero inoxidable y esfera negra para uso diario.",
+            "sub": "Conoce este reloj de cuarzo para hombre con caja de acero inoxidable y esfera negra para uso diario."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Caja y correa",
+                    "Acero inoxidable con 43 mm de diámetro"
+                ],
+                [
+                    "",
+                    "Resistencia al agua",
+                    "Hasta 100 metros para natación y esnórquel"
+                ],
+                [
+                    "",
+                    "Movimiento",
+                    "Cuarzo japonés y manecillas luminosas"
+                ]
+            ],
+            "voz": "Tiene caja de acero inoxidable de cuarenta y tres milímetros. Ofrece resistencia al agua hasta cien metros. Cuenta con movimiento de cuarzo japonés.",
+            "sub": "Tiene caja de acero inoxidable de 43 mm. Ofrece resistencia al agua hasta 100 m. Cuenta con movimiento de cuarzo japonés."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Diario",
+                "Natación",
+                "Esnórquel"
+            ],
+            "voz": "Cómpralo hoy en UltraOfertas para disfrutar un diseño clásico con manecillas luminosas y gran resistencia.",
+            "sub": "Cómpralo hoy en UltraOfertas para disfrutar un diseño clásico con manecillas luminosas y gran resistencia."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba tres mil quinientos setenta y ocho pesos. Hoy está en setecientos sesenta y cinco pesos. Te ahorras dos mil ochocientos trece.",
+            "sub": "Antes $3,578. Hoy $765. Te ahorras $2,813."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
