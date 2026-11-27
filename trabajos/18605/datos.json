@@ -1,0 +1,78 @@
+{
+    "id": 18605,
+    "marca": "Shark",
+    "modelo": "Vertex IZ492HLAA",
+    "antes": 9999,
+    "precio": 4698,
+    "color": "#ff8a1f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41SbhnFYKkL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51HCaGHCpuL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51UrL7tlGlL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Cansado del pelo de mascotas en casa?",
+            "voz": "¿Cansado del pelo de mascotas en casa? Conoce esta aspiradora inalámbrica ultraligera.",
+            "sub": "¿Cansado del pelo de mascotas en casa? Conoce esta aspiradora inalámbrica ultraligera."
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Vertex IZ492HLAA",
+            "detalle": "60 min de batería y doble cepillo",
+            "voz": "Te presento la aspiradora inalámbrica Shark Vertex con succión acelerada HyperVelocity para una gran limpieza.",
+            "sub": "Te presento la aspiradora inalámbrica Shark Vertex con succión acelerada HyperVelocity para una gran limpieza."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Succión HyperVelocity",
+                    "Rendimiento increíble"
+                ],
+                [
+                    "",
+                    "DuoClean PowerFins",
+                    "Sin enredo de pelo"
+                ],
+                [
+                    "",
+                    "Varilla flexible",
+                    "Llega bajo los muebles"
+                ]
+            ],
+            "voz": "Tiene succión acelerada HyperVelocity para un rendimiento increíble. Cuenta con sistema DuoClean y cepillo autolimpiante sin enredos de pelo. Su varilla flexible llega bajo los muebles.",
+            "sub": "Tiene succión acelerada HyperVelocity para un rendimiento increíble. Cuenta con sistema DuoClean y cepillo autolimpiante sin enredos de pelo. Su varilla flexible llega bajo los muebles."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Alfombras",
+                "Pisos duros",
+                "Mascotas"
+            ],
+            "voz": "Ideal para limpiar alfombras y pisos duros sin enredos de pelo, con hasta sesenta minutos de autonomía.",
+            "sub": "Ideal para limpiar alfombras y pisos duros sin enredos de pelo, con hasta 60 minutos de autonomía."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba nueve mil novecientos noventa y nueve pesos. Hoy está en cuatro mil seiscientos noventa y ocho pesos. Te ahorras cinco mil trescientos uno.",
+            "sub": "Antes $9,999. Hoy $4,698. Te ahorras $5,301."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
