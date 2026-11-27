@@ -1,0 +1,78 @@
+{
+    "id": 18814,
+    "marca": "TCL",
+    "modelo": "Pantalla 75 pulgadas QLED",
+    "antes": 16999,
+    "precio": 9999,
+    "color": "#22e584",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/51a32MSDhEL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51yTY7kjSAL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51e-3IUsNHL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas una pantalla gigante?",
+            "voz": "¿Quieres llevar el cine a tu casa con una enorme pantalla?",
+            "sub": "¿Quieres llevar el cine a tu casa con una enorme pantalla?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Pantalla 75 pulgadas QLED",
+            "detalle": "QLED 4K UHD con Google TV",
+            "voz": "Esta pantalla TCL de setenta y cinco pulgadas con QLED y resolución cuatro K es ideal para tu sala.",
+            "sub": "Esta pantalla TCL de 75 pulgadas con QLED y resolución 4K es ideal para tu sala."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "QLED cuatro K",
+                    "Colores vivos y gran contraste"
+                ],
+                [
+                    "",
+                    "Dolby Vision",
+                    "Brillo y profundidad realista"
+                ],
+                [
+                    "",
+                    "Google TV",
+                    "Control por voz manos libres"
+                ]
+            ],
+            "voz": "Disfruta colores vivos con QLED cuatro K, mejora el contraste con Dolby Vision y controla todo con Google TV.",
+            "sub": "Disfruta colores vivos con QLED 4K, mejora el contraste con Dolby Vision y controla todo con Google TV."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Sala",
+                "Películas",
+                "Videojuegos"
+            ],
+            "voz": "Cómprala para disfrutar películas, series y videojuegos con la mejor calidad en un gran tamaño.",
+            "sub": "Cómprala para disfrutar películas, series y videojuegos con la mejor calidad en un gran tamaño."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba dieciséis mil novecientos noventa y nueve pesos. Hoy está en nueve mil novecientos noventa y nueve pesos. Te ahorras siete mil.",
+            "sub": "Antes $16,999. Hoy $9,999. Te ahorras $7,000."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
