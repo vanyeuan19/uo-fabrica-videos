@@ -1,0 +1,74 @@
+{
+    "plantilla": "top4",
+    "color": "#ffe600",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precios al momento de publicar; pueden cambiar.",
+    "tts": "edge",
+    "voz_edge": "es-MX-JorgeNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "titulo": "TOP 4",
+            "detalle": "Lo mejor del Black Friday",
+            "voz": "Las cuatro mejores ofertas de este Black Friday. Quédate hasta la número uno.",
+            "sub": "Las 4 mejores ofertas del Black Friday. Quédate hasta la número 1"
+        },
+        {
+            "tipo": "item",
+            "n": 4,
+            "img": "img_0.jpg",
+            "nombre": "Razer BlackShark V2 X Audífonos Gamer",
+            "antes": 1299,
+            "precio": 619,
+            "pct": 52,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-JCWH",
+            "voz": "Número 4: Razer BlackShark V2 X Audífonos Gamer, de 1,299 a 619 pesos.",
+            "sub": "Número 4: Razer BlackShark V2 X Audífonos Gamer, de $1,299 a $619"
+        },
+        {
+            "tipo": "item",
+            "n": 3,
+            "img": "img_1.jpg",
+            "nombre": "GUESS CHARLOTTE Reloj Dama GW0767L6 Plata",
+            "antes": 3499,
+            "precio": 1519,
+            "pct": 57,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-JDBT",
+            "voz": "Número 3: GUESS CHARLOTTE Reloj Dama GW0767L6 Plata, de 3,499 a 1,519 pesos.",
+            "sub": "Número 3: GUESS CHARLOTTE Reloj Dama GW0767L6 Plata, de $3,499 a $1,519"
+        },
+        {
+            "tipo": "item",
+            "n": 2,
+            "img": "img_2.jpg",
+            "nombre": "Nikon D7500 Kit Cámara DSLR DX",
+            "antes": 36899,
+            "precio": 15669,
+            "pct": 58,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-JAH4",
+            "voz": "Número 2: Nikon D7500 Kit Cámara DSLR DX, de 36,899 a 15,669 pesos.",
+            "sub": "Número 2: Nikon D7500 Kit Cámara DSLR DX, de $36,899 a $15,669"
+        },
+        {
+            "tipo": "item",
+            "n": 1,
+            "img": "img_3.jpg",
+            "nombre": "Reloj Armani Exchange Hampton AX2104 para",
+            "antes": 4489,
+            "precio": 1796.8,
+            "pct": 60,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-JJ5G",
+            "voz": "Número 1: Reloj Armani Exchange Hampton AX2104 para, de 4,489 a 1,797 pesos.",
+            "sub": "Número 1: Reloj Armani Exchange Hampton AX2104 para, de $4,489 a $1,797"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Cuál te llevas? 1, 2, 3 o 4",
+            "voz": "Los enlaces están en ultraofertas punto eme equis. ¿Cuál te llevas? Comenta su número.",
+            "sub": "Los enlaces están en ultraofertas.mx. ¿Cuál te llevas? Comenta su número"
+        }
+    ]
+}
