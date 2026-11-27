@@ -1,0 +1,75 @@
+{
+    "plantilla": "top4",
+    "color": "#ff7a00",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precios y promociones al momento de publicar; pueden cambiar.",
+    "tts": "edge",
+    "voz_edge": "es-MX-DaliaNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "kicker": "BLACK FRIDAY",
+            "titulo": "TU TARJETA",
+            "detalle": "te ahorra todavía más",
+            "voz": "Este Black Friday, tu tarjeta te puede ahorrar todavía más. Mira cuánto te queda cada oferta pagando con el banco correcto.",
+            "sub": "Este Black Friday tu tarjeta te ahorra todavía más. Mira cuánto te queda cada oferta"
+        },
+        {
+            "tipo": "item",
+            "n": 1,
+            "img": "img_0.jpg",
+            "nombre": "LG Pantalla 55 Pulgadas OLED EVO",
+            "antes": 16990,
+            "precio": 15291,
+            "pct": 10,
+            "tienda": "Amazon + Banorte",
+            "codigo": "Bonificación",
+            "voz": "LG Pantalla 55 Pulgadas OLED EVO ya está en oferta en 16,990 pesos. Pagando con Banorte te bonifican 1,699 pesos, así que te sale en 15,291.",
+            "sub": "LG Pantalla 55 Pulgadas OLED EVO: $16,990 → $15,291 con Banorte"
+        },
+        {
+            "tipo": "item",
+            "n": 2,
+            "img": "img_1.jpg",
+            "nombre": "Laptop Gamer Lenovo LOQ Ryzen 5",
+            "antes": 16998,
+            "precio": 15298,
+            "pct": 10,
+            "tienda": "Amazon + Banorte",
+            "codigo": "Bonificación",
+            "voz": "Laptop Gamer Lenovo LOQ Ryzen 5 ya está en oferta en 16,998 pesos. Pagando con Banorte te bonifican 1,700 pesos, así que te sale en 15,298.",
+            "sub": "Laptop Gamer Lenovo LOQ Ryzen 5: $16,998 → $15,298 con Banorte"
+        },
+        {
+            "tipo": "item",
+            "n": 3,
+            "img": "img_2.jpg",
+            "nombre": "Motorola Edge 70 Pro 512GB Vino",
+            "antes": 11999,
+            "precio": 10799,
+            "pct": 10,
+            "tienda": "Amazon + Banorte",
+            "codigo": "Bonificación",
+            "voz": "Motorola Edge 70 Pro 512GB Vino ya está en oferta en 11,999 pesos. Pagando con Banorte te bonifican 1,200 pesos, así que te sale en 10,799.",
+            "sub": "Motorola Edge 70 Pro 512GB Vino: $11,999 → $10,799 con Banorte"
+        },
+        {
+            "tipo": "item",
+            "n": 4,
+            "img": "img_3.jpg",
+            "nombre": "Sony WH-1000XM6 Auriculares Inalámbricos Azul",
+            "antes": 4999,
+            "precio": 4249,
+            "pct": 15,
+            "tienda": "Amazon + Falabella Soriana",
+            "codigo": "Bonificación",
+            "voz": "Sony WH-1000XM6 Auriculares Inalámbricos Azul ya está en oferta en 4,999 pesos. Pagando con Falabella Soriana te bonifican 750 pesos, así que te sale en 4,249.",
+            "sub": "Sony WH-1000XM6 Auriculares Inalámbricos Azul: $4,999 → $4,249 con Falabella Soriana"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Con qué banco pagas?",
+            "voz": "Haz la cuenta con tu tarjeta en la calculadora bancaria de ultraofertas punto eme equis. Abre cualquier oferta y te dice cuánto pagas. ¿Con qué banco pagas? Coméntalo.",
+            "sub": "Calcula con tu tarjeta en ultraofertas.mx. ¿Con qué banco pagas?"
+        }
+    ]
+}
