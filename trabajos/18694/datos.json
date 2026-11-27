@@ -1,0 +1,78 @@
+{
+    "id": 18694,
+    "marca": "Amazon",
+    "modelo": "Echo Show 11 Grafito",
+    "antes": 5199,
+    "precio": 3099,
+    "color": "#22e584",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/31GTMdScbOL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41ZuFwAX6rL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41qZNvKjQ2L._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas actualizar tu espacio?",
+            "voz": "¿Buscas actualizar tu espacio con una gran pantalla inteligente?",
+            "sub": "¿Buscas actualizar tu espacio con una gran pantalla inteligente?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Echo Show 11 Grafito",
+            "detalle": "Pantalla inteligente con audio espacial",
+            "voz": "Conoce el nuevo Amazon Echo Show once en color grafito, ideal para tu hogar conectado.",
+            "sub": "Conoce el nuevo Amazon Echo Show 11 en color grafito, ideal para tu hogar conectado."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Pantalla de 11 pulgadas",
+                    "Pantalla táctil Full HD con colores intensos"
+                ],
+                [
+                    "",
+                    "Audio espacial",
+                    "Sonido que llena toda la habitación"
+                ],
+                [
+                    "",
+                    "Cámara centrada",
+                    "Con encuadre automático y zoom de tres punto tres equis"
+                ]
+            ],
+            "voz": "Disfruta pantalla táctil de once pulgadas Full HD. Audio espacial que llena la habitación. Y cámara con zoom de tres punto tres equis.",
+            "sub": "Disfruta pantalla táctil de 11 pulgadas Full HD. Audio espacial que llena la habitación. Y cámara con zoom de 3.3x."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Cocina",
+                "Recámara",
+                "Sala"
+            ],
+            "voz": "Es ideal para ver series, hacer videollamadas y controlar todos tus dispositivos inteligentes fácilmente sin necesidad de otro aparato.",
+            "sub": "Es ideal para ver series, hacer videollamadas y controlar todos tus dispositivos inteligentes fácilmente sin necesidad de otro aparato."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba cinco mil ciento noventa y nueve pesos. Hoy está en tres mil noventa y nueve pesos. Te ahorras dos mil cien.",
+            "sub": "Antes $5,199. Hoy $3,099. Te ahorras $2,100."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
