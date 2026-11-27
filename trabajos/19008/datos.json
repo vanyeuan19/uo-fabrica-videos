@@ -1,0 +1,78 @@
+{
+    "id": 19008,
+    "marca": "TCL",
+    "modelo": "TCL 50Q5K Smart TV",
+    "antes": 7699,
+    "precio": 5013,
+    "color": "#3fb6ff",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/51DCAGWeJxL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51TFpN23H-L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51MYR1I5ZTL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas tele nueva para tu sala?",
+            "voz": "¿Buscas tele nueva para tu sala este año dos mil veinticinco?",
+            "sub": "¿Buscas tele nueva para tu sala este año 2025?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "TCL 50Q5K Smart TV",
+            "detalle": "50 pulgadas 4K QLED Google TV 2025",
+            "voz": "Conoce la Smart TV TCL de cincuenta pulgadas con calidad QLED, ideal para familias y gamers casuales en casa.",
+            "sub": "Conoce la Smart TV TCL de 50 pulgadas con calidad QLED, ideal para familias y gamers casuales en casa."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Imagen QLED",
+                    "Colores vivos y brillo controlado"
+                ],
+                [
+                    "",
+                    "Sonido Envolvente",
+                    "Audio atmosférico inmersivo"
+                ],
+                [
+                    "",
+                    "Control por Voz",
+                    "Compatible con Alexa y Google Home"
+                ]
+            ],
+            "voz": "Disfruta imagen QLED con colores vivos, sonido atmosférico envolvente y control por voz compatible con tus dispositivos inteligentes favoritos.",
+            "sub": "Disfruta imagen QLED con colores vivos, sonido atmosférico envolvente y control por voz compatible con tus dispositivos inteligentes favoritos."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Sala",
+                "Streaming",
+                "Gaming"
+            ],
+            "voz": "Cómprala ahora en UltraOfertas para renovar tu entretenimiento con tecnología moderna y gran tamaño.",
+            "sub": "Cómprala ahora en UltraOfertas para renovar tu entretenimiento con tecnología moderna y gran tamaño."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba siete mil seiscientos noventa y nueve pesos. Hoy está en cinco mil trece pesos. Te ahorras dos mil seiscientos ochenta y seis.",
+            "sub": "Antes $7,699. Hoy $5,013. Te ahorras $2,686."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
