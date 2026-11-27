@@ -1,0 +1,78 @@
+{
+    "id": 18918,
+    "marca": "Sony",
+    "modelo": "Sony WH-1000XM6",
+    "antes": 12079,
+    "precio": 4999,
+    "color": "#22e584",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/31M2sA2hakL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51vJ7AzwZYL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51o6GFPuSDL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas silencio total y sonido puro?",
+            "voz": "¿Buscas silencio total y sonido puro en tus audífonos?",
+            "sub": "¿Buscas silencio total y sonido puro en tus audífonos?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Sony WH-1000XM6",
+            "detalle": "Auriculares inalámbricos con cancelación de ruido",
+            "voz": "Conoce los Sony WH-1000XM6, auriculares inalámbricos ideales para trabajar, viajar y disfrutar música sin distracciones.",
+            "sub": "Conoce los Sony WH-1000XM6, auriculares inalámbricos ideales para trabajar, viajar y disfrutar música sin distracciones."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Cancelación de ruido",
+                    "Sistema avanzado y adaptable en tiempo real"
+                ],
+                [
+                    "",
+                    "Sonido de estudio",
+                    "Creado en colaboración con profesionales"
+                ],
+                [
+                    "",
+                    "Llamadas ultra nítidas",
+                    "Aísla tu voz del ruido de fondo"
+                ]
+            ],
+            "voz": "Disfruta cancelación de ruido adaptativa, sonido de estudio creado con profesionales y llamadas ultra nítidas que aíslan tu voz.",
+            "sub": "Disfruta cancelación de ruido adaptativa, sonido de estudio creado con profesionales y llamadas ultra nítidas que aíslan tu voz."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Home office",
+                "Viajes",
+                "Música"
+            ],
+            "voz": "Cómpralos en UltraOfertas punto mx para tener máxima comodidad con cuero vegano y hasta treinta horas de batería.",
+            "sub": "Cómpralos en UltraOfertas.mx para tener máxima comodidad con cuero vegano y hasta 30 horas de batería."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba doce mil setenta y nueve pesos. Hoy está en cuatro mil novecientos noventa y nueve pesos. Te ahorras siete mil ochenta.",
+            "sub": "Antes $12,079. Hoy $4,999. Te ahorras $7,080."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
