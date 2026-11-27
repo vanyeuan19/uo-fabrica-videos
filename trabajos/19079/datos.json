@@ -1,0 +1,78 @@
+{
+    "id": 19079,
+    "marca": "Dell",
+    "modelo": "Laptop Dell 15.6 FHD Touch",
+    "antes": 15999,
+    "precio": 9209,
+    "color": "#ff3d7f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/310UH8SQC4L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31iJxMbu5aL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31uUdgDYTIL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas laptop rápida y táctil?",
+            "voz": "¿Buscas laptop rápida y con pantalla táctil para trabajar hoy mismo?",
+            "sub": "¿Buscas laptop rápida y con pantalla táctil para trabajar hoy mismo?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Laptop Dell 15.6 FHD Touch",
+            "detalle": "Procesador Intel i5 de 13a generación",
+            "voz": "Conoce esta laptop Dell de quince punto seis pulgadas ideal para estudiantes y profesionales de oficina.",
+            "sub": "Conoce esta laptop Dell de 15.6 pulgadas ideal para estudiantes y profesionales de oficina."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Pantalla 15.6 in FHD",
+                    "Panel IPS táctil y antirreflejo"
+                ],
+                [
+                    "",
+                    "Intel i5 10 núcleos",
+                    "Velocidad de hasta 4.6 GHz"
+                ],
+                [
+                    "",
+                    "8GB RAM y 512GB SSD",
+                    "Almacenamiento ultrarrápido"
+                ]
+            ],
+            "voz": "Pantalla táctil de quince punto seis pulgadas. Potente procesador Intel i5 de diez núcleos y cero punto cinco terabytes de almacenamiento rápido.",
+            "sub": "Pantalla táctil de 15.6 pulgadas. Potente procesador Intel i5 de 10 núcleos y 512GB de almacenamiento rápido."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Trabajo",
+                "Estudio",
+                "Oficina"
+            ],
+            "voz": "Te conviene porque ofrece rendimiento fluido y Windows 11 para todas tus tareas diarias.",
+            "sub": "Te conviene porque ofrece rendimiento fluido y Windows 11 para todas tus tareas diarias."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba quince mil novecientos noventa y nueve pesos. Hoy está en nueve mil doscientos nueve pesos. Te ahorras seis mil setecientos noventa.",
+            "sub": "Antes $15,999. Hoy $9,209. Te ahorras $6,790."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
