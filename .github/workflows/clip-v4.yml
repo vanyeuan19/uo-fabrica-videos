@@ -35,9 +35,13 @@ jobs:
       - name: Armar el clip
         run: python v4/render2.py "${{ github.event.inputs.trabajo }}" || python v4/render.py "${{ github.event.inputs.trabajo }}"
       - uses: actions/upload-artifact@v4
+        # 27 nov 2026: la cuota de artefactos se lleno (82 guardados a 90 dias) y este paso fallaba, asi que
+        # no se guardaba el MP4 y el sitio descartaba todos los clips. La copia es opcional: 1 dia y sin frenar.
+        continue-on-error: true
         with:
           name: clip-${{ github.event.inputs.trabajo }}
           path: salida/*.mp4
+          retention-days: 1
       - name: Guardar el MP4 en el repositorio
         run: |
           git config user.name "fabrica-uo"
