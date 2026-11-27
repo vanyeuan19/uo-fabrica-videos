@@ -1,0 +1,78 @@
+{
+    "id": 18993,
+    "marca": "UltraOfertas.mx",
+    "modelo": "Lenovo IdeaPad Slim 3",
+    "antes": 29499,
+    "precio": 16998,
+    "color": "#ff8a1f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41qZUXb1Y8L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41g9FTK7lhL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41HihlROvQL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas laptop rápida y táctil?",
+            "voz": "¿Buscas una laptop rápida y táctil para trabajar hoy mismo?",
+            "sub": "¿Buscas una laptop rápida y táctil para trabajar hoy mismo?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Lenovo IdeaPad Slim 3",
+            "detalle": "Intel Core Ultra 5 y veinticuatro GB de RAM",
+            "voz": "Conoce la Lenovo IdeaPad Slim 3 con pantalla táctil de quince punto tres pulgadas ideal para estudiar y crear contenido",
+            "sub": "Conoce la Lenovo IdeaPad Slim 3 con pantalla táctil de 15.3 pulgadas ideal para estudiar y crear contenido"
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Procesador",
+                    "Intel Core Ultra 5"
+                ],
+                [
+                    "",
+                    "Memoria",
+                    "24 GB de RAM"
+                ],
+                [
+                    "",
+                    "Almacenamiento",
+                    "512 GB SSD"
+                ]
+            ],
+            "voz": "Tiene procesador Intel Core Ultra cinco, veinticuatro gigabytes de memoria RAM y quinientos doce gigabytes de almacenamiento sólido para máxima velocidad.",
+            "sub": "Tiene procesador Intel Core Ultra 5, 24 GB de memoria RAM y 512 GB de almacenamiento sólido para máxima velocidad."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Trabajo",
+                "Estudio",
+                "Creación"
+            ],
+            "voz": "Cómprala ahora en UltraOfertas punto eme equis y lleva tu productividad al siguiente nivel.",
+            "sub": "Cómprala ahora en UltraOfertas.mx y lleva tu productividad al siguiente nivel."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba veintinueve mil cuatrocientos noventa y nueve pesos. Hoy está en dieciséis mil novecientos noventa y ocho pesos. Te ahorras doce mil quinientos uno.",
+            "sub": "Antes $29,499. Hoy $16,998. Te ahorras $12,501."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
