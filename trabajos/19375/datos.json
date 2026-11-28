@@ -1,0 +1,78 @@
+{
+    "id": 19375,
+    "marca": "Sony",
+    "modelo": "Sony Alpha ZV-E10 II",
+    "antes": 39999,
+    "precio": 21409,
+    "color": "#ff3d7f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/31uCJ3mV8mL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/413Kj+3gtdL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41WoFUGzZSL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Quieres mejorar tus videos ya?",
+            "voz": "¿Buscas dar el salto de tu celular a una cámara profesional?",
+            "sub": "¿Buscas dar el salto de tu celular a una cámara profesional?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Sony Alpha ZV-E10 II",
+            "detalle": "Cámara de vlogging APS-C 4K",
+            "voz": "Conoce la Sony Alpha ZV-E10 II, una cámara de vlogging con sensor APS-C y lentes intercambiables ideal para creadores de contenido.",
+            "sub": "Conoce la Sony Alpha ZV-E10 II, una cámara de vlogging con sensor APS-C y lentes intercambiables ideal para creadores de contenido."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Sensor APS-C",
+                    "26.0 megapíxeles para gran nitidez"
+                ],
+                [
+                    "",
+                    "Video en 4K",
+                    "Hasta 60 cuadros por segundo fluidos"
+                ],
+                [
+                    "",
+                    "Enfoque preciso",
+                    "Seguimiento ocular en tiempo real"
+                ]
+            ],
+            "voz": "Tiene un sensor de veintiséis punto cero megapíxeles con video en cuatro K a sesenta cuadros por segundo y enfoque automático ocular en tiempo real.",
+            "sub": "Tiene un sensor de 26.0 megapíxeles con video en 4K a 60 cuadros por segundo y enfoque automático ocular en tiempo real."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Vlogging",
+                "YouTube",
+                "TikTok"
+            ],
+            "voz": "Cómprala en UltraOfertas punto m x para llevar tus videos al siguiente nivel con calidad profesional y sin complicaciones.",
+            "sub": "Cómprala en UltraOfertas.mx para llevar tus videos al siguiente nivel con calidad profesional y sin complicaciones."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba treinta y nueve mil novecientos noventa y nueve pesos. Hoy está en veintiún mil cuatrocientos nueve pesos. Te ahorras dieciocho mil quinientos noventa.",
+            "sub": "Antes $39,999. Hoy $21,409. Te ahorras $18,590."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
