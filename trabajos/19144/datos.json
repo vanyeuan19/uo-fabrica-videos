@@ -1,0 +1,78 @@
+{
+    "id": 19144,
+    "marca": "JBL",
+    "modelo": "JBL RallyBar",
+    "antes": 19999,
+    "precio": 9986.5,
+    "color": "#3fb6ff",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/31lox1At6TL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/11Aok4KzPBL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/21Ho45LUH3L._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Audio potente para tu vehículo?",
+            "voz": "¿Quieres el mejor sonido para tus trayectos al aire libre?",
+            "sub": "¿Quieres el mejor sonido para tus trayectos al aire libre?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "JBL RallyBar",
+            "detalle": "Barra de sonido Bluetooth de 21 pulgadas",
+            "voz": "Conoce la barra de sonido JBL RallyBar de veintiuna pulgadas, perfecta para conductores al aire libre.",
+            "sub": "Conoce la barra de sonido JBL RallyBar de 21 pulgadas, perfecta para conductores al aire libre."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Potencia",
+                    "150W RMS con amplificador"
+                ],
+                [
+                    "",
+                    "Resistencia",
+                    "Protección IP66 contra agua y polvo"
+                ],
+                [
+                    "",
+                    "Iluminación",
+                    "Luces LED dinámicas únicas"
+                ]
+            ],
+            "voz": "Tiene ciento cincuenta watts de potencia, certificación contra agua y polvo, y luces LED dinámicas.",
+            "sub": "Tiene 150W de potencia, certificación contra agua y polvo, y luces LED dinámicas."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Vehículos",
+                "Aire libre",
+                "Bluetooth"
+            ],
+            "voz": "Cómprala en UltraOfertas punto mx para llevar música potente y resistente a todos tus viajes.",
+            "sub": "Cómprala en UltraOfertas.mx para llevar música potente y resistente a todos tus viajes."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba diecinueve mil novecientos noventa y nueve pesos. Hoy está en nueve mil novecientos ochenta y siete pesos. Te ahorras diez mil trece.",
+            "sub": "Antes $19,999. Hoy $9,987. Te ahorras $10,013."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
