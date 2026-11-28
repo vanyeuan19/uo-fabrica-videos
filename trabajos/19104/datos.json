@@ -1,0 +1,78 @@
+{
+    "id": 19104,
+    "marca": "ASUS",
+    "modelo": "ASUS Vivobook 14",
+    "antes": 16999,
+    "precio": 7999,
+    "color": "#3fb6ff",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/414ZH2ipkAL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/410f5WXYZvL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/21TLQOIbRZL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas laptop ligera y resistente?",
+            "voz": "¿Buscas una laptop ligera y resistente para tus tareas diarias?",
+            "sub": "¿Buscas una laptop ligera y resistente para tus tareas diarias?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "ASUS Vivobook 14",
+            "detalle": "Intel Core 3 con 8 GB de RAM y 512 GB SSD",
+            "voz": "Conoce la asus vivobook catorce, ideal para estudiantes y profesionales que buscan movilidad constante.",
+            "sub": "Conoce la ASUS Vivobook 14, ideal para estudiantes y profesionales que buscan movilidad constante."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Procesador Intel Core 3",
+                    "Cinco núcleos hasta 4.3 GHz con NPU"
+                ],
+                [
+                    "",
+                    "Pantalla de 14 pulgadas",
+                    "Full HD antirreflejante de nivel IPS"
+                ],
+                [
+                    "",
+                    "Resistencia de Grado Militar",
+                    "Estándar US MIL-STD 810H contra golpes"
+                ]
+            ],
+            "voz": "Tiene procesador intel core tres de cinco núcleos, pantalla de catorce pulgadas full hd antirreflejante y resistencia de grado militar.",
+            "sub": "Tiene procesador Intel Core 3 de 5 núcleos, pantalla de 14 pulgadas Full HD antirreflejante y resistencia de grado militar."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Estudio",
+                "Oficina",
+                "Viajes"
+            ],
+            "voz": "Es perfecta para ti porque combina diseño ultradelgado, lector de huellas y gran desempeño diario.",
+            "sub": "Es perfecta para ti porque combina diseño ultradelgado, lector de huellas y gran desempeño diario."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba dieciséis mil novecientos noventa y nueve pesos. Hoy está en siete mil novecientos noventa y nueve pesos. Te ahorras nueve mil.",
+            "sub": "Antes $16,999. Hoy $7,999. Te ahorras $9,000."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
