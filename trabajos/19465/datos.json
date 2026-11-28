@@ -1,0 +1,78 @@
+{
+    "id": 19465,
+    "marca": "Hisense",
+    "modelo": "Mini-LED 65 U6S",
+    "antes": 17999,
+    "precio": 10990,
+    "color": "#ff8a1f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41qjGMJ-8+L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51KgHFn5jcL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51snAwx7sfL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas tele nueva para tu sala?",
+            "voz": "Quieres renovar tu sala con una pantalla gigante y la mejor tecnología.",
+            "sub": "¿Quieres renovar tu sala con una pantalla gigante y la mejor tecnología?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Mini-LED 65 U6S",
+            "detalle": "Pantalla inteligente 4K de 65 pulgadas",
+            "voz": "Conoce la Hisense Mini-LED sesenta y cinco U6S cuatro K, perfecta para tus películas y videojuegos favoritos.",
+            "sub": "Conoce la Hisense Mini-LED 65 U6S 4K, perfecta para tus películas y videojuegos favoritos."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Hi-QLED MiniLED",
+                    "Brillo intenso y contraste más preciso"
+                ],
+                [
+                    "",
+                    "144Hz nativos",
+                    "Movimiento fluido sin interrupciones"
+                ],
+                [
+                    "",
+                    "Subwoofer integrado",
+                    "Bajos profundos que potencian cada escena"
+                ]
+            ],
+            "voz": "Disfruta su tecnología Hi-QLED MiniLED de gran brillo, sus ciento cuarenta y cuatro Hertz nativos para gaming fluido y su subwoofer con bajos potentes.",
+            "sub": "Disfruta su tecnología Hi-QLED MiniLED de gran brillo, sus 144Hz nativos para gaming fluido y su subwoofer con bajos potentes."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Sala",
+                "Cine en casa",
+                "Gaming"
+            ],
+            "voz": "Es ideal para quienes buscan una experiencia inmersiva, calidad IMAX Enhanced y máxima fluidez en videojuegos desde casa.",
+            "sub": "Es ideal para quienes buscan una experiencia inmersiva, calidad IMAX Enhanced y máxima fluidez en videojuegos desde casa."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba diecisiete mil novecientos noventa y nueve pesos. Hoy está en diez mil novecientos noventa pesos. Te ahorras siete mil nueve.",
+            "sub": "Antes $17,999. Hoy $10,990. Te ahorras $7,009."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
