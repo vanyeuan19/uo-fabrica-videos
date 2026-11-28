@@ -1,0 +1,75 @@
+{
+    "plantilla": "top4",
+    "color": "#ff7a00",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precios y promociones al momento de publicar; pueden cambiar.",
+    "tts": "edge",
+    "voz_edge": "es-MX-JorgeNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "kicker": "BLACK FRIDAY",
+            "titulo": "TU TARJETA",
+            "detalle": "te ahorra todavía más",
+            "voz": "Este Black Friday, tu tarjeta te puede ahorrar todavía más. Mira cuánto te queda cada oferta pagando con el banco correcto.",
+            "sub": "Este Black Friday tu tarjeta te ahorra todavía más. Mira cuánto te queda cada oferta"
+        },
+        {
+            "tipo": "item",
+            "n": 1,
+            "img": "img_0.jpg",
+            "nombre": "Sony Alpha 7C II ILCE-7CM2 Cámara",
+            "antes": 34198,
+            "precio": 31198,
+            "pct": 9,
+            "tienda": "Amazon + Banorte",
+            "codigo": "Bonificación",
+            "voz": "Sony Alpha 7C II ILCE-7CM2 Cámara ya está en oferta en 34,198 pesos. Pagando con Banorte te bonifican 3,000 pesos, así que te sale en 31,198.",
+            "sub": "Sony Alpha 7C II ILCE-7CM2 Cámara: $34,198 → $31,198 con Banorte"
+        },
+        {
+            "tipo": "item",
+            "n": 2,
+            "img": "img_1.jpg",
+            "nombre": "Hisense Pantalla 100\" Hi-QLED 4K Fire",
+            "antes": 23998,
+            "precio": 21598,
+            "pct": 10,
+            "tienda": "Amazon + Banorte",
+            "codigo": "Bonificación",
+            "voz": "Hisense Pantalla 100\" Hi-QLED 4K Fire ya está en oferta en 23,998 pesos. Pagando con Banorte te bonifican 2,400 pesos, así que te sale en 21,598.",
+            "sub": "Hisense Pantalla 100\" Hi-QLED 4K Fire: $23,998 → $21,598 con Banorte"
+        },
+        {
+            "tipo": "item",
+            "n": 3,
+            "img": "img_2.jpg",
+            "nombre": "Acer Nitro V",
+            "antes": 22749,
+            "precio": 20474,
+            "pct": 10,
+            "tienda": "Amazon + Banorte",
+            "codigo": "Bonificación",
+            "voz": "Acer Nitro V ya está en oferta en 22,749 pesos. Pagando con Banorte te bonifican 2,275 pesos, así que te sale en 20,474.",
+            "sub": "Acer Nitro V: $22,749 → $20,474 con Banorte"
+        },
+        {
+            "tipo": "item",
+            "n": 4,
+            "img": "img_3.jpg",
+            "nombre": "DJI Mini 4 Pro Vuela Más",
+            "antes": 14999,
+            "precio": 13499,
+            "pct": 10,
+            "tienda": "Amazon + Banorte",
+            "codigo": "Bonificación",
+            "voz": "DJI Mini 4 Pro Vuela Más ya está en oferta en 14,999 pesos. Pagando con Banorte te bonifican 1,500 pesos, así que te sale en 13,499.",
+            "sub": "DJI Mini 4 Pro Vuela Más: $14,999 → $13,499 con Banorte"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Con qué banco pagas?",
+            "voz": "Haz la cuenta con tu tarjeta en la calculadora bancaria de ultraofertas punto eme equis. Abre cualquier oferta y te dice cuánto pagas. ¿Con qué banco pagas? Coméntalo.",
+            "sub": "Calcula con tu tarjeta en ultraofertas.mx. ¿Con qué banco pagas?"
+        }
+    ]
+}
