@@ -1,0 +1,78 @@
+{
+    "id": 19460,
+    "marca": "Hisense",
+    "modelo": "Pantalla 65 MiniLED 4K",
+    "antes": 14699,
+    "precio": 8395,
+    "color": "#3fb6ff",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41aiC729zDL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51yEEOohRAL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51vQC8pynnL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Quieres cine en casa con 65 pulgadas?",
+            "voz": "¿Quieres renovar tu sala con una pantalla gigante?",
+            "sub": "¿Quieres renovar tu sala con una pantalla de 65 pulgadas?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Pantalla 65 MiniLED 4K",
+            "detalle": "Con MiniLED y Dolby Vision",
+            "voz": "Conoce la Hisense de sesenta y cinco pulgadas con MiniLED y resolución cuatro K para tu sala.",
+            "sub": "Conoce la Hisense de 65 pulgadas con MiniLED y resolución 4K para tu sala."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Iluminación MiniLED",
+                    "Brillo intenso y contraste más preciso."
+                ],
+                [
+                    "",
+                    "Dolby Vision y Atmos",
+                    "Imagen y sonido con realismo asombroso."
+                ],
+                [
+                    "",
+                    "AI 4K Upscaler",
+                    "Reconstruye detalles y afina texturas."
+                ]
+            ],
+            "voz": "Disfruta iluminación MiniLED con contraste preciso. Siente Dolby Vision y Dolby Atmos en casa. Aprovecha el reescalado cuatro K para mejorar tus series.",
+            "sub": "Disfruta iluminación MiniLED con contraste preciso. Siente Dolby Vision y Dolby Atmos en casa. Aprovecha el reescalado 4K para mejorar tus series."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Sala",
+                "Películas",
+                "Juegos"
+            ],
+            "voz": "Cómprala en UltraOfertas para disfrutar colores vibrantes y protección ocular en tus contenidos favoritos.",
+            "sub": "Cómprala en UltraOfertas para disfrutar colores vibrantes y protección ocular en tus contenidos favoritos."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba catorce mil seiscientos noventa y nueve pesos. Hoy está en ocho mil trescientos noventa y cinco pesos. Te ahorras seis mil trescientos cuatro.",
+            "sub": "Antes $14,699. Hoy $8,395. Te ahorras $6,304."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
