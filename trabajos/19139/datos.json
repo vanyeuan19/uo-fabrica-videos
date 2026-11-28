@@ -1,0 +1,78 @@
+{
+    "id": 19139,
+    "marca": "ASUS",
+    "modelo": "ASUS TUF Gaming A15",
+    "antes": 29999,
+    "precio": 16899,
+    "color": "#ff3d7f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41FejlWu-fL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41dRKHE-sQL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/21+9Kge687L._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas laptop gamer en México?",
+            "voz": "¿Buscas laptop gamer con gran potencia y precio increíble?",
+            "sub": "¿Buscas laptop gamer con gran potencia y precio increíble?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "ASUS TUF Gaming A15",
+            "detalle": "Pantalla de 144Hz y Ryzen 7",
+            "voz": "Conoce la laptop ASUS TUF Gaming con procesador AMD Ryzen siete, ideal para gamers y creadores de contenido.",
+            "sub": "Conoce la laptop ASUS TUF Gaming con procesador AMD Ryzen 7, ideal para gamers y creadores de contenido."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Pantalla 144Hz",
+                    "Panel FHD de 15.6 pulgadas con Adaptive Sync"
+                ],
+                [
+                    "",
+                    "Procesamiento",
+                    "AMD Ryzen 7 y 16GB de RAM DDR5 expandible"
+                ],
+                [
+                    "",
+                    "Gráficos",
+                    "NVIDIA GeForce RTX 3050 de cuatro gigabytes"
+                ]
+            ],
+            "voz": "Disfruta pantalla fluida de ciento cuarenta y cuatro hertz, potente procesador AMD Ryzen siete con dieciséis gigabytes de RAM, y gráficos dedicados NVIDIA RTX tres mil cincuenta.",
+            "sub": "Disfruta pantalla fluida de 144Hz, potente procesador AMD Ryzen 7 con 16GB de RAM, y gráficos dedicados NVIDIA RTX 3050."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Gaming",
+                "Multitarea",
+                "Streaming"
+            ],
+            "voz": "Cómprala ahora en Amazon México y lleva tu rendimiento al siguiente nivel sin gastar de más.",
+            "sub": "Cómprala ahora en Amazon México y lleva tu rendimiento al siguiente nivel sin gastar de más."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba veintinueve mil novecientos noventa y nueve pesos. Hoy está en dieciséis mil ochocientos noventa y nueve pesos. Te ahorras trece mil cien.",
+            "sub": "Antes $29,999. Hoy $16,899. Te ahorras $13,100."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
