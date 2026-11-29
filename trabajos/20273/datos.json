@@ -1,0 +1,78 @@
+{
+    "id": 20273,
+    "marca": "Oster",
+    "modelo": "Oster Perfect Brew Máxima",
+    "antes": 15449,
+    "precio": 8192.1,
+    "color": "#ff8a1f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41GqnzXsieL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41J5YogIXIL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51B14qf0XpL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Café de nivel de cafetería en casa?",
+            "voz": "¿Quieres preparar café como profesional en tu propia casa?",
+            "sub": "¿Quieres preparar café como profesional en tu propia casa?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Oster Perfect Brew Máxima",
+            "detalle": "Cafetera espresso con doble bomba",
+            "voz": "Conoce esta cafetera espresso semi automática ideal para amantes del café de especialidad.",
+            "sub": "Conoce esta cafetera espresso semi automática ideal para amantes del café de especialidad."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Doble bomba",
+                    "Permite espresso y espumar al mismo tiempo"
+                ],
+                [
+                    "",
+                    "Molinillo cónico",
+                    "Treinta configuraciones con sistema anti estática"
+                ],
+                [
+                    "",
+                    "Portafiltro comercial",
+                    "De cincuenta y ocho milímetros y pantalla LED"
+                ]
+            ],
+            "voz": "Tiene doble bomba para espresso y leche simultáneos, molinillo cónico con treinta ajustes y portafiltro comercial con pantalla LED.",
+            "sub": "Tiene doble bomba para espresso y leche simultáneos, molinillo cónico con 30 ajustes y portafiltro comercial con pantalla LED."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Cocina",
+                "Café",
+                "Espresso"
+            ],
+            "voz": "Cómprala para elevar tu rutina matutina y disfrutar un sabor más intenso todos los días.",
+            "sub": "Cómprala para elevar tu rutina matutina y disfrutar un sabor más intenso todos los días."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba quince mil cuatrocientos cuarenta y nueve pesos. Hoy está en ocho mil ciento noventa y dos pesos. Te ahorras siete mil doscientos cincuenta y siete.",
+            "sub": "Antes $15,449. Hoy $8,192. Te ahorras $7,257."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
