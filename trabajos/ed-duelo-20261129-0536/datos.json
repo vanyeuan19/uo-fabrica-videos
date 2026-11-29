@@ -1,0 +1,54 @@
+{
+    "plantilla": "duelo",
+    "color": "#3fb6ff",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precios al momento de publicar; pueden cambiar.",
+    "tts": "edge",
+    "voz_edge": "es-MX-JorgeNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "titulo": "DUELO",
+            "detalle": "¿Cuál es mejor oferta?",
+            "voz": "Duelo de ofertas. ¿Cuál te llevas?",
+            "sub": "Duelo de ofertas. ¿Cuál te llevas?"
+        },
+        {
+            "tipo": "item",
+            "lado": 1,
+            "img": "img_0.jpg",
+            "nombre": "Armaf Odyssey Mandarin Sky EDP 100",
+            "antes": 1229.97,
+            "precio": 491.66,
+            "pct": 60,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-KMVA",
+            "voz": "Opción 1: Armaf Odyssey Mandarin Sky EDP 100, a 492 pesos, con 60 por ciento de descuento.",
+            "sub": "Opción 1: Armaf Odyssey Mandarin Sky EDP 100, a $492 (-60%)"
+        },
+        {
+            "tipo": "item",
+            "lado": 2,
+            "img": "img_1.jpg",
+            "nombre": "Sony WH-CH520 Audífonos Inalámbricos 50h Bat…",
+            "antes": 1249,
+            "precio": 616.69,
+            "pct": 51,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-KNAK",
+            "voz": "Opción 2: Sony WH-CH520 Audífonos Inalámbricos 50h Bat…, a 617 pesos, con 51 por ciento de descuento.",
+            "sub": "Opción 2: Sony WH-CH520 Audífonos Inalámbricos 50h Bat…, a $617 (-51%)"
+        },
+        {
+            "tipo": "voto",
+            "titulo": "¿1 o 2?",
+            "voz": "Vota en comentarios: uno o dos.",
+            "sub": "Vota en comentarios: 1 o 2"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "Comenta 1 o 2",
+            "voz": "Los enlaces están en ultraofertas punto eme equis.",
+            "sub": "Los enlaces están en ultraofertas.mx"
+        }
+    ]
+}
