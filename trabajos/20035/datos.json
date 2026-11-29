@@ -1,0 +1,78 @@
+{
+    "id": 20035,
+    "marca": "OPPO",
+    "modelo": "OPPO Watch S Negro",
+    "antes": 4499,
+    "precio": 2856.6,
+    "color": "#ff3d7f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41M2fcIm7zL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31ZxbLXnUML._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/412QnC5P2KL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Cansado de cargar tu reloj diario?",
+            "voz": "¿Cansado de cargar tu reloj todos los días?",
+            "sub": "¿Cansado de cargar tu reloj todos los días?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "OPPO Watch S Negro",
+            "detalle": "Smartwatch Premium 10 días batería",
+            "voz": "Conoce el OPPO Watch S, un smartwatch premium de diseño elegante en acero inoxidable con correa negra de fluoroelastómero.",
+            "sub": "Conoce el OPPO Watch S, un smartwatch premium de diseño elegante en acero inoxidable con correa negra de fluoroelastómero."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Pantalla",
+                    "3,000 nits de brillo visible al sol"
+                ],
+                [
+                    "",
+                    "Batería",
+                    "Hasta 10 días de uso continuo"
+                ],
+                [
+                    "",
+                    "Salud",
+                    "Monitoreo avanzado veinticuatro siete"
+                ]
+            ],
+            "voz": "Pantalla ultra brillante de tres mil nits para ver bajo el sol. Hasta diez días de batería para olvidarte del cargador. Monitoreo avanzado de salud veinticuatro siete.",
+            "sub": "Pantalla ultra brillante de 3,000 nits para ver bajo el sol. Hasta 10 días de batería para olvidarte del cargador. Monitoreo avanzado de salud 24\/7."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Entrenamientos",
+                "Natación",
+                "Uso diario"
+            ],
+            "voz": "Cómpralo ya en UltraOfertas punto mx si buscas más de cien modos deportivos, resistencia al agua y un diseño de acero inoxidable que resiste tu ritmo.",
+            "sub": "Cómpralo ya en UltraOfertas.mx si buscas más de 100 modos deportivos, resistencia al agua y un diseño de acero inoxidable que resiste tu ritmo."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba cuatro mil cuatrocientos noventa y nueve pesos. Hoy está en dos mil ochocientos cincuenta y siete pesos. Te ahorras mil seiscientos cuarenta y dos.",
+            "sub": "Antes $4,499. Hoy $2,857. Te ahorras $1,642."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
