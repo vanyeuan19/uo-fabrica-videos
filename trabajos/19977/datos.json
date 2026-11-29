@@ -1,0 +1,78 @@
+{
+    "id": 19977,
+    "marca": "Amazon México",
+    "modelo": "Kids Tablet 11 64GB",
+    "antes": 5999,
+    "precio": 3699,
+    "color": "#ff8a1f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/31EFlI-lp4L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51qrXbyNIrL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41a-SzzjFUL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas tableta para tus hijos?",
+            "voz": "¿Buscas la mejor tableta para tus hijos en edad escolar?",
+            "sub": "¿Buscas la mejor tableta para tus hijos en edad escolar?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Kids Tablet 11 64GB",
+            "detalle": "Pantalla de 11 pulgadas y 64 GB",
+            "voz": "Es la Amazon Kids Tablet once pulgadas color turquesa, perfecta para niños de seis a doce años.",
+            "sub": "Es la Amazon Kids Tablet 11 pulgadas color turquesa, perfecta para niños de 6 a 12 años."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Pantalla y batería",
+                    "Hasta trece horas de video y pantalla nítida."
+                ],
+                [
+                    "",
+                    "Control y espacio",
+                    "Sesenta y cuatro gigabytes y control parental."
+                ],
+                [
+                    "",
+                    "Protección",
+                    "Incluye funda rígida delgada con soporte."
+                ]
+            ],
+            "voz": "Tiene pantalla nítida, sesenta y cuatro gigabytes de espacio y hasta trece horas de batería.",
+            "sub": "Tiene pantalla nítida, 64 GB de espacio y hasta 13 horas de batería."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Escuela",
+                "Viajes",
+                "Hogar"
+            ],
+            "voz": "Cómprala ahora en Ultra Ofertas para asegurar entretenimiento seguro y aprendizaje divertido todos los días.",
+            "sub": "Cómprala ahora en Ultra Ofertas para asegurar entretenimiento seguro y aprendizaje divertido todos los días."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba cinco mil novecientos noventa y nueve pesos. Hoy está en tres mil seiscientos noventa y nueve pesos. Te ahorras dos mil trescientos.",
+            "sub": "Antes $5,999. Hoy $3,699. Te ahorras $2,300."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
