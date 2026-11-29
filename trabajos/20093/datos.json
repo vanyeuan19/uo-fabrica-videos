@@ -1,0 +1,78 @@
+{
+    "id": 20093,
+    "marca": "Garmin",
+    "modelo": "Instinct Crossover Solar",
+    "antes": 11184.81,
+    "precio": 5671.79,
+    "color": "#ff8a1f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41pPmE8yDwL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41JwxnJQPbL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41oJ+0FQdAL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Reloj clásico o inteligente?",
+            "voz": "¿Buscas un reloj resistente con lo mejor de dos mundos?",
+            "sub": "¿Buscas un reloj resistente con lo mejor de dos mundos?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Instinct Crossover Solar",
+            "detalle": "Reloj híbrido resistente con carga solar",
+            "voz": "Conoce este reloj híbrido con manecillas analógicas y pantalla digital inteligente, ideal para usuarios activos en entornos exigentes.",
+            "sub": "Conoce este reloj híbrido con manecillas analógicas y pantalla digital inteligente, ideal para usuarios activos en entornos exigentes."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Carga solar",
+                    "Extiende la autonomía con luz solar"
+                ],
+                [
+                    "",
+                    "Resistencia militar",
+                    "Certificación MIL-STD-810 y 10 ATM"
+                ],
+                [
+                    "",
+                    "Funciones inteligentes",
+                    "Notificaciones y pagos Garmin Pay"
+                ]
+            ],
+            "voz": "Disfruta carga solar que extiende su autonomía. Cuenta con certificación militar para resistencia extrema. Y recibe notificaciones además de pagos sin contacto.",
+            "sub": "Disfruta carga solar que extiende su autonomía. Cuenta con certificación militar para resistencia extrema. Y recibe notificaciones además de pagos sin contacto."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Aventura",
+                "Deporte",
+                "Diario"
+            ],
+            "voz": "Cómpralo ya en Ultra Ofertas y lleva estilo clásico y tecnología resistente siempre en tu muñeca.",
+            "sub": "Cómpralo ya en Ultra Ofertas y lleva estilo clásico y tecnología resistente siempre en tu muñeca."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba once mil ciento ochenta y cinco pesos. Hoy está en cinco mil seiscientos setenta y dos pesos. Te ahorras cinco mil quinientos trece.",
+            "sub": "Antes $11,185. Hoy $5,672. Te ahorras $5,513."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
