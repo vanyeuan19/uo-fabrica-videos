@@ -1,0 +1,78 @@
+{
+    "id": 20218,
+    "marca": "Dreame",
+    "modelo": "D9 Max Gen 2",
+    "antes": 6499,
+    "precio": 2920,
+    "color": "#22e584",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/31WPVla6XgL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51hRyK6OS3L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/411SftaydXL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Cansado de barrer y trapear diario?",
+            "voz": "Olvídate de limpiar tu casa con este robot aspirador que lo hace todo por ti.",
+            "sub": "Olvídate de limpiar tu casa con este robot aspirador que lo hace todo por ti."
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "D9 Max Gen 2",
+            "detalle": "Aspiradora robot con trapeador de 6000 Pa",
+            "voz": "Conoce el Dreame D9 Max Gen 2, un robot aspirador y trapeador ideal para hogares con mascotas y alfombras.",
+            "sub": "Conoce el Dreame D9 Max Gen 2, un robot aspirador y trapeador ideal para hogares con mascotas y alfombras."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Succión Vormax de 6000 Pa",
+                    "Elimina suciedad profunda con cuatro niveles ajustables."
+                ],
+                [
+                    "",
+                    "Caja de polvo de 570 ml",
+                    "Gran almacenamiento que atrapa residuos y pelo de mascotas."
+                ],
+                [
+                    "",
+                    "Tanque de agua de 235 ml",
+                    "Trapeador integrado con tres niveles de caudal ajustables."
+                ]
+            ],
+            "voz": "Disfruta una potente succión de seis mil Pa, gran caja de polvo de quinientos setenta mililitros y tanque de agua de doscientos treinta y cinco mililitros.",
+            "sub": "Disfruta una potente succión de 6000 Pa, gran caja de polvo de 570 ml y tanque de agua de 235 ml."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Alfombras",
+                "Pisos duros",
+                "Mascotas"
+            ],
+            "voz": "Es ideal para automatizar la limpieza de tu hogar y olvidarte del esfuerzo diario.",
+            "sub": "Es ideal para automatizar la limpieza de tu hogar y olvidarte del esfuerzo diario."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba seis mil cuatrocientos noventa y nueve pesos. Hoy está en dos mil novecientos veinte pesos. Te ahorras tres mil quinientos setenta y nueve.",
+            "sub": "Antes $6,499. Hoy $2,920. Te ahorras $3,579."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
