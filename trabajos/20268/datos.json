@@ -1,0 +1,78 @@
+{
+    "id": 20268,
+    "marca": "Sony",
+    "modelo": "Lente Sony 16-35mm F4 G",
+    "antes": 44999,
+    "precio": 18999.05,
+    "color": "#3fb6ff",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/31RsSVvaPmL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31klsX4HK1L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51f-iArglBL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas un lente gran angular?",
+            "voz": "¿Buscas un lente gran angular ultraligero y versátil para tu cámara?",
+            "sub": "¿Buscas un lente gran angular ultraligero y versátil para tu cámara?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Lente Sony 16-35mm F4 G",
+            "detalle": "Lente zoom gran angular ultraligero",
+            "voz": "Conoce el lente Sony dieciséis treinta y cinco milímetros efe cuatro en Amazon México, ideal para creadores de contenido y videógrafos.",
+            "sub": "Conoce el lente Sony 16-35mm F4 en Amazon México, ideal para creadores de contenido y videógrafos."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Zoom motorizado suave",
+                    "Cuatro motores lineales XD para control preciso"
+                ],
+                [
+                    "",
+                    "Operación silenciosa",
+                    "Enfoque y zoom sin ruidos para video"
+                ],
+                [
+                    "",
+                    "Tres anillos de control",
+                    "Zoom, enfoque y apertura independientes"
+                ]
+            ],
+            "voz": "Tiene un sistema de zoom motorizado con cuatro motores lineales, operación extremadamente silenciosa para video y tres anillos independientes para control total.",
+            "sub": "Tiene un sistema de zoom motorizado con 4 motores lineales, operación extremadamente silenciosa para video y 3 anillos independientes para control total."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Creadores",
+                "Video",
+                "Fotografía"
+            ],
+            "voz": "Cómpralo en UltraOfertas punto eme equis para mejorar tus producciones con un diseño compacto y tecnología avanzada.",
+            "sub": "Cómpralo en UltraOfertas.mx para mejorar tus producciones con un diseño compacto y tecnología avanzada."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba cuarenta y cuatro mil novecientos noventa y nueve pesos. Hoy está en dieciocho mil novecientos noventa y nueve pesos. Te ahorras veintiséis mil.",
+            "sub": "Antes $44,999. Hoy $18,999. Te ahorras $26,000."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "tts": "edge",
+    "voz_edge": "es-MX-DaliaNeural"
+}
