@@ -1,0 +1,78 @@
+{
+    "id": 20158,
+    "marca": "Lattafa",
+    "modelo": "24 Carat Pure Gold",
+    "antes": 566.23,
+    "precio": 298.03,
+    "color": "#22e584",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/31uG9yX5LHL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31LUA6KH7KL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31DTe44spnL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas un perfume unisex ideal?",
+            "voz": "¿Quieres una fragancia unisex que aporte presencia en tu rutina diaria?",
+            "sub": "¿Quieres una fragancia unisex que aporte presencia en tu rutina diaria?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "24 Carat Pure Gold",
+            "detalle": "Agua de perfume unisex de 3.4 oz",
+            "voz": "Conoce este agua de perfume en spray de tres punto cuatro onzas, ideal para quienes buscan un aroma versátil.",
+            "sub": "Conoce este agua de perfume en spray de 3.4 oz, ideal para quienes buscan un aroma versátil."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Contenido",
+                    "3.4 oz en spray"
+                ],
+                [
+                    "",
+                    "Notas",
+                    "Madera de agar, azafrán y canela"
+                ],
+                [
+                    "",
+                    "Tipo",
+                    "Eau de Parfum unisex"
+                ]
+            ],
+            "voz": "Viene en presentación de tres punto cuatro onzas. Contiene notas de madera de agar, azafrán y canela. Es un agua de perfume unisex.",
+            "sub": "Viene en presentación de 3.4 oz. Contiene notas de madera de agar, azafrán y canela. Es un agua de perfume unisex."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Uso diario",
+                "Salidas",
+                "Personal"
+            ],
+            "voz": "Conviene comprarlo porque ofrece un perfil especiado y amaderado práctico para uso cotidiano sin requerir retoques constantes.",
+            "sub": "Conviene comprarlo porque ofrece un perfil especiado y amaderado práctico para uso cotidiano sin requerir retoques constantes."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba quinientos sesenta y seis pesos. Hoy está en doscientos noventa y ocho pesos. Te ahorras doscientos sesenta y ocho.",
+            "sub": "Antes $566. Hoy $298. Te ahorras $268."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
