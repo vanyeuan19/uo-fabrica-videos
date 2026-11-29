@@ -1,0 +1,78 @@
+{
+    "id": 20213,
+    "marca": "iRobot",
+    "modelo": "Roomba 104 Combo",
+    "antes": 11999,
+    "precio": 4481,
+    "color": "#ff8a1f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41d9lLiwixL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51VI8spXnqL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51dhMrS7IDL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Cansado de limpiar tus pisos todos los días?",
+            "voz": "olvídate de limpiar el piso por setenta y cinco días seguidos",
+            "sub": "Olvídate de limpiar el piso por 75 días seguidos"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Roomba 104 Combo",
+            "detalle": "Aspirado y trapeado con autovaciado",
+            "voz": "este robot aspira y trapea solo mientras tú descansas",
+            "sub": "Este robot aspira y trapea solo mientras tú descastas"
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Autovaciado de 75 días",
+                    "Almacena residuos automáticamente sin usar tus manos"
+                ],
+                [
+                    "",
+                    "Navegación LiDAR",
+                    "Mapea tu hogar y limpia en filas ordenadas"
+                ],
+                [
+                    "",
+                    "Protege alfombras",
+                    "Detecta y evita alfombras mientras trapea"
+                ]
+            ],
+            "voz": "cuenta con autovaciado de setenta y cinco días, navegación lidár inteligente y detección automática que evita las alfombras al trapear",
+            "sub": "Cuenta con autovaciado de 75 días, navegación LiDAR inteligente y detección automática que evita las alfombras al trapear"
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Autovaciado",
+                "Aspiradora",
+                "Trapeador"
+            ],
+            "voz": "cómpralo ya en ultra ofertas para disfrutar de una casa limpia sin esfuerzo",
+            "sub": "Cómpralo ya en UltraOfertas para disfrutar de una casa limpia sin esfuerzo"
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba once mil novecientos noventa y nueve pesos. Hoy está en cuatro mil cuatrocientos ochenta y uno pesos. Te ahorras siete mil quinientos dieciocho.",
+            "sub": "Antes $11,999. Hoy $4,481. Te ahorras $7,518."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
