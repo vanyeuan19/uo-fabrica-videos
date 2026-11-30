@@ -1,0 +1,78 @@
+{
+    "id": 20724,
+    "marca": "HUAWEI",
+    "modelo": "Mesh X3 Pro Suite",
+    "antes": 5999,
+    "precio": 3098,
+    "color": "#3fb6ff",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41IF9VQcLcL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51GV6kxg64L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/513NwEidWIL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Cansado del internet lento en casa?",
+            "voz": "¿Cansado de zonas sin señal en tu casa?",
+            "sub": "¿Cansado de zonas sin señal en tu casa?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Mesh X3 Pro Suite",
+            "detalle": "Router WiFi 7 BE3600",
+            "voz": "Conoce el router Huawei Mesh X3 Pro Suite para hogares con paredes gruesas.",
+            "sub": "Conoce el router Huawei Mesh X3 Pro Suite para hogares con paredes gruesas."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "WiFi 7 de doble banda",
+                    "Velocidad de hasta 3.6 Gbps."
+                ],
+                [
+                    "",
+                    "Roaming fluido",
+                    "Conexión automática sin cortes."
+                ],
+                [
+                    "",
+                    "App Huawei AI Life",
+                    "Configuración fácil y control parental."
+                ]
+            ],
+            "voz": "Disfruta WiFi 7 con velocidad de tres punto seis gigabits por segundo, roaming fluido para cambio automático de señal y configuración fácil con la aplicacion Huawei AI Life.",
+            "sub": "Disfruta WiFi 7 con velocidad de 3.6 Gbps, roaming fluido para cambio automático de señal y configuración fácil con la app Huawei AI Life."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Casas",
+                "Oficinas",
+                "Streaming"
+            ],
+            "voz": "Ideal para acabar con zonas sin señal en casas y tener internet veloz en múltiples dispositivos.",
+            "sub": "Ideal para acabar con zonas sin señal en casas y tener internet veloz en múltiples dispositivos."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba cinco mil novecientos noventa y nueve pesos. Hoy está en tres mil noventa y ocho pesos. Te ahorras dos mil novecientos uno.",
+            "sub": "Antes $5,999. Hoy $3,098. Te ahorras $2,901."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
