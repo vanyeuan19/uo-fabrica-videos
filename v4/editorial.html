@@ -19,6 +19,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0a0a12;color:#f
 .in-t .g{font-family:An;font-size:250px;line-height:.9;margin-top:20px;text-shadow:0 12px 40px #000}
 .in-t .d{font-family:In;font-size:46px;margin-top:24px;color:#ddd}
 .mosaico{position:absolute;left:70px;right:70px;top:1020px;display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.mosaico.cinco{grid-template-columns:1fr 1fr 1fr;left:50px;right:50px;gap:24px}.mosaico.cinco .tile{height:250px}
 .mosaico.dos{top:1060px}
 .tile{height:300px;background:#fff;border-radius:30px;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 20px 50px #0009}
 .tile img{max-width:88%;max-height:88%}
@@ -85,7 +86,7 @@ if(d.pie)document.getElementById('pie').textContent=d.pie;
 const items=itemsDe(); let h='';
 SEG.forEach((s,i)=>{let x='';
 if(s.tipo=='intro'){x=`<div class=rayos id=ry${i}></div><div class=halo></div><div class=in-t><div class=k>${esc(s.kicker||'ULTRAOFERTAS.MX')}</div><div class=g id=g${i}>${esc(s.titulo)}</div><div class=d>${esc(s.detalle||'')}</div></div>`+
- `<div class="mosaico ${items.length==2?'dos':''}">`+items.map((it,k)=>`<div class=tile id=ti${i}_${k}><img src="${it.img}"></div>`).join('')+`</div>`;}
+ `<div class="mosaico ${items.length==2?'dos':''}${items.length>4?' cinco':''}">`+items.map((it,k)=>`<div class=tile id=ti${i}_${k}><img src="${it.img}"></div>`).join('')+`</div>`;}
 if(s.tipo=='item'){const ld=s.lado?` lado${s.lado}`:'';x=`<div class="${ld}" style="position:absolute;inset:0"><div class=rayos id=ry${i}></div><div class=halo></div>`+
  `<div class=tarj id=f${i}><img src="${s.img}"></div><div class=rk id=rk${i}>${s.lado?s.lado:'<small>#</small>'+s.n}</div><div class=pct id=pc${i}>-${s.pct}%</div>`+
  `<div class=nom id=nm${i}>${esc(s.nombre)}</div><div class=precios id=pz${i}><div class=antes>${fmt(s.antes)}<i id=tc${i}></i></div><div class=ahora id=p${i}>${fmt(s.antes)}</div></div>`+
