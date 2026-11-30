@@ -93,7 +93,9 @@ tw = []
 def A(t, js): tw.append(f'tl.{js.replace("@", str(round(t,2)))};')
 def IN(sel, t, y=60, d=0.5, extra=''):
     A(t, f'fromTo("{sel}",{{opacity:0,y:{y}{extra and ","+extra.split("|")[0] or ""}}},{{opacity:1,y:0{extra and ","+extra.split("|")[1] or ""},duration:{d},ease:"power3.out"}},@)')
+pops = []
 def POP(sel, t):
+    pops.append(t)
     A(t, f'fromTo("{sel}",{{opacity:0,scale:0.6}},{{opacity:1,scale:1,duration:0.45,ease:"back.out(2)"}},@)')
 def OUT(s):
     a, d = sc(s)
@@ -175,6 +177,9 @@ for j, s in enumerate(list(T)[1:]):
 for j, t in enumerate([T['gancho'][0]+3.4, T['cierre'][0]+0.6, T['chip'][0]+3.0]):
     aud.append(f'<audio id="dg{j}" class="clip" src="assets/sfx_ding.wav" data-start="{t:.2f}" data-duration="0.5" data-track-index="{14+j}"></audio>')
 
+for j, t in enumerate(sorted(set(round(x, 2) for x in pops))):
+    aud.append(f'<audio id="pp{j}" class="clip" src="assets/sfx_pop.wav" data-start="{t:.2f}" data-duration="0.14" data-track-index="{20+j%4}" data-volume="0.5"></audio>')
+aud.append(f'<audio id="riser" class="clip" src="assets/sfx_riser.wav" data-start="{max(0,T["cierre"][0]-1.0):.2f}" data-duration="1.6" data-track-index="24" data-volume="0.6"></audio>')
 css = open(B + '/estilo.css').read()
 html = f'''<!doctype html>
 <html lang="es" data-resolution="portrait">
