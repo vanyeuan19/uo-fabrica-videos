@@ -17,7 +17,7 @@ permissions:
 jobs:
   clip:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -33,7 +33,15 @@ jobs:
           pip install -q playwright numpy edge-tts
           python -m playwright install --with-deps chromium >/dev/null
       - name: Armar el clip
-        run: python v4/render2.py "${{ github.event.inputs.trabajo }}" || python v4/render.py "${{ github.event.inputs.trabajo }}"
+        run: |
+          T="${{ github.event.inputs.trabajo }}"
+          # 30 nov 2026: reels con HyperFrames (mismo estilo que los videos largos). Se activa con el archivo v4/hf_on
+          # (o para trabajos prueba-*); si falla, cae a render2.py y no se pierde el clip.
+          if [ -f v4/hf_on ] || [[ "$T" == prueba-* ]]; then
+            python v4/hf.py "$T" && exit 0
+            echo "hyperframes fallo; uso render2.py"
+          fi
+          python v4/render2.py "$T" || python v4/render.py "$T"
       - uses: actions/upload-artifact@v4
         # 27 nov 2026: la cuota de artefactos se lleno (82 guardados a 90 dias) y este paso fallaba, asi que
         # no se guardaba el MP4 y el sitio descartaba todos los clips. La copia es opcional: 1 dia y sin frenar.
