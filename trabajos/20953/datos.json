@@ -1,0 +1,78 @@
+{
+    "id": 20953,
+    "marca": "Garmin",
+    "modelo": "fēnix 8 Pro 47 mm",
+    "antes": 24399,
+    "precio": 15679,
+    "color": "#ff8a1f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41iXFE9AFGL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51UP8MoBu0L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41NYOoaOUhL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas un reloj multideporte top?",
+            "voz": "¿Buscas máxima resistencia y conectividad avanzada para entrenar sin depender del teléfono?",
+            "sub": "¿Buscas máxima resistencia y conectividad avanzada para entrenar sin depender del teléfono?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "fēnix 8 Pro 47 mm",
+            "detalle": "Smartwatch GPS con tecnología inReach",
+            "voz": "Conoce el Garmin fēnix 8 Pro de cuarenta y siete milímetros con pantalla AMOLED y cristal de zafiro, diseñado para deportistas y aventureros exigentes.",
+            "sub": "Conoce el Garmin fēnix 8 Pro de 47 mm con pantalla AMOLED y cristal de zafiro, diseñado para deportistas y aventureros exigentes."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Pantalla AMOLED",
+                    "Pantalla brillante y nítida de 47 mm"
+                ],
+                [
+                    "",
+                    "Materiales premium",
+                    "Bisel de titanio Gris Carbono DLC y zafiro"
+                ],
+                [
+                    "",
+                    "Tecnología inReach",
+                    "Conectividad avanzada para zonas sin señal"
+                ]
+            ],
+            "voz": "Tiene pantalla AMOLED de cuarenta y siete milímetros, bisel de titanio Gris Carbono y tecnología inReach para zonas sin señal.",
+            "sub": "Tiene pantalla AMOLED de 47 mm, bisel de titanio Gris Carbono y tecnología inReach para zonas sin señal."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Entrenamientos",
+                "Aventuras",
+                "Excursionismo"
+            ],
+            "voz": "Cómpralo si buscas un dispositivo robusto con seguimiento físico avanzado y GPS para tus aventuras al aire libre.",
+            "sub": "Cómpralo si buscas un dispositivo robusto con seguimiento físico avanzado y GPS para tus aventuras al aire libre."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba veinticuatro mil trescientos noventa y nueve pesos. Hoy está en quince mil seiscientos setenta y nueve pesos. Te ahorras ocho mil setecientos veinte.",
+            "sub": "Antes $24,399. Hoy $15,679. Te ahorras $8,720."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
