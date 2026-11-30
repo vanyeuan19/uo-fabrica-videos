@@ -29,7 +29,7 @@ jobs:
         run: |
           P=largo/${{ inputs.video }}/proyecto
           rm -rf $P && mkdir -p $P/assets
-          cp largo/${{ inputs.video }}/guion.json $P/ && cp largo/${{ inputs.video }}/producto.jpg $P/assets/
+          cp largo/${{ inputs.video }}/guion.json $P/ && cp largo/${{ inputs.video }}/*.jpg $P/assets/
           echo '{"name":"largo","private":true,"type":"module"}' > $P/package.json
           python3 largo/voz.py $P "${{ inputs.voz }}"
           TOTAL=$(python3 -c "import json;t=json.load(open('$P/tiempos.json'));print(int(t[-1][1]+t[-1][2]+6))")
