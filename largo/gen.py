@@ -17,8 +17,10 @@ S['gancho'] = '''
 <div class="kick" id="g_k">OFERTA DE HOY</div>
 <div class="spot" id="g_spot"><img id="g_img" src="assets/producto.jpg"></div>
 <h1 class="big" id="g_t1">TE APAGAN<br><span class="y">EL MUNDO</span></h1>
-<div class="price" id="g_p">$7,080</div>
-<div class="warn" id="g_w">⚠️ pero no son para todos</div>'''
+<div class="price" id="g_p"><s>$12,079</s>$4,999</div>
+<div class="badge" id="g_b">−59%</div>
+<div class="warn" id="g_w">✅ te digo por qué valen la pena</div>
+<div class="afil" id="g_a">Contiene enlaces de afiliado</div>'''
 S['quees'] = '''
 <div class="kick" id="q_k">QUÉ SON</div>
 <h1 class="mid" id="q_t">Sony<br>WH-1000XM6</h1>
@@ -45,23 +47,29 @@ S['bateria'] = '''
 <div class="fast" id="b_fast"><b>3 min</b> de carga<br>= <b class="y">3 h</b> de música</div>'''
 S['diseno'] = '''
 <div class="kick" id="d_k">DISEÑO</div>
-<div class="spot" id="d_spot"><img id="d_img" src="assets/producto.jpg"></div>
+<div class="foto" id="d_spot"><img id="d_img" src="assets/foto_3.jpg"></div>
 <div class="tags"><span id="d_1">↩︎ Plegables otra vez</span><span id="d_2">⚖️ 254 g</span><span id="d_3">☁️ Diadema acolchada</span></div>'''
-S['contras'] = '''
-<div class="kick red" id="x_k">LO QUE NADIE TE DICE</div>
-<div class="con" id="x_1"><b>✕</b> No resistentes al agua</div>
-<div class="con" id="x_2"><b>✕</b> 30 h está bien… pero no es lo máximo</div>'''
-S['paraquien'] = '''
-<div class="kick" id="p_k">¿PARA QUIÉN SON?</div>
-<div class="cols"><div class="col no" id="p_no"><h3>NO</h3><p>Gimnasio y sudor</p><p>Batería de sobra</p></div>
-<div class="col si" id="p_si"><h3>SÍ</h3><p>Viajes</p><p>Home office</p><p>Muchas llamadas</p></div></div>'''
+S['secretos'] = '''
+<div class="kick" id="x_k">LO QUE CASI NADIE SABE 🤫</div>
+<div class="con" id="x_1"><b>🔇</b> Silencias los micrófonos en plena llamada</div>
+<div class="con" id="x_2"><b>✈️</b> Modo ambiente: deja pasar solo lo importante</div>
+<div class="con" id="x_3"><b>🎒</b> Estuche más compacto</div>'''
+S['valen'] = '''
+<div class="kick" id="p_k">POR QUÉ VALEN LA PENA</div>
+<div class="spot sm" id="p_spot"><img src="assets/producto.jpg"></div>
+<div class="ok" id="p_1">✓ La mejor cancelación de Sony</div>
+<div class="ok" id="p_2">✓ Llamadas claras en cualquier lugar</div>
+<div class="ok" id="p_3">✓ Cómodos todo el día</div>
+<div class="ok y" id="p_4">✓ Hoy con −59%</div>'''
 S['cierre'] = '''
 <div class="kick" id="z_k">PRECIO DE HOY</div>
 <div class="spot sm" id="z_spot"><img src="assets/producto.jpg"></div>
-<div class="price big2" id="z_p">$7,080</div>
+<div class="antes" id="z_a">Antes <s>$12,079</s></div>
+<div class="price big2" id="z_p">$4,999</div>
+<div class="ahorro" id="z_h">Te ahorras $7,080</div>
 <div class="cta" id="z_c">🔗 Link en la descripción</div>
-<div class="q" id="z_q">¿Sony o AirPods Max? 👇</div>
-<div class="note" id="z_n">Precio visto el 30 nov 2026 · puede cambiar</div>'''
+<div class="q" id="z_q">¿Sony o AirPods Max?</div>
+<div class="note" id="z_n">Precio publicado el 27 nov 2026 · puede cambiar · Enlace de afiliado · Imágenes: Sony vía Amazon</div>'''
 
 # ---------- captions (chunks spread by characters) ----------
 caps = []
@@ -94,7 +102,7 @@ def OUT(s):
 a, d = sc('gancho')
 IN('#g_k', a+0.1, 30); POP('#g_spot', a+0.2)
 A(a+0.2, 'fromTo("#g_img",{rotation:-12,scale:0.9},{rotation:4,scale:1.05,duration:9,ease:"sine.inOut"},@)')
-IN('#g_t1', a+0.5, 80); POP('#g_p', a+3.4); IN('#g_w', a+5.6, 40)
+IN('#g_t1', a+0.5, 80); POP('#g_p', a+3.4); POP('#g_b', a+3.9); IN('#g_w', a+6.0, 40); IN('#g_a', a+0.4, 10)
 A(a+3.6, 'fromTo("#g_p",{rotation:-8},{rotation:-3,duration:0.6,ease:"elastic.out(1,0.4)"},@)')
 a, d = sc('quees')
 IN('#q_k', a+0.1, 30); IN('#q_t', a+0.3, 80); POP('#q_spot', a+0.6); POP('#q_c', a+2.6)
@@ -123,19 +131,19 @@ A(a+4.6, 'to("#b_f",{scaleX:1,duration:1.2,ease:"power2.out"},@)')
 POP('#b_fast', a+6.0)
 a, d = sc('diseno')
 IN('#d_k', a+0.1, 30); POP('#d_spot', a+0.2)
-A(a+0.2, 'fromTo("#d_img",{rotation:10,scale:1.15},{rotation:-6,scale:0.95,duration:12,ease:"sine.inOut"},@)')
+A(a+0.2, 'fromTo("#d_img",{scale:1.25,y:40},{scale:1.05,y:-20,duration:13,ease:"sine.inOut"},@)')
 IN('#d_1', a+0.8, 40); IN('#d_2', a+4.8, 40); IN('#d_3', a+7.6, 40)
-a, d = sc('contras')
-A(a+0.05, 'fromTo("#x_k",{opacity:0,x:-80},{opacity:1,x:0,duration:0.4,ease:"power3.out"},@)')
-A(a+0.4, 'fromTo("#x_k",{x:-8},{x:8,duration:0.06,repeat:5,yoyo:true},@)')
-IN('#x_1', a+1.6, 50); IN('#x_2', a+4.6, 50)
-a, d = sc('paraquien')
-IN('#p_k', a+0.1, 30); POP('#p_no', a+0.6); POP('#p_si', a+4.6)
+a, d = sc('secretos')
+POP('#x_k', a+0.05)
+IN('#x_1', a+2.0, 50); IN('#x_2', a+4.6, 50); IN('#x_3', a+8.6, 50)
+a, d = sc('valen')
+IN('#p_k', a+0.1, 30); POP('#p_spot', a+0.3)
+IN('#p_1', a+3.0, 40); IN('#p_2', a+6.0, 40); IN('#p_3', a+8.2, 40); POP('#p_4', a+10.0)
 a, d = sc('cierre')
 IN('#z_k', a+0.1, 30); POP('#z_spot', a+0.2); POP('#z_p', a+0.6)
 A(a+0.6, 'fromTo("#z_p",{rotation:-8},{rotation:-3,duration:0.6,ease:"elastic.out(1,0.4)"},@)')
-IN('#z_c', a+3.0, 40); POP('#z_q', a+6.4); IN('#z_n', a+3.2, 20)
-A(a+7, 'to("#z_q",{scale:1.06,duration:0.5,yoyo:true,repeat:5,ease:"sine.inOut"},@)')
+IN('#z_a', a+0.2, 30); POP('#z_h', a+6.0); IN('#z_c', a+9.0, 40); POP('#z_q', a+12.5); IN('#z_n', a+3.2, 20)
+A(a+13.2, 'to("#z_q",{scale:1.06,duration:0.5,yoyo:true,repeat:5,ease:"sine.inOut"},@)')
 for s in T:
     if s != 'cierre': OUT(s)
 # progress bar
