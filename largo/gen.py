@@ -152,6 +152,17 @@ A(0, f'fromTo("#prog",{{scaleX:0}},{{scaleX:1,duration:{TOTAL},ease:"none"}},@)'
 for i, (t, dd, c) in enumerate(caps):
     A(t, f'fromTo("#cap{i} span",{{opacity:0,y:20,scale:0.92}},{{opacity:1,y:0,scale:1,duration:0.18,ease:"power2.out"}},@)')
 
+# ---------- b-roll (videos de ambiente, opcionales) ----------
+broll = []
+for s_ in T:
+    f_ = f'assets/b_{s_}.mp4'
+    if os.path.exists(os.path.join(D, f_)):
+        a_, d_ = sc(s_)
+        broll.append(f'<video id="bv_{s_}" class="clip broll" src="{f_}" muted playsinline data-start="{a_}" data-duration="{d_}" data-track-index="5"></video>')
+        broll.append(f'<div id="bvelo_{s_}" class="clip velo" data-start="{a_}" data-duration="{d_}" data-track-index="6"></div>')
+if broll:
+    S['cierre'] = S['cierre'].replace('Imágenes: Sony vía Amazon', 'Imágenes: Sony vía Amazon · Video: Pexels')
+
 # ---------- assemble ----------
 scenes = '\n'.join(
     f'<div id="sc_{s}" class="clip scene" data-start="{sc(s)[0]}" data-duration="{sc(s)[1]}" data-track-index="1"><div class="in">{S[s]}</div></div>'
@@ -174,6 +185,7 @@ html = f'''<!doctype html>
 <div id="root" data-composition-id="main" data-start="0" data-duration="{TOTAL}" data-width="1080" data-height="1920">
 <div id="bg" class="clip" data-start="0" data-duration="{TOTAL}" data-track-index="0"><div class="glow"></div></div>
 <div id="brand" class="clip" data-start="0" data-duration="{TOTAL}" data-track-index="2"><div class="bar"><i id="prog"></i></div><b>Ultra</b>Ofertas</div>
+{chr(10).join(broll)}
 {scenes}
 {capsh}
 {chr(10).join(aud)}
