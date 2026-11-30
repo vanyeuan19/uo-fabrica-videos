@@ -1,0 +1,74 @@
+{
+    "plantilla": "top4",
+    "color": "#ffe600",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precios al momento de publicar; pueden cambiar.",
+    "tts": "edge",
+    "voz_edge": "es-MX-DaliaNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "titulo": "TOP 4",
+            "detalle": "Lo mejor del Cyber Monday",
+            "voz": "Las cuatro mejores ofertas de este Cyber Monday. Quédate hasta la número uno.",
+            "sub": "Las 4 mejores ofertas de este Cyber Monday. Quédate hasta la número 1"
+        },
+        {
+            "tipo": "item",
+            "n": 4,
+            "img": "img_0.jpg",
+            "nombre": "HUAWEI WATCH FIT 5 Smartwatch GPS",
+            "antes": 4499,
+            "precio": 1999,
+            "pct": 56,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-MBVA",
+            "voz": "Número 4: HUAWEI WATCH FIT 5 Smartwatch GPS, de 4,499 a 1,999 pesos.",
+            "sub": "Número 4: HUAWEI WATCH FIT 5 Smartwatch GPS, de $4,499 a $1,999"
+        },
+        {
+            "tipo": "item",
+            "n": 3,
+            "img": "img_1.jpg",
+            "nombre": "Casio LTP-V007L-9EUDF Reloj de Pulsera",
+            "antes": 1876,
+            "precio": 798.56,
+            "pct": 57,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-MVD8",
+            "voz": "Número 3: Casio LTP-V007L-9EUDF Reloj de Pulsera, de 1,876 a 799 pesos.",
+            "sub": "Número 3: Casio LTP-V007L-9EUDF Reloj de Pulsera, de $1,876 a $799"
+        },
+        {
+            "tipo": "item",
+            "n": 2,
+            "img": "img_2.jpg",
+            "nombre": "Reloj Michael Kors MK7539 Bryant Plateado",
+            "antes": 5929,
+            "precio": 2093,
+            "pct": 65,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-MVWH",
+            "voz": "Número 2: Reloj Michael Kors MK7539 Bryant Plateado, de 5,929 a 2,093 pesos.",
+            "sub": "Número 2: Reloj Michael Kors MK7539 Bryant Plateado, de $5,929 a $2,093"
+        },
+        {
+            "tipo": "item",
+            "n": 1,
+            "img": "img_3.jpg",
+            "nombre": "Hugo Boss Boss Bottled Eau de",
+            "antes": 3920,
+            "precio": 949.98,
+            "pct": 76,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-MWGX",
+            "voz": "Número 1: Hugo Boss Boss Bottled Eau de, de 3,920 a 950 pesos.",
+            "sub": "Número 1: Hugo Boss Boss Bottled Eau de, de $3,920 a $950"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Cuál te llevas? 1, 2, 3 o 4",
+            "voz": "Los enlaces están en ultraofertas punto eme equis. ¿Cuál te llevas? Comenta su número.",
+            "sub": "Los enlaces están en ultraofertas.mx. ¿Cuál te llevas? Comenta su número"
+        }
+    ]
+}
