@@ -1,0 +1,74 @@
+{
+    "plantilla": "top4",
+    "color": "#ffe600",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precios al momento de publicar; pueden cambiar.",
+    "tts": "edge",
+    "voz_edge": "es-MX-DaliaNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "titulo": "TOP 4",
+            "detalle": "Lo mejor del Black Friday",
+            "voz": "Las cuatro mejores ofertas de este Black Friday. Quédate hasta la número uno.",
+            "sub": "Las 4 mejores ofertas del Black Friday. Quédate hasta la número 1"
+        },
+        {
+            "tipo": "item",
+            "n": 4,
+            "img": "img_0.jpg",
+            "nombre": "Reloj Skechers Set Mujer Dorado Unitalla",
+            "antes": 1199,
+            "precio": 514.81,
+            "pct": 57,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-M1WH",
+            "voz": "Número 4: Reloj Skechers Set Mujer Dorado Unitalla, de 1,199 a 515 pesos.",
+            "sub": "Número 4: Reloj Skechers Set Mujer Dorado Unitalla, de $1,199 a $515"
+        },
+        {
+            "tipo": "item",
+            "n": 3,
+            "img": "img_1.jpg",
+            "nombre": "PlayStation 5 Gran Turismo 7 Standard",
+            "antes": 1499,
+            "precio": 629,
+            "pct": 58,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-KYRN",
+            "voz": "Número 3: PlayStation 5 Gran Turismo 7 Standard, de 1,499 a 629 pesos.",
+            "sub": "Número 3: PlayStation 5 Gran Turismo 7 Standard, de $1,499 a $629"
+        },
+        {
+            "tipo": "item",
+            "n": 2,
+            "img": "img_2.jpg",
+            "nombre": "Assassin's Creed Shadows Xbox Series X",
+            "antes": 1499,
+            "precio": 590,
+            "pct": 61,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-KZ2V",
+            "voz": "Número 2: Assassin's Creed Shadows Xbox Series X, de 1,499 a 590 pesos.",
+            "sub": "Número 2: Assassin's Creed Shadows Xbox Series X, de $1,499 a $590"
+        },
+        {
+            "tipo": "item",
+            "n": 1,
+            "img": "img_3.jpg",
+            "nombre": "CeraVe Protector Solar Oil Control 50FPS",
+            "antes": 489,
+            "precio": 185.34,
+            "pct": 62,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-MG1M",
+            "voz": "Número 1: CeraVe Protector Solar Oil Control 50FPS, de 489 a 185 pesos.",
+            "sub": "Número 1: CeraVe Protector Solar Oil Control 50FPS, de $489 a $185"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Cuál te llevas? 1, 2, 3 o 4",
+            "voz": "Los enlaces están en ultraofertas punto eme equis. ¿Cuál te llevas? Comenta su número.",
+            "sub": "Los enlaces están en ultraofertas.mx. ¿Cuál te llevas? Comenta su número"
+        }
+    ]
+}
