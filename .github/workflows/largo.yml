@@ -1,0 +1,58 @@
+name: largo
+on:
+  workflow_dispatch:
+    inputs:
+      video:
+        description: "Carpeta dentro de largo/ (p.ej. xm6)"
+        required: true
+      voz:
+        description: "Voz de Microsoft"
+        default: "es-MX-JorgeNeural"
+permissions:
+  contents: write
+concurrency:
+  group: largo
+  cancel-in-progress: false
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Dependencias
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-color-emoji
+          pip install --quiet edge-tts
+      - name: Proyecto, voz y efectos
+        run: |
+          P=largo/${{ inputs.video }}/proyecto
+          rm -rf $P && mkdir -p $P/assets
+          cp largo/${{ inputs.video }}/guion.json $P/ && cp largo/${{ inputs.video }}/producto.jpg $P/assets/
+          echo '{"name":"largo","private":true,"type":"module"}' > $P/package.json
+          python3 largo/voz.py $P "${{ inputs.voz }}"
+          TOTAL=$(python3 -c "import json;t=json.load(open('$P/tiempos.json'));print(int(t[-1][1]+t[-1][2]+6))")
+          cd $P/assets
+          ffmpeg -loglevel error -y -f lavfi -i "anoisesrc=d=0.45:c=pink:a=0.5" -af "highpass=f=300,lowpass=f=6000,afade=t=in:d=0.18,afade=t=out:st=0.2:d=0.25,volume=0.5" sfx_whoosh.wav
+          ffmpeg -loglevel error -y -f lavfi -i "sine=f=1320:d=0.5" -f lavfi -i "sine=f=1760:d=0.5" -filter_complex "[0][1]amix=2,afade=t=out:st=0.05:d=0.45,volume=0.6" sfx_ding.wav
+          ffmpeg -loglevel error -y -f lavfi -i "sine=f=110:d=$TOTAL" -f lavfi -i "sine=f=164.8:d=$TOTAL" -f lavfi -i "sine=f=220:d=$TOTAL" -filter_complex "[0][1][2]amix=3,tremolo=f=0.25:d=0.5,lowpass=f=900,afade=t=in:d=2,afade=t=out:st=$((TOTAL-4)):d=4,volume=0.35" cama.wav
+          cd - && python3 largo/gen.py $P
+      - name: Render con HyperFrames
+        run: |
+          mkdir -p salida
+          cd largo/${{ inputs.video }}/proyecto
+          npx --yes hyperframes@0.10.2 render --output ../../../salida/largo-${{ inputs.video }}.mp4
+      - name: Guardar el MP4
+        run: |
+          ls -la salida
+          git config user.name "fabrica-videos" && git config user.email "actions@users.noreply.github.com"
+          git add -f salida/largo-${{ inputs.video }}.mp4
+          git commit -m "largo ${{ inputs.video }}" && git pull --rebase && git push
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: largo-${{ inputs.video }}-${{ github.run_id }}
+          path: salida/largo-*.mp4
+          retention-days: 7
+          if-no-files-found: ignore
