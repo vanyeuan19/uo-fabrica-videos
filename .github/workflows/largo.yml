@@ -24,31 +24,33 @@ jobs:
       - name: Dependencias
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-color-emoji
-          pip install --quiet edge-tts
+          pip install --quiet edge-tts numpy
       - name: Proyecto, voz y efectos
         run: |
+          exec > >(tee -a "$GITHUB_WORKSPACE/registro.txt") 2>&1
           P=largo/${{ inputs.video }}/proyecto
           rm -rf $P && mkdir -p $P/assets
           cp largo/${{ inputs.video }}/guion.json $P/ && cp largo/${{ inputs.video }}/*.jpg $P/assets/
           echo '{"name":"largo","private":true,"type":"module"}' > $P/package.json
           python3 largo/voz.py $P "${{ inputs.voz }}"
           TOTAL=$(python3 -c "import json;t=json.load(open('$P/tiempos.json'));print(int(t[-1][1]+t[-1][2]+6))")
-          cd $P/assets
-          ffmpeg -loglevel error -y -f lavfi -i "anoisesrc=d=0.45:c=pink:a=0.5" -af "highpass=f=300,lowpass=f=6000,afade=t=in:d=0.18,afade=t=out:st=0.2:d=0.25,volume=0.5" sfx_whoosh.wav
-          ffmpeg -loglevel error -y -f lavfi -i "sine=f=1320:d=0.5" -f lavfi -i "sine=f=1760:d=0.5" -filter_complex "[0][1]amix=2,afade=t=out:st=0.05:d=0.45,volume=0.6" sfx_ding.wav
-          ffmpeg -loglevel error -y -f lavfi -i "sine=f=110:d=$TOTAL" -f lavfi -i "sine=f=164.8:d=$TOTAL" -f lavfi -i "sine=f=220:d=$TOTAL" -filter_complex "[0][1][2]amix=3,tremolo=f=0.25:d=0.5,lowpass=f=900,afade=t=in:d=2,afade=t=out:st=$((TOTAL-4)):d=4,volume=0.35" cama.wav
-          cd -
+          python3 largo/sonido.py $P/assets $TOTAL
           if [ -f largo/${{ inputs.video }}/broll.txt ]; then
-            while read ESC ID; do
-              [ -z "$ID" ] && continue
-              curl -sSL --max-time 90 -A "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/124 Safari/537.36" -o /tmp/b.mp4 "https://www.pexels.com/download/video/$ID/" || true
-              T=$(stat -c%s /tmp/b.mp4 2>/dev/null || echo 0)
-              if [ "$T" -gt 200000 ] && ffprobe -v error /tmp/b.mp4; then
-                ffmpeg -loglevel error -y -stream_loop -1 -i /tmp/b.mp4 -t 22 -an -vf "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30" -c:v libx264 -preset veryfast -crf 26 -pix_fmt yuv420p $P/assets/b_$ESC.mp4 && echo "b-roll $ESC ok ($ID)"
-              else
-                echo "b-roll $ESC NO se pudo bajar ($ID, $T bytes)"
-              fi
-              rm -f /tmp/b.mp4
+            while read ESC IDS; do
+              [ -z "$IDS" ] && continue
+              for ID in $IDS; do
+                for INT in 1 2 3; do
+                  curl -sSL --max-time 90 -A "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/124 Safari/537.36" -o /tmp/b.mp4 "https://www.pexels.com/download/video/$ID/" || true
+                  T=$(stat -c%s /tmp/b.mp4 2>/dev/null || echo 0)
+                  if [ "$T" -gt 200000 ] && ffprobe -v error /tmp/b.mp4; then break; fi
+                  echo "b-roll $ESC intento $INT fallo ($ID, $T bytes)"; sleep $((INT * 5))
+                done
+                if [ "$T" -gt 200000 ] && ffprobe -v error /tmp/b.mp4; then
+                  ffmpeg -nostdin -loglevel error -y -stream_loop -1 -i /tmp/b.mp4 -t 22 -an -vf "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30" -c:v libx264 -preset veryfast -crf 26 -pix_fmt yuv420p $P/assets/b_$ESC.mp4 && echo "b-roll $ESC ok ($ID)" && rm -f /tmp/b.mp4 && break
+                fi
+                rm -f /tmp/b.mp4; sleep 3
+              done
+              sleep 2
             done < largo/${{ inputs.video }}/broll.txt
           fi
           python3 largo/gen.py $P
@@ -61,7 +63,8 @@ jobs:
         run: |
           ls -la salida
           git config user.name "fabrica-videos" && git config user.email "actions@users.noreply.github.com"
-          git add -f salida/largo-${{ inputs.video }}.mp4
+          cp registro.txt salida/largo-${{ inputs.video }}.log || true
+          git add -f salida/largo-${{ inputs.video }}.mp4 salida/largo-${{ inputs.video }}.log
           git commit -m "largo ${{ inputs.video }}" && git pull --rebase && git push
       - uses: actions/upload-artifact@v4
         if: always()
