@@ -1,0 +1,75 @@
+{
+    "plantilla": "top4",
+    "color": "#ff7a00",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precios y promociones al momento de publicar; pueden cambiar.",
+    "tts": "edge",
+    "voz_edge": "es-MX-JorgeNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "kicker": "BLACK FRIDAY",
+            "titulo": "TU TARJETA",
+            "detalle": "te ahorra todavía más",
+            "voz": "Este Black Friday, tu tarjeta te puede ahorrar todavía más. Mira cuánto te queda cada oferta pagando con el banco correcto.",
+            "sub": "Este Black Friday tu tarjeta te ahorra todavía más. Mira cuánto te queda cada oferta"
+        },
+        {
+            "tipo": "item",
+            "n": 1,
+            "img": "img_0.jpg",
+            "nombre": "Sony Alpha A7 IV Cámara Híbrida",
+            "antes": 36259,
+            "precio": 33259,
+            "pct": 8,
+            "tienda": "Amazon + Banorte",
+            "codigo": "Bonificación",
+            "voz": "Sony Alpha A7 IV Cámara Híbrida ya está en oferta en 36,259 pesos. Pagando con Banorte te bonifican 3,000 pesos, así que te sale en 33,259.",
+            "sub": "Sony Alpha A7 IV Cámara Híbrida: $36,259 → $33,259 con Banorte"
+        },
+        {
+            "tipo": "item",
+            "n": 2,
+            "img": "img_1.jpg",
+            "nombre": "HP OMEN 15 i5 16GB 512GB",
+            "antes": 26257.9,
+            "precio": 23631.9,
+            "pct": 10,
+            "tienda": "Amazon + Banorte",
+            "codigo": "Bonificación",
+            "voz": "HP OMEN 15 i5 16GB 512GB ya está en oferta en 26,258 pesos. Pagando con Banorte te bonifican 2,626 pesos, así que te sale en 23,632.",
+            "sub": "HP OMEN 15 i5 16GB 512GB: $26,258 → $23,632 con Banorte"
+        },
+        {
+            "tipo": "item",
+            "n": 3,
+            "img": "img_2.jpg",
+            "nombre": "ASUS TUF Gaming A16 Ryzen 7\/RTX",
+            "antes": 24999,
+            "precio": 22499,
+            "pct": 10,
+            "tienda": "Amazon + Banorte",
+            "codigo": "Bonificación",
+            "voz": "ASUS TUF Gaming A16 Ryzen 7\/RTX ya está en oferta en 24,999 pesos. Pagando con Banorte te bonifican 2,500 pesos, así que te sale en 22,499.",
+            "sub": "ASUS TUF Gaming A16 Ryzen 7\/RTX: $24,999 → $22,499 con Banorte"
+        },
+        {
+            "tipo": "item",
+            "n": 4,
+            "img": "img_3.jpg",
+            "nombre": "Garmin fēnix 8 Pro 47 mm",
+            "antes": 15679,
+            "precio": 14111,
+            "pct": 10,
+            "tienda": "Amazon + Banorte",
+            "codigo": "Bonificación",
+            "voz": "Garmin fēnix 8 Pro 47 mm ya está en oferta en 15,679 pesos. Pagando con Banorte te bonifican 1,568 pesos, así que te sale en 14,111.",
+            "sub": "Garmin fēnix 8 Pro 47 mm: $15,679 → $14,111 con Banorte"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Con qué banco pagas?",
+            "voz": "Haz la cuenta con tu tarjeta en la calculadora bancaria de ultraofertas punto eme equis. Abre cualquier oferta y te dice cuánto pagas. ¿Con qué banco pagas? Coméntalo.",
+            "sub": "Calcula con tu tarjeta en ultraofertas.mx. ¿Con qué banco pagas?"
+        }
+    ]
+}
