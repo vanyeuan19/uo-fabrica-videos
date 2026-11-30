@@ -37,7 +37,21 @@ jobs:
           ffmpeg -loglevel error -y -f lavfi -i "anoisesrc=d=0.45:c=pink:a=0.5" -af "highpass=f=300,lowpass=f=6000,afade=t=in:d=0.18,afade=t=out:st=0.2:d=0.25,volume=0.5" sfx_whoosh.wav
           ffmpeg -loglevel error -y -f lavfi -i "sine=f=1320:d=0.5" -f lavfi -i "sine=f=1760:d=0.5" -filter_complex "[0][1]amix=2,afade=t=out:st=0.05:d=0.45,volume=0.6" sfx_ding.wav
           ffmpeg -loglevel error -y -f lavfi -i "sine=f=110:d=$TOTAL" -f lavfi -i "sine=f=164.8:d=$TOTAL" -f lavfi -i "sine=f=220:d=$TOTAL" -filter_complex "[0][1][2]amix=3,tremolo=f=0.25:d=0.5,lowpass=f=900,afade=t=in:d=2,afade=t=out:st=$((TOTAL-4)):d=4,volume=0.35" cama.wav
-          cd - && python3 largo/gen.py $P
+          cd -
+          if [ -f largo/${{ inputs.video }}/broll.txt ]; then
+            while read ESC ID; do
+              [ -z "$ID" ] && continue
+              curl -sSL --max-time 90 -A "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/124 Safari/537.36" -o /tmp/b.mp4 "https://www.pexels.com/download/video/$ID/" || true
+              T=$(stat -c%s /tmp/b.mp4 2>/dev/null || echo 0)
+              if [ "$T" -gt 200000 ] && ffprobe -v error /tmp/b.mp4; then
+                ffmpeg -loglevel error -y -stream_loop -1 -i /tmp/b.mp4 -t 22 -an -vf "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30" -c:v libx264 -preset veryfast -crf 26 -pix_fmt yuv420p $P/assets/b_$ESC.mp4 && echo "b-roll $ESC ok ($ID)"
+              else
+                echo "b-roll $ESC NO se pudo bajar ($ID, $T bytes)"
+              fi
+              rm -f /tmp/b.mp4
+            done < largo/${{ inputs.video }}/broll.txt
+          fi
+          python3 largo/gen.py $P
       - name: Render con HyperFrames
         run: |
           mkdir -p salida
