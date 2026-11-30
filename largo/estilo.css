@@ -69,3 +69,6 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#070B1A}
 .big2{font-size:150px}
 .spot,.foto,.ring,.bat{flex-shrink:0}
 .q{font-size:68px}
+.broll{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover;opacity:.55}
+.velo{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,11,26,.55) 0%,rgba(7,11,26,.35) 40%,rgba(7,11,26,.85) 75%,rgba(7,11,26,.95) 100%)}
+.scene{z-index:2}.cap{z-index:3}#brand{z-index:3}
