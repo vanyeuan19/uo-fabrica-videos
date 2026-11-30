@@ -54,3 +54,18 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#070B1A}
 .note{font:600 30px Montserrat;color:#8a93b8;position:absolute;bottom:-40px}
 .cap{position:absolute;left:70px;right:70px;top:1420px;height:300px;display:flex;align-items:center;justify-content:center;text-align:center}
 .cap span{display:inline-block;font:900 78px/1.12 Montserrat;color:#fff;text-transform:uppercase;text-shadow:0 6px 0 #000,0 0 30px rgba(0,0,0,.8);-webkit-text-stroke:3px #000;paint-order:stroke}
+.price s{display:block;font-size:.32em;color:#6b5a00;text-decoration-thickness:6px;margin-bottom:-6px}
+.badge{position:absolute;left:40px;top:430px;font:900 84px Montserrat;color:#fff;background:#FF3B5C;padding:10px 26px;border-radius:20px;transform-origin:50% 50%}
+.afil{position:absolute;bottom:-40px;font:600 28px Montserrat;color:#8a93b8}
+.foto{width:900px;height:860px;border-radius:40px;overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.5);border:6px solid rgba(255,212,0,.5)}
+.foto img{width:100%;height:100%;object-fit:cover;object-position:50% 70%}
+.ok{font:800 58px/1.2 Montserrat;background:rgba(41,209,122,.14);border:4px solid #29D17A;border-radius:24px;padding:18px 30px;width:100%;text-align:left}
+.ok.y{color:#FFD400;border-color:#FFD400;background:rgba(255,212,0,.12)}
+.con{background:rgba(255,212,0,.10);border-color:#FFD400;padding:30px 40px;font-size:56px;margin-top:10px}
+.con b{color:#FFD400}
+.antes{font:700 56px Montserrat;color:#cfd6ff}.antes s{text-decoration-thickness:5px;color:#FF8FA2}
+.ahorro{font:900 60px Montserrat;color:#29D17A}
+#z_spot{width:380px;height:380px}
+.big2{font-size:150px}
+.spot,.foto,.ring,.bat{flex-shrink:0}
+.q{font-size:68px}
