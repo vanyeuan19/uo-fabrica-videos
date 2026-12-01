@@ -1,0 +1,78 @@
+{
+    "id": 21562,
+    "marca": "DJI",
+    "modelo": "Osmo Pocket 3 Pack Cre",
+    "antes": 14399,
+    "precio": 7999,
+    "color": "#22e584",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/31farjTGBOL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51DTOWqvTGL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51dqxvqJvQL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas vlogs profesionales?",
+            "voz": "¿Quieres grabar vídeos increíbles y ultraestables para tus vlogs con una cámara de bolsillo verdaderamente portátil?",
+            "sub": "¿Quieres grabar vídeos increíbles y ultraestables para tus vlogs con una cámara de bolsillo verdaderamente portátil?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Osmo Pocket 3 Pack Cre",
+            "detalle": "Cámara 4K con pack para creadores",
+            "voz": "Conoce el DJI Osmo Pocket 3 Pack para Creadores, ideal para vloggers que buscan la máxima calidad sobre la marcha.",
+            "sub": "Conoce el DJI Osmo Pocket 3 Pack para Creadores, ideal para vloggers que buscan la máxima calidad sobre la marcha."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Sensor CMOS y 4K",
+                    "Sensor de 1 pulgada con resolución 4K a 120 fps"
+                ],
+                [
+                    "",
+                    "Estabilización 3 ejes",
+                    "Estabilización mecánica avanzada para vídeos fluidos"
+                ],
+                [
+                    "",
+                    "Pantalla y pack",
+                    "Pantalla táctil de 2 pulgadas y transmisor incluidos"
+                ]
+            ],
+            "voz": "Disfruta su sensor de 1 pulgada en resolución 4K, estabilización mecánica de tres ejes y pantalla táctil giratoria de dos pulgadas.",
+            "sub": "Disfruta su sensor de 1 pulgada en resolución 4K, estabilización mecánica de 3 ejes y pantalla táctil giratoria de 2 pulgadas."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Vlogs",
+                "Viajes",
+                "Entrevistas"
+            ],
+            "voz": "Cómpralo ahora en UltraOfertas para llevar tus vídeos al siguiente nivel con portabilidad y audio mejorado.",
+            "sub": "Cómpralo ahora en UltraOfertas para llevar tus vídeos al siguiente nivel con portabilidad y audio mejorado."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba catorce mil trescientos noventa y nueve pesos. Hoy está en siete mil novecientos noventa y nueve pesos. Te ahorras seis mil cuatrocientos.",
+            "sub": "Antes $14,399. Hoy $7,999. Te ahorras $6,400."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
