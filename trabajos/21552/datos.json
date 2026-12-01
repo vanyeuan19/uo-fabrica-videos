@@ -1,0 +1,78 @@
+{
+    "id": 21552,
+    "marca": "Huawei",
+    "modelo": "Watch Fit 5 Pro Naranja",
+    "antes": 6999,
+    "precio": 3399,
+    "color": "#3fb6ff",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/51r4v+LwR4L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41JvQ3Yc8LL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31UbkvznwrL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas un smartwatch avanzado?",
+            "voz": "¿Quieres un reloj inteligente que cuide tu salud y tenga mucha batería?",
+            "sub": "¿Quieres un reloj inteligente que cuide tu salud y tenga mucha batería?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Watch Fit 5 Pro Naranja",
+            "detalle": "Smartwatch GPS NFC",
+            "voz": "Conoce el Huawei Watch Fit 5 Pro Naranja, ideal para quienes buscan métricas avanzadas y gran diseño.",
+            "sub": "Conoce el Huawei Watch Fit 5 Pro Naranja, ideal para quienes buscan métricas avanzadas y gran diseño."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Pantalla 3000 nits",
+                    "Cristal de zafiro y titanio"
+                ],
+                [
+                    "",
+                    "Análisis ECG",
+                    "Salud cardiaca en 30 segundos"
+                ],
+                [
+                    "",
+                    "Batería 10 días",
+                    "Hasta diez días con uso ligero"
+                ]
+            ],
+            "voz": "Disfruta una pantalla de tres mil nits con cristal de zafiro. Realiza análisis de ECG en treinta segundos. Olvídate del cargador con hasta diez días de batería.",
+            "sub": "Disfruta una pantalla de 3000 nits con cristal de zafiro. Realiza análisis de ECG en 30 segundos. Olvídate del cargador con hasta 10 días de batería."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Deporte",
+                "Viajes",
+                "Salud"
+            ],
+            "voz": "Consíguelo en UltraOfertas punto MX para llevar salud, estilo y conectividad con iOS y Android siempre contigo.",
+            "sub": "Consíguelo en UltraOfertas.mx para llevar salud, estilo y conectividad con iOS y Android siempre contigo."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba seis mil novecientos noventa y nueve pesos. Hoy está en tres mil trescientos noventa y nueve pesos. Te ahorras tres mil seiscientos.",
+            "sub": "Antes $6,999. Hoy $3,399. Te ahorras $3,600."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
