@@ -1,0 +1,78 @@
+{
+    "id": 21806,
+    "marca": "Bose",
+    "modelo": "Bose QC Ultra Azul Lunar",
+    "antes": 8999,
+    "precio": 4999,
+    "color": "#22e584",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/31mrENe5ZYL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/317SDiX5IKL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31C8F6R8m6L._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Quieres silencio total al escuchar música?",
+            "voz": "¿Buscas cancelación de ruido total y sonido personalizado en tus canciones favoritas?",
+            "sub": "¿Buscas cancelación de ruido total y sonido personalizado en tus canciones favoritas?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Bose QC Ultra Azul Lunar",
+            "detalle": "Audífonos inalámbricos con audio espacial",
+            "voz": "Conoce estos audífonos inalámbricos de diadema con audio espacial y almohadillas suaves, ideales para disfrutar música y llamadas sin distracciones en cualquier lugar.",
+            "sub": "Conoce estos audífonos inalámbricos de diadema con audio espacial y almohadillas suaves, ideales para disfrutar música y llamadas sin distracciones en cualquier lugar."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Cancelación de ruido",
+                    "Modos Silencioso, Atento e Inmersión"
+                ],
+                [
+                    "",
+                    "Batería de larga duración",
+                    "Hasta 24 horas de reproducción continua"
+                ],
+                [
+                    "",
+                    "Conexión avanzada",
+                    "Bluetooth 5.3 y llamadas ultranítidas"
+                ]
+            ],
+            "voz": "Disfruta cancelación de ruido de primera clase con modos especiales, hasta veinticuatro horas de batería y conexión Bluetooth cinco punto tres con llamadas claras.",
+            "sub": "Disfruta cancelación de ruido de primera clase con modos especiales, hasta 24 horas de batería y conexión Bluetooth 5.3 con llamadas claras."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Música",
+                "Llamadas",
+                "Viajes"
+            ],
+            "voz": "Cómpralos hoy en UltraOfertas para aislarte del ruido diario con la máxima comodidad y sonido inmersivo adaptado a ti.",
+            "sub": "Cómpralos hoy en UltraOfertas para aislarte del ruido diario con la máxima comodidad y sonido inmersivo adaptado a ti."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba ocho mil novecientos noventa y nueve pesos. Hoy está en cuatro mil novecientos noventa y nueve pesos. Te ahorras cuatro mil.",
+            "sub": "Antes $8,999. Hoy $4,999. Te ahorras $4,000."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
