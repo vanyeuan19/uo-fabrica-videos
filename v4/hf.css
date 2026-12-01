@@ -54,3 +54,6 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#070B1A}
 .cap{position:absolute;left:70px;right:70px;top:1400px;height:300px;display:flex;align-items:center;justify-content:center;text-align:center;z-index:3}
 .cap span{display:inline-block;font:900 76px/1.12 Montserrat;color:#fff;text-transform:uppercase;text-shadow:0 6px 0 #000,0 0 30px rgba(0,0,0,.8);-webkit-text-stroke:3px #000;paint-order:stroke}
 .pie{position:absolute;left:60px;right:60px;bottom:60px;text-align:center;font:600 26px/1.3 Montserrat;color:#9aa3c7;z-index:3}
+.sabias{font:900 92px Montserrat;color:#0B1230;background:#FFD400;padding:20px 40px;border-radius:20px;flex-shrink:0}
+.num{font:900 260px/0.9 Montserrat;color:#FFD400;letter-spacing:-.04em;flex-shrink:0}
+.ok b{font-weight:800}
