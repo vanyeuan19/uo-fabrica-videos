@@ -1,0 +1,78 @@
+{
+    "id": 21846,
+    "marca": "DJI",
+    "modelo": "DJI Mini 3 (GL)",
+    "antes": 13499,
+    "precio": 6516.01,
+    "color": "#22e584",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/31HZJJ9LHNL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31UeGaD74LL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41uAH-zz2tL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas un equipo de la marca DJI?",
+            "voz": "¿Buscas un equipo confiable de la marca DJI?",
+            "sub": "¿Buscas un equipo confiable de la marca DJI?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "DJI Mini 3 (GL)",
+            "detalle": "Materiales de calidad y resistencia",
+            "voz": "Conoce el DJI Mini 3 (GL) fabricado con materiales de calidad, ideal para quienes buscan un dispositivo confiable.",
+            "sub": "Conoce el DJI Mini 3 (GL) fabricado con materiales de calidad, ideal para quienes buscan un dispositivo confiable."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Marca DJI",
+                    "Respaldo original de la marca"
+                ],
+                [
+                    "",
+                    "Materiales de calidad",
+                    "Estructura sólida y confiable"
+                ],
+                [
+                    "",
+                    "Resistencia duradera",
+                    "Ideal para el uso diario"
+                ]
+            ],
+            "voz": "Respaldo original de la marca DJI. Cuenta con materiales de calidad y estructura sólida. Ofrece resistencia duradera para el uso diario.",
+            "sub": "Respaldo original de la marca DJI. Cuenta con materiales de calidad y estructura sólida. Ofrece resistencia duradera para el uso diario."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Uso diario",
+                "Dispositivo",
+                "Confiable"
+            ],
+            "voz": "Te conviene comprarlo porque te ofrece resistencia duradera y la calidad de la marca DJI para tus actividades cotidianas.",
+            "sub": "Te conviene comprarlo porque te ofrece resistencia duradera y la calidad de la marca DJI para tus actividades cotidianas."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba trece mil cuatrocientos noventa y nueve pesos. Hoy está en seis mil quinientos dieciséis pesos. Te ahorras seis mil novecientos ochenta y tres.",
+            "sub": "Antes $13,499. Hoy $6,516. Te ahorras $6,983."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
