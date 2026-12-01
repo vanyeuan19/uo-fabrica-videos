@@ -1,0 +1,104 @@
+{
+    "plantilla": "largo",
+    "id": 21392,
+    "modelo": "Boss Bottled 200 ml",
+    "antes": 3920,
+    "precio": 949.98,
+    "color": "#FFD400",
+    "tts": "edge",
+    "voz_edge": "es-MX-JorgeNeural",
+    "pie": "#Publicidad · Contiene enlaces de afiliado. Precio publicado el 30 Nov 2026; puede cambiar. · Imágenes: Amazon",
+    "segs": [
+        {
+            "tipo": "gancho",
+            "titulo": "El clásico que nunca falla",
+            "voz": "Este perfume salió hace casi treinta años y sigue siendo un ícono. Y hoy lo encontramos con uno de los mejores descuentos que hemos visto. Quédate, porque te digo por qué vale cada peso, y algo que casi nadie sabe de él.",
+            "sub": "Este perfume salió hace casi 30 años y sigue siendo un ícono. Hoy tiene uno de los mejores descuentos. Quédate: te digo por qué vale cada peso.",
+            "img": "img_0.jpg",
+            "pexels": "29631359 34504957"
+        },
+        {
+            "tipo": "foto",
+            "rotulo": "Boss Bottled · Eau de Toilette",
+            "detalle": "Frasco grande de 200 ml",
+            "voz": "Es Boss Bottled de Hugo Boss, en eau de toilette y en el frasco grande de doscientos mililitros. Es una fragancia amaderada y especiada, de las que puedes usar todos los días.",
+            "sub": "Boss Bottled de Hugo Boss, eau de toilette de 200 ml. Amaderada y especiada, para todos los días.",
+            "img": "img_1.jpg"
+        },
+        {
+            "tipo": "numero",
+            "detalle": "un ícono de Hugo Boss",
+            "kicker": "DESDE",
+            "numero": "1998",
+            "voz": "Salió en mil novecientos noventa y ocho, y desde entonces se convirtió en uno de los íconos de la marca.",
+            "sub": "Salió en 1998 y se convirtió en un ícono de la marca.",
+            "img": "img_0.jpg"
+        },
+        {
+            "tipo": "specs",
+            "voz": "Abre fresco, con manzana, ciruela y cítricos. Luego viene un corazón cálido de canela, clavo y geranio. Y se queda en la piel con sándalo, cedro, vetiver y un toque de vainilla.",
+            "sub": "Abre con manzana y cítricos, sigue con canela y clavo, y termina en sándalo, cedro y vainilla.",
+            "specs": [
+                [
+                    "",
+                    "Salida",
+                    "Manzana, ciruela y cítricos"
+                ],
+                [
+                    "",
+                    "Corazón",
+                    "Canela, clavo y geranio"
+                ],
+                [
+                    "",
+                    "Fondo",
+                    "Sándalo, cedro, vetiver y vainilla"
+                ]
+            ],
+            "img": "img_0.jpg",
+            "pexels": "31182856 38302223"
+        },
+        {
+            "tipo": "sabias",
+            "dato": "Su frasco original lo diseñó Peter Schmidt",
+            "voz": "¿Sabías que el frasco original lo diseñó Peter Schmidt, y que la fragancia lleva la firma de la perfumista Annick Ménardo?",
+            "sub": "¿Sabías que el frasco original lo diseñó Peter Schmidt y la fragancia es de Annick Ménardo?"
+        },
+        {
+            "tipo": "lista",
+            "kicker": "LO QUE CASI NADIE SABE",
+            "icono": "🤫",
+            "voz": "Ahora, lo que casi nadie sabe. Este es el original del que nacieron versiones como Bottled Elixir y Bottled Night. Su secreto es mezclar fruta fresca con especias cálidas. Y su base de maderas es lo que le da ese toque elegante.",
+            "sub": "Es el original del que nacieron Bottled Elixir y Bottled Night. Mezcla fruta fresca con especias, sobre una base de maderas.",
+            "items": [
+                "Inspiró versiones como Elixir y Night",
+                "Mezcla fruta fresca con especias cálidas",
+                "Su base de maderas lo hace elegante"
+            ]
+        },
+        {
+            "tipo": "lista",
+            "kicker": "POR QUÉ VALE LA PENA",
+            "icono": "✓",
+            "voz": "¿Por qué vale la pena? Porque es un clásico que no pasa de moda, lo puedes usar todos los días, y con el frasco de doscientos mililitros te dura muchísimo. Y con este descuento, por lo que cuesta hoy, es una gran compra.",
+            "sub": "Un clásico que no pasa de moda, para todos los días y en frasco de 200 ml. Por lo que cuesta hoy, es una gran compra.",
+            "items": [
+                "Un clásico que no pasa de moda",
+                "Para usarlo todos los días",
+                "Frasco grande de 200 ml",
+                "Hoy con súper descuento"
+            ]
+        },
+        {
+            "tipo": "precio",
+            "voz": "Normalmente cuesta 3,920 pesos, y hoy lo encontramos en 950. Te ahorras 2,970 pesos.",
+            "sub": "Antes $3,920. Hoy $950. Te ahorras $2,970."
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Boss Bottled o Sauvage?",
+            "voz": "El enlace está en ultraofertas punto eme equis. Y cuéntame en los comentarios: ¿Boss Bottled o Sauvage? ¿Cuál prefieres?",
+            "sub": "Enlace en ultraofertas.mx. ¿Boss Bottled o Sauvage? ¿Cuál prefieres?"
+        }
+    ]
+}
