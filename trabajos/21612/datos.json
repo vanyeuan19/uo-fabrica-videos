@@ -1,0 +1,78 @@
+{
+    "id": 21612,
+    "marca": "Diesel",
+    "modelo": "Reloj Diesel Spiked DZ4667",
+    "antes": 5999,
+    "precio": 2114,
+    "color": "#3fb6ff",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41ymLQJE+fL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31hVmrXQa0L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41CM72LYfpL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas un reloj imponente y negro?",
+            "voz": "¿Buscas un reloj imponente y totalmente negro?",
+            "sub": "¿Buscas un reloj imponente y totalmente negro?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Reloj Diesel Spiked DZ4667",
+            "detalle": "Caja de 49 mm y correa de piel negro",
+            "voz": "Es el reloj Diesel Spiked DZ4667 para hombre, ideal para destacar con estilo llamativo todos los días.",
+            "sub": "Es el reloj Diesel Spiked DZ4667 para hombre, ideal para destacar con estilo llamativo todos los días."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Caja de 49 mm",
+                    "Acero inoxidable con esfera negra"
+                ],
+                [
+                    "",
+                    "Correa de piel",
+                    "De 24 mm de ancho en color negro"
+                ],
+                [
+                    "",
+                    "Resistencia al agua",
+                    "Hasta 50 m apto para nadar"
+                ]
+            ],
+            "voz": "Tiene caja de acero de cuarenta y nueve milímetros. Correa de piel negra y resistencia de cincuenta metros bajo el agua.",
+            "sub": "Tiene caja de acero de 49 mm. Correa de piel negra y resistencia de 50 m bajo el agua."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Uso diario",
+                "Estilo casual",
+                "Natación"
+            ],
+            "voz": "Cómpralo en UltraOfertas.mx para llevar un diseño moderno y llamativo en tu muñeca.",
+            "sub": "Cómpralo en UltraOfertas.mx para llevar un diseño moderno y llamativo en tu muñeca."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba cinco mil novecientos noventa y nueve pesos. Hoy está en dos mil ciento catorce pesos. Te ahorras tres mil ochocientos ochenta y cinco.",
+            "sub": "Antes $5,999. Hoy $2,114. Te ahorras $3,885."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
