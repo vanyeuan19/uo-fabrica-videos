@@ -1,0 +1,54 @@
+{
+    "plantilla": "duelo",
+    "color": "#3fb6ff",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precios al momento de publicar; pueden cambiar.",
+    "tts": "edge",
+    "voz_edge": "es-MX-JorgeNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "titulo": "DUELO",
+            "detalle": "Cámaras: ¿cuál es mejor?",
+            "voz": "Duelo de cámaras. ¿Cuál te llevas?",
+            "sub": "Duelo de cámaras. ¿Cuál te llevas?"
+        },
+        {
+            "tipo": "item",
+            "lado": 1,
+            "img": "img_0.jpg",
+            "nombre": "Cámara para exteriores 2K Ring inalámbrica",
+            "antes": 2149,
+            "precio": 949,
+            "pct": 56,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-N4SW",
+            "voz": "Opción 1: Cámara para exteriores 2K Ring inalámbrica, a 949 pesos, con 56 por ciento de descuento.",
+            "sub": "Opción 1: Cámara para exteriores 2K Ring inalámbrica, a $949 (-56%)"
+        },
+        {
+            "tipo": "item",
+            "lado": 2,
+            "img": "img_1.jpg",
+            "nombre": "TP-Link Tapo D210 Timbre con Cámara",
+            "antes": 1399,
+            "precio": 913.68,
+            "pct": 35,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-N07Y",
+            "voz": "Opción 2: TP-Link Tapo D210 Timbre con Cámara, a 914 pesos, con 35 por ciento de descuento.",
+            "sub": "Opción 2: TP-Link Tapo D210 Timbre con Cámara, a $914 (-35%)"
+        },
+        {
+            "tipo": "voto",
+            "titulo": "¿1 o 2?",
+            "voz": "Vota en comentarios: uno o dos.",
+            "sub": "Vota en comentarios: 1 o 2"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "Comenta 1 o 2",
+            "voz": "Los enlaces están en ultraofertas punto eme equis.",
+            "sub": "Los enlaces están en ultraofertas.mx"
+        }
+    ]
+}
