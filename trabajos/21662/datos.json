@@ -1,0 +1,78 @@
+{
+    "id": 21662,
+    "marca": "Avene",
+    "modelo": "Ultra Fluid Con Color FPS50",
+    "antes": 736,
+    "precio": 242.81,
+    "color": "#22e584",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/318Ah2tGlUL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41-1Z1xzWXL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/519hSgr8QkL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas protector sin brillo?",
+            "voz": "¿Cansada del exceso de brillo en la cara?",
+            "sub": "¿Cansada del exceso de brillo en la cara?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Ultra Fluid Con Color FPS50",
+            "detalle": "Protector solar facial anti-brillo",
+            "voz": "Conoce este protector solar facial con color y FPS cincuenta, ideal para piel grasa o mixta en tu rutina diaria.",
+            "sub": "Conoce este protector solar facial con color y FPS 50, ideal para piel grasa o mixta en tu rutina diaria."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Protección FPS 50",
+                    "Filtro contra rayos UVB, UVA y luz azul"
+                ],
+                [
+                    "",
+                    "Efecto mate 14 horas",
+                    "Controla el brillo durante todo el día"
+                ],
+                [
+                    "",
+                    "Tono claro",
+                    "Unifica la piel con un acabado natural sin efecto blanco"
+                ]
+            ],
+            "voz": "Tiene FPS cincuenta contra rayos UV y luz azul. Ofrece catorce horas de efecto mate. Y su tono claro unifica tu piel sin efecto blanco.",
+            "sub": "Tiene FPS 50 contra rayos UV y luz azul. Ofrece 14 horas de efecto mate. Y su tono claro unifica tu piel sin efecto blanco."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Piel grasa",
+                "Skincare",
+                "Uso diario"
+            ],
+            "voz": "Conviene comprarlo porque su textura ultra fluida se absorbe de inmediato y controla el brillo de tu rostro.",
+            "sub": "Conviene comprarlo porque su textura ultra fluida se absorbe de inmediato y controla el brillo de tu rostro."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba setecientos treinta y seis pesos. Hoy está en doscientos cuarenta y tres pesos. Te ahorras cuatrocientos noventa y tres.",
+            "sub": "Antes $736. Hoy $243. Te ahorras $493."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
