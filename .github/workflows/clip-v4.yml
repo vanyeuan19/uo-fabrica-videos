@@ -37,7 +37,7 @@ jobs:
           T="${{ github.event.inputs.trabajo }}"
           # 30 nov 2026: reels con HyperFrames (mismo estilo que los videos largos). Se activa con el archivo v4/hf_on
           # (o para trabajos prueba-*); si falla, cae a render2.py y no se pierde el clip.
-          if [ -f v4/hf_on ] || [[ "$T" == prueba-* ]]; then
+          if [ -f v4/hf_on ] || [[ "$T" == prueba-* ]] || [[ "$T" == largo-* ]]; then
             python v4/hf.py "$T" && exit 0
             echo "hyperframes fallo; uso render2.py"
           fi
