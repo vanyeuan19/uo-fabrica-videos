@@ -27,6 +27,13 @@ def pesos(v):
 def bajar_ambiente(trab, dest):
     ids = AMBIENTE[int(hashlib.md5(trab.encode()).hexdigest(), 16) % len(AMBIENTE):] + AMBIENTE
     for vid in ids[:3]:
+        if bajar_uno(vid, dest):
+            return True
+    return False
+
+
+def bajar_uno(vid, dest):
+    for _ in range(1):
         tmp = dest + '.tmp'
         try:
             req = urllib.request.Request('https://www.pexels.com/download/video/%s/' % vid, headers={'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/124 Safari/537.36'})
@@ -160,8 +167,37 @@ def armar(c, plantilla, ambiente):
             IN('#%s_k' % p, t0 + 0.05, 30); POP('#%s_i' % p, t0 + 0.1); IN('#%s_a' % p, t0 + 0.4, 30)
             POP('#%s_p' % p, t0 + 3.5); POP('#%s_h' % p, t0 + 4.2)
             A(t0 + 3.6, 'fromTo("#%s_p",{rotation:-8},{rotation:-3,duration:0.6,ease:"elastic.out(1,0.4)"},@)' % p)
+        elif tipo == 'sabias':
+            h = '<div class="sabias" id="%s_s">¿SABÍAS QUE…?</div>' % p
+            if s.get('numero'):
+                h += '<div class="num" id="%s_n">%s</div>' % (p, E(s['numero']))
+            h += '<div class="lbl2" id="%s_d">%s</div>' % (p, E(s.get('dato') or s.get('titulo')))
+            if img:
+                h += foto(img, 'spot sm', p + '_i'); POP('#%s_i' % p, t0 + 1.2)
+            POP('#%s_s' % p, t0 + 0.05); pops.append(t0 + 0.05)
+            A(t0 + 0.05, 'fromTo("#%s_s",{rotation:-6},{rotation:-2,duration:0.8,ease:"elastic.out(1,0.4)"},@)' % p)
+            if s.get('numero'):
+                POP('#%s_n' % p, t0 + 0.7); pops.append(t0 + 0.7)
+            IN('#%s_d' % p, t0 + 1.0, 30)
+        elif tipo == 'numero':
+            h = '<div class="kick" id="%s_k">%s</div><div class="num" id="%s_n">%s</div><div class="lbl" id="%s_d">%s</div>' % (
+                p, E(s.get('kicker') or ''), p, E(s.get('numero')), p, E(s.get('detalle')))
+            if img:
+                h += foto(img, 'spot sm', p + '_i'); POP('#%s_i' % p, t0 + 1.0)
+            IN('#%s_k' % p, t0 + 0.05, 30); POP('#%s_n' % p, t0 + 0.4); IN('#%s_d' % p, t0 + 0.8, 30); pops.append(t0 + 0.4)
+        elif tipo == 'lista':
+            its = s.get('items', [])[:4]
+            h = '<div class="kick" id="%s_k">%s</div>' % (p, E(s.get('kicker') or ''))
+            if img:
+                h += foto(img, 'spot sm', p + '_i'); POP('#%s_i' % p, t0 + 0.15)
+            h += ''.join('<div class="ok" id="%s_l%d"><b>%s %s</b></div>' % (p, j, E(s.get('icono') or '✓'), E(x)) for j, x in enumerate(its))
+            IN('#%s_k' % p, t0 + 0.05, 30)
+            for j in range(len(its)):
+                tj = t0 + 0.6 + (t1 - t0 - 0.8) * j / max(1, len(its)); IN('#%s_l%d' % (p, j), tj, 40); pops.append(tj)
         else:
             h = '<div class="lbl2">%s</div>' % E(s.get('sub'))
+        if s.get('ambiente'):
+            escenas.append('<video id="bv_%s" class="clip broll" src="%s" muted playsinline data-start="%.2f" data-duration="%.2f" data-track-index="8"></video><div id="bvl_%s" class="clip velo" data-start="%.2f" data-duration="%.2f" data-track-index="9"></div>' % (p, E(s['ambiente']), t0, max(0.3, fin - t0), p, t0, max(0.3, fin - t0)))
         escenas.append('<div id="sc_%s" class="clip scene" data-start="%.2f" data-duration="%.2f" data-track-index="1"><div class="in">%s</div></div>' % (p, t0, max(0.3, fin - t0), h))
         if k + 1 < len(segs):
             A(fin - 0.28, 'to("#sc_%s .in",{opacity:0,y:-40,duration:0.25,ease:"power2.in"},@)' % p)
@@ -224,6 +260,12 @@ def main(trab):
             shutil.copy(os.path.join(base, f), os.path.join(proy, 'assets', f))
     c['img0'] = 'assets/img_0.jpg'
     shutil.move(audio, os.path.join(proy, 'assets', 'audio.wav'))
+    for k, s in enumerate(c['segs']):  # tomas de ambiente por escena (videos largos): "pexels": "id1 id2"
+        if s.get('pexels'):
+            for vid in str(s['pexels']).split():
+                if bajar_uno(vid, os.path.join(proy, 'assets', 'b_%d.mp4' % k)):
+                    s['ambiente'] = 'assets/b_%d.mp4' % k
+                    break
     amb = bajar_ambiente(trab, os.path.join(proy, 'assets', 'ambiente.mp4'))
     with open(os.path.join(proy, 'index.html'), 'w', encoding='utf-8') as fh:
         fh.write(armar(c, pl, amb))
