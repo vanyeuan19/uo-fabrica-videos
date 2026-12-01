@@ -1,0 +1,88 @@
+{
+    "plantilla": "top4",
+    "color": "#ffe600",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precios al momento de publicar; pueden cambiar.",
+    "tts": "edge",
+    "voz_edge": "es-MX-JorgeNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "titulo": "TOP 5",
+            "detalle": "escuchar tu Wrapped",
+            "voz": "Spotify ya anunció que su Wrapped 2026 viene muy pronto. Escucha tu resumen del año con estos audífonos y bocinas. Estas son las 5 mejores ofertas para escuchar tu Wrapped. Quédate hasta la número uno.",
+            "sub": "Spotify ya anunció que su Wrapped 2026 viene muy pronto. Escucha tu resumen del año con estos audífonos y bocinas. Las 5 mejores ofertas. Quédate hasta la número 1",
+            "kicker": "SPOTIFY WRAPPED 2026"
+        },
+        {
+            "tipo": "item",
+            "n": 5,
+            "img": "img_0.jpg",
+            "nombre": "Difusor Aromas App Bluetooth Hotel SPA",
+            "antes": 1481,
+            "precio": 740.5,
+            "pct": 50,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-N7BT",
+            "voz": "Número 5: Difusor Aromas App Bluetooth Hotel SPA, de 1,481 a 741 pesos.",
+            "sub": "Número 5: Difusor Aromas App Bluetooth Hotel SPA, de $1,481 a $741"
+        },
+        {
+            "tipo": "item",
+            "n": 4,
+            "img": "img_1.jpg",
+            "nombre": "Wacom Intuos CTL6100WLK0 Bluetooth Mediana N…",
+            "antes": 4735.12,
+            "precio": 1999,
+            "pct": 58,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-NCN0",
+            "voz": "Número 4: Wacom Intuos CTL6100WLK0 Bluetooth Mediana N…, de 4,735 a 1,999 pesos.",
+            "sub": "Número 4: Wacom Intuos CTL6100WLK0 Bluetooth Mediana N…, de $4,735 a $1,999"
+        },
+        {
+            "tipo": "item",
+            "n": 3,
+            "img": "img_2.jpg",
+            "nombre": "Sony Audífonos Inalámbricos WI-C100 Blanco",
+            "antes": 649,
+            "precio": 366,
+            "pct": 44,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-MXEF",
+            "voz": "Número 3: Sony Audífonos Inalámbricos WI-C100 Blanco, de 649 a 366 pesos.",
+            "sub": "Número 3: Sony Audífonos Inalámbricos WI-C100 Blanco, de $649 a $366"
+        },
+        {
+            "tipo": "item",
+            "n": 2,
+            "img": "img_3.jpg",
+            "nombre": "Bose QuietComfort Ultra Audífonos Inalámbric…",
+            "antes": 8999,
+            "precio": 4999,
+            "pct": 44,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-N9EF",
+            "voz": "Número 2: Bose QuietComfort Ultra Audífonos Inalámbric…, de 8,999 a 4,999 pesos.",
+            "sub": "Número 2: Bose QuietComfort Ultra Audífonos Inalámbric…, de $8,999 a $4,999"
+        },
+        {
+            "tipo": "item",
+            "n": 1,
+            "img": "img_4.jpg",
+            "nombre": "JBL Vibe Buds Audífonos Inalámbricos Bluetooth",
+            "antes": 1299,
+            "precio": 669,
+            "pct": 48,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-MXRN",
+            "voz": "Número 1: JBL Vibe Buds Audífonos Inalámbricos Bluetooth, de 1,299 a 669 pesos.",
+            "sub": "Número 1: JBL Vibe Buds Audífonos Inalámbricos Bluetooth, de $1,299 a $669"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Cuál te llevas? Del 1 al 5",
+            "voz": "Los enlaces están en ultraofertas punto eme equis. ¿Cuál te llevas? Comenta su número.",
+            "sub": "Los enlaces están en ultraofertas.mx. ¿Cuál te llevas? Comenta su número"
+        }
+    ]
+}
