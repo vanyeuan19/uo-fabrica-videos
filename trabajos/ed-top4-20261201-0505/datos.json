@@ -1,0 +1,88 @@
+{
+    "plantilla": "top4",
+    "color": "#ffe600",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precios al momento de publicar; pueden cambiar.",
+    "tts": "edge",
+    "voz_edge": "es-MX-JorgeNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "titulo": "TOP 5",
+            "detalle": "Fragancias · Navidad",
+            "voz": "Las 5 mejores ofertas en fragancias de esta Navidad. Quédate hasta la número uno.",
+            "sub": "Las 5 mejores ofertas en fragancias de esta Navidad. Quédate hasta la número 1",
+            "kicker": "NAVIDAD"
+        },
+        {
+            "tipo": "item",
+            "n": 5,
+            "img": "img_0.jpg",
+            "nombre": "BOSS Bottled Tonic Eau de Toilette",
+            "antes": 885,
+            "precio": 621,
+            "pct": 30,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-N8N0",
+            "voz": "Número 5: BOSS Bottled Tonic Eau de Toilette, de 885 a 621 pesos.",
+            "sub": "Número 5: BOSS Bottled Tonic Eau de Toilette, de $885 a $621"
+        },
+        {
+            "tipo": "item",
+            "n": 4,
+            "img": "img_1.jpg",
+            "nombre": "Rayhaan Divine Eau de Parfum Unisex",
+            "antes": 861.18,
+            "precio": 580,
+            "pct": 33,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-N249",
+            "voz": "Número 4: Rayhaan Divine Eau de Parfum Unisex, de 861 a 580 pesos.",
+            "sub": "Número 4: Rayhaan Divine Eau de Parfum Unisex, de $861 a $580"
+        },
+        {
+            "tipo": "item",
+            "n": 3,
+            "img": "img_2.jpg",
+            "nombre": "Náutica Voyage N-83 Eau de Toilette",
+            "antes": 389,
+            "precio": 169.98,
+            "pct": 56,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-N32V",
+            "voz": "Número 3: Náutica Voyage N-83 Eau de Toilette, de 389 a 170 pesos.",
+            "sub": "Número 3: Náutica Voyage N-83 Eau de Toilette, de $389 a $170"
+        },
+        {
+            "tipo": "item",
+            "n": 2,
+            "img": "img_3.jpg",
+            "nombre": "Nautica Voyage Eau de Toilette 100",
+            "antes": 389,
+            "precio": 164.99,
+            "pct": 58,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-N6T3",
+            "voz": "Número 2: Nautica Voyage Eau de Toilette 100, de 389 a 165 pesos.",
+            "sub": "Número 2: Nautica Voyage Eau de Toilette 100, de $389 a $165"
+        },
+        {
+            "tipo": "item",
+            "n": 1,
+            "img": "img_4.jpg",
+            "nombre": "Hugo Boss The Scent Eau de",
+            "antes": 3074,
+            "precio": 920.21,
+            "pct": 70,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-N3H4",
+            "voz": "Número 1: Hugo Boss The Scent Eau de, de 3,074 a 920 pesos.",
+            "sub": "Número 1: Hugo Boss The Scent Eau de, de $3,074 a $920"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Cuál te llevas? Del 1 al 5",
+            "voz": "Los enlaces están en ultraofertas punto eme equis. ¿Cuál te llevas? Comenta su número.",
+            "sub": "Los enlaces están en ultraofertas.mx. ¿Cuál te llevas? Comenta su número"
+        }
+    ]
+}
