@@ -42,6 +42,25 @@ jobs:
             echo "hyperframes fallo; uso render2.py"
           fi
           python v4/render2.py "$T" || python v4/render.py "$T"
+      - name: Transcribir la voz (control de calidad de la Fabrica de Videos)
+        # 2 dic 2026: Whisper gratis en el runner. Escribe salida/<trabajo>.voz.json con lo que de verdad se oye;
+        # el sitio (snippet 533) lo compara con el guion antes de publicar. Si falla, no frena nada.
+        continue-on-error: true
+        timeout-minutes: 10
+        run: |
+          T="${{ github.event.inputs.trabajo }}"
+          pip install -q faster-whisper
+          python - "$T" <<'PY'
+          import sys, json
+          from faster_whisper import WhisperModel
+          t = sys.argv[1]
+          m = WhisperModel("small", device="cpu", compute_type="int8")
+          segs, info = m.transcribe("salida/%s.mp4" % t, language="es", beam_size=1)
+          out = [{"a": round(s.start, 2), "b": round(s.end, 2), "t": s.text.strip()} for s in segs]
+          json.dump({"modelo": "whisper-small", "texto": " ".join(x["t"] for x in out), "segmentos": out, "duracion": info.duration},
+                    open("salida/%s.voz.json" % t, "w"), ensure_ascii=False)
+          print("transcripcion:", len(out), "segmentos")
+          PY
       - uses: actions/upload-artifact@v4
         # 27 nov 2026: la cuota de artefactos se lleno (82 guardados a 90 dias) y este paso fallaba, asi que
         # no se guardaba el MP4 y el sitio descartaba todos los clips. La copia es opcional: 1 dia y sin frenar.
