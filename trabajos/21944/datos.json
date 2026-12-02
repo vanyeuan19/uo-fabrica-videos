@@ -1,0 +1,78 @@
+{
+    "id": 21944,
+    "marca": "Lacoste",
+    "modelo": "Blanc EDT 100 ml",
+    "antes": 1949.99,
+    "precio": 755.89,
+    "color": "#3fb6ff",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41lGBWTjXlL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41WnXL6NVdL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51tY5hSqJNL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas un perfume fresco y versátil?",
+            "voz": "¿Buscas un perfume fresco y versátil para todos los días?",
+            "sub": "¿Buscas un perfume fresco y versátil para todos los días?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Blanc EDT 100 ml",
+            "detalle": "Fragancia cítrica y amaderada",
+            "voz": "Conoce Lacoste Blanc en su presentación de cien mililitros, el eau de toilette ideal para hombres que buscan frescura diaria.",
+            "sub": "Conoce Lacoste Blanc en su presentación de 100 ml, el eau de toilette ideal para hombres que buscan frescura diaria."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Volumen",
+                    "100 ml o tres punto tres onzas"
+                ],
+                [
+                    "",
+                    "Perfil",
+                    "Cítrico y amaderado fresco"
+                ],
+                [
+                    "",
+                    "Origen",
+                    "Reino Unido"
+                ]
+            ],
+            "voz": "Disfruta de cien mililitros de aroma fresco, con notas cítricas y amaderadas, directo desde el Reino Unido.",
+            "sub": "Disfruta de 100 ml de aroma fresco, con notas cítricas y amaderadas, directo desde el Reino Unido."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Uso diario",
+                "Oficina",
+                "Deporte"
+            ],
+            "voz": "Cómpralo ahora en UltraOfertas para llevar un aroma limpio y versátil en tu rutina diaria.",
+            "sub": "Cómpralo ahora en UltraOfertas para llevar un aroma limpio y versátil en tu rutina diaria."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba mil novecientos cincuenta pesos. Hoy está en setecientos cincuenta y seis pesos. Te ahorras mil ciento noventa y cuatro.",
+            "sub": "Antes $1,950. Hoy $756. Te ahorras $1,194."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
