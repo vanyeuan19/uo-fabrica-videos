@@ -1,0 +1,78 @@
+{
+    "id": 22104,
+    "marca": "UltraOfertas.mx",
+    "modelo": "Tuercas Orion Motor Tech",
+    "antes": 309.48,
+    "precio": 83.35,
+    "color": "#3fb6ff",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41IYa1SfGTL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41G2efGnzAL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51idZkGgRPL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Necesitas cambiar tus tuercas?",
+            "voz": "¿Buscas seguridad y calidad para tus llantas?",
+            "sub": "¿Buscas seguridad y calidad para tus llantas?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Tuercas Orion Motor Tech",
+            "detalle": "Juego de 20 tuercas cónicas",
+            "voz": "Este juego de veinte tuercas es ideal para reemplazar piezas desgastadas en tu auto.",
+            "sub": "Este juego de 20 tuercas es ideal para reemplazar piezas desgastadas en tu auto."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Juego de 20 piezas",
+                    "Paquete listo para instalar"
+                ],
+                [
+                    "",
+                    "Acero Q235",
+                    "Forjado en frío y tratado"
+                ],
+                [
+                    "",
+                    "Acabado en cromo",
+                    "Resistencia a la corrosión"
+                ]
+            ],
+            "voz": "Incluye un juego de veinte piezas. Son de acero Q235 forjado en frío. Tienen acabado en cromo contra la corrosión.",
+            "sub": "Incluye un juego de 20 piezas. Son de acero Q235 forjado en frío. Tienen acabado en cromo contra la corrosión."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Ford",
+                "Jeep",
+                "Autos"
+            ],
+            "voz": "Compra este juego en UltraOfertas para asegurar tus ruedas con calidad garantizada.",
+            "sub": "Compra este juego en UltraOfertas para asegurar tus ruedas con calidad garantizada."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba trescientos nueve pesos. Hoy está en ochenta y tres pesos. Te ahorras doscientos veintiséis.",
+            "sub": "Antes $309. Hoy $83. Te ahorras $226."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
