@@ -1,0 +1,117 @@
+{
+    "plantilla": "largo",
+    "id": 21552,
+    "modelo": "Huawei Watch Fit 5 Pro",
+    "antes": 6999,
+    "precio": 3399,
+    "color": "#FFD400",
+    "tts": "gemini",
+    "voz_edge": "es-MX-DaliaNeural",
+    "pie": "#Publicidad · Contiene enlaces de afiliado. Precio publicado el 30 Nov 2026; puede cambiar. · Imágenes: Amazon",
+    "segs": [
+        {
+            "tipo": "gancho",
+            "titulo": "Pantalla de reloj premium, precio de pulsera",
+            "voz": "Este reloj tiene una pantalla tan brillante como la de los relojes más caros, cristal de zafiro y batería para más de una semana. Y hoy tiene un descuentazo. Quédate, porque te digo por qué vale cada peso, y algo que casi nadie sabe de él.",
+            "sub": "Pantalla brillantísima, cristal de zafiro y batería de más de una semana. Hoy con descuentazo. Quédate: te digo por qué vale cada peso.",
+            "img": "img_0.jpg",
+            "pexels": "39481766 30146916"
+        },
+        {
+            "tipo": "foto",
+            "rotulo": "Huawei Watch Fit 5 Pro",
+            "detalle": "Edición naranja, correa de nailon",
+            "voz": "Es el Huawei Watch Fit cinco Pro, en su edición naranja con correa de nailon tejida. Salió este año y es lo más nuevo de la línea Fit. Pesa unos treinta gramos sin correa y mide nueve punto cinco milímetros de grosor, así que casi ni lo sientes, ni de día ni para dormir.",
+            "sub": "Huawei Watch Fit 5 Pro, edición naranja. Lo más nuevo de la línea Fit: unos 30 g y 9.5 mm de grosor.",
+            "img": "img_1.jpg"
+        },
+        {
+            "tipo": "numero",
+            "detalle": "nits en una pantalla AMOLED de 1.92 pulgadas",
+            "kicker": "BRILLO MÁXIMO",
+            "numero": "3,000",
+            "voz": "Su pantalla AMOLED es de uno punto noventa y dos pulgadas y llega a tres mil nits de brillo. Eso quiere decir que la lees perfecto aunque estés a pleno sol. Además va protegida con cristal de zafiro y un bisel de titanio.",
+            "sub": "Pantalla AMOLED de 1.92\" con hasta 3,000 nits: se lee perfecto a pleno sol. Cristal de zafiro y bisel de titanio.",
+            "img": "img_0.jpg"
+        },
+        {
+            "tipo": "specs",
+            "voz": "Ahora lo importante. La batería dura hasta diez días con uso ligero, y se carga completa en una hora. Trae GPS de doble banda para que tus rutas salgan precisas. Aguanta cinco atmósferas y hasta buceo en apnea a cuarenta metros. Y mide tu ritmo cardiaco, tu sueño y hasta te hace un electrocardiograma en treinta segundos.",
+            "sub": "Hasta 10 días de batería y carga completa en 1 hora. GPS de doble banda, 5 ATM y apnea a 40 m. Ritmo cardiaco, sueño y ECG en 30 s.",
+            "specs": [
+                [
+                    "",
+                    "Batería",
+                    "Hasta 10 días de uso ligero"
+                ],
+                [
+                    "",
+                    "GPS",
+                    "Doble banda, muy preciso"
+                ],
+                [
+                    "",
+                    "Agua",
+                    "5 ATM y apnea hasta 40 m"
+                ]
+            ],
+            "img": "img_2.jpg",
+            "pexels": "37062719 39657533"
+        },
+        {
+            "tipo": "sabias",
+            "numero": "25 h",
+            "dato": "de GPS continuo en modo trail running",
+            "voz": "¿Sabías que en su modo de trail running el GPS puede funcionar hasta veinticinco horas seguidas? Te guía por la ruta, te dice cuánto te falta y te avisa si te sales del camino.",
+            "sub": "¿Sabías que en trail running su GPS aguanta hasta 25 horas? Te guía, te dice cuánto falta y te avisa si te sales de la ruta.",
+            "pexels": "35571635 19806114"
+        },
+        {
+            "tipo": "lista",
+            "kicker": "LO QUE CASI NADIE SABE",
+            "icono": "🤫",
+            "voz": "Y ahora, lo que casi nadie sabe. Trae mapas de más de diecisiete mil campos de golf, con tu tarjeta de puntos en vivo. Tiene treinta mini entrenamientos animados que puedes hacer en cualquier lado, en unos minutos. Y suma más de cien modos de ejercicio, del gimnasio al ciclismo.",
+            "sub": "Mapas de más de 17,000 campos de golf, 30 mini entrenamientos animados y más de 100 modos de ejercicio.",
+            "items": [
+                "Más de 17,000 campos de golf",
+                "30 mini entrenamientos animados",
+                "Más de 100 modos de ejercicio"
+            ]
+        },
+        {
+            "tipo": "foto",
+            "rotulo": "Te cuida también de noche",
+            "detalle": "Sueño, estrés y salud femenina",
+            "voz": "De noche también trabaja. Analiza tus fases de sueño, vigila tu estrés y lleva el seguimiento del ciclo menstrual. Todo lo ves claro en la app Huawei Health, y funciona con Android y con iPhone.",
+            "sub": "Analiza tu sueño y tu estrés, y lleva el ciclo menstrual. Todo en Huawei Health, con Android o iPhone.",
+            "img": "img_0.jpg",
+            "pexels": "33475549 39054455"
+        },
+        {
+            "tipo": "lista",
+            "kicker": "POR QUÉ VALE LA PENA",
+            "icono": "✓",
+            "voz": "¿Por qué vale la pena? Porque tienes una pantalla brillante con zafiro, batería de más de una semana, un GPS de verdad para correr o rodar, y es tan ligero que te lo olvidas puesto. Las reseñas lo ponen entre los mejores relojes deportivos por su precio. Y por lo que cuesta hoy, es una gran compra.",
+            "sub": "Pantalla con zafiro, batería de más de una semana, GPS preciso y súper ligero. Por lo que cuesta hoy, es una gran compra.",
+            "items": [
+                "Pantalla brillante con cristal de zafiro",
+                "Batería de más de una semana",
+                "GPS preciso para correr y rodar",
+                "Ligero y cómodo todo el día"
+            ]
+        },
+        {
+            "tipo": "precio",
+            "voz": "Normalmente cuesta 6,999 pesos, y hoy lo encontramos en 3,399. Te ahorras 3,600 pesos.",
+            "sub": "Antes $6,999. Hoy $3,399. Te ahorras $3,600."
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Para correr o para diario?",
+            "voz": "Y si buscas regalo de Navidad, este le atina. El enlace está en ultraofertas punto eme equis. Y cuéntame en los comentarios: ¿tú lo usarías para correr o para el día a día?",
+            "sub": "¿Regalo de Navidad? Este le atina. Enlace en ultraofertas.mx. ¿Lo usarías para correr o para diario?"
+        }
+    ],
+    "voz": "Kore",
+    "audio_unico": "voz_completa.wav"
+}
