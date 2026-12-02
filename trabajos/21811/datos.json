@@ -1,0 +1,78 @@
+{
+    "id": 21811,
+    "marca": "Amazon México",
+    "modelo": "Cafetera Espresso 20 Bar",
+    "antes": 2999,
+    "precio": 1498,
+    "color": "#ff3d7f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41xzPCo3sZL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51OwdGdqxGL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51z-0KfH7nL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Cansado de gastar en café?",
+            "voz": "¿Quieres un café de cafetería pero sin salir de casa?",
+            "sub": "¿Quieres un café de cafetería pero sin salir de casa?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Cafetera Espresso 20 Bar",
+            "detalle": "Con espumador y pantalla táctil",
+            "voz": "Conoce la cafetera espresso profesional de veinte bar, ideal para los amantes del buen café en casa o en la oficina.",
+            "sub": "Conoce la cafetera espresso profesional de 20 bar, ideal para los amantes del buen café en casa o en la oficina."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Presión profesional",
+                    "Bomba de veinte bar y motor de mil trescientos cincuenta watts para un sabor intenso."
+                ],
+                [
+                    "",
+                    "Pantalla táctil",
+                    "Opciones para taza individual, doble y control total con un solo toque."
+                ],
+                [
+                    "",
+                    "Sistema de vapor",
+                    "Varilla avanzada para crear microespuma cremosa de nivel barista."
+                ]
+            ],
+            "voz": "Disfruta una presión de veinte bar con su potente motor, controla todo fácilmente en su pantalla táctil y crea microespuma con su varilla de vapor.",
+            "sub": "Disfruta una presión de 20 bar con su potente motor, controla todo fácilmente en su pantalla táctil y crea microespuma con su varilla de vapor."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Cocina",
+                "Oficina",
+                "Capuchinos"
+            ],
+            "voz": "Cómprala hoy en UltraOfertas para consentirte con capuchinos perfectos cada mañana y ahorrar dinero en tus bebidas favoritas.",
+            "sub": "Cómprala hoy en UltraOfertas para consentirte con capuchinos perfectos cada mañana y ahorrar dinero en tus bebidas favoritas."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba dos mil novecientos noventa y nueve pesos. Hoy está en mil cuatrocientos noventa y ocho pesos. Te ahorras mil quinientos uno.",
+            "sub": "Antes $2,999. Hoy $1,498. Te ahorras $1,501."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
