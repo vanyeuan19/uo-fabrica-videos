@@ -9,8 +9,10 @@ on:
       trabajo:
         description: 'Carpeta del trabajo en trabajos/'
         required: true
+# 2 dic 2026: un grupo por trabajo. Con un solo grupo, GitHub cancelaba los trabajos que esperaban en cola
+# cuando llegaba otro, y se perdian clips.
 concurrency:
-  group: clip-v4
+  group: clip-v4-${{ github.event.inputs.trabajo }}
   cancel-in-progress: false
 permissions:
   contents: write
@@ -75,5 +77,4 @@ jobs:
           git config user.email "fabrica@ultraofertas.mx"
           git add -f salida/*.mp4 salida/*.json || git add -f salida/*.mp4
           git commit -m "clip ${{ github.event.inputs.trabajo }}" || echo "sin cambios"
-          git pull --rebase -q || true
-          git push
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push && break; sleep $((i*7)); done
