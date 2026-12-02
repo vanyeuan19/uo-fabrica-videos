@@ -51,8 +51,10 @@ jobs:
         timeout-minutes: 10
         run: |
           T="${{ github.event.inputs.trabajo }}"
-          pip install -q faster-whisper
-          python - "$T" <<'PY'
+          # entorno aparte: el PyAV que instalan las otras dependencias choca con faster-whisper (metadata_errors)
+          python -m venv /tmp/whisper
+          /tmp/whisper/bin/pip install -q faster-whisper
+          /tmp/whisper/bin/python - "$T" <<'PY'
           import sys, json
           from faster_whisper import WhisperModel
           t = sys.argv[1]
