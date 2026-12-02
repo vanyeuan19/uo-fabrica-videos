@@ -1,0 +1,78 @@
+{
+    "id": 22129,
+    "marca": "Veloci",
+    "modelo": "Bicicleta Warriors R16",
+    "antes": 5999,
+    "precio": 1999,
+    "color": "#ff8a1f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41oy+0RzJGL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31F3PuDl+nL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/211KXqIKBDL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas bici para tus hijos?",
+            "voz": "¿Buscas una bicicleta infantil ideal para tus hijos?",
+            "sub": "¿Buscas una bicicleta infantil ideal para tus hijos?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Bicicleta Warriors R16",
+            "detalle": "Diseño naranja ideal para niños",
+            "voz": "Conoce la bicicleta infantil Veloci Warriors con rodada dieciséis, perfecta para niños de cuatro a seis años que quieren divertirse.",
+            "sub": "Conoce la bicicleta infantil Veloci Warriors con rodada 16, perfecta para niños de 4 a 6 años que quieren divertirse."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Rodada 16",
+                    "Tamaño adecuado para niños"
+                ],
+                [
+                    "",
+                    "Edad ideal",
+                    "Diseñada para 4 a 6 años"
+                ],
+                [
+                    "",
+                    "Para quiénes",
+                    "Principiantes y con experiencia"
+                ]
+            ],
+            "voz": "Tiene rodada dieciséis. Está diseñada para edades de cuatro a seis años. Es perfecta tanto para principiantes como para experimentados.",
+            "sub": "Tiene rodada 16. Está diseñada para edades de 4 a 6 años. Es perfecta tanto para principiantes como para experimentados."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Parque",
+                "Casa",
+                "Paseos"
+            ],
+            "voz": "Es un excelente regalo que brinda aventura y diversión, poniendo una gran sonrisa en el rostro de los pequeños.",
+            "sub": "Es un excelente regalo que brinda aventura y diversión, poniendo una gran sonrisa en el rostro de los pequeños."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba cinco mil novecientos noventa y nueve pesos. Hoy está en mil novecientos noventa y nueve pesos. Te ahorras cuatro mil.",
+            "sub": "Antes $5,999. Hoy $1,999. Te ahorras $4,000."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
