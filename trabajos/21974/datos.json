@@ -1,0 +1,78 @@
+{
+    "id": 21974,
+    "marca": "Huawei",
+    "modelo": "Watch Fit 5 Negro",
+    "antes": 4499,
+    "precio": 1999,
+    "color": "#22e584",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41gqLPO2uXL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41etFp1zGHL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41m3SuBWkjL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas un smartwatch ultraliviano?",
+            "voz": "¿Buscas un reloj inteligente super ligero para todo el día?",
+            "sub": "¿Buscas un reloj inteligente super ligero para todo el día?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Watch Fit 5 Negro",
+            "detalle": "Smartwatch GPS ultraliviano",
+            "voz": "Conoce el Huawei Watch Fit 5 Negro, pesa solo veintisiete gramos y es ideal para correr o dormir sin molestias.",
+            "sub": "Conoce el Huawei Watch Fit 5 Negro, pesa solo 27 g y es ideal para correr o dormir sin molestias."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Batería",
+                    "Hasta 10 días de autonomía"
+                ],
+                [
+                    "",
+                    "Salud",
+                    "Monitoreo avanzado con GPS"
+                ],
+                [
+                    "",
+                    "Conectividad",
+                    "Compatible con iOS y Android"
+                ]
+            ],
+            "voz": "Disfruta hasta diez días de batería con carga rápida, monitoreo avanzado de salud con GPS integrado, y perfecta compatibilidad con iOS y Android.",
+            "sub": "Disfruta hasta 10 días de batería con carga rápida, monitoreo avanzado de salud con GPS integrado, y perfecta compatibilidad con iOS y Android."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Correr",
+                "Dormir",
+                "Viajes"
+            ],
+            "voz": "Cómpralo hoy en UltraOfertas punto eme equ y estrena comodidad total en tu muñeca.",
+            "sub": "Cómpralo hoy en UltraOfertas.mx y estrena comodidad total en tu muñeca."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba cuatro mil cuatrocientos noventa y nueve pesos. Hoy está en mil novecientos noventa y nueve pesos. Te ahorras dos mil quinientos.",
+            "sub": "Antes $4,499. Hoy $1,999. Te ahorras $2,500."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
