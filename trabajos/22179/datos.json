@@ -1,0 +1,78 @@
+{
+    "id": 22179,
+    "marca": "Soundcore Anker",
+    "modelo": "Boom 3i Bocina Bluetooth",
+    "antes": 2499,
+    "precio": 1399,
+    "color": "#ff3d7f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41oVBsHI-9L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41z7SZjP7oL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51ITQrZPi5L._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Bocina que flota y resiste sal marina?",
+            "voz": "Buscas una bocina resistente para alberca y playa que flote y no se hunda.",
+            "sub": "Buscas una bocina resistente para alberca y playa que flote y no se hunda."
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Boom 3i Bocina Bluetooth",
+            "detalle": "50W y IP68",
+            "voz": "Es la Soundcore Anker Boom 3i, una bocina Bluetooth todoterreno para amantes de la aventura acuática.",
+            "sub": "Es la Soundcore Anker Boom 3i, una bocina Bluetooth todoterreno para amantes de la aventura acuática."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Potencia de cincuenta watts",
+                    "Cincuenta watts con BassUp dos punto cero y bajos intensos"
+                ],
+                [
+                    "",
+                    "Resistencia IP68",
+                    "Impermeable y cinco veces más resistente al agua salada"
+                ],
+                [
+                    "",
+                    "Dieciséis horas de batería",
+                    "Dieciséis horas de reproducción continua y control desde la app"
+                ]
+            ],
+            "voz": "Ofrece cincuenta watts de potencia con bajos intensos. Cuenta con certificación IP68 y alta resistencia al agua salada. Además, te da dieciséis horas de batería.",
+            "sub": "Ofrece 50W de potencia con bajos intensos. Cuenta con certificación IP68 y alta resistencia al agua salada. Además, te da 16 horas de batería."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Alberca",
+                "Playa",
+                "Kayaking"
+            ],
+            "voz": "Conviene comprarla porque resiste condiciones extremas, flota en el agua y ofrece gran potencia al aire libre.",
+            "sub": "Conviene comprarla porque resiste condiciones extremas, flota en el agua y ofrece gran potencia al aire libre."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba dos mil cuatrocientos noventa y nueve pesos. Hoy está en mil trescientos noventa y nueve pesos. Te ahorras mil cien.",
+            "sub": "Antes $2,499. Hoy $1,399. Te ahorras $1,100."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
