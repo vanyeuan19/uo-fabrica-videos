@@ -1,0 +1,56 @@
+{
+    "plantilla": "duelo",
+    "color": "#3fb6ff",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precios al momento de publicar; pueden cambiar.",
+    "tts": "gemini",
+    "voz_edge": "es-MX-DaliaNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "titulo": "DUELO",
+            "detalle": "Relojes: ¿cuál es mejor?",
+            "voz": "Duelo de relojes. ¿Cuál te llevas?",
+            "sub": "Duelo de relojes. ¿Cuál te llevas?"
+        },
+        {
+            "tipo": "item",
+            "lado": 1,
+            "img": "img_0.jpg",
+            "nombre": "Invicta Reloj Mujer 45mm Acero Inoxidable",
+            "antes": 1548.51,
+            "precio": 849.51,
+            "pct": 45,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-NH9C",
+            "voz": "Opción 1: Invicta Reloj Mujer 45mm Acero Inoxidable, a 850 pesos, con 45 por ciento de descuento.",
+            "sub": "Opción 1: Invicta Reloj Mujer 45mm Acero Inoxidable, a $850 (-45%)"
+        },
+        {
+            "tipo": "item",
+            "lado": 2,
+            "img": "img_1.jpg",
+            "nombre": "Casio AQ-800E-7A Reloj Vintage para Hombre",
+            "antes": 1549,
+            "precio": 894,
+            "pct": 42,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-NG85",
+            "voz": "Opción 2: Casio Reloj Vintage para Hombre, a 894 pesos, con 42 por ciento de descuento.",
+            "sub": "Opción 2: Casio AQ-800E-7A Reloj Vintage para Hombre, a $894 (-42%)"
+        },
+        {
+            "tipo": "voto",
+            "titulo": "¿1 o 2?",
+            "voz": "Vota en comentarios: uno o dos.",
+            "sub": "Vota en comentarios: 1 o 2"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "Comenta 1 o 2",
+            "voz": "Los enlaces están en ultraofertas punto eme equis.",
+            "sub": "Los enlaces están en ultraofertas.mx"
+        }
+    ],
+    "voz": "Kore",
+    "audio_unico": "voz_completa.wav"
+}
