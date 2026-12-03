@@ -1,0 +1,78 @@
+{
+    "id": 22239,
+    "marca": "Cuisinart",
+    "modelo": "Cafetera Espresso Grind & Brew",
+    "antes": 19999,
+    "precio": 7999.6,
+    "color": "#ff3d7f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/31+-VRM-W8L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41BBkwlJdSL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41CdYvNAnLL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Quieres café recién molido en casa?",
+            "voz": "¿Quieres preparar un café de bar desde tu casa?",
+            "sub": "¿Quieres preparar un café de bar desde tu casa?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Cafetera Espresso Grind & Brew",
+            "detalle": "Molino integrado y 20 bares de presión",
+            "voz": "Conoce la máquina de espresso con molino integrado ideal para consentirte por las mañanas.",
+            "sub": "Conoce la máquina de espresso con molino integrado ideal para consentirte por las mañanas."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "16 niveles de molienda",
+                    "Molino cónico para granos frescos"
+                ],
+                [
+                    "",
+                    "20 bares de presión",
+                    "Para un espresso con gran cuerpo"
+                ],
+                [
+                    "",
+                    "Depósito de 2.2 L",
+                    "Frontal y fácil de rellenar"
+                ]
+            ],
+            "voz": "Disfruta dieciséis niveles de molienda en su molino cónico. Obtén un gran cuerpo con sus veinte bares de presión y rellena fácilmente su depósito de dos punto dos litros.",
+            "sub": "Disfruta 16 niveles de molienda en su molino cónico. Obtén un gran cuerpo con sus 20 bares de presión y rellena fácilmente su depósito de 2.2 L."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Cocina",
+                "Café en grano",
+                "Espresso"
+            ],
+            "voz": "Cómprala en UltraOfertas punto eme equ para controlar cada paso de tu café matutino.",
+            "sub": "Cómprala en UltraOfertas.mx para controlar cada paso de tu café matutino."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba diecinueve mil novecientos noventa y nueve pesos. Hoy está en ocho mil pesos. Te ahorras once mil novecientos noventa y nueve.",
+            "sub": "Antes $19,999. Hoy $8,000. Te ahorras $11,999."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
