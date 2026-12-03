@@ -1,0 +1,78 @@
+{
+    "id": 22244,
+    "marca": "JBL",
+    "modelo": "Cinema SB580",
+    "antes": 7599,
+    "precio": 3875,
+    "color": "#3fb6ff",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/31Ts0OuEzcL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/11F6PScFJrL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/21IIQM78b-L._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Quieres cine en casa con más potencia?",
+            "voz": "¿Quieres transformar tu sala en un cine con cuatrocientos cuarenta watts de potencia?",
+            "sub": "¿Quieres transformar tu sala en un cine con 440W de potencia?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Cinema SB580",
+            "detalle": "Barra de Sonido 3.1 440 W Dolby Atmos",
+            "voz": "Conoce la barra de sonido JBL Cinema SB580 con subwoofer independiente, ideal para mejorar el audio de tu pantalla.",
+            "sub": "Conoce la barra de sonido JBL Cinema SB580 con subwoofer independiente, ideal para mejorar el audio de tu pantalla."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Potencia total",
+                    "440 W con subwoofer independiente"
+                ],
+                [
+                    "",
+                    "Tecnología",
+                    "Virtual Dolby Atmos para cine"
+                ],
+                [
+                    "",
+                    "Conectividad",
+                    "Bluetooth 5.3 y HDMI eARC"
+                ]
+            ],
+            "voz": "Disfruta cuatrocientos cuarenta watts de potencia con subwoofer. Vive efectos de cine virtual Dolby Atmos. Conecta por bluetooth cinco punto tres sin cables.",
+            "sub": "Disfruta 440W de potencia con subwoofer. Vive efectos de cine virtual Dolby Atmos. Conecta por Bluetooth 5.3 sin cables."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Salas",
+                "Películas",
+                "Música"
+            ],
+            "voz": "Cómprala en UltraOfertas para mejorar diálogos y graves en tus series y películas favoritas de forma sencilla.",
+            "sub": "Cómprala en UltraOfertas para mejorar diálogos y graves en tus series y películas favoritas de forma sencilla."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba siete mil quinientos noventa y nueve pesos. Hoy está en tres mil ochocientos setenta y cinco pesos. Te ahorras tres mil setecientos veinticuatro.",
+            "sub": "Antes $7,599. Hoy $3,875. Te ahorras $3,724."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
