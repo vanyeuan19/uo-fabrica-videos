@@ -1,0 +1,90 @@
+{
+    "plantilla": "top4",
+    "color": "#ffe600",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precios al momento de publicar; pueden cambiar.",
+    "tts": "gemini",
+    "voz_edge": "es-MX-JorgeNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "titulo": "TOP 5",
+            "detalle": "Videojuegos · Navidad",
+            "voz": "Las 5 mejores ofertas en videojuegos de esta Navidad. Quédate hasta la número uno.",
+            "sub": "Las 5 mejores ofertas en videojuegos de esta Navidad. Quédate hasta la número 1",
+            "kicker": "NAVIDAD"
+        },
+        {
+            "tipo": "item",
+            "n": 5,
+            "img": "img_0.jpg",
+            "nombre": "EA Sports FC 27 FC27 Edition",
+            "antes": 1599,
+            "precio": 999,
+            "pct": 38,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-NGWH",
+            "voz": "Número 5: EA Sports FC 27 FC27 Edition, de 1,599 a 999 pesos.",
+            "sub": "Número 5: EA Sports FC 27 FC27 Edition, de $1,599 a $999"
+        },
+        {
+            "tipo": "item",
+            "n": 4,
+            "img": "img_1.jpg",
+            "nombre": "EA Sports FC 27 Xbox Series",
+            "antes": 1599,
+            "precio": 999,
+            "pct": 38,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-NVWH",
+            "voz": "Número 4: EA Sports FC 27 Xbox Series, de 1,599 a 999 pesos.",
+            "sub": "Número 4: EA Sports FC 27 Xbox Series, de $1,599 a $999"
+        },
+        {
+            "tipo": "item",
+            "n": 3,
+            "img": "img_2.jpg",
+            "nombre": "EA SPORTS FC 27 PlayStation 5",
+            "antes": 1599,
+            "precio": 999,
+            "pct": 38,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-NW6Q",
+            "voz": "Número 3: EA SPORTS FC 27 PlayStation 5, de 1,599 a 999 pesos.",
+            "sub": "Número 3: EA SPORTS FC 27 PlayStation 5, de $1,599 a $999"
+        },
+        {
+            "tipo": "item",
+            "n": 2,
+            "img": "img_3.jpg",
+            "nombre": "PlayStation 5 Stellar Blade",
+            "antes": 1499,
+            "precio": 899,
+            "pct": 40,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-NBJB",
+            "voz": "Número 2: PlayStation 5 Stellar Blade, de 1,499 a 899 pesos.",
+            "sub": "Número 2: PlayStation 5 Stellar Blade, de $1,499 a $899"
+        },
+        {
+            "tipo": "item",
+            "n": 1,
+            "img": "img_4.jpg",
+            "nombre": "WWE 2K26",
+            "antes": 1019,
+            "precio": 524.2,
+            "pct": 49,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-NHXR",
+            "voz": "Número 1: WWE 2K26, de 1,019 a 524 pesos.",
+            "sub": "Número 1: WWE 2K26, de $1,019 a $524"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Cuál te llevas? Del 1 al 5",
+            "voz": "Los enlaces están en ultraofertas punto eme equis. ¿Cuál te llevas? Comenta su número.",
+            "sub": "Los enlaces están en ultraofertas.mx. ¿Cuál te llevas? Comenta su número"
+        }
+    ],
+    "voz": "Fenrir",
+    "audio_unico": "voz_completa.wav"
+}
