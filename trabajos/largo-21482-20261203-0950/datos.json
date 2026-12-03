@@ -1,0 +1,117 @@
+{
+    "plantilla": "largo",
+    "id": 21482,
+    "modelo": "Lenovo IdeaPad Slim 3 15.3\"",
+    "antes": 17999,
+    "precio": 9974,
+    "color": "#FFD400",
+    "tts": "gemini",
+    "voz_edge": "es-MX-DaliaNeural",
+    "pie": "#Publicidad · Contiene enlaces de afiliado. Precio publicado el 30 Nov 2026; puede cambiar. · Imágenes: Amazon",
+    "segs": [
+        {
+            "tipo": "gancho",
+            "titulo": "Laptop táctil con procesador de estreno",
+            "voz": "Esta laptop tiene pantalla táctil, un procesador que Intel estrenó este año y hoy trae un descuentazo. Sirve para la escuela, para la oficina y es un regalo de Navidad que se agradece. Quédate, porque te digo por qué vale cada peso, y algo que casi nadie sabe de ella.",
+            "sub": "Pantalla táctil, procesador estrenado este año y hoy con descuentazo. Quédate: te digo por qué vale cada peso.",
+            "img": "img_0.jpg",
+            "pexels": "35282436 29844770"
+        },
+        {
+            "tipo": "foto",
+            "rotulo": "Lenovo IdeaPad Slim 3",
+            "detalle": "15.3\" táctil · color Meta Grape",
+            "voz": "Es la Lenovo IdeaPad Slim tres, de quince punto tres pulgadas, en un color uva precioso que Lenovo llama Meta Grape. Trae ocho gigas de RAM, un disco de estado sólido de quinientos doce gigas y Windows once Home ya instalado. La sacas de la caja, la prendes y a trabajar.",
+            "sub": "Lenovo IdeaPad Slim 3 de 15.3\", color Meta Grape. 8 GB de RAM, SSD de 512 GB y Windows 11 Home listo.",
+            "img": "img_1.jpg"
+        },
+        {
+            "tipo": "numero",
+            "detalle": "WUXGA en formato 16:10",
+            "kicker": "PANTALLA TÁCTIL",
+            "numero": "15.3\"",
+            "voz": "Su pantalla táctil tiene resolución WUXGA y formato dieciséis diez. O sea, es un poquito más alta que una pantalla normal: ves más renglones de tu documento, más filas de tu hoja de cálculo y haces menos scroll. Y como es táctil, tocas, deslizas y haces zoom con los dedos, igual que en tu celular.",
+            "sub": "Pantalla táctil WUXGA 16:10: más alta, ves más de tu documento y haces menos scroll. Tocas y haces zoom como en el celular.",
+            "img": "img_0.jpg",
+            "pexels": "31804128 5077474"
+        },
+        {
+            "tipo": "sabias",
+            "numero": "18A",
+            "dato": "el proceso de fabricación más avanzado de Intel",
+            "voz": "¿Sabías que su procesador, el Intel Core tres trescientos cuatro, se fabrica con el proceso dieciocho A, lo más avanzado de Intel? Es de la nueva familia Core Series tres, presentada este año. Y en las primeras pruebas rindió hasta el doble en un solo núcleo que los chips básicos de la generación pasada.",
+            "sub": "¿Sabías que su Intel Core 3 304 se fabrica en 18A, el proceso más avanzado de Intel? En pruebas rindió hasta el doble en un núcleo que la generación pasada."
+        },
+        {
+            "tipo": "specs",
+            "voz": "Ahora lo importante. Trae un chip dedicado a la inteligencia artificial de hasta quince TOPS, para que las tareas de IA corran sin cargarle todo al procesador. Tiene dos puertos USB-A, un USB-C que también carga y saca video, HDMI, lector de tarjetas SD y Wi-Fi seis. Y sus bocinas vienen afinadas con Dolby Audio.",
+            "sub": "Chip de IA de hasta 15 TOPS. 2 USB-A, USB-C con carga y video, HDMI, lector SD, Wi-Fi 6 y bocinas con Dolby Audio.",
+            "specs": [
+                [
+                    "",
+                    "IA",
+                    "NPU de hasta 15 TOPS"
+                ],
+                [
+                    "",
+                    "Puertos",
+                    "2 USB-A, USB-C y HDMI"
+                ],
+                [
+                    "",
+                    "Extras",
+                    "Lector SD y Wi-Fi 6"
+                ]
+            ],
+            "img": "img_0.jpg",
+            "pexels": "5546821 10014105"
+        },
+        {
+            "tipo": "lista",
+            "kicker": "LO QUE CASI NADIE SABE",
+            "icono": "🤫",
+            "voz": "Y ahora, lo que casi nadie sabe. Con su carga rápida, en solo quince minutos le das hasta dos horas de uso. Pasó veintiún pruebas de resistencia de grado militar, pensadas para equipos que van y vienen todos los días. Y trae teclado numérico completo, más una tapita física para cubrir la cámara cuando quieras privacidad.",
+            "sub": "Carga rápida: 15 minutos = hasta 2 horas de uso. 21 pruebas de grado militar. Teclado numérico y tapa física para la cámara.",
+            "items": [
+                "15 min de carga = hasta 2 h de uso",
+                "Pasó 21 pruebas de grado militar",
+                "Teclado numérico y tapa para la cámara"
+            ]
+        },
+        {
+            "tipo": "foto",
+            "rotulo": "Crece contigo",
+            "detalle": "RAM ampliable hasta 32 GB",
+            "voz": "Otra cosa buena: la memoria va en una ranura, no soldada. Así que si algún día quieres más, la puedes ampliar hasta treinta y dos gigas. Y le puedes conectar hasta dos monitores externos, para trabajar con tres pantallas en tu escritorio.",
+            "sub": "La RAM va en ranura: la amplías hasta 32 GB cuando quieras. Y conectas hasta 2 monitores externos: tres pantallas en total.",
+            "img": "img_2.jpg",
+            "pexels": "6095593 6261528"
+        },
+        {
+            "tipo": "lista",
+            "kicker": "POR QUÉ VALE LA PENA",
+            "icono": "✓",
+            "voz": "¿Por qué vale la pena? Porque tienes una pantalla táctil grande y cómoda, un procesador nuevo y eficiente, puertos para todo y memoria que puedes ampliar. En Notebookcheck destacaron que esta generación se mantiene fresca aun trabajando fuerte. Y por lo que cuesta hoy, es una gran compra.",
+            "sub": "Pantalla táctil grande, procesador nuevo y eficiente, puertos para todo y RAM ampliable. Por lo que cuesta hoy, es una gran compra.",
+            "items": [
+                "Pantalla táctil grande y cómoda",
+                "Procesador nuevo y eficiente",
+                "Puertos para todo, hasta HDMI y SD",
+                "Memoria que puedes ampliar"
+            ]
+        },
+        {
+            "tipo": "precio",
+            "voz": "Normalmente cuesta 17,999 pesos, y hoy lo encontramos en 9,974. Te ahorras 8,025 pesos.",
+            "sub": "Antes $17,999. Hoy $9,974. Te ahorras $8,025."
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Para la escuela o para el trabajo?",
+            "voz": "Si buscas regalo de Navidad para alguien que estudia o trabaja desde casa, esta le atina. El enlace está en ultraofertas punto eme equis. Y cuéntame en los comentarios: ¿tú la usarías para la escuela o para el trabajo?",
+            "sub": "¿Regalo de Navidad? Esta le atina. Enlace en ultraofertas.mx. ¿La usarías para la escuela o para el trabajo?"
+        }
+    ],
+    "voz": "Kore",
+    "audio_unico": "voz_completa.wav"
+}
