@@ -1,0 +1,90 @@
+{
+    "plantilla": "top4",
+    "color": "#ffe600",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precios al momento de publicar; pueden cambiar.",
+    "tts": "gemini",
+    "voz_edge": "es-MX-JorgeNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "titulo": "TOP 5",
+            "detalle": "Audio · Navidad",
+            "voz": "Las 5 mejores ofertas en audífonos y bocinas de esta Navidad. Quédate hasta la número uno.",
+            "sub": "Las 5 mejores ofertas en audífonos y bocinas de esta Navidad. Quédate hasta la número 1",
+            "kicker": "NAVIDAD"
+        },
+        {
+            "tipo": "item",
+            "n": 5,
+            "img": "img_0.jpg",
+            "nombre": "Sony LinkBuds Clip WF-LC900",
+            "antes": 4299,
+            "precio": 2000,
+            "pct": 53,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-NXKJ",
+            "voz": "Número 5: Sony LinkBuds Clip, de 4,299 a 2,000 pesos.",
+            "sub": "Número 5: Sony LinkBuds Clip WF-LC900, de $4,299 a $2,000"
+        },
+        {
+            "tipo": "item",
+            "n": 4,
+            "img": "img_1.jpg",
+            "nombre": "LG Soundbar SH5A 4.1 Canales 600W",
+            "antes": 8999,
+            "precio": 3299,
+            "pct": 63,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-NTSW",
+            "voz": "Número 4: LG Soundbar SH5A 4.1 Canales 600W, de 8,999 a 3,299 pesos.",
+            "sub": "Número 4: LG Soundbar SH5A 4.1 Canales 600W, de $8,999 a $3,299"
+        },
+        {
+            "tipo": "item",
+            "n": 3,
+            "img": "img_2.jpg",
+            "nombre": "Anker Soundcore P20i Audífonos Inalámbricos…",
+            "antes": 649,
+            "precio": 338,
+            "pct": 48,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-P2P7",
+            "voz": "Número 3: Anker Soundcore P20i Audífonos, de 649 a 338 pesos.",
+            "sub": "Número 3: Anker Soundcore P20i Audífonos Inalámbricos…, de $649 a $338"
+        },
+        {
+            "tipo": "item",
+            "n": 2,
+            "img": "img_3.jpg",
+            "nombre": "Audífonos JBL Vibe Buds 2 True",
+            "antes": 1299,
+            "precio": 649,
+            "pct": 50,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-NY2V",
+            "voz": "Número 2: Audífonos JBL Vibe Buds 2 True, de 1,299 a 649 pesos.",
+            "sub": "Número 2: Audífonos JBL Vibe Buds 2 True, de $1,299 a $649"
+        },
+        {
+            "tipo": "item",
+            "n": 1,
+            "img": "img_4.jpg",
+            "nombre": "Skullcandy Smokin’ Buds Audífonos Inalámbric…",
+            "antes": 699,
+            "precio": 304.99,
+            "pct": 56,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-P1RN",
+            "voz": "Número 1: Skullcandy Smokin’ Buds Audífonos, de 699 a 305 pesos.",
+            "sub": "Número 1: Skullcandy Smokin’ Buds Audífonos Inalámbric…, de $699 a $305"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Cuál te llevas? Del 1 al 5",
+            "voz": "Los enlaces están en ultraofertas punto eme equis. ¿Cuál te llevas? Comenta su número.",
+            "sub": "Los enlaces están en ultraofertas.mx. ¿Cuál te llevas? Comenta su número"
+        }
+    ],
+    "voz": "Fenrir",
+    "audio_unico": "voz_completa.wav"
+}
