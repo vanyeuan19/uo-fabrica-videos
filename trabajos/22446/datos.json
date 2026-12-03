@@ -1,0 +1,78 @@
+{
+    "id": 22446,
+    "marca": "ADATA",
+    "modelo": "SSD Externo SE880 1TB",
+    "antes": 6099.99,
+    "precio": 3529.99,
+    "color": "#22e584",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/31JS9CNlg0L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31EB3J97HNL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41ZWCjYI3OL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas velocidad extrema en tu bolsillo?",
+            "voz": "¿Buscas velocidad extrema en tu bolsillo con este disco en oferta en UltraOfertas punto eme equis?",
+            "sub": "¿Buscas velocidad extrema en tu bolsillo con este disco en oferta en UltraOfertas.mx?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "SSD Externo SE880 1TB",
+            "detalle": "Velocidad y diseño compacto",
+            "voz": "Conoce este disco duro externo de un tera byte ideal para llevar tus archivos a todos lados.",
+            "sub": "Conoce este disco duro externo de 1 TB ideal para llevar tus archivos a todos lados."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Velocidad",
+                    "Hasta dos mil megabytes por segundo"
+                ],
+                [
+                    "",
+                    "Portabilidad",
+                    "Diseño compacto y muy ligero"
+                ],
+                [
+                    "",
+                    "Compatibilidad",
+                    "Funciona con consolas recientes y equipos varios"
+                ]
+            ],
+            "voz": "Ofrece rendimiento de hasta dos dos mil megabytes por segundo, diseño portátil muy compacto y compatibilidad con consolas recientes.",
+            "sub": "Ofrece rendimiento de hasta 2000 MB\/s, diseño portátil muy compacto y compatibilidad con consolas recientes."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Portátil",
+                "Videojuegos",
+                "Respaldo"
+            ],
+            "voz": "Cómpralo hoy en UltraOfertas punto eme equis para transferir archivos pesados rápidamente sin estorbos.",
+            "sub": "Cómpralo hoy en UltraOfertas.mx para transferir archivos pesados rápidamente sin estorbos."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba seis mil cien pesos. Hoy está en tres mil quinientos treinta pesos. Te ahorras dos mil quinientos setenta.",
+            "sub": "Antes $6,100. Hoy $3,530. Te ahorras $2,570."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
