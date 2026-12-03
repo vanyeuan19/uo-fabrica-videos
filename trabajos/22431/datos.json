@@ -1,0 +1,78 @@
+{
+    "id": 22431,
+    "marca": "Shark",
+    "modelo": "Aspiradora Autovaciable HEPA",
+    "antes": 10999.99,
+    "precio": 5843.49,
+    "color": "#ff3d7f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/31GkzWhcN1L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51MIgmG++UL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51uZ9jinMyL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Harto de vaciar el polvo a mano?",
+            "voz": "¿Estás harto de vaciar el polvo a mano todos los días?",
+            "sub": "¿Estás harto de vaciar el polvo a mano todos los días?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Aspiradora Autovaciable HEPA",
+            "detalle": "Se vacía y se carga automáticamente",
+            "voz": "Conoce la aspiradora autovaciable Shark en color azul, ideal para quienes buscan automatizar la limpieza en casa.",
+            "sub": "Conoce la aspiradora autovaciable Shark en color azul, ideal para quienes buscan automatizar la limpieza en casa."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Autovaciado y carga",
+                    "Se vacía y carga sola en la base."
+                ],
+                [
+                    "",
+                    "Filtración HEPA",
+                    "Atrapa el 99.97% de polvo y alérgenos."
+                ],
+                [
+                    "",
+                    "Limpieza profunda",
+                    "Detecta suciedad y ajusta su potencia."
+                ]
+            ],
+            "voz": "Esta aspiradora se vacía y carga sola en su base. Su filtración atrapa el noventa y nueve punto noventa y siete por ciento de alérgenos. Además detecta la suciedad y ajusta su potencia.",
+            "sub": "Esta aspiradora se vacía y carga sola en su base. Su filtración atrapa el 99.97% de alérgenos. Además detecta la suciedad y ajusta su potencia."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Hogar",
+                "Pisos",
+                "Alfombras"
+            ],
+            "voz": "Cómprala en UltraOfertas para olvidarte del vaciado manual y respirar aire más limpio en tu hogar.",
+            "sub": "Cómprala en UltraOfertas para olvidarte del vaciado manual y respirar aire más limpio en tu hogar."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba once mil pesos. Hoy está en cinco mil ochocientos cuarenta y tres pesos. Te ahorras cinco mil ciento cincuenta y siete.",
+            "sub": "Antes $11,000. Hoy $5,843. Te ahorras $5,157."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "tts": "edge",
+    "voz_edge": "es-MX-JorgeNeural"
+}
