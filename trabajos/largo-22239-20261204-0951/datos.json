@@ -1,0 +1,115 @@
+{
+    "plantilla": "largo",
+    "id": 22239,
+    "modelo": "Cuisinart Espresso Bar Grind & Brew",
+    "antes": 19999,
+    "precio": 7999.6,
+    "color": "#FFD400",
+    "tts": "edge",
+    "voz_edge": "es-MX-DaliaNeural",
+    "pie": "#Publicidad · Contiene enlaces de afiliado. Precio publicado el 2 Dic 2026; puede cambiar. · Imágenes: Amazon",
+    "segs": [
+        {
+            "tipo": "gancho",
+            "titulo": "Espresso de cafetería en tu casa",
+            "voz": "¿Te imaginas tomar un espresso de cafetería en tu casa, con el grano recién molido y sin salir en pijama? Esta máquina muele, prensa y prepara tu café, y hoy trae uno de los descuentos más grandes que hemos visto en cafeteras. Quédate, porque te digo por qué vale cada peso, y algo que casi nadie sabe de ella.",
+            "sub": "Espresso de cafetería en casa, con grano recién molido. Hoy con descuentazo. Quédate: te digo por qué vale cada peso.",
+            "img": "img_0.jpg",
+            "pexels": "37434226 5095328"
+        },
+        {
+            "tipo": "foto",
+            "rotulo": "Cuisinart Espresso Bar",
+            "detalle": "Grind & Brew · 20 bares",
+            "voz": "Es la Cuisinart Espresso Bar Grind and Brew, la estrella de la primera colección de espresso premium de Cuisinart, que llegó en abril de dos mil veinticinco. Trae molino integrado, prensado asistido y vaporizador de leche. Todo en una sola máquina, sin comprar nada aparte.",
+            "sub": "Cuisinart Espresso Bar Grind & Brew: la estrella de su primera colección premium de espresso. Molino, prensado y vaporizador en una sola máquina.",
+            "img": "img_1.jpg"
+        },
+        {
+            "tipo": "numero",
+            "detalle": "niveles de molienda, de fino a grueso",
+            "kicker": "MOLINO INTEGRADO",
+            "numero": "16",
+            "voz": "Su molino es de muelas cónicas de acero inoxidable y tiene dieciséis niveles de molienda, de fino a grueso. Tú eliges qué tan fino lo quieres según tu grano. Y su tolva guarda doscientos veinticinco gramos de café con tapa sellada, para que el aroma se quede adentro.",
+            "sub": "Molino cónico de acero con 16 niveles de molienda. Tolva de 225 g con tapa sellada: el aroma se queda adentro.",
+            "img": "img_0.jpg",
+            "pexels": "36259344 8763285 7118060"
+        },
+        {
+            "tipo": "sabias",
+            "numero": "20 bares",
+            "dato": "unas 20 veces la presión del aire que respiras",
+            "voz": "¿Sabías que veinte bares es como veinte veces la presión del aire que respiras? Esa es la fuerza con la que esta máquina empuja el agua a través del café. Así saca todo el sabor y esa crema dorada que tanto te gusta en un buen espresso.",
+            "sub": "¿Sabías que 20 bares es como 20 veces la presión del aire que respiras? Así saca todo el sabor y la crema dorada."
+        },
+        {
+            "tipo": "specs",
+            "voz": "Ahora lo importante. Su tanque es de dos punto dos litros, se carga por el frente, tiene ventanita para ver el nivel y filtro de carbón. El portafiltro es de cincuenta y cuatro milímetros, de acero inoxidable. Su vaporizador espuma la leche y también te da agua caliente para un americano o un té. Y le cabe tu termo de hasta quinientos noventa mililitros.",
+            "sub": "Tanque de 2.2 L con ventanita y filtro de carbón. Portafiltro de 54 mm. Vapor para leche y agua caliente. Le cabe tu termo de hasta 590 ml.",
+            "specs": [
+                [
+                    "",
+                    "Tanque",
+                    "2.2 L, carga frontal y filtro de carbón"
+                ],
+                [
+                    "",
+                    "Portafiltro",
+                    "54 mm de acero inoxidable"
+                ],
+                [
+                    "",
+                    "Vapor",
+                    "Espuma la leche y da agua caliente"
+                ]
+            ],
+            "img": "img_0.jpg",
+            "pexels": "13737156 28889088"
+        },
+        {
+            "tipo": "lista",
+            "kicker": "LO QUE CASI NADIE SABE",
+            "icono": "🤫",
+            "voz": "Y ahora, lo que casi nadie sabe. Su portafiltro no tiene fondo, así que ves caer el café mientras se extrae, algo muy raro en una máquina de este nivel. También hace extracción en frío, para tus bebidas heladas. Y su prensado asistido te deja una pastilla de café plana y pareja, aunque sea tu primera vez.",
+            "sub": "Portafiltro sin fondo: ves caer tu café. Extracción en frío para bebidas heladas. Prensado asistido: pastilla pareja desde la primera vez.",
+            "items": [
+                "Portafiltro sin fondo: ves caer tu café",
+                "Hace extracción en frío",
+                "Prensado asistido: pastilla pareja"
+            ]
+        },
+        {
+            "tipo": "foto",
+            "rotulo": "Espuma de cafetería",
+            "detalle": "Con leche de vaca o de avena",
+            "voz": "En Tom's Guide probaron su vaporizador con leche de vaca y con leche de avena, y la espuma les salió sedosa, casi perfecta, ideal para tu capuchino o tu flat white. Y en T3 le dieron cuatro de cinco estrellas y la llamaron una experiencia premium para los amantes del café.",
+            "sub": "Tom's Guide: espuma sedosa, casi perfecta, con leche de vaca o de avena. T3: 4 de 5 estrellas, «una experiencia premium».",
+            "img": "img_2.jpg",
+            "pexels": "28889095 36496398"
+        },
+        {
+            "tipo": "lista",
+            "kicker": "POR QUÉ VALE LA PENA",
+            "icono": "✓",
+            "voz": "¿Por qué vale la pena? Porque muele tu grano al momento, prepara espresso con veinte bares de presión, espuma la leche como en cafetería y trae todo en la caja: jarra de acero, filtros sencillo y doble, prensador y cepillos de limpieza. Y por lo que cuesta hoy, es una gran compra.",
+            "sub": "Muele al momento, 20 bares, espuma de cafetería y todo incluido: jarra, filtros, prensador y cepillos. Por lo que cuesta hoy, es una gran compra.",
+            "items": [
+                "Muele tu grano al momento",
+                "20 bares de presión",
+                "Espuma como de cafetería",
+                "Todo incluido en la caja"
+            ]
+        },
+        {
+            "tipo": "precio",
+            "voz": "Normalmente cuesta 19,999 pesos, y hoy lo encontramos en 8,000. Te ahorras 11,999 pesos.",
+            "sub": "Antes $19,999. Hoy $8,000. Te ahorras $11,999."
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Espresso solo o capuchino?",
+            "voz": "Si buscas un regalo de Navidad para alguien que ama el café, esta le atina. El enlace está en ultraofertas punto eme equis. Y cuéntame en los comentarios: ¿tú eres de espresso solo o de capuchino?",
+            "sub": "¿Regalo para alguien que ama el café? Esta le atina. Enlace en ultraofertas.mx. ¿Espresso solo o capuchino?"
+        }
+    ]
+}
