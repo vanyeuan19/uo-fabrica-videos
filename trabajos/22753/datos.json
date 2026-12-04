@@ -1,0 +1,78 @@
+{
+    "id": 22753,
+    "marca": "LG",
+    "modelo": "Pantalla 43 Pulgadas 4K",
+    "antes": 8699,
+    "precio": 4590,
+    "color": "#ff8a1f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/51znVtFJkbL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41VpN0jci0L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/219yzFJZmBL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas pantalla nueva para tu casa?",
+            "voz": "¿Buscas pantalla nueva para tu casa?",
+            "sub": "¿Buscas pantalla nueva para tu casa?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Pantalla 43 Pulgadas 4K",
+            "detalle": "Smart TV webOS 2026",
+            "voz": "Conoce la pantalla LG de cuarenta y tres pulgadas con resolución cuatro K, ideal para tu recámara o sala.",
+            "sub": "Conoce la pantalla LG de 43 pulgadas con resolución 4K, ideal para tu recámara o sala."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Tamaño",
+                    "43 pulgadas ideal para espacios medianos"
+                ],
+                [
+                    "",
+                    "Resolución",
+                    "4K UHD para mayor nitidez"
+                ],
+                [
+                    "",
+                    "Sistema",
+                    "Smart TV webOS integrado"
+                ]
+            ],
+            "voz": "Tiene cuarenta y tres pulgadas, resolución cuatro K ultra HD y sistema inteligente webOS integrado.",
+            "sub": "Tiene 43 pulgadas, resolución 4K UHD y sistema inteligente webOS integrado."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Recámara",
+                "Sala",
+                "Streaming"
+            ],
+            "voz": "Te conviene comprarla porque ofrece imagen clara y funciones inteligentes para tus series y películas diarias.",
+            "sub": "Te conviene comprarla porque ofrece imagen clara y funciones inteligentes para tus series y películas diarias."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba ocho mil seiscientos noventa y nueve pesos. Hoy está en cuatro mil quinientos noventa pesos. Te ahorras cuatro mil ciento nueve.",
+            "sub": "Antes $8,699. Hoy $4,590. Te ahorras $4,109."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
