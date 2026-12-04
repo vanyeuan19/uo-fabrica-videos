@@ -1,0 +1,78 @@
+{
+    "id": 22539,
+    "marca": "JBL",
+    "modelo": "JBL Cinema SB580MK2",
+    "antes": 7599,
+    "precio": 4559,
+    "color": "#ff3d7f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/215oLFLe-IL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31rtV-KW7nL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31HDk7DyqIL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Quieres mejor sonido en tu tele?",
+            "voz": "¿Quieres mejorar el sonido de tu televisión sin cables molestos?",
+            "sub": "¿Quieres mejorar el sonido de tu televisión sin cables molestos?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "JBL Cinema SB580MK2",
+            "detalle": "Barra de sonido 3.1 con Dolby Atmos",
+            "voz": "Es la barra de sonido con tres punto uno canales y subwoofer inalámbrico ideal para tu sala",
+            "sub": "Es la barra de sonido con 3.1 canales y subwoofer inalámbrico ideal para tu sala"
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Dolby Atmos",
+                    "inmersión total en series y películas"
+                ],
+                [
+                    "",
+                    "Canal central",
+                    "diálogos claros sin subir el volumen"
+                ],
+                [
+                    "",
+                    "Subwoofer",
+                    "graves profundos sin cables molestos"
+                ]
+            ],
+            "voz": "Disfruta Dolby Atmos para gran inmersión, canal central para diálogos súper claros y subwoofer inalámbrico para graves profundos.",
+            "sub": "Disfruta Dolby Atmos para gran inmersión, canal central para diálogos súper claros y subwoofer inalámbrico para graves profundos."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Sala",
+                "Películas",
+                "Música"
+            ],
+            "voz": "Cómprala en UltraOfertas punto eme equis para transformar tus películas y escuchar música por Bluetooth fácilmente.",
+            "sub": "Cómprala en UltraOfertas.mx para transformar tus películas y escuchar música por Bluetooth fácilmente."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba siete mil quinientos noventa y nueve pesos. Hoy está en cuatro mil quinientos cincuenta y nueve pesos. Te ahorras tres mil cuarenta.",
+            "sub": "Antes $7,599. Hoy $4,559. Te ahorras $3,040."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
