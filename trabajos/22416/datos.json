@@ -1,0 +1,78 @@
+{
+    "id": 22416,
+    "marca": "iStatue",
+    "modelo": "Pareja Santa Claus Resina",
+    "antes": 478.29,
+    "precio": 123.95,
+    "color": "#3fb6ff",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41htk4zmwCL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41kr72Y6rHL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51PHjga+amL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas decoración navideña única?",
+            "voz": "Decora tu hogar esta Navidad con figuras únicas y tradicionales.",
+            "sub": "Decora tu hogar esta Navidad con figuras únicas y tradicionales."
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Pareja Santa Claus Resina",
+            "detalle": "2 figuras pintadas a mano",
+            "voz": "Conoce este juego de 2 figuras de Santa Claus y la señora Claus de resina, ideal para coleccionistas y amantes de la decoración clásica.",
+            "sub": "Conoce este juego de 2 figuras de Santa Claus y la señora Claus de resina, ideal para coleccionistas y amantes de la decoración clásica."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Resina pintada a mano",
+                    "Trajes rojos y acabado satinado suave"
+                ],
+                [
+                    "",
+                    "Momento encantador",
+                    "La señora Claus da un dulce beso"
+                ],
+                [
+                    "",
+                    "Diseño estable",
+                    "Resina densa con bases pesadas"
+                ]
+            ],
+            "voz": "Disfruta su resina pintada a mano con acabado satinado. Admira el tierno momento con la lista de regalos. Cuenta con bases pesadas muy estables.",
+            "sub": "Disfruta su resina pintada a mano con acabado satinado. Admira el tierno momento con la lista de regalos. Cuenta con bases pesadas muy estables."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Repisa",
+                "Comedor",
+                "Mesa de entrada"
+            ],
+            "voz": "Cómpralo hoy en UltraOfertas para dar calidez y nostalgia navideña a cualquier habitación de tu hogar.",
+            "sub": "Cómpralo hoy en UltraOfertas para dar calidez y nostalgia navideña a cualquier habitación de tu hogar."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba cuatrocientos setenta y ocho pesos. Hoy está en ciento veinticuatro pesos. Te ahorras trescientos cincuenta y cuatro.",
+            "sub": "Antes $478. Hoy $124. Te ahorras $354."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
