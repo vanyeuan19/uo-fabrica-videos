@@ -1,0 +1,78 @@
+{
+    "id": 22638,
+    "marca": "Skechers",
+    "modelo": "Skechers SR5073",
+    "antes": 999,
+    "precio": 482.38,
+    "color": "#22e584",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41n2n7AeptL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31eK4dp+C0L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31Oh1EVvBbL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas un reloj resistente y versátil?",
+            "voz": "¿Buscas un reloj resistente y versátil para el día a día?",
+            "sub": "¿Buscas un reloj resistente y versátil para el día a día?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Skechers SR5073",
+            "detalle": "Reloj analógico y digital para hombre",
+            "voz": "Conoce este reloj Skechers para caballero en color negro con rojo, ideal para hombres activos.",
+            "sub": "Conoce este reloj Skechers para caballero en color negro con rojo, ideal para hombres activos."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Caja metálica",
+                    "46.5 mm de diámetro"
+                ],
+                [
+                    "",
+                    "Correa de silicona",
+                    "Negro con detalles rojos"
+                ],
+                [
+                    "",
+                    "Movimiento",
+                    "De cuarzo confiable"
+                ]
+            ],
+            "voz": "Tiene caja metálica de cuarenta y seis punto cinco milímetros. Correa de silicona cómoda y movimiento de cuarzo confiable.",
+            "sub": "Tiene caja metálica de 46.5 mm. Correa de silicona cómoda y movimiento de cuarzo confiable."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Actividades diarias",
+                "Estilo deportivo",
+                "Uso cómodo"
+            ],
+            "voz": "Conviene comprarlo porque combina diseño dual analógico y digital con una gran comodidad para cualquier actividad.",
+            "sub": "Conviene comprarlo porque combina diseño dual analógico y digital con una gran comodidad para cualquier actividad."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba novecientos noventa y nueve pesos. Hoy está en cuatrocientos ochenta y dos pesos. Te ahorras quinientos diecisiete.",
+            "sub": "Antes $999. Hoy $482. Te ahorras $517."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
