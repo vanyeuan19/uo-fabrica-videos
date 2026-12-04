@@ -1,0 +1,78 @@
+{
+    "id": 22491,
+    "marca": "Hisense",
+    "modelo": "Mini-LED 55 U6S",
+    "antes": 15899,
+    "precio": 9990,
+    "color": "#ff3d7f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41IuEx3p-WL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51HyvzSafyL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51snAwx7sfL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas actualizar tu pantalla?",
+            "voz": "Quieres mejorar la calidad de tu sala con tecnología avanzada",
+            "sub": "Quieres mejorar la calidad de tu sala con tecnología avanzada"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Mini-LED 55 U6S",
+            "detalle": "TV 55 pulgadas Mini-LED 4K de 144Hz",
+            "voz": "Una pantalla Hisense de cincuenta y cinco pulgadas con Mini-LED para tu entretenimiento diario",
+            "sub": "Una pantalla Hisense de 55 pulgadas con Mini-LED para tu entretenimiento diario"
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Mini-LED",
+                    "Brillo intenso y contraste más preciso"
+                ],
+                [
+                    "",
+                    "144Hz nativos",
+                    "Movimiento fluido para videojuegos"
+                ],
+                [
+                    "",
+                    "Subwoofer integrado",
+                    "Bajos profundos que emocionan cada escena"
+                ]
+            ],
+            "voz": "Disfruta Mini-LED con brillo intenso. Juega con ciento cuarenta y cuatro hertz nativos sin interrupciones. Escucha bajos potentes con su subwoofer integrado.",
+            "sub": "Disfruta Mini-LED con brillo intenso. Juega con 144Hz nativos sin interrupciones. Escucha bajos potentes con su subwoofer integrado."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Sala",
+                "Películas",
+                "Videojuegos"
+            ],
+            "voz": "Es ideal para disfrutar películas series y videojuegos con gran fluidez y sonido potente",
+            "sub": "Es ideal para disfrutar películas, series y videojuegos con gran fluidez y sonido potente"
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba quince mil ochocientos noventa y nueve pesos. Hoy está en nueve mil novecientos noventa pesos. Te ahorras cinco mil novecientos nueve.",
+            "sub": "Antes $15,899. Hoy $9,990. Te ahorras $5,909."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "tts": "edge",
+    "voz_edge": "es-MX-JorgeNeural"
+}
