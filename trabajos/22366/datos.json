@@ -1,0 +1,78 @@
+{
+    "id": 22366,
+    "marca": "UltraOfertas.mx",
+    "modelo": "Mini Proyector Portátil 4K",
+    "antes": 2599,
+    "precio": 1598,
+    "color": "#22e584",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/31Q1LVi-lHL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51ccuLPz-AL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/5197OXKHltL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Quieres cine en casa hoy?",
+            "voz": "¿Buscas transformar tu casa en una sala de cine?",
+            "sub": "¿Buscas transformar tu casa en una sala de cine?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Mini Proyector Portátil 4K",
+            "detalle": "WiFi 6 y Bluetooth 5.4",
+            "voz": "Conoce este mini proyector portátil inteligente con resolución 4K y brillo de, ideal para armar tu cine en casa o en la recámara.",
+            "sub": "Conoce este mini proyector portátil inteligente con resolución 4K y brillo de 12000L, ideal para armar tu cine en casa o en la recámara."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Enfoque automático",
+                    "Ajuste perfecto en segundos sin mover el equipo"
+                ],
+                [
+                    "",
+                    "Netflix autorizado",
+                    "Acceso directo oficial a tus aplicaciones favoritas"
+                ],
+                [
+                    "",
+                    "Audio Dolby 3D",
+                    "Sonido estéreo integrado de 2 por 8 W"
+                ]
+            ],
+            "voz": "Tiene enfoque automático rápido, cuenta con Netflix autorizado para acceso directo y ofrece audio estéreo con Dolby Audio integrado.",
+            "sub": "Tiene enfoque automático rápido, cuenta con Netflix autorizado para acceso directo y ofrece audio estéreo con Dolby Audio integrado."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Cine en casa",
+                "Dormitorio",
+                "Streaming"
+            ],
+            "voz": "Cómpralo para disfrutar tus películas favoritas en pantalla grande con máxima facilidad de transporte y conexión inalámbrica.",
+            "sub": "Cómpralo para disfrutar tus películas favoritas en pantalla grande con máxima facilidad de transporte y conexión inalámbrica."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba dos mil quinientos noventa y nueve pesos. Hoy está en mil quinientos noventa y ocho pesos. Te ahorras mil uno.",
+            "sub": "Antes $2,599. Hoy $1,598. Te ahorras $1,001."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "tts": "edge",
+    "voz_edge": "es-MX-DaliaNeural"
+}
