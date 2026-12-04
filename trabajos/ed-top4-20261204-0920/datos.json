@@ -1,0 +1,88 @@
+{
+    "plantilla": "top4",
+    "color": "#ffe600",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precios al momento de publicar; pueden cambiar.",
+    "tts": "edge",
+    "voz_edge": "es-MX-JorgeNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "titulo": "TOP 5",
+            "detalle": "Pantallas · Navidad",
+            "voz": "Las 5 mejores ofertas en pantallas de esta Navidad. Quédate hasta la número uno.",
+            "sub": "Las 5 mejores ofertas en pantallas de esta Navidad. Quédate hasta la número 1",
+            "kicker": "NAVIDAD"
+        },
+        {
+            "tipo": "item",
+            "n": 5,
+            "img": "img_0.jpg",
+            "nombre": "Mini Proyector Portátil Inteligente 4K WiFi",
+            "antes": 2599,
+            "precio": 1598,
+            "pct": 39,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-NTYZ",
+            "voz": "Número 5: Mini Proyector Portátil Inteligente 4K WiFi, de 2,599 a 1,598 pesos.",
+            "sub": "Número 5: Mini Proyector Portátil Inteligente 4K WiFi, de $2,599 a $1,598"
+        },
+        {
+            "tipo": "item",
+            "n": 4,
+            "img": "img_1.jpg",
+            "nombre": "LG Pantalla 32 Pulgadas Smart TV",
+            "antes": 3799,
+            "precio": 2499,
+            "pct": 34,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-P7N0",
+            "voz": "Número 4: LG Pantalla 32 Pulgadas Smart TV, de 3,799 a 2,499 pesos.",
+            "sub": "Número 4: LG Pantalla 32 Pulgadas Smart TV, de $3,799 a $2,499"
+        },
+        {
+            "tipo": "item",
+            "n": 3,
+            "img": "img_2.jpg",
+            "nombre": "Amazon Ember 4-Series 55\" 4K Ultra",
+            "antes": 10399,
+            "precio": 6599,
+            "pct": 37,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-NTFP",
+            "voz": "Número 3: Amazon Ember 55\" 4K Ultra, de 10,399 a 6,599 pesos.",
+            "sub": "Número 3: Amazon Ember 4-Series 55\" 4K Ultra, de $10,399 a $6,599"
+        },
+        {
+            "tipo": "item",
+            "n": 2,
+            "img": "img_3.jpg",
+            "nombre": "Hisense TV 55 Pulgadas Mini-LED 4K",
+            "antes": 15899,
+            "precio": 9990,
+            "pct": 37,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-NYVA",
+            "voz": "Número 2: Hisense TV 55 Pulgadas Mini-LED 4K, de 15,899 a 9,990 pesos.",
+            "sub": "Número 2: Hisense TV 55 Pulgadas Mini-LED 4K, de $15,899 a $9,990"
+        },
+        {
+            "tipo": "item",
+            "n": 1,
+            "img": "img_4.jpg",
+            "nombre": "LG Pantalla 43 Pulgadas Nano 4K",
+            "antes": 8699,
+            "precio": 4590,
+            "pct": 47,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-P71M",
+            "voz": "Número 1: LG Pantalla 43 Pulgadas Nano 4K, de 8,699 a 4,590 pesos.",
+            "sub": "Número 1: LG Pantalla 43 Pulgadas Nano 4K, de $8,699 a $4,590"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Cuál te llevas? Del 1 al 5",
+            "voz": "Los enlaces están en ultraofertas punto eme equis. ¿Cuál te llevas? Comenta su número.",
+            "sub": "Los enlaces están en ultraofertas.mx. ¿Cuál te llevas? Comenta su número"
+        }
+    ]
+}
