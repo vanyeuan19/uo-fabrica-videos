@@ -1,0 +1,78 @@
+{
+    "id": 22421,
+    "marca": "UltraOfertas.mx",
+    "modelo": "Cricut StickerPix Print",
+    "antes": 3347.98,
+    "precio": 1999.9,
+    "color": "#ff8a1f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41sbxFAtPiL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41rNDFXRsrL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51br9I7oAbL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Quieres hacer pegatinas en casa?",
+            "voz": "¿Quieres crear tus propias pegatinas y fotos desde casa?",
+            "sub": "¿Quieres crear tus propias pegatinas y fotos desde casa?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Cricut StickerPix Print",
+            "detalle": "Impresora y Fabricante de Adhesivos",
+            "voz": "Conoce Cricut StickerPix Print, una máquina todo en uno para imprimir fotos y hacer calcomanías directo desde tu teléfono.",
+            "sub": "Conoce Cricut StickerPix Print, una máquina todo en uno para imprimir fotos y hacer calcomanías directo desde tu teléfono."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Alta resolución",
+                    "Impresiones vibrantes con sublimación de tinte."
+                ],
+                [
+                    "",
+                    "Diseño compacto",
+                    "Cabe perfectamente en cualquier espacio de tu hogar."
+                ],
+                [
+                    "",
+                    "Paquete esencial",
+                    "Incluye tinta, papel y hojas para tus proyectos."
+                ]
+            ],
+            "voz": "Disfruta impresiones vibrantes con sublimación de tinte. Su tamaño compacto cabe en cualquier rincón. El paquete incluye tinta y papel.",
+            "sub": "Disfruta impresiones vibrantes con sublimación de tinte. Su tamaño compacto cabe en cualquier rincón. El paquete incluye tinta y papel."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Pegatinas",
+                "Fotos",
+                "Etiquetas"
+            ],
+            "voz": "Ideal para amantes de las manualidades que buscan crear proyectos personalizados desde su celular o computadora.",
+            "sub": "Ideal para amantes de las manualidades que buscan crear proyectos personalizados desde su celular o computadora."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba tres mil trescientos cuarenta y ocho pesos. Hoy está en dos mil pesos. Te ahorras mil trescientos cuarenta y ocho.",
+            "sub": "Antes $3,348. Hoy $2,000. Te ahorras $1,348."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
