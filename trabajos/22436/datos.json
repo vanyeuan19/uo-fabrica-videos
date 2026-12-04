@@ -1,0 +1,78 @@
+{
+    "id": 22436,
+    "marca": "Steve Madden",
+    "modelo": "Bolsa Tote Bmanor-5 Beige",
+    "antes": 2999,
+    "precio": 953.09,
+    "color": "#3fb6ff",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41h9bdLqssL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41lNAfgZSKL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41zqwePu56L._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas un bolso elegante y versátil?",
+            "voz": "¿Necesitas un bolso elegante que combine con todo para tu día a día?",
+            "sub": "¿Necesitas un bolso elegante que combine con todo para tu día a día?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Bolsa Tote Bmanor-5 Beige",
+            "detalle": "Diseño minimalista y estructura rígida",
+            "voz": "Conoce esta bolsa tote en color beige para mujer con asas superiores y un estilo muy elegante.",
+            "sub": "Conoce esta bolsa tote en color beige para mujer con asas superiores y un estilo muy elegante."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Estructura rígida",
+                    "Mantiene su forma rectangular siempre"
+                ],
+                [
+                    "",
+                    "Asas superiores",
+                    "Para llevar en la mano o en el hombro"
+                ],
+                [
+                    "",
+                    "Diseño minimalista",
+                    "Fácil de combinar con tu ropa"
+                ]
+            ],
+            "voz": "Tiene estructura rígida que mantiene su forma, prácticas asas superiores y un diseño minimalista muy fácil de combinar.",
+            "sub": "Tiene estructura rígida que mantiene su forma, prácticas asas superiores y un diseño minimalista muy fácil de combinar."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Uso diario",
+                "Oficina",
+                "Ropa casual"
+            ],
+            "voz": "Te conviene comprarla porque complementa tus atuendos cotidianos con una apariencia limpia, elegante y sin distracciones.",
+            "sub": "Te conviene comprarla porque complementa tus atuendos cotidianos con una apariencia limpia, elegante y sin distracciones."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba dos mil novecientos noventa y nueve pesos. Hoy está en novecientos cincuenta y tres pesos. Te ahorras dos mil cuarenta y seis.",
+            "sub": "Antes $2,999. Hoy $953. Te ahorras $2,046."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
