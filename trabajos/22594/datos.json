@@ -1,0 +1,78 @@
+{
+    "id": 22594,
+    "marca": "Anker",
+    "modelo": "Cargador Anker 140W",
+    "antes": 2299,
+    "precio": 1199,
+    "color": "#22e584",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/31FjICKUzlL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41f5Sa7eEOL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/412Sl7yGuuL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Cargas laptop y celular a la vez?",
+            "voz": "¿Buscas cargar tu laptop y celular al mismo tiempo con máxima velocidad?",
+            "sub": "¿Buscas cargar tu laptop y celular al mismo tiempo con máxima velocidad?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Cargador Anker 140W",
+            "detalle": "Carga 4 dispositivos a la vez",
+            "voz": "Este es el cargador Anker de ciento cuarenta watts con cuatro puertos y pantalla, ideal para quienes cargan varios equipos.",
+            "sub": "Este es el cargador Anker de 140W con 4 puertos y pantalla, ideal para quienes cargan varios equipos."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "C",
+                    "a"
+                ],
+                [
+                    "",
+                    "C",
+                    "a"
+                ],
+                [
+                    "",
+                    "P",
+                    "a"
+                ]
+            ],
+            "voz": "Ofrece carga ultrarrápida de ciento cuarenta watts. Carga cuatro dispositivos simultáneamente. Incluye pantalla con información en tiempo real.",
+            "sub": "Ofrece carga ultrarrápida de 140W. Carga 4 dispositivos simultáneamente. Incluye pantalla con información en tiempo real."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Oficina",
+                "Viajes",
+                "Escritorio"
+            ],
+            "voz": "Cómpralo ya en UltraOfertas punto mx para mantener todo tu ecosistema con batería y protegido.",
+            "sub": "Cómpralo ya en UltraOfertas.mx para mantener todo tu ecosistema con batería y protegido."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba dos mil doscientos noventa y nueve pesos. Hoy está en mil ciento noventa y nueve pesos. Te ahorras mil cien.",
+            "sub": "Antes $2,299. Hoy $1,199. Te ahorras $1,100."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
