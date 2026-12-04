@@ -1,0 +1,78 @@
+{
+    "id": 22461,
+    "marca": "Sony",
+    "modelo": "Sony ULT Wear ULT900N",
+    "antes": 3999,
+    "precio": 2229,
+    "color": "#ff8a1f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/31cywe7tjJL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41DST4NJMsL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41KAj2tuXrL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas graves potentes y ANC?",
+            "voz": "¿Quieres sentir cada bajo con total potencia y sin ruido?",
+            "sub": "¿Quieres sentir cada bajo con total potencia y sin ruido?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Sony ULT Wear ULT900N",
+            "detalle": "Auriculares Bluetooth ANC",
+            "voz": "Son los auriculares supraaurales Sony ULT Wear con cancelación de ruido, perfectos para tus trayectos diarios.",
+            "sub": "Son los auriculares supraaurales Sony ULT Wear con cancelación de ruido, perfectos para tus trayectos diarios."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Dos tipos de bajos",
+                    "Elige ULT 1 para profundos o ULT 2 para potentes"
+                ],
+                [
+                    "",
+                    "Batería duradera",
+                    "Disfruta hasta 30 horas de autonomía"
+                ],
+                [
+                    "",
+                    "Conexión dual",
+                    "Conecta dos dispositivos Bluetooth a la vez"
+                ]
+            ],
+            "voz": "Elige entre dos modos de bajos, disfruta hasta treinta horas de batería y conéctate a dos dispositivos a la vez.",
+            "sub": "Elige entre 2 modos de bajos, disfruta hasta 30 horas de batería y conéctate a 2 dispositivos a la vez."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Oficina",
+                "Viajes",
+                "Música"
+            ],
+            "voz": "Cómpralos si buscas excelente cancelación de ruido y gran potencia en los graves para uso diario.",
+            "sub": "Cómpralos si buscas excelente cancelación de ruido y gran potencia en los graves para uso diario."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba tres mil novecientos noventa y nueve pesos. Hoy está en dos mil doscientos veintinueve pesos. Te ahorras mil setecientos setenta.",
+            "sub": "Antes $3,999. Hoy $2,229. Te ahorras $1,770."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
