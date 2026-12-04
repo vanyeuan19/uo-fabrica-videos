@@ -1,0 +1,90 @@
+{
+    "plantilla": "top4",
+    "color": "#ffe600",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precios al momento de publicar; pueden cambiar.",
+    "tts": "gemini",
+    "voz_edge": "es-MX-DaliaNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "titulo": "TOP 5",
+            "detalle": "Fragancias · Navidad",
+            "voz": "Las 5 mejores ofertas en fragancias de esta Navidad. Quédate hasta la número uno.",
+            "sub": "Las 5 mejores ofertas en fragancias de esta Navidad. Quédate hasta la número 1",
+            "kicker": "NAVIDAD"
+        },
+        {
+            "tipo": "item",
+            "n": 5,
+            "img": "img_0.jpg",
+            "nombre": "Jesus del Pozo Halloween Set De",
+            "antes": 1550,
+            "precio": 1070,
+            "pct": 31,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-NMAK",
+            "voz": "Número 5: Jesus del Pozo Halloween Set De, de 1,550 a 1,070 pesos.",
+            "sub": "Número 5: Jesus del Pozo Halloween Set De, de $1,550 a $1,070"
+        },
+        {
+            "tipo": "item",
+            "n": 4,
+            "img": "img_1.jpg",
+            "nombre": "Ralph Lauren Polo 67 Eau de",
+            "antes": 1820,
+            "precio": 1170,
+            "pct": 36,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-NKC1",
+            "voz": "Número 4: Ralph Lauren Polo 67 Eau de, de 1,820 a 1,170 pesos.",
+            "sub": "Número 4: Ralph Lauren Polo 67 Eau de, de $1,820 a $1,170"
+        },
+        {
+            "tipo": "item",
+            "n": 3,
+            "img": "img_2.jpg",
+            "nombre": "Michael Kors Sexy Amber EDP Spray",
+            "antes": 2120,
+            "precio": 783.04,
+            "pct": 63,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-NYC1",
+            "voz": "Número 3: Michael Kors Sexy Amber EDP Spray, de 2,120 a 783 pesos.",
+            "sub": "Número 3: Michael Kors Sexy Amber EDP Spray, de $2,120 a $783"
+        },
+        {
+            "tipo": "item",
+            "n": 2,
+            "img": "img_3.jpg",
+            "nombre": "Tous Loveme The Onyx Eau de",
+            "antes": 2650,
+            "precio": 1200,
+            "pct": 55,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-P6H4",
+            "voz": "Número 2: Tous Loveme The Onyx Eau de, de 2,650 a 1,200 pesos.",
+            "sub": "Número 2: Tous Loveme The Onyx Eau de, de $2,650 a $1,200"
+        },
+        {
+            "tipo": "item",
+            "n": 1,
+            "img": "img_4.jpg",
+            "nombre": "Armaf Club de Nuit Milestone Eau",
+            "antes": 1223.44,
+            "precio": 499,
+            "pct": 59,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-NRRN",
+            "voz": "Número 1: Armaf Club de Nuit Milestone Eau, de 1,223 a 499 pesos.",
+            "sub": "Número 1: Armaf Club de Nuit Milestone Eau, de $1,223 a $499"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Cuál te llevas? Del 1 al 5",
+            "voz": "Los enlaces están en ultraofertas punto eme equis. ¿Cuál te llevas? Comenta su número.",
+            "sub": "Los enlaces están en ultraofertas.mx. ¿Cuál te llevas? Comenta su número"
+        }
+    ],
+    "voz": "Kore",
+    "audio_unico": "voz_completa.wav"
+}
