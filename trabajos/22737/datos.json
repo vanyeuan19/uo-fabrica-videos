@@ -1,0 +1,78 @@
+{
+    "id": 22737,
+    "marca": "Tous",
+    "modelo": "Loveme The Onyx 90 ml",
+    "antes": 2650,
+    "precio": 1200,
+    "color": "#ff8a1f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41nwgCOXZoL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41TGq3KHc+L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/511FnAXpMuL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas un perfume sofisticado?",
+            "voz": "¿Quieres una fragancia sofisticada que dure todo el día?",
+            "sub": "¿Quieres una fragancia sofisticada que dure todo el día?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Loveme The Onyx 90 ml",
+            "detalle": "Agua de Perfume floral y oriental",
+            "voz": "Conoce este perfume de Tous con noventa mililitros, ideal para quienes disfrutan aromas florales, orientales y frutales complejos.",
+            "sub": "Conoce este perfume de Tous con 90 ml, ideal para quienes disfrutan aromas florales, orientales y frutales complejos."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Contenido de 90 ml",
+                    "Vaporizador práctico para aplicarse fácil"
+                ],
+                [
+                    "",
+                    "Notas combinadas",
+                    "Mezcla floral, oriental y afrutada"
+                ],
+                [
+                    "",
+                    "Evolución gradual",
+                    "Vainilla, sándalo y orquídea negra"
+                ]
+            ],
+            "voz": "Tiene noventa mililitros en vaporizador práctico. Cuenta con notas florales, orientales y afrutadas. Ofrece una evolución gradual con vainilla y sándalo.",
+            "sub": "Tiene 90 ml en vaporizador práctico. Cuenta con notas florales, orientales y afrutadas. Ofrece una evolución gradual con vainilla y sándalo."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Uso diario",
+                "Día y noche",
+                "Puntos de pulso"
+            ],
+            "voz": "Conviene comprarlo porque combina notas dulces y frutales en un perfume versátil para cualquier momento.",
+            "sub": "Conviene comprarlo porque combina notas dulces y frutales en un perfume versátil para cualquier momento."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba dos mil seiscientos cincuenta pesos. Hoy está en mil doscientos pesos. Te ahorras mil cuatrocientos cincuenta.",
+            "sub": "Antes $2,650. Hoy $1,200. Te ahorras $1,450."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
