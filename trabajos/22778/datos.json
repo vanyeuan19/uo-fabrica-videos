@@ -1,0 +1,78 @@
+{
+    "id": 22778,
+    "marca": "Honeywhale",
+    "modelo": "M2 Pro Scooter Eléctrico",
+    "antes": 9999,
+    "precio": 4799,
+    "color": "#22e584",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/419HivCkoWL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51sJZsigpdL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51YyIzyTHAL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Cansado del tráfico en tus viajes?",
+            "voz": "¿Cansado del tráfico en tus viajes diarios?",
+            "sub": "¿Cansado del tráfico en tus viajes diarios?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "M2 Pro Scooter Eléctrico",
+            "detalle": "Motor de 500W y hasta 32 km\/h",
+            "voz": "Conoce este scooter eléctrico con motor de quinientos watts, ideal para tus traslados cotidianos cortos.",
+            "sub": "Conoce este scooter eléctrico con motor de 500W, ideal para tus traslados cotidianos cortos."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Motor de 500W",
+                    "Hasta 32 km\/h de velocidad máxima"
+                ],
+                [
+                    "",
+                    "Doble freno",
+                    "De disco y sistema electrónico"
+                ],
+                [
+                    "",
+                    "Pantalla LCD",
+                    "Con cuatro cambios de velocidad"
+                ]
+            ],
+            "voz": "Tiene un motor de quinientos watts que alcanza hasta treinta y dos kilómetros por hora. Cuenta con doble freno y pantalla LCD con cuatro cambios.",
+            "sub": "Tiene un motor de 500W que alcanza hasta 32 km\/h. Cuenta con doble freno y pantalla LCD con 4 cambios."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Trayectos",
+                "Ciudad",
+                "Movilidad"
+            ],
+            "voz": "Es una excelente opción para moverte ágilmente por la ciudad y olvidarte del tráfico pesado.",
+            "sub": "Es una excelente opción para moverte ágilmente por la ciudad y olvidarte del tráfico pesado."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba nueve mil novecientos noventa y nueve pesos. Hoy está en cuatro mil setecientos noventa y nueve pesos. Te ahorras cinco mil doscientos.",
+            "sub": "Antes $9,999. Hoy $4,799. Te ahorras $5,200."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
