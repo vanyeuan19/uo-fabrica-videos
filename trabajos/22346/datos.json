@@ -1,0 +1,78 @@
+{
+    "id": 22346,
+    "marca": "Hisense",
+    "modelo": "Barra de Sonido HS3100",
+    "antes": 4399,
+    "precio": 2641.45,
+    "color": "#22e584",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/11s05USH2TL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51Enela1khL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41y5B1HiKuL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Quieres cine en casa sin enredarte?",
+            "voz": "¿Quieres el mejor sonido en tu casa sin complicarte con cables?",
+            "sub": "¿Quieres el mejor sonido en tu casa sin complicarte con cables?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Barra de Sonido HS3100",
+            "detalle": "Sistema de 3.1 canales con 480 W",
+            "voz": "Es la barra de sonido Hisense de tres punto un canales, ideal para quienes buscan mejorar el audio de su televisión.",
+            "sub": "Es la barra de sonido Hisense de 3.1 canales, ideal para quienes buscan mejorar el audio de su televisión."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "3",
+                    "."
+                ],
+                [
+                    "",
+                    "4",
+                    "8"
+                ],
+                [
+                    "",
+                    "S",
+                    "u"
+                ]
+            ],
+            "voz": "Ofrece tres punto un canales con sonido envolvente, una potencia total de cuatrocientos ochenta watts y un subwoofer inalámbrico de seis punto cinco pulgadas.",
+            "sub": "Ofrece 3.1 canales con sonido envolvente, una potencia total de 480 W y un subwoofer inalámbrico de 6.5 pulgadas."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Películas",
+                "Videojuegos",
+                "Música"
+            ],
+            "voz": "Cómprala en UltraOfertas punto mx para disfrutar películas y juegos con potencia y graves profundos sin salir de casa.",
+            "sub": "Cómprala en UltraOfertas.mx para disfrutar películas y juegos con potencia y graves profundos sin salir de casa."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba cuatro mil trescientos noventa y nueve pesos. Hoy está en dos mil seiscientos cuarenta y uno pesos. Te ahorras mil setecientos cincuenta y ocho.",
+            "sub": "Antes $4,399. Hoy $2,641. Te ahorras $1,758."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
