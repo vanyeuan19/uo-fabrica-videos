@@ -1,0 +1,78 @@
+{
+    "id": 22391,
+    "marca": "Wanbo",
+    "modelo": "Proyector Wanbo X5S",
+    "antes": 6997.2,
+    "precio": 4992.79,
+    "color": "#ff3d7f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41+gNLNiTEL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41fCDIs1EkL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41NWg4e-6mL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Cine en casa sin complicaciones?",
+            "voz": "¿Quieres armar tu propio cine en casa hoy mismo?",
+            "sub": "¿Quieres armar tu propio cine en casa hoy mismo?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Proyector Wanbo X5S",
+            "detalle": "1100 ANSI y Full HD 1080P",
+            "voz": "Este proyector portátil ofrece una gran experiencia multimedia para tus películas y series favoritas.",
+            "sub": "Este proyector portátil ofrece una gran experiencia multimedia para tus películas y series favoritas."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Brillo de 1100 ANSI",
+                    "Imágenes claras en habitaciones con poca luz"
+                ],
+                [
+                    "",
+                    "Sistema inteligente VIDAA",
+                    "Acceso fluido a tus aplicaciones y contenidos"
+                ],
+                [
+                    "",
+                    "Configuración ASA 3.0",
+                    "Enfoque automático y corrección rápida"
+                ]
+            ],
+            "voz": "Disfruta mil cien ANSI lúmenes, el sistema inteligente VIDAA y enfoque automático sin batallar.",
+            "sub": "Disfruta 1100 ANSI lúmenes, el sistema inteligente VIDAA y enfoque automático sin batallar."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Cine en casa",
+                "Streaming",
+                "Habitación"
+            ],
+            "voz": "Cómpralo ya en UltraOfertas punto MX para estrenar entretenimiento inteligente y fácil en casa.",
+            "sub": "Cómpralo ya en UltraOfertas.mx para estrenar entretenimiento inteligente y fácil en casa."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba seis mil novecientos noventa y siete pesos. Hoy está en cuatro mil novecientos noventa y tres pesos. Te ahorras dos mil cuatro.",
+            "sub": "Antes $6,997. Hoy $4,993. Te ahorras $2,004."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
