@@ -1,0 +1,78 @@
+{
+    "id": 22812,
+    "marca": "Ubisoft",
+    "modelo": "Assassin’s Creed Shadows PS5",
+    "antes": 1499,
+    "precio": 599,
+    "color": "#3fb6ff",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/51mjDSC4InL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41FIX8sPOJL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/416pbFFIUgL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Listo para explorar el Japón feudal?",
+            "voz": "¿Listo para explorar el Japón feudal en tu consola de videojuegos?",
+            "sub": "¿Listo para explorar el Japón feudal en tu consola de videojuegos?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Assassin’s Creed Shadows PS5",
+            "detalle": "Mundo abierto en el Japón feudal",
+            "voz": "Este juego de acción para PlayStation cinco te permite controlar a dos protagonistas con estilos de combate muy distintos.",
+            "sub": "Este juego de acción para PlayStation 5 te permite controlar a dos protagonistas con estilos de combate muy distintos."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Mundo abierto",
+                    "Explora ciudadelas y santuarios"
+                ],
+                [
+                    "",
+                    "Dos protagonistas",
+                    "Controla a Naoe y a Yasuke"
+                ],
+                [
+                    "",
+                    "Red de espías",
+                    "Construye tu propia red para cazar objetivos"
+                ]
+            ],
+            "voz": "Disfruta un mundo abierto detallado, controla a dos personajes complementarios y construye tu propia red de espías para ubicar objetivos.",
+            "sub": "Disfruta un mundo abierto detallado, controla a dos personajes complementarios y construye tu propia red de espías para ubicar objetivos."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "PlayStation 5",
+                "Japón feudal",
+                "Mundo abierto"
+            ],
+            "voz": "Cómpralo hoy en UltraOfertas para vivir una gran aventura histórica con exploración y combate estratégico en tu consola.",
+            "sub": "Cómpralo hoy en UltraOfertas para vivir una gran aventura histórica con exploración y combate estratégico en tu consola."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba mil cuatrocientos noventa y nueve pesos. Hoy está en quinientos noventa y nueve pesos. Te ahorras novecientos.",
+            "sub": "Antes $1,499. Hoy $599. Te ahorras $900."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
