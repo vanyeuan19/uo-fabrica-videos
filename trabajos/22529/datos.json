@@ -1,0 +1,78 @@
+{
+    "id": 22529,
+    "marca": "Fossil",
+    "modelo": "Reloj Fossil FS6132 Grant",
+    "antes": 4199,
+    "precio": 1829.93,
+    "color": "#ff8a1f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/415sbrcu8jL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41LVgcSL72L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41KDF8J9KiL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas un reloj elegante y útil?",
+            "voz": "¿Buscas un reloj elegante que combine con todo?",
+            "sub": "¿Buscas un reloj elegante que combine con todo?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Reloj Fossil FS6132 Grant",
+            "detalle": "Cronógrafo de acero inoxidable",
+            "voz": "Conoce el reloj Fossil Grant, un modelo con cronógrafo de acero inoxidable y diseño versátil para hombres que buscan estilo práctico.",
+            "sub": "Conoce el reloj Fossil FS6132 Grant, un modelo con cronógrafo de acero inoxidable y diseño versátil para hombres que buscan estilo práctico."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Caja de 44 mm",
+                    "Caja redonda de acero inoxidable"
+                ],
+                [
+                    "",
+                    "Movimiento de cuarzo",
+                    "Pantalla analógica con cronógrafo"
+                ],
+                [
+                    "",
+                    "Resistente al agua",
+                    "Hasta 50 m para uso diario"
+                ]
+            ],
+            "voz": "Tiene una caja de cuarenta y cuatro milímetros con esfera azul satinada. Cuenta con movimiento de cuarzo preciso y cronógrafo. Es resistente al agua hasta cincuenta metros.",
+            "sub": "Tiene una caja de 44 mm con esfera azul satinada. Cuenta con movimiento de cuarzo preciso y cronógrafo. Es resistente al agua hasta 50 m."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Trabajo",
+                "Casual",
+                "Regalo"
+            ],
+            "voz": "Es una gran opción por su diseño en dos tonos y su resistencia, ideal para usar todos los días.",
+            "sub": "Es una gran opción por su diseño en dos tonos y su resistencia, ideal para usar todos los días."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba cuatro mil ciento noventa y nueve pesos. Hoy está en mil ochocientos treinta pesos. Te ahorras dos mil trescientos sesenta y nueve.",
+            "sub": "Antes $4,199. Hoy $1,830. Te ahorras $2,369."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
