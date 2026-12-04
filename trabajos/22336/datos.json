@@ -1,0 +1,78 @@
+{
+    "id": 22336,
+    "marca": "Bosch",
+    "modelo": "Kit Bosch 18V 2Ah",
+    "antes": 5824.13,
+    "precio": 3149.6,
+    "color": "#3fb6ff",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41eMm2YE6hL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41r8IYES5XL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41jLQTjsfML._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas renovar tus herramientas?",
+            "voz": "¿Buscas renovar tus herramientas con un potente combo de dieciocho volts?",
+            "sub": "¿Buscas renovar tus herramientas con un potente combo de 18V?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Kit Bosch 18V 2Ah",
+            "detalle": "Taladro y llave de impacto sin escobillas",
+            "voz": "Llévate este kit Bosch con taladro de martillo y llave de impacto, ideal para proyectos exigentes en el taller o en casa.",
+            "sub": "Llévate este kit Bosch con taladro de martillo y llave de impacto, ideal para proyectos exigentes en el taller o en casa."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Motor sin escobillas",
+                    "Mayor eficiencia y rendimiento superior"
+                ],
+                [
+                    "",
+                    "Llave de impacto 2 en 1",
+                    "Cambios rápidos de enchufe sin adaptadores"
+                ],
+                [
+                    "",
+                    "Dos baterías de 2 Ah",
+                    "Incluye cargador y bolsa de transporte"
+                ]
+            ],
+            "voz": "Disfruta motores sin escobillas para mayor eficiencia. Usa su llave dos en uno para cambios rápidos. Incluye dos baterías de dos amperes hora y cargador.",
+            "sub": "Disfruta motores sin escobillas para mayor eficiencia. Usa su llave 2 en 1 para cambios rápidos. Incluye 2 baterías de 2 Ah y cargador."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Taller",
+                "Metal",
+                "Mampostería"
+            ],
+            "voz": "Es ideal si necesitas perforar metal y mampostería con precisión y comodidad inalámbrica.",
+            "sub": "Es ideal si necesitas perforar metal y mampostería con precisión y comodidad inalámbrica."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba cinco mil ochocientos veinticuatro pesos. Hoy está en tres mil ciento cincuenta pesos. Te ahorras dos mil seiscientos setenta y cinco.",
+            "sub": "Antes $5,824. Hoy $3,150. Te ahorras $2,675."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
