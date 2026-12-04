@@ -1,0 +1,78 @@
+{
+    "id": 22817,
+    "marca": "Diesel",
+    "modelo": "Reloj Diesel DZ1206",
+    "antes": 3499,
+    "precio": 1699.98,
+    "color": "#ff8a1f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41RCiOAg+hL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31aWApqhfIL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41Tqo3QVLUL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas un reloj con personalidad?",
+            "voz": "¿Buscas un reloj con personalidad marcada y diseño robusto para hombre?",
+            "sub": "¿Buscas un reloj con personalidad marcada y diseño robusto para hombre?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Reloj Diesel DZ1206",
+            "detalle": "Caja de 46 mm y correa de piel café",
+            "voz": "Es el reloj Diesel en color marrón, ideal para hombres que buscan un accesorio casual y llamativo.",
+            "sub": "Es el reloj Diesel DZ1206 en color marrón, ideal para hombres que buscan un accesorio casual y llamativo."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Caja robusta",
+                    "Acero inoxidable de 46 mm con detalle recortado"
+                ],
+                [
+                    "",
+                    "Esfera y manecillas",
+                    "Esfera negra con textura e indicadores luminosos"
+                ],
+                [
+                    "",
+                    "Correa de piel",
+                    "Correa café cómoda con cierre de hebilla tradicional"
+                ]
+            ],
+            "voz": "Tiene caja de acero inoxidable de cuarenta y seis milímetros, esfera negra con manecillas luminosas y cómoda correa de piel café con hebilla.",
+            "sub": "Tiene caja de acero inoxidable de 46 mm, esfera negra con manecillas luminosas y cómoda correa de piel café con hebilla."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Uso diario",
+                "Estilo casual",
+                "Regalo ideal"
+            ],
+            "voz": "Tiene movimiento de cuarzo confiable, función de fecha y es un producto auténtico de marca directo en Amazon.",
+            "sub": "Tiene movimiento de cuarzo confiable, función de fecha y es un producto auténtico de marca directo en Amazon."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba tres mil cuatrocientos noventa y nueve pesos. Hoy está en mil setecientos pesos. Te ahorras mil setecientos noventa y nueve.",
+            "sub": "Antes $3,499. Hoy $1,700. Te ahorras $1,799."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
