@@ -1,0 +1,56 @@
+{
+    "plantilla": "duelo",
+    "color": "#3fb6ff",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precios al momento de publicar; pueden cambiar.",
+    "tts": "gemini",
+    "voz_edge": "es-MX-JorgeNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "titulo": "DUELO",
+            "detalle": "Videojuegos: ¿cuál es mejor?",
+            "voz": "Duelo de videojuegos. ¿Cuál te llevas?",
+            "sub": "Duelo de videojuegos. ¿Cuál te llevas?"
+        },
+        {
+            "tipo": "item",
+            "lado": 1,
+            "img": "img_0.jpg",
+            "nombre": "Assassin's Creed Shadows",
+            "antes": 1499,
+            "precio": 599,
+            "pct": 60,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-P8WH",
+            "voz": "Opción 1: Assassin's Creed Shadows, a 599 pesos, con 60 por ciento de descuento.",
+            "sub": "Opción 1: Assassin's Creed Shadows, a $599 (-60%)"
+        },
+        {
+            "tipo": "item",
+            "lado": 2,
+            "img": "img_1.jpg",
+            "nombre": "Elden Ring",
+            "antes": 1704,
+            "precio": 853.85,
+            "pct": 50,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-P7BT",
+            "voz": "Opción 2: Elden Ring, a 854 pesos, con 50 por ciento de descuento.",
+            "sub": "Opción 2: Elden Ring, a $854 (-50%)"
+        },
+        {
+            "tipo": "voto",
+            "titulo": "¿1 o 2?",
+            "voz": "Vota en comentarios: uno o dos.",
+            "sub": "Vota en comentarios: 1 o 2"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "Comenta 1 o 2",
+            "voz": "Los enlaces están en ultraofertas punto eme equis.",
+            "sub": "Los enlaces están en ultraofertas.mx"
+        }
+    ],
+    "voz": "Fenrir",
+    "audio_unico": "voz_completa.wav"
+}
