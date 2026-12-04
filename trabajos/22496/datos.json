@@ -1,0 +1,78 @@
+{
+    "id": 22496,
+    "marca": "UltraOfertas.mx",
+    "modelo": "Black+Decker CM0916B",
+    "antes": 649,
+    "precio": 319,
+    "color": "#3fb6ff",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41iBMA4EwfL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41bg5SqsJvL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51P3PkCj9ML._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Quieres café fresco para todos?",
+            "voz": "¿Buscas preparar café para toda la familia sin complicaciones en tus mañanas?",
+            "sub": "¿Buscas preparar café para toda la familia sin complicaciones en tus mañanas?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Black+Decker CM0916B",
+            "detalle": "Cafetera de goteo de 12 tazas",
+            "voz": "Conoce la cafetera Black+Decker de doce tazas, ideal para oficinas o hogares con varios amantes del café.",
+            "sub": "Conoce la cafetera Black+Decker de 12 tazas, ideal para oficinas o hogares con varios amantes del café."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Sistema Vortex",
+                    "Maximiza el sabor intenso y fresco"
+                ],
+                [
+                    "",
+                    "Interrupción de colado",
+                    "Sirve café antes de terminar el ciclo"
+                ],
+                [
+                    "",
+                    "Filtro permanente",
+                    "Fácil de limpiar y reutilizable"
+                ]
+            ],
+            "voz": "Tiene sistema Vortex para un gran sabor. Su interrupción de colado te deja servir antes de terminar. Y su filtro permanente es fácil de limpiar.",
+            "sub": "Tiene sistema Vortex para un gran sabor. Su interrupción de colado te deja servir antes de terminar. Y su filtro permanente es fácil de limpiar."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Casa",
+                "Oficina",
+                "Cocina"
+            ],
+            "voz": "Cómprala hoy en UltraOfertas para disfrutar café fresco y delicioso todos los días.",
+            "sub": "Cómprala hoy en UltraOfertas para disfrutar café fresco y delicioso todos los días."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba seiscientos cuarenta y nueve pesos. Hoy está en trescientos diecinueve pesos. Te ahorras trescientos treinta.",
+            "sub": "Antes $649. Hoy $319. Te ahorras $330."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
