@@ -1,0 +1,78 @@
+{
+    "id": 22768,
+    "marca": "Bulova",
+    "modelo": "Reloj Bulova Lunar Pilot",
+    "antes": 14406.04,
+    "precio": 7482,
+    "color": "#3fb6ff",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41zxMRKPnRL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/4131lP4qEgL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31g5h+32oCL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Quieres un reloj con historia espacial?",
+            "voz": "¿Quieres un reloj con historia espacial y máxima precisión para hoy?",
+            "sub": "¿Quieres un reloj con historia espacial y máxima precisión para hoy?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Reloj Bulova Lunar Pilot",
+            "detalle": "Cronógrafo con historia del Apollo 15",
+            "voz": "Es el Bulova Lunar Pilot de color negro, réplica del modelo del Comandante del Apolo quince, ideal para los amantes de la relojería.",
+            "sub": "Es el Bulova Lunar Pilot de color negro, réplica del modelo del Comandante del Apolo 15, ideal para los amantes de la relojería."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Historia del Apollo 15",
+                    "Réplica del reloj auténtico del espacio"
+                ],
+                [
+                    "",
+                    "Caja de acero",
+                    "Caja de 45 milímetros con cristal de zafiro"
+                ],
+                [
+                    "",
+                    "Cuarzo preciso",
+                    "Calibre NP20 con función de cronógrafo"
+                ]
+            ],
+            "voz": "Tiene diseño inspirado en la misión Apolo quince. Su caja de acero mide cuarenta y cinco milímetros con cristal de zafiro. Cuenta con cuarzo de alta precisión y cronógrafo.",
+            "sub": "Tiene diseño inspirado en la misión Apolo 15. Su caja de acero mide 45 mm con cristal de zafiro. Cuenta con cuarzo de alta precisión y cronógrafo."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Historia",
+                "Precisión",
+                "Estilo"
+            ],
+            "voz": "Cómpralo en Ultra Ofertas punto eme equis porque combina elegancia clásica, correa de piel y diseño histórico único para uso diario.",
+            "sub": "Cómpralo en UltraOfertas.mx porque combina elegancia clásica, correa de piel y diseño histórico único para uso diario."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba catorce mil cuatrocientos seis pesos. Hoy está en siete mil cuatrocientos ochenta y dos pesos. Te ahorras seis mil novecientos veinticuatro.",
+            "sub": "Antes $14,406. Hoy $7,482. Te ahorras $6,924."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "tts": "edge",
+    "voz_edge": "es-MX-DaliaNeural"
+}
