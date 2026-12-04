@@ -1,0 +1,78 @@
+{
+    "id": 22668,
+    "marca": "Apple",
+    "modelo": "Apple Watch Series 12",
+    "antes": 10249,
+    "precio": 8199.2,
+    "color": "#3fb6ff",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/31fiy2eAZ5L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31q3BfgGu4L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41e2dWU96qL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas el smartwatch más avanzado?",
+            "voz": "Quieres conocer todo sobre tu salud y rendimiento físico con el Apple Watch más reciente",
+            "sub": "¿Quieres conocer todo sobre tu salud y rendimiento físico con el Apple Watch Series 12 de 46 mm?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Apple Watch Series 12",
+            "detalle": "46 mm Aluminio Bronce Oscuro",
+            "voz": "Tiene caja de aluminio color bronce oscuro de cuarenta y seis milímetros, ideal para quienes buscan monitoreo constante",
+            "sub": "Tiene caja de aluminio color bronce oscuro de 46 mm, ideal para quienes buscan monitoreo constante"
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Salud y Corazón",
+                    "Mide VFC cada 5 minutos y oxígeno en sangre"
+                ],
+                [
+                    "",
+                    "Fitness y Batería",
+                    "Hasta 24 horas de uso y carga rápida"
+                ],
+                [
+                    "",
+                    "Seguridad y Diseño",
+                    "Ceramic Shield 2 y detección de caídas"
+                ]
+            ],
+            "voz": "Mide tu frecuencia cardiaca con alta precisión. Su batería rinde veinticuatro horas y cuenta con Ceramic Shield dos resistente",
+            "sub": "Mide tu frecuencia cardiaca con alta precisión. Su batería rinde 24 horas y cuenta con Ceramic Shield 2 resistente"
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Salud",
+                "Fitness",
+                "Seguridad"
+            ],
+            "voz": "Cómpralo en UltraOfertas para llevar tu salud, actividad física y seguridad siempre contigo",
+            "sub": "Cómpralo en UltraOfertas para llevar tu salud, actividad física y seguridad siempre contigo"
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba diez mil doscientos cuarenta y nueve pesos. Hoy está en ocho mil ciento noventa y nueve pesos. Te ahorras dos mil cincuenta.",
+            "sub": "Antes $10,249. Hoy $8,199. Te ahorras $2,050."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
