@@ -1,0 +1,90 @@
+{
+    "plantilla": "top4",
+    "color": "#ffe600",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precios al momento de publicar; pueden cambiar.",
+    "tts": "gemini",
+    "voz_edge": "es-MX-DaliaNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "titulo": "TOP 5",
+            "detalle": "Relojes · Navidad",
+            "voz": "Las 5 mejores ofertas en relojes de esta Navidad. Quédate hasta la número uno.",
+            "sub": "Las 5 mejores ofertas en relojes de esta Navidad. Quédate hasta la número 1",
+            "kicker": "NAVIDAD"
+        },
+        {
+            "tipo": "item",
+            "n": 5,
+            "img": "img_0.jpg",
+            "nombre": "Skechers Reloj SR9056 Gift Sets para",
+            "antes": 999,
+            "precio": 537,
+            "pct": 46,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-NZAK",
+            "voz": "Número 5: Skechers Reloj Gift Sets para, de 999 a 537 pesos.",
+            "sub": "Número 5: Skechers Reloj SR9056 Gift Sets para, de $999 a $537"
+        },
+        {
+            "tipo": "item",
+            "n": 4,
+            "img": "img_1.jpg",
+            "nombre": "Reloj Bulova Lunar Pilot Cronógrafo Negro",
+            "antes": 14406.04,
+            "precio": 7482,
+            "pct": 48,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-P7GX",
+            "voz": "Número 4: Reloj Bulova Lunar Pilot Cronógrafo Negro, de 14,406 a 7,482 pesos.",
+            "sub": "Número 4: Reloj Bulova Lunar Pilot Cronógrafo Negro, de $14,406 a $7,482"
+        },
+        {
+            "tipo": "item",
+            "n": 3,
+            "img": "img_2.jpg",
+            "nombre": "Reloj Diesel DZ1206 para Hombre Marrón",
+            "antes": 3499,
+            "precio": 1699.98,
+            "pct": 51,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-P91M",
+            "voz": "Número 3: Reloj Diesel para Hombre Marrón, de 3,499 a 1,700 pesos.",
+            "sub": "Número 3: Reloj Diesel DZ1206 para Hombre Marrón, de $3,499 a $1,700"
+        },
+        {
+            "tipo": "item",
+            "n": 2,
+            "img": "img_3.jpg",
+            "nombre": "Skechers SR5073 Reloj Análogo/Digital Hombre…",
+            "antes": 999,
+            "precio": 482.38,
+            "pct": 52,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-P3EF",
+            "voz": "Número 2: Skechers Reloj Análogo/Digital, de 999 a 482 pesos.",
+            "sub": "Número 2: Skechers SR5073 Reloj Análogo/Digital Hombre…, de $999 a $482"
+        },
+        {
+            "tipo": "item",
+            "n": 1,
+            "img": "img_4.jpg",
+            "nombre": "Reloj Fossil FS6132 Grant cronógrafo acero",
+            "antes": 4199,
+            "precio": 1829.93,
+            "pct": 56,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-P01M",
+            "voz": "Número 1: Reloj Fossil Grant cronógrafo acero, de 4,199 a 1,830 pesos.",
+            "sub": "Número 1: Reloj Fossil FS6132 Grant cronógrafo acero, de $4,199 a $1,830"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Cuál te llevas? Del 1 al 5",
+            "voz": "Los enlaces están en ultraofertas punto eme equis. ¿Cuál te llevas? Comenta su número.",
+            "sub": "Los enlaces están en ultraofertas.mx. ¿Cuál te llevas? Comenta su número"
+        }
+    ],
+    "voz": "Kore",
+    "audio_unico": "voz_completa.wav"
+}
