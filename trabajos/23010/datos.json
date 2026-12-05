@@ -1,0 +1,78 @@
+{
+    "id": 23010,
+    "marca": "adidas",
+    "modelo": "Grand Court Base 3.0",
+    "antes": 1399,
+    "precio": 629,
+    "color": "#22e584",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/21DO8fQSOJL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31bKjtilmrL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31VrFMI8kSL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas tenis casuales y cómodos?",
+            "voz": "¿Buscas tenis clásicos que combinen con todo?",
+            "sub": "¿Buscas tenis clásicos que combinen con todo?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Grand Court Base 3.0",
+            "detalle": "Tenis casuales para hombre",
+            "voz": "Conoce estos tenis adidas para hombre, ideales para un día informal o para salir con amigos.",
+            "sub": "Conoce estos tenis adidas para hombre, ideales para un día informal o para salir con amigos."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Exterior sintético",
+                    "Diseño elegante y versátil"
+                ],
+                [
+                    "",
+                    "Plantilla mejorada",
+                    "Mayor comodidad al caminar"
+                ],
+                [
+                    "",
+                    "Suela de goma",
+                    "Durabilidad y gran agarre"
+                ]
+            ],
+            "voz": "Tienen exterior sintético elegante. Incluyen plantilla mejorada para mayor comodidad. Su suela de goma brinda gran agarre.",
+            "sub": "Tienen exterior sintético elegante. Incluyen plantilla mejorada para mayor comodidad. Su suela de goma brinda gran agarre."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Uso diario",
+                "Salidas",
+                "Paseos"
+            ],
+            "voz": "Te convienen porque ofrecen un estilo atemporal y gran comodidad para tus actividades cotidianas en la ciudad.",
+            "sub": "Te convienen porque ofrecen un estilo atemporal y gran comodidad para tus actividades cotidianas en la ciudad."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba mil trescientos noventa y nueve pesos. Hoy está en seiscientos veintinueve pesos. Te ahorras setecientos setenta.",
+            "sub": "Antes $1,399. Hoy $629. Te ahorras $770."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
