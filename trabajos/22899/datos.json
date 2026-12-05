@@ -1,0 +1,78 @@
+{
+    "id": 22899,
+    "marca": "Guess",
+    "modelo": "Tenis GWCAREY Café",
+    "antes": 2099,
+    "precio": 670.08,
+    "color": "#ff3d7f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41fMdhZCrHL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51OszmnFJRL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31gPsVUPqSL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas tenis Guess en oferta?",
+            "voz": "¿Quieres estrenar unos tenis Guess increíbles hoy mismo?",
+            "sub": "¿Quieres estrenar unos tenis Guess increíbles hoy mismo?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Tenis GWCAREY Café",
+            "detalle": "Talla 24",
+            "voz": "Son los tenis casuales Guess GWCAREY en color café talla veinticuatro, ideales para complementar tu guardarropa diario.",
+            "sub": "Son los tenis casuales Guess GWCAREY en color café talla 24, ideales para complementar tu guardarropa diario."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Estilo",
+                    "Moda fashion y urbana"
+                ],
+                [
+                    "",
+                    "Calidad",
+                    "Materiales de muy alta calidad"
+                ],
+                [
+                    "",
+                    "Uso",
+                    "Diseño casual para el día a día"
+                ]
+            ],
+            "voz": "Tienen moda fashion urbana. Están hechos con materiales de muy alta calidad. Su diseño es ideal para el uso casual diario.",
+            "sub": "Tienen moda fashion urbana. Están hechos con materiales de muy alta calidad. Su diseño es ideal para el uso casual diario."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Urbano",
+                "Casual",
+                "Moda"
+            ],
+            "voz": "Conviene comprarlos para lucir un estilo de marca reconocida con gran comodidad en tus salidas cotidianas.",
+            "sub": "Conviene comprarlos para lucir un estilo de marca reconocida con gran comodidad en tus salidas cotidianas."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba dos mil noventa y nueve pesos. Hoy está en seiscientos setenta pesos. Te ahorras mil cuatrocientos veintinueve.",
+            "sub": "Antes $2,099. Hoy $670. Te ahorras $1,429."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
