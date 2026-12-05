@@ -1,0 +1,78 @@
+{
+    "id": 23033,
+    "marca": "MOXIMX",
+    "modelo": "Calefactor Eléctrico PTC",
+    "antes": 1699,
+    "precio": 1146,
+    "color": "#ff8a1f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/21qYkd7bBcL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51G7JdRX3iL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/514DkbuqDRL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas calentar tu cuarto sin ruido?",
+            "voz": "¿Quieres calentar tu recámara sin ruido y con total seguridad?",
+            "sub": "¿Quieres calentar tu recámara sin ruido y con total seguridad?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Calefactor Eléctrico PTC",
+            "detalle": "Potencia de 2000W y control remoto",
+            "voz": "Conoce este calefactor eléctrico de dos mil watts con pantalla led ideal para espacios medianos.",
+            "sub": "Conoce este calefactor eléctrico de 2000W con pantalla LED ideal para espacios medianos."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Potencia ajustable",
+                    "Hasta 2000 W y modos de calor"
+                ],
+                [
+                    "",
+                    "Funcionamiento silencioso",
+                    "Solo 32 dB para dormir sin ruidos"
+                ],
+                [
+                    "",
+                    "Seguridad certificada",
+                    "Protección contra vuelcos y sobrecalentamiento"
+                ]
+            ],
+            "voz": "Ofrece dos mil watts de potencia, opera a solo treinta y dos decibeles y cuenta con certificación de seguridad.",
+            "sub": "Ofrece 2000W de potencia, opera a solo 32 dB y cuenta con certificación de seguridad."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Recámara",
+                "Oficina",
+                "Estudio"
+            ],
+            "voz": "Con su control remoto y termostato ajustable mantendrás tu espacio cómodo y cálido todo el invierno.",
+            "sub": "Con su control remoto y termostato ajustable mantendrás tu espacio cómodo y cálido todo el invierno."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba mil seiscientos noventa y nueve pesos. Hoy está en mil ciento cuarenta y seis pesos. Te ahorras quinientos cincuenta y tres.",
+            "sub": "Antes $1,699. Hoy $1,146. Te ahorras $553."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
