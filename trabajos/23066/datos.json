@@ -1,0 +1,78 @@
+{
+    "id": 23066,
+    "marca": "Aorpdd",
+    "modelo": "Marco Digital WiFi 10.1",
+    "antes": 1599,
+    "precio": 1138,
+    "color": "#22e584",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/515NHNhMw8L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51Ngfq65hEL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41FQ-L9RZ1L._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Quieres ver a tu familia cerca?",
+            "voz": "Comparte tus mejores momentos al instante con este marco digital inteligente.",
+            "sub": "Comparte tus mejores momentos al instante con este marco digital inteligente."
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Marco Digital WiFi 10.1",
+            "detalle": "32GB de memoria y pantalla IPS HD",
+            "voz": "Es un marco de fotos digital ideal para regalar o decorar tu hogar u oficina con tus recuerdos favoritos.",
+            "sub": "Es un marco de fotos digital ideal para regalar o decorar tu hogar u oficina con tus recuerdos favoritos."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Almacenamiento de 32GB",
+                    "Memoria interna amplia y expandible"
+                ],
+                [
+                    "",
+                    "Pantalla IPS HD",
+                    "Visualización clara de diez punto una pulgadas"
+                ],
+                [
+                    "",
+                    "Conexión WiFi",
+                    "Envía fotos desde cualquier lugar del mundo"
+                ]
+            ],
+            "voz": "Tiene treinta y dos gigabytes de almacenamiento expandible. Su pantalla ips de diez punto una pulgadas ofrece gran calidad y cuenta con conexión wifi para enviar fotos desde cualquier lugar.",
+            "sub": "Tiene 32 GB de almacenamiento expandible. Su pantalla IPS de 10.1 pulgadas ofrece gran calidad y cuenta con conexión WiFi para enviar fotos desde cualquier lugar."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Hogar",
+                "Oficina",
+                "Regalo"
+            ],
+            "voz": "Cómpralo ya para mantener tus recuerdos favoritos siempre visibles y actualizados sin cables molestos.",
+            "sub": "Cómpralo ya para mantener tus recuerdos favoritos siempre visibles y actualizados sin cables molestos."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba mil quinientos noventa y nueve pesos. Hoy está en mil ciento treinta y ocho pesos. Te ahorras cuatrocientos sesenta y uno.",
+            "sub": "Antes $1,599. Hoy $1,138. Te ahorras $461."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "tts": "edge",
+    "voz_edge": "es-MX-DaliaNeural"
+}
