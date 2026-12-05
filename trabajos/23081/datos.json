@@ -1,0 +1,78 @@
+{
+    "id": 23081,
+    "marca": "LG",
+    "modelo": "Smart TV 70 Pulgadas Nano",
+    "antes": 14699.05,
+    "precio": 8989,
+    "color": "#ff8a1f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41aXBFA8nYL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41Zlqblq7CL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41awRDZEkhL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas pantalla gigante para tu sala?",
+            "voz": "¿Buscas pantalla gigante para tu sala?",
+            "sub": "¿Buscas pantalla gigante para tu sala?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Smart TV 70 Pulgadas Nano",
+            "detalle": "Pantalla grande 4K UHD con webOS",
+            "voz": "Conoce la LG de setenta pulgadas con tecnología Nano y resolución cuatro K Ultra HD, ideal para espacios grandes en el hogar.",
+            "sub": "Conoce la LG de 70 pulgadas con tecnología Nano y resolución 4K UHD, ideal para espacios grandes en el hogar."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "70 pulgadas",
+                    "Gran tamaño para salas amplias"
+                ],
+                [
+                    "",
+                    "4K UHD",
+                    "Imagen nítida y detallada"
+                ],
+                [
+                    "",
+                    "webOS",
+                    "Funciones inteligentes de LG"
+                ]
+            ],
+            "voz": "Setenta pulgadas de gran tamaño. Resolución cuatro K Ultra HD. Sistema inteligente webOS de LG.",
+            "sub": "70 pulgadas de gran tamaño. Resolución 4K UHD. Sistema inteligente webOS de LG."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Sala",
+                "Streaming",
+                "Hogar"
+            ],
+            "voz": "Cómprala para disfrutar contenido multimedia con gran nitidez y fácil acceso a tus aplicaciones favoritas en casa.",
+            "sub": "Cómprala para disfrutar contenido multimedia con gran nitidez y fácil acceso a tus aplicaciones favoritas en casa."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba catorce mil seiscientos noventa y nueve pesos. Hoy está en ocho mil novecientos ochenta y nueve pesos. Te ahorras cinco mil setecientos diez.",
+            "sub": "Antes $14,699. Hoy $8,989. Te ahorras $5,710."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
