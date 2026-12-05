@@ -1,0 +1,114 @@
+{
+    "plantilla": "largo",
+    "id": 23056,
+    "modelo": "FOREO BEAR mini",
+    "antes": 5495,
+    "precio": 2029,
+    "color": "#FFD400",
+    "tts": "edge",
+    "voz_edge": "es-MX-JorgeNeural",
+    "pie": "#Publicidad · Contiene enlaces de afiliado. Precio publicado el 4 Dic 2026; puede cambiar. · Imágenes: Amazon",
+    "segs": [
+        {
+            "tipo": "gancho",
+            "titulo": "Un masaje facial de spa en tu tocador",
+            "voz": "¿Y si tu rutina de cuidado facial tuviera un mini gimnasio para tu cara? Cabe en la palma de tu mano, tarda tres minutos y hoy trae uno de los descuentos más grandes que hemos visto en belleza. Quédate, porque te digo por qué vale cada peso, y algo que casi nadie sabe de él.",
+            "sub": "Un mini gimnasio para tu cara que cabe en tu mano. Tres minutos al día y hoy con descuentazo. Quédate: te digo por qué vale cada peso.",
+            "img": "img_0.jpg",
+            "pexels": "8131887 10537258"
+        },
+        {
+            "tipo": "foto",
+            "rotulo": "FOREO BEAR mini",
+            "detalle": "Microcorrientes + pulsaciones T-Sonic",
+            "voz": "Es el FOREO BEAR mini, de la marca sueca FOREO. Combina dos cosas en un solo aparato: microcorrientes suaves que tonifican y pulsaciones T-Sonic que dan un masaje relajante. Su cuerpo es de silicona, con dos esferas que se deslizan por tu cara como un rodillo.",
+            "sub": "FOREO BEAR mini, de la marca sueca FOREO. Microcorrientes que tonifican y pulsaciones T-Sonic que masajean. Cuerpo de silicona y dos esferas que se deslizan.",
+            "img": "img_1.jpg"
+        },
+        {
+            "tipo": "numero",
+            "detalle": "y se apaga solito al terminar",
+            "kicker": "TU RUTINA",
+            "numero": "3 min",
+            "voz": "Lo mejor es lo poco que te pide. La rutina dura tres minutos, y al terminar el aparato se apaga solito. Así no tienes que contar ni ver el reloj. Lo usas mientras escuchas tu canción favorita y listo.",
+            "sub": "Rutina de 3 minutos. Al terminar se apaga solito: no cuentas ni ves el reloj.",
+            "img": "img_0.jpg",
+            "pexels": "8558303"
+        },
+        {
+            "tipo": "sabias",
+            "numero": "500 µA",
+            "dato": "tu cuerpo apenas empieza a sentir la electricidad a partir de 1,000",
+            "voz": "¿Sabías que las microcorrientes de estos aparatos van de diez a quinientos microamperios? Y tu cuerpo apenas empieza a sentir la electricidad a partir de mil. O sea, es una corriente súper suavecita, pensada para tonificar los músculos de tu cara mientras tú ni te enteras.",
+            "sub": "¿Sabías que estas microcorrientes van de 10 a 500 microamperios? Tu cuerpo apenas empieza a sentir la electricidad desde 1,000. Súper suavecita."
+        },
+        {
+            "tipo": "specs",
+            "voz": "Ahora lo importante. Tiene tres niveles de intensidad, para que empieces suave y subas a tu ritmo. Su batería rinde hasta noventa usos por carga, o sea, meses de rutina diaria sin buscar el cable. Se carga por USB. Y se conecta a la app FOREO For You, que guarda tus preferencias y te guía paso a paso.",
+            "sub": "3 niveles de intensidad. Hasta 90 usos por carga: meses de rutina sin buscar el cable. Carga USB. App FOREO For You que guarda tus ajustes y te guía.",
+            "specs": [
+                [
+                    "",
+                    "Intensidades",
+                    "3 niveles de microcorriente"
+                ],
+                [
+                    "",
+                    "Batería",
+                    "Hasta 90 usos por carga"
+                ],
+                [
+                    "",
+                    "Carga",
+                    "Por cable USB"
+                ]
+            ],
+            "img": "img_0.jpg"
+        },
+        {
+            "tipo": "lista",
+            "kicker": "LO QUE CASI NADIE SABE",
+            "icono": "🤫",
+            "voz": "Y ahora, lo que casi nadie sabe. Tiene un sensor que mide cómo conduce la electricidad tu piel y ajusta la corriente al momento, para que se sienta pareja. Desde la app tienes un rango más amplio de intensidades que con los botones. Y como es de silicona, lo lavas con agua y jabón en segundos.",
+            "sub": "Un sensor mide tu piel y ajusta la corriente al momento. La app te da más intensidades. Y es de silicona: se lava con agua y jabón.",
+            "items": [
+                "Mide tu piel y ajusta la corriente",
+                "La app desbloquea más intensidades",
+                "Se lava con agua y jabón"
+            ]
+        },
+        {
+            "tipo": "foto",
+            "rotulo": "Piel más firme al tacto",
+            "detalle": "Lo cuentan quienes ya lo probaron",
+            "voz": "Un consejo de quienes ya lo usan: aplícalo siempre con un sérum o gel conductor, así la corriente se desliza mejor. La editora de la revista Nylon lo probó y contó que su piel se sentía más firme al tacto y más rellenita. Y en la tienda LovelySkin, una clienta lo resumió así: funciona como campeón.",
+            "sub": "Úsalo con sérum o gel conductor. Nylon: piel «más firme al tacto y más rellenita». Una clienta de LovelySkin: «funciona como campeón».",
+            "img": "img_2.jpg",
+            "pexels": "5765774 5745610"
+        },
+        {
+            "tipo": "lista",
+            "kicker": "POR QUÉ VALE LA PENA",
+            "icono": "✓",
+            "voz": "¿Por qué vale la pena? Porque te da masaje y tonificación en un solo aparato. Porque te pide solo tres minutos al día. Porque su batería dura hasta noventa usos. Y porque es tan pequeño que cabe en tu bolsa de viaje o en tu neceser. Y por lo que cuesta hoy, es una gran compra.",
+            "sub": "Masaje y tonificación en uno, 3 minutos al día, hasta 90 usos por carga y cabe en tu neceser. Por lo que cuesta hoy, es una gran compra.",
+            "items": [
+                "Masaje y tonificación en uno",
+                "Solo 3 minutos al día",
+                "Hasta 90 usos por carga",
+                "Cabe en tu bolsa de viaje"
+            ]
+        },
+        {
+            "tipo": "precio",
+            "voz": "Normalmente cuesta 5,495 pesos, y hoy lo encontramos en 2,029. Te ahorras 3,466 pesos.",
+            "sub": "Antes $5,495. Hoy $2,029. Te ahorras $3,466."
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Rutina de mañana o de noche?",
+            "voz": "Si buscas un regalo de Navidad para alguien que se consiente con su rutina de cuidado facial, este le atina, y viene en un rosa perla precioso. El enlace está en ultraofertas punto eme equis. Y cuéntame en los comentarios: ¿tú haces tu rutina de mañana o de noche?",
+            "sub": "¿Regalo para quien ama su rutina facial? Este le atina, en rosa perla. Enlace en ultraofertas.mx. ¿Tu rutina es de mañana o de noche?"
+        }
+    ]
+}
