@@ -1,0 +1,78 @@
+{
+    "id": 22857,
+    "marca": "LUMO HOME",
+    "modelo": "Silla Ergonómica Oficina",
+    "antes": 4846,
+    "precio": 1152,
+    "color": "#ff8a1f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/31BS8GVKeFL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41H8Qp6DClL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41TbyY5szdL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Tu espalda sufre todo el día?",
+            "voz": "¿Trabajas muchas horas sentado y terminas con la espalda cansada?",
+            "sub": "¿Trabajas muchas horas sentado y terminas con la espalda cansada?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Silla Ergonómica Oficina",
+            "detalle": "Soporte lumbar y brazos abatibles",
+            "voz": "Esta silla ergonómica es ideal para profesionales y estudiantes que pasan largas horas frente a la pantalla en casa.",
+            "sub": "Esta silla ergonómica es ideal para profesionales y estudiantes que pasan largas horas frente a la pantalla en casa."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Diseño ergonómico",
+                    "Respaldo en S con soporte lumbar ajustable"
+                ],
+                [
+                    "",
+                    "Reposabrazos abatibles",
+                    "Función de balanceo entre 90 y 105 grados"
+                ],
+                [
+                    "",
+                    "Movilidad total",
+                    "Giro de 360 grados con 5 ruedas estables"
+                ]
+            ],
+            "voz": "Tiene un diseño en S que abraza tu espalda. Cuenta con reposabrazos abatibles y giro de 360 grados.",
+            "sub": "Tiene un diseño en S que abraza tu espalda. Cuenta con reposabrazos abatibles y giro de 360 grados."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Oficina",
+                "Estudio",
+                "Hogar"
+            ],
+            "voz": "Cómprala para mejorar tu postura y trabajar con mayor comodidad todos los días.",
+            "sub": "Cómprala para mejorar tu postura y trabajar con mayor comodidad todos los días."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba cuatro mil ochocientos cuarenta y seis pesos. Hoy está en mil ciento cincuenta y dos pesos. Te ahorras tres mil seiscientos noventa y cuatro.",
+            "sub": "Antes $4,846. Hoy $1,152. Te ahorras $3,694."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
