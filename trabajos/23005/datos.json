@@ -1,0 +1,78 @@
+{
+    "id": 23005,
+    "marca": "Amazon México",
+    "modelo": "Aspiradora Inalámbrica 680W",
+    "antes": 5212.19,
+    "precio": 2855.99,
+    "color": "#ff8a1f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41f7D4ppYDL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41yHigHMS3L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51+QfWaBSzL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Cansado de cables y poca potencia?",
+            "voz": "¿Cansado de cables estorbosos al limpiar tu casa?",
+            "sub": "¿Cansado de cables estorbosos al limpiar tu casa?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Aspiradora Inalámbrica 680W",
+            "detalle": "65KPA y 70 minutos de autonomía",
+            "voz": "Conoce esta aspiradora inalámbrica de seiscientos ochenta watts para hogares con mascotas.",
+            "sub": "Conoce esta aspiradora inalámbrica de 680W para hogares con mascotas."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "65 KPA de potencia",
+                    "Succión potente con motor de seiscientos ochenta watts"
+                ],
+                [
+                    "",
+                    "70 minutos de uso",
+                    "Autonomía para limpiar hasta trecientos metros cuadrados"
+                ],
+                [
+                    "",
+                    "Depósito de uno punto ocho litros",
+                    "Filtración eficiente de ocho capas y cabezal anti enredos"
+                ]
+            ],
+            "voz": "Tiene succión de sesenta y cinco KPA con motor de seiscientos ochenta watts. Ofrece setenta minutos de autonomía para limpiar hasta trecientos metros cuadrados. Incluye depósito de uno punto ocho litros y filtración de ocho capas.",
+            "sub": "Tiene succión de 65 KPA con motor de 680W. Ofrece 70 minutos de autonomía para limpiar hasta 300 metros cuadrados. Incluye depósito de 1.8 L y filtración de 8 capas."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Casas amplias",
+                "Pelo de mascotas",
+                "Pisos duros"
+            ],
+            "voz": "Ideal para limpiar casas amplias de hasta trecientos metros cuadrados y hogares con mascotas.",
+            "sub": "Ideal para limpiar casas amplias de hasta 300 metros cuadrados y hogares con mascotas."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba cinco mil doscientos doce pesos. Hoy está en dos mil ochocientos cincuenta y seis pesos. Te ahorras dos mil trescientos cincuenta y seis.",
+            "sub": "Antes $5,212. Hoy $2,856. Te ahorras $2,356."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
