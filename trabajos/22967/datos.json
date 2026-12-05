@@ -1,0 +1,78 @@
+{
+    "id": 22967,
+    "marca": "JBL",
+    "modelo": "Flip 7 Rosa",
+    "antes": 3299,
+    "precio": 1629,
+    "color": "#ff3d7f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/51fv-3A1boL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41zpGkOAoxL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31lzmOBMVmL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Quieres música sin ataduras?",
+            "voz": "¿Buscas música sin cables ni complicaciones?",
+            "sub": "¿Buscas música sin cables ni complicaciones?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Flip 7 Rosa",
+            "detalle": "Bocina portátil Bluetooth con resistencia al agua",
+            "voz": "Es la bocina portátil JBL Flip 7 en color rosa, ideal para viajeros frecuentes y para quienes disfrutan actividades al aire libre.",
+            "sub": "Es la bocina portátil JBL Flip 7 en color rosa, ideal para viajeros frecuentes y para quienes disfrutan actividades al aire libre."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Portabilidad",
+                    "Tamaño pensado para llevar realmente"
+                ],
+                [
+                    "",
+                    "Conexión",
+                    "Bluetooth estándar y confiable"
+                ],
+                [
+                    "",
+                    "Resistencia",
+                    "Protección contra el agua"
+                ]
+            ],
+            "voz": "Tiene un tamaño pensado para llevar realmente, conexión Bluetooth estándar y confiable, además de resistencia contra el agua para usarla sin riesgos.",
+            "sub": "Tiene un tamaño pensado para llevar realmente, conexión Bluetooth estándar y confiable, además de resistencia contra el agua para usarla sin riesgos."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Playa",
+                "Piscina",
+                "Oficina"
+            ],
+            "voz": "Te conviene porque es muy compacta y cabe en tu mochila para acompañarte a todas partes.",
+            "sub": "Te conviene porque es muy compacta y cabe en tu mochila para acompañarte a todas partes."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba tres mil doscientos noventa y nueve pesos. Hoy está en mil seiscientos veintinueve pesos. Te ahorras mil seiscientos setenta.",
+            "sub": "Antes $3,299. Hoy $1,629. Te ahorras $1,670."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
