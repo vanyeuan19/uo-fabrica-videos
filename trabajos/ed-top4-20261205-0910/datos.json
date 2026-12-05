@@ -1,0 +1,90 @@
+{
+    "plantilla": "top4",
+    "color": "#ffe600",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precios al momento de publicar; pueden cambiar.",
+    "tts": "gemini",
+    "voz_edge": "es-MX-DaliaNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "titulo": "TOP 5",
+            "detalle": "Moda · Navidad",
+            "voz": "Las 5 mejores ofertas en moda de esta Navidad. Quédate hasta la número uno.",
+            "sub": "Las 5 mejores ofertas en moda de esta Navidad. Quédate hasta la número 1",
+            "kicker": "NAVIDAD"
+        },
+        {
+            "tipo": "item",
+            "n": 5,
+            "img": "img_0.jpg",
+            "nombre": "Dickies Chamarra Aislante Eisenhower Hombre…",
+            "antes": 1594.16,
+            "precio": 863.32,
+            "pct": 46,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-PJD8",
+            "voz": "Número 5: Dickies Chamarra Aislante Eisenhower, de 1,594 a 863 pesos.",
+            "sub": "Número 5: Dickies Chamarra Aislante Eisenhower Hombre…, de $1,594 a $863"
+        },
+        {
+            "tipo": "item",
+            "n": 4,
+            "img": "img_1.jpg",
+            "nombre": "Adidas Litecourt Tenis Casuales Hombre Blanco",
+            "antes": 1299,
+            "precio": 651.94,
+            "pct": 50,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-PBC1",
+            "voz": "Número 4: Adidas Litecourt Tenis Casuales Hombre Blanco, de 1,299 a 652 pesos.",
+            "sub": "Número 4: Adidas Litecourt Tenis Casuales Hombre Blanco, de $1,299 a $652"
+        },
+        {
+            "tipo": "item",
+            "n": 3,
+            "img": "img_2.jpg",
+            "nombre": "adidas Tenis Casual Urban Court Hombre",
+            "antes": 999,
+            "precio": 499,
+            "pct": 50,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-PG6Q",
+            "voz": "Número 3: adidas Tenis Casual Urban Court Hombre, de 999 a 499 pesos.",
+            "sub": "Número 3: adidas Tenis Casual Urban Court Hombre, de $999 a $499"
+        },
+        {
+            "tipo": "item",
+            "n": 2,
+            "img": "img_3.jpg",
+            "nombre": "Tenis Adidas Grand Court Base 3.0",
+            "antes": 1399,
+            "precio": 675,
+            "pct": 52,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-PB7Y",
+            "voz": "Número 2: Tenis Adidas Grand Court Base 3.0, de 1,399 a 675 pesos.",
+            "sub": "Número 2: Tenis Adidas Grand Court Base 3.0, de $1,399 a $675"
+        },
+        {
+            "tipo": "item",
+            "n": 1,
+            "img": "img_4.jpg",
+            "nombre": "Tenis Casual adidas Grand Court Base",
+            "antes": 1399,
+            "precio": 629,
+            "pct": 55,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-PF2V",
+            "voz": "Número 1: Tenis Casual adidas Grand Court Base, de 1,399 a 629 pesos.",
+            "sub": "Número 1: Tenis Casual adidas Grand Court Base, de $1,399 a $629"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Cuál te llevas? Del 1 al 5",
+            "voz": "Los enlaces están en ultraofertas punto eme equis. ¿Cuál te llevas? Comenta su número.",
+            "sub": "Los enlaces están en ultraofertas.mx. ¿Cuál te llevas? Comenta su número"
+        }
+    ],
+    "voz": "Kore",
+    "audio_unico": "voz_completa.wav"
+}
