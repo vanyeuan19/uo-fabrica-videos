@@ -1,0 +1,78 @@
+{
+    "id": 23061,
+    "marca": "Tous",
+    "modelo": "LoveMe The Emerald Elixir",
+    "antes": 2900,
+    "precio": 1299,
+    "color": "#ff8a1f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41pdw9C5q-L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31ulVfDpQnL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41Hq9G5tNTL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas un perfume que destaque?",
+            "voz": "¿Quieres un perfume que llame la atención con elegancia?",
+            "sub": "¿Quieres un perfume que llame la atención con elegancia?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "LoveMe The Emerald Elixir",
+            "detalle": "Perfume de 90 ml con vainilla",
+            "voz": "Conoce este perfume de noventa mililitros inspirado en una esmeralda, ideal para mujeres que buscan destacar con personalidad.",
+            "sub": "Conoce este perfume de 90 ml inspirado en una esmeralda, ideal para mujeres que buscan destacar con personalidad."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Salida frutada",
+                    "Pera verde y naranja dulce"
+                ],
+                [
+                    "",
+                    "Corazón floral",
+                    "Jazmín solar y violeta"
+                ],
+                [
+                    "",
+                    "Fondo cálido",
+                    "Vainilla caramelizada y pachulí"
+                ]
+            ],
+            "voz": "Disfruta una apertura brillante con pera verde. Siente su corazón con jazmín solar. Cierra con un fondo de vainilla caramelizada.",
+            "sub": "Disfruta una apertura brillante con pera verde. Siente su corazón con jazmín solar. Cierra con un fondo de vainilla caramelizada."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Uso diario",
+                "Regalo",
+                "Ocasiones especiales"
+            ],
+            "voz": "Cómpralo en UltraOfertas punto eme equis para disfrutar su aroma oriental y dulce todos los días.",
+            "sub": "Cómpralo en UltraOfertas.mx para disfrutar su aroma oriental y dulce todos los días."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba dos mil novecientos pesos. Hoy está en mil doscientos noventa y nueve pesos. Te ahorras mil seiscientos uno.",
+            "sub": "Antes $2,900. Hoy $1,299. Te ahorras $1,601."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
