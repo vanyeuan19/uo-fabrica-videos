@@ -1,0 +1,90 @@
+{
+    "plantilla": "top4",
+    "color": "#ffe600",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precios al momento de publicar; pueden cambiar.",
+    "tts": "gemini",
+    "voz_edge": "es-MX-JorgeNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "titulo": "TOP 5",
+            "detalle": "Relojes · Navidad",
+            "voz": "Las 5 mejores ofertas en relojes de esta Navidad. Quédate hasta la número uno.",
+            "sub": "Las 5 mejores ofertas en relojes de esta Navidad. Quédate hasta la número 1",
+            "kicker": "NAVIDAD"
+        },
+        {
+            "tipo": "item",
+            "n": 5,
+            "img": "img_0.jpg",
+            "nombre": "Reloj Armani Exchange AX2103 para Hombre",
+            "antes": 3999,
+            "precio": 2499,
+            "pct": 38,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-PEC1",
+            "voz": "Número 5: Reloj Armani Exchange para Hombre, de 3,999 a 2,499 pesos.",
+            "sub": "Número 5: Reloj Armani Exchange AX2103 para Hombre, de $3,999 a $2,499"
+        },
+        {
+            "tipo": "item",
+            "n": 4,
+            "img": "img_1.jpg",
+            "nombre": "Casio Reloj Deportivo Mujer LW-204-4ACF Rosa",
+            "antes": 799,
+            "precio": 483.3,
+            "pct": 40,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-P3SW",
+            "voz": "Número 4: Casio Reloj Deportivo Mujer Rosa, de 799 a 483 pesos.",
+            "sub": "Número 4: Casio Reloj Deportivo Mujer LW-204-4ACF Rosa, de $799 a $483"
+        },
+        {
+            "tipo": "item",
+            "n": 3,
+            "img": "img_2.jpg",
+            "nombre": "Reloj Invicta Specialty para Hombres 45mm",
+            "antes": 1411,
+            "precio": 809,
+            "pct": 43,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-PB2V",
+            "voz": "Número 3: Reloj Invicta Specialty para Hombres 45mm, de 1,411 a 809 pesos.",
+            "sub": "Número 3: Reloj Invicta Specialty para Hombres 45mm, de $1,411 a $809"
+        },
+        {
+            "tipo": "item",
+            "n": 2,
+            "img": "img_3.jpg",
+            "nombre": "Tenis Casuales para Mujer Guess GWCAREY",
+            "antes": 2099,
+            "precio": 670.08,
+            "pct": 68,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-PBKJ",
+            "voz": "Número 2: Tenis Casuales para Mujer Guess GWCAREY, de 2,099 a 670 pesos.",
+            "sub": "Número 2: Tenis Casuales para Mujer Guess GWCAREY, de $2,099 a $670"
+        },
+        {
+            "tipo": "item",
+            "n": 1,
+            "img": "img_4.jpg",
+            "nombre": "Timex Expedition Scout 40",
+            "antes": 2150,
+            "precio": 725,
+            "pct": 66,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-PAEF",
+            "voz": "Número 1: Timex Expedition Scout 40, de 2,150 a 725 pesos.",
+            "sub": "Número 1: Timex Expedition Scout 40, de $2,150 a $725"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Cuál te llevas? Del 1 al 5",
+            "voz": "Los enlaces están en ultraofertas punto eme equis. ¿Cuál te llevas? Comenta su número.",
+            "sub": "Los enlaces están en ultraofertas.mx. ¿Cuál te llevas? Comenta su número"
+        }
+    ],
+    "voz": "Fenrir",
+    "audio_unico": "voz_completa.wav"
+}
