@@ -1,0 +1,78 @@
+{
+    "id": 22807,
+    "marca": "AOC",
+    "modelo": "AOC Q27G41ZE",
+    "antes": 4014,
+    "precio": 3180.05,
+    "color": "#ff3d7f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41bXeTfmLVL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51Kzvu2TSJL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51gekBj4ptL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas velocidad y color en tu setup?",
+            "voz": "¿Buscas velocidad y color en tu setup? Conoce este monitor gamer.",
+            "sub": "¿Buscas velocidad y color en tu setup? Conoce este monitor gamer."
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "AOC Q27G41ZE",
+            "detalle": "Monitor gamer QHD de 27 pulgadas",
+            "voz": "Es el monitor AOC de veintisiete pulgadas con panel IPS. Ideal para jugadores competitivos.",
+            "sub": "Es el monitor AOC de 27 pulgadas con panel IPS. Ideal para jugadores competitivos."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Pantalla QHD de 27 pulgadas",
+                    "Resolución de 2560x1440 con panel IPS."
+                ],
+                [
+                    "",
+                    "Refresco de 240Hz",
+                    "Respuesta de cero punto tres milisegundos."
+                ],
+                [
+                    "",
+                    "Adaptive-Sync",
+                    "Compatible con tarjetas AMD y NVIDIA."
+                ]
+            ],
+            "voz": "Disfruta pantalla QHD de veintisiete pulgadas con colores vibrantes. Tasa de refresco de doscientos cuarenta hertz y Adaptive-Sync fluido.",
+            "sub": "Disfruta pantalla QHD de 27 pulgadas con colores vibrantes. Tasa de refresco de 240Hz y Adaptive-Sync fluido."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Gaming",
+                "Streaming",
+                "Diseño"
+            ],
+            "voz": "Te conviene porque lleva tu experiencia competitiva al siguiente nivel con máxima fluidez y precisión.",
+            "sub": "Te conviene porque lleva tu experiencia competitiva al siguiente nivel con máxima fluidez y precisión."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba cuatro mil catorce pesos. Hoy está en tres mil ciento ochenta pesos. Te ahorras ochocientos treinta y cuatro.",
+            "sub": "Antes $4,014. Hoy $3,180. Te ahorras $834."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
