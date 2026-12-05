@@ -1,0 +1,78 @@
+{
+    "id": 22649,
+    "marca": "Casio",
+    "modelo": "Reloj Deportivo LW-204",
+    "antes": 799,
+    "precio": 483.3,
+    "color": "#ff8a1f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/31O857a+dyL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41oeRUYttsL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41Wy+hpzpAL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas un reloj deportivo y rosa?",
+            "voz": "¿Buscas un reloj deportivo en color rosa para tus actividades diarias?",
+            "sub": "¿Buscas un reloj deportivo en color rosa para tus actividades diarias?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Reloj Deportivo LW-204",
+            "detalle": "Resistente al agua de 50 metros",
+            "voz": "Este reloj Casio rosa es ideal para quienes buscan un accesorio práctico y ligero para el día a día.",
+            "sub": "Este reloj Casio rosa es ideal para quienes buscan un accesorio práctico y ligero para el día a día."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Resistencia al agua",
+                    "Soporta 50 metros para natación ligera"
+                ],
+                [
+                    "",
+                    "Funciones digitales",
+                    "Incluye cronómetro y temporizador"
+                ],
+                [
+                    "",
+                    "Iluminación LED",
+                    "Retroiluminación para lugares oscuros"
+                ]
+            ],
+            "voz": "Tiene resistencia al agua de cincuenta metros. Cuenta con cronómetro y temporizador. Incluye retroiluminación LED.",
+            "sub": "Tiene resistencia al agua de 50 m. Cuenta con cronómetro y temporizador. Incluye retroiluminación LED."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Deportivo",
+                "Casual",
+                "Rosa"
+            ],
+            "voz": "Te conviene porque ofrece funciones prácticas como alarmas y diseño cómodo sin complicaciones técnicas.",
+            "sub": "Te conviene porque ofrece funciones prácticas como alarmas y diseño cómodo sin complicaciones técnicas."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba setecientos noventa y nueve pesos. Hoy está en cuatrocientos ochenta y tres pesos. Te ahorras trescientos dieciséis.",
+            "sub": "Antes $799. Hoy $483. Te ahorras $316."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "tts": "edge",
+    "voz_edge": "es-MX-JorgeNeural"
+}
