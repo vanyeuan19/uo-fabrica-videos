@@ -1,0 +1,78 @@
+{
+    "id": 22882,
+    "marca": "Invicta",
+    "modelo": "Reloj Specialty 45mm",
+    "antes": 1411,
+    "precio": 809,
+    "color": "#22e584",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/51Gnf6csjNL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51Njc6GhX5L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51zL3jusKaL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas un reloj con gran presencia?",
+            "voz": "¿Buscas un reloj con gran presencia para el uso diario?",
+            "sub": "¿Buscas un reloj con gran presencia para el uso diario?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Reloj Specialty 45mm",
+            "detalle": "Caja de acero inoxidable y silicona",
+            "voz": "Este reloj Invicta Specialty de 45 milímetros es ideal para hombres que buscan destacar con un diseño llamativo en azul y dorado.",
+            "sub": "Este reloj Invicta Specialty de 45 mm es ideal para hombres que buscan destacar con un diseño llamativo en azul y dorado."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Caja y cristal",
+                    "Acero inoxidable y cristal Flame Fusion"
+                ],
+                [
+                    "",
+                    "Movimiento y peso",
+                    "Cuarzo japonés y peso de 100 gramos"
+                ],
+                [
+                    "",
+                    "Correa y resistencia",
+                    "Silicona azul y 100 metros al agua"
+                ]
+            ],
+            "voz": "Tiene caja de acero inoxidable con cristal Flame Fusion. Cuenta con movimiento de cuarzo japonés y pesa cien gramos. Su correa es de silicona y resiste cien metros al agua.",
+            "sub": "Tiene caja de acero inoxidable con cristal Flame Fusion. Cuenta con movimiento de cuarzo japonés y pesa 100 g. Su correa es de silicona y resiste 100 m al agua."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Natación",
+                "Esnórquel",
+                "Surf"
+            ],
+            "voz": "Cómpralo en UltraOfertas punto eme equis para disfrutar su gran diseño, comodidad diaria y resistencia al agua en tus actividades.",
+            "sub": "Cómpralo en UltraOfertas.mx para disfrutar su gran diseño, comodidad diaria y resistencia al agua en tus actividades."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba mil cuatrocientos once pesos. Hoy está en ochocientos nueve pesos. Te ahorras seiscientos dos.",
+            "sub": "Antes $1,411. Hoy $809. Te ahorras $602."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "tts": "edge",
+    "voz_edge": "es-MX-DaliaNeural"
+}
