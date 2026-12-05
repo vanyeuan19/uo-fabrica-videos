@@ -1,0 +1,78 @@
+{
+    "id": 22852,
+    "marca": "Sony",
+    "modelo": "WF-C510 Blancos",
+    "antes": 1549,
+    "precio": 633,
+    "color": "#3fb6ff",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/21CPVVyVT5L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51AP0GIF3BL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51hAzCdIeQL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas audífonos compactos hoy?",
+            "voz": "¿Buscas unos audífonos compactos que duren todo el día?",
+            "sub": "¿Buscas unos audífonos compactos que duren todo el día?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "WF-C510 Blancos",
+            "detalle": "Auriculares Bluetooth intrauditivos",
+            "voz": "Son los audífonos inalámbricos Sony en color blanco, ideales para quienes buscan comodidad y ligereza durante toda la jornada.",
+            "sub": "Son los audífonos inalámbricos Sony WF-C510 en color blanco, ideales para quienes buscan comodidad y ligereza durante toda la jornada."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Batería total",
+                    "hasta 22 horas de autonomía"
+                ],
+                [
+                    "",
+                    "Conectividad",
+                    "multipunto para dos dispositivos"
+                ],
+                [
+                    "",
+                    "Seguridad",
+                    "modo Sonido Ambiente integrado"
+                ]
+            ],
+            "voz": "Tienen hasta veintidós horas de batería total. Conexión multipunto para dos dispositivos. Y modo Sonido Ambiente integrado.",
+            "sub": "Tienen hasta 22 horas de batería total. Conexión multipunto para 2 dispositivos. Y modo Sonido Ambiente integrado."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Trabajo",
+                "Viajes",
+                "Ejercicio"
+            ],
+            "voz": "Conviene comprarlos por su diseño ligero, gran comodidad y la ventaja de conectarlos a dos equipos al mismo tiempo.",
+            "sub": "Conviene comprarlos por su diseño ligero, gran comodidad y la ventaja de conectarlos a 2 equipos al mismo tiempo."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba mil quinientos cuarenta y nueve pesos. Hoy está en seiscientos treinta y tres pesos. Te ahorras novecientos dieciséis.",
+            "sub": "Antes $1,549. Hoy $633. Te ahorras $916."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
