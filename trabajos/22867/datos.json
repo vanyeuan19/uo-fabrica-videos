@@ -1,0 +1,78 @@
+{
+    "id": 22867,
+    "marca": "TOTTO",
+    "modelo": "Mochila TOCAX 19 L",
+    "antes": 849,
+    "precio": 339,
+    "color": "#ff3d7f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41ELYHPr5-L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/415RUC7ujwL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/4198qLPanqL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas una mochila cómoda y práctica?",
+            "voz": "¿Buscas una mochila cómoda y práctica para tu día a día?",
+            "sub": "¿Buscas una mochila cómoda y práctica para tu día a día?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Mochila TOCAX 19 L",
+            "detalle": "Para laptop de hasta 14 pulgadas",
+            "voz": "Conoce la mochila TOCAX con diecinueve litros de capacidad, ideal para estudiantes y profesionistas que buscan llevar su laptop protegida.",
+            "sub": "Conoce la mochila TOCAX con 19 L de capacidad, ideal para estudiantes y profesionistas que buscan llevar su laptop protegida."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Capacidad de 19 L",
+                    "Espacio para laptop de hasta 14 pulgadas"
+                ],
+                [
+                    "",
+                    "Material resistente",
+                    "Repelente a líquidos contra salpicaduras"
+                ],
+                [
+                    "",
+                    "Gran comodidad",
+                    "Tirantes ajustables y acolchados"
+                ]
+            ],
+            "voz": "Tiene diecinueve litros de capacidad con espacio para laptop de hasta catorce pulgadas. Su material es repelente a líquidos contra salpicaduras. Ofrece tirantes ajustables y acolchados.",
+            "sub": "Tiene 19 L de capacidad con espacio para laptop de hasta 14 pulgadas. Su material es repelente a líquidos contra salpicaduras. Ofrece tirantes ajustables y acolchados."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Escuela",
+                "Oficina",
+                "Viajes"
+            ],
+            "voz": "Te conviene comprarla porque organiza tus cosas de forma segura y cómoda para la escuela, la oficina o traslados cortos.",
+            "sub": "Te conviene comprarla porque organiza tus cosas de forma segura y cómoda para la escuela, la oficina o traslados cortos."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba ochocientos cuarenta y nueve pesos. Hoy está en trescientos treinta y nueve pesos. Te ahorras quinientos diez.",
+            "sub": "Antes $849. Hoy $339. Te ahorras $510."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
