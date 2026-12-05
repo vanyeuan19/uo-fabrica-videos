@@ -1,0 +1,78 @@
+{
+    "id": 22962,
+    "marca": "Smallrt",
+    "modelo": "Regleta Torre 16 en 1",
+    "antes": 999,
+    "precio": 343.96,
+    "color": "#22e584",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41CSKJuqxtL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51jXrOOr6wL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51cFwuyQMPL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Cansado de los cables enredados?",
+            "voz": "¿Cansado de tanto cable enredado en tu escritorio?",
+            "sub": "¿Cansado de tanto cable enredado en tu escritorio?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Regleta Torre 16 en 1",
+            "detalle": "12 salidas AC y 4 puertos USB con 1.98 m",
+            "voz": "Conoce esta torre multicontacto, perfecta para organizar y alimentar todos tus dispositivos electrónicos en casa u oficina de forma ordenada.",
+            "sub": "Conoce esta torre multicontacto, perfecta para organizar y alimentar todos tus dispositivos electrónicos en casa u oficina de forma ordenada."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Torre 16 en 1",
+                    "Conecta hasta dieciséis dispositivos"
+                ],
+                [
+                    "",
+                    "Carga rápida",
+                    "Puertos USB y USB C integrados"
+                ],
+                [
+                    "",
+                    "Diseño compacto",
+                    "Ahorra espacio en tu escritorio"
+                ]
+            ],
+            "voz": "Esta torre dieciséis en uno permite conectar hasta dieciséis dispositivos. Cuenta con carga rápida con puertos USB y USB C. Su diseño compacto ahorra espacio en tu escritorio.",
+            "sub": "Esta torre 16 en 1 permite conectar hasta 16 dispositivos. Cuenta con carga rápida con puertos USB y USB C. Su diseño compacto ahorra espacio en tu escritorio."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Escritorio",
+                "Oficina",
+                "Hogar"
+            ],
+            "voz": "Ideal para quienes tienen muchos dispositivos electrónicos y buscan optimizar el espacio. Consíguela en UltraOfertas.",
+            "sub": "Ideal para quienes tienen muchos dispositivos electrónicos y buscan optimizar el espacio. Consíguela en UltraOfertas."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba novecientos noventa y nueve pesos. Hoy está en trescientos cuarenta y cuatro pesos. Te ahorras seiscientos cincuenta y cinco.",
+            "sub": "Antes $999. Hoy $344. Te ahorras $655."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
