@@ -1,0 +1,78 @@
+{
+    "id": 22862,
+    "marca": "Timex",
+    "modelo": "Expedition Scout 40",
+    "antes": 2150,
+    "precio": 725,
+    "color": "#22e584",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/31gkqBj2SwL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/61FPArO+k0L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51t4DVo0rjL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas un reloj resistente?",
+            "voz": "¿Buscas un reloj resistente y funcional para todos los días?",
+            "sub": "¿Buscas un reloj resistente y funcional para todos los días?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Expedition Scout 40",
+            "detalle": "Reloj para hombre resistente y funcional",
+            "voz": "Conoce el Timex Expedition Scout cuarenta, ideal para hombres que buscan un accesorio duradero y versátil sin complicaciones.",
+            "sub": "Conoce el Timex Expedition Scout 40, ideal para hombres que buscan un accesorio duradero y versátil sin complicaciones."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Caja y esfera",
+                    "Caja negra de 40 milímetros con esfera negra"
+                ],
+                [
+                    "",
+                    "Iluminación",
+                    "Manecillas luminosas y tecnología Indiglo"
+                ],
+                [
+                    "",
+                    "Resistencia",
+                    "Soporta hasta 50 metros de agua para nadar"
+                ]
+            ],
+            "voz": "Tiene caja negra de cuarenta milímetros. Incluye iluminación Indiglo y manecillas luminosas. Y resiste hasta cincuenta metros de agua.",
+            "sub": "Tiene caja negra de 40 mm. Incluye iluminación Indiglo y manecillas luminosas. Y resiste hasta 50 m de agua."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Oficina",
+                "Aire libre",
+                "Viajes"
+            ],
+            "voz": "Cómpralo ya en UltraOfertas punto eme equ y llévate este accesorio confiable que funciona perfecto tanto en la oficina como al aire libre.",
+            "sub": "Cómpralo ya en UltraOfertas.mx y llévate este accesorio confiable que funciona perfecto tanto en la oficina como al aire libre."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba dos mil ciento cincuenta pesos. Hoy está en setecientos veinticinco pesos. Te ahorras mil cuatrocientos veinticinco.",
+            "sub": "Antes $2,150. Hoy $725. Te ahorras $1,425."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
