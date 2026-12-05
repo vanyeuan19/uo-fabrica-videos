@@ -1,0 +1,90 @@
+{
+    "plantilla": "top4",
+    "color": "#ffe600",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precios al momento de publicar; pueden cambiar.",
+    "tts": "gemini",
+    "voz_edge": "es-MX-JorgeNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "titulo": "TOP 5",
+            "detalle": "Audio · Navidad",
+            "voz": "Las 5 mejores ofertas en audífonos y bocinas de esta Navidad. Quédate hasta la número uno.",
+            "sub": "Las 5 mejores ofertas en audífonos y bocinas de esta Navidad. Quédate hasta la número 1",
+            "kicker": "NAVIDAD"
+        },
+        {
+            "tipo": "item",
+            "n": 5,
+            "img": "img_0.jpg",
+            "nombre": "Sony WF-C510 Auriculares Bluetooth Inauditiv…",
+            "antes": 1549,
+            "precio": 633,
+            "pct": 59,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-PA49",
+            "voz": "Número 5: Sony Auriculares Bluetooth, de 1,549 a 633 pesos.",
+            "sub": "Número 5: Sony WF-C510 Auriculares Bluetooth Inauditiv…, de $1,549 a $633"
+        },
+        {
+            "tipo": "item",
+            "n": 4,
+            "img": "img_1.jpg",
+            "nombre": "Soundcore by Anker Q20i Audífonos Diadema",
+            "antes": 999,
+            "precio": 599,
+            "pct": 40,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-P9BT",
+            "voz": "Número 4: Soundcore by Anker Q20i Audífonos Diadema, de 999 a 599 pesos.",
+            "sub": "Número 4: Soundcore by Anker Q20i Audífonos Diadema, de $999 a $599"
+        },
+        {
+            "tipo": "item",
+            "n": 3,
+            "img": "img_2.jpg",
+            "nombre": "Soundcore Q20i Audífonos Inalámbricos Cancel…",
+            "antes": 999,
+            "precio": 599,
+            "pct": 40,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-PCQE",
+            "voz": "Número 3: Soundcore Q20i Audífonos Inalámbricos, de 999 a 599 pesos.",
+            "sub": "Número 3: Soundcore Q20i Audífonos Inalámbricos Cancel…, de $999 a $599"
+        },
+        {
+            "tipo": "item",
+            "n": 2,
+            "img": "img_3.jpg",
+            "nombre": "SoundPEATS H3",
+            "antes": 2999,
+            "precio": 1699,
+            "pct": 43,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-P7Z6",
+            "voz": "Número 2: SoundPEATS H3, de 2,999 a 1,699 pesos.",
+            "sub": "Número 2: SoundPEATS H3, de $2,999 a $1,699"
+        },
+        {
+            "tipo": "item",
+            "n": 1,
+            "img": "img_4.jpg",
+            "nombre": "Soundcore P20i Audífonos Inalámbricos 30h Ba…",
+            "antes": 649,
+            "precio": 338,
+            "pct": 48,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-PD1M",
+            "voz": "Número 1: Soundcore P20i Audífonos Inalámbricos 30h, de 649 a 338 pesos.",
+            "sub": "Número 1: Soundcore P20i Audífonos Inalámbricos 30h Ba…, de $649 a $338"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Cuál te llevas? Del 1 al 5",
+            "voz": "Los enlaces están en ultraofertas punto eme equis. ¿Cuál te llevas? Comenta su número.",
+            "sub": "Los enlaces están en ultraofertas.mx. ¿Cuál te llevas? Comenta su número"
+        }
+    ],
+    "voz": "Fenrir",
+    "audio_unico": "voz_completa.wav"
+}
