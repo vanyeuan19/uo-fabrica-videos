@@ -1,0 +1,78 @@
+{
+    "id": 22673,
+    "marca": "Crayola",
+    "modelo": "24 Lápices Duales Up&Downs",
+    "antes": 187.75,
+    "precio": 83,
+    "color": "#ff8a1f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/51dQ5RTJ0LL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51r-5hMazyL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41PseAkEfAL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Quieres más colores en menos espacio?",
+            "voz": "¿Buscas variedad de colores sin cargar una lapicera pesada?",
+            "sub": "¿Buscas variedad de colores sin cargar una lapicera pesada?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "24 Lápices Duales Up&Downs",
+            "detalle": "cuarenta y ocho tonos en veinticuatro lápices",
+            "voz": "Estos veinticuatro lápices duales son perfectos para proyectos creativos, escolares y manualidades.",
+            "sub": "Estos 24 lápices duales son perfectos para proyectos creativos, escolares y manualidades."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "48 tonos en 24 lápices",
+                    "doble punta para más opciones"
+                ],
+                [
+                    "",
+                    "Tonos pastel y neón",
+                    "para dar vida a creaciones"
+                ],
+                [
+                    "",
+                    "Puntas resistentes",
+                    "fórmula no tóxica segura"
+                ]
+            ],
+            "voz": "Disfruta cuarenta y ocho opciones con veinticuatro lápices. Incluyen tonos pastel y neón. Cuentan con puntas fuertes y resistentes.",
+            "sub": "Disfruta 48 opciones con 24 lápices. Incluyen tonos pastel y neón. Cuentan con puntas fuertes y resistentes."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Escuela",
+                "Dibujo",
+                "Manualidades"
+            ],
+            "voz": "Cómpralos ya en UltraOfertas punto equis eme y dale color a tus ideas.",
+            "sub": "Cómpralos ya en UltraOfertas.mx y dale color a tus ideas."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba ciento ochenta y ocho pesos. Hoy está en ochenta y tres pesos. Te ahorras ciento cinco.",
+            "sub": "Antes $188. Hoy $83. Te ahorras $105."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "tts": "edge",
+    "voz_edge": "es-MX-JorgeNeural"
+}
