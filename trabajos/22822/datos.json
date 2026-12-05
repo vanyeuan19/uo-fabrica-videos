@@ -1,0 +1,78 @@
+{
+    "id": 22822,
+    "marca": "Eucerin",
+    "modelo": "Hyaluron-Filler Serum 30ml",
+    "antes": 999,
+    "precio": 431.78,
+    "color": "#22e584",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/31m8xaPgDpL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/412Z5hC3x5L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51MgaFiRsQL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Quieres reducir arrugas y líneas?",
+            "voz": "¿Buscas reducir arrugas y líneas de expresión en tu rostro?",
+            "sub": "¿Buscas reducir arrugas y líneas de expresión en tu rostro?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Hyaluron-Filler Serum 30ml",
+            "detalle": "Suero reafirmante y anti-edad",
+            "voz": "Conoce este suero reafirmante de treinta mililitros ideal para pieles maduras sensibles que buscan hidratación intensa y regeneración.",
+            "sub": "Conoce este suero reafirmante de 30ml ideal para pieles maduras sensibles que buscan hidratación intensa y regeneración."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Reafirma la piel",
+                    "Reduce arrugas y líneas de expresión"
+                ],
+                [
+                    "",
+                    "Repara la barrera",
+                    "Restaura la función protectora natural"
+                ],
+                [
+                    "",
+                    "Hidratación intensa",
+                    "Penetra profundamente en la epidermis"
+                ]
+            ],
+            "voz": "Primero, reafirma la piel reduciendo arrugas. Segundo, repara y refuerza la barrera cutánea. Tercero, brinda hidratación intensa y duradera.",
+            "sub": "1. Reafirma la piel reduciendo arrugas. 2. Repara y refuerza la barrera cutánea. 3. Brinda hidratación intensa y duradera."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Rostro",
+                "Día y noche",
+                "Piel madura"
+            ],
+            "voz": "Conviene comprarlo porque su fórmula testeada mejora la elasticidad y deja tu piel tersa, luminosa y visiblemente más joven todos los días.",
+            "sub": "Conviene comprarlo porque su fórmula testeada mejora la elasticidad y deja tu piel tersa, luminosa y visiblemente más joven todos los días."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba novecientos noventa y nueve pesos. Hoy está en cuatrocientos treinta y dos pesos. Te ahorras quinientos sesenta y siete.",
+            "sub": "Antes $999. Hoy $432. Te ahorras $567."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "tts": "edge",
+    "voz_edge": "es-MX-DaliaNeural"
+}
