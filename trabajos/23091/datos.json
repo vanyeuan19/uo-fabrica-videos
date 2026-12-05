@@ -1,0 +1,78 @@
+{
+    "id": 23091,
+    "marca": "UltraOfertas.mx",
+    "modelo": "Flower By Kenzo EDP",
+    "antes": 1870,
+    "precio": 744.46,
+    "color": "#ff3d7f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/31uhzvLh7HL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/21m1gJexlAL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/217URwLGZ8L._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas tu nueva fragancia clásica?",
+            "voz": "¿Buscas una fragancia floral clásica para todos los días?",
+            "sub": "¿Buscas una fragancia floral clásica para todos los días?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Flower By Kenzo EDP",
+            "detalle": "3.3 onzas, notas suaves y especias",
+            "voz": "Es el perfume Flower By Kenzo en presentación de tres punto tres onzas, ideal para uso cotidiano.",
+            "sub": "Es el perfume Flower By Kenzo en presentación de 3.3 oz, ideal para uso cotidiano."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Concentración",
+                    "Eau De Parfum"
+                ],
+                [
+                    "",
+                    "Contenido",
+                    "3.3 onzas"
+                ],
+                [
+                    "",
+                    "Notas olfativas",
+                    "Flores de naranja y especias dulces"
+                ]
+            ],
+            "voz": "Tiene concentración Eau De Parfum. Ofrece un contenido de tres punto tres onzas. Cuenta con notas de flores de naranja y especias dulces.",
+            "sub": "Tiene concentración Eau De Parfum. Ofrece un contenido de 3.3 oz. Cuenta con notas de flores de naranja y especias dulces."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Uso diario",
+                "Casa",
+                "Regalo"
+            ],
+            "voz": "Conviene comprarlo por su aroma versátil con notas suaves para acompañar tus rutinas diarias sin abrumar.",
+            "sub": "Conviene comprarlo por su aroma versátil con notas suaves para acompañar tus rutinas diarias sin abrumar."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba mil ochocientos setenta pesos. Hoy está en setecientos cuarenta y cuatro pesos. Te ahorras mil ciento veintiséis.",
+            "sub": "Antes $1,870. Hoy $744. Te ahorras $1,126."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
