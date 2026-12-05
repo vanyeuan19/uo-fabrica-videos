@@ -1,0 +1,75 @@
+{
+    "plantilla": "top4",
+    "color": "#ffe600",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precios al momento de publicar; pueden cambiar.",
+    "tts": "edge",
+    "voz_edge": "es-MX-DaliaNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "titulo": "TOP 4",
+            "detalle": "ver la semifinal en casa",
+            "voz": "Hoy Cruz Azul recibe a Toluca en la vuelta de semifinales y tiene que remontar. Arma tu sala para verlo así. Estas son las 4 mejores ofertas para ver la semifinal en casa. Quédate hasta la número uno.",
+            "sub": "Hoy Cruz Azul recibe a Toluca en la vuelta de semifinales y tiene que remontar. Arma tu sala para verlo así. Las 4 mejores ofertas. Quédate hasta la número 1",
+            "kicker": "SEMIFINAL LIGA MX: CRUZ AZUL"
+        },
+        {
+            "tipo": "item",
+            "n": 4,
+            "img": "img_0.jpg",
+            "nombre": "Stqusti Proyector 4K Mini Portátil WiFi",
+            "antes": 1299.99,
+            "precio": 799.97,
+            "pct": 38,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-PQGX",
+            "voz": "Número 4: Stqusti Proyector 4K Mini Portátil WiFi, de 1,300 a 800 pesos.",
+            "sub": "Número 4: Stqusti Proyector 4K Mini Portátil WiFi, de $1,300 a $800"
+        },
+        {
+            "tipo": "item",
+            "n": 3,
+            "img": "img_1.jpg",
+            "nombre": "Calefactor Eléctrico PTC 2000W con Control",
+            "antes": 1699,
+            "precio": 1146,
+            "pct": 33,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-PFSW",
+            "voz": "Número 3: Calefactor Eléctrico PTC 2000W con Control, de 1,699 a 1,146 pesos.",
+            "sub": "Número 3: Calefactor Eléctrico PTC 2000W con Control, de $1,699 a $1,146"
+        },
+        {
+            "tipo": "item",
+            "n": 2,
+            "img": "img_2.jpg",
+            "nombre": "LG Pantalla 70 Pulgadas Nano 4K",
+            "antes": 14699.05,
+            "precio": 8989,
+            "pct": 39,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-PH9C",
+            "voz": "Número 2: LG Pantalla 70 Pulgadas Nano 4K, de 14,699 a 8,989 pesos.",
+            "sub": "Número 2: LG Pantalla 70 Pulgadas Nano 4K, de $14,699 a $8,989"
+        },
+        {
+            "tipo": "item",
+            "n": 1,
+            "img": "img_3.jpg",
+            "nombre": "Hisense Pantalla 55 Pulgadas Hi-QLED 4K",
+            "antes": 10999,
+            "precio": 6499,
+            "pct": 41,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-PPZ6",
+            "voz": "Número 1: Hisense Pantalla 55 Pulgadas Hi-QLED 4K, de 10,999 a 6,499 pesos.",
+            "sub": "Número 1: Hisense Pantalla 55 Pulgadas Hi-QLED 4K, de $10,999 a $6,499"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Cuál te llevas? 1, 2, 3 o 4",
+            "voz": "Los enlaces están en ultraofertas punto eme equis. ¿Cuál te llevas? Comenta su número.",
+            "sub": "Los enlaces están en ultraofertas.mx. ¿Cuál te llevas? Comenta su número"
+        }
+    ]
+}
