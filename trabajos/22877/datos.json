@@ -1,0 +1,78 @@
+{
+    "id": 22877,
+    "marca": "Veloci",
+    "modelo": "Bicicleta Heroes R16",
+    "antes": 7198,
+    "precio": 1999,
+    "color": "#ff8a1f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41prpRd-gcL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41Uh0hVXF2L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31vdJpn+asL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas su primera bicicleta?",
+            "voz": "¿Quieres que aprenda a rodar con total seguridad?",
+            "sub": "¿Quieres que aprenda a rodar con total seguridad?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Bicicleta Heroes R16",
+            "detalle": "Para niños de 5 a 8 años",
+            "voz": "Es la bicicleta infantil Veloci Heroes rodada dieciséis en color azul, ideal para niños que están aprendiendo a andar en bicicleta.",
+            "sub": "Es la bicicleta infantil Veloci Heroes R16 en color azul, ideal para niños que están aprendiendo a andar en bicicleta."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Edades de 5 a 8 años",
+                    "Para estatura de 95 a 155 cm"
+                ],
+                [
+                    "",
+                    "Ruedas auxiliares",
+                    "Soporte adicional para evitar caídas"
+                ],
+                [
+                    "",
+                    "Accesorios incluidos",
+                    "Parrilla y cubrecadena de alta resistencia"
+                ]
+            ],
+            "voz": "Es ideal de cinco a ocho años con estatura de noventa y cinco a ciento cincuenta y cinco centímetros. Trae ruedas auxiliares para mayor estabilidad. Incluye parrilla y cubrecadena de alta resistencia.",
+            "sub": "Es ideal de 5 a 8 años con estatura de 95 a 155 cm. Trae ruedas auxiliares para mayor estabilidad. Incluye parrilla y cubrecadena de alta resistencia."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Aprendizaje",
+                "Estabilidad",
+                "Diversión"
+            ],
+            "voz": "Conviene comprarla porque ofrece el soporte perfecto para que los más pequeños aprendan a pedalear con confianza y seguridad.",
+            "sub": "Conviene comprarla porque ofrece el soporte perfecto para que los más pequeños aprendan a pedalear con confianza y seguridad."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba siete mil ciento noventa y ocho pesos. Hoy está en mil novecientos noventa y nueve pesos. Te ahorras cinco mil ciento noventa y nueve.",
+            "sub": "Antes $7,198. Hoy $1,999. Te ahorras $5,199."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "tts": "edge",
+    "voz_edge": "es-MX-JorgeNeural"
+}
