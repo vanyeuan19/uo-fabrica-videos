@@ -1,0 +1,78 @@
+{
+    "id": 22940,
+    "marca": "JBL",
+    "modelo": "Tune 530",
+    "antes": 999,
+    "precio": 568,
+    "color": "#3fb6ff",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41Q12y1rNXL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51rG4raFy0L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/514QQlBPd0L._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas batería que dure días?",
+            "voz": "¿Buscas unos audífonos con batería que dure días?",
+            "sub": "¿Buscas unos audífonos con batería que dure días?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Tune 530",
+            "detalle": "Hasta 76 horas de batería",
+            "voz": "Conoce los audífonos inalámbricos de diadema JBL Tune cincuenta y treinta, ideales para llevar tu música y llamadas a todas partes.",
+            "sub": "Conoce los audífonos inalámbricos de diadema JBL Tune 530, ideales para llevar tu música y llamadas a todas partes."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Batería",
+                    "Hasta 76 horas de uso"
+                ],
+                [
+                    "",
+                    "Conectividad",
+                    "Bluetooth 6.0 multipunto"
+                ],
+                [
+                    "",
+                    "Diseño",
+                    "Ligero, cómodo y plegable"
+                ]
+            ],
+            "voz": "Disfruta hasta setenta y seis horas de batería, conexión Bluetooth seis punto cero con multipunto y un diseño ligero, cómodo y plegable.",
+            "sub": "Disfruta hasta 76 horas de batería, conexión Bluetooth 6.0 con multipunto y un diseño ligero, cómodo y plegable."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Música",
+                "Llamadas",
+                "Viajes"
+            ],
+            "voz": "Cómpralos en Ultra Ofertas punto eme equis para disfrutar sonido Pure Bass y llamadas perfectas sin enredos de cables.",
+            "sub": "Cómpralos en UltraOfertas.mx para disfrutar sonido Pure Bass y llamadas perfectas sin enredos de cables."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba novecientos noventa y nueve pesos. Hoy está en quinientos sesenta y ocho pesos. Te ahorras cuatrocientos treinta y uno.",
+            "sub": "Antes $999. Hoy $568. Te ahorras $431."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "tts": "edge",
+    "voz_edge": "es-MX-DaliaNeural"
+}
