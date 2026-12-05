@@ -1,0 +1,78 @@
+{
+    "id": 22783,
+    "marca": "SoundPEATS",
+    "modelo": "SoundPEATS H3",
+    "antes": 2999,
+    "precio": 1699,
+    "color": "#ff3d7f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/21UYv4MezwL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/313+CtLl0ML._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/21P5SigzKQL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas sonido Hi-Fi sin ruido?",
+            "voz": "¿Buscas sonido de alta fidelidad sin escuchar nada de ruido?",
+            "sub": "¿Buscas sonido de alta fidelidad sin escuchar nada de ruido?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "SoundPEATS H3",
+            "detalle": "Triple Driver y ANC de -55dB",
+            "voz": "Conoce los SoundPEATS H3, audífonos in-ear inalámbricos ideales para música, películas y videojuegos con gran comodidad.",
+            "sub": "Conoce los SoundPEATS H3, audífonos in-ear inalámbricos ideales para música, películas y videojuegos con gran comodidad."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Triple Driver Híbrido",
+                    "Audio HiFi con graves profundos y agudos precisos"
+                ],
+                [
+                    "",
+                    "ANC Híbrida de -55dB",
+                    "Reduce eficazmente el ruido ambiental y distracciones"
+                ],
+                [
+                    "",
+                    "37 Horas de Batería",
+                    "Reproducción total con estuche y carga rápida"
+                ]
+            ],
+            "voz": "Disfrutan de triple driver híbrido para audio HiFi, cancelación de ruido de hasta menos cincuenta y cinco decibeles, y treinta y siete horas de batería.",
+            "sub": "Disfrutan de triple driver híbrido para audio HiFi, cancelación de ruido de hasta -55dB, y 37 horas de batería."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Música",
+                "Videojuegos",
+                "Viajes"
+            ],
+            "voz": "Son ideales para quienes buscan sonido premium, llamadas claras y batería duradera todos los días.",
+            "sub": "Son ideales para quienes buscan sonido premium, llamadas claras y batería duradera todos los días."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba dos mil novecientos noventa y nueve pesos. Hoy está en mil seiscientos noventa y nueve pesos. Te ahorras mil trescientos.",
+            "sub": "Antes $2,999. Hoy $1,699. Te ahorras $1,300."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "tts": "edge",
+    "voz_edge": "es-MX-JorgeNeural"
+}
