@@ -1,0 +1,78 @@
+{
+    "id": 22758,
+    "marca": "DEWALT",
+    "modelo": "Kit Taladro y Driver 20 V",
+    "antes": 5579,
+    "precio": 3429.21,
+    "color": "#22e584",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41yybayp3sL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41Koe9PRknL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41ctIusU32L._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas potencia y practicidad?",
+            "voz": "¿Buscas potencia y practicidad sin cargar equipo pesado?",
+            "sub": "¿Buscas potencia y practicidad sin cargar equipo pesado?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Kit Taladro y Driver 20 V",
+            "detalle": "2 Herramientas Inalámbricas",
+            "voz": "Este kit combinado de DEWALT incluye dos herramientas inalámbricas de veinte volts ideales para tus proyectos de perforación y fijación.",
+            "sub": "Este kit combinado de DEWALT incluye 2 herramientas inalámbricas de 20 V ideales para tus proyectos de perforación y fijación."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "D",
+                    "i"
+                ],
+                [
+                    "",
+                    "G",
+                    "a"
+                ],
+                [
+                    "",
+                    "L",
+                    "u"
+                ]
+            ],
+            "voz": "Su diseño compacto mide siete punto seis pulgadas para zonas reducidas. Cuenta con gatillo de velocidad variable y luz LED con retardo.",
+            "sub": "Su diseño compacto mide 7.6 in para zonas reducidas. Cuenta con gatillo de velocidad variable y luz LED con retardo."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Perforar",
+                "Atornillar",
+                "Talleres"
+            ],
+            "voz": "Es ideal si necesitas perforar y atornillar de forma continua en espacios reducidos con gran control y comodidad.",
+            "sub": "Es ideal si necesitas perforar y atornillar de forma continua en espacios reducidos con gran control y comodidad."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba cinco mil quinientos setenta y nueve pesos. Hoy está en tres mil cuatrocientos veintinueve pesos. Te ahorras dos mil ciento cincuenta.",
+            "sub": "Antes $5,579. Hoy $3,429. Te ahorras $2,150."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
