@@ -1,0 +1,78 @@
+{
+    "id": 23071,
+    "marca": "Sonos",
+    "modelo": "Era 300 Bocina Inalámbrica",
+    "antes": 9999,
+    "precio": 7021.99,
+    "color": "#ff3d7f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/313N0YBczeL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51SbJJYhgJL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31GOWyhcNBL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas sonido envolvente en casa?",
+            "voz": "¿Quieres disfrutar cada canción con audio espacial en casa?",
+            "sub": "¿Quieres disfrutar cada canción con audio espacial en casa?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Era 300 Bocina Inalámbrica",
+            "detalle": "Audio espacial con Dolby Atmos",
+            "voz": "Conoce la Sonos Era 300, una bocina inalámbrica para amantes de la música que buscan sonido envolvente.",
+            "sub": "Conoce la Sonos Era 300, una bocina inalámbrica para amantes de la música que buscan sonido envolvente."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "seis bocinas internas",
+                    "disfruta audio Dolby Atmos Music"
+                ],
+                [
+                    "",
+                    "conexión Wi-Fi",
+                    "retransmite sin interrupciones"
+                ],
+                [
+                    "",
+                    "enlace Bluetooth",
+                    "vincula dispositivos al instante"
+                ]
+            ],
+            "voz": "Tiene seis bocinas internas para Dolby Atmos Music, conexión Wi-Fi sin interrupciones y enlace Bluetooth instantáneo.",
+            "sub": "Tiene 6 bocinas internas para Dolby Atmos Music, conexión Wi-Fi sin interrupciones y enlace Bluetooth instantáneo."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Sala",
+                "Estudio",
+                "Recámara"
+            ],
+            "voz": "Cómprala en UltraOfertas punto MX para llenar tu hogar con un espacio sonoro increíblemente amplio.",
+            "sub": "Cómprala en UltraOfertas.mx para llenar tu hogar con un espacio sonoro increíblemente amplio."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba nueve mil novecientos noventa y nueve pesos. Hoy está en siete mil veintidós pesos. Te ahorras dos mil novecientos setenta y siete.",
+            "sub": "Antes $9,999. Hoy $7,022. Te ahorras $2,977."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
