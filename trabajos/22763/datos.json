@@ -1,0 +1,78 @@
+{
+    "id": 22763,
+    "marca": "PlayStation 5",
+    "modelo": "Elden Ring PS5",
+    "antes": 1704,
+    "precio": 853.85,
+    "color": "#ff3d7f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41ZVqBqFlkL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51x108Us7IL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31coPb9-SpL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Listo para el desafío en PS5?",
+            "voz": "¿Buscas un juego de rol épico para tu consola PlayStation cinco?",
+            "sub": "¿Buscas un juego de rol épico para tu consola PlayStation 5?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Elden Ring PS5",
+            "detalle": "Juego de rol de acción y fantasía",
+            "voz": "Elden Ring para PlayStation cinco te espera en UltraOfertas con un mundo abierto vasto y lleno de peligro para explorar sin límites.",
+            "sub": "Elden Ring para PlayStation 5 te espera en UltraOfertas con un mundo abierto vasto y lleno de peligro para explorar sin límites."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Mundo abierto",
+                    "Explora llanuras y castillos"
+                ],
+                [
+                    "",
+                    "Combate libre",
+                    "Usa armas y magia variadas"
+                ],
+                [
+                    "",
+                    "Modo de juego",
+                    "Juega en solitario o en línea"
+                ]
+            ],
+            "voz": "Disfruta un mundo abierto enorme. Elige entre gran variedad de armas y magia. Juega en solitario o en línea con otros.",
+            "sub": "Disfruta un mundo abierto enorme. Elige entre gran variedad de armas y magia. Juega en solitario o en línea con otros."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Exploración",
+                "Magia",
+                "Aventura"
+            ],
+            "voz": "Ideal para jugadores pacientes que disfrutan la exploración libre, el combate estratégico y los universos de fantasía oscura.",
+            "sub": "Ideal para jugadores pacientes que disfrutan la exploración libre, el combate estratégico y los universos de fantasía oscura."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba mil setecientos cuatro pesos. Hoy está en ochocientos cincuenta y cuatro pesos. Te ahorras ochocientos cincuenta.",
+            "sub": "Antes $1,704. Hoy $854. Te ahorras $850."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
