@@ -1,0 +1,78 @@
+{
+    "id": 22549,
+    "marca": "NutriChef",
+    "modelo": "Freidora y Parrilla 2 en 1",
+    "antes": 2999,
+    "precio": 1939.03,
+    "color": "#ff8a1f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41l4zpZyQ1L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/61xCc4jub1L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/411hyYrlwAL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas ahorrar espacio en tu cocina?",
+            "voz": "¿Quieres freír y asar al mismo tiempo sin estorbar?",
+            "sub": "¿Quieres freír y asar al mismo tiempo sin estorbar?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Freidora y Parrilla 2 en 1",
+            "detalle": "Capacidad de 4 litros y 1500 W",
+            "voz": "Esta freidora y parrilla dos en uno es ideal para familias pequeñas que quieren cocinar con poco aceite.",
+            "sub": "Esta freidora y parrilla 2 en 1 es ideal para familias pequeñas que quieren cocinar con poco aceite."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Freidora y parrilla 2 en 1",
+                    "Dos equipos juntos de mil quinientos watts."
+                ],
+                [
+                    "",
+                    "Diseño de doble nivel",
+                    "Cocina varios platillos simultáneamente."
+                ],
+                [
+                    "",
+                    "Tazón de vidrio de 4 L",
+                    "Monitorea tus alimentos sin abrir el equipo."
+                ]
+            ],
+            "voz": "Tiene freidora y parrilla juntas de mil quinientos watts. Su diseño de doble nivel cocina varios platillos. El tazón de vidrio de cuatro litros te deja ver todo.",
+            "sub": "Tiene freidora y parrilla juntas de 1500 W. Su diseño de doble nivel cocina varios platillos. El tazón de vidrio de 4 L te deja ver todo."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Alitas",
+                "Papas",
+                "Carne"
+            ],
+            "voz": "Conviene comprarla porque optimiza espacio y cocina de forma saludable con circulación de calor de trescientos sesenta grados.",
+            "sub": "Conviene comprarla porque optimiza espacio y cocina de forma saludable con circulación de calor de 360°."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba dos mil novecientos noventa y nueve pesos. Hoy está en mil novecientos treinta y nueve pesos. Te ahorras mil sesenta.",
+            "sub": "Antes $2,999. Hoy $1,939. Te ahorras $1,060."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
