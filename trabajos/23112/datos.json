@@ -1,0 +1,78 @@
+{
+    "id": 23112,
+    "marca": "Prinsel",
+    "modelo": "Casita y Supermercado 2 en 1",
+    "antes": 3599,
+    "precio": 2068,
+    "color": "#3fb6ff",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/31H8W0k2tCL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51LdxYepyKL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41rZI7K3W8L._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas horas de juego para niños?",
+            "voz": "¿Quieres un juguete que mantenga a los niños entretenidos por horas?",
+            "sub": "¿Quieres un juguete que mantenga a los niños entretenidos por horas?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Casita y Supermercado 2 en 1",
+            "detalle": "Casita infantil con doble función",
+            "voz": "Conoce la casita y supermercado dos en uno de Prinsel, ideal para niños de dos a seis años.",
+            "sub": "Conoce la casita y supermercado 2 en 1 de Prinsel, ideal para niños de 2 a 6 años."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Diseño dos en uno",
+                    "Funciona como casita y supermercado"
+                ],
+                [
+                    "",
+                    "Timbre interactivo",
+                    "Tiene luz y 3 sonidos diferentes"
+                ],
+                [
+                    "",
+                    "Estructura resistente",
+                    "Fabricada en plástico de alta resistencia"
+                ]
+            ],
+            "voz": "Tiene un diseño dos en uno que funciona como casita y supermercado. Su timbre incluye luz y tres sonidos diferentes. Está fabricada en plástico de alta resistencia.",
+            "sub": "Tiene un diseño 2 en 1 que funciona como casita y supermercado. Su timbre incluye luz y 3 sonidos diferentes. Está fabricada en plástico de alta resistencia."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Casita",
+                "Supermercado",
+                "Juego"
+            ],
+            "voz": "Cómprala en UltraOfertas punto eme equis para darles un espacio propio de juego y diversión en casa.",
+            "sub": "Cómprala en UltraOfertas.mx para darles un espacio propio de juego y diversión en casa."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba tres mil quinientos noventa y nueve pesos. Hoy está en dos mil sesenta y ocho pesos. Te ahorras mil quinientos treinta y uno.",
+            "sub": "Antes $3,599. Hoy $2,068. Te ahorras $1,531."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
