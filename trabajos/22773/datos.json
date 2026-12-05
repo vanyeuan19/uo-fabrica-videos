@@ -1,0 +1,78 @@
+{
+    "id": 22773,
+    "marca": "LG",
+    "modelo": "Pantalla Smart TV 32\"",
+    "antes": 3799,
+    "precio": 2499,
+    "color": "#ff8a1f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/51QFp9ZHu1L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41a16+4X4ZL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/21A9IzZ6fRL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas tele chica y funcional?",
+            "voz": "¿Buscas una pantalla inteligente para tu recámara o tu estudio?",
+            "sub": "¿Buscas una pantalla inteligente para tu recámara o tu estudio?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Pantalla Smart TV 32\"",
+            "detalle": "Ideal para recámaras u oficinas",
+            "voz": "Es la pantalla LG de treinta y dos pulgadas con sistema webOS, perfecta para espacios reducidos.",
+            "sub": "Es la pantalla LG de 32\" con sistema webOS, perfecta para espacios reducidos."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Tamaño compacto",
+                    "32 pulgadas para espacios reducidos"
+                ],
+                [
+                    "",
+                    "Smart TV",
+                    "Sistema webOS fácil de navegar"
+                ],
+                [
+                    "",
+                    "Marca confiable",
+                    "Respaldo de la marca LG"
+                ]
+            ],
+            "voz": "Tiene un tamaño de treinta y dos pulgadas ideal para espacios reducidos. Incluye el sistema webOS fácil de navegar y cuenta con el respaldo de la marca LG.",
+            "sub": "Tiene un tamaño de 32\" ideal para espacios reducidos. Incluye el sistema webOS fácil de navegar y cuenta con el respaldo de la marca LG."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Recámara",
+                "Cocina",
+                "Estudio"
+            ],
+            "voz": "Te conviene porque es práctica para el entretenimiento diario en espacios pequeños sin complicaciones.",
+            "sub": "Te conviene porque es práctica para el entretenimiento diario en espacios pequeños sin complicaciones."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba tres mil setecientos noventa y nueve pesos. Hoy está en dos mil cuatrocientos noventa y nueve pesos. Te ahorras mil trescientos.",
+            "sub": "Antes $3,799. Hoy $2,499. Te ahorras $1,300."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
