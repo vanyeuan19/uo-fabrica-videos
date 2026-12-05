@@ -1,0 +1,78 @@
+{
+    "id": 22743,
+    "marca": "UltraOfertas.mx",
+    "modelo": "Árbol Navidad Nevado",
+    "antes": 3999,
+    "precio": 1999.99,
+    "color": "#ff3d7f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41-TMT+aziL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51ipA9NLNcL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51YnsEi+UyL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas un árbol navideño inteligente?",
+            "voz": "¿Quieres un árbol navideño inteligente y decorado sin esfuerzo en tu sala?",
+            "sub": "¿Quieres un árbol navideño inteligente y decorado sin esfuerzo en tu sala?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Árbol Navidad Nevado",
+            "detalle": "1.8 m, 250 LED y control por app",
+            "voz": "Conoce este árbol de uno punto ocho metros con efecto nieve, ideal para tu hogar en esta temporada.",
+            "sub": "Conoce este árbol de 1.8 m con efecto nieve, ideal para tu hogar en esta temporada."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Altura y ramas",
+                    "1.8 metros y 800 ramas de PVC"
+                ],
+                [
+                    "",
+                    "Iluminación LED",
+                    "250 luces integradas con app"
+                ],
+                [
+                    "",
+                    "Funciones extra",
+                    "Efecto nieve, música y temporizador"
+                ]
+            ],
+            "voz": "Mide uno punto ocho metros con ochocientas ramas de PVC. Trae doscientos cincuenta LED y control por aplicación. Incluye efecto nieve, música y temporizador.",
+            "sub": "Mide 1.8 m con 800 ramas de PVC. Trae 250 LED y control por aplicación. Incluye efecto nieve, música y temporizador."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Sala",
+                "Navidad",
+                "Hogar"
+            ],
+            "voz": "Conviene comprarlo porque ahorras tiempo al armarlo, controlas los diseños desde tu celular y disfrutas de luces al ritmo de la música.",
+            "sub": "Conviene comprarlo porque ahorras tiempo al armarlo, controlas los diseños desde tu celular y disfrutas de luces al ritmo de la música."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba tres mil novecientos noventa y nueve pesos. Hoy está en dos mil pesos. Te ahorras mil novecientos noventa y nueve.",
+            "sub": "Antes $3,999. Hoy $2,000. Te ahorras $1,999."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
