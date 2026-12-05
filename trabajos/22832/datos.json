@@ -1,0 +1,78 @@
+{
+    "id": 22832,
+    "marca": "Disney",
+    "modelo": "Anna y Elsa Colección",
+    "antes": 2197.86,
+    "precio": 1266.02,
+    "color": "#3fb6ff",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41hTffdwvIL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51xXkxIjuPL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/319a7hebxWL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas el regalo perfecto de Frozen?",
+            "voz": "¿Quieres el set conmemorativo de Anna y Elsa?",
+            "sub": "¿Quieres el set conmemorativo de Anna y Elsa?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Anna y Elsa Colección",
+            "detalle": "Set conmemorativo Frozen 10 Aniversario",
+            "voz": "Celebra el décimo aniversario de Frozen con este increíble set de colección ideal para niñas a partir de seis años y coleccionistas.",
+            "sub": "Celebra el décimo aniversario de Frozen con este increíble set de colección ideal para niñas a partir de 6 años y coleccionistas."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Diseño exclusivo",
+                    "Vestidos detallados de satén y chifón"
+                ],
+                [
+                    "",
+                    "Exhibición perfecta",
+                    "Incluye dos soportes y empaque de lujo"
+                ],
+                [
+                    "",
+                    "Detalles fieles",
+                    "Peinados con trenzas y accesorios icónicos"
+                ]
+            ],
+            "voz": "Disfruta vestidos de satén y chifón muy detallados. Incluye dos soportes y empaque de lujo para exhibición. Cuenta con peinados icónicos y trenzas.",
+            "sub": "Disfruta vestidos de satén y chifón muy detallados. Incluye 2 soportes y empaque de lujo para exhibición. Cuenta con peinados icónicos y trenzas."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Colección",
+                "Exhibición",
+                "Regalo"
+            ],
+            "voz": "Es una pieza conmemorativa única para exhibir en casa y recordar la magia de Disney.",
+            "sub": "Es una pieza conmemorativa única para exhibir en casa y recordar la magia de Disney."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba dos mil ciento noventa y ocho pesos. Hoy está en mil doscientos sesenta y seis pesos. Te ahorras novecientos treinta y dos.",
+            "sub": "Antes $2,198. Hoy $1,266. Te ahorras $932."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "tts": "edge",
+    "voz_edge": "es-MX-DaliaNeural"
+}
