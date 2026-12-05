@@ -1,0 +1,78 @@
+{
+    "id": 23107,
+    "marca": "UltraOfertas.mx",
+    "modelo": "Base Cama Queen Flotante",
+    "antes": 3599,
+    "precio": 1858.99,
+    "color": "#ff3d7f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/51E50tmN17L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41tPvb-RmeL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51MH058zcYL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas renovar tu recámara hoy?",
+            "voz": "Renueva tu recámara con este diseño moderno y elegante que todos quieren en casa.",
+            "sub": "Renueva tu recámara con este diseño moderno y elegante que todos quieren en casa."
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Base Cama Queen Flotante",
+            "detalle": "Diseño moderno con luces LED",
+            "voz": "Conoce esta base cama queen size flotante de metal con luces led ideal para tu espacio.",
+            "sub": "Conoce esta base cama Queen Size flotante de metal con luces LED ideal para tu espacio."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Efecto flotante",
+                    "Patas interiores que dan soporte estable"
+                ],
+                [
+                    "",
+                    "Luces LED",
+                    "Tres tiras con colores y control"
+                ],
+                [
+                    "",
+                    "Nueve soportes",
+                    "Estructura resistente de hierro"
+                ]
+            ],
+            "voz": "Tiene un diseño flotante con patas interiores, luces led inteligentes con control y nueve soportes de hierro muy resistentes.",
+            "sub": "Tiene un diseño flotante con patas interiores, luces LED inteligentes con control y 9 soportes de hierro muy resistentes."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Recámara",
+                "Moderno",
+                "Iluminación"
+            ],
+            "voz": "Cómprala ahora en ultraofertas punto mx para disfrutar una estructura firme y un estilo único sin somier.",
+            "sub": "Cómprala ahora en UltraOfertas.mx para disfrutar una estructura firme y un estilo único sin somier."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba tres mil quinientos noventa y nueve pesos. Hoy está en mil ochocientos cincuenta y nueve pesos. Te ahorras mil setecientos cuarenta.",
+            "sub": "Antes $3,599. Hoy $1,859. Te ahorras $1,740."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
