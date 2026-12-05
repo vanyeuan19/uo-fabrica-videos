@@ -1,0 +1,78 @@
+{
+    "id": 22872,
+    "marca": "Playmobil",
+    "modelo": "Castillo Cenicienta 71457",
+    "antes": 1499,
+    "precio": 449.7,
+    "color": "#3fb6ff",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41HKTLWQ4hL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/511dT9hp7HL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41fETk0UJqL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas un juguete para peques?",
+            "voz": "¿Buscas el juguete ideal para consentir a los más pequeños de la casa?",
+            "sub": "¿Buscas el juguete ideal para consentir a los más pequeños de la casa?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Castillo Cenicienta 71457",
+            "detalle": "Set Disney para jugar y construir",
+            "voz": "Conoce este set de Playmobil Junior con temática de Disney, perfecto para introducir a los niños en la construcción temprana de forma divertida.",
+            "sub": "Conoce este set de Playmobil Junior con temática de Disney, perfecto para introducir a los niños en la construcción temprana de forma divertida."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Base deslizante",
+                    "Base del castillo con botón fácil de usar"
+                ],
+                [
+                    "",
+                    "Torres y sonido",
+                    "Seis torres de apilamiento y sonido"
+                ],
+                [
+                    "",
+                    "Figura divertida",
+                    "Cenicienta con falda extensible y giro"
+                ]
+            ],
+            "voz": "Tiene base deslizante muy fácil de usar. Incluye seis torres de apilamiento con sonido. Y figura de Cenicienta con falda extensible y giro.",
+            "sub": "Tiene base deslizante muy fácil de usar. Incluye 6 torres de apilamiento con sonido. Y figura de Cenicienta con falda extensible y giro."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Juegos",
+                "Construcción",
+                "Niños"
+            ],
+            "voz": "Conviene comprarlo porque ayuda a desarrollar la coordinación motriz fina y estimula los sentidos mediante el juego libre diario.",
+            "sub": "Conviene comprarlo porque ayuda a desarrollar la coordinación motriz fina y estimula los sentidos mediante el juego libre diario."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba mil cuatrocientos noventa y nueve pesos. Hoy está en cuatrocientos cincuenta pesos. Te ahorras mil cuarenta y nueve.",
+            "sub": "Antes $1,499. Hoy $450. Te ahorras $1,049."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
