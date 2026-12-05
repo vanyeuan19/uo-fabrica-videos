@@ -1,0 +1,78 @@
+{
+    "id": 22584,
+    "marca": "Skullcandy",
+    "modelo": "Smokin’ Buds Negros",
+    "antes": 699,
+    "precio": 304.99,
+    "color": "#3fb6ff",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/31C5y8BQTiL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51yjx1s7g5L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31PXHZ6u+IL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas audífonos inalámbricos?",
+            "voz": "¿Buscas unos audífonos inalámbricos prácticos y cómodos para el día a día?",
+            "sub": "¿Buscas unos audífonos inalámbricos prácticos y cómodos para el día a día?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Smokin’ Buds Negros",
+            "detalle": "Hasta 20 horas de autonomía y carga rápida",
+            "voz": "Conoce los Skullcandy Smokin’ Buds en color negro, ideales para escuchar música, ver películas o seguir pódcasts sobre la marcha.",
+            "sub": "Conoce los Skullcandy Smokin’ Buds en color negro, ideales para escuchar música, ver películas o seguir pódcasts sobre la marcha."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Hasta 20 horas",
+                    "Autonomía total con carga rápida de diez minutos para dos horas"
+                ],
+                [
+                    "",
+                    "Resistencia IPX4",
+                    "Protección contra agua y sudor para tus aventuras diarias"
+                ],
+                [
+                    "",
+                    "Modos de ecualización",
+                    "Tres opciones predefinidas para música, películas y pódcasts"
+                ]
+            ],
+            "voz": "Disfruta hasta veinte horas de autonomía con carga rápida, resistencia ip equis cuatro contra agua y sudor, y tres modos de ecualización.",
+            "sub": "Disfruta hasta 20 horas de autonomía con carga rápida, resistencia IPX4 contra agua y sudor, y 3 modos de ecualización."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Música",
+                "Películas",
+                "Pódcasts"
+            ],
+            "voz": "Cómpralos porque ofrecen sonido limpio, diseño ergonómico y materiales sostenibles con cincuenta por ciento de plástico reciclado.",
+            "sub": "Cómpralos porque ofrecen sonido limpio, diseño ergonómico y materiales sostenibles con 50% de plástico reciclado."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba seiscientos noventa y nueve pesos. Hoy está en trescientos cinco pesos. Te ahorras trescientos noventa y cuatro.",
+            "sub": "Antes $699. Hoy $305. Te ahorras $394."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
