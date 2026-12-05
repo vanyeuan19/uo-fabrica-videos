@@ -1,0 +1,78 @@
+{
+    "id": 23056,
+    "marca": "FOREO",
+    "modelo": "BEAR mini Pearl Pink",
+    "antes": 5495,
+    "precio": 2029,
+    "color": "#3fb6ff",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41IrDNptu6L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41zYRwfml2L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41h3QQl7VfL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Quieres un lifting en casa?",
+            "voz": "¿Quieres un lifting facial desde casa?",
+            "sub": "¿Quieres un lifting facial desde casa?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "BEAR mini Pearl Pink",
+            "detalle": "Masajeador facial con microcorrientes",
+            "voz": "Conoce este masajeador facial compacto ideal para tu rutina de cuidado diario.",
+            "sub": "Conoce este masajeador facial compacto ideal para tu rutina de cuidado diario."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Tecnología",
+                    "Microcorrientes avanzadas"
+                ],
+                [
+                    "",
+                    "Masaje",
+                    "Pulsaciones T-Sonic"
+                ],
+                [
+                    "",
+                    "Diseño",
+                    "Compacto Pearl Pink"
+                ]
+            ],
+            "voz": "Disfruta de microcorrientes avanzadas. Siente las pulsaciones T-Sonic. Su diseño compacto en tono Pearl Pink es perfecto.",
+            "sub": "Disfruta de microcorrientes avanzadas. Siente las pulsaciones T-Sonic. Su diseño compacto en tono Pearl Pink es perfecto."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Rostro",
+                "Rutina",
+                "Belleza"
+            ],
+            "voz": "Cómpralo ya en UltraOfertas y transforma tu rutina diaria de belleza con tecnología avanzada.",
+            "sub": "Cómpralo ya en UltraOfertas y transforma tu rutina diaria de belleza con tecnología avanzada."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba cinco mil cuatrocientos noventa y cinco pesos. Hoy está en dos mil veintinueve pesos. Te ahorras tres mil cuatrocientos sesenta y seis.",
+            "sub": "Antes $5,495. Hoy $2,029. Te ahorras $3,466."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
