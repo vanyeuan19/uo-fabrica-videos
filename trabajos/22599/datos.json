@@ -1,0 +1,78 @@
+{
+    "id": 22599,
+    "marca": "Pantene",
+    "modelo": "Mascarilla Reconstrucción 300ml",
+    "antes": 105,
+    "precio": 41.63,
+    "color": "#ff3d7f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41fKjTxs0DL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51y7aaohUEL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/519hNVOfFDL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Tu cabello está muy dañado y seco?",
+            "voz": "¿Tu cabello está muy dañado y seco?",
+            "sub": "¿Tu cabello está muy dañado y seco?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Mascarilla Reconstrucción 300ml",
+            "detalle": "Para cabello seco y maltratado",
+            "voz": "Conoce la mascarilla de reconstrucción molecular Pantene de trescientos mililitros para cabello seco y maltratado.",
+            "sub": "Conoce la mascarilla de reconstrucción molecular Pantene de 300 ml para cabello seco y maltratado."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Fórmula intensiva",
+                    "Con amino-péptido y pro-vitamina"
+                ],
+                [
+                    "",
+                    "Uso versátil",
+                    "Mascarilla, pre-shampoo o acondicionador"
+                ],
+                [
+                    "",
+                    "Reparación profunda",
+                    "Para melenas castigadas y frágiles"
+                ]
+            ],
+            "voz": "Tiene fórmula con amino-péptido y pro-vitamina. Su uso es versátil como mascarilla, pre-shampoo o acondicionador. Brinda reparación profunda para melenas castigadas.",
+            "sub": "Tiene fórmula con amino-péptido y pro-vitamina. Su uso es versátil como mascarilla, pre-shampoo o acondicionador. Brinda reparación profunda para melenas castigadas."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Cabello seco",
+                "Uso diario",
+                "Medios a puntas"
+            ],
+            "voz": "Conviene comprarla porque penetra profundamente para reconstruir la estructura molecular y lograr un cabello visiblemente más saludable desde el primer uso.",
+            "sub": "Conviene comprarla porque penetra profundamente para reconstruir la estructura molecular y lograr un cabello visiblemente más saludable desde el primer uso."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba ciento cinco pesos. Hoy está en cuarenta y dos pesos. Te ahorras sesenta y tres.",
+            "sub": "Antes $105. Hoy $42. Te ahorras $63."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "tts": "edge",
+    "voz_edge": "es-MX-JorgeNeural"
+}
