@@ -1,0 +1,78 @@
+{
+    "id": 22554,
+    "marca": "Hwagol",
+    "modelo": "Reloj Inteligente 1.52\"",
+    "antes": 1899,
+    "precio": 999,
+    "color": "#22e584",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/51rkkRbPBsL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51ndF4wBCuL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51950v0+90L._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas un reloj resistente y útil?",
+            "voz": "¿Buscas un reloj inteligente resistente y con gran autonomía para el día a día?",
+            "sub": "¿Buscas un reloj inteligente resistente y con gran autonomía para el día a día?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Reloj Inteligente 1.52\"",
+            "detalle": "Batería de 500 mAh y estilo militar",
+            "voz": "Conoce este smartwatch militar con pantalla amplia, ideal para quienes buscan llamadas por Bluetooth y gran duración de batería.",
+            "sub": "Conoce este smartwatch militar con pantalla amplia, ideal para quienes buscan llamadas por Bluetooth y gran duración de batería."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Pantalla táctil de 1.52\"",
+                    "Visualización clara y alta resolución"
+                ],
+                [
+                    "",
+                    "Batería de 500 mAh",
+                    "Duración de siete a diez días"
+                ],
+                [
+                    "",
+                    "Llamadas Bluetooth y salud",
+                    "Monitoreo y llamadas desde la muñeca"
+                ]
+            ],
+            "voz": "Tiene pantalla de uno punto cinco pulgadas, batería de quinientos miliamperios que dura hasta diez días, y llamadas por Bluetooth.",
+            "sub": "Tiene pantalla de 1.52\", batería de 500 mAh que dura hasta 10 días, y llamadas por Bluetooth."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Deporte",
+                "Correr",
+                "Estilo"
+            ],
+            "voz": "Cómpralo hoy en UltraOfertas para disfrutar su diseño resistente, linterna lateral y dos correas incluidas.",
+            "sub": "Cómpralo hoy en UltraOfertas para disfrutar su diseño resistente, linterna lateral y 2 correas incluidas."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba mil ochocientos noventa y nueve pesos. Hoy está en novecientos noventa y nueve pesos. Te ahorras novecientos.",
+            "sub": "Antes $1,899. Hoy $999. Te ahorras $900."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "tts": "edge",
+    "voz_edge": "es-MX-DaliaNeural"
+}
