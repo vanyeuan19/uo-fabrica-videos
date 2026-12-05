@@ -1,0 +1,78 @@
+{
+    "id": 23086,
+    "marca": "Ninja",
+    "modelo": "Ninja Foodi SS101",
+    "antes": 3199,
+    "precio": 1699,
+    "color": "#22e584",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41W-JMkciGS._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51twtwQbw5L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51hDnr69HLL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Cansado de que tu licuadora se atasque?",
+            "voz": "¿Cansado de que tu licuadora se atasque con alimentos congelados?",
+            "sub": "¿Cansado de que tu licuadora se atasque con alimentos congelados?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Ninja Foodi SS101",
+            "detalle": "Licuadora de mil doscientos watts",
+            "voz": "Conoce la licuadora Ninja Foodi de mil doscientos watts pico para preparar batidos espesos.",
+            "sub": "Conoce la licuadora Ninja Foodi de 1200W para preparar batidos espesos."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Potencia de 1200W",
+                    "Motor potente para cargas pesadas"
+                ],
+                [
+                    "",
+                    "SmartTORQUE",
+                    "Evita atascos sin necesidad de agitar"
+                ],
+                [
+                    "",
+                    "Programas Auto-iQ",
+                    "Cuatro funciones de un solo toque"
+                ]
+            ],
+            "voz": "Tiene un motor de mil doscientos watts pico. Cuenta con tecnología SmartTORQUE para evitar atascos. Y ofrece cuatro programas automáticos de un solo toque.",
+            "sub": "Tiene un motor de 1200W pico. Cuenta con tecnología SmartTORQUE para evitar atascos. Y ofrece 4 programas automáticos de un solo toque."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Batidos",
+                "Helados",
+                "Mantequillas"
+            ],
+            "voz": "Cómprala en UltraOfertas punto eme equis para lograr texturas perfectas con menos líquido.",
+            "sub": "Cómprala en UltraOfertas.mx para lograr texturas perfectas con menos líquido."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba tres mil ciento noventa y nueve pesos. Hoy está en mil seiscientos noventa y nueve pesos. Te ahorras mil quinientos.",
+            "sub": "Antes $3,199. Hoy $1,699. Te ahorras $1,500."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "tts": "edge",
+    "voz_edge": "es-MX-DaliaNeural"
+}
