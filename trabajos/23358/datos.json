@@ -1,0 +1,78 @@
+{
+    "id": 23358,
+    "marca": "JBL",
+    "modelo": "JBL Boombox 4",
+    "antes": 10999,
+    "precio": 6149.98,
+    "color": "#22e584",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/410ceQJ3GZL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51sdimWgsHL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41fa0D9Qg-L._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas bocina para la fiesta?",
+            "voz": "¿Quieres fiesta sin parar y con la mejor música?",
+            "sub": "¿Quieres fiesta sin parar y con la mejor música?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "JBL Boombox 4",
+            "detalle": "Bocina portátil Bluetooth IP68",
+            "voz": "Conoce la bocina portátil JBL Boombox 4 ideal para exteriores y viajes",
+            "sub": "Conoce la bocina portátil JBL Boombox 4 ideal para exteriores y viajes"
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Hasta 34 horas de batería",
+                    "Reproducción total con carga y la función Partytime Boost"
+                ],
+                [
+                    "",
+                    "Resistencia IP68 al agua",
+                    "Certificación contra agua y polvo para cualquier clima"
+                ],
+                [
+                    "",
+                    "Conexión con Auracast",
+                    "Empareja altavoces para cubrir más espacio sin cables"
+                ]
+            ],
+            "voz": "Tiene hasta treinta y cuatro horas de batería con la función Partytime Boost. Resistencia IP68 contra agua y polvo. Y conexión Auracast para varios altavoces.",
+            "sub": "Tiene hasta 34 horas de batería con la función Partytime Boost. Resistencia IP68 contra agua y polvo. Y conexión Auracast para varios altavoces."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Playa",
+                "Campamento",
+                "Fiesta"
+            ],
+            "voz": "Ideal para viajeros y reuniones al aire libre que buscan una bocina resistente y potente.",
+            "sub": "Ideal para viajeros y reuniones al aire libre que buscan una bocina resistente y potente."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba diez mil novecientos noventa y nueve pesos. Hoy está en seis mil ciento cincuenta pesos. Te ahorras cuatro mil ochocientos cuarenta y nueve.",
+            "sub": "Antes $10,999. Hoy $6,150. Te ahorras $4,849."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
