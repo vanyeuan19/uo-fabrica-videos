@@ -1,0 +1,56 @@
+{
+    "plantilla": "duelo",
+    "color": "#3fb6ff",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precios al momento de publicar; pueden cambiar.",
+    "tts": "gemini",
+    "voz_edge": "es-MX-JorgeNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "titulo": "DUELO",
+            "detalle": "Videojuegos: ¿cuál es mejor?",
+            "voz": "Duelo de videojuegos. ¿Cuál te llevas?",
+            "sub": "Duelo de videojuegos. ¿Cuál te llevas?"
+        },
+        {
+            "tipo": "item",
+            "lado": 1,
+            "img": "img_0.jpg",
+            "nombre": "Street Fighter 6 Estándar Edition PS5",
+            "antes": 1219,
+            "precio": 532.25,
+            "pct": 56,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-PZ32",
+            "voz": "Opción 1: Street Fighter 6 Estándar Edition PS5, a 532 pesos, con 56 por ciento de descuento.",
+            "sub": "Opción 1: Street Fighter 6 Estándar Edition PS5, a $532 (-56%)"
+        },
+        {
+            "tipo": "item",
+            "lado": 2,
+            "img": "img_1.jpg",
+            "nombre": "8BitDo Base de Carga Oficial Xbox",
+            "antes": 699,
+            "precio": 440.02,
+            "pct": 37,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-PH49",
+            "voz": "Opción 2: Base de Carga Oficial Xbox, a 440 pesos, con 37 por ciento de descuento.",
+            "sub": "Opción 2: 8BitDo Base de Carga Oficial Xbox, a $440 (-37%)"
+        },
+        {
+            "tipo": "voto",
+            "titulo": "¿1 o 2?",
+            "voz": "Vota en comentarios: uno o dos.",
+            "sub": "Vota en comentarios: 1 o 2"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "Comenta 1 o 2",
+            "voz": "Los enlaces están en ultraofertas punto eme equis.",
+            "sub": "Los enlaces están en ultraofertas.mx"
+        }
+    ],
+    "voz": "Fenrir",
+    "audio_unico": "voz_completa.wav"
+}
