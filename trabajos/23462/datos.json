@@ -1,0 +1,78 @@
+{
+    "id": 23462,
+    "marca": "Google",
+    "modelo": "Pixel 11 Pro XL 256 GB",
+    "antes": 32999,
+    "precio": 23899,
+    "color": "#22e584",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/31y4qAJGZzL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31cMrTnB-oL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/213Agzo5r1L._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas lo mejor de Google?",
+            "voz": "¿Buscas un celular con inteligencia artificial avanzada y gran rendimiento?",
+            "sub": "¿Buscas un celular con inteligencia artificial avanzada y gran rendimiento?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Pixel 11 Pro XL 256 GB",
+            "detalle": "Pantalla de 6.8 pulgadas y Zoom Pro 120x",
+            "voz": "Conoce el Pixel once Pro equis ele en color terracota, ideal para creadores de contenido y entusiastas de la fotografía.",
+            "sub": "Conoce el Pixel 11 Pro XL en color terracota, ideal para creadores de contenido y entusiastas de la fotografía."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Pantalla OLED LTPO",
+                    "3600 nits de brillo máximo"
+                ],
+                [
+                    "",
+                    "Triple cámara Pro",
+                    "Zoom Pro 120x y video 8K"
+                ],
+                [
+                    "",
+                    "Garantía Android",
+                    "Siete años de soporte oficial"
+                ]
+            ],
+            "voz": "Tiene pantalla de seis punto ocho pulgadas con tres mil seiscientos nits. Cuenta con triple cámara profesional con zoom de ciento veinte equis. Ofrece siete años de garantía Android.",
+            "sub": "Tiene pantalla de 6.8 pulgadas con 3600 nits. Cuenta con triple cámara profesional con zoom de 120X. Ofrece 7 años de garantía Android."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Fotografía",
+                "Creadores",
+                "Entretenimiento"
+            ],
+            "voz": "Cómpralo en UltraOfertas para disfrutar su enorme almacenamiento de doscientos cincuenta y seis gigabytes y la inteligencia artificial Gemini.",
+            "sub": "Cómpralo en UltraOfertas para disfrutar su enorme almacenamiento de 256 GB y la inteligencia artificial Gemini."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba treinta y dos mil novecientos noventa y nueve pesos. Hoy está en veintitrés mil ochocientos noventa y nueve pesos. Te ahorras nueve mil cien.",
+            "sub": "Antes $32,999. Hoy $23,899. Te ahorras $9,100."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
