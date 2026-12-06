@@ -1,0 +1,125 @@
+{
+    "plantilla": "largo",
+    "id": 22778,
+    "modelo": "Honeywhale M2 Pro",
+    "antes": 9999,
+    "precio": 4799,
+    "color": "#FFD400",
+    "tts": "gemini",
+    "voz_edge": "es-MX-DaliaNeural",
+    "pie": "#Publicidad · Contiene enlaces de afiliado. Precio publicado el 3 Dic 2026; puede cambiar. · Imágenes: Amazon",
+    "segs": [
+        {
+            "tipo": "gancho",
+            "titulo": "Dile adiós al tráfico",
+            "voz": "¿Y si el tráfico de tu ciudad dejara de ser tu problema? Este scooter eléctrico llega a treinta y dos kilómetros por hora, se dobla con un botón y hoy trae más de la mitad de descuento. Quédate, porque te digo por qué vale cada peso, y algo que casi nadie sabe de él.",
+            "sub": "Llega a 32 km/h, se dobla con un botón y hoy trae más de la mitad de descuento. Quédate: te digo por qué vale cada peso.",
+            "img": "img_0.jpg",
+            "pexels": "30275280 3150352"
+        },
+        {
+            "tipo": "foto",
+            "rotulo": "Honeywhale M2 Pro",
+            "detalle": "Motor de 500 W en la rueda · cuadro de aluminio",
+            "voz": "Es el Honeywhale M2 Pro. Tiene un motor sin escobillas de quinientos watts de potencia máxima, metido dentro de la rueda, y un cuadro de aluminio. Pesa unos doce kilos, así que lo subes al elevador o lo metes a la oficina sin batallar.",
+            "sub": "Honeywhale M2 Pro: motor sin escobillas de 500 W máximos dentro de la rueda y cuadro de aluminio. Unos 12 kg.",
+            "img": "img_1.jpg"
+        },
+        {
+            "tipo": "numero",
+            "detalle": "por carga, según su manual",
+            "kicker": "AUTONOMÍA",
+            "numero": "22 km",
+            "voz": "Con una sola carga recorres hasta veintidós kilómetros. Es un buen trayecto de ida y vuelta por la ciudad. Lo conectas en la noche, y en menos de siete horas está listo para salir otra vez.",
+            "sub": "Hasta 22 km por carga. Lo conectas en la noche y en menos de 7 horas está listo.",
+            "img": "img_0.jpg",
+            "pexels": "1654210"
+        },
+        {
+            "tipo": "specs",
+            "voz": "Ahora lo importante. Tiene cuatro modos de velocidad: seis, quince, veinticinco y treinta y dos kilómetros por hora, para que empieces tranquilo y subas a tu ritmo. Aguanta hasta ciento veinte kilos. Y sus llantas inflables de ocho punto cinco pulgadas absorben mejor el camino, para un viaje más suavecito.",
+            "sub": "4 modos: 6, 15, 25 y 32 km/h. Aguanta hasta 120 kg. Llantas inflables de 8.5 pulgadas para un viaje más suave.",
+            "specs": [
+                [
+                    "",
+                    "32 km/h",
+                    "velocidad máxima"
+                ],
+                [
+                    "",
+                    "4 modos",
+                    "6, 15, 25 y 32 km/h"
+                ],
+                [
+                    "",
+                    "120 kg",
+                    "carga máxima"
+                ]
+            ],
+            "img": "img_0.jpg"
+        },
+        {
+            "tipo": "sabias",
+            "numero": "IPX4",
+            "dato": "resiste salpicaduras de agua desde cualquier dirección",
+            "voz": "¿Sabías que el código IPX4 de este scooter significa que resiste salpicaduras de agua desde cualquier dirección? Es un estándar internacional de protección. O sea, un charquito en el camino no te arruina el día.",
+            "sub": "¿Sabías que IPX4 significa que resiste salpicaduras de agua desde cualquier dirección? Es un estándar internacional."
+        },
+        {
+            "tipo": "foto",
+            "rotulo": "Frena doble",
+            "detalle": "Disco + freno electrónico · luz de freno automática",
+            "voz": "Y para tu seguridad, frena doble: disco atrás y freno electrónico. Trae faro delantero y una luz trasera que se enciende sola cuando frenas, para que te vean. Y en su pantalla ves tu velocidad, tu batería y el modo en el que vas.",
+            "sub": "Doble freno: disco y electrónico. Faro delantero y luz trasera que se enciende al frenar. Pantalla con velocidad, batería y modo.",
+            "img": "img_2.jpg",
+            "pexels": "19816870 15722036"
+        },
+        {
+            "tipo": "lista",
+            "kicker": "LO QUE CASI NADIE SABE",
+            "icono": "🤫",
+            "voz": "Y ahora, lo que casi nadie sabe. Tiene control crucero: mantienes la velocidad, sostienes el acelerador seis segundos, suena un bip y ya puedes relajar la mano. Se conecta a su app, donde ves tu batería y hasta puedes bloquear el scooter. Y se dobla con un solo botón, para guardarlo en la cajuela o junto a tu escritorio.",
+            "sub": "Control crucero: sostén el acelerador 6 s y suena un bip. Su app te deja ver la batería y bloquear el scooter. Se dobla con un botón.",
+            "items": [
+                "Control crucero: sostén el acelerador 6 segundos",
+                "Su app te deja bloquear el scooter",
+                "Se dobla con un solo botón"
+            ]
+        },
+        {
+            "tipo": "foto",
+            "rotulo": "«Robusto y rápido»",
+            "detalle": "Lo cuentan quienes ya lo compraron",
+            "voz": "Quienes ya lo compraron lo cuentan mejor que yo. Uno dijo que cumple con las especificaciones al cien por ciento. Otro, que corre bien, es fácil de manejar y sube pendientes sin problema. Y uno que ya va por el segundo lo describió como robusto y rápido.",
+            "sub": "«Cumple con las especificaciones al 100 %». «Corre bien, fácil de manejar». «Robusto, rápido», dice quien ya va por el segundo.",
+            "img": "img_0.jpg",
+            "pexels": "3058058 5533766"
+        },
+        {
+            "tipo": "lista",
+            "kicker": "POR QUÉ VALE LA PENA",
+            "icono": "✓",
+            "voz": "¿Por qué vale la pena? Porque te mueves sin gasolina. Porque tiene cuatro modos y llega a treinta y dos kilómetros por hora. Porque frena doble y trae luces. Y porque se dobla y lo llevas a donde sea. Y por lo que cuesta hoy, es una gran compra.",
+            "sub": "Sin gasolina, 4 modos hasta 32 km/h, doble freno y luces, y se dobla. Por lo que cuesta hoy, es una gran compra.",
+            "items": [
+                "Te mueves sin gasolina",
+                "4 modos hasta 32 km/h",
+                "Doble freno y luces",
+                "Se dobla y pesa unos 12 kg"
+            ]
+        },
+        {
+            "tipo": "precio",
+            "voz": "Normalmente cuesta 9,999 pesos, y hoy lo encontramos en 4,799. Te ahorras 5,200 pesos.",
+            "sub": "Antes $9,999. Hoy $4,799. Te ahorras $5,200."
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Para el trabajo o para pasear?",
+            "voz": "Si buscas un regalo de Navidad que de verdad se use todos los días, este le atina. El enlace está en ultraofertas punto eme equis. Y cuéntame en los comentarios: ¿tú lo usarías para ir al trabajo o para pasear?",
+            "sub": "¿Un regalo de Navidad que se usa todos los días? Este le atina. Enlace en ultraofertas.mx. ¿Lo usarías para el trabajo o para pasear?"
+        }
+    ],
+    "voz": "Kore",
+    "audio_unico": "voz_completa.wav"
+}
