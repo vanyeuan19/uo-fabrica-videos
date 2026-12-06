@@ -1,0 +1,90 @@
+{
+    "plantilla": "top4",
+    "color": "#ffe600",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precios al momento de publicar; pueden cambiar.",
+    "tts": "gemini",
+    "voz_edge": "es-MX-JorgeNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "titulo": "TOP 5",
+            "detalle": "Relojes · Navidad",
+            "voz": "Las 5 mejores ofertas en relojes de esta Navidad. Quédate hasta la número uno.",
+            "sub": "Las 5 mejores ofertas en relojes de esta Navidad. Quédate hasta la número 1",
+            "kicker": "NAVIDAD"
+        },
+        {
+            "tipo": "item",
+            "n": 5,
+            "img": "img_0.jpg",
+            "nombre": "Reloj Skechers Sr5158 Caballero Negro Ana-Digi",
+            "antes": 1199,
+            "precio": 775.03,
+            "pct": 35,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-PNGX",
+            "voz": "Número 5: Reloj Skechers Caballero Negro Ana-Digi, de 1,199 a 775 pesos.",
+            "sub": "Número 5: Reloj Skechers Sr5158 Caballero Negro Ana-Digi, de $1,199 a $775"
+        },
+        {
+            "tipo": "item",
+            "n": 4,
+            "img": "img_1.jpg",
+            "nombre": "Reloj Casio Analog LTP-V007D-1B Analógico con",
+            "antes": 987,
+            "precio": 599,
+            "pct": 39,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-PNVA",
+            "voz": "Número 4: Reloj Casio Analog Analógico con, de 987 a 599 pesos.",
+            "sub": "Número 4: Reloj Casio Analog LTP-V007D-1B Analógico con, de $987 a $599"
+        },
+        {
+            "tipo": "item",
+            "n": 3,
+            "img": "img_2.jpg",
+            "nombre": "Tenis Guess GWCAREY Café para Mujer",
+            "antes": 2099,
+            "precio": 619.93,
+            "pct": 70,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-PV6Q",
+            "voz": "Número 3: Tenis Guess GWCAREY Café para Mujer, de 2,099 a 620 pesos.",
+            "sub": "Número 3: Tenis Guess GWCAREY Café para Mujer, de $2,099 a $620"
+        },
+        {
+            "tipo": "item",
+            "n": 2,
+            "img": "img_3.jpg",
+            "nombre": "Reloj Skechers SR5107 The Rosencrans Digital",
+            "antes": 699,
+            "precio": 369,
+            "pct": 47,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-PP0D",
+            "voz": "Número 2: Reloj Skechers The Rosencrans Digital, de 699 a 369 pesos.",
+            "sub": "Número 2: Reloj Skechers SR5107 The Rosencrans Digital, de $699 a $369"
+        },
+        {
+            "tipo": "item",
+            "n": 1,
+            "img": "img_4.jpg",
+            "nombre": "Reloj Timex Expedition para Hombres 36mm",
+            "antes": 1574.35,
+            "precio": 690.18,
+            "pct": 56,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-PVBT",
+            "voz": "Número 1: Reloj Timex Expedition para Hombres 36mm, de 1,574 a 690 pesos.",
+            "sub": "Número 1: Reloj Timex Expedition para Hombres 36mm, de $1,574 a $690"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Cuál te llevas? Del 1 al 5",
+            "voz": "Los enlaces están en ultraofertas punto eme equis. ¿Cuál te llevas? Comenta su número.",
+            "sub": "Los enlaces están en ultraofertas.mx. ¿Cuál te llevas? Comenta su número"
+        }
+    ],
+    "voz": "Fenrir",
+    "audio_unico": "voz_completa.wav"
+}
