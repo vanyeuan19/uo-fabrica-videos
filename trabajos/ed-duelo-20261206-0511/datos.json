@@ -1,0 +1,56 @@
+{
+    "plantilla": "duelo",
+    "color": "#3fb6ff",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precios al momento de publicar; pueden cambiar.",
+    "tts": "gemini",
+    "voz_edge": "es-MX-DaliaNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "titulo": "DUELO",
+            "detalle": "Fragancias: ¿cuál es mejor?",
+            "voz": "Duelo de fragancias. ¿Cuál te llevas?",
+            "sub": "Duelo de fragancias. ¿Cuál te llevas?"
+        },
+        {
+            "tipo": "item",
+            "lado": 1,
+            "img": "img_0.jpg",
+            "nombre": "Carolina Herrera Eau de Parfum 100",
+            "antes": 3087,
+            "precio": 1478.9,
+            "pct": 52,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-PVFP",
+            "voz": "Opción 1: Carolina Herrera Eau de Parfum 100, a 1,479 pesos, con 52 por ciento de descuento.",
+            "sub": "Opción 1: Carolina Herrera Eau de Parfum 100, a $1,479 (-52%)"
+        },
+        {
+            "tipo": "item",
+            "lado": 2,
+            "img": "img_1.jpg",
+            "nombre": "Versace Eros Flame Perfume Spray Hombre",
+            "antes": 3310.13,
+            "precio": 1726,
+            "pct": 48,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-PRFP",
+            "voz": "Opción 2: Versace Eros Flame Perfume Spray Hombre, a 1,726 pesos, con 48 por ciento de descuento.",
+            "sub": "Opción 2: Versace Eros Flame Perfume Spray Hombre, a $1,726 (-48%)"
+        },
+        {
+            "tipo": "voto",
+            "titulo": "¿1 o 2?",
+            "voz": "Vota en comentarios: uno o dos.",
+            "sub": "Vota en comentarios: 1 o 2"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "Comenta 1 o 2",
+            "voz": "Los enlaces están en ultraofertas punto eme equis.",
+            "sub": "Los enlaces están en ultraofertas.mx"
+        }
+    ],
+    "voz": "Kore",
+    "audio_unico": "voz_completa.wav"
+}
