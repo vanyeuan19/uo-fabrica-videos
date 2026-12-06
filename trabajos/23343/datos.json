@@ -1,0 +1,78 @@
+{
+    "id": 23343,
+    "marca": "Motorola",
+    "modelo": "Moto Watch Fit",
+    "antes": 2999,
+    "precio": 1391.12,
+    "color": "#ff3d7f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41uXqX8S2cL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51jhG1CwKeL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41EUmpRpocL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas un smartwatch con gran pantalla?",
+            "voz": "¿Quieres ver tus notificaciones con total claridad en la muñeca?",
+            "sub": "¿Quieres ver tus notificaciones con total claridad en la muñeca?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Moto Watch Fit",
+            "detalle": "Smartwatch con pantalla OLED",
+            "voz": "Conoce el Motorola Moto Watch Fit, ideal para consultar tu actividad física diaria de forma rápida.",
+            "sub": "Conoce el Motorola Moto Watch Fit, ideal para consultar tu actividad física diaria de forma rápida."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Pantalla OLED de 1.9 pulgadas",
+                    "Espacio para ver tus apps y notificaciones"
+                ],
+                [
+                    "",
+                    "Caras de reloj personalizables",
+                    "Adapta el diseño a tu estilo personal"
+                ],
+                [
+                    "",
+                    "Navegación fluida",
+                    "Interactúa con tus estadísticas fácilmente"
+                ]
+            ],
+            "voz": "Pantalla OLED de uno punto nueve pulgadas para tus notificaciones. Caras de reloj personalizables a tu estilo. Navegación fluida en tus estadísticas.",
+            "sub": "Pantalla OLED de 1.9 pulgadas para tus notificaciones. Caras de reloj personalizables a tu estilo. Navegación fluida en tus estadísticas."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Notificaciones",
+                "Actividad",
+                "Estadísticas"
+            ],
+            "voz": "Te conviene comprarlo porque te ofrece una pantalla amplia y cómoda para tu día a día.",
+            "sub": "Te conviene comprarlo porque te ofrece una pantalla amplia y cómoda para tu día a día."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba dos mil novecientos noventa y nueve pesos. Hoy está en mil trescientos noventa y uno pesos. Te ahorras mil seiscientos ocho.",
+            "sub": "Antes $2,999. Hoy $1,391. Te ahorras $1,608."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
