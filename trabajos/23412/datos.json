@@ -1,0 +1,78 @@
+{
+    "id": 23412,
+    "marca": "LG",
+    "modelo": "Monitor LG 27 Pulgadas",
+    "antes": 3999,
+    "precio": 1989,
+    "color": "#3fb6ff",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41CetGsbONL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/21MMUPyLYdL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/21wESKUjMkL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas monitor nuevo para tu setup?",
+            "voz": "¿Buscas monitor nuevo para tu espacio de trabajo o entretenimiento?",
+            "sub": "¿Buscas monitor nuevo para tu espacio de trabajo o entretenimiento?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Monitor LG 27 Pulgadas",
+            "detalle": "Panel IPS Full HD con 100 Hz",
+            "voz": "Conoce este monitor LG de veintisiete pulgadas con tecnología IPS ideal para trabajar o estudiar largas horas.",
+            "sub": "Conoce este monitor LG de 27 pulgadas con tecnología IPS ideal para trabajar o estudiar largas horas."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Pantalla IPS 178°",
+                    "Amplio ángulo de visión y colores claros"
+                ],
+                [
+                    "",
+                    "Tasa de 100 Hz",
+                    "Imágenes fluidas y flujo de trabajo rápido"
+                ],
+                [
+                    "",
+                    "Protección ocular",
+                    "Modo lectura y tecnología sin parpadeo"
+                ]
+            ],
+            "voz": "Disfruta de panel IPS con ángulo de visión de ciento setenta y ocho grados, cien hertz de velocidad y protección ocular para jornadas largas.",
+            "sub": "Disfruta de panel IPS con ángulo de visión de 178°, 100 Hz de velocidad y protección ocular para jornadas largas."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Oficina",
+                "Estudio",
+                "Gaming"
+            ],
+            "voz": "Cómpralo hoy en UltraOfertas punto mx para mejorar tu productividad y comodidad visual sin gastar de más.",
+            "sub": "Cómpralo hoy en UltraOfertas.mx para mejorar tu productividad y comodidad visual sin gastar de más."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba tres mil novecientos noventa y nueve pesos. Hoy está en mil novecientos ochenta y nueve pesos. Te ahorras dos mil diez.",
+            "sub": "Antes $3,999. Hoy $1,989. Te ahorras $2,010."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
