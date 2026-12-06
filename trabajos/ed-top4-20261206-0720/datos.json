@@ -1,0 +1,90 @@
+{
+    "plantilla": "top4",
+    "color": "#ffe600",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precios al momento de publicar; pueden cambiar.",
+    "tts": "gemini",
+    "voz_edge": "es-MX-JorgeNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "titulo": "TOP 5",
+            "detalle": "Juguetes · Navidad",
+            "voz": "Las 5 mejores ofertas en juguetes de esta Navidad. Quédate hasta la número uno.",
+            "sub": "Las 5 mejores ofertas en juguetes de esta Navidad. Quédate hasta la número 1",
+            "kicker": "NAVIDAD"
+        },
+        {
+            "tipo": "item",
+            "n": 5,
+            "img": "img_0.jpg",
+            "nombre": "Muñeca de Colección Anna y Elsa",
+            "antes": 2197.86,
+            "precio": 1266.02,
+            "pct": 42,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-P9GX",
+            "voz": "Número 5: Muñeca de Colección Anna y Elsa, de 2,198 a 1,266 pesos.",
+            "sub": "Número 5: Muñeca de Colección Anna y Elsa, de $2,198 a $1,266"
+        },
+        {
+            "tipo": "item",
+            "n": 4,
+            "img": "img_1.jpg",
+            "nombre": "Barbie Patinadora Película",
+            "antes": 899,
+            "precio": 519.95,
+            "pct": 42,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-PKGX",
+            "voz": "Número 4: Barbie Patinadora Película, de 899 a 520 pesos.",
+            "sub": "Número 4: Barbie Patinadora Película, de $899 a $520"
+        },
+        {
+            "tipo": "item",
+            "n": 3,
+            "img": "img_2.jpg",
+            "nombre": "Muñeca Monster High Clawdeen Baile Monstruoso",
+            "antes": 949,
+            "precio": 496.2,
+            "pct": 48,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-PKBT",
+            "voz": "Número 3: Muñeca Monster High Clawdeen Baile Monstruoso, de 949 a 496 pesos.",
+            "sub": "Número 3: Muñeca Monster High Clawdeen Baile Monstruoso, de $949 a $496"
+        },
+        {
+            "tipo": "item",
+            "n": 2,
+            "img": "img_3.jpg",
+            "nombre": "Furby Peluche Electrónico Vibes Blue Razz",
+            "antes": 1099,
+            "precio": 450.85,
+            "pct": 59,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-PTWH",
+            "voz": "Número 2: Furby Peluche Electrónico Vibes Blue Razz, de 1,099 a 451 pesos.",
+            "sub": "Número 2: Furby Peluche Electrónico Vibes Blue Razz, de $1,099 a $451"
+        },
+        {
+            "tipo": "item",
+            "n": 1,
+            "img": "img_4.jpg",
+            "nombre": "Playmobil Junior Disney Castillo de Cenicienta",
+            "antes": 1499,
+            "precio": 449.7,
+            "pct": 70,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-PARN",
+            "voz": "Número 1: Playmobil Junior Disney Castillo de Cenicienta, de 1,499 a 450 pesos.",
+            "sub": "Número 1: Playmobil Junior Disney Castillo de Cenicienta, de $1,499 a $450"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Cuál te llevas? Del 1 al 5",
+            "voz": "Los enlaces están en ultraofertas punto eme equis. ¿Cuál te llevas? Comenta su número.",
+            "sub": "Los enlaces están en ultraofertas.mx. ¿Cuál te llevas? Comenta su número"
+        }
+    ],
+    "voz": "Fenrir",
+    "audio_unico": "voz_completa.wav"
+}
