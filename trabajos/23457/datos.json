@@ -1,0 +1,78 @@
+{
+    "id": 23457,
+    "marca": "JBL",
+    "modelo": "JBL Xtreme 5 Azul",
+    "antes": 6999,
+    "precio": 4469,
+    "color": "#ff8a1f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41VyiPrNmOL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31CfXJheqdL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41mHCBL9QIL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Quieres la fiesta en todas partes?",
+            "voz": "¿Buscas potencia real para tus fiestas?",
+            "sub": "¿Buscas potencia real para tus fiestas?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "JBL Xtreme 5 Azul",
+            "detalle": "Bocina portátil de alto rendimiento",
+            "voz": "Llévate la bocina portátil JBL Xtreme 5 en color azul, ideal para quienes disfrutan de reuniones al aire libre y salidas a la playa.",
+            "sub": "Llévate la bocina portátil JBL Xtreme 5 en color azul, ideal para quienes disfrutan de reuniones al aire libre y salidas a la playa."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Hasta veintiocho horas",
+                    "de reproducción continua"
+                ],
+                [
+                    "",
+                    "Tecnología AI Sound Boost",
+                    "para mayor potencia"
+                ],
+                [
+                    "",
+                    "Resistencia total",
+                    "al agua polvo y caídas"
+                ]
+            ],
+            "voz": "Disfruta hasta veintiocho horas de reproducción continua. Cuenta con tecnología AI Sound Boost para mayor potencia y resistencia total al agua polvo y caídas.",
+            "sub": "Disfruta hasta 28 horas de reproducción continua. Cuenta con tecnología AI Sound Boost para mayor potencia y resistencia total al agua polvo y caídas."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Playa",
+                "Alberca",
+                "Fiesta"
+            ],
+            "voz": "Cómprala hoy en UltraOfertas punto MX y asegura el mejor sonido con batería de respaldo para tus dispositivos.",
+            "sub": "Cómprala hoy en UltraOfertas.mx y asegura el mejor sonido con batería de respaldo para tus dispositivos."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba seis mil novecientos noventa y nueve pesos. Hoy está en cuatro mil cuatrocientos sesenta y nueve pesos. Te ahorras dos mil quinientos treinta.",
+            "sub": "Antes $6,999. Hoy $4,469. Te ahorras $2,530."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
