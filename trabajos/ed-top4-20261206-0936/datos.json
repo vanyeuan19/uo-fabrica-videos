@@ -1,0 +1,90 @@
+{
+    "plantilla": "top4",
+    "color": "#ffe600",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precios al momento de publicar; pueden cambiar.",
+    "tts": "gemini",
+    "voz_edge": "es-MX-JorgeNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "titulo": "TOP 5",
+            "detalle": "Audio · Navidad",
+            "voz": "Las 5 mejores ofertas en audífonos y bocinas de esta Navidad. Quédate hasta la número uno.",
+            "sub": "Las 5 mejores ofertas en audífonos y bocinas de esta Navidad. Quédate hasta la número 1",
+            "kicker": "NAVIDAD"
+        },
+        {
+            "tipo": "item",
+            "n": 5,
+            "img": "img_0.jpg",
+            "nombre": "JBL Xtreme 5 Bocina Portátil Azul",
+            "antes": 6999,
+            "precio": 4469,
+            "pct": 36,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-PX1M",
+            "voz": "Número 5: JBL Xtreme 5 Bocina Portátil Azul, de 6,999 a 4,469 pesos.",
+            "sub": "Número 5: JBL Xtreme 5 Bocina Portátil Azul, de $6,999 a $4,469"
+        },
+        {
+            "tipo": "item",
+            "n": 4,
+            "img": "img_1.jpg",
+            "nombre": "JBL Tune 530 Audífono Inalámbrico Diadema",
+            "antes": 999,
+            "precio": 568,
+            "pct": 43,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-PCWH",
+            "voz": "Número 4: JBL Tune 530 Audífono Inalámbrico Diadema, de 999 a 568 pesos.",
+            "sub": "Número 4: JBL Tune 530 Audífono Inalámbrico Diadema, de $999 a $568"
+        },
+        {
+            "tipo": "item",
+            "n": 3,
+            "img": "img_2.jpg",
+            "nombre": "JBL Boombox 4 Bocina Portátil Bluetooth",
+            "antes": 10999,
+            "precio": 6149.98,
+            "pct": 44,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-PSYZ",
+            "voz": "Número 3: JBL Boombox 4 Bocina Portátil Bluetooth, de 10,999 a 6,150 pesos.",
+            "sub": "Número 3: JBL Boombox 4 Bocina Portátil Bluetooth, de $10,999 a $6,150"
+        },
+        {
+            "tipo": "item",
+            "n": 2,
+            "img": "img_3.jpg",
+            "nombre": "JBL Flip 7 Bocina Portátil Bluetooth",
+            "antes": 3699,
+            "precio": 2049,
+            "pct": 45,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-PMXR",
+            "voz": "Número 2: JBL Flip 7 Bocina Portátil Bluetooth, de 3,699 a 2,049 pesos.",
+            "sub": "Número 2: JBL Flip 7 Bocina Portátil Bluetooth, de $3,699 a $2,049"
+        },
+        {
+            "tipo": "item",
+            "n": 1,
+            "img": "img_4.jpg",
+            "nombre": "JBL Vibe Beam",
+            "antes": 1244,
+            "precio": 832.65,
+            "pct": 33,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-PMRN",
+            "voz": "Número 1: JBL Vibe Beam, de 1,244 a 833 pesos.",
+            "sub": "Número 1: JBL Vibe Beam, de $1,244 a $833"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Cuál te llevas? Del 1 al 5",
+            "voz": "Los enlaces están en ultraofertas punto eme equis. ¿Cuál te llevas? Comenta su número.",
+            "sub": "Los enlaces están en ultraofertas.mx. ¿Cuál te llevas? Comenta su número"
+        }
+    ],
+    "voz": "Fenrir",
+    "audio_unico": "voz_completa.wav"
+}
