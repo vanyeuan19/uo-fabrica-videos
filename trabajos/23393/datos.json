@@ -1,0 +1,78 @@
+{
+    "id": 23393,
+    "marca": "LG",
+    "modelo": "Sound Suite M5",
+    "antes": 6699,
+    "precio": 3499,
+    "color": "#ff8a1f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/21e0YCOEQJL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/315aVgLj8UL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/414maYAGJGL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas sonido de cine en casa?",
+            "voz": "¿Buscas sonido de cine en casa sin complicados cables?",
+            "sub": "¿Buscas sonido de cine en casa sin complicados cables?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Sound Suite M5",
+            "detalle": "Bocina 1.1.1ch Dolby Atmos",
+            "voz": "Conoce la bocina inalámbrica LG Sound Suite M5, ideal para disfrutar películas y series con gran calidad.",
+            "sub": "Conoce la bocina inalámbrica LG Sound Suite M5, ideal para disfrutar películas y series con gran calidad."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Canales 1.1.1",
+                    "Configuración con canal central, bajos y altura"
+                ],
+                [
+                    "",
+                    "Dolby Atmos",
+                    "Sonido espacial sin instalaciones complejas"
+                ],
+                [
+                    "",
+                    "Inalámbrica",
+                    "Conexión fácil y rápida con tu televisión"
+                ]
+            ],
+            "voz": "Disfruta canales uno punto uno punto uno, tecnología Dolby Atmos y conexión inalámbrica fácil.",
+            "sub": "Disfruta canales 1.1.1, tecnología Dolby Atmos y conexión inalámbrica fácil."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Películas",
+                "Series",
+                "Hogar"
+            ],
+            "voz": "Conviene comprarla porque ofrece sonido espacial funcional, tamaño compacto y una oferta significativa en Amazon México.",
+            "sub": "Conviene comprarla porque ofrece sonido espacial funcional, tamaño compacto y una oferta significativa en Amazon México."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba seis mil seiscientos noventa y nueve pesos. Hoy está en tres mil cuatrocientos noventa y nueve pesos. Te ahorras tres mil doscientos.",
+            "sub": "Antes $6,699. Hoy $3,499. Te ahorras $3,200."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
