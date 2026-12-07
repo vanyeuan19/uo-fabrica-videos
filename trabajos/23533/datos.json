@@ -1,0 +1,78 @@
+{
+    "id": 23533,
+    "marca": "UltraOfertas.mx",
+    "modelo": "Moto Watch 120",
+    "antes": 3408.99,
+    "precio": 1761.66,
+    "color": "#ff8a1f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41y5CjYOr3L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41fB4QTAcPL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51Yd7yOSE4L._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas smartwatch con gran batería?",
+            "voz": "Quieres un reloj inteligente que dure diez días sin cargar.",
+            "sub": "¿Quieres un reloj inteligente que dure 10 días sin cargar?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Moto Watch 120",
+            "detalle": "Smartwatch AMOLED",
+            "voz": "Es el Motorola Moto Watch con pantalla AMOLED, ideal para quienes buscan estilo y conectividad diaria.",
+            "sub": "Es el Motorola Moto Watch con pantalla AMOLED, ideal para quienes buscan estilo y conectividad diaria."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Pantalla AMOLED",
+                    "Visuales cristalinos en interiores y exteriores"
+                ],
+                [
+                    "",
+                    "Batería de 10 días",
+                    "Hasta diez días con una sola carga continua"
+                ],
+                [
+                    "",
+                    "Salud y bienestar",
+                    "Monitoreo de frecuencia cardíaca y SpO2"
+                ]
+            ],
+            "voz": "Tiene pantalla amoled brillante. Su batería rinde diez días. Y monitorea tu frecuencia cardíaca y el estres.",
+            "sub": "Tiene pantalla AMOLED brillante. Su batería rinde 10 días. Y monitorea tu frecuencia cardíaca y el estrés."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Estilo",
+                "Salud",
+                "Android"
+            ],
+            "voz": "Es compatible con android y iphone ofreciendo comodidad total y un diseño elegante para cualquier ocasion.",
+            "sub": "Es compatible con Android e iPhone ofreciendo comodidad total y un diseño elegante para cualquier ocasión."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba tres mil cuatrocientos nueve pesos. Hoy está en mil setecientos sesenta y dos pesos. Te ahorras mil seiscientos cuarenta y siete.",
+            "sub": "Antes $3,409. Hoy $1,762. Te ahorras $1,647."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
