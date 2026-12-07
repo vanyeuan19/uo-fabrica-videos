@@ -1,0 +1,78 @@
+{
+    "id": 23403,
+    "marca": "Timex",
+    "modelo": "Expedition 36mm",
+    "antes": 1574.35,
+    "precio": 690.18,
+    "color": "#ff3d7f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41JJBcVFAYL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51CyUDW0a0L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/513A14RF-6L._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas un reloj resistente y práctico?",
+            "voz": "¿Buscas un reloj clásico, resistente y fácil de usar en tu día a día?",
+            "sub": "¿Buscas un reloj clásico, resistente y fácil de usar en tu día a día?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Expedition 36mm",
+            "detalle": "Diseño clásico y versátil",
+            "voz": "Conoce el reloj Timex Expedition de treinta y seis milímetros, ideal para hombres que buscan un accesorio funcional y versátil.",
+            "sub": "Conoce el reloj Timex Expedition de 36mm, ideal para hombres que buscan un accesorio funcional y versátil."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Material resistente",
+                    "Óptima calidad"
+                ],
+                [
+                    "",
+                    "Múltiples ocasiones",
+                    "Diseño versátil"
+                ],
+                [
+                    "",
+                    "Fácil de usar",
+                    "Uso eficiente"
+                ]
+            ],
+            "voz": "Tiene materiales de óptima calidad y resistentes. Es adecuado para múltiples ocasiones. Además es muy fácil de usar y eficiente.",
+            "sub": "Tiene materiales de óptima calidad y resistentes. Es adecuado para múltiples ocasiones. Además es muy fácil de usar y eficiente."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Diario",
+                "Trabajo",
+                "Casual"
+            ],
+            "voz": "Conviene comprarlo porque es un accesorio práctico, confiable y sin complicaciones que combina con diferentes estilos todos los días.",
+            "sub": "Conviene comprarlo porque es un accesorio práctico, confiable y sin complicaciones que combina con diferentes estilos todos los días."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba mil quinientos setenta y cuatro pesos. Hoy está en seiscientos noventa pesos. Te ahorras ochocientos ochenta y cuatro.",
+            "sub": "Antes $1,574. Hoy $690. Te ahorras $884."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
