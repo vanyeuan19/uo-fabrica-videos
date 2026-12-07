@@ -1,0 +1,56 @@
+{
+    "plantilla": "duelo",
+    "color": "#3fb6ff",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precios al momento de publicar; pueden cambiar.",
+    "tts": "gemini",
+    "voz_edge": "es-MX-JorgeNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "titulo": "DUELO",
+            "detalle": "Relojes: ¿cuál es mejor?",
+            "voz": "Duelo de relojes. ¿Cuál te llevas?",
+            "sub": "Duelo de relojes. ¿Cuál te llevas?"
+        },
+        {
+            "tipo": "item",
+            "lado": 1,
+            "img": "img_0.jpg",
+            "nombre": "Lacoste 12.12 Scuba 43mm Azul Marino",
+            "antes": 3799,
+            "precio": 1519.6,
+            "pct": 60,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-PYJB",
+            "voz": "Opción 1: Lacoste 12.12 Scuba 43mm Azul Marino, a 1,520 pesos, con 60 por ciento de descuento.",
+            "sub": "Opción 1: Lacoste 12.12 Scuba 43mm Azul Marino, a $1,520 (-60%)"
+        },
+        {
+            "tipo": "item",
+            "lado": 2,
+            "img": "img_1.jpg",
+            "nombre": "Reloj Anne Klein Gold Collection Piel",
+            "antes": 2199,
+            "precio": 890.79,
+            "pct": 59,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-Q7JB",
+            "voz": "Opción 2: Reloj Anne Klein Gold Collection Piel, a 891 pesos, con 59 por ciento de descuento.",
+            "sub": "Opción 2: Reloj Anne Klein Gold Collection Piel, a $891 (-59%)"
+        },
+        {
+            "tipo": "voto",
+            "titulo": "¿1 o 2?",
+            "voz": "Vota en comentarios: uno o dos.",
+            "sub": "Vota en comentarios: 1 o 2"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "Comenta 1 o 2",
+            "voz": "Los enlaces están en ultraofertas punto eme equis.",
+            "sub": "Los enlaces están en ultraofertas.mx"
+        }
+    ],
+    "voz": "Fenrir",
+    "audio_unico": "voz_completa.wav"
+}
