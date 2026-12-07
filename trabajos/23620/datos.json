@@ -1,0 +1,78 @@
+{
+    "id": 23620,
+    "marca": "Color Wow",
+    "modelo": "Money Laundering Set",
+    "antes": 2570,
+    "precio": 1096,
+    "color": "#3fb6ff",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/414Oy76-LkL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51A8G87dcAL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51TFqk-zodL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Tu cabello teñido pierde color?",
+            "voz": "¿Tu cabello teñido pierde color rápido?",
+            "sub": "¿Tu cabello teñido pierde color rápido?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Money Laundering Set",
+            "detalle": "Shampoo 250ml + Mist + Cosmetiquera",
+            "voz": "Este set de shampoo y spray con cosmetiquera protege tonalidades vibrantes. Es ideal para personas con cabello teñido que buscan alargar su color.",
+            "sub": "Este set de shampoo y spray con cosmetiquera protege tonalidades vibrantes. Es ideal para personas con cabello teñido que buscan alargar su color."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Set completo",
+                    "Shampoo, spray y estuche"
+                ],
+                [
+                    "",
+                    "Formulado",
+                    "Especial para cabello teñido"
+                ],
+                [
+                    "",
+                    "Práctico",
+                    "Tamaños ideales para viajes"
+                ]
+            ],
+            "voz": "Incluye un set completo con shampoo, spray y estuche. Está formulado especialmente para cabello teñido. Cuenta con tamaños prácticos ideales para viajes.",
+            "sub": "Incluye un set completo con shampoo, spray y estuche. Está formulado especialmente para cabello teñido. Cuenta con tamaños prácticos ideales para viajes."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Cabello teñido",
+                "Viajes",
+                "Cuidado capilar"
+            ],
+            "voz": "Te conviene porque alarga la duración de tu tinte y mantiene tu color con más brillo y definición.",
+            "sub": "Te conviene porque alarga la duración de tu tinte y mantiene tu color con más brillo y definición."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba dos mil quinientos setenta pesos. Hoy está en mil noventa y seis pesos. Te ahorras mil cuatrocientos setenta y cuatro.",
+            "sub": "Antes $2,570. Hoy $1,096. Te ahorras $1,474."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
