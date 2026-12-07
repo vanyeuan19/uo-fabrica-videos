@@ -1,0 +1,90 @@
+{
+    "plantilla": "top4",
+    "color": "#ffe600",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precios al momento de publicar; pueden cambiar.",
+    "tts": "gemini",
+    "voz_edge": "es-MX-DaliaNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "titulo": "TOP 5",
+            "detalle": "Relojes · Navidad",
+            "voz": "Las 5 mejores ofertas en relojes de esta Navidad. Quédate hasta la número uno.",
+            "sub": "Las 5 mejores ofertas en relojes de esta Navidad. Quédate hasta la número 1",
+            "kicker": "NAVIDAD"
+        },
+        {
+            "tipo": "item",
+            "n": 5,
+            "img": "img_0.jpg",
+            "nombre": "Invicta Pro Diver 45 mm Acero",
+            "antes": 1601.87,
+            "precio": 769.99,
+            "pct": 52,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-Q7D8",
+            "voz": "Número 5: Invicta Pro Diver 45 mm Acero, de 1,602 a 770 pesos.",
+            "sub": "Número 5: Invicta Pro Diver 45 mm Acero, de $1,602 a $770"
+        },
+        {
+            "tipo": "item",
+            "n": 4,
+            "img": "img_1.jpg",
+            "nombre": "Casio CT-S100 Teclado Portátil Con Eliminador",
+            "antes": 3749,
+            "precio": 2499,
+            "pct": 33,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-PYWH",
+            "voz": "Número 4: Casio Teclado Portátil Con Eliminador, de 3,749 a 2,499 pesos.",
+            "sub": "Número 4: Casio CT-S100 Teclado Portátil Con Eliminador, de $3,749 a $2,499"
+        },
+        {
+            "tipo": "item",
+            "n": 3,
+            "img": "img_2.jpg",
+            "nombre": "Reloj Casual Fossil FS5304 Piel Marrón",
+            "antes": 2289,
+            "precio": 1409,
+            "pct": 38,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-Q7QE",
+            "voz": "Número 3: Reloj Casual Fossil Piel Marrón, de 2,289 a 1,409 pesos.",
+            "sub": "Número 3: Reloj Casual Fossil FS5304 Piel Marrón, de $2,289 a $1,409"
+        },
+        {
+            "tipo": "item",
+            "n": 2,
+            "img": "img_3.jpg",
+            "nombre": "Casio AE-1000W-2AVCF Reloj para Hombre",
+            "antes": 699,
+            "precio": 419,
+            "pct": 40,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-Q1EF",
+            "voz": "Número 2: Casio Reloj para Hombre, de 699 a 419 pesos.",
+            "sub": "Número 2: Casio AE-1000W-2AVCF Reloj para Hombre, de $699 a $419"
+        },
+        {
+            "tipo": "item",
+            "n": 1,
+            "img": "img_4.jpg",
+            "nombre": "Reloj Skechers SR6215 Dama",
+            "antes": 699,
+            "precio": 412.76,
+            "pct": 41,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-PXN0",
+            "voz": "Número 1: Reloj Skechers Dama, de 699 a 413 pesos.",
+            "sub": "Número 1: Reloj Skechers SR6215 Dama, de $699 a $413"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Cuál te llevas? Del 1 al 5",
+            "voz": "Los enlaces están en ultraofertas punto eme equis. ¿Cuál te llevas? Comenta su número.",
+            "sub": "Los enlaces están en ultraofertas.mx. ¿Cuál te llevas? Comenta su número"
+        }
+    ],
+    "voz": "Kore",
+    "audio_unico": "voz_completa.wav"
+}
