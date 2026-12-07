@@ -1,0 +1,78 @@
+{
+    "id": 23523,
+    "marca": "Street Fighter",
+    "modelo": "Street Fighter 6 PS5",
+    "antes": 1219,
+    "precio": 532.25,
+    "color": "#ff3d7f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/51hPiYSzP+L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51EmVetn6AL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41iKEaIBQ-L._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Listo para pelear en tu PS5?",
+            "voz": "¿Buscas un nuevo juego de pelea para tu consola?",
+            "sub": "¿Buscas un nuevo juego de pelea para tu consola?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Street Fighter 6 PS5",
+            "detalle": "Juego de pelea para PlayStation 5",
+            "voz": "Llévate Street Fighter seis para PlayStation cinco, ideal para jugadores que buscan acción clásica y moderna.",
+            "sub": "Llévate Street Fighter 6 para PlayStation 5, ideal para jugadores que buscan acción clásica y moderna."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Dieciocho personajes",
+                    "Dieciocho diversos personajes disponibles desde el lanzamiento."
+                ],
+                [
+                    "",
+                    "Tres modos de juego",
+                    "Tres nuevos modos principales: Fighting Ground, World Tour y Battle Hub."
+                ],
+                [
+                    "",
+                    "Comentarios en vivo",
+                    "Función de comentarios en tiempo real con voces de la comunidad."
+                ]
+            ],
+            "voz": "Disfruta dieciocho personajes al lanzamiento, tres modos principales de juego y comentarios en tiempo real durante tus partidas.",
+            "sub": "Disfruta 18 personajes al lanzamiento, 3 modos principales de juego y comentarios en tiempo real durante tus partidas."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "PlayStation 5",
+                "Juegos",
+                "Acción"
+            ],
+            "voz": "Con seis modos y controles adaptados, es perfecto para principiantes y expertos en retas.",
+            "sub": "Con 6 modos y controles adaptados, es perfecto para principiantes y expertos en retas."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba mil doscientos diecinueve pesos. Hoy está en quinientos treinta y dos pesos. Te ahorras seiscientos ochenta y siete.",
+            "sub": "Antes $1,219. Hoy $532. Te ahorras $687."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
