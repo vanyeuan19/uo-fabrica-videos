@@ -1,0 +1,78 @@
+{
+    "id": 23614,
+    "marca": "Sonos",
+    "modelo": "Arc Ultra",
+    "antes": 20999,
+    "precio": 14449,
+    "color": "#22e584",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/21gc1o0zrqL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/21Q+9D91m5L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41wA8djRKiL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas sonido de cine en casa?",
+            "voz": "¿Quieres transformar por completo el sonido de tu televisión?",
+            "sub": "¿Quieres transformar por completo el sonido de tu televisión?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Arc Ultra",
+            "detalle": "Barra de sonido con Sound Motion",
+            "voz": "Conoce la Sonos Arc Ultra, la barra de sonido ideal para amantes del entretenimiento en casa.",
+            "sub": "Conoce la Sonos Arc Ultra, la barra de sonido ideal para amantes del entretenimiento en casa."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "15 amplificadores",
+                    "clase D perfectamente calibrados"
+                ],
+                [
+                    "",
+                    "7 tweeters",
+                    "con cono de seda para alta nitidez"
+                ],
+                [
+                    "",
+                    "6 woofers",
+                    "y tecnología Sound Motion de graves"
+                ]
+            ],
+            "voz": "Tiene quince amplificadores digitales, siete tweeters de seda para alta nitidez y seis woofers con tecnología Sound Motion para graves excepcionales.",
+            "sub": "Tiene 15 amplificadores digitales, 7 tweeters de seda para alta nitidez y 6 woofers con tecnología Sound Motion para graves excepcionales."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Cine en casa",
+                "Gaming",
+                "Sala de estar"
+            ],
+            "voz": "Ideal para cinéfilos y gamers que buscan un upgrade significativo en su audio sin complicaciones.",
+            "sub": "Ideal para cinéfilos y gamers que buscan un upgrade significativo en su audio sin complicaciones."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba veinte mil novecientos noventa y nueve pesos. Hoy está en catorce mil cuatrocientos cuarenta y nueve pesos. Te ahorras seis mil quinientos cincuenta.",
+            "sub": "Antes $20,999. Hoy $14,449. Te ahorras $6,550."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
