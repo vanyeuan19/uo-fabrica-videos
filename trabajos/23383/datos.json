@@ -1,0 +1,78 @@
+{
+    "id": 23383,
+    "marca": "Nike",
+    "modelo": "Nike Sweatshirt Phoenix Fleece",
+    "antes": 1819,
+    "precio": 561.74,
+    "color": "#ff3d7f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41T-H7SK+mL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31DAdzx9suL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41C3o8UJNyL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas máxima comodidad hoy?",
+            "voz": "¿Buscas una sudadera cómoda para el día a día?",
+            "sub": "¿Buscas una sudadera cómoda para el día a día?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Nike Sweatshirt Phoenix Fleece",
+            "detalle": "Sudadera gris talla Small",
+            "voz": "Conoce esta sudadera Nike en color gris y talla Small ideal para ella.",
+            "sub": "Conoce esta sudadera Nike en color gris y talla Small ideal para ella."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Diseño holgado",
+                    "Ofrece un look casual y muy versátil."
+                ],
+                [
+                    "",
+                    "Hombro caído",
+                    "Brinda una sensación amplia y relajada."
+                ],
+                [
+                    "",
+                    "Mangas amplias",
+                    "Permiten mayor libertad de movimiento"
+                ]
+            ],
+            "voz": "Tiene diseño holgado para un estilo casual. Cuenta con hombro caído y mangas amplias que brindan mayor libertad de movimiento.",
+            "sub": "Tiene diseño holgado para un estilo casual. Cuenta con hombro caído y mangas amplias que brindan mayor libertad de movimiento."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Uso diario",
+                "Descanso",
+                "Casual"
+            ],
+            "voz": "Te conviene comprarla porque prioriza la amplitud y el confort sin dejar de lado el estilo casual.",
+            "sub": "Te conviene comprarla porque prioriza la amplitud y el confort sin dejar de lado el estilo casual."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba mil ochocientos diecinueve pesos. Hoy está en quinientos sesenta y dos pesos. Te ahorras mil doscientos cincuenta y siete.",
+            "sub": "Antes $1,819. Hoy $562. Te ahorras $1,257."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "tts": "edge",
+    "voz_edge": "es-MX-JorgeNeural"
+}
