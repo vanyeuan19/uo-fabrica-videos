@@ -1,0 +1,78 @@
+{
+    "id": 23764,
+    "marca": "MSI",
+    "modelo": "Raider 16 MAX HX B2WJ",
+    "antes": 131999,
+    "precio": 93311.25,
+    "color": "#3fb6ff",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/51ZAqQd5ZXL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51HvS11d7yL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41H1qPXkc1L._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas potencia extrema en laptop?",
+            "voz": "Conoce la laptop gamer más potente para llevar la máxima velocidad a todos lados.",
+            "sub": "Conoce la laptop gamer más potente para llevar la máxima velocidad a todos lados."
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Raider 16 MAX HX B2WJ",
+            "detalle": "Core Ultra 9 y RTX 5090",
+            "voz": "Es la MSI Raider dieciséis pulgadas con procesador Intel Core Ultra nueve y gráficos RTX cincuenta noventa, ideal para gamers y creadores exigentes.",
+            "sub": "Es la MSI Raider 16 pulgadas con procesador Intel Core Ultra 9 y gráficos RTX 5090, ideal para gamers y creadores exigentes."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Pantalla QHD+",
+                    "240 Hz y HDR True Black 1000"
+                ],
+                [
+                    "",
+                    "Procesador brutal",
+                    "Core Ultra 9 con veinticuatro núcleos"
+                ],
+                [
+                    "",
+                    "Potencia total",
+                    "Hasta trescientos watts combinados"
+                ]
+            ],
+            "voz": "Disfruta pantalla de doscientos cuarenta hertzios, procesador de veinticuatro núcleos a cinco punto cinco gigahercios y potencia combinada de trescientos vatios.",
+            "sub": "Disfruta pantalla de 240 Hz, procesador de 24 núcleos a 5.5 GHz y potencia combinada de 300 W."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Gaming",
+                "Creación",
+                "Rendimiento"
+            ],
+            "voz": "Cómprala ahora en UltraOfertas punto mx para tener rendimiento de élite, teclado en español y dos años de garantía.",
+            "sub": "Cómprala ahora en UltraOfertas.mx para tener rendimiento de élite, teclado en español y 2 años de garantía."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba ciento treinta y un mil novecientos noventa y nueve pesos. Hoy está en noventa y tres mil trescientos once pesos. Te ahorras treinta y ocho mil seiscientos ochenta y ocho.",
+            "sub": "Antes $131,999. Hoy $93,311. Te ahorras $38,688."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
