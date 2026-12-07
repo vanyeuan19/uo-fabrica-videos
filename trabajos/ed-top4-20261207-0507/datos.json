@@ -1,0 +1,90 @@
+{
+    "plantilla": "top4",
+    "color": "#ffe600",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precios al momento de publicar; pueden cambiar.",
+    "tts": "gemini",
+    "voz_edge": "es-MX-DaliaNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "titulo": "TOP 5",
+            "detalle": "Fragancias · Navidad",
+            "voz": "Las 5 mejores ofertas en fragancias de esta Navidad. Quédate hasta la número uno.",
+            "sub": "Las 5 mejores ofertas en fragancias de esta Navidad. Quédate hasta la número 1",
+            "kicker": "NAVIDAD"
+        },
+        {
+            "tipo": "item",
+            "n": 5,
+            "img": "img_0.jpg",
+            "nombre": "Rayhaan Azul Eau de Parfum Unisex",
+            "antes": 911.44,
+            "precio": 539,
+            "pct": 41,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-Q3Z6",
+            "voz": "Número 5: Rayhaan Azul Eau de Parfum Unisex, de 911 a 539 pesos.",
+            "sub": "Número 5: Rayhaan Azul Eau de Parfum Unisex, de $911 a $539"
+        },
+        {
+            "tipo": "item",
+            "n": 4,
+            "img": "img_1.jpg",
+            "nombre": "Hermes H24 Eau de Parfum Recargable",
+            "antes": 2669.48,
+            "precio": 1527.61,
+            "pct": 43,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-Q6AK",
+            "voz": "Número 4: Hermes H24 Eau de Parfum Recargable, de 2,669 a 1,528 pesos.",
+            "sub": "Número 4: Hermes H24 Eau de Parfum Recargable, de $2,669 a $1,528"
+        },
+        {
+            "tipo": "item",
+            "n": 3,
+            "img": "img_2.jpg",
+            "nombre": "Calvin Klein CK IN2U Eau de",
+            "antes": 800,
+            "precio": 368,
+            "pct": 54,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-PS5G",
+            "voz": "Número 3: Calvin Klein CK IN2U Eau de, de 800 a 368 pesos.",
+            "sub": "Número 3: Calvin Klein CK IN2U Eau de, de $800 a $368"
+        },
+        {
+            "tipo": "item",
+            "n": 2,
+            "img": "img_3.jpg",
+            "nombre": "Xoxo By Victory International Women Eau",
+            "antes": 824.77,
+            "precio": 360.77,
+            "pct": 56,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-Q6YZ",
+            "voz": "Número 2: Xoxo By Victory International Women Eau, de 825 a 361 pesos.",
+            "sub": "Número 2: Xoxo By Victory International Women Eau, de $825 a $361"
+        },
+        {
+            "tipo": "item",
+            "n": 1,
+            "img": "img_4.jpg",
+            "nombre": "Salvatore Ferragamo Signorina Eau de Parfum",
+            "antes": 2308.45,
+            "precio": 653.22,
+            "pct": 72,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-Q6SW",
+            "voz": "Número 1: Salvatore Ferragamo Signorina Eau de Parfum, de 2,308 a 653 pesos.",
+            "sub": "Número 1: Salvatore Ferragamo Signorina Eau de Parfum, de $2,308 a $653"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Cuál te llevas? Del 1 al 5",
+            "voz": "Los enlaces están en ultraofertas punto eme equis. ¿Cuál te llevas? Comenta su número.",
+            "sub": "Los enlaces están en ultraofertas.mx. ¿Cuál te llevas? Comenta su número"
+        }
+    ],
+    "voz": "Kore",
+    "audio_unico": "voz_completa.wav"
+}
