@@ -1,0 +1,78 @@
+{
+    "id": 23398,
+    "marca": "Guess",
+    "modelo": "Tenis Guess GWCAREY",
+    "antes": 2099,
+    "precio": 619.93,
+    "color": "#22e584",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41fMdhZCrHL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51OszmnFJRL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31gPsVUPqSL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas tenis casuales y de moda?",
+            "voz": "¿Buscas tenis casuales y de moda?",
+            "sub": "¿Buscas tenis casuales y de moda?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Tenis Guess GWCAREY",
+            "detalle": "Talla 22.00 color café",
+            "voz": "Estos tenis casuales de la marca Guess en tono café y talla veintidós punto cero son ideales para mujeres que buscan estilo y comodidad diarios.",
+            "sub": "Estos tenis casuales de la marca Guess en tono café y talla 22.00 son ideales para mujeres que buscan estilo y comodidad diarios."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Estilo",
+                    "Diseño de moda fashion"
+                ],
+                [
+                    "",
+                    "Materiales",
+                    "De muy alta calidad"
+                ],
+                [
+                    "",
+                    "Uso",
+                    "Para el día a día"
+                ]
+            ],
+            "voz": "Tienen diseño de moda fashion, están hechos con materiales de muy alta calidad y combinan estilo y comodidad para el día a día.",
+            "sub": "Tienen diseño de moda fashion, están hechos con materiales de muy alta calidad y combinan estilo y comodidad para el día a día."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Salidas",
+                "Paseos",
+                "Reuniones"
+            ],
+            "voz": "Conviene comprarlos porque aportan un toque distintivo a tu vestimenta gracias a su diseño de moda casual y gran comodidad.",
+            "sub": "Conviene comprarlos porque aportan un toque distintivo a tu vestimenta gracias a su diseño de moda casual y gran comodidad."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba dos mil noventa y nueve pesos. Hoy está en seiscientos veinte pesos. Te ahorras mil cuatrocientos setenta y nueve.",
+            "sub": "Antes $2,099. Hoy $620. Te ahorras $1,479."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
