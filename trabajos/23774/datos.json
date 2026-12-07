@@ -1,0 +1,78 @@
+{
+    "id": 23774,
+    "marca": "Xoxo By Victory",
+    "modelo": "Xoxo Eau De Parfum",
+    "antes": 824.77,
+    "precio": 360.77,
+    "color": "#22e584",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41UdBWfi3bL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41XSwoUkObL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41jmetGZdnL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas un perfume nuevo hoy?",
+            "voz": "¿Buscas una nueva fragancia para tu colección?",
+            "sub": "¿Buscas una nueva fragancia para tu colección?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Xoxo Eau De Parfum",
+            "detalle": "Perfume para mujer de 3.4 onzas",
+            "voz": "Es el perfume Eau De Parfum en spray de tres punto cuatro onzas, ideal para uso diario.",
+            "sub": "Es el perfume Eau De Parfum en spray de 3.4 oz, ideal para uso diario."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Concentración",
+                    "Eau De Parfum"
+                ],
+                [
+                    "",
+                    "Presentación",
+                    "Spray de 3.4 onzas"
+                ],
+                [
+                    "",
+                    "Aplicación",
+                    "Ideal para uso diario"
+                ]
+            ],
+            "voz": "Es tipo Eau De Parfum. Viene en presentación en spray de tres punto cuatro onzas. Facilita la aplicación diaria.",
+            "sub": "Es tipo Eau De Parfum. Viene en presentación en spray de 3.4 oz. Facilita la aplicación diaria."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Uso diario",
+                "Tocador",
+                "Colección"
+            ],
+            "voz": "Conviene comprarlo porque ofrece una práctica presentación en spray perfecta para llevar en tu rutina diaria.",
+            "sub": "Conviene comprarlo porque ofrece una práctica presentación en spray perfecta para llevar en tu rutina diaria."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba ochocientos veinticinco pesos. Hoy está en trescientos sesenta y uno pesos. Te ahorras cuatrocientos sesenta y cuatro.",
+            "sub": "Antes $825. Hoy $361. Te ahorras $464."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
