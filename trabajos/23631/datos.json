@@ -1,0 +1,78 @@
+{
+    "id": 23631,
+    "marca": "Hisense",
+    "modelo": "Barra de Sonido HS5100",
+    "antes": 5699,
+    "precio": 3699,
+    "color": "#ff3d7f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/21FcXPFKcNL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41Uwab4tMZL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41YCf8ekc4L._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Quieres cine en casa con 540 W?",
+            "voz": "¿Buscas mejorar el audio de tu televisión? Conoce esta barra de sonido.",
+            "sub": "¿Buscas mejorar el audio de tu televisión? Conoce esta barra de sonido."
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Barra de Sonido HS5100",
+            "detalle": "Sistema de sonido 5.1 canales con 540 W",
+            "voz": "Es la barra de sonido Hisense, ideal para transformar tu sala de estar y disfrutar al máximo tus películas.",
+            "sub": "Es la barra de sonido Hisense HS5100, ideal para transformar tu sala de estar y disfrutar al máximo tus películas."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "5.1 canales",
+                    "Sonido envolvente real con barra frontal y traseros"
+                ],
+                [
+                    "",
+                    "Potencia de 540 W",
+                    "Ocho altavoces para llenar toda la habitación"
+                ],
+                [
+                    "",
+                    "Subwoofer de 6.5\"",
+                    "Graves profundos sin cables molestos en medio"
+                ]
+            ],
+            "voz": "Ofrece cinco punto uno canales de audio envolvente. Cuenta con potencia máxima de quinientos cuarenta watts. Incluye subwoofer inalámbrico de seis punto cinco pulgadas.",
+            "sub": "Ofrece 5.1 canales de audio envolvente. Cuenta con potencia máxima de 540 W. Incluye subwoofer inalámbrico de 6.5 pulgadas."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Películas",
+                "Juegos",
+                "Series"
+            ],
+            "voz": "Conviene comprarla porque ofrece un salto de calidad notable para tu entretenimiento en casa con formatos Dolby Audio.",
+            "sub": "Conviene comprarla porque ofrece un salto de calidad notable para tu entretenimiento en casa con formatos Dolby Audio."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba cinco mil seiscientos noventa y nueve pesos. Hoy está en tres mil seiscientos noventa y nueve pesos. Te ahorras dos mil.",
+            "sub": "Antes $5,699. Hoy $3,699. Te ahorras $2,000."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
