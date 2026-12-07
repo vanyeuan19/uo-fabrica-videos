@@ -1,0 +1,56 @@
+{
+    "plantilla": "duelo",
+    "color": "#3fb6ff",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precios al momento de publicar; pueden cambiar.",
+    "tts": "gemini",
+    "voz_edge": "es-MX-JorgeNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "titulo": "DUELO",
+            "detalle": "Juguetes: ¿cuál es mejor?",
+            "voz": "Duelo de juguetes. ¿Cuál te llevas?",
+            "sub": "Duelo de juguetes. ¿Cuál te llevas?"
+        },
+        {
+            "tipo": "item",
+            "lado": 1,
+            "img": "img_0.jpg",
+            "nombre": "Barbie Muñeca Colección Pink Beret Margot",
+            "antes": 1999,
+            "precio": 667,
+            "pct": 67,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-Q8BT",
+            "voz": "Opción 1: Barbie Muñeca Colección Pink Beret Margot, a 667 pesos, con 67 por ciento de descuento.",
+            "sub": "Opción 1: Barbie Muñeca Colección Pink Beret Margot, a $667 (-67%)"
+        },
+        {
+            "tipo": "item",
+            "lado": 2,
+            "img": "img_1.jpg",
+            "nombre": "Babeside Muñeca Reborn Realista 43.18 cm",
+            "antes": 1482.03,
+            "precio": 799.99,
+            "pct": 46,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-Q6FP",
+            "voz": "Opción 2: Babeside Muñeca Reborn Realista 43.18 cm, a 800 pesos, con 46 por ciento de descuento.",
+            "sub": "Opción 2: Babeside Muñeca Reborn Realista 43.18 cm, a $800 (-46%)"
+        },
+        {
+            "tipo": "voto",
+            "titulo": "¿1 o 2?",
+            "voz": "Vota en comentarios: uno o dos.",
+            "sub": "Vota en comentarios: 1 o 2"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "Comenta 1 o 2",
+            "voz": "Los enlaces están en ultraofertas punto eme equis.",
+            "sub": "Los enlaces están en ultraofertas.mx"
+        }
+    ],
+    "voz": "Fenrir",
+    "audio_unico": "voz_completa.wav"
+}
