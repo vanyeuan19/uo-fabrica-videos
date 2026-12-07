@@ -1,0 +1,77 @@
+{
+    "plantilla": "top4",
+    "color": "#ffe600",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precios al momento de publicar; pueden cambiar.",
+    "tts": "gemini",
+    "voz_edge": "es-MX-DaliaNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "titulo": "TOP 4",
+            "detalle": "Smartwatches · Navidad",
+            "voz": "Las 4 mejores ofertas en smartwatches de esta Navidad. Quédate hasta la número uno.",
+            "sub": "Las 4 mejores ofertas en smartwatches de esta Navidad. Quédate hasta la número 1",
+            "kicker": "NAVIDAD"
+        },
+        {
+            "tipo": "item",
+            "n": 4,
+            "img": "img_0.jpg",
+            "nombre": "Aiwatch Active Awsam05bb",
+            "antes": 799,
+            "precio": 538.92,
+            "pct": 33,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-PKZ6",
+            "voz": "Número 4: Aiwatch Active, de 799 a 539 pesos.",
+            "sub": "Número 4: Aiwatch Active Awsam05bb, de $799 a $539"
+        },
+        {
+            "tipo": "item",
+            "n": 3,
+            "img": "img_1.jpg",
+            "nombre": "Motorola Moto Watch 120 Smartwatch AMOLED",
+            "antes": 3408.99,
+            "precio": 1761.66,
+            "pct": 48,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-PZD8",
+            "voz": "Número 3: Motorola Moto Watch 120 Smartwatch AMOLED, de 3,409 a 1,762 pesos.",
+            "sub": "Número 3: Motorola Moto Watch 120 Smartwatch AMOLED, de $3,409 a $1,762"
+        },
+        {
+            "tipo": "item",
+            "n": 2,
+            "img": "img_2.jpg",
+            "nombre": "HUAWEI Band 10 Smartwatch",
+            "antes": 899,
+            "precio": 440.51,
+            "pct": 51,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-Q5C1",
+            "voz": "Número 2: HUAWEI Band 10 Smartwatch, de 899 a 441 pesos.",
+            "sub": "Número 2: HUAWEI Band 10 Smartwatch, de $899 a $441"
+        },
+        {
+            "tipo": "item",
+            "n": 1,
+            "img": "img_3.jpg",
+            "nombre": "Motorola Moto Watch Fit Smartwatch",
+            "antes": 2999,
+            "precio": 1391.12,
+            "pct": 54,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-PSFP",
+            "voz": "Número 1: Motorola Moto Watch Fit Smartwatch, de 2,999 a 1,391 pesos.",
+            "sub": "Número 1: Motorola Moto Watch Fit Smartwatch, de $2,999 a $1,391"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Cuál te llevas? 1, 2, 3 o 4",
+            "voz": "Los enlaces están en ultraofertas punto eme equis. ¿Cuál te llevas? Comenta su número.",
+            "sub": "Los enlaces están en ultraofertas.mx. ¿Cuál te llevas? Comenta su número"
+        }
+    ],
+    "voz": "Kore",
+    "audio_unico": "voz_completa.wav"
+}
