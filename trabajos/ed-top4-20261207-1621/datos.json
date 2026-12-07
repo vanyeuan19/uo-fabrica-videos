@@ -1,0 +1,77 @@
+{
+    "plantilla": "top4",
+    "color": "#ffe600",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precios al momento de publicar; pueden cambiar.",
+    "tts": "gemini",
+    "voz_edge": "es-MX-JorgeNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "titulo": "TOP 4",
+            "detalle": "ver la final en casa",
+            "voz": "Chivas y Cruz Azul se juegan el título en la gran final. Arma tu sala para vivirla como en el estadio. Estas son las 4 mejores ofertas para ver la final en casa. Quédate hasta la número uno.",
+            "sub": "Chivas y Cruz Azul se juegan el título en la gran final. Arma tu sala para vivirla como en el estadio. Las 4 mejores ofertas. Quédate hasta la número 1",
+            "kicker": "FINAL LIGA MX APERTURA 2026:"
+        },
+        {
+            "tipo": "item",
+            "n": 4,
+            "img": "img_0.jpg",
+            "nombre": "Sonos ARC Ultra",
+            "antes": 20999,
+            "precio": 14449,
+            "pct": 31,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-Q1YZ",
+            "voz": "Número 4: Sonos ARC Ultra, de 20,999 a 14,449 pesos.",
+            "sub": "Número 4: Sonos ARC Ultra, de $20,999 a $14,449"
+        },
+        {
+            "tipo": "item",
+            "n": 3,
+            "img": "img_1.jpg",
+            "nombre": "Barra de Sonido AIWA AWSBH21W-W 2.1",
+            "antes": 2499,
+            "precio": 1699,
+            "pct": 32,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-PXT3",
+            "voz": "Número 3: Barra de Sonido AIWA 2.1, de 2,499 a 1,699 pesos.",
+            "sub": "Número 3: Barra de Sonido AIWA AWSBH21W-W 2.1, de $2,499 a $1,699"
+        },
+        {
+            "tipo": "item",
+            "n": 2,
+            "img": "img_2.jpg",
+            "nombre": "Hisense Barra de Sonido HS5100 540W",
+            "antes": 5699,
+            "precio": 3699,
+            "pct": 35,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-Q2FP",
+            "voz": "Número 2: Hisense Barra de Sonido 540W, de 5,699 a 3,699 pesos.",
+            "sub": "Número 2: Hisense Barra de Sonido HS5100 540W, de $5,699 a $3,699"
+        },
+        {
+            "tipo": "item",
+            "n": 1,
+            "img": "img_3.jpg",
+            "nombre": "Daewoo Teatro en Casa 38 Pulgadas",
+            "antes": 3186,
+            "precio": 2039,
+            "pct": 36,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-QCGX",
+            "voz": "Número 1: Daewoo Teatro en Casa 38 Pulgadas, de 3,186 a 2,039 pesos.",
+            "sub": "Número 1: Daewoo Teatro en Casa 38 Pulgadas, de $3,186 a $2,039"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Cuál te llevas? 1, 2, 3 o 4",
+            "voz": "Los enlaces están en ultraofertas punto eme equis. ¿Cuál te llevas? Comenta su número.",
+            "sub": "Los enlaces están en ultraofertas.mx. ¿Cuál te llevas? Comenta su número"
+        }
+    ],
+    "voz": "Fenrir",
+    "audio_unico": "voz_completa.wav"
+}
