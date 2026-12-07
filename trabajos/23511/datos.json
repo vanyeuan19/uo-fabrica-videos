@@ -1,0 +1,78 @@
+{
+    "id": 23511,
+    "marca": "Marshall",
+    "modelo": "Monitor III A.N.C.",
+    "antes": 7649,
+    "precio": 4079.99,
+    "color": "#ff3d7f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/31IG-0YqIyL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51-NN6s3DtL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41-UhqHpYZL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas audífonos profesionales?",
+            "voz": "¿Quieres audífonos profesionales con cancelación de ruido para tus viajes y trabajo?",
+            "sub": "¿Quieres audífonos profesionales con cancelación de ruido para tus viajes y trabajo?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Monitor III A.N.C.",
+            "detalle": "Audífonos Over-Ear con ANC",
+            "voz": "Son los audífonos over-ear de Marshall ideales para profesionales y viajeros frecuentes que buscan calidad de sonido.",
+            "sub": "Son los audífonos over-ear de Marshall ideales para profesionales y viajeros frecuentes que buscan calidad de sonido."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "70 horas de batería",
+                    "Hasta setenta horas de reproducción con cancelación de ruido activa."
+                ],
+                [
+                    "",
+                    "Sonido Marshall",
+                    "Un sonido perfectamente equilibrado en agudos, medios y graves."
+                ],
+                [
+                    "",
+                    "Diseño plegable",
+                    "Diseño resistente y plegable para guardarse fácilmente en cualquier parte."
+                ]
+            ],
+            "voz": "Disfruta hasta setenta horas de batería, el sonido característico de Marshall y un diseño resistente y plegable.",
+            "sub": "Disfruta hasta 70 horas de batería, el sonido característico de Marshall y un diseño resistente y plegable."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Música",
+                "Viajes",
+                "Trabajo"
+            ],
+            "voz": "Consíguelos en UltraOfertas punto eme equis porque bloquean el ruido y ofrecen una autonomía increíble para tu día a día.",
+            "sub": "Consíguelos en UltraOfertas.mx porque bloquean el ruido y ofrecen una autonomía increíble para tu día a día."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba siete mil seiscientos cuarenta y nueve pesos. Hoy está en cuatro mil ochenta pesos. Te ahorras tres mil quinientos sesenta y nueve.",
+            "sub": "Antes $7,649. Hoy $4,080. Te ahorras $3,569."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
