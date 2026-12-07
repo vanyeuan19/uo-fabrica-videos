@@ -1,0 +1,123 @@
+{
+    "plantilla": "largo",
+    "id": 23642,
+    "modelo": "Voit Aereus Apertura 2025",
+    "antes": 1799,
+    "precio": 615.84,
+    "color": "#FFD400",
+    "tts": "edge",
+    "voz_edge": "es-MX-DaliaNeural",
+    "pie": "#Publicidad · Contiene enlaces de afiliado. Precio publicado el 6 Dic 2026; puede cambiar. · Imágenes: Amazon",
+    "segs": [
+        {
+            "tipo": "gancho",
+            "titulo": "Juega con el balón de la Liga MX",
+            "voz": "Ya se viene la final de la Liga MX, y tú puedes rodar en tu cancha la réplica del balón de este torneo. Es el Aereus de Voit, y hoy trae más de la mitad de descuento. Quédate, porque te digo por qué vale cada peso, y algo que casi nadie sabe de él.",
+            "sub": "Ya se viene la final de la Liga MX. Juega con la réplica del Aereus de Voit, hoy con más de la mitad de descuento. Quédate: te digo por qué vale cada peso.",
+            "img": "img_0.jpg",
+            "pexels": "34607109 2249402"
+        },
+        {
+            "tipo": "foto",
+            "rotulo": "Voit Aereus Apertura 2025",
+            "detalle": "Réplica del balón oficial de la Liga MX · No. 5",
+            "voz": "Es la réplica del Aereus, el balón que la Liga MX presentó para el Apertura dos mil veinticinco. Lo hace Voit, y es tamaño cinco, el que se usa en los partidos de adultos. O sea, entrenas con la misma medida que los profesionales.",
+            "sub": "Réplica del Aereus, el balón que la Liga MX presentó para el Apertura 2025. Hecho por Voit, tamaño 5: la medida de los partidos de adultos.",
+            "img": "img_1.jpg"
+        },
+        {
+            "tipo": "numero",
+            "detalle": "paneles con tecnología híbrida termoadherida",
+            "kicker": "CONSTRUCCIÓN",
+            "numero": "32",
+            "voz": "Está armado con treinta y dos paneles con tecnología híbrida termoadherida. Eso quiere decir que sus paneles se unen con calor, y Voit lo diseñó así para que no absorba humedad, juegues con lluvia o con sol.",
+            "sub": "32 paneles con tecnología híbrida termoadherida: se unen con calor y está diseñado para no absorber humedad, con lluvia o con sol.",
+            "img": "img_0.jpg",
+            "pexels": "31430984"
+        },
+        {
+            "tipo": "sabias",
+            "numero": "40 años",
+            "dato": "lleva Voit como balón oficial del futbol mexicano",
+            "voz": "¿Sabías que Voit cumple cuarenta años como balón oficial del futbol mexicano? Son cuatro décadas rodando en las canchas de la Liga MX. Así que este balón trae historia de sobra.",
+            "sub": "¿Sabías que Voit cumple 40 años como balón oficial del futbol mexicano? Cuatro décadas en las canchas de la Liga MX.",
+            "pexels": "2249402"
+        },
+        {
+            "tipo": "specs",
+            "voz": "Ahora lo importante. Su cubierta es de poliuretano texturizado, que le da mejor agarre a tu pie. Funciona igual de bien en pasto natural que en pasto sintético. Y es tamaño y peso oficial número cinco.",
+            "sub": "Cubierta de poliuretano texturizado para mejor agarre. Para pasto natural y sintético. Tamaño y peso oficial No. 5.",
+            "specs": [
+                [
+                    "",
+                    "No. 5",
+                    "tamaño y peso oficial"
+                ],
+                [
+                    "",
+                    "PU",
+                    "cubierta de poliuretano texturizado"
+                ],
+                [
+                    "",
+                    "32",
+                    "paneles termoadheridos"
+                ]
+            ],
+            "img": "img_0.jpg"
+        },
+        {
+            "tipo": "foto",
+            "rotulo": "Medida oficial",
+            "detalle": "68 a 70 cm de circunferencia · 410 a 450 g",
+            "voz": "Un dato rápido. Según las Reglas de Juego, el balón oficial mide entre sesenta y ocho y setenta centímetros de circunferencia, y pesa entre cuatrocientos diez y cuatrocientos cincuenta gramos. Esa es la medida del tamaño cinco, la de este Aereus.",
+            "sub": "Según las Reglas de Juego, el balón oficial mide de 68 a 70 cm y pesa de 410 a 450 g. Es la medida del tamaño 5.",
+            "img": "img_2.jpg"
+        },
+        {
+            "tipo": "lista",
+            "kicker": "LO QUE CASI NADIE SABE",
+            "icono": "🤫",
+            "voz": "Y ahora, lo que casi nadie sabe. Voit no solo hace el balón: también equipa a los árbitros de la Liga MX. El Aereus tuvo hasta una edición especial de Liguilla. Y la textura de su cubierta no es de adorno: está hecha para que el balón agarre mejor tu pie al conducir y al pegarle.",
+            "sub": "Voit también equipa a los árbitros de la Liga MX. El Aereus tuvo edición especial de Liguilla. Y su textura es para más agarre.",
+            "items": [
+                "Voit también equipa a los árbitros de la Liga MX",
+                "El Aereus tuvo hasta edición especial de Liguilla",
+                "Su textura está hecha para más agarre"
+            ]
+        },
+        {
+            "tipo": "foto",
+            "rotulo": "Para tus retas",
+            "detalle": "Ligas amateur y entrenamientos exigentes",
+            "voz": "¿Para qué es ideal? Voit lo recomienda para partidos de liga amateur y entrenamientos exigentes. Para la reta del domingo, la cascarita con los primos en Navidad o el entrenamiento del equipo. Es de esos regalos que se estrenan el mismo día.",
+            "sub": "Voit lo recomienda para ligas amateur y entrenamientos exigentes. Para la reta del domingo o la cascarita navideña con los primos.",
+            "img": "img_0.jpg",
+            "pexels": "31522780 34607109"
+        },
+        {
+            "tipo": "lista",
+            "kicker": "POR QUÉ VALE LA PENA",
+            "icono": "✓",
+            "voz": "¿Por qué vale la pena? Porque traes a tu cancha la réplica del balón de la Liga MX. Porque sus treinta y dos paneles están pensados para no absorber humedad. Porque es tamaño y peso oficial. Y porque juegas igual en pasto natural o sintético. Y por lo que cuesta hoy, es una gran compra.",
+            "sub": "Réplica del balón de la Liga MX, 32 paneles contra la humedad, tamaño y peso oficial, pasto natural o sintético. Por lo que cuesta hoy, es una gran compra.",
+            "items": [
+                "Réplica del balón de la Liga MX",
+                "32 paneles que no absorben humedad",
+                "Tamaño y peso oficial No. 5",
+                "Pasto natural o sintético"
+            ]
+        },
+        {
+            "tipo": "precio",
+            "voz": "Normalmente cuesta 1,799 pesos, y hoy lo encontramos en 616. Te ahorras 1,183 pesos.",
+            "sub": "Antes $1,799. Hoy $616. Te ahorras $1,183."
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Quién se lleva la final?",
+            "voz": "Si buscas un regalo de Navidad para el futbolero de la casa, este le atina. El enlace está en ultraofertas punto eme equis. Y cuéntame en los comentarios: ¿quién crees que se lleva la final de la Liga MX?",
+            "sub": "¿Regalo para el futbolero de la casa? Este le atina. Enlace en ultraofertas.mx. ¿Quién se lleva la final de la Liga MX?"
+        }
+    ]
+}
