@@ -1,0 +1,78 @@
+{
+    "id": 23506,
+    "marca": "Lacoste",
+    "modelo": "12.12 Scuba 43mm",
+    "antes": 3799,
+    "precio": 1519.6,
+    "color": "#22e584",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41Ob6bIbCCL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31kY7zu3bML._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41yKayk-4TL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas un reloj resistente al agua?",
+            "voz": "Quieres un reloj deportivo que aguante el agua y el uso diario.",
+            "sub": "¿Quieres un reloj deportivo que aguante el agua y el uso diario?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "12.12 Scuba 43mm",
+            "detalle": "Reloj deportivo con resistencia a 10 ATM",
+            "voz": "Es el Lacoste doce punto doce Scuba en azul marino, ideal para hombres activos.",
+            "sub": "Es el Lacoste 12.12 Scuba en azul marino, ideal para hombres activos."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Caja ligera de 43 mm",
+                    "Caja redonda de TR90 ligera y resistente."
+                ],
+                [
+                    "",
+                    "Resistente a 10 ATM",
+                    "Soporta nadar y hacer esnórquel sin problemas."
+                ],
+                [
+                    "",
+                    "Correa de silicona",
+                    "Silicona flexible y fácil de limpiar."
+                ]
+            ],
+            "voz": "Tiene caja ligera de cuarenta y tres milímetros. Ofrece diez ATM de resistencia para nadar. Cuenta con correa de silicona flexible.",
+            "sub": "Tiene caja ligera de 43 mm. Ofrece 10 ATM de resistencia para nadar. Cuenta con correa de silicona flexible."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Nedar",
+                "Oficina",
+                "Playa"
+            ],
+            "voz": "Cómpralo ahora en UltraOfertas punto mx para disfrutar diseño deportivo con bajo mantenimiento.",
+            "sub": "Cómpralo ahora en UltraOfertas.mx para disfrutar diseño deportivo con bajo mantenimiento."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba tres mil setecientos noventa y nueve pesos. Hoy está en mil quinientos veinte pesos. Te ahorras dos mil doscientos setenta y nueve.",
+            "sub": "Antes $3,799. Hoy $1,520. Te ahorras $2,279."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
