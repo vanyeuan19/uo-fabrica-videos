@@ -1,0 +1,78 @@
+{
+    "id": 23754,
+    "marca": "Hermes",
+    "modelo": "H24 Eau de Parfum 100 ml",
+    "antes": 2669.48,
+    "precio": 1527.61,
+    "color": "#22e584",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/31TiMe0WI9L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41Ly90dvQyL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/3108p8JZiyL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas un perfume amaderado y moderno?",
+            "voz": "¿Buscas un perfume amaderado y moderno?",
+            "sub": "¿Buscas un perfume amaderado y moderno?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "H24 Eau de Parfum 100 ml",
+            "detalle": "Fragancia amaderada aromática recargable",
+            "voz": "Conoce el Hermes H24 Eau de Parfum dos mil veintitrés, una opción ideal para hombres que buscan una fragancia versátil.",
+            "sub": "Conoce el Hermes H24 Eau de Parfum 2023, una opción ideal para hombres que buscan una fragancia versátil."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Volumen",
+                    "100 ml recargable"
+                ],
+                [
+                    "",
+                    "Notas de salida",
+                    "Bergamota y cereza negra"
+                ],
+                [
+                    "",
+                    "Notas de fondo",
+                    "Almizcle, vainilla y sándalo"
+                ]
+            ],
+            "voz": "Tiene un práctico frasco de cien mililitros recargable. Su salida destaca con bergamota y cereza negra. Y en el fondo incluye almizcle, vainilla y sándalo.",
+            "sub": "Tiene un práctico frasco de 100 ml recargable. Su salida destaca con bergamota y cereza negra. Y en el fondo incluye almizcle, vainilla y sándalo."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Uso diario",
+                "Amaderado",
+                "Recargable"
+            ],
+            "voz": "Consíguelo en UltraOfertas para disfrutar su aroma amaderado aromático en cualquier momento.",
+            "sub": "Consíguelo en UltraOfertas para disfrutar su aroma amaderado aromático en cualquier momento."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba dos mil seiscientos sesenta y nueve pesos. Hoy está en mil quinientos veintiocho pesos. Te ahorras mil ciento cuarenta y dos.",
+            "sub": "Antes $2,669. Hoy $1,528. Te ahorras $1,142."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
