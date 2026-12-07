@@ -1,0 +1,78 @@
+{
+    "id": 23647,
+    "marca": "EA SPORTS",
+    "modelo": "FC 25 PS5",
+    "antes": 1020.66,
+    "precio": 439.69,
+    "color": "#ff3d7f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41x55o2NLzL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41Hc+s97a8L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41F3HGCWh8L._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Quieres armar tu equipo en PS5?",
+            "voz": "¿Buscas armar tu equipo en tu consola cinco?",
+            "sub": "¿Buscas armar tu equipo en tu consola PS5?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "FC 25 PS5",
+            "detalle": "Juego de futbol para PS5",
+            "voz": "Conoce este juego de deportes ideal para competir con amigos y disfrutar tiempos de carga rápidos.",
+            "sub": "Conoce este juego de deportes ideal para competir con amigos y disfrutar tiempos de carga rápidos."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Modo Rush 5 vs. 5",
+                    "Juega futbol reducido con amistades"
+                ],
+                [
+                    "",
+                    "Bases tácticas",
+                    "Mayor control y movimientos reales"
+                ],
+                [
+                    "",
+                    "Modelo de IA",
+                    "Define roles con datos reales"
+                ]
+            ],
+            "voz": "Disfruta el nuevo modo Rush cinco contra cinco con futbol reducido. Obtén mayor control estratégico con bases tácticas mejoradas. Y usa la inteligencia artificial para definir roles con datos reales.",
+            "sub": "Disfruta el nuevo modo Rush 5 vs. 5 con futbol reducido. Obtén mayor control estratégico con bases tácticas mejoradas. Y usa la inteligencia artificial para definir roles con datos reales."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Multijugador",
+                "Estrategia",
+                "Deportes"
+            ],
+            "voz": "Cómpralo ya para aprovechar los tiempos de carga ultrarrápidos y competir con tus amigos en la cancha.",
+            "sub": "Cómpralo ya para aprovechar los tiempos de carga ultrarrápidos y competir con tus amigos en la cancha."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba mil veintiuno pesos. Hoy está en cuatrocientos cuarenta pesos. Te ahorras quinientos ochenta y uno.",
+            "sub": "Antes $1,021. Hoy $440. Te ahorras $581."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
