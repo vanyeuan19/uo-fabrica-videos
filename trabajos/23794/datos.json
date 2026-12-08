@@ -1,0 +1,78 @@
+{
+    "id": 23794,
+    "marca": "Anne Klein",
+    "modelo": "Reloj Anne Klein Gold",
+    "antes": 2199,
+    "precio": 890.79,
+    "color": "#22e584",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41qwjtBUiUL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31lwKyXzzaL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51InQBf5PhL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas un reloj formal y elegante?",
+            "voz": "¿Buscas un reloj formal y elegante para destacar todos los días?",
+            "sub": "¿Buscas un reloj formal y elegante para destacar todos los días?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Reloj Anne Klein Gold",
+            "detalle": "Diseño clásico y esfera champán cremosa",
+            "voz": "Este reloj Anne Klein para mujer tiene esfera grande y correa de piel suave ideal para un estilo clásico.",
+            "sub": "Este reloj Anne Klein para mujer tiene esfera grande y correa de piel suave ideal para un estilo clásico."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Movimiento de cuarzo",
+                    "Visualización analógica precisa"
+                ],
+                [
+                    "",
+                    "Cristal mineral",
+                    "Protector de esfera resistente"
+                ],
+                [
+                    "",
+                    "Pulsera de piel",
+                    "Brazalete suave de becerro"
+                ]
+            ],
+            "voz": "Tiene movimiento de cuarzo japonés con visualización analógica. Incluye protector de cristal mineral. Cuenta con pulsera de piel de becerro suave.",
+            "sub": "Tiene movimiento de cuarzo japonés con visualización analógica. Incluye protector de cristal mineral. Cuenta con pulsera de piel de becerro suave."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Uso diario",
+                "Estilo formal",
+                "Ocasiones"
+            ],
+            "voz": "Conviene comprarlo por su diseño clásico con tonos dorados que aporta gran presencia y elegancia en tu muñeca.",
+            "sub": "Conviene comprarlo por su diseño clásico con tonos dorados que aporta gran presencia y elegancia en tu muñeca."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba dos mil ciento noventa y nueve pesos. Hoy está en ochocientos noventa y uno pesos. Te ahorras mil trescientos ocho.",
+            "sub": "Antes $2,199. Hoy $891. Te ahorras $1,308."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
