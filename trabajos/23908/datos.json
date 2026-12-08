@@ -1,0 +1,78 @@
+{
+    "id": 23908,
+    "marca": "Cuisinart",
+    "modelo": "Batidora Cuisinart SM-50RES",
+    "antes": 7199,
+    "precio": 3499,
+    "color": "#3fb6ff",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41KndQjgorL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41Ymj2J+2KL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41zaClPs6zL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas una batidora potente para tu cocina?",
+            "voz": "¿Buscas la batidora perfecta para preparar tus postres favoritos en casa?",
+            "sub": "¿Buscas la batidora perfecta para preparar tus postres favoritos en casa?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Batidora Cuisinart SM-50RES",
+            "detalle": "Gran capacidad y 12 velocidades",
+            "voz": "Es la batidora de pedestal Cuisinart roja en color rojo, ideal para reposteros caseros.",
+            "sub": "Es la batidora de pedestal Cuisinart roja en color rojo, ideal para reposteros caseros."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Motor de 500 W",
+                    "Potencia ideal para tus recetas"
+                ],
+                [
+                    "",
+                    "Capacidad de 5.2 L",
+                    "Tazón de acero inoxidable pulido"
+                ],
+                [
+                    "",
+                    "12 velocidades",
+                    "Mezclado de precisión garantizado"
+                ]
+            ],
+            "voz": "Tiene un motor de quinientos watts. Cuenta con un tazón de cinco punto dos litros. Ofrece doce velocidades para mezclar con precisión.",
+            "sub": "Tiene un motor de 500 W. Cuenta con un tazón de 5.2 L. Ofrece 12 velocidades para mezclar con precisión."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Repostería",
+                "Masas",
+                "Postres"
+            ],
+            "voz": "Conviene comprarla por su gran estabilidad y potencia para preparaciones frecuentes en el hogar.",
+            "sub": "Conviene comprarla por su gran estabilidad y potencia para preparaciones frecuentes en el hogar."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba siete mil ciento noventa y nueve pesos. Hoy está en tres mil cuatrocientos noventa y nueve pesos. Te ahorras tres mil setecientos.",
+            "sub": "Antes $7,199. Hoy $3,499. Te ahorras $3,700."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
