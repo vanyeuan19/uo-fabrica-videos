@@ -1,0 +1,77 @@
+{
+    "plantilla": "top4",
+    "color": "#ffe600",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precios al momento de publicar; pueden cambiar.",
+    "tts": "gemini",
+    "voz_edge": "es-MX-DaliaNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "titulo": "TOP 4",
+            "detalle": "Videojuegos · Navidad",
+            "voz": "Las 4 mejores ofertas en videojuegos de esta Navidad. Quédate hasta la número uno.",
+            "sub": "Las 4 mejores ofertas en videojuegos de esta Navidad. Quédate hasta la número 1",
+            "kicker": "NAVIDAD"
+        },
+        {
+            "tipo": "item",
+            "n": 4,
+            "img": "img_0.jpg",
+            "nombre": "Marvel's Spider-Man 2",
+            "antes": 1362.03,
+            "precio": 949,
+            "pct": 30,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-PWWH",
+            "voz": "Número 4: Marvel's Spider-Man 2, de 1,362 a 949 pesos.",
+            "sub": "Número 4: Marvel's Spider-Man 2, de $1,362 a $949"
+        },
+        {
+            "tipo": "item",
+            "n": 3,
+            "img": "img_1.jpg",
+            "nombre": "Razer Base de Carga Rápida PS5",
+            "antes": 1099,
+            "precio": 480.02,
+            "pct": 56,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-QD6Q",
+            "voz": "Número 3: Razer Base de Carga Rápida PS5, de 1,099 a 480 pesos.",
+            "sub": "Número 3: Razer Base de Carga Rápida PS5, de $1,099 a $480"
+        },
+        {
+            "tipo": "item",
+            "n": 2,
+            "img": "img_2.jpg",
+            "nombre": "Just Dance",
+            "antes": 899,
+            "precio": 397.83,
+            "pct": 56,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-QGWH",
+            "voz": "Número 2: Just Dance, de 899 a 398 pesos.",
+            "sub": "Número 2: Just Dance, de $899 a $398"
+        },
+        {
+            "tipo": "item",
+            "n": 1,
+            "img": "img_3.jpg",
+            "nombre": "EA SPORTS FC 25",
+            "antes": 1020.66,
+            "precio": 439.69,
+            "pct": 57,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-Q2Z6",
+            "voz": "Número 1: EA SPORTS FC 25, de 1,021 a 440 pesos.",
+            "sub": "Número 1: EA SPORTS FC 25, de $1,021 a $440"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Cuál te llevas? 1, 2, 3 o 4",
+            "voz": "Los enlaces están en ultraofertas punto eme equis. ¿Cuál te llevas? Comenta su número.",
+            "sub": "Los enlaces están en ultraofertas.mx. ¿Cuál te llevas? Comenta su número"
+        }
+    ],
+    "voz": "Kore",
+    "audio_unico": "voz_completa.wav"
+}
