@@ -1,0 +1,78 @@
+{
+    "id": 24102,
+    "marca": "Amazon",
+    "modelo": "Echo Dot 5.ª Gen",
+    "antes": 1699,
+    "precio": 799,
+    "color": "#22e584",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/51C1f2zivTL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51OX889uGSL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41FDPnqakbL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Quieres un asistente en casa?",
+            "voz": "Quieres mejorar el sonido y la automatización de tu casa con una bocina inteligente",
+            "sub": "¿Quieres mejorar el sonido y la automatización de tu casa con una bocina inteligente?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Echo Dot 5.ª Gen",
+            "detalle": "Bocina inteligente con Alexa",
+            "voz": "Conoce la bocina Echo Dot de quinta generación con Alexa blanca, ideal para reproducir música y controlar dispositivos inteligentes en cualquier habitación de tu hogar",
+            "sub": "Conoce la bocina Echo Dot de 5.ª Gen con Alexa blanca, ideal para reproducir música y controlar dispositivos inteligentes en tu hogar."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Sonido mejorado",
+                    "Voces nítidas y graves más profundos"
+                ],
+                [
+                    "",
+                    "Control total",
+                    "Maneja música y clima con tu voz"
+                ],
+                [
+                    "",
+                    "Sensores integrados",
+                    "Temperatura interior y movimiento"
+                ]
+            ],
+            "voz": "Disfruta audio superior con voces nítidas y graves profundos. Controla música y clima usando solo tu voz. Cuenta con sensores de temperatura y movimiento.",
+            "sub": "Disfruta audio superior con voces nítidas y graves profundos. Controla música y clima usando solo tu voz. Cuenta con sensores de temperatura y movimiento."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Recámara",
+                "Cocina",
+                "Oficina"
+            ],
+            "voz": "Es perfecta para ti si buscas controlar tu música y casa inteligente con comandos de voz de forma sencilla y en un diseño muy compacto",
+            "sub": "Es perfecta para ti si buscas controlar tu música y casa inteligente con comandos de voz de forma sencilla y en un diseño muy compacto."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba mil seiscientos noventa y nueve pesos. Hoy está en setecientos noventa y nueve pesos. Te ahorras novecientos.",
+            "sub": "Antes $1,699. Hoy $799. Te ahorras $900."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
