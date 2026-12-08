@@ -1,0 +1,78 @@
+{
+    "id": 23874,
+    "marca": "Dolce & Gabbana",
+    "modelo": "Perfume Hombre 4.2 oz",
+    "antes": 1805,
+    "precio": 780.29,
+    "color": "#22e584",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/31M5WrB+koL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/318SIdaty1L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31ZiudiLjUL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas tu próxima fragancia?",
+            "voz": "Quieres una fragancia clásica para el día a día.",
+            "sub": "¿Quieres una fragancia clásica para el día a día?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Perfume Hombre 4.2 oz",
+            "detalle": "Eau De Toilette refinada",
+            "voz": "Es un perfume para hombre de cuatro punto dos onzas, ideal para quienes buscan un aroma refinado y especiado.",
+            "sub": "Es un perfume para hombre de 4.2 oz, ideal para quienes buscan un aroma refinado y especiado."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Notas de salida",
+                    "Limón y naranja cítricos"
+                ],
+                [
+                    "",
+                    "Corazón aromático",
+                    "Lavanda y salvia frescas"
+                ],
+                [
+                    "",
+                    "Fondo maderoso",
+                    "Cedro y tabaco cálidos"
+                ]
+            ],
+            "voz": "Tiene notas de limón y naranja al inicio. Su corazón trae lavanda y salvia. Cierra con un fondo de cedro y tabaco.",
+            "sub": "Tiene notas de limón y naranja al inicio. Su corazón trae lavanda y salvia. Cierra con un fondo de cedro y tabaco."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Uso diario",
+                "Regalo",
+                "Oficina"
+            ],
+            "voz": "Te conviene porque ofrece una mezcla equilibrada de cítricos, lavanda y tabaco en presentación práctica.",
+            "sub": "Te conviene porque ofrece una mezcla equilibrada de cítricos, lavanda y tabaco en presentación práctica."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba mil ochocientos cinco pesos. Hoy está en setecientos ochenta pesos. Te ahorras mil veinticinco.",
+            "sub": "Antes $1,805. Hoy $780. Te ahorras $1,025."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
