@@ -1,0 +1,78 @@
+{
+    "id": 24042,
+    "marca": "Logitech",
+    "modelo": "Slim Folio iPad 10 Gen",
+    "antes": 2989,
+    "precio": 1769,
+    "color": "#22e584",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41pb-QD-kNL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51uYhD19FgL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41VK6OmiVPL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Quieres escribir mejor en tu iPad?",
+            "voz": "¿Quieres escribir mejor en tu iPad de diez y convertirlo en una laptop?",
+            "sub": "¿Quieres escribir mejor en tu iPad de 10 y convertirlo en una laptop?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Slim Folio iPad 10 Gen",
+            "detalle": "Funda con teclado integrado y soporte",
+            "voz": "Esta es la funda con teclado Logitech Slim Folio en color gris para el iPad de décima generación.",
+            "sub": "Esta es la funda con teclado Logitech Slim Folio en color gris para el iPad de 10ª generación."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Batería de tres años",
+                    "Utiliza dos pilas de botón con Smart-Power"
+                ],
+                [
+                    "",
+                    "Tres modos de uso",
+                    "Modos para escritura dibujo y lectura"
+                ],
+                [
+                    "",
+                    "Protección diaria",
+                    "Protege contra golpes y rayaduras"
+                ]
+            ],
+            "voz": "Tiene tres características clave. Primero, una batería de hasta tres años con pilas de botón. Segundo, tres modos de uso para escritura, dibujo y lectura. Tercero, protección exterior contra golpes y rayaduras.",
+            "sub": "Tiene tres características clave. Primero, una batería de hasta 3 años con pilas de botón. Segundo, 3 modos de uso para escritura, dibujo y lectura. Tercero, protección exterior contra golpes y rayaduras."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Escritura",
+                "Dibujo",
+                "Lectura"
+            ],
+            "voz": "Conviene comprarla porque ofrece teclas grandes, conexión Bluetooth confiable y un práctico espacio para guardar tu lápiz óptico.",
+            "sub": "Conviene comprarla porque ofrece teclas grandes, conexión Bluetooth confiable y un práctico espacio para guardar tu lápiz óptico."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba dos mil novecientos ochenta y nueve pesos. Hoy está en mil setecientos sesenta y nueve pesos. Te ahorras mil doscientos veinte.",
+            "sub": "Antes $2,989. Hoy $1,769. Te ahorras $1,220."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
