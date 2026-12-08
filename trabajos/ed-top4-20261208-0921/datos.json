@@ -1,0 +1,77 @@
+{
+    "plantilla": "top4",
+    "color": "#ffe600",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precios al momento de publicar; pueden cambiar.",
+    "tts": "gemini",
+    "voz_edge": "es-MX-DaliaNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "titulo": "TOP 4",
+            "detalle": "ver la final en casa",
+            "voz": "Ya hay horarios: la final Cruz Azul contra Chivas arranca este jueves. Prepara tu sala para vivirla en grande. Estas son las 4 mejores ofertas para ver la final en casa. Quédate hasta la número uno.",
+            "sub": "Ya hay horarios: la final Cruz Azul contra Chivas arranca este jueves. Prepara tu sala para vivirla en grande. Las 4 mejores ofertas. Quédate hasta la número 1",
+            "kicker": "FINAL LIGA MX APERTURA 2026:"
+        },
+        {
+            "tipo": "item",
+            "n": 4,
+            "img": "img_0.jpg",
+            "nombre": "LXJADAP Mini Proyector Portátil 4K WiFi",
+            "antes": 1299,
+            "precio": 730.1,
+            "pct": 44,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-Q3N0",
+            "voz": "Número 4: LXJADAP Mini Proyector Portátil 4K WiFi, de 1,299 a 730 pesos.",
+            "sub": "Número 4: LXJADAP Mini Proyector Portátil 4K WiFi, de $1,299 a $730"
+        },
+        {
+            "tipo": "item",
+            "n": 3,
+            "img": "img_1.jpg",
+            "nombre": "LG Pantalla 98 Pulgadas UHD AI",
+            "antes": 28999,
+            "precio": 19999,
+            "pct": 31,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-Q91M",
+            "voz": "Número 3: LG Pantalla 98 Pulgadas UHD AI, de 28,999 a 19,999 pesos.",
+            "sub": "Número 3: LG Pantalla 98 Pulgadas UHD AI, de $28,999 a $19,999"
+        },
+        {
+            "tipo": "item",
+            "n": 2,
+            "img": "img_2.jpg",
+            "nombre": "Toshiba Pantalla 85 Pulgadas Mini-LED 4K",
+            "antes": 32199,
+            "precio": 19999,
+            "pct": 38,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-QHZ6",
+            "voz": "Número 2: Toshiba Pantalla 85 Pulgadas Mini-LED 4K, de 32,199 a 19,999 pesos.",
+            "sub": "Número 2: Toshiba Pantalla 85 Pulgadas Mini-LED 4K, de $32,199 a $19,999"
+        },
+        {
+            "tipo": "item",
+            "n": 1,
+            "img": "img_3.jpg",
+            "nombre": "Hisense 55\" 4K MiniLED Smart TV",
+            "antes": 11599,
+            "precio": 6990,
+            "pct": 40,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-QKVA",
+            "voz": "Número 1: Hisense 55\" 4K MiniLED Smart TV, de 11,599 a 6,990 pesos.",
+            "sub": "Número 1: Hisense 55\" 4K MiniLED Smart TV, de $11,599 a $6,990"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Cuál te llevas? 1, 2, 3 o 4",
+            "voz": "Los enlaces están en ultraofertas punto eme equis. ¿Cuál te llevas? Comenta su número.",
+            "sub": "Los enlaces están en ultraofertas.mx. ¿Cuál te llevas? Comenta su número"
+        }
+    ],
+    "voz": "Kore",
+    "audio_unico": "voz_completa.wav"
+}
