@@ -1,0 +1,78 @@
+{
+    "id": 24097,
+    "marca": "Ninja",
+    "modelo": "Ninja Dúo BN642",
+    "antes": 5150.4,
+    "precio": 2321.77,
+    "color": "#ff8a1f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41aMIvE35xL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41a1V04WODL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41fivplX9nL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas licuadora potente y versátil?",
+            "voz": "¿Quieres preparar bebidas sin grumos en segundos?",
+            "sub": "¿Quieres preparar bebidas sin grumos en segundos?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Ninja Dúo BN642",
+            "detalle": "Licuadora profesional 2 en 1",
+            "voz": "Conoce la licuadora Ninja Dúo con Auto IQ dos en uno, ideal para quienes buscan versatilidad en la cocina.",
+            "sub": "Conoce la licuadora Ninja Dúo con Auto IQ 2 en 1, ideal para quienes buscan versatilidad en la cocina."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Potencia de 1100 watts",
+                    "Motor de alta potencia para ingredientes constantes"
+                ],
+                [
+                    "",
+                    "Tecnología Total Crushing",
+                    "Cuchillas de acero inoxidable sin grumos"
+                ],
+                [
+                    "",
+                    "Diseño 2 en 1",
+                    "Usa jarra principal o vaso portátil"
+                ]
+            ],
+            "voz": "Tiene mil cien watts de potencia para un rendimiento eficiente. Cuenta con cuchillas de acero inoxidable para extracciones rápidas. Y un diseño dos en uno con jarra y vaso individual.",
+            "sub": "Tiene 1100 W de potencia para un rendimiento eficiente. Cuenta con cuchillas de acero inoxidable para extracciones rápidas. Y un diseño 2 en 1 con jarra y vaso individual."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Jarra",
+                "Vaso portátil",
+                "Cocina"
+            ],
+            "voz": "Te conviene porque combina una jarra grande y un vaso para llevar con programas automáticos y mucha potencia.",
+            "sub": "Te conviene porque combina una jarra grande y un vaso para llevar con programas automáticos y mucha potencia."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba cinco mil ciento cincuenta pesos. Hoy está en dos mil trescientos veintidós pesos. Te ahorras dos mil ochocientos veintinueve.",
+            "sub": "Antes $5,150. Hoy $2,322. Te ahorras $2,829."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
