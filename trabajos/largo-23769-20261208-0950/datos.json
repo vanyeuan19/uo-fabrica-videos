@@ -1,0 +1,115 @@
+{
+    "plantilla": "largo",
+    "id": 23769,
+    "modelo": "Ferragamo Signorina EDP 100 ml",
+    "antes": 2308.45,
+    "precio": 653.22,
+    "color": "#FFD400",
+    "tts": "edge",
+    "voz_edge": "es-MX-JorgeNeural",
+    "pie": "#Publicidad · Contiene enlaces de afiliado. Precio publicado el 7 Dic 2026; puede cambiar. · Imágenes: Amazon",
+    "segs": [
+        {
+            "tipo": "gancho",
+            "titulo": "Un perfume italiano para regalar",
+            "voz": "¿Buscas un regalo que de verdad sorprenda esta Navidad? Este perfume italiano de Ferragamo hoy trae más del setenta por ciento de descuento. Quédate, porque te digo por qué vale cada peso, y algo de su frasco que casi nadie sabe.",
+            "sub": "¿Un regalo que sorprenda esta Navidad? Perfume italiano de Ferragamo con más del 70% de descuento. Quédate: te digo por qué vale cada peso.",
+            "img": "img_0.jpg",
+            "pexels": "38502397 7815884"
+        },
+        {
+            "tipo": "foto",
+            "rotulo": "Ferragamo Signorina",
+            "detalle": "Eau de Parfum · 100 ml",
+            "voz": "Es Signorina, de Salvatore Ferragamo, en versión Eau de Parfum y en el frasco grande de cien mililitros. Signorina quiere decir señorita en italiano, y la casa lo creó para celebrar a una mujer con personalidad, elegancia natural y mucha frescura.",
+            "sub": "Signorina de Salvatore Ferragamo, Eau de Parfum de 100 ml. Signorina = señorita en italiano: una mujer con personalidad, elegancia y frescura.",
+            "img": "img_1.jpg"
+        },
+        {
+            "tipo": "numero",
+            "detalle": "notas entre frutas, flores y un toque dulce",
+            "kicker": "SU FÓRMULA",
+            "numero": "8",
+            "voz": "Su fórmula combina ocho notas. Abre fresca y frutal, con grosella y un toque de pimienta rosa. Luego llega un corazón de flores: jazmín, peonía y rosa. Y al final se queda en la piel un fondo suave de pachulí, almizcle y panna cotta.",
+            "sub": "8 notas: arranca con grosella y pimienta rosa, sigue con jazmín, peonía y rosa, y termina en pachulí, almizcle y panna cotta.",
+            "img": "img_0.jpg",
+            "pexels": "34723964 32861504"
+        },
+        {
+            "tipo": "sabias",
+            "numero": "1978",
+            "dato": "año en que nació el moño Vara de Ferragamo",
+            "voz": "¿Sabías que el moño de su tapa tiene historia? Es una versión del moño Vara, el ícono de Ferragamo que diseñó en mil novecientos setenta y ocho Fiamma Ferragamo, la hija mayor de Salvatore, para unos zapatos cómodos y elegantes de la mañana a la noche.",
+            "sub": "¿Sabías que su tapa lleva el moño Vara? Lo diseñó Fiamma Ferragamo, hija mayor de Salvatore, en 1978, para zapatos cómodos y elegantes."
+        },
+        {
+            "tipo": "specs",
+            "voz": "Los datos clave. Son cien mililitros, el frasco más grande de esta línea. Es Eau de Parfum. Su familia es floral frutal. Y llegó en dos mil doce, así que es un clásico que se sigue regalando año con año.",
+            "sub": "100 ml, el frasco más grande de la línea. Eau de Parfum. Familia floral frutal. Lanzado en 2012 y se sigue regalando año con año.",
+            "specs": [
+                [
+                    "",
+                    "100 ml",
+                    "el frasco más grande de la línea"
+                ],
+                [
+                    "",
+                    "EDP",
+                    "Eau de Parfum"
+                ],
+                [
+                    "",
+                    "Floral frutal",
+                    "familia olfativa"
+                ]
+            ],
+            "img": "img_2.jpg"
+        },
+        {
+            "tipo": "lista",
+            "kicker": "LO QUE CASI NADIE SABE",
+            "icono": "🤫",
+            "voz": "Y ahora, lo que casi nadie sabe. Lo crearon dos perfumistas a cuatro manos: Sophie Labbé y Juliette Karagueuzoglou. Su nota de panna cotta es un guiño a un postre italiano muy querido. Y su frasco cuadrado está pensado para recordar un pequeño joyero.",
+            "sub": "Lo crearon dos perfumistas: Sophie Labbé y Juliette Karagueuzoglou. La panna cotta es un guiño al postre italiano. Y el frasco imita un joyero.",
+            "items": [
+                "Lo crearon dos perfumistas: Sophie Labbé y Juliette Karagueuzoglou",
+                "Su nota de panna cotta es un guiño al postre italiano",
+                "El frasco cuadrado imita un joyero"
+            ],
+            "pexels": "8447346"
+        },
+        {
+            "tipo": "foto",
+            "rotulo": "Ideal para regalar",
+            "detalle": "Navidad, intercambio o cumpleaños",
+            "voz": "¿Para quién es ideal? Para tu mamá, tu pareja, tu hermana o tu amiga que ama los aromas florales y dulces. Para el intercambio, para Navidad o para un cumpleaños. Y como viene en el frasco grande, le dura muchísimo.",
+            "sub": "Para tu mamá, pareja, hermana o amiga que ama los aromas florales y dulces. Navidad, intercambio o cumpleaños. Y el frasco grande rinde mucho.",
+            "img": "img_0.jpg",
+            "pexels": "8447656 38465228"
+        },
+        {
+            "tipo": "lista",
+            "kicker": "POR QUÉ VALE LA PENA",
+            "icono": "✓",
+            "voz": "¿Por qué vale la pena? Porque es de una casa italiana de lujo. Porque es el frasco grande de cien mililitros. Porque su aroma floral frutal es de esos que gustan desde el primer momento. Y porque su tapa lleva el moño Vara, todo un ícono. Por lo que cuesta hoy, es una gran compra.",
+            "sub": "Casa italiana de lujo, frasco de 100 ml, aroma floral frutal y tapa con el moño Vara. Por lo que cuesta hoy, es una gran compra.",
+            "items": [
+                "Casa italiana de lujo",
+                "Frasco grande de 100 ml",
+                "Aroma floral frutal fácil de querer",
+                "Tapa con el moño Vara, ícono de Ferragamo"
+            ]
+        },
+        {
+            "tipo": "precio",
+            "voz": "Normalmente cuesta 2,308 pesos, y hoy lo encontramos en 653. Te ahorras 1,655 pesos.",
+            "sub": "Antes $2,308. Hoy $653. Te ahorras $1,655."
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Perfume floral o amaderado?",
+            "voz": "Si ya andas pensando en los regalos de Navidad, este es de los que se agradecen de verdad. El enlace está en ultraofertas punto eme equis. Y cuéntame en los comentarios: ¿tú qué prefieres, perfume floral o amaderado?",
+            "sub": "¿Regalo de Navidad que se agradece? Este. Enlace en ultraofertas.mx. ¿Tú qué prefieres: perfume floral o amaderado?"
+        }
+    ]
+}
