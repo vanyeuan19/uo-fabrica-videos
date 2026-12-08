@@ -1,0 +1,78 @@
+{
+    "id": 23974,
+    "marca": "Razer",
+    "modelo": "Base Carga Rápida PS5",
+    "antes": 1099,
+    "precio": 480.02,
+    "color": "#22e584",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/31MWdQdcFFL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41OwpwzbJaL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31BP6njij5L._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Se descarga tu control de PS5?",
+            "voz": "¿Cansado de que tu control de PlayStation cinco se quede sin batería?",
+            "sub": "¿Cansado de que tu control de PlayStation 5 se quede sin batería?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Base Carga Rápida PS5",
+            "detalle": "Carga en menos de tres horas",
+            "voz": "Conoce la base de carga rápida de Razer, ideal para gamers que buscan optimizar sus tiempos de juego.",
+            "sub": "Conoce la base de carga rápida de Razer, ideal para gamers que buscan optimizar sus tiempos de juego."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Carga rápida",
+                    "Menos de tres horas para carga completa"
+                ],
+                [
+                    "",
+                    "Diseño seguro",
+                    "Base curva con acople siempre fácil"
+                ],
+                [
+                    "",
+                    "Protección total",
+                    "Contra sobrecargas y cortocircuitos"
+                ]
+            ],
+            "voz": "Carga completa en menos de tres horas. Diseño curvo para un acople siempre fácil. Y protección contra sobrecargas y cortocircuitos.",
+            "sub": "Carga completa en menos de 3 horas. Diseño curvo para un acople siempre fácil. Y protección contra sobrecargas y cortocircuitos."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "PlayStation",
+                "Setup",
+                "Gamers"
+            ],
+            "voz": "Cómprala para mantener tu control seguro, evitar cables y seguir navegando en tu consola mientras carga.",
+            "sub": "Cómprala para mantener tu control seguro, evitar cables y seguir navegando en tu consola mientras carga."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba mil noventa y nueve pesos. Hoy está en cuatrocientos ochenta pesos. Te ahorras seiscientos diecinueve.",
+            "sub": "Antes $1,099. Hoy $480. Te ahorras $619."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
