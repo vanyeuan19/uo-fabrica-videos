@@ -1,0 +1,78 @@
+{
+    "id": 24092,
+    "marca": "",
+    "modelo": "Just Dance Decades of Hits",
+    "antes": 899,
+    "precio": 397.83,
+    "color": "#3fb6ff",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/51FKyZf9+KL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41d3SCZG7FL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51fd24p9iZL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Listo para bailar en familia?",
+            "voz": "Quieres bailar con tus amigos desde los años setenta hasta los años dos mil veinte?",
+            "sub": "¿Quieres bailar con tus amigos desde los años 70 hasta los años 2020?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Just Dance Decades of Hits",
+            "detalle": "Para Nintendo Switch",
+            "voz": "Este videojuego de baile para Nintendo Switch es ideal para familias y grupos de amigos que buscan diversión.",
+            "sub": "Este videojuego de baile para Nintendo Switch es ideal para familias y grupos de amigos que buscan diversión."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Éxitos icónicos",
+                    "Música desde los años 70 hasta 2020"
+                ],
+                [
+                    "",
+                    "Diversión en grupo",
+                    "Modo multijugador local accesible"
+                ],
+                [
+                    "",
+                    "Identidad visual",
+                    "Cada década con su propio estilo"
+                ]
+            ],
+            "voz": "Disfruta canciones icónicas desde los años setenta hasta dos mil veinte. Comparte diversión en grupo con multijugador local accesible. Vive la identidad visual de cada década.",
+            "sub": "Disfruta canciones icónicas desde los años 70 hasta 2020. Comparte diversión en grupo con multijugador local accesible. Vive la identidad visual de cada década."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Sala",
+                "Fiestas",
+                "Familia"
+            ],
+            "voz": "Cómpralo ya en Ultra Ofertas punto eme equ para poner a bailar a todos en casa con gran entretenimiento.",
+            "sub": "Cómpralo ya en UltraOfertas.mx para poner a bailar a todos en casa con gran entretenimiento."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba ochocientos noventa y nueve pesos. Hoy está en trescientos noventa y ocho pesos. Te ahorras quinientos uno.",
+            "sub": "Antes $899. Hoy $398. Te ahorras $501."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
