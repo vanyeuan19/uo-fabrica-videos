@@ -1,0 +1,78 @@
+{
+    "id": 23896,
+    "marca": "KASHBILL",
+    "modelo": "Caja Fuerte Digital Wi-Fi",
+    "antes": 4999,
+    "precio": 1999,
+    "color": "#3fb6ff",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/31KJm2zOoTL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41C0AVWlDrL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51omI6foOXL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Proteges bien tus objetos de valor?",
+            "voz": "¿Proteges tus documentos y objetos de valor con tecnología inteligente en casa?",
+            "sub": "¿Proteges tus documentos y objetos de valor con tecnología inteligente en casa?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Caja Fuerte Digital Wi-Fi",
+            "detalle": "Acero, alarma y 31x20x20 cm",
+            "voz": "Es una caja fuerte digital de acero con conectividad Wi-Fi, ideal para el hogar u oficina.",
+            "sub": "Es una caja fuerte digital de acero con conectividad Wi-Fi, ideal para el hogar u oficina."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Conectividad Wi-Fi",
+                    "Controla y monitorea desde tu smartphone"
+                ],
+                [
+                    "",
+                    "Cerradura digital",
+                    "Código numérico único y llave de emergencia"
+                ],
+                [
+                    "",
+                    "Alarma incorporada",
+                    "Alerta sonora ante movimientos sospechosos"
+                ]
+            ],
+            "voz": "Monitorea desde tu celular con su conectividad Wi-Fi. Accede con un código numérico y llave de emergencia. Cuenta con alarma sonora ante movimientos sospechosos.",
+            "sub": "Monitorea desde tu celular con su conectividad Wi-Fi. Accede con un código numérico y llave de emergencia. Cuenta con alarma sonora ante movimientos sospechosos."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Hogar",
+                "Oficina",
+                "Documentos"
+            ],
+            "voz": "Conviene comprarla porque protege tus objetos de valor con resistencia de acero y vigilancia remota desde tu celular.",
+            "sub": "Conviene comprarla porque protege tus objetos de valor con resistencia de acero y vigilancia remota desde tu celular."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba cuatro mil novecientos noventa y nueve pesos. Hoy está en mil novecientos noventa y nueve pesos. Te ahorras tres mil.",
+            "sub": "Antes $4,999. Hoy $1,999. Te ahorras $3,000."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
