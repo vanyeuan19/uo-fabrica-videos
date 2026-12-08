@@ -1,0 +1,78 @@
+{
+    "id": 24087,
+    "marca": "LG",
+    "modelo": "Smart TV 75 Nano 4K",
+    "antes": 15499,
+    "precio": 10999,
+    "color": "#ff3d7f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/51jYSa9KcML._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41V8VirHZiL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51dduK3-eFL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Pantalla gigante para tu sala?",
+            "voz": "¿Buscas una pantalla gigante para tu sala?",
+            "sub": "¿Buscas una pantalla gigante para tu sala?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Smart TV 75 Nano 4K",
+            "detalle": "Pantalla de 75 pulgadas con webOS",
+            "voz": "Es una Smart TV LG de setenta y cinco pulgadas con Nano cuatro K, ideal para familias y gamers que quieren cine en casa.",
+            "sub": "Es una Smart TV LG de 75\" con Nano 4K, ideal para familias y gamers que quieren cine en casa."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Pantalla",
+                    "75 pulgadas Nano 4K"
+                ],
+                [
+                    "",
+                    "Sistema",
+                    "Smart TV webOS"
+                ],
+                [
+                    "",
+                    "Uso",
+                    "Ideal para salas amplias"
+                ]
+            ],
+            "voz": "Disfruta pantalla de setenta y cinco pulgadas con Nano cuatro K. Cuenta con Smart TV webOS integrada. Es ideal para salas amplias.",
+            "sub": "Disfruta pantalla de 75\" con Nano 4K. Cuenta con Smart TV webOS integrada. Es ideal para salas amplias."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Sala",
+                "Cine",
+                "Videojuegos"
+            ],
+            "voz": "Conviene comprarla en UltraOfertas punto eme equis para renovar tu sala con gran inmersión y entretenimiento en streaming.",
+            "sub": "Conviene comprarla en UltraOfertas.mx para renovar tu sala con gran inmersión y entretenimiento en streaming."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba quince mil cuatrocientos noventa y nueve pesos. Hoy está en diez mil novecientos noventa y nueve pesos. Te ahorras cuatro mil quinientos.",
+            "sub": "Antes $15,499. Hoy $10,999. Te ahorras $4,500."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "tts": "edge",
+    "voz_edge": "es-MX-JorgeNeural"
+}
