@@ -1,0 +1,78 @@
+{
+    "id": 23986,
+    "marca": "Amazon México",
+    "modelo": "Destornilladores Magnéticos",
+    "antes": 572.59,
+    "precio": 127.03,
+    "color": "#22e584",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41wKfP6AUcL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/410W04L6E2L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41eS7QOGzoL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Necesitas reparar tus dispositivos?",
+            "voz": "¿Buscas reparar tus dispositivos electrónicos de forma fácil y rápida?",
+            "sub": "¿Buscas reparar tus dispositivos electrónicos de forma fácil y rápida?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Destornilladores Magnéticos",
+            "detalle": "Juego de precisión 24 en 1",
+            "voz": "Conoce este juego de destornilladores magnéticos veinticuatro en uno, ideal para reparaciones en casa u oficina.",
+            "sub": "Conoce este juego de destornilladores magnéticos 24 en 1, ideal para reparaciones en casa u oficina."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Diseño ergonómico",
+                    "Mango cómodo para fácil operación y agarre."
+                ],
+                [
+                    "",
+                    "Puntas de metal",
+                    "Material resistente y antioxidante para mayor durabilidad."
+                ],
+                [
+                    "",
+                    "Caja compacta",
+                    "Estuche resistente fácil de almacenar y transportar."
+                ]
+            ],
+            "voz": "Cuenta con diseño ergonómico para un agarre cómodo. Sus puntas son de metal resistente y antioxidante. Incluye caja compacta y portátil.",
+            "sub": "Cuenta con diseño ergonómico para un agarre cómodo. Sus puntas son de metal resistente y antioxidante. Incluye caja compacta y portátil."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Teléfonos",
+                "Lentes",
+                "Relojes"
+            ],
+            "voz": "Es ideal si realizas mantenimiento frecuente en dispositivos pequeños como teléfonos, relojes y laptops. ¡Pídelo ya en UltraOfertas!",
+            "sub": "Es ideal si realizas mantenimiento frecuente en dispositivos pequeños como teléfonos, relojes y laptops. ¡Pídelo ya en UltraOfertas!"
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba quinientos setenta y tres pesos. Hoy está en ciento veintisiete pesos. Te ahorras cuatrocientos cuarenta y seis.",
+            "sub": "Antes $573. Hoy $127. Te ahorras $446."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
