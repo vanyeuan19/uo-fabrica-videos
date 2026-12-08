@@ -1,0 +1,78 @@
+{
+    "id": 24072,
+    "marca": "Ninja",
+    "modelo": "Ninja Detect Power Pro",
+    "antes": 5399,
+    "precio": 3104,
+    "color": "#3fb6ff",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41AxPEPZViL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51uaYdfvMDL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51jny6gEyhL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas potencia total en casa?",
+            "voz": "Conoce esta licuadora Ninja de mil ochocientos watts para tu cocina.",
+            "sub": "Conoce esta licuadora Ninja de 1800W para tu cocina."
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Ninja Detect Power Pro",
+            "detalle": "Licuadora inteligente BlendSense",
+            "voz": "Una potente licuadora con tecnología BlendSense y gran capacidad para preparar tus recetas favoritas todos los días.",
+            "sub": "Una potente licuadora con tecnología BlendSense y gran capacidad para preparar tus recetas favoritas todos los días."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Motor de 1800W",
+                    "Potencia para triturar hielo con facilidad"
+                ],
+                [
+                    "",
+                    "Tecnología BlendSense",
+                    "Ajusta velocidad y tiempo de forma automática"
+                ],
+                [
+                    "",
+                    "Jarra de 2.1 L",
+                    "Capacidad ideal para toda la familia"
+                ]
+            ],
+            "voz": "Tiene un motor de mil ochocientos watts para triturar hielo. Cuenta con tecnología BlendSense que ajusta la velocidad. Incluye una jarra de dos punto un litros.",
+            "sub": "Tiene un motor de 1800W para triturar hielo. Cuenta con tecnología BlendSense que ajusta la velocidad. Incluye una jarra de 2.1L."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Smoothies",
+                "Salsas",
+                "Bebidas"
+            ],
+            "voz": "Es ideal para preparar smoothies y salsas, procesar ingredientes duros y facilitar tus tareas al cocinar.",
+            "sub": "Es ideal para preparar smoothies y salsas, procesar ingredientes duros y facilitar tus tareas al cocinar."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba cinco mil trescientos noventa y nueve pesos. Hoy está en tres mil ciento cuatro pesos. Te ahorras dos mil doscientos noventa y cinco.",
+            "sub": "Antes $5,399. Hoy $3,104. Te ahorras $2,295."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
