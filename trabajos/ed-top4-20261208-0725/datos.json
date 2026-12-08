@@ -1,0 +1,77 @@
+{
+    "plantilla": "top4",
+    "color": "#ffe600",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precios al momento de publicar; pueden cambiar.",
+    "tts": "gemini",
+    "voz_edge": "es-MX-JorgeNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "titulo": "TOP 4",
+            "detalle": "Relojes · Navidad",
+            "voz": "Las 4 mejores ofertas en relojes de esta Navidad. Quédate hasta la número uno.",
+            "sub": "Las 4 mejores ofertas en relojes de esta Navidad. Quédate hasta la número 1",
+            "kicker": "NAVIDAD"
+        },
+        {
+            "tipo": "item",
+            "n": 4,
+            "img": "img_0.jpg",
+            "nombre": "Skechers Sr5072 Reloj para Hombre Azul",
+            "antes": 999,
+            "precio": 564.49,
+            "pct": 43,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-QJEF",
+            "voz": "Número 4: Skechers Reloj para Hombre Azul, de 999 a 564 pesos.",
+            "sub": "Número 4: Skechers Sr5072 Reloj para Hombre Azul, de $999 a $564"
+        },
+        {
+            "tipo": "item",
+            "n": 3,
+            "img": "img_1.jpg",
+            "nombre": "Skechers SR6023 Reloj Análogo Mujer Silicon",
+            "antes": 699,
+            "precio": 354.64,
+            "pct": 49,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-QJKJ",
+            "voz": "Número 3: Skechers Reloj Análogo Mujer Silicon, de 699 a 355 pesos.",
+            "sub": "Número 3: Skechers SR6023 Reloj Análogo Mujer Silicon, de $699 a $355"
+        },
+        {
+            "tipo": "item",
+            "n": 2,
+            "img": "img_2.jpg",
+            "nombre": "Skechers SR6053 Reloj Análogo Mujer Silicon",
+            "antes": 999,
+            "precio": 480.24,
+            "pct": 52,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-QFYZ",
+            "voz": "Número 2: Skechers Reloj Análogo Mujer Silicon, de 999 a 480 pesos.",
+            "sub": "Número 2: Skechers SR6053 Reloj Análogo Mujer Silicon, de $999 a $480"
+        },
+        {
+            "tipo": "item",
+            "n": 1,
+            "img": "img_3.jpg",
+            "nombre": "Diesel Mega Chief DZ4338 Reloj Cronógrafo",
+            "antes": 6299,
+            "precio": 2900.04,
+            "pct": 54,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-QDQE",
+            "voz": "Número 1: Diesel Mega Chief Reloj Cronógrafo, de 6,299 a 2,900 pesos.",
+            "sub": "Número 1: Diesel Mega Chief DZ4338 Reloj Cronógrafo, de $6,299 a $2,900"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Cuál te llevas? 1, 2, 3 o 4",
+            "voz": "Los enlaces están en ultraofertas punto eme equis. ¿Cuál te llevas? Comenta su número.",
+            "sub": "Los enlaces están en ultraofertas.mx. ¿Cuál te llevas? Comenta su número"
+        }
+    ],
+    "voz": "Fenrir",
+    "audio_unico": "voz_completa.wav"
+}
