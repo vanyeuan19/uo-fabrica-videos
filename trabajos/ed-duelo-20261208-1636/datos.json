@@ -1,0 +1,56 @@
+{
+    "plantilla": "duelo",
+    "color": "#3fb6ff",
+    "pie": "#Publicidad · Precios al momento de publicar; pueden cambiar.",
+    "tts": "gemini",
+    "voz_edge": "es-MX-DaliaNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "titulo": "DUELO",
+            "detalle": "Hogar: ¿cuál es mejor?",
+            "voz": "Duelo de el hogar. ¿Cuál te llevas?",
+            "sub": "Duelo de el hogar. ¿Cuál te llevas?"
+        },
+        {
+            "tipo": "item",
+            "lado": 1,
+            "img": "img_0.jpg",
+            "nombre": "Vkfgty 15 M 24 Led Bluetooth",
+            "antes": 994.5,
+            "precio": 298.35,
+            "pct": 70,
+            "tienda": "Mercado Libre",
+            "codigo": "ULTRA-QSEF",
+            "voz": "Opción 1: Vkfgty 15 M 24 Led Bluetooth, a 298 pesos, con 70 por ciento de descuento.",
+            "sub": "Opción 1: Vkfgty 15 M 24 Led Bluetooth, a $298 (-70%)"
+        },
+        {
+            "tipo": "item",
+            "lado": 2,
+            "img": "img_1.jpg",
+            "nombre": "Almohada Spring Air Ortopédica Semi Firme",
+            "antes": 799,
+            "precio": 239,
+            "pct": 70,
+            "tienda": "Mercado Libre",
+            "codigo": "ULTRA-QS2V",
+            "voz": "Opción 2: Almohada Spring Air Ortopédica Semi Firme, a 239 pesos, con 70 por ciento de descuento.",
+            "sub": "Opción 2: Almohada Spring Air Ortopédica Semi Firme, a $239 (-70%)"
+        },
+        {
+            "tipo": "voto",
+            "titulo": "¿1 o 2?",
+            "voz": "Vota en comentarios: uno o dos.",
+            "sub": "Vota en comentarios: 1 o 2"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "Comenta 1 o 2",
+            "voz": "Los enlaces están en ultraofertas punto eme equis.",
+            "sub": "Los enlaces están en ultraofertas.mx"
+        }
+    ],
+    "voz": "Kore",
+    "audio_unico": "voz_completa.wav"
+}
