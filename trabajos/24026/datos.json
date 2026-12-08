@@ -1,0 +1,78 @@
+{
+    "id": 24026,
+    "marca": "Samsung",
+    "modelo": "Galaxy Tab S11 AI 128GB",
+    "antes": 19999,
+    "precio": 12759,
+    "color": "#22e584",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/31obZ281tWL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/2179XOhauAL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41GnZXwmWkL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas tablet con inteligencia artificial?",
+            "voz": "¿Quieres una tablet con inteligencia artificial para este año?",
+            "sub": "¿Quieres una tablet con inteligencia artificial para este año?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Galaxy Tab S11 AI 128GB",
+            "detalle": "Diseño delgado y ligero",
+            "voz": "Conoce la Samsung Galaxy Tab S11 Wi-Fi en color gris, ideal para trabajo y entretenimiento.",
+            "sub": "Conoce la Samsung Galaxy Tab S11 Wi-Fi en color gris, ideal para trabajo y entretenimiento."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Diseño delgado y ligero",
+                    "Hecha a la medida para llevarla a todos lados."
+                ],
+                [
+                    "",
+                    "Herramientas con IA",
+                    "Convierte bocetos en dibujos con AI-Sketch."
+                ],
+                [
+                    "",
+                    "Productividad sin límites",
+                    "Trabaja como en una computadora con Samsung DeX."
+                ]
+            ],
+            "voz": "Tiene diseño delgado y ligero. Da vida a tus ideas al instante con AI-Sketch y disfruta productividad sin límites con Samsung DeX.",
+            "sub": "Tiene diseño delgado y ligero. Da vida a tus ideas al instante con AI-Sketch y disfruta productividad sin límites con Samsung DeX."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Estudio",
+                "Trabajo",
+                "Creatividad"
+            ],
+            "voz": "Cómprala en UltraOfertas punto mx para mejorar tus apuntes y llevar tu productividad a otro nivel.",
+            "sub": "Cómprala en UltraOfertas.mx para mejorar tus apuntes y llevar tu productividad a otro nivel."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba diecinueve mil novecientos noventa y nueve pesos. Hoy está en doce mil setecientos cincuenta y nueve pesos. Te ahorras siete mil doscientos cuarenta.",
+            "sub": "Antes $19,999. Hoy $12,759. Te ahorras $7,240."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
