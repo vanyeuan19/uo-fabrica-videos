@@ -1,0 +1,78 @@
+{
+    "id": 23940,
+    "marca": "UltraOfertas.mx",
+    "modelo": "Tenis Magalee Mujer",
+    "antes": 2500.23,
+    "precio": 750.09,
+    "color": "#3fb6ff",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41A8G4QNLpL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41296HQH4pL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/414Zu9tLauL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas tenis Calvin Klein?",
+            "voz": "¿Buscas tenis Calvin Klein originales para el diario?",
+            "sub": "¿Buscas tenis Calvin Klein originales para el diario?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Tenis Magalee Mujer",
+            "detalle": "Calzado Calvin Klein casual negro talla siete US",
+            "voz": "Son unos tenis Calvin Klein Magalee para mujer en color negro, ideales para complementar tus looks casuales con estilo y comodidad.",
+            "sub": "Son unos tenis Calvin Klein Magalee para mujer en color negro, ideales para complementar tus looks casuales con estilo y comodidad."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Plantilla acolchada",
+                    "Soporte y comodidad durante todo el día."
+                ],
+                [
+                    "",
+                    "Suela flexible",
+                    "Ofrece estabilidad en diferentes superficies."
+                ],
+                [
+                    "",
+                    "Diseño versátil",
+                    "Complementa looks casuales y semi-formales."
+                ]
+            ],
+            "voz": "Cuentan con plantilla acolchada para soporte diario, suela flexible con tracción y un diseño versátil para tus atuendos urbanos.",
+            "sub": "Cuentan con plantilla acolchada para soporte diario, suela flexible con tracción y un diseño versátil para tus atuendos urbanos."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Urbano",
+                "Casual",
+                "Diario"
+            ],
+            "voz": "Cómpralos hoy en UltraOfertas punto mx para renovar tu estilo diario con la calidad de Calvin Klein.",
+            "sub": "Cómpralos hoy en UltraOfertas.mx para renovar tu estilo diario con la calidad de Calvin Klein."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba dos mil quinientos pesos. Hoy está en setecientos cincuenta pesos. Te ahorras mil setecientos cincuenta.",
+            "sub": "Antes $2,500. Hoy $750. Te ahorras $1,750."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "tts": "edge",
+    "voz_edge": "es-MX-DaliaNeural"
+}
