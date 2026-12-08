@@ -1,0 +1,78 @@
+{
+    "id": 23991,
+    "marca": "Diesel",
+    "modelo": "Mega Chief DZ4338",
+    "antes": 6299,
+    "precio": 2900.04,
+    "color": "#ff3d7f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41zharUqZ7L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31XnEPYcSyL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31DJvTy0ZRL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas un reloj imponente y moderno?",
+            "voz": "Conoce este reloj grande de diseño moderno en color negro para hombre.",
+            "sub": "Conoce este reloj grande de diseño moderno en color negro para hombre."
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Mega Chief DZ4338",
+            "detalle": "Reloj cronógrafo negro",
+            "voz": "Tiene caja de cincuenta y nueve milímetros de acero en tono negro con detalles dorados y cronógrafo.",
+            "sub": "Tiene caja de 59 mm de acero en tono negro con detalles dorados y cronógrafo."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Caja robusta",
+                    "De 59 mm con acero inoxidable"
+                ],
+                [
+                    "",
+                    "Resistencia al agua",
+                    "Hasta 100 m apta para natación"
+                ],
+                [
+                    "",
+                    "Estilo destacado",
+                    "Diseño moderno en color negro y oro"
+                ]
+            ],
+            "voz": "Caja robusta de cincuenta y nueve milímetros. Resistencia al agua de hasta cien metros. Estilo destacado en negro y oro.",
+            "sub": "Caja robusta de 59 mm. Resistencia al agua de hasta 100 m. Estilo destacado en negro y oro."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Estilo",
+                "Natación",
+                "Diario"
+            ],
+            "voz": "Cómpralo en UltraOfertas punto eme equis para destacar tu estilo con este accesorio auténtico y resistente.",
+            "sub": "Cómpralo en UltraOfertas.mx para destacar tu estilo con este accesorio auténtico y resistente."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba seis mil doscientos noventa y nueve pesos. Hoy está en dos mil novecientos pesos. Te ahorras tres mil trescientos noventa y nueve.",
+            "sub": "Antes $6,299. Hoy $2,900. Te ahorras $3,399."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
