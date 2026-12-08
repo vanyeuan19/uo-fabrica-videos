@@ -1,0 +1,56 @@
+{
+    "plantilla": "duelo",
+    "color": "#3fb6ff",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precios al momento de publicar; pueden cambiar.",
+    "tts": "gemini",
+    "voz_edge": "es-MX-DaliaNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "titulo": "DUELO",
+            "detalle": "Fragancias: ¿cuál es mejor?",
+            "voz": "Duelo de fragancias. ¿Cuál te llevas?",
+            "sub": "Duelo de fragancias. ¿Cuál te llevas?"
+        },
+        {
+            "tipo": "item",
+            "lado": 1,
+            "img": "img_0.jpg",
+            "nombre": "Dolce &amp; Gabbana Perfume para Hombre",
+            "antes": 1805,
+            "precio": 780.29,
+            "pct": 57,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-QA2V",
+            "voz": "Opción 1: Dolce & Gabbana Perfume para Hombre, a 780 pesos, con 57 por ciento de descuento.",
+            "sub": "Opción 1: Dolce &amp; Gabbana Perfume para Hombre, a $780 (-57%)"
+        },
+        {
+            "tipo": "item",
+            "lado": 2,
+            "img": "img_1.jpg",
+            "nombre": "Tommy Girl Forever by Tommy Hilfiger",
+            "antes": 1545.49,
+            "precio": 638.76,
+            "pct": 59,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-QAEF",
+            "voz": "Opción 2: Tommy Girl Forever by Tommy Hilfiger, a 639 pesos, con 59 por ciento de descuento.",
+            "sub": "Opción 2: Tommy Girl Forever by Tommy Hilfiger, a $639 (-59%)"
+        },
+        {
+            "tipo": "voto",
+            "titulo": "¿1 o 2?",
+            "voz": "Vota en comentarios: uno o dos.",
+            "sub": "Vota en comentarios: 1 o 2"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "Comenta 1 o 2",
+            "voz": "Los enlaces están en ultraofertas punto eme equis.",
+            "sub": "Los enlaces están en ultraofertas.mx"
+        }
+    ],
+    "voz": "Kore",
+    "audio_unico": "voz_completa.wav"
+}
