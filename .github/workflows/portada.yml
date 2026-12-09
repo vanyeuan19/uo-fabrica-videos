@@ -7,7 +7,7 @@ on:
         description: "id del trabajo (carpeta portadas/trabajos/<id>)"
         required: true
 concurrency:
-  group: portada
+  group: portada-${{ inputs.trabajo }}
   cancel-in-progress: false
 permissions:
   contents: write
