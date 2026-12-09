@@ -1,0 +1,28 @@
+{
+    "estilo": "G",
+    "col": "#9a4a17",
+    "w": [
+        "LUCES",
+        "NAVIDEÑAS"
+    ],
+    "wf": "LUCES NAVIDEÑAS",
+    "sec": "Hogar y cocina",
+    "g": "Luces navideñas y recibo de la CFE",
+    "tit": [
+        {
+            "e": "RECIBO CFE",
+            "t": "¿Cuánto subirá tu recibo de luz?"
+        },
+        {
+            "e": "COMPARATIVA LED",
+            "t": "LED contra incandescentes en números reales"
+        },
+        {
+            "e": "AHORRO NAVIDEÑO",
+            "t": "Cómo gastar menos luz estas fiestas"
+        }
+    ],
+    "imgs": [
+        "p1.jpg"
+    ]
+}
