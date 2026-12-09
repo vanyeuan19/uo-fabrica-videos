@@ -1,0 +1,31 @@
+{
+    "estilo": "F",
+    "col": "#c0392b",
+    "w": [
+        "CUIDA",
+        "TUS",
+        "FINANZAS"
+    ],
+    "wf": "CUIDA TUS FINANZAS",
+    "sec": "Noticias de ahorro",
+    "g": "Ahorrar se ve más difícil",
+    "tit": [
+        {
+            "e": "Las cifras",
+            "t": "Cae la confianza del consumidor"
+        },
+        {
+            "e": "Fin de año",
+            "t": "Cómo cuidar tu dinero hoy"
+        },
+        {
+            "e": "Compras grandes",
+            "t": "Decide si conviene comprar ahora"
+        }
+    ],
+    "imgs": [
+        "p1.jpg",
+        "p2.jpg",
+        "p3.jpg"
+    ]
+}
