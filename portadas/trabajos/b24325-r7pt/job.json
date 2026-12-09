@@ -1,0 +1,28 @@
+{
+    "estilo": "F",
+    "col": "#9a4a17",
+    "w": [
+        "LUCES",
+        "NAVI",
+        "DEÑAS"
+    ],
+    "wf": "LUCESNAVIDEÑAS",
+    "sec": "Estudio de calidad",
+    "g": "CUIDA TU AGUINALDO",
+    "tit": [
+        {
+            "e": "RECIBO CFE",
+            "t": "Cuánto sube tu luz navideña"
+        },
+        {
+            "e": "COMPARATIVA",
+            "t": "Ahorra energía con series LED"
+        },
+        {
+            "e": "SEGURIDAD",
+            "t": "Consejos para evitar accidentes eléctricos"
+        }
+    ],
+    "imgs": [],
+    "foto": "foto.jpg"
+}
