@@ -1,0 +1,78 @@
+{
+    "modelo": "Leche en polvo según la Profeco",
+    "color": "#FFD400",
+    "tts": "edge",
+    "voz_edge": "es-MX-JorgeNeural",
+    "pie": "Fuente: Profeco, Revista del Consumidor de diciembre 2026. Resumen de UltraOfertas.",
+    "segs": [
+        {
+            "tipo": "intro",
+            "kicker": "LO QUE DICE LA PROFECO",
+            "titulo": "¿Tu leche en polvo es leche?",
+            "detalle": "25 productos · 2,153 pruebas de laboratorio",
+            "voz": "¿La leche en polvo que compras de verdad es leche? La Profeco revisó veinticinco productos con más de dos mil pruebas de laboratorio. Te digo cuáles salieron bien y cuáles no.",
+            "sub": "¿La leche en polvo que compras de verdad es leche? La Profeco revisó 25 productos. Te digo cuáles salieron bien y cuáles no."
+        },
+        {
+            "tipo": "numero",
+            "kicker": "REVISTA DEL CONSUMIDOR · DICIEMBRE",
+            "numero": "25",
+            "detalle": "leches y lácteos en polvo · 2,153 pruebas",
+            "voz": "En su Revista del Consumidor de diciembre, la Profeco analizó veinticinco leches y lácteos en polvo, con dos mil ciento cincuenta y tres pruebas.",
+            "sub": "La Profeco analizó 25 leches y lácteos en polvo, con 2,153 pruebas de laboratorio."
+        },
+        {
+            "tipo": "lista",
+            "kicker": "LAS QUE SALIERON MEJOR",
+            "icono": "✓",
+            "items": [
+                "Alpura Clásica",
+                "Valley Foods entera",
+                "Alpura Kids",
+                "Alpura deslactosada: 8 g de proteína por vaso"
+            ],
+            "voz": "Las que salieron mejor: Alpura Clásica, Valley Foods entera y Alpura Kids, sin fallas señaladas. Y la que más proteína dio fue la deslactosada de Alpura: ocho gramos por vaso.",
+            "sub": "Sin fallas: Alpura Clásica, Valley Foods y Alpura Kids. La que más proteína dio: Alpura deslactosada, 8 g por vaso."
+        },
+        {
+            "tipo": "lista",
+            "kicker": "CON OBSERVACIONES",
+            "icono": "⚠️",
+            "items": [
+                "Nido Familia: proteína por debajo de la norma",
+                "Svelty: 348.8 g de 360 g declarados",
+                "Numalac y Dulce Día: no llegaron a la proteína mínima"
+            ],
+            "voz": "Con observaciones: Nido Familia quedó por debajo de la proteína que pide la norma. Svelty trae menos producto del que dice el empaque. Y Numalac y Dulce Día no llegaron a la proteína mínima.",
+            "sub": "Nido Familia, por debajo de la norma en proteína. Svelty, menos producto del declarado. Numalac y Dulce Día, sin la proteína mínima."
+        },
+        {
+            "tipo": "sabias",
+            "numero": "$17.19",
+            "dato": "Valley Foods por cada 100 g (Alpura Clásica: $21.38). Precios de octubre.",
+            "voz": "¿Y el precio? En el levantamiento de octubre, Valley Foods quedó en diecisiete pesos con diecinueve por cada cien gramos, y Alpura Clásica en veintiuno con treinta y ocho.",
+            "sub": "Precio por 100 g en octubre: Valley Foods $17.19 y Alpura Clásica $21.38."
+        },
+        {
+            "tipo": "lista",
+            "kicker": "ANTES DE COMPRAR",
+            "icono": "🔎",
+            "items": [
+                "Lee la denominación en la etiqueta",
+                "Leche, lácteo combinado y bebida en polvo no son lo mismo",
+                "Los combinados y las bebidas aportan menos proteína"
+            ],
+            "voz": "Antes de comprar, lee la denominación: leche, producto lácteo combinado o bebida en polvo no son lo mismo, y los dos últimos aportan menos proteína.",
+            "sub": "Lee la denominación: leche, lácteo combinado o bebida en polvo no son lo mismo."
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Cuál compras tú?",
+            "voz": "¿Cuál es la que compras tú? Lee el estudio completo en el blog de UltraOfertas.",
+            "sub": "¿Cuál compras tú? Lee el estudio completo en el blog de UltraOfertas."
+        }
+    ],
+    "img0": "img_0.jpg",
+    "plantilla": "largo",
+    "id": 24772
+}
