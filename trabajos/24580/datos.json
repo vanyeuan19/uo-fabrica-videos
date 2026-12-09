@@ -1,0 +1,78 @@
+{
+    "id": 24580,
+    "marca": "ASUS",
+    "modelo": "Vivobook 14",
+    "antes": 18999,
+    "precio": 10687.76,
+    "color": "#3fb6ff",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/414kXeMYR1L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41j4-SCkfjL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41V+7IiEeyL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas laptop rápida y ligera?",
+            "voz": "¿Buscas una laptop rápida y ligera para tus clases u oficina?",
+            "sub": "¿Buscas una laptop rápida y ligera para tus clases u oficina?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Vivobook 14",
+            "detalle": "Procesador Intel Core 5 con IA",
+            "voz": "Conoce la asus vivobook catorce con procesador intel core cinco y un peso de solo uno punto cuarenta kilogramos ideal para estudiantes y profesionales",
+            "sub": "Conoce la ASUS Vivobook 14 con procesador Intel Core 5 y un peso de solo 1.40 kg, ideal para estudiantes y profesionales"
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "P",
+                    "r"
+                ],
+                [
+                    "",
+                    "C",
+                    "o"
+                ],
+                [
+                    "",
+                    "A",
+                    "l"
+                ]
+            ],
+            "voz": "Disfruta su procesador intel core cinco con inteligencia artificial integrada y un almacenamiento de quinientos doce gigabytes en estado sólido",
+            "sub": "Disfruta su procesador Intel Core 5 con inteligencia artificial integrada y un almacenamiento de 512 GB en estado sólido"
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Estudio",
+                "Oficina",
+                "Trabajo"
+            ],
+            "voz": "Cómprala hoy en ultraofertas punto mx para asegurar un equipo portátil y resistente con mouse incluido",
+            "sub": "Cómprala hoy en UltraOfertas.mx para asegurar un equipo portátil y resistente con mouse incluido"
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba dieciocho mil novecientos noventa y nueve pesos. Hoy está en diez mil seiscientos ochenta y ocho pesos. Te ahorras ocho mil trescientos once.",
+            "sub": "Antes $18,999. Hoy $10,688. Te ahorras $8,311."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
