@@ -1,0 +1,90 @@
+{
+    "plantilla": "top4",
+    "color": "#ffe600",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precios al momento de publicar; pueden cambiar.",
+    "tts": "gemini",
+    "voz_edge": "es-MX-DaliaNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "titulo": "TOP 5",
+            "detalle": "Fragancias · Navidad",
+            "voz": "Las 5 mejores ofertas en fragancias de esta Navidad. Quédate hasta la número uno.",
+            "sub": "Las 5 mejores ofertas en fragancias de esta Navidad. Quédate hasta la número 1",
+            "kicker": "NAVIDAD"
+        },
+        {
+            "tipo": "item",
+            "n": 5,
+            "img": "img_0.jpg",
+            "nombre": "Donna Karan Delicious Fresh Blossom EDP",
+            "antes": 895,
+            "precio": 548.9,
+            "pct": 39,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-QEN0",
+            "voz": "Número 5: Donna Karan Delicious Fresh Blossom EDP, de 895 a 549 pesos.",
+            "sub": "Número 5: Donna Karan Delicious Fresh Blossom EDP, de $895 a $549"
+        },
+        {
+            "tipo": "item",
+            "n": 4,
+            "img": "img_1.jpg",
+            "nombre": "Invictus EDT 100ml Paco Rabanne Agua",
+            "antes": 2295.06,
+            "precio": 1289,
+            "pct": 44,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-R1H4",
+            "voz": "Número 4: Invictus EDT 100ml Paco Rabanne Agua, de 2,295 a 1,289 pesos.",
+            "sub": "Número 4: Invictus EDT 100ml Paco Rabanne Agua, de $2,295 a $1,289"
+        },
+        {
+            "tipo": "item",
+            "n": 3,
+            "img": "img_2.jpg",
+            "nombre": "Lattafa Adeeb EDP Spray 2.72 oz",
+            "antes": 424.46,
+            "precio": 215.12,
+            "pct": 49,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-QKFP",
+            "voz": "Número 3: Lattafa Adeeb EDP Spray 2.72 oz, de 424 a 215 pesos.",
+            "sub": "Número 3: Lattafa Adeeb EDP Spray 2.72 oz, de $424 a $215"
+        },
+        {
+            "tipo": "item",
+            "n": 2,
+            "img": "img_3.jpg",
+            "nombre": "Maison Alhambra Jean Lowe Vibe Edp",
+            "antes": 1099,
+            "precio": 509.43,
+            "pct": 54,
+            "tienda": "Mercado Libre",
+            "codigo": "ULTRA-R0XR",
+            "voz": "Número 2: Maison Alhambra Jean Lowe Vibe Edp, de 1,099 a 509 pesos.",
+            "sub": "Número 2: Maison Alhambra Jean Lowe Vibe Edp, de $1,099 a $509"
+        },
+        {
+            "tipo": "item",
+            "n": 1,
+            "img": "img_4.jpg",
+            "nombre": "Downy Fresh Perlas de Perfume 515g",
+            "antes": 359,
+            "precio": 179,
+            "pct": 50,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-QSN0",
+            "voz": "Número 1: Downy Fresh Perlas de Perfume 515g, de 359 a 179 pesos.",
+            "sub": "Número 1: Downy Fresh Perlas de Perfume 515g, de $359 a $179"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Cuál te llevas? Del 1 al 5",
+            "voz": "Los enlaces están en ultraofertas punto eme equis. ¿Cuál te llevas? Comenta su número.",
+            "sub": "Los enlaces están en ultraofertas.mx. ¿Cuál te llevas? Comenta su número"
+        }
+    ],
+    "voz": "Kore",
+    "audio_unico": "voz_completa.wav"
+}
