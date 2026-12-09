@@ -1,0 +1,27 @@
+{
+    "estilo": "G",
+    "col": "#c0392b",
+    "w": [
+        "REGA",
+        "LOS"
+    ],
+    "wf": "REGALOS",
+    "sec": "Estudio de calidad",
+    "g": "¿DÓNDE COMPRAR?",
+    "tit": [
+        {
+            "e": "Marketplaces",
+            "t": "Los regalos de Navidad primero"
+        },
+        {
+            "e": "Gasto",
+            "t": "Cuánto piensan gastar los consumidores"
+        },
+        {
+            "e": "Influencia",
+            "t": "Quién influye en la decisión"
+        }
+    ],
+    "imgs": [],
+    "foto": "foto.jpg"
+}
