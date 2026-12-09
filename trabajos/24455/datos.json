@@ -1,0 +1,78 @@
+{
+    "id": 24455,
+    "marca": "Samsung",
+    "modelo": "Samsung Smart TV 65 pulgadas",
+    "antes": 12999,
+    "precio": 8499,
+    "color": "#ff3d7f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41QIUxEVbHL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41vgjroq5dL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/216br7NsKtL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas una pantalla grande?",
+            "voz": "¿Quieres una pantalla gigante para tu sala?",
+            "sub": "¿Quieres una pantalla gigante para tu sala?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Samsung Smart TV 65 pulgadas",
+            "detalle": "Crystal UHD 65 pulgadas en Amazon México",
+            "voz": "Es una Samsung Smart TV de sesenta y cinco pulgadas con procesador Crystal cuatro K, ideal para tu sala principal.",
+            "sub": "Es una Samsung Smart TV de 65 pulgadas con procesador Crystal 4K, ideal para tu sala principal."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Procesador Crystal 4K",
+                    "Escala cualquier contenido a resolución 4K."
+                ],
+                [
+                    "",
+                    "Tecnología PurColor",
+                    "Optimiza la mezcla de colores con alta fidelidad."
+                ],
+                [
+                    "",
+                    "Modo Fútbol",
+                    "Calibra brillo y sonido de estadio."
+                ]
+            ],
+            "voz": "Disfruta calidad cuatro K con su procesador, colores reales gracias a PurColor y modo fútbol integrado.",
+            "sub": "Disfruta calidad 4K con su procesador, colores reales gracias a PurColor y modo fútbol integrado."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Sala",
+                "Deportes",
+                "Videojuegos"
+            ],
+            "voz": "Cómprala en UltraOfertas punto eme equis para renovar tu entretenimiento con gran tamaño.",
+            "sub": "Cómprala en UltraOfertas.mx para renovar tu entretenimiento con gran tamaño."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba doce mil novecientos noventa y nueve pesos. Hoy está en ocho mil cuatrocientos noventa y nueve pesos. Te ahorras cuatro mil quinientos.",
+            "sub": "Antes $12,999. Hoy $8,499. Te ahorras $4,500."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
