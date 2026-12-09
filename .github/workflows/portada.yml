@@ -22,6 +22,12 @@ jobs:
         run: |
           echo "$TRABAJO" | grep -Eq '^[a-z0-9-]{1,40}$' || { echo "trabajo invalido"; exit 1; }
       - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            portadas/render.js
+            portadas/mezcla.py
+            portadas/trabajos/${{ inputs.trabajo }}
+          sparse-checkout-cone-mode: false
       - uses: actions/setup-node@v4
         with:
           node-version: 20
@@ -45,8 +51,8 @@ jobs:
           cd "portadas/trabajos/$TRABAJO"
           for f in p1.* p2.* p3.*; do
             [ -f "$f" ] || continue
-            case "$f" in *-cut.png) continue;; esac
-            rembg i -m isnet-general-use -ppm "$f" "${f%.*}-cut.png" || true
+            case "$f" in *-cut.png|*-ia.png) continue;; esac
+            rembg i -m isnet-general-use -ppm "$f" "${f%.*}-ia.png" && python -I ../../mezcla.py "$f" "${f%.*}-ia.png" "${f%.*}-cut.png" || true
           done
           ls -la
       - name: Armar la portada
