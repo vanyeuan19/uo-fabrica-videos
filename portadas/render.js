@@ -83,7 +83,7 @@ const foto = job.foto && fs.existsSync(path.join(dir, job.foto)) ? dataurl(job.f
       const im = new Image(); im.onload = () => {
         const W = im.naturalWidth, H = im.naturalHeight, c = document.createElement('canvas'); c.width = W; c.height = H;
         const x = c.getContext('2d'); x.drawImage(im, 0, 0); const d = x.getImageData(0, 0, W, H), a = d.data;
-        const claro = (i) => a[i] > 232 && a[i + 1] > 232 && a[i + 2] > 232;
+        const claro = (i) => { const mn = Math.min(a[i], a[i + 1], a[i + 2]), mx = Math.max(a[i], a[i + 1], a[i + 2]); return mn > 218 && mx - mn < 16; };
         const vis = new Uint8Array(W * H), pila = [];
         for (let i = 0; i < W; i++) { pila.push(i, (H - 1) * W + i); } for (let j = 0; j < H; j++) { pila.push(j * W, j * W + W - 1); }
         while (pila.length) { const q = pila.pop(); if (vis[q]) continue; vis[q] = 1; if (!claro(q * 4)) continue; a[q * 4 + 3] = 0; const X = q % W, Y = (q / W) | 0;
