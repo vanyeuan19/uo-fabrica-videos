@@ -1,0 +1,78 @@
+{
+    "id": 24359,
+    "marca": "Star Wars",
+    "modelo": "Figura Electrónica Lola",
+    "antes": 2299,
+    "precio": 455.46,
+    "color": "#ff3d7f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/31ohg02omkL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41fCC44xg7L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41Ni3QL+AVL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Quieres un droide interactivo de Star Wars?",
+            "voz": "¿Buscas un droide interactivo de Star Wars que cobre vida en tu casa?",
+            "sub": "¿Buscas un droide interactivo de Star Wars que cobre vida en tu casa?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Figura Electrónica Lola",
+            "detalle": "L0-LA59 animatrónica interactiva",
+            "voz": "Conoce la figura electrónica animatrónica Lola, ideal para fanáticos y coleccionistas que buscan interacción real.",
+            "sub": "Conoce la figura electrónica animatrónica Lola, ideal para fanáticos y coleccionistas que buscan interacción real."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Responde a ruidos",
+                    "Reacciona con luces y sonidos droides"
+                ],
+                [
+                    "",
+                    "Movimientos reales",
+                    "Abre la boca y mueve los paneles"
+                ],
+                [
+                    "",
+                    "Modos especiales",
+                    "Modo compañero y modo flotador"
+                ]
+            ],
+            "voz": "Responde a ruidos de fondo con luces y sonidos droides. Tiene movimientos inspirados en la serie. Cuenta con modo compañero y flotador.",
+            "sub": "Responde a ruidos de fondo con luces y sonidos droides. Tiene movimientos inspirados en la serie. Cuenta con modo compañero y flotador."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Colección",
+                "Exhibición",
+                "Regalos"
+            ],
+            "voz": "Cómprala hoy en Ultra Ofertas y dale un toque único a tu colección con esta figura interactiva.",
+            "sub": "Cómprala hoy en Ultra Ofertas y dale un toque único a tu colección con esta figura interactiva."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba dos mil doscientos noventa y nueve pesos. Hoy está en cuatrocientos cincuenta y cinco pesos. Te ahorras mil ochocientos cuarenta y cuatro.",
+            "sub": "Antes $2,299. Hoy $455. Te ahorras $1,844."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
