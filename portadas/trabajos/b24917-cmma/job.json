@@ -1,0 +1,30 @@
+{
+    "estilo": "D",
+    "col": "#9a4a17",
+    "w": [
+        "ASPI",
+        "RADOR",
+        "AS"
+    ],
+    "wf": "ASPIRADORAS",
+    "sec": "Hogar y cocina",
+    "g": "Limpieza antes de las visitas",
+    "tit": [
+        {
+            "e": "ORDEN Y LIMPIEZA",
+            "t": "Un orden que funciona"
+        },
+        {
+            "e": "PISOS IMPECABLES",
+            "t": "Pisos sin estar detrás de la escoba"
+        },
+        {
+            "e": "PLAN ORGANIZADO",
+            "t": "Plan de limpieza por días"
+        }
+    ],
+    "imgs": [
+        "p1.jpg",
+        "p2.jpg"
+    ]
+}
