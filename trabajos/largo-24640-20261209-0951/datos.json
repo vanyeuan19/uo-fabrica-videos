@@ -1,0 +1,125 @@
+{
+    "plantilla": "largo",
+    "id": 24640,
+    "modelo": "Kit Blink Videotimbre 2K+ y Outdoor 2K+",
+    "antes": 3898,
+    "precio": 799,
+    "color": "#FFD400",
+    "tts": "edge",
+    "voz_edge": "es-MX-JorgeNeural",
+    "pie": "#Publicidad · Contiene enlaces de afiliado. Precio publicado el 9 Dic 2026; puede cambiar. · Imágenes: Amazon",
+    "segs": [
+        {
+            "tipo": "gancho",
+            "titulo": "Mira quién toca tu puerta",
+            "voz": "¿Sabes quién toca tu puerta cuando no estás? Con este kit lo ves desde tu celular. Y hoy trae cerca del ochenta por ciento de descuento. Quédate, porque te digo por qué vale cada peso, y algo de esta marca que casi nadie sabe.",
+            "sub": "¿Quién toca tu puerta cuando no estás? Míralo desde tu celular. Hoy con cerca del 80% de descuento. Quédate: te digo por qué vale cada peso.",
+            "img": "img_0.jpg",
+            "pexels": "5345135 36991689"
+        },
+        {
+            "tipo": "foto",
+            "rotulo": "Kit Blink 2K+",
+            "detalle": "Videotimbre + cámara exterior + módulo",
+            "voz": "Es el kit Blink dos K más. Trae un videotimbre, una cámara para exterior y el módulo que los conecta a tu internet. Todo es inalámbrico y ya viene con sus pilas, para que lo instales tú mismo, sin electricista y sin romper paredes.",
+            "sub": "Kit Blink 2K+: videotimbre, cámara para exterior y módulo de sincronización. Inalámbrico, con pilas incluidas. Lo instalas tú, sin electricista.",
+            "img": "img_1.jpg"
+        },
+        {
+            "tipo": "numero",
+            "detalle": "2560 × 1440 con zoom de hasta 4×",
+            "kicker": "CÁMARA OUTDOOR 2K+",
+            "numero": "2K",
+            "voz": "La cámara graba en dos K, o sea, dos mil quinientos sesenta por mil cuatrocientos cuarenta pixeles. Es bastante más nítido que el Full HD. Y tiene zoom de hasta cuatro veces, para ver con detalle una cara, una placa o el paquete que te acaban de dejar.",
+            "sub": "La cámara graba en 2K (2560 × 1440), más nítido que Full HD, con zoom de hasta 4×: ves caras, placas y paquetes con detalle.",
+            "img": "img_2.jpg",
+            "pexels": "34960307 36906916"
+        },
+        {
+            "tipo": "numero",
+            "detalle": "a lo ancho y a lo alto: de pies a cabeza",
+            "kicker": "VIDEOTIMBRE 2K+",
+            "numero": "140°",
+            "voz": "El videotimbre graba en formato cuadrado, con un ángulo de ciento cuarenta grados a lo ancho y también a lo alto. Así ves a quien llega de pies a cabeza, y además el paquete que te dejaron en el piso.",
+            "sub": "El timbre graba en formato cuadrado: 140° a lo ancho y a lo alto. Ves a quien llega de pies a cabeza y el paquete en el piso.",
+            "img": "img_0.jpg",
+            "pexels": "7362618 9460249"
+        },
+        {
+            "tipo": "sabias",
+            "numero": "2014",
+            "dato": "año en que Blink nació en Kickstarter",
+            "voz": "¿Sabías que Blink nació en Kickstarter? En dos mil catorce presentó su primera cámara en esa plataforma y juntó más de un millón de dólares. Gustó tanto, que en dos mil diecisiete Amazon compró la empresa.",
+            "sub": "¿Sabías que Blink nació en Kickstarter? En 2014 juntó más de 1 millón de dólares con su primera cámara. En 2017 Amazon compró la empresa."
+        },
+        {
+            "tipo": "specs",
+            "voz": "Los datos clave. La cámara dura hasta dos años con solo dos pilas doble A de litio. El timbre, hasta dieciséis meses en su máxima calidad. Los dos aguantan lluvia y polvo, con certificación IP sesenta y cinco. Y la visión nocturna del timbre llega hasta diez metros.",
+            "sub": "Cámara: hasta 2 años con 2 pilas AA. Timbre: hasta 16 meses en máxima calidad. Ambos IP65 contra lluvia y polvo. Visión nocturna del timbre: 10 m.",
+            "specs": [
+                [
+                    "",
+                    "2 años",
+                    "de pila en la cámara, con 2 AA de litio"
+                ],
+                [
+                    "",
+                    "16 meses",
+                    "de pila en el timbre, en máxima calidad"
+                ],
+                [
+                    "",
+                    "IP65",
+                    "resisten lluvia y polvo"
+                ]
+            ],
+            "img": "img_2.jpg"
+        },
+        {
+            "tipo": "lista",
+            "kicker": "LO QUE CASI NADIE SABE",
+            "icono": "🤫",
+            "voz": "Y ahora, lo que casi nadie sabe. Si ya tienes timbre con cables, el Blink se puede conectar ahí, y hasta suena tu campana de siempre; las pilas quedan de respaldo. La cámara ve a color de noche cuando hay un poco de luz. Y con los dos puedes hablar desde tu celular con quien llegue a tu puerta.",
+            "sub": "Se conecta a los cables de tu timbre y suena tu campana de siempre. La cámara ve a color de noche con poca luz. Y hablas desde tu celular con quien llegue.",
+            "items": [
+                "El timbre se conecta a los cables de tu timbre actual y hace sonar tu campana",
+                "La cámara ve a color de noche con un poco de luz",
+                "Con los dos puedes hablar desde tu celular"
+            ],
+            "pexels": "30220797"
+        },
+        {
+            "tipo": "foto",
+            "rotulo": "Ideal para",
+            "detalle": "Tu casa, tus paquetes y tus papás",
+            "voz": "¿Para quién es ideal? Para quien pasa el día fuera y quiere ver su casa desde el trabajo. Para quien compra en línea y quiere cuidar sus paquetes. Para departamentos y casas rentadas, porque no tienes que cablear nada. Y como regalo de Navidad para tus papás, para que estén más tranquilos.",
+            "sub": "Para ver tu casa desde el trabajo, cuidar tus paquetes, departamentos y casas rentadas sin cablear, y como regalo de Navidad para tus papás.",
+            "img": "img_0.jpg",
+            "pexels": "40490539 29635453"
+        },
+        {
+            "tipo": "lista",
+            "kicker": "POR QUÉ VALE LA PENA",
+            "icono": "✓",
+            "voz": "¿Por qué vale la pena? Porque es un kit completo: timbre, cámara y módulo. Porque graba en dos K con zoom. Porque ya trae sus pilas y te duran muchos meses. Y porque en las reseñas lo instalaron en menos de diez minutos, sin electricista. Por lo que cuesta hoy, es una gran compra.",
+            "sub": "Kit completo, video 2K con zoom, pilas incluidas que duran meses y se instala en minutos. Por lo que cuesta hoy, es una gran compra.",
+            "items": [
+                "Kit completo: timbre, cámara y módulo",
+                "Video 2K con zoom de hasta 4×",
+                "Pilas incluidas que duran muchos meses",
+                "Se instala en minutos, sin electricista"
+            ]
+        },
+        {
+            "tipo": "precio",
+            "voz": "Normalmente cuesta 3,898 pesos, y hoy lo encontramos en 799. Te ahorras 3,099 pesos.",
+            "sub": "Antes $3,898. Hoy $799. Te ahorras $3,099."
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Timbre en la puerta o cámara en el patio?",
+            "voz": "Si quieres llegar a casa más tranquilo esta temporada, este kit es de los que se agradecen todos los días. El enlace está en ultraofertas punto eme equis. Y cuéntame en los comentarios: ¿qué pondrías primero, el timbre en la puerta o la cámara en el patio?",
+            "sub": "Llega a casa más tranquilo esta temporada. Enlace en ultraofertas.mx. ¿Qué pondrías primero: timbre en la puerta o cámara en el patio?"
+        }
+    ]
+}
