@@ -1,0 +1,56 @@
+{
+    "plantilla": "duelo",
+    "color": "#3fb6ff",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precios al momento de publicar; pueden cambiar.",
+    "tts": "gemini",
+    "voz_edge": "es-MX-JorgeNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "titulo": "DUELO",
+            "detalle": "Smartwatches: ¿cuál es mejor?",
+            "voz": "Duelo de smartwatches. ¿Cuál te llevas?",
+            "sub": "Duelo de smartwatches. ¿Cuál te llevas?"
+        },
+        {
+            "tipo": "item",
+            "lado": 1,
+            "img": "img_0.jpg",
+            "nombre": "Hwagol Smartwatch 1.83\" Llamadas Bluetooth I…",
+            "antes": 1499,
+            "precio": 854,
+            "pct": 43,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-QYEF",
+            "voz": "Opción 1: Hwagol Smartwatch 1.83\" Llamadas Bluetooth, a 854 pesos, con 43 por ciento de descuento.",
+            "sub": "Opción 1: Hwagol Smartwatch 1.83\" Llamadas Bluetooth I…, a $854 (-43%)"
+        },
+        {
+            "tipo": "item",
+            "lado": 2,
+            "img": "img_1.jpg",
+            "nombre": "Amazon Echo Spot",
+            "antes": 2299,
+            "precio": 1499,
+            "pct": 35,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-QQBT",
+            "voz": "Opción 2: Amazon Echo Spot, a 1,499 pesos, con 35 por ciento de descuento.",
+            "sub": "Opción 2: Amazon Echo Spot, a $1,499 (-35%)"
+        },
+        {
+            "tipo": "voto",
+            "titulo": "¿1 o 2?",
+            "voz": "Vota en comentarios: uno o dos.",
+            "sub": "Vota en comentarios: 1 o 2"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "Comenta 1 o 2",
+            "voz": "Los enlaces están en ultraofertas punto eme equis.",
+            "sub": "Los enlaces están en ultraofertas.mx"
+        }
+    ],
+    "voz": "Fenrir",
+    "audio_unico": "voz_completa.wav"
+}
