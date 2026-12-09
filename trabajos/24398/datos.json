@@ -1,0 +1,78 @@
+{
+    "id": 24398,
+    "marca": "ASUS",
+    "modelo": "ASUS Vivobook S14 OLED",
+    "antes": 25999,
+    "precio": 15798,
+    "color": "#22e584",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41bGuTLTapL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/419wCe1OkUL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31gT5beT7iL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas laptop nueva con IA?",
+            "voz": "¿Buscas laptop nueva con inteligencia artificial en ultra ofertas?",
+            "sub": "¿Buscas laptop nueva con IA en UltraOfertas?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "ASUS Vivobook S14 OLED",
+            "detalle": "Procesador AMD Ryzen AI 5 y 16GB RAM",
+            "voz": "Conoce la asus vivobook s14 oled, ideal para estudiantes y profesionistas que buscan movilidad y rendimiento.",
+            "sub": "Conoce la ASUS Vivobook S14 OLED, ideal para estudiantes y profesionistas que buscan movilidad."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Pantalla",
+                    "14 pulgadas OLED WUXGA"
+                ],
+                [
+                    "",
+                    "Diseño",
+                    "1.14 kg de peso ultraligero"
+                ],
+                [
+                    "",
+                    "Batería",
+                    "70 WHrs con carga rápida"
+                ]
+            ],
+            "voz": "Pantalla de catorce pulgadas oled, un peso de uno punto catorce kilogramos y batería de setenta whrs.",
+            "sub": "Pantalla de 14 pulgadas OLED, peso de 1.14 kg y batería de 70 WHrs."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Universidad",
+                "Oficina",
+                "Viajes"
+            ],
+            "voz": "Llévala hoy en ultra ofertas para disfrutar su rendimiento avanzado y diseño resistente.",
+            "sub": "Llévala hoy en UltraOfertas para disfrutar su rendimiento avanzado y diseño resistente."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba veinticinco mil novecientos noventa y nueve pesos. Hoy está en quince mil setecientos noventa y ocho pesos. Te ahorras diez mil doscientos uno.",
+            "sub": "Antes $25,999. Hoy $15,798. Te ahorras $10,201."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "tts": "edge",
+    "voz_edge": "es-MX-DaliaNeural"
+}
