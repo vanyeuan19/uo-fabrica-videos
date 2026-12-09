@@ -39,7 +39,7 @@ const dis = {
 <div class="mh fitw">Ultra<b style="color:#FFC000;font-weight:400">Ofertas</b></div><div class="disc"></div><div class="o">${P}</div>
 <div class="g fitb">${t.g}</div><div class="col">${cl(2)}</div><div class="badge">${t.sec}</div><div class="w fitw">${t.wf}</div></div>`,
   G: () => `<div class="c" style="background:#111"><style>.tri{position:absolute;inset:0;background:#FFC000;clip-path:polygon(0 0,100% 0,100% 38%,0 72%)}
-.vw{position:absolute;right:0;top:20px;bottom:20px;writing-mode:vertical-rl;font-family:Anton;font-size:330px;white-space:nowrap;line-height:.85;letter-spacing:-3px}
+.vw{position:absolute;right:22px;top:20px;bottom:20px;writing-mode:vertical-rl;font-family:Anton;font-size:330px;white-space:nowrap;line-height:.85;letter-spacing:-3px}
 .o{position:absolute;left:60px;top:230px;width:620px;height:700px}.top{position:absolute;left:60px;top:50px;font-family:Anton;font-size:96px;color:#111}
 .sec{position:absolute;left:64px;top:170px;font:800 24px Inter;letter-spacing:3px;text-transform:uppercase;color:#111}
 .g{position:absolute;left:60px;width:700px;top:990px;height:230px;font-family:'Archivo Black';font-size:84px;line-height:1.02;color:#fff}
