@@ -1,0 +1,28 @@
+{
+    "estilo": "D",
+    "col": "#9a4a17",
+    "w": [
+        "LICUA",
+        "DORAS"
+    ],
+    "wf": "LICUADORAS",
+    "sec": "Guía de compra",
+    "g": "¿CUÁL TE CONVIENE MÁS?",
+    "tit": [
+        {
+            "e": "Potencia ideal",
+            "t": "Cuántos watts necesita tu cocina"
+        },
+        {
+            "e": "Vaso individual",
+            "t": "Un extra útil y práctico"
+        },
+        {
+            "e": "Repostería navideña",
+            "t": "Bonus especial para tus postres"
+        }
+    ],
+    "imgs": [
+        "p1.jpg"
+    ]
+}
