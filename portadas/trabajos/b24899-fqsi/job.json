@@ -1,0 +1,29 @@
+{
+    "estilo": "G",
+    "col": "#3f7d12",
+    "w": [
+        "MALE",
+        "TAS"
+    ],
+    "wf": "MALETAS",
+    "sec": "Por menos de…",
+    "g": "Para viajar y acampar por menos de $1,000",
+    "tit": [
+        {
+            "e": "Presupuesto",
+            "t": "Viaja gastando menos de mil pesos"
+        },
+        {
+            "e": "Equipaje",
+            "t": "Encuentra maletas y colchones económicos"
+        },
+        {
+            "e": "Preparación",
+            "t": "Revisa el checklist antes de salir"
+        }
+    ],
+    "imgs": [
+        "p1.jpg",
+        "p2.jpg"
+    ]
+}
