@@ -1,0 +1,29 @@
+{
+    "estilo": "F",
+    "col": "#c0392b",
+    "w": [
+        "MAC",
+        "STORE"
+    ],
+    "wf": "MACSTORE",
+    "sec": "Noticias de ahorro",
+    "g": "Mac Store con Mifel",
+    "tit": [
+        {
+            "e": "TARJETA MIFEL",
+            "t": "Hasta cinco mil pesos bonificados"
+        },
+        {
+            "e": "KUESKIPAY",
+            "t": "Obtén descuento para nuevos usuarios"
+        },
+        {
+            "e": "VENTA NOCTURNA",
+            "t": "Las ofertas empiezan el viernes"
+        }
+    ],
+    "imgs": [
+        "p1.png",
+        "p2.jpg"
+    ]
+}
