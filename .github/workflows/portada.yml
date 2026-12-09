@@ -1,0 +1,42 @@
+# Portadas del blog tipo revista (D, F, G, H). La dispara ultraofertas.mx (snippet UO-BLOG · Portadas revista).
+name: portada
+on:
+  workflow_dispatch:
+    inputs:
+      trabajo:
+        description: "id del trabajo (carpeta portadas/trabajos/<id>)"
+        required: true
+concurrency:
+  group: portada
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      TRABAJO: ${{ inputs.trabajo }}
+    steps:
+      - name: Validar
+        run: |
+          echo "$TRABAJO" | grep -Eq '^[a-z0-9-]{1,40}$' || { echo "trabajo invalido"; exit 1; }
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Instalar
+        working-directory: portadas
+        run: |
+          npm init -y >/dev/null
+          npm i --no-audit --no-fund playwright@1.49.1 @fontsource/anton @fontsource/archivo-black @fontsource/bebas-neue @fontsource/inter
+          npx playwright install --with-deps chromium
+      - name: Armar la portada
+        run: node portadas/render.js "portadas/trabajos/$TRABAJO" "portadas/salida/$TRABAJO.jpg"
+      - name: Guardar
+        run: |
+          git config user.name "uo-fabrica"
+          git config user.email "fabrica@ultraofertas.mx"
+          git add -f "portadas/salida/$TRABAJO.jpg"
+          git commit -m "portada $TRABAJO" || exit 0
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
