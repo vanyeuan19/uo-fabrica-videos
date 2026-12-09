@@ -1,0 +1,90 @@
+{
+    "plantilla": "top4",
+    "color": "#ffe600",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precios al momento de publicar; pueden cambiar.",
+    "tts": "gemini",
+    "voz_edge": "es-MX-JorgeNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "titulo": "TOP 5",
+            "detalle": "Audio · Navidad",
+            "voz": "Las 5 mejores ofertas en audífonos y bocinas de esta Navidad. Quédate hasta la número uno.",
+            "sub": "Las 5 mejores ofertas en audífonos y bocinas de esta Navidad. Quédate hasta la número 1",
+            "kicker": "NAVIDAD"
+        },
+        {
+            "tipo": "item",
+            "n": 5,
+            "img": "img_0.jpg",
+            "nombre": "Amazon Echo Dot 5.ª Gen Azul",
+            "antes": 1699,
+            "precio": 799,
+            "pct": 53,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-QMC1",
+            "voz": "Número 5: Amazon Echo Dot 5.ª Gen Azul, de 1,699 a 799 pesos.",
+            "sub": "Número 5: Amazon Echo Dot 5.ª Gen Azul, de $1,699 a $799"
+        },
+        {
+            "tipo": "item",
+            "n": 4,
+            "img": "img_1.jpg",
+            "nombre": "Skullcandy Riff Wireless 2 Auriculares Bluet…",
+            "antes": 1099,
+            "precio": 510.48,
+            "pct": 54,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-QB9C",
+            "voz": "Número 4: Skullcandy Riff Wireless 2 Auriculares, de 1,099 a 510 pesos.",
+            "sub": "Número 4: Skullcandy Riff Wireless 2 Auriculares Bluet…, de $1,099 a $510"
+        },
+        {
+            "tipo": "item",
+            "n": 3,
+            "img": "img_2.jpg",
+            "nombre": "Bocina Portátil Bluetooth Aiwa 20w Aw-sj215",
+            "antes": 999,
+            "precio": 389.02,
+            "pct": 61,
+            "tienda": "Mercado Libre",
+            "codigo": "ULTRA-QV9C",
+            "voz": "Número 3: Bocina Portátil Bluetooth Aiwa 20w, de 999 a 389 pesos.",
+            "sub": "Número 3: Bocina Portátil Bluetooth Aiwa 20w Aw-sj215, de $999 a $389"
+        },
+        {
+            "tipo": "item",
+            "n": 2,
+            "img": "img_3.jpg",
+            "nombre": "Audífonos Inalámbricos Wh-ch520 Color Beige",
+            "antes": 1319,
+            "precio": 654,
+            "pct": 50,
+            "tienda": "Mercado Libre",
+            "codigo": "ULTRA-R25G",
+            "voz": "Número 2: Audífonos Inalámbricos Color Beige, de 1,319 a 654 pesos.",
+            "sub": "Número 2: Audífonos Inalámbricos Wh-ch520 Color Beige, de $1,319 a $654"
+        },
+        {
+            "tipo": "item",
+            "n": 1,
+            "img": "img_4.jpg",
+            "nombre": "Audifonos Lenovo Clip Ta410 Tws Bluetooth",
+            "antes": 591.9,
+            "precio": 272.27,
+            "pct": 54,
+            "tienda": "Mercado Libre",
+            "codigo": "ULTRA-QT9C",
+            "voz": "Número 1: Audifonos Lenovo Clip Ta410 Tws Bluetooth, de 592 a 272 pesos.",
+            "sub": "Número 1: Audifonos Lenovo Clip Ta410 Tws Bluetooth, de $592 a $272"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Cuál te llevas? Del 1 al 5",
+            "voz": "Los enlaces están en ultraofertas punto eme equis. ¿Cuál te llevas? Comenta su número.",
+            "sub": "Los enlaces están en ultraofertas.mx. ¿Cuál te llevas? Comenta su número"
+        }
+    ],
+    "voz": "Fenrir",
+    "audio_unico": "voz_completa.wav"
+}
