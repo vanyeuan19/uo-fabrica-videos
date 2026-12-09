@@ -1,0 +1,29 @@
+{
+    "estilo": "G",
+    "col": "#2b50aa",
+    "w": [
+        "CÁMARAS",
+        "SEGURIDAD"
+    ],
+    "wf": "CÁMARAS DE SEGURIDAD",
+    "sec": "Tecnología",
+    "g": "Cómo elegir una cámara de seguridad para casa",
+    "tit": [
+        {
+            "e": "TIPO DE ENERGÍA",
+            "t": "¿Batería o conectada a corriente?"
+        },
+        {
+            "e": "RESOLUCIÓN",
+            "t": "Define cuánto detalle necesitas ver"
+        },
+        {
+            "e": "TIMBRE CON CÁMARA",
+            "t": "Una opción para la puerta"
+        }
+    ],
+    "imgs": [
+        "p1.jpg",
+        "p2.jpg"
+    ]
+}
