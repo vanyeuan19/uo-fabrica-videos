@@ -69,7 +69,8 @@ const base = `@font-face{font-family:Anton;src:url(${F('anton/files/anton-latin-
 const estilo = dis[job.estilo] ? job.estilo : 'D';
 const html = `<!doctype html><html><head><meta charset="utf-8"><style>${base}</style></head><body>${dis[estilo]()}</body></html>`;
 const dataurl = (f) => 'data:image/' + (/\.png$/i.test(f) ? 'png' : (/\.webp$/i.test(f) ? 'webp' : 'jpeg')) + ';base64,' + fs.readFileSync(path.join(dir, f)).toString('base64');
-const prods = (job.imgs || []).filter((f) => fs.existsSync(path.join(dir, f))).slice(0, 3).map(dataurl);
+// 9 dic: si el workflow ya recorto la foto con IA (rembg, pN-cut.png), se usa esa; si no, el relleno desde la orilla.
+const prods = (job.imgs || []).filter((f) => fs.existsSync(path.join(dir, f))).slice(0, 3).map((f) => { const c = f.replace(/\.\w+$/, '-cut.png'); return fs.existsSync(path.join(dir, c)) ? { u: dataurl(c), cut: 1 } : { u: dataurl(f), cut: 0 }; });
 const foto = job.foto && fs.existsSync(path.join(dir, job.foto)) ? dataurl(job.foto) : '';
 
 (async () => {
@@ -79,19 +80,19 @@ const foto = job.foto && fs.existsSync(path.join(dir, job.foto)) ? dataurl(job.f
   fs.writeFileSync(tmp, html);
   await p.goto('file://' + tmp);
   const info = await p.evaluate(async ({ prods, foto }) => {
-    const recorta = (u) => new Promise((ok) => {
+    const recorta = (u, cut) => new Promise((ok) => {
       const im = new Image(); im.onload = () => {
         const W = im.naturalWidth, H = im.naturalHeight, c = document.createElement('canvas'); c.width = W; c.height = H;
         const x = c.getContext('2d'); x.drawImage(im, 0, 0); const d = x.getImageData(0, 0, W, H), a = d.data;
-        const claro = (i) => { const mn = Math.min(a[i], a[i + 1], a[i + 2]), mx = Math.max(a[i], a[i + 1], a[i + 2]); return mn > 218 && mx - mn < 16; };
-        const vis = new Uint8Array(W * H), pila = [];
+        const claro = (i) => a[i] > 232 && a[i + 1] > 232 && a[i + 2] > 232;
+        const vis = new Uint8Array(W * H), pila = []; if (!cut) {
         for (let i = 0; i < W; i++) { pila.push(i, (H - 1) * W + i); } for (let j = 0; j < H; j++) { pila.push(j * W, j * W + W - 1); }
         while (pila.length) { const q = pila.pop(); if (vis[q]) continue; vis[q] = 1; if (!claro(q * 4)) continue; a[q * 4 + 3] = 0; const X = q % W, Y = (q / W) | 0;
           if (X > 0) pila.push(q - 1); if (X < W - 1) pila.push(q + 1); if (Y > 0) pila.push(q - W); if (Y < H - 1) pila.push(q + W); }
         for (let q = 0; q < W * H; q++) { if (a[q * 4 + 3] === 0) continue; const X = q % W, Y = (q / W) | 0; let n = 0;
           if (X > 0 && a[(q - 1) * 4 + 3] === 0) n++; if (X < W - 1 && a[(q + 1) * 4 + 3] === 0) n++; if (Y > 0 && a[(q - W) * 4 + 3] === 0) n++; if (Y < H - 1 && a[(q + W) * 4 + 3] === 0) n++;
           if (n) { const m = Math.min(a[q * 4], a[q * 4 + 1], a[q * 4 + 2]); if (m > 200) a[q * 4 + 3] = 120; } }
-        let x0 = W, y0 = H, x1 = 0, y1 = 0; for (let q = 0; q < W * H; q++) { if (a[q * 4 + 3] > 0) { const X = q % W, Y = (q / W) | 0; if (X < x0) x0 = X; if (X > x1) x1 = X; if (Y < y0) y0 = Y; if (Y > y1) y1 = Y; } }
+        } let x0 = W, y0 = H, x1 = 0, y1 = 0; for (let q = 0; q < W * H; q++) { if (a[q * 4 + 3] > 8) { const X = q % W, Y = (q / W) | 0; if (X < x0) x0 = X; if (X > x1) x1 = X; if (Y < y0) y0 = Y; if (Y > y1) y1 = Y; } }
         if (x1 <= x0 || y1 <= y0) { ok(u); return; }
         x.putImageData(d, 0, 0); const c2 = document.createElement('canvas'); c2.width = x1 - x0 + 1; c2.height = y1 - y0 + 1;
         c2.getContext('2d').drawImage(c, x0, y0, c2.width, c2.height, 0, 0, c2.width, c2.height);
@@ -101,7 +102,7 @@ const foto = job.foto && fs.existsSync(path.join(dir, job.foto)) ? dataurl(job.f
     await document.fonts.ready;
     const el = document.querySelector('.prod');
     const L = [];
-    for (const u of prods) { const r = await recorta(u); if (r) L.push(r); }
+    for (const pr of prods) { const r = await recorta(pr.u, pr.cut); if (r) L.push(r); }
     if (L.length === 1) el.innerHTML = `<img src="${L[0]}" style="left:0;top:0;width:100%;height:100%">`;
     else if (L.length > 1) {
       const pos = [['22%', '8%', '60%', '62%', 3], ['0%', '38%', '48%', '55%', 2], ['52%', '40%', '48%', '55%', 1]];
