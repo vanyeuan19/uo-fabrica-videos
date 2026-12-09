@@ -1,0 +1,78 @@
+{
+    "id": 24640,
+    "marca": "Blink",
+    "modelo": "Kit Videotimbre y Cámara 2K+",
+    "antes": 3898,
+    "precio": 799,
+    "color": "#3fb6ff",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/21-eq-pt40L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41+cEluAq5L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41dYJ8S5XJL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas seguridad fácil en casa?",
+            "voz": "Protege tu entrada y el exterior sin cables complicados.",
+            "sub": "Protege tu entrada y el exterior sin cables complicados."
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Kit Videotimbre y Cámara 2K+",
+            "detalle": "Video nítido en 2K y zoom de 4x",
+            "voz": "Este kit incluye un videotimbre, una cámara exterior y un módulo de sincronización para vigilar tu hogar fácilmente.",
+            "sub": "Este kit incluye un videotimbre, una cámara exterior y un módulo de sincronización para vigilar tu hogar fácilmente."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Resolución 2K",
+                    "Video nítido y zoom de hasta cuatro veces"
+                ],
+                [
+                    "",
+                    "Visión Nocturna",
+                    "Captura colores con poca luz y blanco y negro"
+                ],
+                [
+                    "",
+                    "Resistencia IP65",
+                    "Diseño para exteriores contra lluvia y polvo"
+                ]
+            ],
+            "voz": "Disfruta video nítido en dos K con zoom de cuatro veces. Cuenta con visión nocturna y resistencia IP sesenta y cinco para exteriores.",
+            "sub": "Disfruta video nítido en 2K con zoom de 4x. Cuenta con visión nocturna y resistencia IP65 para exteriores."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Entrada",
+                "Exterior",
+                "Seguridad"
+            ],
+            "voz": "Es ideal para vigilar las entradas de tu casa con una instalación sencilla y excelente claridad de video.",
+            "sub": "Es ideal para vigilar las entradas de tu casa con una instalación sencilla y excelente claridad de video."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba tres mil ochocientos noventa y ocho pesos. Hoy está en setecientos noventa y nueve pesos. Te ahorras tres mil noventa y nueve.",
+            "sub": "Antes $3,898. Hoy $799. Te ahorras $3,099."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
