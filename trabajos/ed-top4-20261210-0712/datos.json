@@ -1,0 +1,90 @@
+{
+    "plantilla": "top4",
+    "color": "#ffe600",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precios al momento de publicar; pueden cambiar.",
+    "tts": "gemini",
+    "voz_edge": "es-MX-JorgeNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "titulo": "TOP 5",
+            "detalle": "Cómputo · Navidad",
+            "voz": "Las 5 mejores ofertas en cómputo de esta Navidad. Quédate hasta la número uno.",
+            "sub": "Las 5 mejores ofertas en cómputo de esta Navidad. Quédate hasta la número 1",
+            "kicker": "NAVIDAD"
+        },
+        {
+            "tipo": "item",
+            "n": 5,
+            "img": "img_0.jpg",
+            "nombre": "Mouse 8Bitdo Inalambrico Licencia Oficial Xbox",
+            "antes": 1526,
+            "precio": 880.44,
+            "pct": 42,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-REBT",
+            "voz": "Número 5: Mouse Inalambrico Licencia Oficial Xbox, de 1,526 a 880 pesos.",
+            "sub": "Número 5: Mouse 8Bitdo Inalambrico Licencia Oficial Xbox, de $1,526 a $880"
+        },
+        {
+            "tipo": "item",
+            "n": 4,
+            "img": "img_1.jpg",
+            "nombre": "ASUS Vivobook 14 Core 5 8GB",
+            "antes": 18999,
+            "precio": 10687.76,
+            "pct": 44,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-R049",
+            "voz": "Número 4: ASUS Vivobook 14 Core 5 8GB, de 18,999 a 10,688 pesos.",
+            "sub": "Número 4: ASUS Vivobook 14 Core 5 8GB, de $18,999 a $10,688"
+        },
+        {
+            "tipo": "item",
+            "n": 3,
+            "img": "img_2.jpg",
+            "nombre": "Mochila ROG Gaming Laptop 17\" Repelente",
+            "antes": 999,
+            "precio": 538.85,
+            "pct": 46,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-R8KJ",
+            "voz": "Número 3: Mochila ROG Gaming Laptop 17\" Repelente, de 999 a 539 pesos.",
+            "sub": "Número 3: Mochila ROG Gaming Laptop 17\" Repelente, de $999 a $539"
+        },
+        {
+            "tipo": "item",
+            "n": 2,
+            "img": "img_3.jpg",
+            "nombre": "Acer AMR800 Mouse Inalámbrico 1600 DPI",
+            "antes": 299,
+            "precio": 149,
+            "pct": 50,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-RJ1M",
+            "voz": "Número 2: Acer Mouse Inalámbrico 1600 DPI, de 299 a 149 pesos.",
+            "sub": "Número 2: Acer AMR800 Mouse Inalámbrico 1600 DPI, de $299 a $149"
+        },
+        {
+            "tipo": "item",
+            "n": 1,
+            "img": "img_4.jpg",
+            "nombre": "Logitech G G915 X Lightspeed Teclado",
+            "antes": 5799,
+            "precio": 2859,
+            "pct": 51,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-RB0D",
+            "voz": "Número 1: Logitech G G915 X Lightspeed Teclado, de 5,799 a 2,859 pesos.",
+            "sub": "Número 1: Logitech G G915 X Lightspeed Teclado, de $5,799 a $2,859"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Cuál te llevas? Del 1 al 5",
+            "voz": "Los enlaces están en ultraofertas punto eme equis. ¿Cuál te llevas? Comenta su número.",
+            "sub": "Los enlaces están en ultraofertas.mx. ¿Cuál te llevas? Comenta su número"
+        }
+    ],
+    "voz": "Fenrir",
+    "audio_unico": "voz_completa.wav"
+}
