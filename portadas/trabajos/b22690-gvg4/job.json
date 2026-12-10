@@ -1,0 +1,30 @@
+{
+    "estilo": "D",
+    "col": "#8a5a00",
+    "w": [
+        "AUDÍ",
+        "FONOS"
+    ],
+    "wf": "AUDÍFONOS",
+    "sec": "Regalos",
+    "g": "Audífonos, relojes y smartwatch con más de 50% de descuento",
+    "tit": [
+        {
+            "e": "OFERTAS",
+            "t": "Descuentos mayores a cincuenta por ciento"
+        },
+        {
+            "e": "CATEGORÍAS",
+            "t": "Audífonos relojes y smartwatch rebajados"
+        },
+        {
+            "e": "RECOMENDACIÓN",
+            "t": "Compara precios antes de comprar"
+        }
+    ],
+    "imgs": [
+        "p1.jpg",
+        "p2.jpg",
+        "p3.jpg"
+    ]
+}
