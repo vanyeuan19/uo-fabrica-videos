@@ -1,0 +1,25 @@
+{
+    "estilo": "F",
+    "col": "#b34700",
+    "w": [
+        "CALENDARIO"
+    ],
+    "wf": "CALENDARIO",
+    "sec": "Eventos",
+    "g": "Calendario de ahorro de diciembre",
+    "tit": [
+        {
+            "e": "Clave",
+            "t": "Hasta el martes 8: BB15MX en"
+        },
+        {
+            "e": "Clave",
+            "t": "Del viernes 11 al domingo 13:"
+        },
+        {
+            "e": "Clave",
+            "t": "Después: Navidad y Día de Reyes"
+        }
+    ],
+    "imgs": []
+}
