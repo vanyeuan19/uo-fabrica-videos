@@ -1,0 +1,26 @@
+{
+    "estilo": "H",
+    "col": "#1f6fb2",
+    "w": [
+        "XCA",
+        "RET"
+    ],
+    "wf": "XCARET",
+    "sec": "Viajes",
+    "g": "Xcaret Premia a la Afición",
+    "tit": [
+        {
+            "e": "PROMESA CUMPLIDA",
+            "t": "Xcaret premia a la afición"
+        },
+        {
+            "e": "DESCUENTO DEL 50",
+            "t": "Cómo reclamar tras el mundial"
+        },
+        {
+            "e": "LETRAS CHIQUITAS",
+            "t": "Puntos que hay que leer"
+        }
+    ],
+    "imgs": []
+}
