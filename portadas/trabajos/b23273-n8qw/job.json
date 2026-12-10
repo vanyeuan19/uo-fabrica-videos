@@ -1,0 +1,25 @@
+{
+    "estilo": "G",
+    "col": "#2b50aa",
+    "w": [
+        "PANTALLA"
+    ],
+    "wf": "PANTALLA",
+    "sec": "Tecnología",
+    "g": "Cómo elegir una pantalla para la sala",
+    "tit": [
+        {
+            "e": "Clave",
+            "t": "El tamaño según tu espacio"
+        },
+        {
+            "e": "Clave",
+            "t": "Resolución y tipo de panel"
+        },
+        {
+            "e": "Clave",
+            "t": "El sistema operativo importa"
+        }
+    ],
+    "imgs": []
+}
