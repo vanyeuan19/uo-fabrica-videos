@@ -1,0 +1,30 @@
+{
+    "estilo": "D",
+    "col": "#b0164f",
+    "w": [
+        "RELO",
+        "JES"
+    ],
+    "wf": "RELOJES",
+    "sec": "Moda y belleza",
+    "g": "Relojes para regalar en Navidad",
+    "tit": [
+        {
+            "e": "Para él",
+            "t": "Modelos clásicos y elegantes"
+        },
+        {
+            "e": "Para ella",
+            "t": "Diseños ideales para regalar"
+        },
+        {
+            "e": "Guía de compra",
+            "t": "Cómo elegir el reloj ideal"
+        }
+    ],
+    "imgs": [
+        "p1.jpg",
+        "p2.jpg",
+        "p3.jpg"
+    ]
+}
