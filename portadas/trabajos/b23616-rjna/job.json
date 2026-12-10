@@ -1,0 +1,30 @@
+{
+    "estilo": "F",
+    "col": "#9a4a17",
+    "w": [
+        "FRENTES",
+        "FRÍOS"
+    ],
+    "wf": "FRENTES FRÍOS",
+    "sec": "Hogar y cocina",
+    "g": "Diciembre con 9 frentes fríos",
+    "tit": [
+        {
+            "e": "ZONAS AFECTADAS",
+            "t": "Dónde se sentirá más el frío"
+        },
+        {
+            "e": "PROTECCIÓN CIVIL",
+            "t": "Recomendaciones clave para tu hogar"
+        },
+        {
+            "e": "CUIDA TU BOLSILLO",
+            "t": "Cómo resguardarte sin gastar de más"
+        }
+    ],
+    "imgs": [
+        "p1.jpg",
+        "p2.jpg",
+        "p3.jpg"
+    ]
+}
