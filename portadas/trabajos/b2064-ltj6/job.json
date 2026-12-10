@@ -1,0 +1,30 @@
+{
+    "estilo": "D",
+    "col": "#b34700",
+    "w": [
+        "AMA",
+        "ZON",
+        "PRIME"
+    ],
+    "wf": "AMAZON PRIME",
+    "sec": "Eventos",
+    "g": "¿NO PAGUES DE MÁS HOY?",
+    "tit": [
+        {
+            "e": "ENVÍOS",
+            "t": "Entérate si la entrega rápida conviene"
+        },
+        {
+            "e": "PRECIOS",
+            "t": "Analizamos el costo real de suscripción"
+        },
+        {
+            "e": "BENEFICIOS",
+            "t": "Valora streaming y música sin costo"
+        }
+    ],
+    "imgs": [
+        "p1.jpg",
+        "p2.jpg"
+    ]
+}
