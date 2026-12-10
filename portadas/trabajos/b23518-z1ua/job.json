@@ -1,0 +1,30 @@
+{
+    "estilo": "G",
+    "col": "#b0164f",
+    "w": [
+        "RE",
+        "GA",
+        "LOS"
+    ],
+    "wf": "REGALOS PARA EL",
+    "sec": "Moda y belleza",
+    "g": "Regalos para él con descuento",
+    "tit": [
+        {
+            "e": "PERFUMES",
+            "t": "Opciones para cada ocasion especial"
+        },
+        {
+            "e": "RELOJES",
+            "t": "Disenos ideales para el dia"
+        },
+        {
+            "e": "ACCESORIOS",
+            "t": "Lentes y chamarras con descuento"
+        }
+    ],
+    "imgs": [
+        "p1.jpg",
+        "p2.jpg"
+    ]
+}
