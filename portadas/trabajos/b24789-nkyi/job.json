@@ -1,0 +1,29 @@
+{
+    "estilo": "H",
+    "col": "#3f7d12",
+    "w": [
+        "GAD",
+        "GETS"
+    ],
+    "wf": "GADGETS",
+    "sec": "Por menos de…",
+    "g": "Gadgets de tecnología de menos de $500 que sí valen la pena",
+    "tit": [
+        {
+            "e": "Música navideña",
+            "t": "Audio ideal para la posada"
+        },
+        {
+            "e": "Escritorio conectado",
+            "t": "Ordena tu espacio con aparatos"
+        },
+        {
+            "e": "Movilidad urbana",
+            "t": "Accesorios para andar sobre ruedas"
+        }
+    ],
+    "imgs": [
+        "p1.jpg",
+        "p2.jpg"
+    ]
+}
