@@ -1,0 +1,78 @@
+{
+    "id": 24938,
+    "marca": "Ring",
+    "modelo": "Ring Plus 2K Paquete x3",
+    "antes": 4047,
+    "precio": 1399,
+    "color": "#22e584",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/21j5M1yv1gL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31CGYy86GLL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41SzExVsU2L._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Quieres vigilar tu casa hoy?",
+            "voz": "¿Quieres vigilar tu casa o negocio sin perder ningún detalle?",
+            "sub": "¿Quieres vigilar tu casa o negocio sin perder ningún detalle?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Ring Plus 2K Paquete x3",
+            "detalle": "Cámara Interior con Zoom 4x",
+            "voz": "Conoce este paquete con tres cámaras Ring Plus dos K para interiores en color negro.",
+            "sub": "Conoce este paquete con tres cámaras Ring Plus 2K para interiores en color negro."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Video Retinal 2K",
+                    "Captura toda tu casa con alta nitidez"
+                ],
+                [
+                    "",
+                    "Zoom 4x",
+                    "Observa todos los detalles a distancia"
+                ],
+                [
+                    "",
+                    "Alertas en tiempo real",
+                    "Recibe avisos directos en tu teléfono"
+                ]
+            ],
+            "voz": "Disfruta video retinal dos K de gran nitidez, acerca la imagen con el zoom cuatro X y recibe alertas de movimiento directamente en tu teléfono.",
+            "sub": "Disfruta video retinal 2K de gran nitidez, acerca la imagen con el zoom 4X y recibe alertas de movimiento directamente en tu teléfono."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Entrada",
+                "Sala",
+                "Negocio"
+            ],
+            "voz": "Ideal para dueños de casa o negocios que buscan vigilar múltiples espacios simultáneamente de forma sencilla.",
+            "sub": "Ideal para dueños de casa o negocios que buscan vigilar múltiples espacios simultáneamente de forma sencilla."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba cuatro mil cuarenta y siete pesos. Hoy está en mil trescientos noventa y nueve pesos. Te ahorras dos mil seiscientos cuarenta y ocho.",
+            "sub": "Antes $4,047. Hoy $1,399. Te ahorras $2,648."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
