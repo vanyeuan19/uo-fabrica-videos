@@ -1,0 +1,28 @@
+{
+    "estilo": "D",
+    "col": "#9a4a17",
+    "w": [
+        "RECIBIR",
+        "VISITAS"
+    ],
+    "wf": "RECIBIR VISITAS",
+    "sec": "Hogar y cocina",
+    "g": "Para recibir visitas",
+    "tit": [
+        {
+            "e": "ILUMINACIÓN HOGAREÑA",
+            "t": "Luces para que brille tu casa"
+        },
+        {
+            "e": "TOSTADOR KITCHENAID",
+            "t": "Desayunos prácticos para la familia"
+        },
+        {
+            "e": "CONSEJOS ÚTILES",
+            "t": "Aprende a recibir sin estrés"
+        }
+    ],
+    "imgs": [
+        "p1.jpg"
+    ]
+}
