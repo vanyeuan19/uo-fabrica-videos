@@ -1,0 +1,30 @@
+{
+    "estilo": "F",
+    "col": "#b34700",
+    "w": [
+        "NOCTURNA",
+        "BANAMEX"
+    ],
+    "wf": "LA NOCTURNA BANAMEX",
+    "sec": "Eventos",
+    "g": "La Nocturna con Banamex",
+    "tit": [
+        {
+            "e": "BASES Y CONDICIONES",
+            "t": "Descubre cuánto bonifican por compra"
+        },
+        {
+            "e": "HORARIOS OFICIALES",
+            "t": "Aprovecha las compras en línea"
+        },
+        {
+            "e": "GUÍA PREVIA",
+            "t": "Prepara tu tarjeta de crédito"
+        }
+    ],
+    "imgs": [
+        "p1.jpg",
+        "p2.jpg",
+        "p3.jpg"
+    ]
+}
