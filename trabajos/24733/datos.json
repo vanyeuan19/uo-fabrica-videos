@@ -1,0 +1,78 @@
+{
+    "id": 24733,
+    "marca": "Armani Exchange",
+    "modelo": "AX1331 Outerbanks",
+    "antes": 3299,
+    "precio": 1640.08,
+    "color": "#ff8a1f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41ln9D+d8BL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31EZWJZel2L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41eQNqXgW4L._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas un reloj moderno y casual?",
+            "voz": "¿Quieres un reloj llamativo para tu día a día?",
+            "sub": "¿Quieres un reloj llamativo para tu día a día?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "AX1331 Outerbanks",
+            "detalle": "Caja de 45 mm con multiesfera",
+            "voz": "Conoce este reloj de Armani Exchange para hombres que buscan un diseño moderno y caja de cuarenta y cinco milímetros.",
+            "sub": "Conoce este reloj de Armani Exchange para hombres que buscan un diseño moderno y caja de 45 mm."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Caja redonda",
+                    "Caja de cuarenta y cinco milímetros con multiesfera"
+                ],
+                [
+                    "",
+                    "Banda multicolor",
+                    "Banda de silicona multicolor para uso prolongado"
+                ],
+                [
+                    "",
+                    "Movimiento cuarzo",
+                    "Pantalla analógica y función de cronógrafo"
+                ]
+            ],
+            "voz": "Tiene caja redonda de cuarenta y cinco milímetros con multiesfera. Banda de silicona multicolor cómoda para uso prolongado. Movimiento de cuarzo con pantalla analógica y cronógrafo.",
+            "sub": "Tiene caja redonda de 45 mm con multiesfera. Banda de silicona multicolor cómoda para uso prolongado. Movimiento de cuarzo con pantalla analógica y cronógrafo."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Uso diario",
+                "Estilo urbano",
+                "Multiesfera"
+            ],
+            "voz": "Cómpralo en UltraOfertas punto MX para complementar tus atuendos casuales con comodidad y un diseño moderno único.",
+            "sub": "Cómpralo en UltraOfertas.mx para complementar tus atuendos casuales con comodidad y un diseño moderno único."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba tres mil doscientos noventa y nueve pesos. Hoy está en mil seiscientos cuarenta pesos. Te ahorras mil seiscientos cincuenta y nueve.",
+            "sub": "Antes $3,299. Hoy $1,640. Te ahorras $1,659."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
