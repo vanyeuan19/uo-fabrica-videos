@@ -1,0 +1,78 @@
+{
+    "id": 24953,
+    "marca": "HUGO",
+    "modelo": "Reloj HUGO Ark 40mm",
+    "antes": 3499,
+    "precio": 1749.5,
+    "color": "#ff8a1f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/314K+ciRNiL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/316JPppev6L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31ReEgsdp+L._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas un reloj elegante y versátil?",
+            "voz": "¿Quieres elevar tu estilo diario con un reloj elegante y moderno?",
+            "sub": "¿Quieres elevar tu estilo diario con un reloj elegante y moderno?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Reloj HUGO Ark 40mm",
+            "detalle": "Diseño urbano con correa de piel negra",
+            "voz": "Conoce el reloj HUGO Ark de cuarenta milímetros con caja de acero inoxidable, ideal para quienes buscan un accesorio versátil.",
+            "sub": "Conoce el reloj HUGO Ark de 40 mm con caja de acero inoxidable, ideal para quienes buscan un accesorio versátil."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Caja de acero",
+                    "Diseño pulido y sobrio de 40 mm"
+                ],
+                [
+                    "",
+                    "Esfera elegante",
+                    "Esfera negra con marcadores metálicos"
+                ],
+                [
+                    "",
+                    "Movimiento de cuarzo",
+                    "Alta precisión y resistencia de 5 ATM"
+                ]
+            ],
+            "voz": "Tiene caja de acero de cuarenta milímetros. Su esfera negra destaca con marcadores metálicos. Ofrece alta precisión gracias a su movimiento de cuarzo.",
+            "sub": "Tiene caja de acero de 40 mm. Su esfera negra destaca con marcadores metálicos. Ofrece alta precisión gracias a su movimiento de cuarzo."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Casual",
+                "Oficina",
+                "Diario"
+            ],
+            "voz": "Cómpralo en UltraOfertas punto mx para disfrutar su correa de piel suave y su diseño urbano que combina con todo.",
+            "sub": "Cómpralo en UltraOfertas.mx para disfrutar su correa de piel suave y su diseño urbano que combina con todo."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba tres mil cuatrocientos noventa y nueve pesos. Hoy está en mil setecientos cincuenta pesos. Te ahorras mil setecientos cincuenta.",
+            "sub": "Antes $3,499. Hoy $1,750. Te ahorras $1,750."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
