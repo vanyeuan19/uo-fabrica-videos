@@ -1,0 +1,28 @@
+{
+    "estilo": "G",
+    "col": "#8a5a00",
+    "w": [
+        "JUGUETES"
+    ],
+    "wf": "JUGUETES",
+    "sec": "Regalos",
+    "g": "Carta a los Reyes",
+    "tit": [
+        {
+            "e": "Mascotas electrónicas",
+            "t": "Descubre las mejores ofertas navideñas"
+        },
+        {
+            "e": "Guía de compra",
+            "t": "Compara precios antes de comprar"
+        },
+        {
+            "e": "Para coleccionistas",
+            "t": "Opciones de acción en descuento"
+        }
+    ],
+    "imgs": [
+        "p1.jpg",
+        "p2.jpg"
+    ]
+}
