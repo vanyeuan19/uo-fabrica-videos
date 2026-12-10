@@ -1,0 +1,28 @@
+{
+    "estilo": "G",
+    "col": "#c0392b",
+    "w": [
+        "AGUIN",
+        "ALDO"
+    ],
+    "wf": "AGUINALDO",
+    "sec": "Noticias de ahorro",
+    "g": "Aguinaldo 2026",
+    "tit": [
+        {
+            "e": "FECHA LÍMITE",
+            "t": "Conoce el día límite de pago"
+        },
+        {
+            "e": "¿CUÁNTO TOCA?",
+            "t": "Calcula lo que te corresponde recibir"
+        },
+        {
+            "e": "INCUMPLIMIENTO",
+            "t": "Qué hacer si no te pagan"
+        }
+    ],
+    "imgs": [
+        "p1.jpg"
+    ]
+}
