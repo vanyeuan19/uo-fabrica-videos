@@ -1,0 +1,90 @@
+{
+    "plantilla": "top4",
+    "color": "#ffe600",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precios al momento de publicar; pueden cambiar.",
+    "tts": "gemini",
+    "voz_edge": "es-MX-JorgeNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "titulo": "TOP 5",
+            "detalle": "Relojes · Navidad",
+            "voz": "Las 5 mejores ofertas en relojes de esta Navidad. Quédate hasta la número uno.",
+            "sub": "Las 5 mejores ofertas en relojes de esta Navidad. Quédate hasta la número 1",
+            "kicker": "NAVIDAD"
+        },
+        {
+            "tipo": "item",
+            "n": 5,
+            "img": "img_0.jpg",
+            "nombre": "Skechers Reloj SR9061 Gift Sets para",
+            "antes": 979.01,
+            "precio": 581.03,
+            "pct": 41,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-RCD8",
+            "voz": "Número 5: Skechers Reloj Gift Sets para, de 979 a 581 pesos.",
+            "sub": "Número 5: Skechers Reloj SR9061 Gift Sets para, de $979 a $581"
+        },
+        {
+            "tipo": "item",
+            "n": 4,
+            "img": "img_1.jpg",
+            "nombre": "Reloj Armani Exchange Cayde 42mm Acero",
+            "antes": 3999,
+            "precio": 2316.3,
+            "pct": 42,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-R59C",
+            "voz": "Número 4: Reloj Armani Exchange Cayde 42mm Acero, de 3,999 a 2,316 pesos.",
+            "sub": "Número 4: Reloj Armani Exchange Cayde 42mm Acero, de $3,999 a $2,316"
+        },
+        {
+            "tipo": "item",
+            "n": 3,
+            "img": "img_2.jpg",
+            "nombre": "Reloj Timex Expedition 40mm Pulsera de",
+            "antes": 1346.76,
+            "precio": 710.08,
+            "pct": 47,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-QSVA",
+            "voz": "Número 3: Reloj Timex Expedition 40mm Pulsera de, de 1,347 a 710 pesos.",
+            "sub": "Número 3: Reloj Timex Expedition 40mm Pulsera de, de $1,347 a $710"
+        },
+        {
+            "tipo": "item",
+            "n": 2,
+            "img": "img_3.jpg",
+            "nombre": "Reloj Armani Exchange AX1331 Outerbanks Sili…",
+            "antes": 3299,
+            "precio": 1640.08,
+            "pct": 50,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-R4XR",
+            "voz": "Número 2: Reloj Armani Exchange Outerbanks, de 3,299 a 1,640 pesos.",
+            "sub": "Número 2: Reloj Armani Exchange AX1331 Outerbanks Sili…, de $3,299 a $1,640"
+        },
+        {
+            "tipo": "item",
+            "n": 1,
+            "img": "img_4.jpg",
+            "nombre": "Reloj HUGO Ark para Hombre 40mm",
+            "antes": 3499,
+            "precio": 1749.5,
+            "pct": 50,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-RBSW",
+            "voz": "Número 1: Reloj HUGO Ark para Hombre 40mm, de 3,499 a 1,750 pesos.",
+            "sub": "Número 1: Reloj HUGO Ark para Hombre 40mm, de $3,499 a $1,750"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Cuál te llevas? Del 1 al 5",
+            "voz": "Los enlaces están en ultraofertas punto eme equis. ¿Cuál te llevas? Comenta su número.",
+            "sub": "Los enlaces están en ultraofertas.mx. ¿Cuál te llevas? Comenta su número"
+        }
+    ],
+    "voz": "Fenrir",
+    "audio_unico": "voz_completa.wav"
+}
