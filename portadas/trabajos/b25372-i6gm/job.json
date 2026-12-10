@@ -1,0 +1,26 @@
+{
+    "estilo": "F",
+    "col": "#c0392b",
+    "w": [
+        "PRE",
+        "CIOS"
+    ],
+    "wf": "PRECIOS",
+    "sec": "Noticias de ahorro",
+    "g": "Inflación sube a 3.88% en noviembre",
+    "tit": [
+        {
+            "e": "INFLACIÓN ANUAL",
+            "t": "Sube a tres punto ochenta y ocho por ciento"
+        },
+        {
+            "e": "PRODUCTOS AL ALZA",
+            "t": "Jitomate y tomate verde aumentan de precio"
+        },
+        {
+            "e": "GASTO FAMILIAR",
+            "t": "Recomiendan cuidar el presupuesto en diciembre"
+        }
+    ],
+    "imgs": []
+}
