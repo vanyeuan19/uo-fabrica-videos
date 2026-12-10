@@ -1,0 +1,29 @@
+{
+    "estilo": "H",
+    "col": "#9b1c6c",
+    "w": [
+        "VIDEO",
+        "JUEGOS"
+    ],
+    "wf": "JUEGOS FAMILIARES",
+    "sec": "Gaming",
+    "g": "Juegos para las fiestas en familia",
+    "tit": [
+        {
+            "e": "A BAILAR",
+            "t": "Pon a bailar a la familia"
+        },
+        {
+            "e": "COMPETENCIA",
+            "t": "Para los que les gusta competir"
+        },
+        {
+            "e": "SIN PANTALLA",
+            "t": "Opciones ideales para divertirse juntos"
+        }
+    ],
+    "imgs": [
+        "p1.jpg",
+        "p2.jpg"
+    ]
+}
