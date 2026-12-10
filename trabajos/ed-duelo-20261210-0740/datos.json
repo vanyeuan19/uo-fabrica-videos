@@ -1,0 +1,56 @@
+{
+    "plantilla": "duelo",
+    "color": "#3fb6ff",
+    "pie": "#Publicidad · Precios al momento de publicar; pueden cambiar.",
+    "tts": "gemini",
+    "voz_edge": "es-MX-DaliaNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "titulo": "DUELO",
+            "detalle": "Videojuegos: ¿cuál es mejor?",
+            "voz": "Duelo de videojuegos. ¿Cuál te llevas?",
+            "sub": "Duelo de videojuegos. ¿Cuál te llevas?"
+        },
+        {
+            "tipo": "item",
+            "lado": 1,
+            "img": "img_0.jpg",
+            "nombre": "Silla Gamer Reclinable Giratoria Ergonómica…",
+            "antes": 3999,
+            "precio": 1399,
+            "pct": 65,
+            "tienda": "Mercado Libre",
+            "codigo": "ULTRA-RFRN",
+            "voz": "Opción 1: Silla Gamer Reclinable Giratoria, a 1,399 pesos, con 65 por ciento de descuento.",
+            "sub": "Opción 1: Silla Gamer Reclinable Giratoria Ergonómica…, a $1,399 (-65%)"
+        },
+        {
+            "tipo": "item",
+            "lado": 2,
+            "img": "img_1.jpg",
+            "nombre": "Yoshi and the Mysterious Book Nintendo",
+            "antes": 1749,
+            "precio": 959,
+            "pct": 45,
+            "tienda": "Mercado Libre",
+            "codigo": "ULTRA-R5VA",
+            "voz": "Opción 2: Yoshi and the Mysterious Book Nintendo, a 959 pesos, con 45 por ciento de descuento.",
+            "sub": "Opción 2: Yoshi and the Mysterious Book Nintendo, a $959 (-45%)"
+        },
+        {
+            "tipo": "voto",
+            "titulo": "¿1 o 2?",
+            "voz": "Vota en comentarios: uno o dos.",
+            "sub": "Vota en comentarios: 1 o 2"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "Comenta 1 o 2",
+            "voz": "Los enlaces están en ultraofertas punto eme equis.",
+            "sub": "Los enlaces están en ultraofertas.mx"
+        }
+    ],
+    "voz": "Kore",
+    "audio_unico": "voz_completa.wav"
+}
