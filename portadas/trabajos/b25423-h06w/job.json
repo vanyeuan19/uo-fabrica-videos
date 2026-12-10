@@ -1,0 +1,31 @@
+{
+    "estilo": "G",
+    "col": "#2b50aa",
+    "w": [
+        "TECLADO",
+        "MOUSE",
+        "CARGA"
+    ],
+    "wf": "TECLADO LOGITECH MOUSE RAZER Y CARGADOR",
+    "sec": "Tecnología",
+    "g": "Teclado Logitech G915 X, mouse Razer y cargador GaN en oferta",
+    "tit": [
+        {
+            "e": "OFERTAS",
+            "t": "Teclado y mouse en descuento"
+        },
+        {
+            "e": "CONFORT",
+            "t": "Mejora tu espacio de trabajo"
+        },
+        {
+            "e": "CONSEJOS",
+            "t": "Logra un escritorio más cómodo"
+        }
+    ],
+    "imgs": [
+        "p1.jpg",
+        "p2.jpg",
+        "p3.jpg"
+    ]
+}
