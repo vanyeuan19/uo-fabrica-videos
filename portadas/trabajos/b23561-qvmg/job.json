@@ -1,0 +1,29 @@
+{
+    "estilo": "G",
+    "col": "#8a5a00",
+    "w": [
+        "JUGUETES"
+    ],
+    "wf": "JUGUETES PARA NIÑOS",
+    "sec": "Regalos",
+    "g": "Bicis, montables y casitas",
+    "tit": [
+        {
+            "e": "GUÍA DE COMPRA",
+            "t": "Cómo elegir el juguete correcto"
+        },
+        {
+            "e": "PRIMERA BICI",
+            "t": "Opciones con pedales para peques"
+        },
+        {
+            "e": "MONTABLES",
+            "t": "Juguetes para impulsarse solos"
+        }
+    ],
+    "imgs": [
+        "p1.jpg",
+        "p2.jpg",
+        "p3.jpg"
+    ]
+}
