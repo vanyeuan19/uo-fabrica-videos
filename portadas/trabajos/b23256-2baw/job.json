@@ -1,0 +1,28 @@
+{
+    "estilo": "H",
+    "col": "#b0164f",
+    "w": [
+        "REGA",
+        "LOS"
+    ],
+    "wf": "REGALOS DE BELLEZA",
+    "sec": "Moda y belleza",
+    "g": "Regalos de belleza y cuidado de la piel con descuento",
+    "tit": [
+        {
+            "e": "RUTINA DIARIA",
+            "t": "Sérums ideales para consentir la piel"
+        },
+        {
+            "e": "LISTOS",
+            "t": "Kits de belleza para regalar"
+        },
+        {
+            "e": "MAQUILLAJE",
+            "t": "Opciones perfectas para las fiestas"
+        }
+    ],
+    "imgs": [
+        "p1.jpg"
+    ]
+}
