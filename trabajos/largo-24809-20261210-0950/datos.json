@@ -1,0 +1,126 @@
+{
+    "plantilla": "largo",
+    "id": 24809,
+    "modelo": "De'Longhi Pinguino PAC EM370",
+    "antes": 9499,
+    "precio": 3081.71,
+    "color": "#FFD400",
+    "tts": "gemini",
+    "voz_edge": "es-MX-JorgeNeural",
+    "pie": "#Publicidad · Contiene enlaces de afiliado. Precio publicado el 9 Dic 2026; puede cambiar. · Imágenes: Amazon",
+    "segs": [
+        {
+            "tipo": "gancho",
+            "titulo": "Aire frío sin obra",
+            "voz": "¿Te imaginas tener aire acondicionado en tu cuarto sin obra, sin técnico y sin romper paredes? Este es el Pinguino de De'Longhi, y hoy trae cerca del setenta por ciento de descuento. Quédate, porque te digo por qué vale cada peso, y algo de esta marca que casi nadie sabe.",
+            "sub": "Aire acondicionado en tu cuarto sin obra ni técnico. Pinguino de De'Longhi, hoy con cerca de 70% de descuento. Quédate: te digo por qué vale cada peso.",
+            "img": "img_0.jpg",
+            "pexels": "36267194 34010378"
+        },
+        {
+            "tipo": "foto",
+            "rotulo": "De'Longhi Pinguino PAC EM370",
+            "detalle": "Aire portátil 3 en 1",
+            "voz": "Es un aire acondicionado portátil tres en uno: enfría, quita la humedad y también funciona como ventilador. Tiene ruedas y asa, así que lo llevas de la sala a la recámara en segundos. Y ya trae el kit para ventana, para que lo instales tú mismo.",
+            "sub": "Aire portátil 3 en 1: enfría, deshumidifica y ventila. Con ruedas y asa para moverlo, y kit de ventana incluido para instalarlo tú mismo.",
+            "img": "img_1.jpg"
+        },
+        {
+            "tipo": "numero",
+            "detalle": "BTU (ASHRAE) · 6,700 BTU (SACC)",
+            "kicker": "POTENCIA",
+            "numero": "11,500",
+            "voz": "Su potencia es de once mil quinientos BTU, medidos con la norma ASHRAE. Con la norma más nueva, la SACC, son seis mil setecientos. Traducido: aire frío de verdad, para cuartos medianos y grandes.",
+            "sub": "11,500 BTU con norma ASHRAE (6,700 BTU con norma SACC): aire frío de verdad para cuartos medianos y grandes.",
+            "img": "img_0.jpg"
+        },
+        {
+            "tipo": "numero",
+            "detalle": "hasta 500 pies cuadrados · 3 velocidades",
+            "kicker": "ÁREA QUE ENFRÍA",
+            "numero": "46 m²",
+            "voz": "De'Longhi lo recomienda para espacios de hasta cuarenta y seis metros cuadrados. Eso es una recámara amplia, una sala o tu home office. Y con tres velocidades de ventilador, tú decides qué tan fuerte sopla.",
+            "sub": "Para espacios de hasta 46 m²: recámara amplia, sala o home office. Con 3 velocidades de ventilador.",
+            "img": "img_2.jpg",
+            "pexels": "35308496 5823701"
+        },
+        {
+            "tipo": "sabias",
+            "numero": "1986",
+            "dato": "año en que De'Longhi lanzó el primer Pinguino",
+            "voz": "¿Sabías que el Pinguino nació en mil novecientos ochenta y seis? De'Longhi lo lanzó como uno de los primeros aires portátiles para casa. Gustó tanto, que la propia marca cuenta que se volvió sinónimo de aire acondicionado portátil y llegó a millones de hogares.",
+            "sub": "¿Sabías que el Pinguino nació en 1986? Fue de los primeros aires portátiles para casa y se volvió sinónimo de aire portátil en millones de hogares."
+        },
+        {
+            "tipo": "specs",
+            "voz": "Los datos clave. Usa gas R treinta y dos, que según la marca es tres veces más ecológico que otras opciones. Desperdicia hasta diecisiete por ciento menos energía. Tiene control remoto con temporizador programable. Y su filtro se lava, así que lo limpias y lo vuelves a poner.",
+            "sub": "Gas R32, 3 veces más ecológico según la marca. Hasta 17% menos energía desperdiciada. Control remoto con timer. Filtro lavable.",
+            "specs": [
+                [
+                    "",
+                    "R32",
+                    "gas refrigerante más ecológico"
+                ],
+                [
+                    "",
+                    "17%",
+                    "menos energía desperdiciada"
+                ],
+                [
+                    "",
+                    "Timer",
+                    "programable con control remoto"
+                ]
+            ],
+            "img": "img_0.jpg"
+        },
+        {
+            "tipo": "lista",
+            "kicker": "LO QUE CASI NADIE SABE",
+            "icono": "🤫",
+            "voz": "Ahora, lo que casi nadie sabe. Su pantalla baja el brillo sola, para que no te moleste la luz en la noche. El modo deshumidificador sirve todo el año, sobre todo en lugares húmedos o en temporada de lluvias. Y en velocidad baja trabaja más silencioso, perfecto para dormir.",
+            "sub": "La pantalla baja su brillo sola de noche. El deshumidificador sirve todo el año en lugares húmedos. En velocidad baja es más silencioso.",
+            "items": [
+                "La pantalla baja su brillo sola para que duermas mejor",
+                "El modo deshumidificador sirve todo el año en lugares húmedos",
+                "En velocidad baja trabaja más silencioso"
+            ],
+            "pexels": "12742709 4536569"
+        },
+        {
+            "tipo": "foto",
+            "rotulo": "Ideal para",
+            "detalle": "Recámaras, home office y depas rentados",
+            "voz": "¿Para quién es ideal? Para quien renta y no puede instalar un minisplit. Para tu home office, para trabajar fresco. Para la recámara de los niños o la tuya. Y para quien vive en la costa o en tierra caliente, donde el calor regresa antes de lo que crees.",
+            "sub": "Para depas rentados sin minisplit, tu home office, la recámara de los niños o la tuya, y para la costa y tierra caliente.",
+            "img": "img_2.jpg",
+            "pexels": "17041569 34237005"
+        },
+        {
+            "tipo": "lista",
+            "kicker": "POR QUÉ VALE LA PENA",
+            "icono": "✓",
+            "voz": "¿Por qué vale la pena? Porque es De'Longhi, con cuarenta años haciendo Pinguinos. Porque es tres en uno. Porque lo instalas tú, con el kit incluido. Y porque lo mueves al cuarto donde estés. Además, comprarlo fuera de temporada es de lo más inteligente. Por lo que cuesta hoy, es una gran compra.",
+            "sub": "Marca con 40 años de Pinguinos, 3 en 1, lo instalas tú y lo mueves a cualquier cuarto. Por lo que cuesta hoy, es una gran compra.",
+            "items": [
+                "De'Longhi: 40 años haciendo Pinguinos",
+                "3 en 1: enfría, deshumidifica y ventila",
+                "Lo instalas tú: kit de ventana incluido",
+                "Lo mueves a cualquier cuarto"
+            ]
+        },
+        {
+            "tipo": "precio",
+            "voz": "Normalmente cuesta 9,499 pesos, y hoy lo encontramos en 3,082. Te ahorras 6,417 pesos.",
+            "sub": "Antes $9,499. Hoy $3,082. Te ahorras $6,417."
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Recámara o home office?",
+            "voz": "Prepárate desde hoy para el calor que viene y duerme fresco todo el año. El enlace está en ultraofertas punto eme equis. Y cuéntame en los comentarios: ¿dónde lo pondrías, en tu recámara o en tu home office?",
+            "sub": "Prepárate para el calor que viene. Enlace en ultraofertas.mx. ¿Dónde lo pondrías: recámara o home office?"
+        }
+    ],
+    "voz": "Fenrir",
+    "audio_unico": "voz_completa.wav"
+}
