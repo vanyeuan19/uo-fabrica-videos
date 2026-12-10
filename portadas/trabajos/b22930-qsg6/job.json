@@ -1,0 +1,29 @@
+{
+    "estilo": "G",
+    "col": "#8a5a00",
+    "w": [
+        "JUGUETES"
+    ],
+    "wf": "JUGUETES",
+    "sec": "Regalos",
+    "g": "Juguetes con descuento para Navidad y Día de Reyes",
+    "tit": [
+        {
+            "e": "Para imaginar",
+            "t": "Juegos para jugar a imaginar"
+        },
+        {
+            "e": "Para pensar",
+            "t": "Retos para toda la familia"
+        },
+        {
+            "e": "Para rodar",
+            "t": "Opciones para salir a rodar"
+        }
+    ],
+    "imgs": [
+        "p1.jpg",
+        "p2.jpg",
+        "p3.jpg"
+    ]
+}
