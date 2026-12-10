@@ -1,0 +1,30 @@
+{
+    "estilo": "G",
+    "col": "#9b1c6c",
+    "w": [
+        "REGALOS",
+        "GAMERS"
+    ],
+    "wf": "REGALOS PARA GAMERS",
+    "sec": "Gaming",
+    "g": "Regalos para gamers con descuento",
+    "tit": [
+        {
+            "e": "JUEGOS",
+            "t": "Opciones para PlayStation y Xbox"
+        },
+        {
+            "e": "VOLANTE",
+            "t": "Ideal para fanáticos de carreras"
+        },
+        {
+            "e": "HEADSETS",
+            "t": "Mejora el juego en línea"
+        }
+    ],
+    "imgs": [
+        "p1.jpg",
+        "p2.jpg",
+        "p3.jpg"
+    ]
+}
