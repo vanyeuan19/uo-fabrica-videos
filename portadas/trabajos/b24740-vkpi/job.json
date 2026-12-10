@@ -1,0 +1,28 @@
+{
+    "estilo": "D",
+    "col": "#9a4a17",
+    "w": [
+        "LUCES",
+        "ADORNOS"
+    ],
+    "wf": "LUCES Y ADORNOS NAVIDEÑOS",
+    "sec": "Hogar y cocina",
+    "g": "Luces y adornos navideños por menos de $500 para tu casa",
+    "tit": [
+        {
+            "e": "FACHADA Y VENTANAS",
+            "t": "Luces de cascada para destacar"
+        },
+        {
+            "e": "DETALLES DEL ÁRBOL",
+            "t": "Ideas para combinar sin gastar"
+        },
+        {
+            "e": "PREVENCIÓN EN CASA",
+            "t": "Seguridad antes de conectar todo"
+        }
+    ],
+    "imgs": [
+        "p1.jpg"
+    ]
+}
