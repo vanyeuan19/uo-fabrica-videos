@@ -1,0 +1,31 @@
+{
+    "estilo": "F",
+    "col": "#3f7d12",
+    "w": [
+        "RE",
+        "GA",
+        "LOS"
+    ],
+    "wf": "REGALOS",
+    "sec": "Por menos de…",
+    "g": "Regalos para él por menos de $500",
+    "tit": [
+        {
+            "e": "Perfume diario",
+            "t": "Un perfume para uso diario"
+        },
+        {
+            "e": "Ropa útil",
+            "t": "Elige ropa que sí se usa"
+        },
+        {
+            "e": "Presupuesto",
+            "t": "Arma un regalo con poco presupuesto"
+        }
+    ],
+    "imgs": [
+        "p1.jpg",
+        "p2.jpg",
+        "p3.jpg"
+    ]
+}
