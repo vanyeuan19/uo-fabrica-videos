@@ -1,0 +1,29 @@
+{
+    "estilo": "F",
+    "col": "#c0392b",
+    "w": [
+        "LECHE",
+        "EN",
+        "POLVO"
+    ],
+    "wf": "LECHE EN POLVO",
+    "sec": "Noticias de ahorro",
+    "g": "¿Cuál es la mejor leche en polvo? Lo que encontró la Profeco",
+    "tit": [
+        {
+            "e": "ANÁLISIS",
+            "t": "Qué se analizó en el estudio"
+        },
+        {
+            "e": "CALIDAD",
+            "t": "Las que salieron mejor evaluadas"
+        },
+        {
+            "e": "ETIQUETAS",
+            "t": "Leche lacteo combinado o bebida"
+        }
+    ],
+    "imgs": [
+        "p1.jpg"
+    ]
+}
