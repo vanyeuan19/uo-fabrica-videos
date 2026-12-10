@@ -1,0 +1,78 @@
+{
+    "id": 25026,
+    "marca": "Chemical Guys",
+    "modelo": "HydroThread 473 ml",
+    "antes": 1098.98,
+    "precio": 314.99,
+    "color": "#22e584",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41ZF-OcOkKL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41rQ291sFKL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/61cTiMwU0oL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Cansado de las manchas en tus telas?",
+            "voz": "¿Cansado de que los líquidos arruinen tus asientos y alfombras?",
+            "sub": "¿Cansado de que los líquidos arruinen tus asientos y alfombras?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "HydroThread 473 ml",
+            "detalle": "Protector cerámico de tejidos",
+            "voz": "Conoce este protector cerámico para telas de cuatro cientos setenta y tres mililitros, ideal para autos y hogar.",
+            "sub": "Conoce este protector cerámico para telas de 473 ml, ideal para autos y hogar."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Barrera superhidrofóbica",
+                    "Repela líquidos y manchas con tecnología SiO2."
+                ],
+                [
+                    "",
+                    "Protección contra rayos UV",
+                    "Evita la decoloración manteniendo el color original."
+                ],
+                [
+                    "",
+                    "Fórmula de fácil aplicación",
+                    "Solo rocía, trabaja en las fibras y limpia."
+                ]
+            ],
+            "voz": "Crea una barrera superhidrofóbica que repele líquidos. Protege contra los rayos UV evitando la decoloración. Su fórmula es fácil de aplicar.",
+            "sub": "Crea una barrera superhidrofóbica que repele líquidos. Protege contra los rayos UV evitando la decoloración. Su fórmula es fácil de aplicar."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Asientos de auto",
+                "Alfombras",
+                "Muebles"
+            ],
+            "voz": "Consíguelo ahora en UltraOfertas punto eme equ y protege tus telas contra derrames y manchas accidentales fácilmente.",
+            "sub": "Consíguelo ahora en UltraOfertas.mx y protege tus telas contra derrames y manchas accidentales fácilmente."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba mil noventa y nueve pesos. Hoy está en trescientos quince pesos. Te ahorras setecientos ochenta y cuatro.",
+            "sub": "Antes $1,099. Hoy $315. Te ahorras $784."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
