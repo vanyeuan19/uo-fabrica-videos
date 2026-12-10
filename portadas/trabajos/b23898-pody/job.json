@@ -1,0 +1,31 @@
+{
+    "estilo": "F",
+    "col": "#b34700",
+    "w": [
+        "DES",
+        "CUEN",
+        "TOS"
+    ],
+    "wf": "DESCUENTOS",
+    "sec": "Eventos",
+    "g": "BB15MX acaba el martes 8 y la Nocturna llega el viernes 11",
+    "tit": [
+        {
+            "e": "BODEGA AURRERÁ",
+            "t": "BB15MX termina el martes ocho"
+        },
+        {
+            "e": "LA NOCTURNA",
+            "t": "Disponible del once al trece"
+        },
+        {
+            "e": "GUÍA ÚTIL",
+            "t": "Descubre cuál venta te conviene"
+        }
+    ],
+    "imgs": [
+        "p1.jpg",
+        "p2.jpg",
+        "p3.jpg"
+    ]
+}
