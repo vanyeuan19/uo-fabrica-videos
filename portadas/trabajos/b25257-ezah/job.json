@@ -1,0 +1,27 @@
+{
+    "estilo": "G",
+    "col": "#c0392b",
+    "w": [
+        "CALDOS",
+        "EN",
+        "POLVO"
+    ],
+    "wf": "CALDOS EN POLVO Y CUBO",
+    "sec": "Noticias de ahorro",
+    "g": "Caldos en polvo y en cubo",
+    "tit": [
+        {
+            "e": "Estudio Profeco",
+            "t": "Qué revisó la Profeco en cubos"
+        },
+        {
+            "e": "Sodio",
+            "t": "Los de menos y más sodio"
+        },
+        {
+            "e": "Etiquetado",
+            "t": "Las observaciones de etiquetado en marcas"
+        }
+    ],
+    "imgs": []
+}
