@@ -1,0 +1,30 @@
+{
+    "estilo": "F",
+    "col": "#6b3fa0",
+    "w": [
+        "BODEGA",
+        "AURRERÁ"
+    ],
+    "wf": "BODEGA AURRERÁ",
+    "sec": "Promos bancarias",
+    "g": "BB15MX en Bodega Aurrerá",
+    "tit": [
+        {
+            "e": "PROMOCIÓN VIGENTE",
+            "t": "Obtén quince por ciento extra"
+        },
+        {
+            "e": "BANCOS PARTICIPANTES",
+            "t": "Aplica pagando con BBVA o Invex"
+        },
+        {
+            "e": "VIGENCIA",
+            "t": "Promoción válida hasta el ocho de diciembre"
+        }
+    ],
+    "imgs": [
+        "p1.jpg",
+        "p2.jpg",
+        "p3.jpg"
+    ]
+}
