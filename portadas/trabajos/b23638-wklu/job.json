@@ -1,0 +1,30 @@
+{
+    "estilo": "G",
+    "col": "#9a4a17",
+    "w": [
+        "ALMOHADAS",
+        "CUBRE",
+        "COLCHON"
+    ],
+    "wf": "ALMOHADAS Y CUBRE COLCHÓN",
+    "sec": "Hogar y cocina",
+    "g": "¿TU CAMA ES UN HIELO?",
+    "tit": [
+        {
+            "e": "SUEÑO REPARADOR",
+            "t": "Elige la almohada según tu postura"
+        },
+        {
+            "e": "CUIDA TU CAMA",
+            "t": "Descubre los beneficios del cubre colchón"
+        },
+        {
+            "e": "CONSEJOS ÚTILES",
+            "t": "Cuándo cambiar tus accesorios de cama"
+        }
+    ],
+    "imgs": [
+        "p1.jpg",
+        "p2.jpg"
+    ]
+}
