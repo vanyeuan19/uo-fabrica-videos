@@ -1,0 +1,29 @@
+{
+    "estilo": "H",
+    "col": "#9b1c6c",
+    "w": [
+        "REGA",
+        "LOS"
+    ],
+    "wf": "REGALOS",
+    "sec": "Gaming",
+    "g": "Regalos grandes a mitad de precio",
+    "tit": [
+        {
+            "e": "A mitad de precio",
+            "t": "Encuentra grandes descuentos disponibles ahora"
+        },
+        {
+            "e": "Para la sala",
+            "t": "Lleva la barra de sonido LG"
+        },
+        {
+            "e": "Paga menos",
+            "t": "Aprovecha meses sin intereses en compras"
+        }
+    ],
+    "imgs": [
+        "p1.jpg",
+        "p2.jpg"
+    ]
+}
