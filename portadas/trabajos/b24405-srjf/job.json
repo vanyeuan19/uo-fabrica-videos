@@ -1,0 +1,31 @@
+{
+    "estilo": "G",
+    "col": "#8a5a00",
+    "w": [
+        "TECNOLOGIA",
+        "PARA",
+        "REGALAR"
+    ],
+    "wf": "TECNOLOGIA PARA REGALAR",
+    "sec": "Regalos",
+    "g": "Tecnología para regalar",
+    "tit": [
+        {
+            "e": "CASA INTELIGENTE",
+            "t": "Inicia con la bocina inteligente"
+        },
+        {
+            "e": "CAMBIO DE CELULAR",
+            "t": "Elige el smartphone ideal hoy"
+        },
+        {
+            "e": "RENOVAR LA SALA",
+            "t": "Pantallas grandes con gran definicion"
+        }
+    ],
+    "imgs": [
+        "p1.jpg",
+        "p2.jpg",
+        "p3.jpg"
+    ]
+}
