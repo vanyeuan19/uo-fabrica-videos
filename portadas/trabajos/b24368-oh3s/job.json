@@ -1,0 +1,28 @@
+{
+    "estilo": "H",
+    "col": "#8a5a00",
+    "w": [
+        "AUDÍFONOS"
+    ],
+    "wf": "AUDÍFONOS",
+    "sec": "Regalos",
+    "g": "De botón o de diadema",
+    "tit": [
+        {
+            "e": "DE BOTÓN",
+            "t": "Ligeros y siempre a la mano"
+        },
+        {
+            "e": "DE DIADEMA",
+            "t": "Comodidad para sesiones largas"
+        },
+        {
+            "e": "GUÍA DE COMPRA",
+            "t": "Qué revisar antes de elegir"
+        }
+    ],
+    "imgs": [
+        "p1.jpg",
+        "p2.jpg"
+    ]
+}
