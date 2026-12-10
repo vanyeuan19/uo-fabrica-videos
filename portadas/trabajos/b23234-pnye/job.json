@@ -1,0 +1,29 @@
+{
+    "estilo": "D",
+    "col": "#c0392b",
+    "w": [
+        "CREDITO",
+        "NAVI",
+        "DEX"
+    ],
+    "wf": "CREDITO NAVIDENO",
+    "sec": "Noticias de ahorro",
+    "g": "Compras a crédito en Navidad",
+    "tit": [
+        {
+            "e": "PUNTOS CLAVE",
+            "t": "Seis recomendaciones para revisar antes"
+        },
+        {
+            "e": "EJEMPLO REAL",
+            "t": "Compara precios antes de decidir"
+        },
+        {
+            "e": "DERECHOS",
+            "t": "Usa el crédito a tu favor"
+        }
+    ],
+    "imgs": [
+        "p1.png"
+    ]
+}
