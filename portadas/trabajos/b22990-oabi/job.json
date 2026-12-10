@@ -1,0 +1,30 @@
+{
+    "estilo": "H",
+    "col": "#9a4a17",
+    "w": [
+        "REGALOS",
+        "COCINA"
+    ],
+    "wf": "REGALOS DE COCINA",
+    "sec": "Hogar y cocina",
+    "g": "Cafeteras, freidora y licuadoras con descuento para regalar",
+    "tit": [
+        {
+            "e": "PARA REGALAR",
+            "t": "Opciones para café sin complicaciones"
+        },
+        {
+            "e": "EQUIPO DE COCINA",
+            "t": "Freidoras y licuadoras con descuento"
+        },
+        {
+            "e": "CONSEJOS ÚTILES",
+            "t": "Cuidados para que duren más"
+        }
+    ],
+    "imgs": [
+        "p1.jpg",
+        "p2.jpg",
+        "p3.jpg"
+    ]
+}
