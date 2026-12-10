@@ -15,6 +15,53 @@ import render as R
 E = lambda s: html.escape(str(s or ''), quote=True)
 AMBIENTE = ['29631359', '34504957', '17303434', '36443796', '11372905']
 
+# 10 dic 2026 (Sergio: «a partir de hoy que salgan así todos los reels», el estilo del reel de la Profeco):
+# si el guion no trae tomas por escena, cada escena lleva una toma de Pexels del tema del producto (manos y objetos,
+# sin caras ni marcas), y los fondos se ven claros (BRILLO). Un trabajo puede traer su propio css_extra.
+TEMAS = [
+    ('audio', r'aud[ií]fono|bocina|barra de sonido|earbud|auricular|headphone|soundbar|parlante', ['4982735', '6278820', '4113236']),
+    ('tec', r'laptop|computadora|celular|smartphone|tel[eé]fono|tablet|ipad|monitor|pantalla|smart ?tv|televisi|c[aá]mara|smartwatch|reloj inteligente|cargador|timbre|alarma|c[aá]mara de seguridad|power ?bank|router|teclado|mouse|impresora|ssd|disco duro|memoria|consola|nintendo|playstation|xbox|switch|gamer|videojuego|alexa|echo|kindle',
+     ['4113236', '6278820', '4982735']),
+    ('cocina', r'freidora|licuadora|cafetera|sart[eé]n|olla|batidora|horno|microondas|refrigerador|cocina|vajilla|cuchillo|tostador|extractor de jugo|procesador de alimentos|parrilla',
+     ['19043388', '4057917', '8626272', '1793152', '27618474', '5542074']),
+    ('belleza', r'perfume|fragancia|eau de|loci[oó]n|crema|maquillaje|shampoo|secadora de (pelo|cabello)|plancha de cabello|rasuradora|afeitadora|cosm[eé]tic|labial',
+     ['8447672', '10322273', '7815759', '8447604']),
+    ('moda', r'tenis|zapato|zapatilla|playera|pantal[oó]n|jeans|sudadera|chamarra|vestido|bolsa|mochila|calcet|ropa|gorra|lentes|reloj|cartera|sneaker',
+     ['8306450', '8195083', '8322393']),
+    ('hogar', r'aspiradora|trapeador|limpieza|colch[oó]n|almohada|s[aá]bana|ventilador|calentador|l[aá]mpara|cortina|organizador|robot|purificador|humidificador|edred[oó]n',
+     ['4109338', '6914045', '7351719', '7641641']),
+    ('viaje', r'maleta|equipaje|viaje|vuelo|hotel|aerol[ií]nea|aeropuerto', ['3701066', '853905', '13876734', '1169852']),
+    ('mascotas', r'perro|gato|mascota|croqueta', ['10894181', '5728458', '854179']),
+    ('fitness', r'pesas|mancuerna|caminadora|yoga|gym|gimnasio|ejercicio|fitness|prote[ií]na', ['6389061', '7801722']),
+    ('super', r'leche|despensa|caf[eé] |cereal|aceite|detergente|s[uú]per', ['855732', '855303', '29376327', '3929080']),
+    ('dinero', r'ahorro|cr[eé]dito|tarjeta|banco|aguinaldo|precio|meses sin intereses|msi', ['5253412', '4524511']),
+]
+COMPRAS = ['4440949', '4440948', '4440951', '29376327']
+BRILLO = ('.broll{opacity:.92;filter:saturate(1.15) contrast(1.05)}'
+          '#velo,.velo{background:linear-gradient(180deg,rgba(7,11,26,.55) 0%,rgba(7,11,26,.12) 30%,rgba(7,11,26,.12) 52%,'
+          'rgba(7,11,26,.75) 72%,rgba(7,11,26,.95) 100%)}.scene .in{text-shadow:0 4px 22px rgba(0,0,0,.75)}')
+
+
+def tema_de(texto):
+    t = (texto or '').lower()
+    for _nombre, rx, ids in TEMAS:
+        if re.search(rx, t):
+            return ids
+    return None
+
+
+def tomas_por_escena(c):
+    """Pone "pexels" a cada escena que no lo trae: tema de la propia escena o, si no, el del video completo."""
+    segs = c.get('segs') or []
+    if any(s.get('pexels') for s in segs):
+        return
+    txt_seg = lambda s: ' '.join(str(s.get(k) or '') for k in ('titulo', 'rotulo', 'detalle', 'kicker', 'voz', 'modelo'))
+    general = (tema_de(' '.join([str(c.get('modelo') or ''), str(c.get('tema') or '')]))
+               or tema_de(' '.join(txt_seg(s) for s in segs)) or COMPRAS)
+    for k, s in enumerate(segs):
+        ids = tema_de(txt_seg(s)) or general
+        s['pexels'] = '%s %s' % (ids[k % len(ids)], ids[(k + 1) % len(ids)])
+
 
 def pesos(v):
     try:
@@ -221,7 +268,7 @@ def armar(c, plantilla, ambiente):
                  '<div id="velo" class="clip velo" data-start="0" data-duration="%.2f" data-track-index="6"></div>') % (TOTAL, TOTAL)
     pie = '<div id="pie" class="clip pie" data-start="0" data-duration="%.2f" data-track-index="7">%s%s</div>' % (TOTAL, E(c.get('pie') or ''), ' · Video: Pexels' if ambiente else '')
     css = open(os.path.join(R.V4, 'hf.css'), encoding='utf-8').read().replace('#FFD400', acc if re.match(r'^#[0-9a-fA-F]{6}$', acc) else '#FFD400')
-    css += str(c.get('css_extra') or '').replace('</', '')  # 10 dic 2026: CSS extra por trabajo (reels de la Profeco)
+    css += str(c.get('css_extra') or BRILLO).replace('</', '')  # 10 dic 2026: fondos claros en todos los reels; un trabajo puede traer su css_extra
     return '''<!doctype html>
 <html lang="es" data-resolution="portrait">
 <head><meta charset="UTF-8"><meta name="viewport" content="width=1080, height=1920">
@@ -261,10 +308,19 @@ def main(trab):
             shutil.copy(os.path.join(base, f), os.path.join(proy, 'assets', f))
     c['img0'] = 'assets/img_0.jpg'
     shutil.move(audio, os.path.join(proy, 'assets', 'audio.wav'))
-    for k, s in enumerate(c['segs']):  # tomas de ambiente por escena (videos largos): "pexels": "id1 id2"
+    if not os.environ.get('UO_SIN_TOMAS_TEMA'):
+        tomas_por_escena(c)
+    hechas = {}
+    for k, s in enumerate(c['segs']):  # tomas de ambiente por escena: "pexels": "id1 id2" (la segunda es respaldo)
         if s.get('pexels'):
             for vid in str(s['pexels']).split():
-                if bajar_uno(vid, os.path.join(proy, 'assets', 'b_%d.mp4' % k)):
+                dest = os.path.join(proy, 'assets', 'b_%d.mp4' % k)
+                if vid in hechas:
+                    shutil.copy(hechas[vid], dest)
+                    s['ambiente'] = 'assets/b_%d.mp4' % k
+                    break
+                if bajar_uno(vid, dest):
+                    hechas[vid] = dest
                     s['ambiente'] = 'assets/b_%d.mp4' % k
                     break
     amb = bajar_ambiente(trab, os.path.join(proy, 'assets', 'ambiente.mp4'))
