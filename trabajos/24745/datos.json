@@ -1,0 +1,78 @@
+{
+    "id": 24745,
+    "marca": "Armani Exchange",
+    "modelo": "Reloj Cayde 42mm",
+    "antes": 3999,
+    "precio": 2316.3,
+    "color": "#ff8a1f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/316gitUzCXL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41VMKbgr8UL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31q8FGtED9L._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas un reloj urbano y audaz?",
+            "voz": "¿Buscas un reloj audaz y de diseño urbano?",
+            "sub": "¿Buscas un reloj audaz y de diseño urbano?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Reloj Cayde 42mm",
+            "detalle": "Caja de acero inoxidable",
+            "voz": "Conoce este reloj de acero inoxidable con carátula negra, ideal para creadores de tendencias con estilo metropolitano.",
+            "sub": "Conoce este reloj de acero inoxidable con carátula negra, ideal para creadores de tendencias con estilo metropolitano."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Caja redonda",
+                    "medida de 42 mm y cristal mineral"
+                ],
+                [
+                    "",
+                    "Movimiento clásico",
+                    "sistema de cuarzo de tres agujas"
+                ],
+                [
+                    "",
+                    "Resistente al agua",
+                    "hasta 50 m para nadar poco profundo"
+                ]
+            ],
+            "voz": "Tiene caja redonda de cuarenta y dos milímetros con cristal mineral. Movimiento de cuarzo de tres agujas. Resiste agua hasta cincuenta metros.",
+            "sub": "Tiene caja redonda de 42 mm con cristal mineral. Movimiento de cuarzo de tres agujas. Resiste agua hasta 50 m."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Urbano",
+                "Casual",
+                "Formal"
+            ],
+            "voz": "Es perfecto por su diseño metropolitano y materiales sólidos que combinan con cualquier atuendo diario.",
+            "sub": "Es perfecto por su diseño metropolitano y materiales sólidos que combinan con cualquier atuendo diario."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba tres mil novecientos noventa y nueve pesos. Hoy está en dos mil trescientos dieciséis pesos. Te ahorras mil seiscientos ochenta y tres.",
+            "sub": "Antes $3,999. Hoy $2,316. Te ahorras $1,683."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
