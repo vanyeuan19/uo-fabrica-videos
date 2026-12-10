@@ -1,0 +1,29 @@
+{
+    "estilo": "F",
+    "col": "#c0392b",
+    "w": [
+        "VUELOS",
+        "TULUM"
+    ],
+    "wf": "VUELOS A TULUM",
+    "sec": "Noticias de ahorro",
+    "g": "Mexicana suma 24 vuelos AIFA-Tulum para vacaciones de invierno",
+    "tit": [
+        {
+            "e": "NUEVA RUTA",
+            "t": "Mexicana suma vuelos en invierno"
+        },
+        {
+            "e": "AEROLÍNEAS",
+            "t": "Descubre cuáles vuelan a Tulum"
+        },
+        {
+            "e": "PLANEA TU VIAJE",
+            "t": "Consejos clave para tus vacaciones"
+        }
+    ],
+    "imgs": [
+        "p1.jpg",
+        "p2.jpg"
+    ]
+}
