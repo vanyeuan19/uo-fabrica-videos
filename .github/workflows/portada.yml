@@ -26,6 +26,7 @@ jobs:
           sparse-checkout: |
             portadas/render.js
             portadas/mezcla.py
+            portadas/cuerpo.js
             portadas/trabajos/${{ inputs.trabajo }}
           sparse-checkout-cone-mode: false
       - uses: actions/setup-node@v4
@@ -56,11 +57,16 @@ jobs:
           done
           ls -la
       - name: Armar la portada
-        run: node portadas/render.js "portadas/trabajos/$TRABAJO" "portadas/salida/$TRABAJO.jpg"
+        run: |
+          if [ -f "portadas/trabajos/$TRABAJO/cuerpo.json" ]; then
+            node portadas/cuerpo.js "portadas/trabajos/$TRABAJO" "portadas/salida/$TRABAJO"
+          else
+            node portadas/render.js "portadas/trabajos/$TRABAJO" "portadas/salida/$TRABAJO.jpg"
+          fi
       - name: Guardar
         run: |
           git config user.name "uo-fabrica"
           git config user.email "fabrica@ultraofertas.mx"
-          git add --sparse -f "portadas/salida/$TRABAJO.jpg"
+          for f in portadas/salida/$TRABAJO.jpg portadas/salida/$TRABAJO-c*.jpg; do if [ -f "$f" ]; then git add --sparse -f "$f"; fi; done
           git commit -m "portada $TRABAJO" || exit 0
           for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
