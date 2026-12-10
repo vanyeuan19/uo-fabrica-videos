@@ -1,0 +1,28 @@
+{
+    "estilo": "G",
+    "col": "#3f7d12",
+    "w": [
+        "REGALOS",
+        "POSADAS"
+    ],
+    "wf": "REGALOS PARA POSADAS",
+    "sec": "Por menos de…",
+    "g": "Detalles de menos de $300 para posadas e intercambios de oficina",
+    "tit": [
+        {
+            "e": "EN LA OFICINA",
+            "t": "Opciones ideales para el escritorio"
+        },
+        {
+            "e": "CUIDADO PERSONAL",
+            "t": "Detalles para consentir la piel"
+        },
+        {
+            "e": "AHORRO",
+            "t": "Cómo quedar bien con poco"
+        }
+    ],
+    "imgs": [
+        "p1.jpg"
+    ]
+}
