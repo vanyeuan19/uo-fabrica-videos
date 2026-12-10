@@ -34,7 +34,8 @@ TEMAS = [
     ('mascotas', r'perro|gato|mascota|croqueta', ['10894181', '5728458', '854179']),
     ('fitness', r'pesas|mancuerna|caminadora|yoga|gym|gimnasio|ejercicio|fitness|prote[ií]na', ['6389061', '7801722']),
     ('super', r'leche|despensa|caf[eé] |cereal|aceite|detergente|s[uú]per', ['855732', '855303', '29376327', '3929080']),
-    ('dinero', r'ahorro|cr[eé]dito|tarjeta|banco|aguinaldo|precio|meses sin intereses|msi', ['5253412', '4524511']),
+    # Dinero SIEMPRE en pesos mexicanos (Sergio, 10 dic): fotos de billetes mexicanos con movimiento lento ("f" = foto).
+    ('dinero', r'ahorro|cr[eé]dito|tarjeta|banco|aguinaldo|precio|pesos|meses sin intereses|msi', ['f8350988', 'f5872728']),
 ]
 COMPRAS = ['4440949', '4440948', '4440951', '29376327']
 BRILLO = ('.broll{opacity:.92;filter:saturate(1.15) contrast(1.05)}'
@@ -79,7 +80,32 @@ def bajar_ambiente(trab, dest):
     return False
 
 
+def foto_en_video(fid, dest):
+    """Foto de Pexels (id con prefijo f) convertida en toma de 70 s con acercamiento lento (Ken Burns)."""
+    tmp = dest + '.jpg'
+    try:
+        req = urllib.request.Request('https://images.pexels.com/photos/%s/pexels-photo-%s.jpeg?auto=compress&cs=tinysrgb&w=1920' % (fid, fid),
+                                     headers={'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/124 Safari/537.36'})
+        with urllib.request.urlopen(req, timeout=60) as r, open(tmp, 'wb') as fh:
+            shutil.copyfileobj(r, fh)
+        if os.path.getsize(tmp) > 20000:
+            subprocess.run(['ffmpeg', '-nostdin', '-loglevel', 'error', '-y', '-loop', '1', '-framerate', '30', '-i', tmp, '-t', '70', '-an', '-vf',
+                            "scale=1620:2880:force_original_aspect_ratio=increase,crop=1620:2880,"
+                            "zoompan=z='min(1+0.0004*in,1.4)':d=1:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=1080x1920:fps=30",
+                            '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '28', '-pix_fmt', 'yuv420p', dest], check=True)
+            print('ambiente foto', fid)
+            return True
+    except Exception as e:
+        print('ambiente foto fallo', fid, e)
+    finally:
+        if os.path.exists(tmp):
+            os.remove(tmp)
+    return False
+
+
 def bajar_uno(vid, dest):
+    if str(vid).startswith('f'):
+        return foto_en_video(str(vid)[1:], dest)
     for _ in range(1):
         tmp = dest + '.tmp'
         try:
