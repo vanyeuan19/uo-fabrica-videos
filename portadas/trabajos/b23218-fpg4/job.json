@@ -1,0 +1,30 @@
+{
+    "estilo": "G",
+    "col": "#8a5a00",
+    "w": [
+        "REGA",
+        "LOS"
+    ],
+    "wf": "REGALOS",
+    "sec": "Regalos",
+    "g": "Intercambio navideño",
+    "tit": [
+        {
+            "e": "MÚSICA",
+            "t": "Ideales para quien trae audífonos"
+        },
+        {
+            "e": "OFICINA",
+            "t": "Opciones para la escuela o trabajo"
+        },
+        {
+            "e": "DETALLES",
+            "t": "Alternativas que siempre funcionan bien"
+        }
+    ],
+    "imgs": [
+        "p1.jpg",
+        "p2.jpg",
+        "p3.jpg"
+    ]
+}
