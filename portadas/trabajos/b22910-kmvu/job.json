@@ -1,0 +1,30 @@
+{
+    "estilo": "F",
+    "col": "#b34700",
+    "w": [
+        "PROMOS",
+        "BANCARIAS"
+    ],
+    "wf": "PROMOS BANCARIAS",
+    "sec": "Eventos",
+    "g": "Promos bancarias de la semana",
+    "tit": [
+        {
+            "e": "Bodega Aurrerá",
+            "t": "Últimos días de la BB15MX"
+        },
+        {
+            "e": "Liverpool Nocturna",
+            "t": "Promociones especiales usando tu Banamex"
+        },
+        {
+            "e": "Finanzas sanas",
+            "t": "Cómo aprovechar ofertas sin endeudarte"
+        }
+    ],
+    "imgs": [
+        "p1.jpg",
+        "p2.jpg",
+        "p3.jpg"
+    ]
+}
