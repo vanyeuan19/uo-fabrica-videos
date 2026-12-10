@@ -1,0 +1,26 @@
+{
+    "estilo": "F",
+    "col": "#c0392b",
+    "w": [
+        "MANZANAS"
+    ],
+    "wf": "MANZANAS NAVIDEÑAS",
+    "sec": "Noticias de ahorro",
+    "g": "Ensalada de manzana navideña",
+    "tit": [
+        {
+            "e": "PRECIO POR KILO",
+            "t": "Compara el costo por cada variedad"
+        },
+        {
+            "e": "DÓNDE COMPRAR",
+            "t": "Encuentra la opción mucho más barata"
+        },
+        {
+            "e": "CONSEJOS DE AHORRO",
+            "t": "Aprende a comparar en tu ciudad"
+        }
+    ],
+    "imgs": [],
+    "foto": "foto.jpg"
+}
