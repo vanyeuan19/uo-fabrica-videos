@@ -1,0 +1,26 @@
+{
+    "estilo": "G",
+    "col": "#b0164f",
+    "w": [
+        "PERFUME"
+    ],
+    "wf": "PERFUME",
+    "sec": "Moda y belleza",
+    "g": "NO LE FALLES CON SU REGALO",
+    "tit": [
+        {
+            "e": "Clave",
+            "t": "EDP, EDT y otras siglas"
+        },
+        {
+            "e": "Clave",
+            "t": "Cómo se comporta en la piel"
+        },
+        {
+            "e": "Clave",
+            "t": "Qué preguntarte antes de regalar"
+        }
+    ],
+    "imgs": [],
+    "foto": "foto.jpg"
+}
