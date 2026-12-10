@@ -1,0 +1,112 @@
+{
+    "modelo": "Leche en polvo según la Profeco",
+    "color": "#FFD400",
+    "tts": "edge",
+    "voz_edge": "es-MX-JorgeNeural",
+    "pie": "Fuente: Profeco, Revista del Consumidor de diciembre 2026. Resumen de UltraOfertas.",
+    "segs": [
+        {
+            "tipo": "intro",
+            "kicker": "LO QUE DICE LA PROFECO",
+            "titulo": "¿Tu leche en polvo es leche?",
+            "detalle": "25 productos al laboratorio",
+            "pexels": "7121320 855732",
+            "voz": "¿La leche en polvo que compras de verdad es leche? La Profeco la mandó al laboratorio. Esto encontró.",
+            "sub": "¿La leche en polvo que compras de verdad es leche? La Profeco la mandó al laboratorio."
+        },
+        {
+            "tipo": "numero",
+            "kicker": "REVISTA DEL CONSUMIDOR · DICIEMBRE",
+            "numero": "25",
+            "detalle": "leches y lácteos en polvo analizados",
+            "pexels": "8540611 8530024",
+            "voz": "Analizó veinticinco leches y lácteos en polvo.",
+            "sub": "Analizó 25 leches y lácteos en polvo."
+        },
+        {
+            "tipo": "numero",
+            "kicker": "DE JULIO A OCTUBRE",
+            "numero": "2,153",
+            "detalle": "pruebas de laboratorio",
+            "pexels": "9373274 8533503",
+            "voz": "Con dos mil ciento cincuenta y tres pruebas, de julio a octubre.",
+            "sub": "2,153 pruebas, de julio a octubre."
+        },
+        {
+            "tipo": "lista",
+            "kicker": "LAS QUE SALIERON MEJOR",
+            "icono": "✓",
+            "items": [
+                "Alpura Clásica",
+                "Valley Foods entera",
+                "Alpura Kids"
+            ],
+            "pexels": "855303 6901285",
+            "voz": "Las que salieron mejor, sin fallas señaladas: Alpura Clásica, Valley Foods entera y Alpura Kids.",
+            "sub": "Sin fallas: Alpura Clásica, Valley Foods entera y Alpura Kids."
+        },
+        {
+            "tipo": "numero",
+            "kicker": "LA DE MÁS PROTEÍNA",
+            "numero": "8 g",
+            "detalle": "Alpura deslactosada, por vaso de 240 ml",
+            "pexels": "4786587 855732",
+            "voz": "Y la que más proteína dio fue la deslactosada de Alpura: ocho gramos por vaso.",
+            "sub": "La de más proteína: Alpura deslactosada, 8 g por vaso."
+        },
+        {
+            "tipo": "lista",
+            "kicker": "CON OBSERVACIONES",
+            "icono": "⚠️",
+            "items": [
+                "Nido Familia: proteína por debajo de la norma",
+                "Svelty: 348.8 g de 360 g declarados"
+            ],
+            "pexels": "7801722 6719385",
+            "voz": "Con observaciones: Nido Familia quedó por debajo de la proteína que pide la norma, y Svelty trae menos producto del que dice el empaque.",
+            "sub": "Nido Familia, por debajo en proteína. Svelty, menos producto del que declara."
+        },
+        {
+            "tipo": "lista",
+            "kicker": "TAMPOCO CUMPLIERON",
+            "icono": "⚠️",
+            "items": [
+                "Numalac y Dulce Día: sin la proteína mínima",
+                "Carnation Deslactosado: sello de exceso de grasas saturadas"
+            ],
+            "pexels": "29376327 3929080",
+            "voz": "Numalac y Dulce Día no llegaron a la proteína mínima. Y Carnation Deslactosado, que es bebida, fue el único con sello de exceso de grasas saturadas.",
+            "sub": "Numalac y Dulce Día, sin la proteína mínima. Carnation, con sello de grasas saturadas."
+        },
+        {
+            "tipo": "sabias",
+            "numero": "$17.19",
+            "dato": "Valley Foods por cada 100 g (Alpura Clásica: $21.38). Precios de octubre.",
+            "pexels": "5253412 4524511",
+            "voz": "¿Y el precio? En octubre, Valley Foods quedó en diecisiete pesos con diecinueve por cada cien gramos. Alpura Clásica, en veintiuno con treinta y ocho.",
+            "sub": "Por 100 g: Valley Foods $17.19 y Alpura Clásica $21.38."
+        },
+        {
+            "tipo": "lista",
+            "kicker": "ANTES DE COMPRAR",
+            "icono": "🔎",
+            "items": [
+                "Lee la denominación en la etiqueta",
+                "Leche, lácteo combinado y bebida no son lo mismo"
+            ],
+            "pexels": "8844987 6901285",
+            "voz": "Antes de comprar, lee la denominación: leche, lácteo combinado o bebida en polvo no son lo mismo, y los dos últimos aportan menos proteína.",
+            "sub": "Lee la denominación: leche, lácteo combinado o bebida no son lo mismo."
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Cuál compras tú?",
+            "pexels": "7781810 6804279",
+            "voz": "¿Cuál compras tú? El estudio completo está en el blog de UltraOfertas.",
+            "sub": "¿Cuál compras tú? Estudio completo en el blog de UltraOfertas."
+        }
+    ],
+    "img0": "img_0.jpg",
+    "plantilla": "largo",
+    "id": 24772
+}
