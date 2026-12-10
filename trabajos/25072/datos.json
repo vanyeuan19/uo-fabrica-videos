@@ -1,0 +1,78 @@
+{
+    "id": 25072,
+    "marca": "Mancera",
+    "modelo": "Cedrat Boise Eau de Parfum",
+    "antes": 3570.25,
+    "precio": 1864.11,
+    "color": "#3fb6ff",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41v8mvlVngL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31Jizndo-lL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41XxHW7isAL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas un perfume con presencia?",
+            "voz": "¿Buscas un Eau de Parfum con presencia distintiva hoy?",
+            "sub": "¿Buscas un Eau de Parfum con presencia distintiva hoy?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Cedrat Boise Eau de Parfum",
+            "detalle": "4 fl. oz.",
+            "voz": "Conoce el Mancera Cedrat Boise de cuatro onzas líquidas ideal para tus salidas y momentos personales.",
+            "sub": "Conoce el Mancera Cedrat Boise de 4 fl. oz. ideal para tus salidas y momentos personales."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Concentración",
+                    "Eau de Parfum"
+                ],
+                [
+                    "",
+                    "Formato",
+                    "Spray de cuatro onzas"
+                ],
+                [
+                    "",
+                    "Aplicación",
+                    "Directa y uniforme"
+                ]
+            ],
+            "voz": "Disfruta su concentración de Eau de Parfum. Su práctico formato en spray de cuatro onzas te da una aplicación directa y uniforme.",
+            "sub": "Disfruta su concentración de Eau de Parfum. Su práctico formato en spray de 4 fl. oz. te da una aplicación directa y uniforme."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Salidas",
+                "Rutina diaria",
+                "Regalo"
+            ],
+            "voz": "Conviene comprarlo porque acompaña tus actividades cotidianas brindando una experiencia olfativa constante y sin complicaciones.",
+            "sub": "Conviene comprarlo porque acompaña tus actividades cotidianas brindando una experiencia olfativa constante y sin complicaciones."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba tres mil quinientos setenta pesos. Hoy está en mil ochocientos sesenta y cuatro pesos. Te ahorras mil setecientos seis.",
+            "sub": "Antes $3,570. Hoy $1,864. Te ahorras $1,706."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
