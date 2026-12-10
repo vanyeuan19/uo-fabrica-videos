@@ -1,0 +1,30 @@
+{
+    "estilo": "G",
+    "col": "#b34700",
+    "w": [
+        "VENTA",
+        "NOCTUR",
+        "NA"
+    ],
+    "wf": "VENTA NOCTURNA",
+    "sec": "Eventos",
+    "g": "Venta Nocturna Liverpool diciembre 2026",
+    "tit": [
+        {
+            "e": "Fechas clave",
+            "t": "Conoce los dias de promocion"
+        },
+        {
+            "e": "Beneficios Banamex",
+            "t": "Obten bonificacion con tu tarjeta"
+        },
+        {
+            "e": "Aprovecha descuentos",
+            "t": "Prepara tus compras de temporada"
+        }
+    ],
+    "imgs": [
+        "p1.jpg",
+        "p2.webp"
+    ]
+}
