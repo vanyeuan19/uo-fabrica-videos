@@ -1,0 +1,78 @@
+{
+    "id": 24809,
+    "marca": "UltraOfertas.mx",
+    "modelo": "De'Longhi Pinguino PACEM370",
+    "antes": 9499,
+    "precio": 3081.71,
+    "color": "#ff8a1f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/31p6uifURxL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31mOQZONEfL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41vYP2u70GL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Sufres de calor en tu casa?",
+            "voz": "¿Buscas refrescar tu casa sin instalaciones fijas?",
+            "sub": "¿Buscas refrescar tu casa sin instalaciones fijas?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "De'Longhi Pinguino PACEM370",
+            "detalle": "Aire portátil once mil quinientos BTU",
+            "voz": "Conoce este aire acondicionado portátil tres en uno de De'Longhi, ideal para climatizar recámaras u oficinas.",
+            "sub": "Conoce este aire acondicionado portátil 3 en 1 de De'Longhi, ideal para climatizar recámaras u oficinas."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Potencia 11,500 BTU",
+                    "Enfriamiento rápido para espacios de hasta 46 metros cuadrados"
+                ],
+                [
+                    "",
+                    "Función 3 en 1",
+                    "Modo aire acondicionado, deshumidificador y ventilador"
+                ],
+                [
+                    "",
+                    "Fácil de mover",
+                    "Incluye ruedas, asa, kit de ventana y control remoto"
+                ]
+            ],
+            "voz": "Once mil quinientos BTU de potencia para espacios de hasta cuarenta y seis metros cuadrados. Funciona como aire, deshumidificador y ventilador. Incluye control y ruedas.",
+            "sub": "11,500 BTU de potencia para espacios de hasta 46 m². Funciona como aire, deshumidificador y ventilador. Incluye control y ruedas."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Recámara",
+                "Sala",
+                "Oficina"
+            ],
+            "voz": "Cómpralo hoy en UltraOfertas para disfrutar un ambiente fresco y sin humedad en cualquier habitación con total comodidad.",
+            "sub": "Cómpralo hoy en UltraOfertas para disfrutar un ambiente fresco y sin humedad en cualquier habitación con total comodidad."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba nueve mil cuatrocientos noventa y nueve pesos. Hoy está en tres mil ochenta y dos pesos. Te ahorras seis mil cuatrocientos diecisiete.",
+            "sub": "Antes $9,499. Hoy $3,082. Te ahorras $6,417."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
