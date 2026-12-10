@@ -1,0 +1,29 @@
+{
+    "estilo": "F",
+    "col": "#b0164f",
+    "w": [
+        "PER",
+        "FU",
+        "MES"
+    ],
+    "wf": "PERFUMES",
+    "sec": "Moda y belleza",
+    "g": "Perfumes de marca a mitad de precio para regalar esta Navidad",
+    "tit": [
+        {
+            "e": "Menos de quinientos",
+            "t": "Opciones económicas para tu bolsillo"
+        },
+        {
+            "e": "Cuidado de piel",
+            "t": "Perfumes ideales para piel sensible"
+        },
+        {
+            "e": "Navidad",
+            "t": "Encuentra el regalo perfecto hoy"
+        }
+    ],
+    "imgs": [
+        "p1.jpg"
+    ]
+}
