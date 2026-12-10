@@ -1,0 +1,29 @@
+{
+    "estilo": "D",
+    "col": "#4a5468",
+    "w": [
+        "AUDI",
+        "FONOS"
+    ],
+    "wf": "AUDÍFONOS",
+    "sec": "Reseñas",
+    "g": "Audífonos con cancelación de ruido para regalar",
+    "tit": [
+        {
+            "e": "DIADEMA O IN-EAR",
+            "t": "Elige el diseño ideal para ti"
+        },
+        {
+            "e": "CANCELACIÓN DE RUIDO",
+            "t": "Descubre cómo funciona esta tecnología"
+        },
+        {
+            "e": "ANTES DE REGALAR",
+            "t": "Considera estos puntos clave hoy"
+        }
+    ],
+    "imgs": [
+        "p1.jpg",
+        "p2.jpg"
+    ]
+}
