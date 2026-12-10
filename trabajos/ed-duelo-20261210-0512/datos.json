@@ -1,0 +1,56 @@
+{
+    "plantilla": "duelo",
+    "color": "#3fb6ff",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precios al momento de publicar; pueden cambiar.",
+    "tts": "gemini",
+    "voz_edge": "es-MX-DaliaNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "titulo": "DUELO",
+            "detalle": "Fragancias: ¿cuál es mejor?",
+            "voz": "Duelo de fragancias. ¿Cuál te llevas?",
+            "sub": "Duelo de fragancias. ¿Cuál te llevas?"
+        },
+        {
+            "tipo": "item",
+            "lado": 1,
+            "img": "img_0.jpg",
+            "nombre": "Benetton Colors Man Green Spray 3.4",
+            "antes": 1290,
+            "precio": 297.16,
+            "pct": 77,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-RGMS",
+            "voz": "Opción 1: Benetton Colors Man Green Spray 3.4, a 297 pesos, con 77 por ciento de descuento.",
+            "sub": "Opción 1: Benetton Colors Man Green Spray 3.4, a $297 (-77%)"
+        },
+        {
+            "tipo": "item",
+            "lado": 2,
+            "img": "img_1.jpg",
+            "nombre": "The Honest Company Toallitas Desechables sin",
+            "antes": 601.12,
+            "precio": 288.19,
+            "pct": 52,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-RBYZ",
+            "voz": "Opción 2: The Honest Company Toallitas Desechables sin, a 288 pesos, con 52 por ciento de descuento.",
+            "sub": "Opción 2: The Honest Company Toallitas Desechables sin, a $288 (-52%)"
+        },
+        {
+            "tipo": "voto",
+            "titulo": "¿1 o 2?",
+            "voz": "Vota en comentarios: uno o dos.",
+            "sub": "Vota en comentarios: 1 o 2"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "Comenta 1 o 2",
+            "voz": "Los enlaces están en ultraofertas punto eme equis.",
+            "sub": "Los enlaces están en ultraofertas.mx"
+        }
+    ],
+    "voz": "Kore",
+    "audio_unico": "voz_completa.wav"
+}
