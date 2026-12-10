@@ -1,0 +1,29 @@
+{
+    "estilo": "F",
+    "col": "#c0392b",
+    "w": [
+        "REGALOS"
+    ],
+    "wf": "REGALOS NAVIDEÑOS",
+    "sec": "Noticias de ahorro",
+    "g": "45% buscará sus regalos de Navidad primero en marketplaces",
+    "tit": [
+        {
+            "e": "BÚSQUEDA ONLINE",
+            "t": "Marketplaces lideran las compras navideñas"
+        },
+        {
+            "e": "PRESUPUESTO",
+            "t": "Planifica cuánto vas a gastar"
+        },
+        {
+            "e": "CONSEJOS ÚTILES",
+            "t": "Aprovecha los datos al comprar"
+        }
+    ],
+    "imgs": [
+        "p1.jpg",
+        "p2.jpg",
+        "p3.jpg"
+    ]
+}
