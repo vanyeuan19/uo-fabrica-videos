@@ -1,0 +1,29 @@
+{
+    "estilo": "G",
+    "col": "#2b50aa",
+    "w": [
+        "SMART",
+        "WATCH"
+    ],
+    "wf": "SMARTWATCHES Y PULSERAS",
+    "sec": "Tecnología",
+    "g": "Cómo elegir un smartwatch o pulsera de actividad",
+    "tit": [
+        {
+            "e": "PRIMERA DECISIÓN",
+            "t": "Elige entre pulsera o smartwatch"
+        },
+        {
+            "e": "PANTALLA Y CARGA",
+            "t": "Evalúa la batería y visibilidad"
+        },
+        {
+            "e": "SISTEMA Y APP",
+            "t": "Verifica compatibilidad con tu celular"
+        }
+    ],
+    "imgs": [
+        "p1.jpg",
+        "p2.jpg"
+    ]
+}
