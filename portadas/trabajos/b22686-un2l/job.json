@@ -1,0 +1,28 @@
+{
+    "estilo": "D",
+    "col": "#c0392b",
+    "w": [
+        "OFER",
+        "TAS"
+    ],
+    "wf": "OFERTAS",
+    "sec": "Noticias de ahorro",
+    "g": "¿Es real la oferta? 7 trucos para no pagar de más en Navidad",
+    "tit": [
+        {
+            "e": "Compara precios",
+            "t": "Revisa en tres tiendas diferentes"
+        },
+        {
+            "e": "Historial real",
+            "t": "Verifica el costo anterior del producto"
+        },
+        {
+            "e": "Pago seguro",
+            "t": "Consulta las condiciones antes de comprar"
+        }
+    ],
+    "imgs": [
+        "p1.jpg"
+    ]
+}
