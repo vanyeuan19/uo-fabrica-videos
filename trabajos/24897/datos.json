@@ -1,0 +1,78 @@
+{
+    "id": 24897,
+    "marca": "De’Longhi",
+    "modelo": "EV250WH Ventilador Torre",
+    "antes": 4499,
+    "precio": 1567.13,
+    "color": "#ff8a1f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/419fDywIA5L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31NHXGrOeEL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41L52ahQNOL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas aire fresco y sin resecar?",
+            "voz": "¿Buscas aire fresco y sin resecar tu casa?",
+            "sub": "¿Buscas aire fresco y sin resecar tu casa?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "EV250WH Ventilador Torre",
+            "detalle": "Torre 3 en 1 con 4.5 L",
+            "voz": "Conoce este ventilador de torre tres en uno para refrescar y humidificar tus espacios favoritos.",
+            "sub": "Conoce este ventilador de torre 3 en 1 para refrescar y humidificar tus espacios favoritos."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Tres velocidades y modos",
+                    "Circula el aire con oscilación y rejillas ajustables."
+                ],
+                [
+                    "",
+                    "Ionizador integrado",
+                    "Ayuda a neutralizar partículas para sentir aire fresco."
+                ],
+                [
+                    "",
+                    "Bajo consumo de cincuenta y cinco watts",
+                    "Usa sin compresor todo el año con temporizador de veinticuatro horas."
+                ]
+            ],
+            "voz": "Tiene tres velocidades con oscilación, ionizador para aire limpio y bajo consumo de cincuenta y cinco watts con temporizador de veinticuatro horas.",
+            "sub": "Tiene 3 velocidades con oscilación, ionizador para aire limpio y bajo consumo de 55 W con temporizador de 24 horas."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Recámaras",
+                "Salas",
+                "Oficinas"
+            ],
+            "voz": "Cómpralo ya en UltraOfertas punto mx y disfruta su tanque de cuatro punto cinco litros y ruedas fáciles de mover.",
+            "sub": "Cómpralo ya en UltraOfertas.mx y disfruta su tanque de 4.5 L y ruedas fáciles de mover."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba cuatro mil cuatrocientos noventa y nueve pesos. Hoy está en mil quinientos sesenta y siete pesos. Te ahorras dos mil novecientos treinta y dos.",
+            "sub": "Antes $4,499. Hoy $1,567. Te ahorras $2,932."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
