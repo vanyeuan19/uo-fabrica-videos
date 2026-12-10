@@ -1,0 +1,28 @@
+{
+    "estilo": "F",
+    "col": "#c0392b",
+    "w": [
+        "TABLA",
+        "LETAS"
+    ],
+    "wf": "TABLETAS",
+    "sec": "Noticias de ahorro",
+    "g": "Profeco probó 9 tabletas",
+    "tit": [
+        {
+            "e": "Batería",
+            "t": "Cuáles destacan en duración"
+        },
+        {
+            "e": "Rendimiento",
+            "t": "Las más rápidas analizadas"
+        },
+        {
+            "e": "Garantías",
+            "t": "El punto débil detectado"
+        }
+    ],
+    "imgs": [
+        "p1.jpg"
+    ]
+}
