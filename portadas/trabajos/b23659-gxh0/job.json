@@ -1,0 +1,29 @@
+{
+    "estilo": "H",
+    "col": "#b0164f",
+    "w": [
+        "PERFUMES",
+        "Y BOLSAS"
+    ],
+    "wf": "PERFUMES Y BOLSAS",
+    "sec": "Moda y belleza",
+    "g": "Perfumes y bolsas para regalarle a ella",
+    "tit": [
+        {
+            "e": "FRAGANCIAS ELEGANTES",
+            "t": "Encuentra el aroma ideal para ella"
+        },
+        {
+            "e": "BOLSAS DE DÍA",
+            "t": "Opciones versátiles para cada ocasión"
+        },
+        {
+            "e": "GUÍA DE COMPRA",
+            "t": "Cómo elegir el perfume correcto"
+        }
+    ],
+    "imgs": [
+        "p1.jpg",
+        "p2.jpg"
+    ]
+}
