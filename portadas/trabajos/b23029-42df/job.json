@@ -1,0 +1,29 @@
+{
+    "estilo": "H",
+    "col": "#9a4a17",
+    "w": [
+        "CASA",
+        "FIESTAS"
+    ],
+    "wf": "CASA Y FIESTAS",
+    "sec": "Hogar y cocina",
+    "g": "Casa lista para las fiestas",
+    "tit": [
+        {
+            "e": "El árbol",
+            "t": "El árbol protagonista de la sala"
+        },
+        {
+            "e": "Noches frías",
+            "t": "Cobijas ideales para noches frías"
+        },
+        {
+            "e": "Moda familiar",
+            "t": "Pijamas para la foto familiar"
+        }
+    ],
+    "imgs": [
+        "p1.jpg",
+        "p2.jpg"
+    ]
+}
