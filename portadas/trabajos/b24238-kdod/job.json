@@ -1,0 +1,30 @@
+{
+    "estilo": "F",
+    "col": "#b34700",
+    "w": [
+        "NOCTURNA",
+        "LIVERPOOL"
+    ],
+    "wf": "NOCTURNA LIVERPOOL",
+    "sec": "Eventos",
+    "g": "Nocturna Liverpool a 3 o 6 MSI",
+    "tit": [
+        {
+            "e": "Promoción Banamex",
+            "t": "Cuánto pagarías mes con mes"
+        },
+        {
+            "e": "Meses sin intereses",
+            "t": "Cuándo conviene tres o seis"
+        },
+        {
+            "e": "Antes de comprar",
+            "t": "Revisa esto en la Nocturna"
+        }
+    ],
+    "imgs": [
+        "p1.jpg",
+        "p2.jpg",
+        "p3.jpg"
+    ]
+}
