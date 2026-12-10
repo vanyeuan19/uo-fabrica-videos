@@ -1,0 +1,31 @@
+{
+    "estilo": "F",
+    "col": "#b34700",
+    "w": [
+        "NOCTURNA",
+        "Y",
+        "MIFEL"
+    ],
+    "wf": "NOCTURNA BANAMEX Y MIFEL",
+    "sec": "Eventos",
+    "g": "¡ÚLTIMOS DÍAS!",
+    "tit": [
+        {
+            "e": "LA NOCTURNA",
+            "t": "Conoce lo esencial de Banamex"
+        },
+        {
+            "e": "BONIFICACIÓN",
+            "t": "Descubre cuánto te regresan"
+        },
+        {
+            "e": "MAC STORE",
+            "t": "Último día con promoción Mifel"
+        }
+    ],
+    "imgs": [
+        "p1.jpg",
+        "p2.png",
+        "p3.jpg"
+    ]
+}
