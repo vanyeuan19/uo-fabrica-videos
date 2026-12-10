@@ -1,0 +1,29 @@
+{
+    "estilo": "D",
+    "col": "#0f7a6c",
+    "w": [
+        "OFER",
+        "TAS"
+    ],
+    "wf": "OFERTAS",
+    "sec": "Súper y despensa",
+    "g": "Guía Definitiva",
+    "tit": [
+        {
+            "e": "CÓDIGO SECRETO",
+            "t": "Descubre las liquidaciones ocultas"
+        },
+        {
+            "e": "CALENDARIO",
+            "t": "Eventos masivos de compras"
+        },
+        {
+            "e": "APPS Y FOLLETOS",
+            "t": "Herramientas digitales de ahorro"
+        }
+    ],
+    "imgs": [
+        "p1.jpg",
+        "p2.jpg"
+    ]
+}
