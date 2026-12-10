@@ -1,0 +1,28 @@
+{
+    "estilo": "F",
+    "col": "#c0392b",
+    "w": [
+        "POSA",
+        "DAS"
+    ],
+    "wf": "POSADA EN CASA",
+    "sec": "Noticias de ahorro",
+    "g": "Posada en casa para 10 personas",
+    "tit": [
+        {
+            "e": "PRESUPUESTO",
+            "t": "En qué se va el dinero"
+        },
+        {
+            "e": "CONSEJOS DE AHORRO",
+            "t": "Aprende cómo bajarle al gasto"
+        },
+        {
+            "e": "COMPRAS INTELIGENTES",
+            "t": "Haz tus cuentas antes de comprar"
+        }
+    ],
+    "imgs": [
+        "p1.jpg"
+    ]
+}
