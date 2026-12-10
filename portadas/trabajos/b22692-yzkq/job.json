@@ -1,0 +1,29 @@
+{
+    "estilo": "D",
+    "col": "#8a5a00",
+    "w": [
+        "REGA",
+        "LOS"
+    ],
+    "wf": "REGALOS",
+    "sec": "Regalos",
+    "g": "Regalos de Navidad por menos de $500 con descuento real",
+    "tit": [
+        {
+            "e": "PARA DECORAR",
+            "t": "Adorna tu casa con descuento"
+        },
+        {
+            "e": "AUDÍFONOS",
+            "t": "El mejor regalo musical económico"
+        },
+        {
+            "e": "OFERTAS",
+            "t": "Aprovecha los descuentos de temporada"
+        }
+    ],
+    "imgs": [
+        "p1.jpg",
+        "p2.jpg"
+    ]
+}
