@@ -221,6 +221,7 @@ def armar(c, plantilla, ambiente):
                  '<div id="velo" class="clip velo" data-start="0" data-duration="%.2f" data-track-index="6"></div>') % (TOTAL, TOTAL)
     pie = '<div id="pie" class="clip pie" data-start="0" data-duration="%.2f" data-track-index="7">%s%s</div>' % (TOTAL, E(c.get('pie') or ''), ' · Video: Pexels' if ambiente else '')
     css = open(os.path.join(R.V4, 'hf.css'), encoding='utf-8').read().replace('#FFD400', acc if re.match(r'^#[0-9a-fA-F]{6}$', acc) else '#FFD400')
+    css += str(c.get('css_extra') or '').replace('</', '')  # 10 dic 2026: CSS extra por trabajo (reels de la Profeco)
     return '''<!doctype html>
 <html lang="es" data-resolution="portrait">
 <head><meta charset="UTF-8"><meta name="viewport" content="width=1080, height=1920">
