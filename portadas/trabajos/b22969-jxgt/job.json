@@ -1,0 +1,31 @@
+{
+    "estilo": "G",
+    "col": "#1f6fb2",
+    "w": [
+        "KITS",
+        "DE",
+        "VIAJE"
+    ],
+    "wf": "KITS DE VIAJE",
+    "sec": "Viajes",
+    "g": "Lo que necesitas para viajar en vacaciones de invierno",
+    "tit": [
+        {
+            "e": "Maletas y mochila",
+            "t": "Elige el equipaje ideal hoy"
+        },
+        {
+            "e": "Batería para todo",
+            "t": "Lleva energía portátil siempre contigo"
+        },
+        {
+            "e": "Antes de salir",
+            "t": "Revisa todo antes de viajar"
+        }
+    ],
+    "imgs": [
+        "p1.jpg",
+        "p2.jpg",
+        "p3.jpg"
+    ]
+}
