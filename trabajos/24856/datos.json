@@ -1,0 +1,78 @@
+{
+    "id": 24856,
+    "marca": "UltraOfertas.mx",
+    "modelo": "Sony INZONE H3",
+    "antes": 1999,
+    "precio": 853.85,
+    "color": "#3fb6ff",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/316n+5Xj6EL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31xku64jDfL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/519FehHdrWL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas ganar tus partidas sin retrasos?",
+            "voz": "¿Quieres mejorar tus partidas sin sufrir retrasos ni problemas de batería?",
+            "sub": "¿Quieres mejorar tus partidas sin sufrir retrasos ni problemas de batería?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Sony INZONE H3",
+            "detalle": "Auriculares para juegos con cable",
+            "voz": "Conoce los auriculares Sony INZONE H3, ideales para jugadores de PC y consola que buscan una conexión alámbrica estable.",
+            "sub": "Conoce los auriculares Sony INZONE H3, ideales para jugadores de PC y consola que buscan una conexión alámbrica estable."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Sonido espacial 360",
+                    "Detecta la ubicación exacta de tus oponentes"
+                ],
+                [
+                    "",
+                    "Cero latencia",
+                    "Conexión de 3.5 mm para partidas fluidas"
+                ],
+                [
+                    "",
+                    "Máxima comodidad",
+                    "Diadema suave y almohadillas de nailon"
+                ]
+            ],
+            "voz": "Disfruta sonido espacial trescientos sesenta para ubicar rivales. Olvídate de la latencia con su cable de tres punto cinco milímetros. Juega horas con su máxima comodidad.",
+            "sub": "Disfruta sonido espacial 360 para ubicar rivales. Olvídate de la latencia con su cable de 3.5 mm. Juega horas con su máxima comodidad."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Gaming",
+                "PC y Consola",
+                "Discord"
+            ],
+            "voz": "Cómpralos ya en UltraOfertas punto mx para asegurar una comunicación nítida y máxima comodidad en tus juegos.",
+            "sub": "Cómpralos ya en UltraOfertas.mx para asegurar una comunicación nítida y máxima comodidad en tus juegos."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba mil novecientos noventa y nueve pesos. Hoy está en ochocientos cincuenta y cuatro pesos. Te ahorras mil ciento cuarenta y cinco.",
+            "sub": "Antes $1,999. Hoy $854. Te ahorras $1,145."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
