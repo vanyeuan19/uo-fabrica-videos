@@ -1,0 +1,30 @@
+{
+    "estilo": "G",
+    "col": "#b0164f",
+    "w": [
+        "TENIS",
+        "SUDADE",
+        "RAS"
+    ],
+    "wf": "TENIS Y SUDADERAS",
+    "sec": "Moda y belleza",
+    "g": "¡CORRE, QUE SE ACABAN!",
+    "tit": [
+        {
+            "e": "CALZADO BÁSICO",
+            "t": "Tenis blancos que van con todo"
+        },
+        {
+            "e": "GUÍA DE COMPRA",
+            "t": "Cómo acertar con la talla"
+        },
+        {
+            "e": "MARCAS TOP",
+            "t": "Un toque diferente con Guess"
+        }
+    ],
+    "imgs": [
+        "p1.jpg",
+        "p2.jpg"
+    ]
+}
