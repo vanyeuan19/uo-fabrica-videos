@@ -1,0 +1,30 @@
+{
+    "estilo": "H",
+    "col": "#9a4a17",
+    "w": [
+        "HERRA",
+        "MIEN",
+        "TAS"
+    ],
+    "wf": "HERRAMIENTAS",
+    "sec": "Hogar y cocina",
+    "g": "Regalos para quien arregla todo en casa",
+    "tit": [
+        {
+            "e": "CAJA DE HERRAMIENTAS",
+            "t": "Equipa a papá desde cero"
+        },
+        {
+            "e": "COCINA Y HOGAR",
+            "t": "Repara grifos y muebles fácilmente"
+        },
+        {
+            "e": "AGUA CALIENTE",
+            "t": "Instala calentadores ahorradores en casa"
+        }
+    ],
+    "imgs": [
+        "p1.jpg",
+        "p2.jpg"
+    ]
+}
