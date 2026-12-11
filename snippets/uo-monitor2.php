@@ -335,4 +335,4 @@ add_action('template_redirect', function () {
     if (isset($_GET['vista']) && !isset($_GET['ver'])) { $v = sanitize_key($_GET['vista']); $_GET['ver'] = in_array($v, array('errores', 'minimos'), true) ? $v : 'destacadas'; }
     if (isset($_GET['q']) && !isset($_GET['buscar']) && trim((string) $_GET['q']) !== '') { $_GET['buscar'] = $_GET['q']; }
     uomon2_render();
-}, 5);
+}, 0); /* el plugin pinta en template_redirect 1 (UOPM_Frontend) y 2 (UOPM_Public) */
