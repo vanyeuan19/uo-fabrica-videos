@@ -1,0 +1,78 @@
+{
+    "id": 25553,
+    "marca": "MSI",
+    "modelo": "Laptop Gaming Cyborg 15",
+    "antes": 44999,
+    "precio": 23374.05,
+    "color": "#ff8a1f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41HbQ1x4BTL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/4111gJMRJcL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41qiy5I26kL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas potencia para gaming y multitarea?",
+            "voz": "¿Buscas potencia para gaming y multitarea? Conoce esta laptop de MSI disponible en Amazon México.",
+            "sub": "¿Buscas potencia para gaming y multitarea? Conoce esta laptop de MSI disponible en Amazon México."
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Laptop Gaming Cyborg 15",
+            "detalle": "Intel Core i7 y RTX 5060",
+            "voz": "Es una laptop de quince punto seis pulgadas para jugadores y creadores que buscan ejecutar juegos de última generación con gran fluidez.",
+            "sub": "Es una laptop de 15.6 pulgadas para jugadores y creadores que buscan ejecutar juegos de última generación con gran fluidez."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Pantalla",
+                    "15.6 pulgadas FHD y 144Hz"
+                ],
+                [
+                    "",
+                    "Rendimiento",
+                    "Intel Core i7 y RTX 5060"
+                ],
+                [
+                    "",
+                    "Memoria",
+                    "16 GB RAM y 512 GB SSD"
+                ]
+            ],
+            "voz": "Tiene pantalla de quince punto seis pulgadas a ciento cuarenta cuatro hertz, procesador Intel Core i7 con gráficos RTX 5060 y dieciséis gigabytes de RAM.",
+            "sub": "Tiene pantalla de 15.6 pulgadas a 144Hz, procesador Intel Core i7 con gráficos RTX 5060 y 16 GB de RAM."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Gaming",
+                "Multitarea",
+                "Estudio"
+            ],
+            "voz": "Te conviene comprarla porque combina componentes de nueva generación, teclado en español y dos años de garantía para alto rendimiento.",
+            "sub": "Te conviene comprarla porque combina componentes de nueva generación, teclado en español y 2 años de garantía para alto rendimiento."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba cuarenta y cuatro mil novecientos noventa y nueve pesos. Hoy está en veintitrés mil trescientos setenta y cuatro pesos. Te ahorras veintiún mil seiscientos veinticinco.",
+            "sub": "Antes $44,999. Hoy $23,374. Te ahorras $21,625."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
