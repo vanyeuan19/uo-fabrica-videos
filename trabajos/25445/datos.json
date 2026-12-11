@@ -1,0 +1,78 @@
+{
+    "id": 25445,
+    "marca": "PowerA",
+    "modelo": "FUSION Pro 4",
+    "antes": 1660,
+    "precio": 801.03,
+    "color": "#ff8a1f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41xGzFYzHsL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41DkutHWaDL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41pYshRjuvL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas precisión en tus partidas?",
+            "voz": "¿Quieres ajustar tu control en plena partida sin usar herramientas?",
+            "sub": "¿Quieres ajustar tu control en plena partida sin usar herramientas?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "FUSION Pro 4",
+            "detalle": "Control alámbrico para Xbox y PC",
+            "voz": "Es el control alámbrico PowerA FUSION Pro cuatro para Xbox Series X|S y PC, ideal para gamers exigentes.",
+            "sub": "Es el control alámbrico PowerA FUSION Pro 4 para Xbox Series X|S y PC, ideal para gamers exigentes."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Quick-Twist",
+                    "Ajusta la altura de los joysticks sin cambiar piezas"
+                ],
+                [
+                    "",
+                    "Tres niveles",
+                    "Configuraciones de altura distintas para cada joystick"
+                ],
+                [
+                    "",
+                    "Personalizado",
+                    "Diseño pensado para adaptarse a tu estilo de juego"
+                ]
+            ],
+            "voz": "Ajusta la altura de los joysticks sin cambiar piezas, con tres niveles diferentes y un diseño totalmente personalizable para ti.",
+            "sub": "Ajusta la altura de los joysticks sin cambiar piezas, con 3 niveles diferentes y un diseño totalmente personalizable para ti."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Xbox",
+                "PC",
+                "Gamers"
+            ],
+            "voz": "Conviene comprarlo porque puedes modificar la ergonomía sobre la marcha y mejorar tu juego sin complicaciones.",
+            "sub": "Conviene comprarlo porque puedes modificar la ergonomía sobre la marcha y mejorar tu juego sin complicaciones."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba mil seiscientos sesenta pesos. Hoy está en ochocientos uno pesos. Te ahorras ochocientos cincuenta y nueve.",
+            "sub": "Antes $1,660. Hoy $801. Te ahorras $859."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "tts": "edge",
+    "voz_edge": "es-MX-JorgeNeural"
+}
