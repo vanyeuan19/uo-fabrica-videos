@@ -1,0 +1,78 @@
+{
+    "id": 25501,
+    "marca": "Apple",
+    "modelo": "AirPods Pro 3",
+    "antes": 5799,
+    "precio": 3974.25,
+    "color": "#ff8a1f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/21nNwgJBR0L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41J9cXaR4GL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31ofh7jPu2L._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas la mejor cancelación?",
+            "voz": "¿Quieres la mejor cancelación de ruido del mundo dentro de tus oídos?",
+            "sub": "¿Quieres la mejor cancelación de ruido del mundo dentro de tus oídos?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "AirPods Pro 3",
+            "detalle": "Cancelación de ruido y traducción",
+            "voz": "Conoce los AirPods Pro tres, ideales para usuarios de iPhone que buscan máxima tecnología y sonido superior.",
+            "sub": "Conoce los AirPods Pro 3, ideales para usuarios de iPhone que buscan máxima tecnología y sonido superior."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Cancelación de ruido",
+                    "Elimina hasta dos veces más ruidos molestos"
+                ],
+                [
+                    "",
+                    "Batería potente",
+                    "Disfruta hasta ocho horas de audio continuo"
+                ],
+                [
+                    "",
+                    "Salud y traducción",
+                    "Mide tu frecuencia cardiaca y traduce en vivo"
+                ]
+            ],
+            "voz": "Elimina hasta dos veces más ruidos molestos. Disfruta hasta ocho horas de audio continuo. Mide tu frecuencia cardiaca y traduce en vivo.",
+            "sub": "Elimina hasta 2 veces más ruidos molestos. Disfruta hasta 8 horas de audio continuo. Mide tu frecuencia cardiaca y traduce en vivo."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Entrenamientos",
+                "Viajes",
+                "Oficina"
+            ],
+            "voz": "Cómpralos en UltraOfertas punto eme equis para disfrutar sonido tridimensional y métricas de salud con envío rápido.",
+            "sub": "Cómpralos en UltraOfertas.mx para disfrutar sonido tridimensional y métricas de salud con envío rápido."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba cinco mil setecientos noventa y nueve pesos. Hoy está en tres mil novecientos setenta y cuatro pesos. Te ahorras mil ochocientos veinticinco.",
+            "sub": "Antes $5,799. Hoy $3,974. Te ahorras $1,825."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
