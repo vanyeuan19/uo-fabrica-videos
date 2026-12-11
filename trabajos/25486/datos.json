@@ -1,0 +1,78 @@
+{
+    "id": 25486,
+    "marca": "Hisense",
+    "modelo": "Barra de Sonido HS2100",
+    "antes": 3699,
+    "precio": 2099,
+    "color": "#22e584",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/21wLQaeh7-L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/314-hh2hWuL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/11X8CRYA98L._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Tu tele suena muy mal?",
+            "voz": "¿Quieres mejorar el sonido de tu tele al instante?",
+            "sub": "¿Quieres mejorar el sonido de tu tele al instante?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Barra de Sonido HS2100",
+            "detalle": "2.1 Canales con 240 W",
+            "voz": "Conoce la barra de sonido Hisense, ideal para mejorar tus películas, juegos y series favoritas en casa.",
+            "sub": "Conoce la barra de sonido Hisense HS2100, ideal para mejorar tus películas, juegos y series favoritas en casa."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Potencia de 240 W",
+                    "Audio máximo para mejorar tu televisión"
+                ],
+                [
+                    "",
+                    "DTS Virtual X",
+                    "Audio espacial para una gran experiencia"
+                ],
+                [
+                    "",
+                    "Subwoofer inalámbrico",
+                    "Graves profundos sin cables molestos"
+                ]
+            ],
+            "voz": "Disfruta doscientos cuarenta watts de potencia máxima. Cuenta con tecnología DTS Virtual X para audio espacial. Y un subwoofer inalámbrico para graves profundos.",
+            "sub": "Disfruta 240 W de potencia máxima. Cuenta con tecnología DTS Virtual X para audio espacial. Y un subwoofer inalámbrico para graves profundos."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Películas",
+                "Videojuegos",
+                "Música"
+            ],
+            "voz": "Es perfecta para mejorar drásticamente el audio de tu televisión al ver películas o jugar sin complicaciones.",
+            "sub": "Es perfecta para mejorar drásticamente el audio de tu televisión al ver películas o jugar sin complicaciones."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba tres mil seiscientos noventa y nueve pesos. Hoy está en dos mil noventa y nueve pesos. Te ahorras mil seiscientos.",
+            "sub": "Antes $3,699. Hoy $2,099. Te ahorras $1,600."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
