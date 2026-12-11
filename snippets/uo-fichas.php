@@ -44,6 +44,7 @@ add_action('added_post_meta', 'uofi_meta_signo', 20, 4);
 add_action('updated_post_meta', 'uofi_meta_signo', 20, 4);
 
 function uofi_aviso_texto() {
+    return 'Al hacer clic o comprar podríamos recibir una comisión por ser afiliados de la tienda. Más info en <strong>FAQS</strong>'; /* texto exacto de las fichas de Mariviuc */
     $t = get_option('uofi_aviso');
     if (is_string($t) && $t !== '' && stripos($t, 'patrocinad') === false) { return $t; }
     /* El aviso normal de Mariviuc (no el de publicaciones patrocinadas). */
@@ -51,7 +52,7 @@ function uofi_aviso_texto() {
         $x = (string) get_post_meta($m, 'rehub_offer_disclaimer', true);
         if ($x !== '' && stripos($x, 'patrocinad') === false) { update_option('uofi_aviso', $x, false); return $x; }
     }
-    return 'Al hacer clic o comprar podríamos recibir una comisión por ser afiliados de la tienda.';
+    return 'Al hacer clic o comprar podríamos recibir una comisión por ser afiliados de la tienda. Más info en <strong>FAQS</strong>';
 }
 
 /* Frase verde corta, solo con lo que dice el propio post. */
@@ -308,7 +309,7 @@ add_action('wp_ajax_uofi', function () {
         global $wpdb;
         delete_option('uofi_aviso');
         $bien = uofi_aviso_texto();
-        $ids = $wpdb->get_col("SELECT d.post_id FROM {$wpdb->postmeta} d JOIN {$wpdb->postmeta} f ON f.post_id=d.post_id AND f.meta_key='_uofi' LEFT JOIN {$wpdb->postmeta} s ON s.post_id=d.post_id AND s.meta_key='_uog_patrocinado' AND s.meta_value<>'' AND s.meta_value<>'0' WHERE d.meta_key='rehub_offer_disclaimer' AND (d.meta_value LIKE '%patrocinad%' OR d.meta_value='Al hacer clic o comprar podríamos recibir una comisión por ser afiliados de la tienda.') AND s.meta_id IS NULL");
+        $ids = $wpdb->get_col("SELECT d.post_id FROM {$wpdb->postmeta} d JOIN {$wpdb->postmeta} f ON f.post_id=d.post_id AND f.meta_key='_uofi' LEFT JOIN {$wpdb->postmeta} s ON s.post_id=d.post_id AND s.meta_key='_uog_patrocinado' AND s.meta_value<>'' AND s.meta_value<>'0' WHERE d.meta_key='rehub_offer_disclaimer' AND (d.meta_value LIKE '%patrocinad%' OR d.meta_value='Al hacer clic o comprar podríamos recibir una comisión por ser afiliados de la tienda.' OR d.meta_value='') AND s.meta_id IS NULL");
         foreach ($ids as $pid) { update_post_meta((int) $pid, 'rehub_offer_disclaimer', $bien); }
         wp_send_json(array('ok' => true, 'corregidos' => count($ids), 'aviso' => wp_strip_all_tags($bien)));
     }
