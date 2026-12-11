@@ -21,7 +21,7 @@ add_action('wp_ajax_uomon2', function () {
     if ($op === 'on' || $op === 'off') { update_option('uomon2_on', $op === 'on' ? 1 : 0, true); wp_send_json(array('ok' => true, 'on' => (int) get_option('uomon2_on'))); }
     if ($op === 'limpiar') { foreach (array('uomon2_errores', 'uomon2_minimos', 'uomon2_viajes', 'uomon2_tiendas', 'uomon2_vig') as $k) { delete_transient($k); } global $wpdb; $wpdb->query("DELETE FROM {$wpdb->options} WHERE option_name LIKE '\\_transient\\_uomon2\\_dest\\_%' OR option_name LIKE '\\_transient\\_timeout\\_uomon2\\_dest\\_%'"); wp_send_json(array('ok' => true)); }
     if ($op === 'datos') { $t0 = microtime(true); $e = uomon2_historial('errores'); $t1 = microtime(true); $m = uomon2_historial('minimos'); $t2 = microtime(true); $d = uomon2_destacadas(); $t3 = microtime(true); $v = uomon2_viajes();
-        wp_send_json(array('errores' => count($e), 'minimos' => count($m), 'destacadas' => count($d), 'viajes' => count($v), 's' => array(round($t1 - $t0, 2), round($t2 - $t1, 2), round($t3 - $t2, 2)), 'ej_err' => array_slice($e, 0, 3), 'ej_min' => array_slice($m, 0, 3))); }
+        wp_send_json(array('sqlerr' => get_option('uomon2_sql_err'), 'errores' => count($e), 'minimos' => count($m), 'destacadas' => count($d), 'viajes' => count($v), 's' => array(round($t1 - $t0, 2), round($t2 - $t1, 2), round($t3 - $t2, 2)), 'ej_err' => array_slice($e, 0, 3), 'ej_min' => array_slice($m, 0, 3))); }
     if ($op === 'muestra') {
         $t = sanitize_key($_GET['t'] ?? 'uopm_tracked_asins');
         wp_send_json($wpdb->get_results("SELECT * FROM {$p}{$t} ORDER BY 1 DESC LIMIT 2", ARRAY_A));
@@ -103,12 +103,15 @@ function uomon2_historial($tipo) {
     $c = get_transient($ck);
     if (is_array($c)) { return $c; }
     global $wpdb; $p = $wpdb->prefix;
-    $having = $tipo === 'errores' ? 'n >= 5 AND t.last_price <= 0.6 * avgp' : 'n >= 5 AND t.last_price < minp AND t.last_price <= 0.92 * avgp';
-    $rows = $wpdb->get_results("SELECT t.asin, t.title, t.thumbnail_url, t.last_price, t.store, t.source_url, t.post_id, AVG(l.price) avgp, MIN(l.price) minp, COUNT(*) n
-        FROM {$p}uopm_tracked_asins t JOIN {$p}uopm_price_log l ON l.asin = t.asin AND l.price > 0
-          AND l.checked_at >= DATE_SUB(NOW(), INTERVAL 90 DAY) AND l.checked_at < DATE_SUB(NOW(), INTERVAL 1 DAY)
-        WHERE t.active = 1 AND t.last_in_stock = 1 AND t.last_price > 0 AND t.last_checked_at >= DATE_SUB(NOW(), INTERVAL 2 DAY)
-        GROUP BY t.asin HAVING $having ORDER BY t.last_price / avgp ASC LIMIT 60", ARRAY_A);
+    $cond = $tipo === 'errores' ? 't.last_price <= 0.6 * s.avgp' : 't.last_price < s.minp AND t.last_price <= 0.92 * s.avgp';
+    $rows = $wpdb->get_results("SELECT t.asin, t.title, t.thumbnail_url, t.last_price, t.store, t.source_url, t.post_id, s.avgp, s.minp, s.n
+        FROM {$p}uopm_tracked_asins t
+        JOIN (SELECT asin, AVG(price) avgp, MIN(price) minp, COUNT(*) n FROM {$p}uopm_price_log
+              WHERE price > 0 AND checked_at >= DATE_SUB(NOW(), INTERVAL 90 DAY) AND checked_at < DATE_SUB(NOW(), INTERVAL 1 DAY)
+              GROUP BY asin HAVING COUNT(*) >= 5) s ON s.asin = t.asin
+        WHERE t.active = 1 AND t.last_in_stock = 1 AND t.last_price > 0 AND t.last_checked_at >= DATE_SUB(NOW(), INTERVAL 2 DAY) AND $cond
+        ORDER BY t.last_price / s.avgp ASC LIMIT 60", ARRAY_A);
+    if ($wpdb->last_error) { update_option('uomon2_sql_err', $wpdb->last_error, false); }
     $out = array();
     foreach ((array) $rows as $r) {
         $img = (string) $r['thumbnail_url'];
