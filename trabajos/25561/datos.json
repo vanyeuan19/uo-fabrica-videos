@@ -1,0 +1,78 @@
+{
+    "id": 25561,
+    "marca": "Invicta",
+    "modelo": "Reloj Invicta Mujer 38mm",
+    "antes": 2224.06,
+    "precio": 716.25,
+    "color": "#ff8a1f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41na0snRljL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31t110l05VL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/319BFAUnAJL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas elegancia y deporte?",
+            "voz": "¿Quieres un reloj elegante que además resista el agua?",
+            "sub": "¿Quieres un reloj elegante que además resista el agua?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Reloj Invicta Mujer 38mm",
+            "detalle": "Caja oro rosa y correa de silicona",
+            "voz": "Conoce este reloj Invicta de treinta y ocho milímetros para mujer con caja de acero en tono oro rosa y correa de silicona negra.",
+            "sub": "Conoce este reloj Invicta de 38 mm para mujer con caja de acero en tono oro rosa y correa de silicona negra."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Caja y cristal",
+                    "Caja de treinta y ocho milímetros y cristal Flame Fusion"
+                ],
+                [
+                    "",
+                    "Resistencia",
+                    "Soporta hasta doscientos metros bajo el agua"
+                ],
+                [
+                    "",
+                    "Funciones",
+                    "Subesferas de día, fecha y manecillas luminosas"
+                ]
+            ],
+            "voz": "Tiene caja de treinta y ocho milisegundos con cristal resistente. Soporta hasta doscientos metros bajo el agua. Incluye subesferas y manecillas luminosas.",
+            "sub": "Tiene caja de 38 mm con cristal resistente. Soporta hasta 200 m bajo el agua. Incluye subesferas y manecillas luminosas."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Uso diario",
+                "Deportes acuáticos",
+                "Estilo casual"
+            ],
+            "voz": "Cómpralo porque combina un diseño llamativo con materiales duraderos y alta resistencia al agua para usarlo todos los días.",
+            "sub": "Cómpralo porque combina un diseño llamativo con materiales duraderos y alta resistencia al agua para usarlo todos los días."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba dos mil doscientos veinticuatro pesos. Hoy está en setecientos dieciséis pesos. Te ahorras mil quinientos ocho.",
+            "sub": "Antes $2,224. Hoy $716. Te ahorras $1,508."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
