@@ -1,0 +1,78 @@
+{
+    "id": 25450,
+    "marca": "Nania",
+    "modelo": "Silla de Auto TRIO",
+    "antes": 1959,
+    "precio": 979.5,
+    "color": "#22e584",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41qgxWDorJL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41p6DDYpw1L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31wPI4lRNML._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas silla para auto evolutiva?",
+            "voz": "¿Buscas un autoasiento que crezca con tu hijo desde recién nacido?",
+            "sub": "¿Buscas un autoasiento que crezca con tu hijo desde recién nacido?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Silla de Auto TRIO",
+            "detalle": "Grupo 0\/1\/2 hasta 25 kg",
+            "voz": "Conoce la silla de auto Nania Trio Grupo cero uno dos ideal para bebés desde recién nacidos hasta veinticinco kilogramos.",
+            "sub": "Conoce la silla de auto Nania Trio Grupo 0\/1\/2 ideal para bebés desde recién nacidos hasta 25 kg."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Aprobación francesa",
+                    "Norma de seguridad ECE R44\/04"
+                ],
+                [
+                    "",
+                    "Máxima seguridad",
+                    "Protección lateral y arnés de 5 puntos"
+                ],
+                [
+                    "",
+                    "Gran confort",
+                    "Funda extra confortable para lavado a mano"
+                ]
+            ],
+            "voz": "Cuenta con norma de seguridad francesa. Ofrece protección lateral y arnés de cinco puntos. Incluye funda extra confortable.",
+            "sub": "Cuenta con norma de seguridad francesa. Ofrece protección lateral y arnés de 5 puntos. Incluye funda extra confortable."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Recién nacido",
+                "Crecimiento",
+                "Seguridad"
+            ],
+            "voz": "Te conviene porque acompaña el crecimiento de tus hijos con una sola inversión desde el nacimiento hasta los veinticinco kilogramos.",
+            "sub": "Te conviene porque acompaña el crecimiento de tus hijos con una sola inversión desde el nacimiento hasta los 25 kg."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba mil novecientos cincuenta y nueve pesos. Hoy está en novecientos ochenta pesos. Te ahorras novecientos ochenta.",
+            "sub": "Antes $1,959. Hoy $980. Te ahorras $980."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "tts": "edge",
+    "voz_edge": "es-MX-DaliaNeural"
+}
