@@ -1,0 +1,78 @@
+{
+    "id": 25518,
+    "marca": "UltraOfertas.mx",
+    "modelo": "Aura Studio 5 Negro",
+    "antes": 6999,
+    "precio": 3569,
+    "color": "#22e584",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/31QB7BL11tL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31qRrec5piL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51P9zgiZzhL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas sonido puro y elegante?",
+            "voz": "¿Quieres el mejor sonido y diseño para tu casa?",
+            "sub": "¿Quieres el mejor sonido y diseño para tu casa?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Aura Studio 5 Negro",
+            "detalle": "Bocina inalámbrica de alta fidelidad",
+            "voz": "Conoce la bocina inalámbrica Harman Kardon Aura Studio 5, perfecta para darle un toque increíble a tu espacio.",
+            "sub": "Conoce la bocina inalámbrica Harman Kardon Aura Studio 5, perfecta para darle un toque increíble a tu espacio."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Sonido 2.1 canales",
+                    "Audio potente y equilibrado con Constant Sound Field"
+                ],
+                [
+                    "",
+                    "Bluetooth 5.4",
+                    "Conectividad estable y multi-dispositivo"
+                ],
+                [
+                    "",
+                    "Luces ambientales",
+                    "Se sincronizan con la música creando atmósfera"
+                ]
+            ],
+            "voz": "Disfruta dos punto un canales con sonido potente. Conexión Bluetooth cinco punto cuatro estable. Y luces ambientales que se sincronizan con la música.",
+            "sub": "Disfruta 2.1 canales con sonido potente. Conexión Bluetooth 5.4 estable. Y luces ambientales que se sincronizan con la música."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Sala",
+                "Oficina",
+                "Estudio"
+            ],
+            "voz": "Cómprala hoy en UltraOfertas punto mx para transformar tus espacios con diseño premium y audio impecable.",
+            "sub": "Cómprala hoy en UltraOfertas.mx para transformar tus espacios con diseño premium y audio impecable."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba seis mil novecientos noventa y nueve pesos. Hoy está en tres mil quinientos sesenta y nueve pesos. Te ahorras tres mil cuatrocientos treinta.",
+            "sub": "Antes $6,999. Hoy $3,569. Te ahorras $3,430."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
