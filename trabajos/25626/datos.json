@@ -1,0 +1,78 @@
+{
+    "id": 25626,
+    "marca": "Dyson",
+    "modelo": "Ventilador Calefactor AM09",
+    "antes": 6999,
+    "precio": 4899,
+    "color": "#22e584",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/21NcnLeD08L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/2116B1QhXKL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31DBGlfipPL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas calor y fresco sin aspas?",
+            "voz": "¿Buscas fresco y calor sin aspas en casa?",
+            "sub": "¿Buscas fresco y calor sin aspas en casa?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Ventilador Calefactor AM09",
+            "detalle": "Ventilador y calefactor sin aspas",
+            "voz": "Este es el ventilador y calefactor Dyson AM09 sin aspas, ideal para climatizar cualquier habitación de tu hogar de forma rápida.",
+            "sub": "Este es el ventilador y calefactor Dyson AM09 sin aspas, ideal para climatizar cualquier habitación de tu hogar de forma rápida."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Tecnología Air Multiplier",
+                    "Amplifica ráfaga de aire para calor o fresco."
+                ],
+                [
+                    "",
+                    "Modo Focalizado y Difusor",
+                    "Para calentar rápido una zona o toda la habitación."
+                ],
+                [
+                    "",
+                    "Apagado programable",
+                    "Programa de 15 minutos hasta 9 horas de uso."
+                ]
+            ],
+            "voz": "Disfruta su tecnología Air Multiplier para calentar o refrescar. Elige entre modo focalizado y difusor. Y programa su apagado hasta nueve horas.",
+            "sub": "Disfruta su tecnología Air Multiplier para calentar o refrescar. Elige entre modo focalizado y difusor. Y programa su apagado hasta 9 horas."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Recámara",
+                "Sala",
+                "Oficina"
+            ],
+            "voz": "Es ideal para climatizar tus espacios de forma rápida y segura, con un diseño moderno sin aspas que resulta muy fácil de limpiar.",
+            "sub": "Es ideal para climatizar tus espacios de forma rápida y segura, con un diseño moderno sin aspas que resulta muy fácil de limpiar."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba seis mil novecientos noventa y nueve pesos. Hoy está en cuatro mil ochocientos noventa y nueve pesos. Te ahorras dos mil cien.",
+            "sub": "Antes $6,999. Hoy $4,899. Te ahorras $2,100."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
