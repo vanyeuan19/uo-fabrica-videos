@@ -1,0 +1,78 @@
+{
+    "id": 25378,
+    "marca": "Fossil",
+    "modelo": "FS6085",
+    "antes": 2999,
+    "precio": 1514.5,
+    "color": "#22e584",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41u41AkmSDL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31DyWliBm1L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/314MoMEkwLL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas un reloj formal y resistente?",
+            "voz": "¿Buscas un reloj clásico y resistente para todos los días?",
+            "sub": "¿Buscas un reloj clásico y resistente para todos los días?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "FS6085",
+            "detalle": "Reloj analógico con caja de 42 mm",
+            "voz": "Conoce el reloj Fossil Machine para caballero con correa de piel marrón y esfera verde.",
+            "sub": "Conoce el reloj Fossil Machine para caballero con correa de piel marrón y esfera verde."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Caja de acero",
+                    "Medida de 42 mm con esfera verde"
+                ],
+                [
+                    "",
+                    "Resistencia al agua",
+                    "Soporta hasta 50 m para nadar"
+                ],
+                [
+                    "",
+                    "Correa de piel",
+                    "Diseño marrón de 22 mm de ancho"
+                ]
+            ],
+            "voz": "Tiene caja de acero de cuarenta y dos milímetros con esfera verde. Ofrece resistencia al agua hasta cincuenta metros. Cuenta con correa de piel marrón.",
+            "sub": "Tiene caja de acero de 42 mm con esfera verde. Ofrece resistencia al agua hasta 50 m. Cuenta con correa de piel marrón."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Vest vestir",
+                "Casual",
+                "Caballero"
+            ],
+            "voz": "Es una gran opción para hombres que buscan un diseño versátil y elegante en su día a día.",
+            "sub": "Es una gran opción para hombres que buscan un diseño versátil y elegante en su día a día."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba dos mil novecientos noventa y nueve pesos. Hoy está en mil quinientos quince pesos. Te ahorras mil cuatrocientos ochenta y cinco.",
+            "sub": "Antes $2,999. Hoy $1,515. Te ahorras $1,485."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "tts": "edge",
+    "voz_edge": "es-MX-DaliaNeural"
+}
