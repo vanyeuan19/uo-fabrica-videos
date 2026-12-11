@@ -1,0 +1,68 @@
+# Limpieza diaria de la Fabrica de Videos (11 dic 2026, pendiente #8).
+# 1) Borra los artefactos de GitHub con mas de 6 horas: son copias del MP4, que ya queda guardado en el repositorio
+#    y el sitio se lleva enseguida. El 11 dic habia 79 artefactos vivos con 95 GB y la cuota estaba llena.
+# 2) Quita del arbol los clips, trabajos y portadas viejos (.github/limpieza.py: 7 dias; videos largos 30 dias; siempre
+#    se conservan los 30 clips mas recientes). Siguen en el historial de git por si hiciera falta recuperarlos.
+# Apagar: desactivar este flujo en Actions, o poner la variable del repositorio LIMPIEZA = 0.
+name: limpieza
+on:
+  schedule:
+    - cron: "41 8 * * *"   # 3:41 de la madrugada en Cancun
+  workflow_dispatch:
+    inputs:
+      seco:
+        description: "Solo decir que borraria (1 = si)"
+        default: "0"
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/limpieza.yml
+      - .github/limpieza.py
+permissions:
+  actions: write
+  contents: write
+concurrency:
+  group: limpieza
+  cancel-in-progress: false
+jobs:
+  limpiar:
+    if: vars.LIMPIEZA != '0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SECO: ${{ github.event.inputs.seco || '0' }}
+    steps:
+      - name: Artefactos de mas de 6 horas
+        run: |
+          limite=$(date -u -d '6 hours ago' +%s)
+          gh api --paginate "repos/$GITHUB_REPOSITORY/actions/artifacts?per_page=100" \
+            -q '.artifacts[] | select(.expired == false) | [.id, .size_in_bytes, .created_at, .name] | @tsv' > arts.tsv || true
+          n=0; b=0
+          while IFS=$'\t' read -r id size creado nombre; do
+            [ -z "$id" ] && continue
+            [ "$(date -u -d "$creado" +%s)" -ge "$limite" ] && continue
+            if [ "$SECO" != "1" ]; then gh api -X DELETE "repos/$GITHUB_REPOSITORY/actions/artifacts/$id" >/dev/null || continue; fi
+            n=$((n+1)); b=$((b+size))
+          done < arts.tsv
+          echo "artefactos borrados: $n ($((b/1000000)) MB)$([ "$SECO" = 1 ] && echo ' en seco')" | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          filter: blob:none
+          sparse-checkout: |
+            .github/
+          sparse-checkout-cone-mode: false
+      - name: Clips, trabajos y portadas viejos
+        run: |
+          git config user.name "fabrica-limpieza"
+          git config user.email "fabrica@ultraofertas.mx"
+          if [ "$SECO" = "1" ]; then python3 .github/limpieza.py --seco; exit 0; fi
+          python3 .github/limpieza.py
+          git log -1 --format=%s | grep -q '^limpieza:' || exit 0
+          for i in 1 2 3 4 5; do
+            git pull --rebase -q && git push -q && exit 0
+            git rebase --abort 2>/dev/null || true
+            sleep $((i*7))
+          done
+          echo "no se pudo subir la limpieza"; exit 1

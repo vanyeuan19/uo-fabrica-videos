@@ -1,11 +1,11 @@
 name: Clips de ofertas (4 vueltas al dia)
+# 11 dic 2026 (pendiente #8): RETIRADAS las 4 vueltas programadas. Este es el camino viejo (v2): lee las ofertas de
+# /wp-json/uo/v1/video-ofertas y Cloudflare desafia a los runners de GitHub desde el 30 oct (165 corridas, todas fallidas).
+# Ademas nunca publico nada (sin la variable PUBLICAR=1 todo es prueba). Lo sustituye clip-v4.yml: el sitio elige las
+# ofertas (snippet 444, fabrica diaria), sube el trabajo y lanza el flujo, asi que GitHub ya no tiene que entrar al sitio.
+# Se deja para lanzarlo a mano. Para volver a programarlo, reponer el bloque schedule (y antes darle a GitHub una via
+# que Cloudflare deje pasar).
 on:
-  schedule:
-    # Hora de Cancun = UTC-5 todo el ano: 9:17, 13:17, 17:17 y 20:17
-    - cron: "17 14 * * *"
-    - cron: "17 18 * * *"
-    - cron: "17 22 * * *"
-    - cron: "17 1 * * *"
   workflow_dispatch:
     inputs:
       seco:
@@ -55,10 +55,18 @@ jobs:
           git config user.name "fabrica-videos" && git config user.email "actions@users.noreply.github.com"
           git add estado/estado.json 2>/dev/null || true
           git diff --cached --quiet || (git commit -m "estado de la fabrica" && git push)
+      - name: Clips nuevos de esta vuelta
+        if: always()
+        run: |
+          mkdir -p /tmp/nuevos
+          find salida -maxdepth 1 -name '*.mp4' -newer .git/HEAD -exec cp {} /tmp/nuevos/ \; || true
+          ls /tmp/nuevos
       - uses: actions/upload-artifact@v4
         if: always()
+        # 11 dic 2026: solo los clips de esta vuelta y 1 dia. Antes subia salida/*.mp4 entero (4.6 GB por corrida, 7 dias).
+        continue-on-error: true
         with:
           name: clips-${{ github.run_id }}
-          path: salida/*.mp4
-          retention-days: 7
+          path: /tmp/nuevos/*.mp4
+          retention-days: 1
           if-no-files-found: ignore

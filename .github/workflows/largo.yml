@@ -65,11 +65,20 @@ jobs:
           git config user.name "fabrica-videos" && git config user.email "actions@users.noreply.github.com"
           cp registro.txt salida/largo-${{ inputs.video }}.log || true
           git add -f salida/largo-${{ inputs.video }}.mp4 salida/largo-${{ inputs.video }}.log
-          git commit -m "largo ${{ inputs.video }}" && git pull --rebase && git push
+          git commit -q -m "largo ${{ inputs.video }}" || exit 0
+          # 11 dic 2026: reintenta y, si el rebase choca, aborta y vuelve a probar (el 3 dic fallo por un choque al rebasar).
+          for i in 1 2 3 4 5; do
+            git pull --rebase -q -X theirs && git push -q && exit 0
+            git rebase --abort 2>/dev/null || true
+            sleep $((i*7))
+          done
+          echo "no se pudo subir el video"; exit 1
       - uses: actions/upload-artifact@v4
         if: always()
+        # 11 dic 2026: solo el video de esta corrida, 1 dia, y sin frenar si la cuota de artefactos esta llena.
+        continue-on-error: true
         with:
           name: largo-${{ inputs.video }}-${{ github.run_id }}
-          path: salida/largo-*.mp4
-          retention-days: 7
+          path: salida/largo-${{ inputs.video }}.mp4
+          retention-days: 1
           if-no-files-found: ignore

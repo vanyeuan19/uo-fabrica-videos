@@ -20,8 +20,32 @@ jobs:
   clip:
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    env:
+      T: ${{ github.event.inputs.trabajo }}
     steps:
+      # 11 dic 2026: solo se baja lo que hace falta (v4/ y la carpeta de este trabajo). Antes se bajaba el repositorio
+      # entero, con unos 700 clips viejos (4.4 GB), en cada clip.
       - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            v4/
+            trabajos/${{ github.event.inputs.trabajo }}/
+          sparse-checkout-cone-mode: false
+      - name: Esperar a que llegue la carpeta del trabajo
+        # 11 dic 2026: el sitio sube los archivos y lanza el flujo casi a la vez; a veces el flujo arrancaba antes de que
+        # la carpeta llegara (FileNotFoundError trabajos/<id>/datos.json; 35 de 100 corridas fallidas). Ahora espera hasta
+        # 4 min a que este datos.json y a que el numero de archivos deje de cambiar entre dos vueltas.
+        run: |
+          echo "$T" | grep -Eq '^[A-Za-z0-9_.-]{1,80}$' || { echo "trabajo invalido"; exit 1; }
+          D="trabajos/$T"; prev=-1
+          for i in $(seq 1 24); do
+            n=$(ls "$D" 2>/dev/null | wc -l)
+            if [ -f "$D/datos.json" ] && [ "$n" -eq "$prev" ]; then echo "carpeta lista: $n archivos"; exit 0; fi
+            prev=$n; echo "vuelta $i: $n archivos en $D, espero 10 s"
+            sleep 10
+            git fetch -q --depth=1 origin "$GITHUB_REF_NAME" && git reset -q --hard FETCH_HEAD || true
+          done
+          echo "la carpeta $D no llego completa en 4 min"; exit 1
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -36,7 +60,6 @@ jobs:
           python -m playwright install --with-deps chromium >/dev/null
       - name: Armar el clip
         run: |
-          T="${{ github.event.inputs.trabajo }}"
           # 30 nov 2026: reels con HyperFrames (mismo estilo que los videos largos). Se activa con el archivo v4/hf_on
           # (o para trabajos prueba-*); si falla, cae a render2.py y no se pierde el clip.
           if [ -f v4/hf_on ] || [[ "$T" == prueba-* ]] || [[ "$T" == largo-* ]]; then
@@ -50,7 +73,6 @@ jobs:
         continue-on-error: true
         timeout-minutes: 10
         run: |
-          T="${{ github.event.inputs.trabajo }}"
           # entorno aparte: el PyAV que instalan las otras dependencias choca con faster-whisper (metadata_errors)
           python -m venv /tmp/whisper
           /tmp/whisper/bin/pip install -q faster-whisper
@@ -75,12 +97,20 @@ jobs:
         continue-on-error: true
         with:
           name: clip-${{ github.event.inputs.trabajo }}
-          path: salida/*.mp4
+          # 11 dic 2026: solo el clip de este trabajo. Con salida/*.mp4 subia los ~700 clips (4.5 GB) en cada corrida
+          # y lleno el almacenamiento de artefactos (95 GB vivos el 11 dic).
+          path: salida/${{ github.event.inputs.trabajo }}.mp4
           retention-days: 1
+          if-no-files-found: ignore
       - name: Guardar el MP4 en el repositorio
         run: |
           git config user.name "fabrica-uo"
           git config user.email "fabrica@ultraofertas.mx"
-          git add -f salida/*.mp4 salida/*.json || git add -f salida/*.mp4
-          git commit -m "clip ${{ github.event.inputs.trabajo }}" || echo "sin cambios"
-          for i in 1 2 3 4 5; do git pull --rebase -q && git push && break; sleep $((i*7)); done
+          for f in "salida/$T.mp4" "salida/$T.json" "salida/$T.voz.json"; do [ -f "$f" ] && git add --sparse -f "$f"; done
+          git commit -q -m "clip $T" || { echo "sin cambios"; exit 0; }
+          for i in 1 2 3 4 5 6; do
+            git pull --rebase -q && git push -q && exit 0
+            git rebase --abort 2>/dev/null || true
+            sleep $((i*7))
+          done
+          echo "no se pudo subir el clip"; exit 1

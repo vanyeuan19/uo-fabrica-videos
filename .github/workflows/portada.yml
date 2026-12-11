@@ -29,6 +29,20 @@ jobs:
             portadas/cuerpo.js
             portadas/trabajos/${{ inputs.trabajo }}
           sparse-checkout-cone-mode: false
+      - name: Esperar a que llegue la carpeta del trabajo
+        # 11 dic 2026: igual que en clip-v4, el flujo podia arrancar antes de que llegaran los archivos del trabajo
+        # (cd portadas/trabajos/<id>: No such file or directory). Espera hasta 4 min a que este job.json o cuerpo.json
+        # y a que el numero de archivos deje de cambiar.
+        run: |
+          D="portadas/trabajos/$TRABAJO"; prev=-1
+          for i in $(seq 1 24); do
+            n=$(ls "$D" 2>/dev/null | wc -l)
+            if { [ -f "$D/job.json" ] || [ -f "$D/cuerpo.json" ]; } && [ "$n" -eq "$prev" ]; then echo "carpeta lista: $n archivos"; exit 0; fi
+            prev=$n; echo "vuelta $i: $n archivos en $D, espero 10 s"
+            sleep 10
+            git fetch -q --depth=1 origin "$GITHUB_REF_NAME" && git reset -q --hard FETCH_HEAD || true
+          done
+          echo "la carpeta $D no llego completa en 4 min"; exit 1
       - uses: actions/setup-node@v4
         with:
           node-version: 20
@@ -68,5 +82,10 @@ jobs:
           git config user.name "uo-fabrica"
           git config user.email "fabrica@ultraofertas.mx"
           for f in portadas/salida/$TRABAJO.jpg portadas/salida/$TRABAJO-c*.jpg; do if [ -f "$f" ]; then git add --sparse -f "$f"; fi; done
-          git commit -m "portada $TRABAJO" || exit 0
-          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
+          git commit -q -m "portada $TRABAJO" || exit 0
+          for i in 1 2 3 4 5; do
+            git pull --rebase -q && git push -q && exit 0
+            git rebase --abort 2>/dev/null || true
+            sleep $((i*5))
+          done
+          echo "no se pudo subir la portada"; exit 1
