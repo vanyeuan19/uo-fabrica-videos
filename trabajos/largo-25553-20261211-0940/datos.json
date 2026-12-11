@@ -1,0 +1,123 @@
+{
+    "plantilla": "largo",
+    "id": 25553,
+    "modelo": "MSI Cyborg 15 RTX 5060",
+    "antes": 44999,
+    "precio": 23374.05,
+    "color": "#FFD400",
+    "tts": "edge",
+    "voz_edge": "es-MX-DaliaNeural",
+    "pie": "#Publicidad · Contiene enlaces de afiliado. Precio publicado el 10 Dic 2026; puede cambiar. · Imágenes: Amazon",
+    "segs": [
+        {
+            "tipo": "gancho",
+            "titulo": "Laptop gamer a casi mitad de precio",
+            "voz": "¿Una laptop gamer con la tarjeta de video más nueva de NVIDIA, a casi la mitad de precio? Es la MSI Cyborg quince, con RTX cincuenta sesenta. Quédate, porque te digo por qué vale cada peso, y algo de su tarjeta de video que casi nadie sabe.",
+            "sub": "Laptop gamer con RTX 5060 a casi mitad de precio: MSI Cyborg 15. Quédate: te digo por qué vale cada peso.",
+            "img": "img_0.jpg",
+            "pexels": "5636838 8466352"
+        },
+        {
+            "tipo": "foto",
+            "rotulo": "MSI Cyborg 15",
+            "detalle": "Core i7 · RTX 5060 · 144 Hz",
+            "voz": "Es una laptop de quince punto seis pulgadas para jugar, crear y estudiar. Trae Intel Core i7 de treceava generación, dieciséis gigas de RAM y SSD de quinientos doce gigas. Y pesa menos de dos kilos: la llevas a la escuela, a la oficina o con tus amigos.",
+            "sub": "Laptop de 15.6\" con Core i7 de 13ª gen, 16 GB de RAM y SSD de 512 GB. Pesa menos de 2 kg.",
+            "img": "img_1.jpg"
+        },
+        {
+            "tipo": "numero",
+            "detalle": "Core i7-13620H · 16 hilos · hasta 4.9 GHz",
+            "kicker": "PROCESADOR",
+            "numero": "10 núcleos",
+            "voz": "Su procesador, el Core i7 trece seis veinte H, tiene diez núcleos y dieciséis hilos, y llega a cuatro punto nueve gigahercios. Traducido: juegas, transmites y tienes el navegador abierto, todo al mismo tiempo.",
+            "sub": "Core i7-13620H: 10 núcleos, 16 hilos y hasta 4.9 GHz. Juegas, transmites y navegas al mismo tiempo.",
+            "img": "img_0.jpg"
+        },
+        {
+            "tipo": "numero",
+            "detalle": "15.6\" Full HD · IPS",
+            "kicker": "PANTALLA",
+            "numero": "144 Hz",
+            "voz": "La pantalla es Full HD de ciento cuarenta y cuatro hercios: se actualiza ciento cuarenta y cuatro veces por segundo, más del doble que una pantalla normal. En juegos de disparos y de carreras todo se ve más fluido.",
+            "sub": "Pantalla Full HD de 144 Hz: más del doble de fluida que una pantalla normal de 60 Hz.",
+            "img": "img_2.jpg",
+            "pexels": "3796622"
+        },
+        {
+            "tipo": "sabias",
+            "numero": "3 de 4",
+            "dato": "imágenes las puede crear la IA con DLSS 4",
+            "voz": "¿Sabías que con DLSS cuatro, la inteligencia artificial de NVIDIA, la tarjeta puede crear hasta tres imágenes extra por cada una que dibuja? Por eso, en juegos compatibles, NVIDIA dice que estas laptops van a más del doble de velocidad que la generación anterior.",
+            "sub": "¿Sabías que con DLSS 4 la IA crea hasta 3 imágenes extra por cada una? En juegos compatibles, más del doble de velocidad que la generación anterior, según NVIDIA."
+        },
+        {
+            "tipo": "specs",
+            "voz": "Los datos clave. La RTX cincuenta sesenta trae ocho gigas de memoria GDDR siete, la más nueva. Llega a setenta watts de potencia gráfica con Dynamic Boost. Tiene wifi seis E y Bluetooth cinco punto cuatro. Y su SSD es NVMe de cuarta generación, para cargas rápidas.",
+            "sub": "RTX 5060 con 8 GB GDDR7. Hasta 70 W con Dynamic Boost. Wi-Fi 6E y Bluetooth 5.4. SSD NVMe PCIe 4.0.",
+            "specs": [
+                [
+                    "",
+                    "RTX 5060",
+                    "8 GB GDDR7 · 572 TOPS de IA"
+                ],
+                [
+                    "",
+                    "70 W",
+                    "de potencia gráfica con Dynamic Boost"
+                ],
+                [
+                    "",
+                    "Wi-Fi 6E",
+                    "y Bluetooth 5.4"
+                ]
+            ],
+            "img": "img_0.jpg"
+        },
+        {
+            "tipo": "lista",
+            "kicker": "LO QUE CASI NADIE SABE",
+            "icono": "🤫",
+            "voz": "Ahora, lo que casi nadie sabe. Tiene dos ranuras de memoria, y la RAM se amplía hasta noventa y seis gigas. Su USB-C saca imagen a un monitor y también sirve para cargar. Y con su HDMI dos punto uno la conectas a tu tele en 4K.",
+            "sub": "Dos ranuras: la RAM crece hasta 96 GB. El USB-C saca imagen y carga. HDMI 2.1 a tu tele en 4K a 60 Hz.",
+            "items": [
+                "La RAM se amplía hasta 96 GB",
+                "Su USB-C saca imagen y también carga",
+                "Su HDMI 2.1 manda 4K a 60 Hz a tu tele"
+            ],
+            "pexels": "5377697"
+        },
+        {
+            "tipo": "foto",
+            "rotulo": "Ideal para",
+            "detalle": "Gamers, estudiantes y creadores",
+            "voz": "¿Para quién es ideal? Para el gamer que quiere los estrenos de este año. Para quien estudia ingeniería, arquitectura o diseño. Para quien edita video o hace streams. Y para quien quiere una sola compu para trabajar de día y jugar de noche.",
+            "sub": "Para gamers, estudiantes de ingeniería, arquitectura o diseño, creadores de video y streamers. Trabaja de día y juega de noche.",
+            "img": "img_1.jpg"
+        },
+        {
+            "tipo": "lista",
+            "kicker": "POR QUÉ VALE LA PENA",
+            "icono": "✓",
+            "voz": "¿Por qué vale la pena? Porque trae la serie cincuenta de NVIDIA, con DLSS cuatro. Porque MSI le puso un ventilador hasta veintisiete por ciento más grande. Porque su pantalla de ciento cuarenta y cuatro hercios se siente rapidísima. Y porque tiene dos años de garantía. Por lo que cuesta hoy, es una gran compra.",
+            "sub": "RTX serie 50 con DLSS 4, ventilador hasta 27% más grande, pantalla de 144 Hz y 2 años de garantía. Por lo que cuesta hoy, es una gran compra.",
+            "items": [
+                "Serie RTX 50 con DLSS 4",
+                "Ventilador hasta 27% más grande",
+                "Pantalla de 144 Hz",
+                "2 años de garantía"
+            ]
+        },
+        {
+            "tipo": "precio",
+            "voz": "Normalmente cuesta 44,999 pesos, y hoy lo encontramos en 23,374. Te ahorras 21,625 pesos.",
+            "sub": "Antes $44,999. Hoy $23,374. Te ahorras $21,625."
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Jugar o trabajar?",
+            "voz": "Si estabas esperando el momento para tu laptop gamer, es hoy. El enlace está en ultraofertas punto eme equis. Y cuéntame en los comentarios: ¿la usarías más para jugar o para trabajar?",
+            "sub": "El momento para tu laptop gamer es hoy. Enlace en ultraofertas.mx. ¿La usarías más para jugar o para trabajar?"
+        }
+    ]
+}
