@@ -1,0 +1,78 @@
+{
+    "id": 25370,
+    "marca": "Google",
+    "modelo": "Pixel 11 Pro XL 256 GB",
+    "antes": 32999,
+    "precio": 23599,
+    "color": "#22e584",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/31clq0zW4zL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/3151W8L3ZEL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/113Q7xTcttL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas renovar tu celular hoy?",
+            "voz": "Quieres cambiar tu teléfono por un gama alta con inteligencia artificial avanzada?",
+            "sub": "¿Quieres cambiar tu teléfono por un gama alta con inteligencia artificial avanzada?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Pixel 11 Pro XL 256 GB",
+            "detalle": "Pantalla de 6.8 pulgadas y Zoom Pro 120x",
+            "voz": "Conoce el Google Pixel once Pro equis ele en color niebla para creadores y fotógrafos móviles.",
+            "sub": "Conoce el Google Pixel 11 Pro XL en color niebla para creadores y fotógrafos móviles."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Pantalla OLED 6.8 pulgadas",
+                    "Brillo de 3,600 nits para exteriores"
+                ],
+                [
+                    "",
+                    "Triple cámara profesional",
+                    "Zoom Pro 120x y grabación en Video 8K"
+                ],
+                [
+                    "",
+                    "Garantía de 7 años",
+                    "Respaldo con actualización de Android"
+                ]
+            ],
+            "voz": "Tiene pantalla de seis punto ocho pulgadas con tres mil seiscientos nits. Cuenta con triple cámara profesional con zoom pro ciento veinte equis y video ocho ka. Ofrece garantía de siete años en android.",
+            "sub": "Tiene pantalla de 6.8 pulgadas con 3,600 nits. Cuenta con triple cámara profesional con Zoom Pro 120x y Video 8K. Ofrece garantía de 7 años en Android."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Fotografía",
+                "Creadores",
+                "Entretenimiento"
+            ],
+            "voz": "Cómpralo en UltraOfertas mx porque integra inteligencia artificial gemini y carga inalambrica magnetica pixlesnap.",
+            "sub": "Cómpralo en UltraOfertas.mx porque integra inteligencia artificial Gemini y carga inalámbrica magnética Pixelsnap."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba treinta y dos mil novecientos noventa y nueve pesos. Hoy está en veintitrés mil quinientos noventa y nueve pesos. Te ahorras nueve mil cuatrocientos.",
+            "sub": "Antes $32,999. Hoy $23,599. Te ahorras $9,400."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
