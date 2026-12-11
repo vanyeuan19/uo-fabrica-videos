@@ -1,0 +1,78 @@
+{
+    "id": 25579,
+    "marca": "Playmobil",
+    "modelo": "Cono de Helado Racing",
+    "antes": 399,
+    "precio": 133.45,
+    "color": "#ff3d7f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/512TsIZepFL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51DCjVEOhSL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51nlcxcimKL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Una carrera sobre helado y caramelos?",
+            "voz": "¿Buscas un set de carreras súper divertido y original?",
+            "sub": "¿Buscas un set de carreras súper divertido y original?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Cono de Helado Racing",
+            "detalle": "Set de carrera temático",
+            "voz": "Es el Playmobil Racing Cono de Helado, un set de juego temático ideal para niños de cuatro a diez años.",
+            "sub": "Es el Playmobil Racing Cono de Helado, un set de juego temático ideal para niños de 4 a 10 años."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Coche en forma de cono",
+                    "Diseñado con chispas y gran estilo"
+                ],
+                [
+                    "",
+                    "Lanza bolas de helado",
+                    "Ábrete paso entre tus competidores"
+                ],
+                [
+                    "",
+                    "Pista de dulces",
+                    "Caramelos y nieve sabor fresa"
+                ]
+            ],
+            "voz": "Tiene un coche en forma de cono con chispas, lanza bolas de helado para competir y una pista con caramelos y nieve de fresa.",
+            "sub": "Tiene un coche en forma de cono con chispas, lanza bolas de helado para competir y una pista con caramelos y nieve de fresa."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Caramelos",
+                "Helado",
+                "Diversión"
+            ],
+            "voz": "Estimula la creatividad y la imaginación con este mundo de dulces y velocidad. Aprovecha esta gran oferta hoy mismo.",
+            "sub": "Estimula la creatividad y la imaginación con este mundo de dulces y velocidad. Aprovecha esta gran oferta hoy mismo."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba trescientos noventa y nueve pesos. Hoy está en ciento treinta y tres pesos. Te ahorras doscientos sesenta y seis.",
+            "sub": "Antes $399. Hoy $133. Te ahorras $266."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
