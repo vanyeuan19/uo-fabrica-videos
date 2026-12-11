@@ -18,6 +18,10 @@ add_action('wp_ajax_uomon2', function () {
         $o['awin_merch'] = $wpdb->get_results("SELECT merchant_name m, COUNT(*) n FROM {$p}uopm_awin_products GROUP BY merchant_name ORDER BY n DESC LIMIT 20", ARRAY_A);
         wp_send_json($o);
     }
+    if ($op === 'on' || $op === 'off') { update_option('uomon2_on', $op === 'on' ? 1 : 0, true); wp_send_json(array('ok' => true, 'on' => (int) get_option('uomon2_on'))); }
+    if ($op === 'limpiar') { foreach (array('uomon2_errores', 'uomon2_minimos', 'uomon2_viajes', 'uomon2_tiendas', 'uomon2_vig') as $k) { delete_transient($k); } global $wpdb; $wpdb->query("DELETE FROM {$wpdb->options} WHERE option_name LIKE '\\_transient\\_uomon2\\_dest\\_%' OR option_name LIKE '\\_transient\\_timeout\\_uomon2\\_dest\\_%'"); wp_send_json(array('ok' => true)); }
+    if ($op === 'datos') { $t0 = microtime(true); $e = uomon2_historial('errores'); $t1 = microtime(true); $m = uomon2_historial('minimos'); $t2 = microtime(true); $d = uomon2_destacadas(); $t3 = microtime(true); $v = uomon2_viajes();
+        wp_send_json(array('errores' => count($e), 'minimos' => count($m), 'destacadas' => count($d), 'viajes' => count($v), 's' => array(round($t1 - $t0, 2), round($t2 - $t1, 2), round($t3 - $t2, 2)), 'ej_err' => array_slice($e, 0, 3), 'ej_min' => array_slice($m, 0, 3))); }
     if ($op === 'muestra') {
         $t = sanitize_key($_GET['t'] ?? 'uopm_tracked_asins');
         wp_send_json($wpdb->get_results("SELECT * FROM {$p}{$t} ORDER BY 1 DESC LIMIT 2", ARRAY_A));
@@ -46,3 +50,278 @@ add_action('wp_ajax_uomon2', function () {
     }
     wp_send_json(array('ok' => false));
 });
+
+/* =====================================================================================
+ * Fase 1: interfaz nueva de /ofertas/ (solo el listado; ?producto= y ?asin= siguen en el plugin)
+ * Escotillas: opcion uomon2_on (1 = nueva interfaz), ?clasico=1 en la URL para ver la vieja.
+ * ===================================================================================== */
+
+function uomon2_es_ofertas() {
+    $p = (string) parse_url(isset($_SERVER['REQUEST_URI']) ? $_SERVER['REQUEST_URI'] : '', PHP_URL_PATH);
+    return rtrim($p, '/') === '/ofertas';
+}
+function uomon2_num($v) { return (float) preg_replace('/[^0-9.]/', '', str_replace(',', '', (string) $v)); }
+function uomon2_money($v) { $v = (float) $v; return '$' . number_format($v, $v >= 1000 || floor($v) == $v ? 0 : 2); }
+
+/* Tarjeta normalizada: t titulo, u enlace, i imagen, p precio, a antes, d %, s tienda, l logo, x etiqueta, n nota */
+function uomon2_post_card($pid) {
+    $img = get_the_post_thumbnail_url($pid, 'medium');
+    if (!$img) { return null; }
+    $p = uomon2_num(get_post_meta($pid, 'rehub_offer_product_price', true));
+    $a = uomon2_num(get_post_meta($pid, 'rehub_offer_product_price_old', true));
+    if ($p <= 0) { return null; }
+    $d = ($a > $p) ? (int) round(100 - $p * 100 / $a) : 0;
+    $lg = function_exists('uofi_logo_de') ? uofi_logo_de($pid) : null;
+    return array('t' => get_the_title($pid), 'u' => get_permalink($pid), 'i' => $img, 'p' => $p, 'a' => $a > $p ? $a : 0, 'd' => $d,
+        's' => $lg ? $lg['n'] : '', 'l' => $lg ? $lg['i'] : '', 'x' => '', 'v' => (int) get_post_meta($pid, 'rehub_views', true),
+        'f' => get_post_time('U', true, $pid), 'n' => trim((string) get_post_meta($pid, '_notice_custom', true)));
+}
+
+function uomon2_destacadas($tienda = '', $orden = 'desc') {
+    $ck = 'uomon2_dest_' . md5($tienda . '|' . $orden);
+    $c = get_transient($ck);
+    if (is_array($c)) { return $c; }
+    $q = array('post_type' => 'post', 'post_status' => 'publish', 'posts_per_page' => 160, 'fields' => 'ids', 'no_found_rows' => true,
+        'date_query' => array(array('after' => $tienda ? '30 days ago' : '5 days ago')),
+        'meta_query' => array(array('key' => 'rehub_offer_product_price', 'compare' => 'EXISTS')));
+    if ($tienda !== '') { $q['tax_query'] = array(array('taxonomy' => 'dealstore', 'field' => 'slug', 'terms' => $tienda)); }
+    $out = array();
+    foreach (get_posts($q) as $pid) { $k = uomon2_post_card($pid); if ($k && (!$tienda ? $k['d'] >= 15 : true)) { $out[] = $k; } }
+    usort($out, function ($x, $y) use ($orden) {
+        if ($orden === 'nuevas') { return $y['f'] - $x['f']; }
+        if ($orden === 'populares') { return $y['v'] - $x['v']; }
+        return $y['d'] - $x['d'];
+    });
+    $out = array_slice($out, 0, 60);
+    set_transient($ck, $out, 10 * MINUTE_IN_SECONDS);
+    return $out;
+}
+
+/* Errores y minimos: contra el historial propio (uopm_price_log), nunca contra el descuento que declara la tienda. */
+function uomon2_historial($tipo) {
+    $ck = 'uomon2_' . $tipo;
+    $c = get_transient($ck);
+    if (is_array($c)) { return $c; }
+    global $wpdb; $p = $wpdb->prefix;
+    $having = $tipo === 'errores' ? 'n >= 5 AND t.last_price <= 0.6 * avgp' : 'n >= 5 AND t.last_price < minp AND t.last_price <= 0.92 * avgp';
+    $rows = $wpdb->get_results("SELECT t.asin, t.title, t.thumbnail_url, t.last_price, t.store, t.source_url, t.post_id, AVG(l.price) avgp, MIN(l.price) minp, COUNT(*) n
+        FROM {$p}uopm_tracked_asins t JOIN {$p}uopm_price_log l ON l.asin = t.asin AND l.price > 0
+          AND l.checked_at >= DATE_SUB(NOW(), INTERVAL 90 DAY) AND l.checked_at < DATE_SUB(NOW(), INTERVAL 1 DAY)
+        WHERE t.active = 1 AND t.last_in_stock = 1 AND t.last_price > 0 AND t.last_checked_at >= DATE_SUB(NOW(), INTERVAL 2 DAY)
+        GROUP BY t.asin HAVING $having ORDER BY t.last_price / avgp ASC LIMIT 60", ARRAY_A);
+    $out = array();
+    foreach ((array) $rows as $r) {
+        $img = (string) $r['thumbnail_url'];
+        if ($img === '' || $r['title'] === '') { continue; }
+        $ali = strpos($r['asin'], 'ali_') === 0;
+        $u = !empty($r['post_id']) && get_post_status((int) $r['post_id']) === 'publish' ? get_permalink((int) $r['post_id']) : home_url('/ofertas/?producto=' . rawurlencode($r['asin']));
+        $avg = (float) $r['avgp'];
+        $out[] = array('t' => wp_trim_words($r['title'], 18, '…'), 'u' => $u, 'i' => $img, 'p' => (float) $r['last_price'], 'a' => round($avg, 2),
+            'd' => (int) round(100 - (float) $r['last_price'] * 100 / max(1, $avg)), 's' => $ali ? 'AliExpress' : 'Amazon', 'l' => '',
+            'x' => $tipo === 'errores' ? 'Error de precio' : 'Mínimo histórico', 'n' => 'Precio habitual ' . uomon2_money($avg) . ' · ' . (int) $r['n'] . ' lecturas', 'v' => 0, 'f' => 0);
+    }
+    set_transient($ck, $out, 20 * MINUTE_IN_SECONDS);
+    return $out;
+}
+
+function uomon2_viajes() {
+    $c = get_transient('uomon2_viajes');
+    if (is_array($c)) { return $c; }
+    global $wpdb;
+    $rows = $wpdb->get_results("SELECT titulo, imagen, enlace, precio, precio_ref, moneda FROM {$wpdb->prefix}uopm_awin_products
+        WHERE tienda LIKE 'Viator%' AND imagen <> '' AND precio > 0
+          AND titulo REGEXP 'Canc[uú]n|CDMX|Ciudad de M[eé]xico|Tulum|Playa del Carmen|Cozumel|Oaxaca|Guadalajara|Los Cabos|Vallarta|Chich[eé]n|M[eé]rida|Bacalar|Holbox|Isla Mujeres|Teotihuac[aá]n|Monterrey|Puebla|San Miguel|Xcaret|Xel|Riviera Maya|Guanajuato|Chiapas|Mazatl[aá]n|Acapulco|Huatulco|Quer[eé]taro|Tequila|Cenote'
+        ORDER BY (precio_ref > precio) DESC, visto_en DESC LIMIT 48", ARRAY_A);
+    $out = array();
+    foreach ((array) $rows as $r) {
+        $p = (float) $r['precio']; $a = (float) $r['precio_ref'];
+        $mx = strtoupper((string) $r['moneda']) === 'MXN' || $r['moneda'] === '';
+        $out[] = array('t' => wp_trim_words($r['titulo'], 16, '…'), 'u' => $r['enlace'], 'i' => $r['imagen'], 'p' => $mx ? $p : 0, 'a' => $mx && $a > $p ? $a : 0,
+            'd' => $mx && $a > $p ? (int) round(100 - $p * 100 / $a) : 0, 's' => 'Viator', 'l' => '', 'x' => 'Tour', 'n' => '', 'v' => 0, 'f' => 0, 'ext' => 1);
+    }
+    set_transient('uomon2_viajes', $out, HOUR_IN_SECONDS);
+    return $out;
+}
+
+function uomon2_tiendas() {
+    $c = get_transient('uomon2_tiendas');
+    if (is_array($c)) { return $c; }
+    global $wpdb; $p = $wpdb->prefix;
+    $rows = $wpdb->get_results("SELECT t.slug, t.name, COUNT(DISTINCT po.ID) n, tt.term_id FROM {$p}posts po
+        JOIN {$p}term_relationships r ON r.object_id = po.ID JOIN {$p}term_taxonomy tt ON tt.term_taxonomy_id = r.term_taxonomy_id AND tt.taxonomy = 'dealstore'
+        JOIN {$p}terms t ON t.term_id = tt.term_id
+        WHERE po.post_type = 'post' AND po.post_status = 'publish' AND po.post_date >= DATE_SUB(NOW(), INTERVAL 30 DAY)
+        GROUP BY t.term_id ORDER BY n DESC LIMIT 24", ARRAY_A);
+    $out = array();
+    foreach ((array) $rows as $r) {
+        $img = get_term_meta((int) $r['term_id'], 'brandimage', true);
+        $out[] = array('slug' => $r['slug'], 'n' => $r['name'], 'c' => (int) $r['n'], 'i' => is_numeric($img) ? (string) wp_get_attachment_image_url((int) $img, 'medium') : (string) $img);
+    }
+    set_transient('uomon2_tiendas', $out, HOUR_IN_SECONDS);
+    return $out;
+}
+
+/* Buscador unico: codigo ULTRA-, enlace de nuestro sitio, enlace de tienda o ASIN, o texto libre (como el bot de Telegram). */
+function uomon2_buscar($q) {
+    $q = trim($q);
+    if (preg_match('/\bULTRA-?([0-9A-Za-z]{4,6})\b/i', $q, $m)) { wp_safe_redirect(home_url('/ULTRA-' . strtoupper($m[1]))); exit; }
+    if (preg_match('~^https?://~i', $q)) {
+        $h = strtolower((string) parse_url($q, PHP_URL_HOST));
+        if (strpos($h, 'ultraofertas.mx') !== false) { wp_safe_redirect(esc_url_raw($q)); exit; }
+        wp_safe_redirect(home_url('/ofertas/?asin=' . rawurlencode($q))); exit;
+    }
+    if (preg_match('/^B0[A-Z0-9]{8}$/i', $q)) { wp_safe_redirect(home_url('/ofertas/?asin=' . rawurlencode(strtoupper($q)))); exit; }
+    $pal = array_filter(preg_split('/\s+/', mb_strtolower(remove_accents($q))), function ($w) { return mb_strlen($w) >= 3; });
+    if (!$pal) { return array(); }
+    global $wpdb;
+    $w = array(); foreach ($pal as $x) { $w[] = $wpdb->prepare('post_title LIKE %s', '%' . $wpdb->esc_like($x) . '%'); }
+    $ids = $wpdb->get_col("SELECT ID FROM {$wpdb->posts} WHERE post_type = 'post' AND post_status = 'publish' AND post_date >= DATE_SUB(NOW(), INTERVAL 120 DAY) AND (" . implode(' AND ', $w) . ") ORDER BY post_date DESC LIMIT 80");
+    if (!$ids) { $ids = $wpdb->get_col("SELECT ID FROM {$wpdb->posts} WHERE post_type = 'post' AND post_status = 'publish' AND post_date >= DATE_SUB(NOW(), INTERVAL 60 DAY) AND (" . implode(' OR ', $w) . ") ORDER BY post_date DESC LIMIT 40"); }
+    $out = array();
+    foreach ($ids as $pid) { $k = uomon2_post_card((int) $pid); if ($k) { $out[] = $k; } }
+    usort($out, function ($x, $y) { return ($y['d'] * 2 + min(50, $y['v'])) - ($x['d'] * 2 + min(50, $x['v'])); });
+    return array_slice($out, 0, 48);
+}
+
+function uomon2_cards($items, $vacio) {
+    if (!$items) { return '<div class="uom2-vacio">' . $vacio . '</div>'; }
+    $h = '<div class="uom2-grid">';
+    foreach ($items as $k) {
+        $ext = !empty($k['ext']);
+        $h .= '<a class="uom2-card" href="' . esc_url($k['u']) . '"' . ($ext ? ' target="_blank" rel="nofollow sponsored noopener"' : '') . '>';
+        $h .= '<div class="uom2-img"><img loading="lazy" src="' . esc_url($k['i']) . '" alt="' . esc_attr($k['t']) . '">';
+        if ($k['d'] >= 5) { $h .= '<span class="uom2-off">-' . (int) $k['d'] . '%</span>'; }
+        if ($k['x'] !== '') { $h .= '<span class="uom2-tag">' . esc_html($k['x']) . '</span>'; }
+        $h .= '</div><div class="uom2-body">';
+        $h .= '<div class="uom2-store">' . ($k['l'] ? '<img src="' . esc_url($k['l']) . '" alt="' . esc_attr($k['s']) . '">' : '<span>' . esc_html($k['s']) . '</span>') . '</div>';
+        $h .= '<div class="uom2-t">' . esc_html($k['t']) . '</div>';
+        if ($k['n'] !== '') { $h .= '<div class="uom2-n">' . esc_html($k['n']) . '</div>'; }
+        $h .= '<div class="uom2-pr">' . ($k['p'] > 0 ? '<b>' . uomon2_money($k['p']) . '</b>' : '<b class="uom2-cons">Ver precio</b>') . ($k['a'] > 0 ? '<s>' . uomon2_money($k['a']) . '</s>' : '') . '</div>';
+        $h .= '<span class="uom2-btn">' . ($ext ? 'Ver tour' : 'Ver oferta') . ' →</span></div></a>';
+    }
+    return $h . '</div>';
+}
+
+function uomon2_render() {
+    $ver = isset($_GET['ver']) ? sanitize_key($_GET['ver']) : 'destacadas';
+    $tienda = isset($_GET['tienda']) ? sanitize_title(wp_unslash($_GET['tienda'])) : '';
+    $orden = isset($_GET['orden']) ? sanitize_key($_GET['orden']) : 'desc';
+    $buscar = isset($_GET['buscar']) ? sanitize_text_field(wp_unslash($_GET['buscar'])) : '';
+    $res = $buscar !== '' ? uomon2_buscar($buscar) : null;
+    if ($tienda !== '') { $ver = 'tiendas'; }
+
+    /* SEO (el plugin lo pone en su render_page, que aqui no se usa) */
+    $tit = 'Monitor de Precios: Ofertas y Errores de Precio en Vivo';
+    $des = 'Ofertas verificadas, errores de precio y mínimos históricos de Amazon, Mercado Libre, AliExpress, Walmart y más tiendas de México.';
+    $url = home_url('/ofertas/');
+    foreach (array('pre_get_document_title', 'wpseo_title', 'wpseo_opengraph_title') as $f) { add_filter($f, function () use ($tit) { return $tit; }, 99); }
+    foreach (array('wpseo_metadesc', 'wpseo_opengraph_desc') as $f) { add_filter($f, function () use ($des) { return $des; }, 99); }
+    foreach (array('wpseo_canonical', 'wpseo_opengraph_url') as $f) { add_filter($f, function () use ($url) { return $url; }, 99); }
+    if ($buscar !== '' || $tienda !== '' || $ver !== 'destacadas') { add_filter('wpseo_robots', function () { return 'noindex, follow'; }, 99); }
+
+    $err = uomon2_historial('errores'); $min = uomon2_historial('minimos');
+    global $wpdb; $vig = (int) get_transient('uomon2_vig');
+    if (!$vig) { $vig = (int) $wpdb->get_var("SELECT COUNT(*) FROM {$wpdb->prefix}uopm_tracked_asins WHERE active = 1"); set_transient('uomon2_vig', $vig, HOUR_IN_SECONDS); }
+
+    status_header(200); nocache_headers();
+    get_header();
+    $base = home_url('/ofertas/');
+    $tabs = array('destacadas' => array('🔥', 'Destacadas'), 'errores' => array('🚨', 'Errores de precio'), 'minimos' => array('📉', 'Mínimos históricos'), 'tiendas' => array('🏬', 'Por tienda'), 'viajes' => array('✈️', 'Viajes'));
+    ?>
+<style>
+.uom2{--m:#140a2e;--y:#ffc000;--g:#43a047;--p:#7c4dff;--bg:#edeff4;max-width:1200px;margin:0 auto;padding:0 12px 40px;font-family:Poppins,system-ui,sans-serif}
+.uom2-hero{background:linear-gradient(135deg,#140a2e 0%,#3b1d7a 60%,#7c4dff 100%);border-radius:18px;padding:26px 22px;color:#fff;margin:14px 0 16px;position:relative;overflow:hidden}
+.uom2-hero h1{color:#fff;font-size:26px;line-height:1.2;margin:0 0 6px;font-weight:800}.uom2-hero p{margin:0 0 14px;opacity:.9;font-size:14px}
+.uom2-stats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}.uom2-stat{background:rgba(255,255,255,.12);border-radius:12px;padding:8px 12px;font-size:12px}.uom2-stat b{display:block;font-size:18px;color:var(--y)}
+.uom2-search{display:flex;background:#fff;border-radius:14px;padding:5px;gap:6px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.uom2-search input{flex:1;border:0!important;outline:0;font-size:15px;padding:10px 12px!important;min-width:0;background:transparent!important;color:#222!important;box-shadow:none!important}
+.uom2-search button{background:var(--y);color:#111;border:0;border-radius:10px;font-weight:700;padding:0 18px;cursor:pointer;font-size:14px;white-space:nowrap}
+.uom2-ayuda{font-size:12px;opacity:.85;margin-top:8px}
+.uom2-tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none;position:sticky;top:0;z-index:5;background:var(--bg)}.uom2-tabs::-webkit-scrollbar{display:none}
+.uom2-tabs a{flex:0 0 auto;background:#fff;color:#222;border-radius:999px;padding:9px 16px;font-size:14px;font-weight:600;text-decoration:none;box-shadow:0 1px 3px rgba(0,0,0,.08);white-space:nowrap}
+.uom2-tabs a.on{background:var(--m);color:#fff}.uom2-tabs a .c{background:var(--y);color:#111;border-radius:999px;padding:1px 7px;font-size:11px;margin-left:6px}
+.uom2-sub{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}.uom2-sub a{font-size:13px;padding:6px 12px;border-radius:999px;background:#fff;color:#444;text-decoration:none}.uom2-sub a.on{background:var(--p);color:#fff}
+.uom2-h2{font-size:18px;font-weight:700;margin:6px 0 4px;color:#111}.uom2-desc{font-size:13px;color:#666;margin:0 0 12px}
+.uom2-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:700px){.uom2-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(min-width:1000px){.uom2-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.uom2-card{background:#fff;border-radius:14px;overflow:hidden;text-decoration:none!important;color:#111;display:flex;flex-direction:column;box-shadow:0 1px 4px rgba(0,0,0,.07);transition:transform .15s,box-shadow .15s}
+.uom2-card:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(0,0,0,.12)}
+.uom2-img{position:relative;aspect-ratio:1/1;background:#fff;display:flex;align-items:center;justify-content:center;padding:10px}.uom2-img img{max-width:100%;max-height:100%;object-fit:contain}
+.uom2-off{position:absolute;top:8px;left:8px;background:var(--g);color:#fff;font-weight:800;font-size:13px;border-radius:999px;padding:4px 9px}
+.uom2-tag{position:absolute;top:8px;right:8px;background:#e53935;color:#fff;font-size:10px;font-weight:700;border-radius:6px;padding:3px 6px}
+.uom2-body{padding:10px 12px 12px;display:flex;flex-direction:column;gap:5px;flex:1}
+.uom2-store{height:18px}.uom2-store img{max-height:18px;max-width:80px;object-fit:contain}.uom2-store span{font-size:11px;color:#777;font-weight:600}
+.uom2-t{font-size:13px;line-height:1.35;font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:35px}
+.uom2-n{font-size:11px;color:var(--g);font-weight:600;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.uom2-pr{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;margin-top:auto}.uom2-pr b{color:var(--g);font-size:18px;font-weight:800}.uom2-pr s{color:#999;font-size:12px}.uom2-pr .uom2-cons{color:#555;font-size:14px}
+.uom2-btn{background:var(--y);color:#111;text-align:center;font-weight:700;font-size:13px;border-radius:10px;padding:8px}
+.uom2-vacio{background:#fff;border-radius:14px;padding:26px;text-align:center;color:#555;font-size:14px;line-height:1.6}
+.uom2-tiendas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}@media(min-width:700px){.uom2-tiendas{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.uom2-tienda{background:#fff;border-radius:12px;padding:12px 8px;text-align:center;text-decoration:none!important;color:#333;font-size:11px;box-shadow:0 1px 3px rgba(0,0,0,.07)}.uom2-tienda img{height:30px;max-width:100%;object-fit:contain;display:block;margin:0 auto 6px}.uom2-tienda.on{outline:2px solid var(--p)}
+.uom2-clasico{text-align:center;font-size:12px;margin-top:22px}.uom2-clasico a{color:#777}
+@media(max-width:480px){.uom2-hero{padding:20px 16px;border-radius:14px}.uom2-hero h1{font-size:22px}.uom2-search button{padding:0 12px}.uom2-pr b{font-size:16px}}
+</style>
+<div class="uom2">
+  <div class="uom2-hero">
+    <h1>Ofertas monitoreadas</h1>
+    <p>Vigilamos los precios todos los días y solo te enseñamos descuentos reales.</p>
+    <div class="uom2-stats">
+      <div class="uom2-stat"><b><?php echo esc_html(number_format($vig)); ?></b>productos vigilados</div>
+      <div class="uom2-stat"><b><?php echo count($err); ?></b>errores de precio</div>
+      <div class="uom2-stat"><b><?php echo count($min); ?></b>mínimos históricos</div>
+    </div>
+    <form class="uom2-search" method="get" action="<?php echo esc_url($base); ?>">
+      <input type="search" name="buscar" value="<?php echo esc_attr($buscar); ?>" placeholder="Busca «audífonos», pega un enlace o un código ULTRA-…" aria-label="Buscar ofertas">
+      <button type="submit">Buscar</button>
+    </form>
+    <div class="uom2-ayuda">Funciona con palabras, enlaces de Amazon, Mercado Libre o AliExpress, un ASIN o el código ULTRA- de nuestras publicaciones.</div>
+  </div>
+<?php
+    if ($res !== null) {
+        echo '<div class="uom2-h2">Resultados para «' . esc_html($buscar) . '»</div><p class="uom2-desc">Ordenados por mejor descuento.</p>';
+        echo uomon2_cards($res, 'Ahora no tenemos ofertas de «' . esc_html($buscar) . '». Prueba con otra palabra o pega el enlace del producto para ver su precio.');
+        echo '<p class="uom2-clasico"><a href="' . esc_url($base) . '">← Volver a las ofertas</a></p>';
+    } else {
+        echo '<nav class="uom2-tabs">';
+        foreach ($tabs as $k => $t) {
+            $c = $k === 'errores' ? count($err) : ($k === 'minimos' ? count($min) : 0);
+            echo '<a class="' . ($k === $ver ? 'on' : '') . '" href="' . esc_url(add_query_arg('ver', $k, $base)) . '">' . $t[0] . ' ' . esc_html($t[1]) . ($c ? '<span class="c">' . $c . '</span>' : '') . '</a>';
+        }
+        echo '</nav>';
+        if ($ver === 'errores') {
+            echo '<div class="uom2-h2">Errores de precio</div><p class="uom2-desc">Productos que hoy cuestan 40 % o menos de su precio habitual, comparado con nuestro propio historial de precios. Pueden durar minutos.</p>';
+            echo uomon2_cards($err, '🔎 Ahora mismo no hay ningún error de precio confirmado.<br>Revisamos los precios todo el día; cuando aparezca uno, sale aquí y en nuestro <a href="https://t.me/UltraOfertasMXCanal">canal de Telegram</a>.');
+        } elseif ($ver === 'minimos') {
+            echo '<div class="uom2-h2">Mínimos históricos</div><p class="uom2-desc">Hoy están en su precio más bajo de los últimos 90 días según nuestro historial.</p>';
+            echo uomon2_cards($min, 'Hoy ningún producto está en su mínimo histórico. Vuelve más tarde.');
+        } elseif ($ver === 'tiendas') {
+            echo '<div class="uom2-h2">Ofertas por tienda</div><p class="uom2-desc">Elige una tienda.</p><div class="uom2-tiendas">';
+            foreach (uomon2_tiendas() as $t) {
+                echo '<a class="uom2-tienda' . ($tienda === $t['slug'] ? ' on' : '') . '" href="' . esc_url(add_query_arg('tienda', $t['slug'], $base)) . '">' . ($t['i'] ? '<img src="' . esc_url($t['i']) . '" alt="' . esc_attr($t['n']) . '">' : '<b>' . esc_html($t['n']) . '</b><br>') . (int) $t['c'] . ' ofertas</a>';
+            }
+            echo '</div>';
+            if ($tienda !== '') { echo '<div style="height:14px"></div>' . uomon2_cards(uomon2_destacadas($tienda, $orden), 'Esta tienda no tiene ofertas en los últimos 30 días.'); }
+        } elseif ($ver === 'viajes') {
+            echo '<div class="uom2-h2">Viajes y experiencias en México</div><p class="uom2-desc">Tours y actividades con reserva en línea.</p>';
+            echo uomon2_cards(uomon2_viajes(), 'Pronto tendremos ofertas de viajes.');
+        } else {
+            echo '<div class="uom2-sub">';
+            foreach (array('desc' => 'Mayor descuento', 'nuevas' => 'Más nuevas', 'populares' => 'Más vistas') as $k => $l) { echo '<a class="' . ($orden === $k ? 'on' : '') . '" href="' . esc_url(add_query_arg('orden', $k, $base)) . '">' . $l . '</a>'; }
+            echo '</div>';
+            echo uomon2_cards(uomon2_destacadas('', $orden), 'Estamos cargando ofertas; vuelve en unos minutos.');
+        }
+    }
+    echo '<p class="uom2-clasico"><a href="' . esc_url(add_query_arg('clasico', 1, $base)) . '" rel="nofollow">Ver el monitor clásico con filtros</a></p>';
+    echo '</div>';
+    get_footer();
+    exit;
+}
+
+add_action('template_redirect', function () {
+    if (!get_option('uomon2_on') && !(current_user_can('manage_options') && isset($_GET['nuevo']))) { return; }
+    if (!uomon2_es_ofertas() || isset($_GET['clasico']) || isset($_GET['producto']) || isset($_GET['asin'])) { return; }
+    /* enlaces viejos: ?vista=errores|minimos y ?q= siguen funcionando en la interfaz nueva */
+    if (isset($_GET['vista']) && !isset($_GET['ver'])) { $v = sanitize_key($_GET['vista']); $_GET['ver'] = in_array($v, array('errores', 'minimos'), true) ? $v : 'destacadas'; }
+    if (isset($_GET['q']) && !isset($_GET['buscar']) && trim((string) $_GET['q']) !== '') { $_GET['buscar'] = $_GET['q']; }
+    uomon2_render();
+}, 5);
