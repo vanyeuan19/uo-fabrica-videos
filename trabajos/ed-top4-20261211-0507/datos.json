@@ -1,0 +1,90 @@
+{
+    "plantilla": "top4",
+    "color": "#ffe600",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precios al momento de publicar; pueden cambiar.",
+    "tts": "gemini",
+    "voz_edge": "es-MX-JorgeNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "titulo": "TOP 5",
+            "detalle": "Fragancias · Venta Nocturna",
+            "voz": "Las 5 mejores ofertas en fragancias de esta Venta Nocturna. Quédate hasta la número uno.",
+            "sub": "Las 5 mejores ofertas en fragancias de esta Venta Nocturna. Quédate hasta la número 1",
+            "kicker": "VENTA NOCTURNA"
+        },
+        {
+            "tipo": "item",
+            "n": 5,
+            "img": "img_0.jpg",
+            "nombre": "Versace Red Jeans Eau De Toilette",
+            "antes": 588.19,
+            "precio": 306.39,
+            "pct": 48,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-RE6Q",
+            "voz": "Número 5: Versace Red Jeans Eau De Toilette, de 588 a 306 pesos.",
+            "sub": "Número 5: Versace Red Jeans Eau De Toilette, de $588 a $306"
+        },
+        {
+            "tipo": "item",
+            "n": 4,
+            "img": "img_1.jpg",
+            "nombre": "Mancera Cedrat Boise Eau de Parfum",
+            "antes": 3570.25,
+            "precio": 1864.11,
+            "pct": 48,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-RFGX",
+            "voz": "Número 4: Mancera Cedrat Boise Eau de Parfum, de 3,570 a 1,864 pesos.",
+            "sub": "Número 4: Mancera Cedrat Boise Eau de Parfum, de $3,570 a $1,864"
+        },
+        {
+            "tipo": "item",
+            "n": 3,
+            "img": "img_2.jpg",
+            "nombre": "Armaf Odyssey EDP Spray Para Hombre",
+            "antes": 873.92,
+            "precio": 449,
+            "pct": 49,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-RCQE",
+            "voz": "Número 3: Armaf Odyssey EDP Spray Para Hombre, de 874 a 449 pesos.",
+            "sub": "Número 3: Armaf Odyssey EDP Spray Para Hombre, de $874 a $449"
+        },
+        {
+            "tipo": "item",
+            "n": 2,
+            "img": "img_3.jpg",
+            "nombre": "Armaf Odyssey Marshmallow Eau de Parfum",
+            "antes": 1299,
+            "precio": 531.87,
+            "pct": 59,
+            "tienda": "Mercado Libre",
+            "codigo": "ULTRA-RVEF",
+            "voz": "Número 2: Armaf Odyssey Marshmallow Eau de Parfum, de 1,299 a 532 pesos.",
+            "sub": "Número 2: Armaf Odyssey Marshmallow Eau de Parfum, de $1,299 a $532"
+        },
+        {
+            "tipo": "item",
+            "n": 1,
+            "img": "img_4.jpg",
+            "nombre": "Nautica Classic Eau de Toilette 100",
+            "antes": 750,
+            "precio": 146.82,
+            "pct": 80,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-S0JB",
+            "voz": "Número 1: Nautica Classic Eau de Toilette 100, de 750 a 147 pesos.",
+            "sub": "Número 1: Nautica Classic Eau de Toilette 100, de $750 a $147"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Cuál te llevas? Del 1 al 5",
+            "voz": "Los enlaces están en ultraofertas punto eme equis. ¿Cuál te llevas? Comenta su número.",
+            "sub": "Los enlaces están en ultraofertas.mx. ¿Cuál te llevas? Comenta su número"
+        }
+    ],
+    "voz": "Fenrir",
+    "audio_unico": "voz_completa.wav"
+}
