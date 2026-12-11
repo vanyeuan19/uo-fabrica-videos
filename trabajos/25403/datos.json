@@ -1,0 +1,78 @@
+{
+    "id": 25403,
+    "marca": "UltraOfertas.mx",
+    "modelo": "Star Wars Outlaws Gold",
+    "antes": 1749,
+    "precio": 744.17,
+    "color": "#ff3d7f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41jkOEFAgrL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51M+b8PgT5L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51-HsDqkr5L._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Listo para la acción espacial?",
+            "voz": "¿Quieres vivir una gran aventura en la galaxia hoy mismo?",
+            "sub": "¿Quieres vivir una gran aventura en la galaxia hoy mismo?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Star Wars Outlaws Gold",
+            "detalle": "Gold Edition Nintendo Switch 2",
+            "voz": "Explora mundos abiertos y vive una historia original con esta gran edición para tu consola.",
+            "sub": "Explora mundos abiertos y vive una historia original con esta gran edición para tu consola."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Historia original",
+                    "Vive la vida de una forajida"
+                ],
+                [
+                    "",
+                    "Mundos abiertos",
+                    "Explora paisajes y ciudades"
+                ],
+                [
+                    "",
+                    "Combate espacial",
+                    "Pilota tu nave y combate al Imperio"
+                ]
+            ],
+            "voz": "Disfruta una historia original, explora mundos abiertos y pilota tu nave en combates espaciales.",
+            "sub": "Disfruta una historia original, explora mundos abiertos y pilota tu nave en combates espaciales."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Acción",
+                "Exploración",
+                "Galaxia"
+            ],
+            "voz": "Consíguelo en UltraOfertas punto mx para vivir misiones arriesgadas y desafiar a los sindicatos del crimen.",
+            "sub": "Consíguelo en UltraOfertas.mx para vivir misiones arriesgadas y desafiar a los sindicatos del crimen."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba mil setecientos cuarenta y nueve pesos. Hoy está en setecientos cuarenta y cuatro pesos. Te ahorras mil cinco.",
+            "sub": "Antes $1,749. Hoy $744. Te ahorras $1,005."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
