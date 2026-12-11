@@ -126,6 +126,13 @@ function uofi_ali_verifica($pid, $simula = false) {
         }
         return $res;
     }
+    $antes = (float) preg_replace('/[^0-9.]/', '', str_replace(',', '', (string) $res['antes'][0]));
+    if ($antes > 0 && abs($antes - $p) / $p <= 0.12) {
+        /* El lector leyo pesos (coincide con la API): se queda como esta, con su precio anterior. */
+        $res['accion'] = 'coincide con la API (pesos), sin cambios';
+        if (!$simula) { update_post_meta($pid, '_uofi_ali', 'ok ' . current_time('mysql') . ' coincide ' . $p . ' MXN'); }
+        return $res;
+    }
     $res['accion'] = 'precio MXN de la API';
     if (!$simula) {
         update_post_meta($pid, 'rehub_offer_product_price', uofi_con_signo($p));
