@@ -1,0 +1,78 @@
+{
+    "id": 25334,
+    "marca": "Oster",
+    "modelo": "Freidora Aire Dual Flex 11 L",
+    "antes": 4199,
+    "precio": 1925.13,
+    "color": "#22e584",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41z81A-F+9L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51ngrfrYusL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/5107iR5rd+L._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Cocinar dos recetas y que acaben juntas?",
+            "voz": "¿Quieres cocinar dos cosas diferentes y que estén listas al mismo tiempo?",
+            "sub": "¿Quieres cocinar dos cosas diferentes y que estén listas al mismo tiempo?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Freidora Aire Dual Flex 11 L",
+            "detalle": "11 L con diseño modular y dos zonas",
+            "voz": "Conoce la freidora de aire Oster de once litros con dos zonas independientes, ideal para familias numerosas que buscan ahorrar tiempo.",
+            "sub": "Conoce la freidora de aire Oster de 11 L con 2 zonas independientes, ideal para familias numerosas que buscan ahorrar tiempo."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Diseño once litros",
+                    "Once litros con dos zonas independientes de cinco punto cinco litros."
+                ],
+                [
+                    "",
+                    "Diez programas",
+                    "Diez programas y funciones para igualar y sincronizar."
+                ],
+                [
+                    "",
+                    "DiamondForce",
+                    "Recubrimiento DiamondForce más resistente y fácil de limpiar."
+                ]
+            ],
+            "voz": "Tiene once litros con dos zonas independientes de cinco punto cinco litros. Ofrece diez programas y funciones para igualar y sincronizar. Su recubrimiento DiamondForce es más resistente y fácil de limpiar.",
+            "sub": "Tiene 11 L con 2 zonas independientes de 5.5 L. Ofrece 10 programas y funciones para igualar y sincronizar. Su recubrimiento DiamondForce es más resistente y fácil de limpiar."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Cocina",
+                "Familia",
+                "Recetas"
+            ],
+            "voz": "Te conviene porque preparas dos recetas distintas al mismo tiempo sin mezclar sabores y ahorras tiempo en la cocina.",
+            "sub": "Te conviene porque preparas 2 recetas distintas al mismo tiempo sin mezclar sabores y ahorras tiempo en la cocina."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba cuatro mil ciento noventa y nueve pesos. Hoy está en mil novecientos veinticinco pesos. Te ahorras dos mil doscientos setenta y cuatro.",
+            "sub": "Antes $4,199. Hoy $1,925. Te ahorras $2,274."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
