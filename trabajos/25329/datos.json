@@ -1,0 +1,78 @@
+{
+    "id": 25329,
+    "marca": "Amazon",
+    "modelo": "Ember 4-Series 43",
+    "antes": 6999,
+    "precio": 4799,
+    "color": "#ff8a1f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/31kflrI3EOL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51EytmQgkUL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41oVk9+0LYL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas tele nueva con Alexa?",
+            "voz": "¿Quieres una smart TV con cuatro K y control por voz?",
+            "sub": "¿Quieres una smart TV con 4K y control por voz?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Ember 4-Series 43",
+            "detalle": "Smart TV 4K con Alexa",
+            "voz": "Es la Amazon Ember Serie 4 de cuarenta y tres pulgadas para tu sala",
+            "sub": "Es la Amazon Ember Serie 4 de 43 pulgadas para tu sala"
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Calidad 4K Ultra HD",
+                    "Con HDR10 para imágenes nítidas"
+                ],
+                [
+                    "",
+                    "Procesador rápido",
+                    "De cuatro núcleos con Wi-Fi seis"
+                ],
+                [
+                    "",
+                    "Fire TV más reciente",
+                    "Para acceder rápido a tus apps"
+                ]
+            ],
+            "voz": "Disfruta calidad cuatro K con HDR diez, procesador de cuatro núcleos con Wi-Fi seis y la experiencia de Fire TV más reciente.",
+            "sub": "Disfruta calidad 4K con HDR10, procesador de 4 núcleos con Wi-Fi 6 y la experiencia de Fire TV más reciente."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Sala",
+                "Recámara",
+                "Entretenimiento"
+            ],
+            "voz": "Ideal para ver series en streaming y jugar sin consola con UltraOfertas MX.",
+            "sub": "Ideal para ver series en streaming y jugar sin consola con UltraOfertas.mx."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba seis mil novecientos noventa y nueve pesos. Hoy está en cuatro mil setecientos noventa y nueve pesos. Te ahorras dos mil doscientos.",
+            "sub": "Antes $6,999. Hoy $4,799. Te ahorras $2,200."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
