@@ -55,6 +55,29 @@ function uofi_aviso_texto() {
     return 'Al hacer clic o comprar podríamos recibir una comisión por ser afiliados de la tienda. Más info en <strong>FAQS</strong>';
 }
 
+/* Si el texto del post venia sin acentos, la frase tambien: se corrigen las palabras mas comunes. */
+function uofi_acentos($f) {
+    $d = array('diseno' => 'diseño', 'disenada' => 'diseñada', 'disenado' => 'diseñado', 'bateria' => 'batería', 'baterias' => 'baterías', 'facil' => 'fácil', 'faciles' => 'fáciles',
+        'rapido' => 'rápido', 'rapida' => 'rápida', 'rapidos' => 'rápidos', 'autonomia' => 'autonomía', 'versatil' => 'versátil', 'versatiles' => 'versátiles', 'portatil' => 'portátil',
+        'tamano' => 'tamaño', 'camara' => 'cámara', 'camaras' => 'cámaras', 'ergonomico' => 'ergonómico', 'ergonomica' => 'ergonómica', 'electrico' => 'eléctrico', 'electrica' => 'eléctrica',
+        'automatico' => 'automático', 'automatica' => 'automática', 'practico' => 'práctico', 'practica' => 'práctica', 'comodo' => 'cómodo', 'comoda' => 'cómoda', 'comodos' => 'cómodos',
+        'energia' => 'energía', 'musica' => 'música', 'ninos' => 'niños', 'nino' => 'niño', 'ninas' => 'niñas', 'pequeno' => 'pequeño', 'pequena' => 'pequeña', 'tecnologia' => 'tecnología',
+        'util' => 'útil', 'utiles' => 'útiles', 'optimo' => 'óptimo', 'optima' => 'óptima', 'nitido' => 'nítido', 'nitida' => 'nítida', 'solido' => 'sólido', 'solida' => 'sólida',
+        'termico' => 'térmico', 'termica' => 'térmica', 'clasico' => 'clásico', 'clasica' => 'clásica', 'basico' => 'básico', 'basica' => 'básica', 'magnetico' => 'magnético',
+        'tactil' => 'táctil', 'agil' => 'ágil', 'dificil' => 'difícil', 'unico' => 'único', 'unica' => 'única', 'ultimo' => 'último', 'ultima' => 'última', 'senal' => 'señal',
+        'carga rapida' => 'carga rápida', 'compania' => 'compañía', 'dia' => 'día', 'dias' => 'días', 'ano' => 'año', 'anos' => 'años', 'mas' => 'más', 'tambien' => 'también',
+        'facilmente' => 'fácilmente', 'rapidamente' => 'rápidamente', 'comodidad' => 'comodidad', 'higienico' => 'higiénico', 'economico' => 'económico', 'economica' => 'económica',
+        'acustico' => 'acústico', 'estetico' => 'estético', 'estetica' => 'estética', 'tipico' => 'típico', 'organico' => 'orgánico', 'organica' => 'orgánica', 'ceramica' => 'cerámica',
+        'metalico' => 'metálico', 'plastico' => 'plástico', 'lampara' => 'lámpara', 'telefono' => 'teléfono', 'bebe' => 'bebé', 'bebes' => 'bebés', 'facil de' => 'fácil de');
+    $f = preg_replace_callback('/\b([A-Za-z]+)(cion|sion)(es)?\b/u', function ($m) { return $m[1] . ($m[2] === 'cion' ? (empty($m[3]) ? 'ción' : 'ciones') : (empty($m[3]) ? 'sión' : 'siones')); }, $f);
+    return preg_replace_callback('/\b([A-Za-z]+)\b/u', function ($m) use ($d) {
+        $w = $m[1]; $l = strtolower($w);
+        if (!isset($d[$l])) { return $w; }
+        $r = $d[$l];
+        return ($w[0] === strtoupper($w[0]) && $w[0] !== strtolower($w[0])) ? mb_strtoupper(mb_substr($r, 0, 1)) . mb_substr($r, 1) : $r;
+    }, $f);
+}
+
 /* Frase verde corta, solo con lo que dice el propio post. */
 function uofi_frase($pid) {
     if (!function_exists('uopr_gem')) { return ''; }
@@ -72,7 +95,7 @@ function uofi_frase($pid) {
     $o = uopr_gem($q);
     $f = is_array($o) && isset($o['f']) ? trim(wp_strip_all_tags((string) $o['f']), " \"'") : '';
     if ($f === '' || mb_strlen($f) > 60 || preg_match('/\d+\s*%|\$|mxn|pesos/i', $f)) { return ''; }
-    return $f;
+    return uofi_acentos($f);
 }
 
 /* AliExpress que vino del Navegador de casa: precio real en MXN por la API. */
@@ -313,17 +336,13 @@ add_action('wp_ajax_uofi', function () {
         foreach ($ids as $pid) { update_post_meta((int) $pid, 'rehub_offer_disclaimer', $bien); }
         wp_send_json(array('ok' => true, 'corregidos' => count($ids), 'aviso' => wp_strip_all_tags($bien)));
     }
-    if ($op === 'frases_rehacer') {
-        /* Las frases que escribio este snippet y salieron sin acentos se vuelven a pedir. */
+    if ($op === 'acentos_fix') {
+        /* Frases verdes ya guardadas en publicaciones automaticas: se corrigen los acentos que falten. */
         global $wpdb;
-        $ids = $wpdb->get_col("SELECT n.post_id FROM {$wpdb->postmeta} n JOIN {$wpdb->postmeta} m ON m.post_id=n.post_id AND m.meta_key='_uofi' JOIN {$wpdb->posts} p ON p.ID=n.post_id AND p.post_author=1 LEFT JOIN {$wpdb->postmeta} r ON r.post_id=n.post_id AND r.meta_key='_uofi_frase2' WHERE n.meta_key='_notice_custom' AND r.meta_id IS NULL AND n.meta_value REGEXP '(diseno|bateria|cancelacion|portatil|facil|tamano|camara|proteccion|version|tecnologia|ergonomic|electric[oa]|automatic[oa]|practic[oa]|comod[oa]|rapid[oa]|util |ultra ?delgad|caracteristic|energia|musica|limpieza facil|ninos|nino|bebe |pequeno|ano )'");
+        $rows = $wpdb->get_results("SELECT n.post_id, n.meta_value FROM {$wpdb->postmeta} n JOIN {$wpdb->postmeta} m ON m.post_id=n.post_id AND m.meta_key='_uofi' JOIN {$wpdb->posts} p ON p.ID=n.post_id AND p.post_author=1 WHERE n.meta_key='_notice_custom' AND n.meta_value<>''");
         $o = array();
-        foreach (array_slice($ids, 0, 8) as $pid) {
-            delete_post_meta((int) $pid, '_notice_custom'); delete_post_meta((int) $pid, '_uofi_frase');
-            uofi_igualar((int) $pid, true); $o[$pid] = get_post_meta((int) $pid, '_notice_custom', true);
-            update_post_meta((int) $pid, '_uofi_frase2', 1);
-        }
-        wp_send_json(array('ok' => true, 'quedan' => max(0, count($ids) - 8), 'frases' => $o));
+        foreach ($rows as $r) { $x = uofi_acentos($r->meta_value); if ($x !== $r->meta_value) { update_post_meta((int) $r->post_id, '_notice_custom', $x); $o[$r->post_id] = $x; } }
+        wp_send_json(array('ok' => true, 'corregidas' => count($o), 'ej' => array_slice($o, 0, 12, true)));
     }
     if ($op === 'frases') {
         $n = max(1, min(10, (int) ($_GET['n'] ?? 5)));
