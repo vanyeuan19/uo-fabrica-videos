@@ -218,6 +218,15 @@ add_action('shutdown', function () {
             if (!get_option('uofi_ali_off') && uofi_es_ali_navegador($pid) && !get_post_meta($pid, '_uofi_ali', true)) {
                 $r = uofi_ali_verifica($pid);
                 if (strpos($r['accion'], 'borrador') === 0) { continue; }
+                /* 11 dic (Sergio): solo productos que lleguen al envio gratis (MX$170+) y que llamen la atencion. */
+                $pf = (float) preg_replace('/[^0-9.]/', '', (string) get_post_meta($pid, 'rehub_offer_product_price', true));
+                $min = (float) get_option('uofi_ali_min', 170);
+                $feo = function_exists('uoali2_feo') ? uoali2_feo(get_the_title($pid)) : false;
+                if (($pf > 0 && $pf < $min) || $feo) {
+                    wp_update_post(array('ID' => $pid, 'post_status' => 'draft'));
+                    update_post_meta($pid, '_uofi_ali', 'borrador ' . current_time('mysql') . ($feo ? ' producto poco atractivo' : ' menos de ' . $min . ' MXN: sin envio gratis'));
+                    continue;
+                }
             }
             uofi_igualar($pid, true);
         } catch (Throwable $e) { update_option('uofi_ult_error', $e->getMessage() . ' · ' . $pid, false); }
@@ -327,6 +336,22 @@ add_action('wp_ajax_uofi', function () {
         $c = 0;
         foreach ($ids as $pid) { uofi_igualar($pid, false); $c++; }
         wp_send_json(array('ok' => true, 'procesados' => $c));
+    }
+    if ($op === 'tiendas') {
+        /* Publicaciones por tienda: todas, y las que llegaron por el Navegador de casa (canales) en los ultimos N dias. */
+        global $wpdb;
+        $d = max(1, min(365, (int) ($_GET['dias'] ?? 30)));
+        $q = "SELECT t.name AS tienda, COUNT(DISTINCT p.ID) AS n, SUM(CASE WHEN s.meta_value LIKE '%%Navegador%%' THEN 1 ELSE 0 END) AS nav
+              FROM {$wpdb->posts} p
+              JOIN {$wpdb->term_relationships} r ON r.object_id=p.ID
+              JOIN {$wpdb->term_taxonomy} x ON x.term_taxonomy_id=r.term_taxonomy_id AND x.taxonomy='dealstore'
+              JOIN {$wpdb->terms} t ON t.term_id=x.term_id
+              LEFT JOIN {$wpdb->postmeta} s ON s.post_id=p.ID AND s.meta_key='_uopm_ext_source'
+              WHERE p.post_type='post' AND p.post_status='publish' AND p.post_date >= DATE_SUB(NOW(), INTERVAL %d DAY)
+              GROUP BY t.name ORDER BY n DESC";
+        $rows = $wpdb->get_results($wpdb->prepare($q, $d), ARRAY_A);
+        $hoy = $wpdb->get_results("SELECT t.name AS tienda, COUNT(DISTINCT p.ID) AS n FROM {$wpdb->posts} p JOIN {$wpdb->term_relationships} r ON r.object_id=p.ID JOIN {$wpdb->term_taxonomy} x ON x.term_taxonomy_id=r.term_taxonomy_id AND x.taxonomy='dealstore' JOIN {$wpdb->terms} t ON t.term_id=x.term_id WHERE p.post_type='post' AND p.post_status='publish' AND p.post_date >= CURDATE() GROUP BY t.name ORDER BY n DESC", ARRAY_A);
+        wp_send_json(array('ok' => true, 'dias' => $d, 'por_tienda' => $rows, 'hoy' => $hoy));
     }
     if ($op === 'aviso_fix') {
         global $wpdb;
