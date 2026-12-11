@@ -3,7 +3,7 @@
 #    y el sitio se lleva enseguida. El 11 dic habia 79 artefactos vivos con 95 GB y la cuota estaba llena.
 # 2) Quita del arbol los clips, trabajos y portadas viejos (.github/limpieza.py: 7 dias; videos largos 30 dias; siempre
 #    se conservan los 30 clips mas recientes). Siguen en el historial de git por si hiciera falta recuperarlos.
-# Apagar: desactivar este flujo en Actions, o poner la variable del repositorio LIMPIEZA = 0.
+# Apagar: desactivar este flujo en Actions, o poner la variable del repositorio LIMPIEZA = apagada.
 name: limpieza
 on:
   schedule:
@@ -26,7 +26,8 @@ concurrency:
   cancel-in-progress: false
 jobs:
   limpiar:
-    if: vars.LIMPIEZA != '0'
+    # Ojo: no comparar con '0': en las expresiones de GitHub una variable sin poner vale 0 y saltaria siempre.
+    if: vars.LIMPIEZA != 'apagada'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
