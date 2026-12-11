@@ -342,10 +342,10 @@ add_action('wp_ajax_uofi', function () {
         global $wpdb; $p = $wpdb->prefix; $o = array();
         $o['log_por_dia'] = $wpdb->get_results("SELECT DATE(checked_at) d, SUM(asin LIKE 'ali\\_%') ali, SUM(asin NOT LIKE 'ali\\_%') otros FROM {$p}uopm_price_log WHERE checked_at >= DATE_SUB(NOW(), INTERVAL 10 DAY) GROUP BY DATE(checked_at) ORDER BY d DESC", ARRAY_A);
         $o['vigilados'] = $wpdb->get_results("SELECT IF(asin LIKE 'ali\\_%','aliexpress','amazon') t, COUNT(*) n, SUM(active=1) activos, SUM(last_checked_at >= DATE_SUB(NOW(), INTERVAL 1 DAY)) hoy FROM {$p}uopm_tracked_asins GROUP BY t", ARRAY_A);
-        $o['con_5_muestras_90d'] = $wpdb->get_var("SELECT COUNT(*) FROM (SELECT asin FROM {$p}uopm_price_log WHERE checked_at >= DATE_SUB(NOW(), INTERVAL 90 DAY) GROUP BY asin HAVING COUNT(*) >= 5) x");
+        if (!empty($_GET['pesado'])) $o['con_5_muestras_90d'] = $wpdb->get_var("SELECT COUNT(*) FROM (SELECT asin FROM {$p}uopm_price_log WHERE checked_at >= DATE_SUB(NOW(), INTERVAL 90 DAY) GROUP BY asin HAVING COUNT(*) >= 5) x");
         $o['watch'] = $wpdb->get_row("SELECT COUNT(*) n, MAX(updated_at) ult FROM {$p}uopm_price_watch", ARRAY_A);
-        $o['hist_fuentes'] = $wpdb->get_results("SELECT fuente, COUNT(*) n, MAX(visto_en) ult FROM {$p}uopm_precio_hist WHERE visto_en >= DATE_SUB(NOW(), INTERVAL 30 DAY) GROUP BY fuente ORDER BY n DESC LIMIT 15", ARRAY_A);
-        $o['awin_por_fuente'] = $wpdb->get_results("SELECT LEFT(merchant_name,30) m, COUNT(*) n FROM {$p}uopm_awin_products GROUP BY m ORDER BY n DESC LIMIT 12", ARRAY_A);
+        if (!empty($_GET['pesado'])) $o['hist_fuentes'] = $wpdb->get_results("SELECT fuente, COUNT(*) n, MAX(visto_en) ult FROM {$p}uopm_precio_hist WHERE visto_en >= DATE_SUB(NOW(), INTERVAL 30 DAY) GROUP BY fuente ORDER BY n DESC LIMIT 15", ARRAY_A);
+        if (!empty($_GET['pesado'])) $o['awin_por_fuente'] = $wpdb->get_results("SELECT LEFT(merchant_name,30) m, COUNT(*) n FROM {$p}uopm_awin_products GROUP BY m ORDER BY n DESC LIMIT 12", ARRAY_A);
         $o['ext_casa_7d'] = $wpdb->get_results("SELECT store, COUNT(*) n FROM {$p}uopm_ext_deals WHERE created_at >= DATE_SUB(NOW(), INTERVAL 7 DAY) GROUP BY store ORDER BY n DESC LIMIT 15", ARRAY_A);
         $o['err'] = $wpdb->last_error;
         wp_send_json($o);
