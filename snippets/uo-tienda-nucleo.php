@@ -64,7 +64,8 @@ function uot_precio($costo, $titulo, $marca = '') {
     $costo = (float) $costo;
     $p = ceil($costo * (1 + $c['margen'] / 100));
     $m = uot_precio_mercado($titulo, $marca);
-    $v = array('costo' => $costo, 'precio' => $p, 'mercado' => $m, 'publicar' => true, 'motivo' => 'sin precio de mercado para comparar');
+    /* Sin precio de mercado no se publica solo: queda en borrador para revisarlo (regla de Sergio: comparar antes de publicar). */
+    $v = array('costo' => $costo, 'precio' => $p, 'mercado' => $m, 'publicar' => false, 'motivo' => 'sin precio de mercado para comparar: revisar a mano');
     if ($m['min'] > 0) {
         $tope = $m['min'] * (1 + $c['tolerancia'] / 100);
         if ($p > $tope) {
