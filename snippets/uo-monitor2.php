@@ -270,7 +270,7 @@ function uomon2_render() {
 .uom2-tiendas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}@media(min-width:700px){.uom2-tiendas{grid-template-columns:repeat(6,minmax(0,1fr))}}
 .uom2-tienda{background:#fff;border-radius:12px;padding:12px 8px;text-align:center;text-decoration:none!important;color:#333;font-size:11px;box-shadow:0 1px 3px rgba(0,0,0,.07)}.uom2-tienda img{height:30px;max-width:100%;object-fit:contain;display:block;margin:0 auto 6px}.uom2-tienda.on{outline:2px solid var(--p)}
 .uom2-clasico{text-align:center;font-size:12px;margin-top:22px}.uom2-clasico a{color:#777}
-@media(max-width:480px){.uom2-hero{padding:20px 16px;border-radius:14px}.uom2-hero h1{font-size:22px}.uom2-search button{padding:0 12px}.uom2-pr b{font-size:16px}}
+@media(max-width:480px){.uom2-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.uom2-stat{padding:6px 8px;font-size:10px}.uom2-stat b{font-size:15px}.uom2-ayuda{display:none}.uom2-hero{padding:18px 14px;border-radius:14px}.uom2-hero h1{font-size:22px}.uom2-search button{padding:0 12px}.uom2-pr b{font-size:16px}}
 </style>
 <div class="uom2">
   <div class="uom2-hero">
