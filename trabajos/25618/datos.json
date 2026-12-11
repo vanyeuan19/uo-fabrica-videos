@@ -1,0 +1,78 @@
+{
+    "id": 25618,
+    "marca": "Nautica",
+    "modelo": "Nautica Classic EDT 100 ml",
+    "antes": 750,
+    "precio": 146.82,
+    "color": "#22e584",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/31ngZ3-F0xL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41LoGLrLmBL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41iq7u3mFnL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas un perfume fresco y clásico?",
+            "voz": "¿Buscas una fragancia clásica y fresca para todos los días?",
+            "sub": "¿Buscas una fragancia clásica y fresca para todos los días?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Nautica Classic EDT 100 ml",
+            "detalle": "Aroma clásico, fresco y amaderado",
+            "voz": "Es el perfume Nautica Classic Eau de Toilette de cien mililitros, ideal para hombres que quieren un aroma masculino, versátil y atemporal.",
+            "sub": "Es el perfume Nautica Classic Eau de Toilette de 100 ml, ideal para hombres que quieren un aroma masculino, versátil y atemporal."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Salida vibrante",
+                    "Lima, bergamota, ciprés y canela"
+                ],
+                [
+                    "",
+                    "Equilibrio perfecto",
+                    "Corazón floral y fondo amaderado"
+                ],
+                [
+                    "",
+                    "Espíritu náutico",
+                    "Inspirada en el mar, fresca y duradera"
+                ]
+            ],
+            "voz": "Tiene una salida vibrante con lima, bergamota y canela. Ofrece un equilibrio perfecto con fondo amaderado. Además tiene inspiración náutica fresca y duradera.",
+            "sub": "Tiene una salida vibrante con lima, bergamota y canela. Ofrece un equilibrio perfecto con fondo amaderado. Además tiene inspiración náutica fresca y duradera."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Día",
+                "Oficina",
+                "Eventos"
+            ],
+            "voz": "Conviene comprarlo porque es versátil, energético y perfecto para usarlo en la rutina diaria sin complicaciones.",
+            "sub": "Conviene comprarlo porque es versátil, energético y perfecto para usarlo en la rutina diaria sin complicaciones."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba setecientos cincuenta pesos. Hoy está en ciento cuarenta y siete pesos. Te ahorras seiscientos tres.",
+            "sub": "Antes $750. Hoy $147. Te ahorras $603."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
