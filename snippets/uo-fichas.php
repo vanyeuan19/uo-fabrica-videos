@@ -337,6 +337,15 @@ add_action('wp_ajax_uofi', function () {
         foreach ($ids as $pid) { uofi_igualar($pid, false); $c++; }
         wp_send_json(array('ok' => true, 'procesados' => $c));
     }
+    if ($op === 'navcfg') {
+        /* Ajustes del Navegador de casa (snippet 585): espacio entre publicaciones, lote por vuelta, horas de vigencia, tope. */
+        $v = get_option('uofc_cfg'); $v = is_array($v) ? $v : array();
+        foreach (array('espacio' => array(1, 120), 'lote' => array(1, 6), 'horas' => array(1, 96), 'tope' => array(1, 400)) as $k => $lim) {
+            if (isset($_GET[$k])) { $v[$k] = max($lim[0], min($lim[1], (int) $_GET[$k])); }
+        }
+        update_option('uofc_cfg', $v, false);
+        wp_send_json(array('ok' => true, 'uofc_cfg' => function_exists('uofc_cfg') ? uofc_cfg() : $v));
+    }
     if ($op === 'tiendas') {
         /* Publicaciones por tienda: todas, y las que llegaron por el Navegador de casa (canales) en los ultimos N dias. */
         global $wpdb;
