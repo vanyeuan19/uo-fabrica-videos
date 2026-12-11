@@ -63,11 +63,11 @@ function uofi_frase($pid) {
     $txt = trim(preg_replace('/\s+/', ' ', wp_strip_all_tags(strip_shortcodes($p->post_content))));
     $txt = mb_substr($txt, 0, 2500);
     if (mb_strlen($txt) < 80) { return ''; }
-    $q = "Producto: " . $p->post_title . "\nTexto del articulo: " . $txt . "\n\n"
-       . "Escribe UNA frase corta en espanol de Mexico (3 a 7 palabras, maximo 55 caracteres) que destaque "
-       . "la ventaja principal del producto, como las de una ficha de ofertas: por ejemplo 'Tamano muy compacto. Buena calidad' "
-       . "o 'Excelente rasuradora, eficaz y facil de limpiar'. Usa SOLO datos que esten en el texto. "
-       . "Sin precios, sin porcentajes, sin emojis, sin comillas, sin signos de exclamacion. "
+    $q = "Producto: " . $p->post_title . "\nTexto del artículo: " . $txt . "\n\n"
+       . "Escribe UNA frase corta en español de México, con ortografía y acentos correctos (3 a 7 palabras, máximo 55 caracteres), "
+       . "que destaque la ventaja principal del producto, como las de una ficha de ofertas: por ejemplo «Tamaño muy compacto. Buena calidad» "
+       . "o «Excelente rasuradora, eficaz y fácil de limpiar». Usa SOLO datos que estén en el texto. "
+       . "Sin precios, sin porcentajes, sin emojis, sin comillas, sin signos de exclamación. "
        . "Responde JSON: {\"f\":\"...\"}";
     $o = uopr_gem($q);
     $f = is_array($o) && isset($o['f']) ? trim(wp_strip_all_tags((string) $o['f']), " \"'") : '';
@@ -174,7 +174,7 @@ function uofi_igualar($pid, $frase = true) {
     if ((string) get_post_meta($pid, 'rehub_offer_disclaimer', true) === '') { update_post_meta($pid, 'rehub_offer_disclaimer', uofi_aviso_texto()); $hecho[] = 'aviso'; }
     if ($frase && trim((string) get_post_meta($pid, '_notice_custom', true)) === '' && !get_post_meta($pid, '_uofi_sinfrase', true)) {
         $f = uofi_frase($pid);
-        if ($f !== '') { update_post_meta($pid, '_notice_custom', $f); $hecho[] = 'frase'; }
+        if ($f !== '') { update_post_meta($pid, '_notice_custom', $f); update_post_meta($pid, '_uofi_frase', 1); $hecho[] = 'frase'; }
         else { update_post_meta($pid, '_uofi_sinfrase', time()); }
     }
     update_post_meta($pid, '_uofi', current_time('mysql'));
@@ -312,6 +312,18 @@ add_action('wp_ajax_uofi', function () {
         $ids = $wpdb->get_col("SELECT d.post_id FROM {$wpdb->postmeta} d JOIN {$wpdb->postmeta} f ON f.post_id=d.post_id AND f.meta_key='_uofi' LEFT JOIN {$wpdb->postmeta} s ON s.post_id=d.post_id AND s.meta_key='_uog_patrocinado' AND s.meta_value<>'' AND s.meta_value<>'0' WHERE d.meta_key='rehub_offer_disclaimer' AND (d.meta_value LIKE '%patrocinad%' OR d.meta_value='Al hacer clic o comprar podríamos recibir una comisión por ser afiliados de la tienda.' OR d.meta_value='') AND s.meta_id IS NULL");
         foreach ($ids as $pid) { update_post_meta((int) $pid, 'rehub_offer_disclaimer', $bien); }
         wp_send_json(array('ok' => true, 'corregidos' => count($ids), 'aviso' => wp_strip_all_tags($bien)));
+    }
+    if ($op === 'frases_rehacer') {
+        /* Las frases que escribio este snippet y salieron sin acentos se vuelven a pedir. */
+        global $wpdb;
+        $ids = $wpdb->get_col("SELECT n.post_id FROM {$wpdb->postmeta} n JOIN {$wpdb->postmeta} m ON m.post_id=n.post_id AND m.meta_key='_uofi' JOIN {$wpdb->posts} p ON p.ID=n.post_id AND p.post_author=1 LEFT JOIN {$wpdb->postmeta} r ON r.post_id=n.post_id AND r.meta_key='_uofi_frase2' WHERE n.meta_key='_notice_custom' AND r.meta_id IS NULL AND n.meta_value REGEXP '(diseno|bateria|cancelacion|portatil|facil|tamano|camara|proteccion|version|tecnologia|ergonomic|electric[oa]|automatic[oa]|practic[oa]|comod[oa]|rapid[oa]|util |ultra ?delgad|caracteristic|energia|musica|limpieza facil|ninos|nino|bebe |pequeno|ano )'");
+        $o = array();
+        foreach (array_slice($ids, 0, 8) as $pid) {
+            delete_post_meta((int) $pid, '_notice_custom'); delete_post_meta((int) $pid, '_uofi_frase');
+            uofi_igualar((int) $pid, true); $o[$pid] = get_post_meta((int) $pid, '_notice_custom', true);
+            update_post_meta((int) $pid, '_uofi_frase2', 1);
+        }
+        wp_send_json(array('ok' => true, 'quedan' => max(0, count($ids) - 8), 'frases' => $o));
     }
     if ($op === 'frases') {
         $n = max(1, min(10, (int) ($_GET['n'] ?? 5)));
