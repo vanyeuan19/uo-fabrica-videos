@@ -1,0 +1,29 @@
+{
+    "estilo": "D",
+    "col": "#3f7d12",
+    "w": [
+        "JUGUE",
+        "TES"
+    ],
+    "wf": "JUGUETES",
+    "sec": "Por menos de…",
+    "g": "Juguetes para Reyes por menos de $500",
+    "tit": [
+        {
+            "e": "Menos de quinientos",
+            "t": "Opciones accesibles para Reyes Magos"
+        },
+        {
+            "e": "Para inventar historias",
+            "t": "Figuras y sets muy divertidos"
+        },
+        {
+            "e": "Juego en familia",
+            "t": "Diversión para compartir con todos"
+        }
+    ],
+    "imgs": [
+        "p1.jpg",
+        "p2.jpg"
+    ]
+}
