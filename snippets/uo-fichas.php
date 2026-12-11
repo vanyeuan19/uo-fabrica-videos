@@ -80,6 +80,20 @@ function uofi_ali_id($pid) {
         if (preg_match('~/item/(\d{8,})\.html~', $u, $m)) { return $m[1]; }
         if (preg_match('~productId[=:](\d{8,})~i', $u, $m)) { return $m[1]; }
     }
+    /* Enlace corto (s.click / a.aliexpress): se siguen las redirecciones hasta ver el /item/<id>. */
+    foreach (array('_uopm_product_url_orig', 'rehub_offer_product_url') as $k) {
+        $u = (string) get_post_meta($pid, $k, true);
+        if (!preg_match('~^https?://(s\.click|a)\.aliexpress\.~i', $u)) { continue; }
+        for ($i = 0; $i < 5 && $u !== ''; $i++) {
+            $r = wp_remote_get($u, array('redirection' => 0, 'timeout' => 8, 'user-agent' => 'Mozilla/5.0'));
+            if (is_wp_error($r)) { break; }
+            $loc = (string) wp_remote_retrieve_header($r, 'location');
+            if ($loc === '') { $b = (string) wp_remote_retrieve_body($r); if (preg_match('~/item/(\d{8,})\.html~', $b, $m)) { update_post_meta($pid, '_uofi_ali_id', $m[1]); return $m[1]; } break; }
+            $d = rawurldecode($loc);
+            if (preg_match('~/item/(\d{8,})\.html~', $d, $m) || preg_match('~productId[=:](\d{8,})~i', $d, $m)) { update_post_meta($pid, '_uofi_ali_id', $m[1]); return $m[1]; }
+            $u = $loc;
+        }
+    }
     return '';
 }
 function uofi_ali_api($id) {
@@ -222,6 +236,28 @@ function uofi_logos_ajax() {
 }
 add_action('wp_ajax_uofi_logos', 'uofi_logos_ajax');
 add_action('wp_ajax_nopriv_uofi_logos', 'uofi_logos_ajax');
+
+/* Pagina del articulo: insignia "Verificado" limpia y logo de la tienda en "Disponible en" (no el "#"). */
+add_action('wp_footer', function () {
+    if (get_option('uofi_off') || is_admin() || !is_singular('post')) { return; }
+    $lg = uofi_logo_de(get_queried_object_id());
+    ?>
+<style>
+.uo-verif{display:inline-flex!important;align-items:center;gap:6px;background:#e8f7ee;color:#18864b!important;border:1px solid #bfe8cf;border-radius:999px;padding:3px 12px 3px 5px!important;font-size:13px!important;font-weight:600;line-height:1.4;width:auto!important}
+.uo-verif svg{width:18px!important;height:18px!important;flex:0 0 18px;margin:0!important}
+.uo-avail .uofi-tienda img{max-height:22px;width:auto;vertical-align:middle}
+</style>
+<script>
+(function(){var LG=<?php echo wp_json_encode($lg); ?>;
+var OK='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#1fa463"/><path d="M7 12.4l3.2 3.2L17.2 8.6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function go(){document.querySelectorAll('.uo-verif svg').forEach(function(s){if(s.getAttribute('data-uofi'))return;var t=document.createElement('span');t.innerHTML=OK;var n=t.firstChild;n.setAttribute('data-uofi','1');s.parentNode.replaceChild(n,s);});
+if(LG&&LG.i){document.querySelectorAll('.uo-avail a').forEach(function(a){if(a.querySelector('img')||a.getAttribute('data-uofi'))return;a.setAttribute('data-uofi','1');a.textContent='';var sp=document.createElement('span');sp.className='uofi-tienda';var im=document.createElement('img');im.src=LG.i;im.alt=LG.n;sp.appendChild(im);a.appendChild(sp);var p=a.previousSibling;if(p&&p.nodeType===3){p.textContent=p.textContent.replace(/#\s*$/,'');}});
+document.querySelectorAll('.uo-avail').forEach(function(d){d.childNodes.forEach(function(n){if(n.nodeType===3&&/#/.test(n.textContent))n.textContent=n.textContent.replace(/#/g,'');});var h=d.querySelector('i.rhi-hashtag, .rhi-hashtag');if(h)h.style.display='none';});}}
+if(document.readyState!=='loading')go();else document.addEventListener('DOMContentLoaded',go);
+})();
+</script>
+    <?php
+}, 98);
 
 add_action('wp_footer', function () {
     if (get_option('uofi_off') || get_option('uofi_logo_off') || is_admin()) { return; }
