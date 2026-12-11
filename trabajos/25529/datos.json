@@ -1,0 +1,78 @@
+{
+    "id": 25529,
+    "marca": "Amazon",
+    "modelo": "Alexa Tablet 8 64GB Grafito",
+    "antes": 3999,
+    "precio": 2299,
+    "color": "#ff8a1f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/218GQP2-X+L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31jGHwikGgL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41fnd-E-3-L._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas una tablet ligera y potente?",
+            "voz": "¿Quieres una tablet compacta con batería para todo el día?",
+            "sub": "¿Quieres una tablet compacta con batería para todo el día?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Alexa Tablet 8 64GB Grafito",
+            "detalle": "Pantalla de 8.7\" y 4 GB de RAM",
+            "voz": "Conoce la Amazon Alexa Tablet 8 en color grafito, ideal para lectura y entretenimiento diario.",
+            "sub": "Conoce la Amazon Alexa Tablet 8 en color grafito, ideal para lectura y entretenimiento diario."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Pantalla 8.7 pulgadas",
+                    "Diseño unibody de aluminio ligero y delgado"
+                ],
+                [
+                    "",
+                    "Procesador 8 núcleos",
+                    "Con 4 GB de RAM y 64 GB de almacenamiento"
+                ],
+                [
+                    "",
+                    "Batería duradera",
+                    "Hasta catorce horas de reproducción de video"
+                ]
+            ],
+            "voz": "Disfruta pantalla de ocho punto siete pulgadas con procesador de ocho núcleos y hasta catorce horas de batería.",
+            "sub": "Disfruta pantalla de 8.7\" con procesador de 8 núcleos y hasta 14 horas de batería."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Lectura",
+                "Streaming",
+                "Estudio"
+            ],
+            "voz": "Cómprala ahora en UltraOfertas para llevar entretenimiento y lectura a todas partes sin gastar de más.",
+            "sub": "Cómprala ahora en UltraOfertas para llevar entretenimiento y lectura a todas partes sin gastar de más."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba tres mil novecientos noventa y nueve pesos. Hoy está en dos mil doscientos noventa y nueve pesos. Te ahorras mil setecientos.",
+            "sub": "Antes $3,999. Hoy $2,299. Te ahorras $1,700."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
