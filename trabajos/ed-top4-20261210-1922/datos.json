@@ -1,0 +1,77 @@
+{
+    "plantilla": "top4",
+    "color": "#ffe600",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precios al momento de publicar; pueden cambiar.",
+    "tts": "gemini",
+    "voz_edge": "es-MX-DaliaNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "titulo": "TOP 4",
+            "detalle": "ver The Game Awards",
+            "voz": "Hoy son The Game Awards y GTA 6 llega con ocho nominaciones. Arma tu setup gamer con estas ofertas. Estas son las 4 mejores ofertas para ver The Game Awards. Quédate hasta la número uno.",
+            "sub": "Hoy son The Game Awards y GTA 6 llega con ocho nominaciones. Arma tu setup gamer con estas ofertas. Las 4 mejores ofertas. Quédate hasta la número 1",
+            "kicker": "THE GAME AWARDS 2026, HOY (G"
+        },
+        {
+            "tipo": "item",
+            "n": 4,
+            "img": "img_0.jpg",
+            "nombre": "Kirby Air Riders Juego Físico Nintendo",
+            "antes": 1999,
+            "precio": 1299,
+            "pct": 35,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-RT32",
+            "voz": "Número 4: Kirby Air Riders Juego Físico Nintendo, de 1,999 a 1,299 pesos.",
+            "sub": "Número 4: Kirby Air Riders Juego Físico Nintendo, de $1,999 a $1,299"
+        },
+        {
+            "tipo": "item",
+            "n": 3,
+            "img": "img_1.jpg",
+            "nombre": "PowerA FUSION Pro 4 Control Alambrico",
+            "antes": 1660,
+            "precio": 801.03,
+            "pct": 52,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-RV5G",
+            "voz": "Número 3: PowerA FUSION Pro 4 Control Alambrico, de 1,660 a 801 pesos.",
+            "sub": "Número 3: PowerA FUSION Pro 4 Control Alambrico, de $1,660 a $801"
+        },
+        {
+            "tipo": "item",
+            "n": 2,
+            "img": "img_2.jpg",
+            "nombre": "Star Wars Outlaws Gold Edition Nintendo",
+            "antes": 1749,
+            "precio": 744.17,
+            "pct": 57,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-RSVA",
+            "voz": "Número 2: Star Wars Outlaws Gold Edition Nintendo, de 1,749 a 744 pesos.",
+            "sub": "Número 2: Star Wars Outlaws Gold Edition Nintendo, de $1,749 a $744"
+        },
+        {
+            "tipo": "item",
+            "n": 1,
+            "img": "img_3.jpg",
+            "nombre": "Mortal Kombat 1 Standard Edition Xbox",
+            "antes": 1599,
+            "precio": 519,
+            "pct": 68,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-R9WH",
+            "voz": "Número 1: Mortal Kombat 1 Standard Edition Xbox, de 1,599 a 519 pesos.",
+            "sub": "Número 1: Mortal Kombat 1 Standard Edition Xbox, de $1,599 a $519"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Cuál te llevas? 1, 2, 3 o 4",
+            "voz": "Los enlaces están en ultraofertas punto eme equis. ¿Cuál te llevas? Comenta su número.",
+            "sub": "Los enlaces están en ultraofertas.mx. ¿Cuál te llevas? Comenta su número"
+        }
+    ],
+    "voz": "Kore",
+    "audio_unico": "voz_completa.wav"
+}
