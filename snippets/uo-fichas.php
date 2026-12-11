@@ -45,10 +45,12 @@ add_action('updated_post_meta', 'uofi_meta_signo', 20, 4);
 
 function uofi_aviso_texto() {
     $t = get_option('uofi_aviso');
-    if (is_string($t) && $t !== '') { return $t; }
-    foreach (array(22098, 21758, 21752) as $m) {
+    if (is_string($t) && $t !== '' && stripos($t, 'patrocinad') === false) { return $t; }
+    /* El aviso normal de Mariviuc (no el de publicaciones patrocinadas). */
+    foreach (array(21758, 21752, 21739, 20934) as $m) {
+        if (get_post_meta($m, '_uog_patrocinado', true)) { continue; }
         $x = (string) get_post_meta($m, 'rehub_offer_disclaimer', true);
-        if ($x !== '') { update_option('uofi_aviso', $x, false); return $x; }
+        if ($x !== '' && stripos($x, 'patrocinad') === false) { update_option('uofi_aviso', $x, false); return $x; }
     }
     return 'Al hacer clic o comprar podríamos recibir una comisión por ser afiliados de la tienda.';
 }
@@ -302,6 +304,13 @@ add_action('wp_ajax_uofi', function () {
         $c = 0;
         foreach ($ids as $pid) { uofi_igualar($pid, false); $c++; }
         wp_send_json(array('ok' => true, 'procesados' => $c));
+    }
+    if ($op === 'aviso_fix') {
+        global $wpdb;
+        $bien = uofi_aviso_texto();
+        $ids = $wpdb->get_col("SELECT d.post_id FROM {$wpdb->postmeta} d JOIN {$wpdb->postmeta} f ON f.post_id=d.post_id AND f.meta_key='_uofi' LEFT JOIN {$wpdb->postmeta} s ON s.post_id=d.post_id AND s.meta_key='_uog_patrocinado' AND s.meta_value<>'' AND s.meta_value<>'0' WHERE d.meta_key='rehub_offer_disclaimer' AND d.meta_value LIKE '%patrocinad%' AND s.meta_id IS NULL");
+        foreach ($ids as $pid) { update_post_meta((int) $pid, 'rehub_offer_disclaimer', $bien); }
+        wp_send_json(array('ok' => true, 'corregidos' => count($ids), 'aviso' => wp_strip_all_tags($bien)));
     }
     if ($op === 'frases') {
         $n = max(1, min(10, (int) ($_GET['n'] ?? 5)));
