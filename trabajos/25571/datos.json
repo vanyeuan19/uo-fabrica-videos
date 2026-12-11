@@ -1,0 +1,78 @@
+{
+    "id": 25571,
+    "marca": "Lenovo",
+    "modelo": "Monitor Lenovo L24-4C",
+    "antes": 3899,
+    "precio": 2027.48,
+    "color": "#ff3d7f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41Z1RUiFyvL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/2102pdbwonL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41NWRE0FGvL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas un monitor fluido y nítido?",
+            "voz": "¿Quieres mejorar la fluidez de tu escritorio con ciento cuarenta y cuatro hertz?",
+            "sub": "¿Quieres mejorar la fluidez de tu escritorio con 144 Hz?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Monitor Lenovo L24-4C",
+            "detalle": "23.8 pulgadas Full HD 144 Hz",
+            "voz": "Este monitor de veintitrés punto ocho pulgadas es ideal para quienes buscan productividad y entretenimiento con gran calidad visual.",
+            "sub": "Este monitor de 23.8 pulgadas es ideal para quienes buscan productividad y entretenimiento con gran calidad visual."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Frecuencia 144 Hz",
+                    "movimientos suaves sin desenfoque"
+                ],
+                [
+                    "",
+                    "Color 99% sRGB",
+                    "tonos precisos y realistas"
+                ],
+                [
+                    "",
+                    "AMD FreeSync",
+                    "elimina cortes de imagen"
+                ]
+            ],
+            "voz": "Disfruta ciento cuarenta y cuatro hertz para mayor fluidez, noventa y nueve por ciento sRGB en colores y tecnología Amd Frisinc sin cortes.",
+            "sub": "Disfruta 144 Hz para mayor fluidez, 99% sRGB en colores y tecnología AMD FreeSync sin cortes."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Oficina",
+                "Gaming",
+                "Multimedia"
+            ],
+            "voz": "Conviene comprarlo porque combina diseño ultradelgado, altavoces integrados y gran desempeño para trabajo y entretenimiento diario.",
+            "sub": "Conviene comprarlo porque combina diseño ultradelgado, altavoces integrados y gran desempeño para trabajo y entretenimiento diario."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba tres mil ochocientos noventa y nueve pesos. Hoy está en dos mil veintisiete pesos. Te ahorras mil ochocientos setenta y dos.",
+            "sub": "Antes $3,899. Hoy $2,027. Te ahorras $1,872."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
