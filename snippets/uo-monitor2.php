@@ -22,6 +22,14 @@ add_action('wp_ajax_uomon2', function () {
     if ($op === 'limpiar') { foreach (array('uomon2_errores', 'uomon2_minimos', 'uomon2_viajes', 'uomon2_tiendas', 'uomon2_vig') as $k) { delete_transient($k); } global $wpdb; $wpdb->query("DELETE FROM {$wpdb->options} WHERE option_name LIKE '\\_transient\\_uomon2\\_dest\\_%' OR option_name LIKE '\\_transient\\_timeout\\_uomon2\\_dest\\_%'"); wp_send_json(array('ok' => true)); }
     if ($op === 'datos') { $t0 = microtime(true); $e = uomon2_historial('errores'); $t1 = microtime(true); $m = uomon2_historial('minimos'); $t2 = microtime(true); $d = uomon2_destacadas(); $t3 = microtime(true); $v = uomon2_viajes();
         wp_send_json(array('sqlerr' => get_option('uomon2_sql_err'), 'errores' => count($e), 'minimos' => count($m), 'destacadas' => count($d), 'viajes' => count($v), 's' => array(round($t1 - $t0, 2), round($t2 - $t1, 2), round($t3 - $t2, 2)), 'ej_err' => array_slice($e, 0, 3), 'ej_min' => array_slice($m, 0, 3))); }
+    if ($op === 'hooks') {
+        global $wp_filter; $o = array();
+        foreach (array('template_redirect', 'wp', 'parse_request', 'init') as $h) {
+            if (empty($wp_filter[$h])) { continue; }
+            foreach ($wp_filter[$h]->callbacks as $pri => $cbs) { foreach ($cbs as $cb) { $f = $cb['function']; if (is_array($f)) { $n = (is_object($f[0]) ? get_class($f[0]) : $f[0]) . '::' . $f[1]; if (stripos($n, 'UOPM') !== false) { $o[] = $h . ' ' . $pri . ' ' . $n; } } } }
+        }
+        wp_send_json($o);
+    }
     if ($op === 'muestra') {
         $t = sanitize_key($_GET['t'] ?? 'uopm_tracked_asins');
         wp_send_json($wpdb->get_results("SELECT * FROM {$p}{$t} ORDER BY 1 DESC LIMIT 2", ARRAY_A));
