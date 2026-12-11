@@ -1,0 +1,78 @@
+{
+    "id": 25537,
+    "marca": "JBL",
+    "modelo": "Flip Essential 3 SE",
+    "antes": 2499,
+    "precio": 1499,
+    "color": "#ff8a1f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/412Uq+NxrxL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41rhmQHcc-L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41n066tOtmL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas música potente en todas partes?",
+            "voz": "¿Quieres llevar música potente a todas partes sin preocuparte por nada?",
+            "sub": "¿Quieres llevar música potente a todas partes sin preocuparte por nada?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Flip Essential 3 SE",
+            "detalle": "Altavoz portátil IP67",
+            "voz": "Conoce este altavoz portátil de J B L con diseño resistente para tus reuniones al aire libre.",
+            "sub": "Conoce este altavoz portátil de JBL con diseño resistente para tus reuniones al aire libre."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Sistema de 2 vías",
+                    "Sonido fuerte, nítido y potente con woofer y tweeter."
+                ],
+                [
+                    "",
+                    "Protección IP67",
+                    "Impermeable y a prueba de polvo para cualquier lugar."
+                ],
+                [
+                    "",
+                    "Batería de 12 horas",
+                    "Hasta 12 horas de tiempo de reproducción con una sola carga."
+                ]
+            ],
+            "voz": "Disfruta un sistema de dos vías con sonido potente. Cuenta con protección I P sesenta y siete contra agua y polvo. Y te ofrece hasta doce horas de reproducción con una sola carga.",
+            "sub": "Disfruta un sistema de 2 vías con sonido potente. Cuenta con protección IP67 contra agua y polvo. Y te ofrece hasta 12 horas de reproducción con una sola carga."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Alberca",
+                "Parque",
+                "Playa"
+            ],
+            "voz": "Es ideal si buscas un altavoz portátil con certificación contra agua y sonido potente para llevar al parque o la piscina.",
+            "sub": "Es ideal si buscas un altavoz portátil con certificación contra agua y sonido potente para llevar al parque o la piscina."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba dos mil cuatrocientos noventa y nueve pesos. Hoy está en mil cuatrocientos noventa y nueve pesos. Te ahorras mil.",
+            "sub": "Antes $2,499. Hoy $1,499. Te ahorras $1,000."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "tts": "edge",
+    "voz_edge": "es-MX-JorgeNeural"
+}
