@@ -1,0 +1,54 @@
+{
+    "plantilla": "duelo",
+    "color": "#3fb6ff",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precios al momento de publicar; pueden cambiar.",
+    "tts": "edge",
+    "voz_edge": "es-MX-JorgeNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "titulo": "DUELO",
+            "detalle": "¿Cuál es mejor oferta?",
+            "voz": "Duelo de ofertas. ¿Cuál te llevas?",
+            "sub": "Duelo de ofertas. ¿Cuál te llevas?"
+        },
+        {
+            "tipo": "item",
+            "lado": 1,
+            "img": "img_0.jpg",
+            "nombre": "Amazon Fire TV Stick 4K Max",
+            "antes": 2199,
+            "precio": 1199,
+            "pct": 45,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-RVWH",
+            "voz": "Opción 1: Amazon Fire TV Stick 4K Max, a 1,199 pesos, con 45 por ciento de descuento.",
+            "sub": "Opción 1: Amazon Fire TV Stick 4K Max, a $1,199 (-45%)"
+        },
+        {
+            "tipo": "item",
+            "lado": 2,
+            "img": "img_1.jpg",
+            "nombre": "Fire TV Cube Dispositivo de Streaming",
+            "antes": 3999,
+            "precio": 2299,
+            "pct": 43,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-RW6Q",
+            "voz": "Opción 2: Fire TV Cube Dispositivo de Streaming, a 2,299 pesos, con 43 por ciento de descuento.",
+            "sub": "Opción 2: Fire TV Cube Dispositivo de Streaming, a $2,299 (-43%)"
+        },
+        {
+            "tipo": "voto",
+            "titulo": "¿1 o 2?",
+            "voz": "Vota en comentarios: uno o dos.",
+            "sub": "Vota en comentarios: 1 o 2"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "Comenta 1 o 2",
+            "voz": "Los enlaces están en ultraofertas punto eme equis.",
+            "sub": "Los enlaces están en ultraofertas.mx"
+        }
+    ]
+}
