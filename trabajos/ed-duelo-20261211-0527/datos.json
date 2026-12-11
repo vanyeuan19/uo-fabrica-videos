@@ -1,0 +1,56 @@
+{
+    "plantilla": "duelo",
+    "color": "#3fb6ff",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precios al momento de publicar; pueden cambiar.",
+    "tts": "gemini",
+    "voz_edge": "es-MX-DaliaNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "titulo": "DUELO",
+            "detalle": "¿Cuál es mejor oferta?",
+            "voz": "Duelo de ofertas. ¿Cuál te llevas?",
+            "sub": "Duelo de ofertas. ¿Cuál te llevas?"
+        },
+        {
+            "tipo": "item",
+            "lado": 1,
+            "img": "img_0.jpg",
+            "nombre": "Reloj Invicta Mujer 38mm Zafiro Acero",
+            "antes": 2224.06,
+            "precio": 716.25,
+            "pct": 68,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-RYSW",
+            "voz": "Opción 1: Reloj Invicta Mujer 38mm Zafiro Acero, a 716 pesos, con 68 por ciento de descuento.",
+            "sub": "Opción 1: Reloj Invicta Mujer 38mm Zafiro Acero, a $716 (-68%)"
+        },
+        {
+            "tipo": "item",
+            "lado": 2,
+            "img": "img_1.jpg",
+            "nombre": "Smartwatch Redmi Watch 6 Active AMOLED",
+            "antes": 1699,
+            "precio": 689.99,
+            "pct": 59,
+            "tienda": "Mercado Libre",
+            "codigo": "ULTRA-RHT3",
+            "voz": "Opción 2: Smartwatch Redmi Watch 6 Active AMOLED, a 690 pesos, con 59 por ciento de descuento.",
+            "sub": "Opción 2: Smartwatch Redmi Watch 6 Active AMOLED, a $690 (-59%)"
+        },
+        {
+            "tipo": "voto",
+            "titulo": "¿1 o 2?",
+            "voz": "Vota en comentarios: uno o dos.",
+            "sub": "Vota en comentarios: 1 o 2"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "Comenta 1 o 2",
+            "voz": "Los enlaces están en ultraofertas punto eme equis.",
+            "sub": "Los enlaces están en ultraofertas.mx"
+        }
+    ],
+    "voz": "Kore",
+    "audio_unico": "voz_completa.wav"
+}
