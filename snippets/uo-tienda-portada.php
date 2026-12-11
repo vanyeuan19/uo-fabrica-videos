@@ -46,6 +46,8 @@ function uotp_render() {
     $vendidos = wc_get_products(array('status' => 'publish', 'limit' => 12, 'orderby' => 'meta_value_num', 'meta_key' => 'total_sales', 'order' => 'DESC', 'stock_status' => 'instock'));
     $nuevos = wc_get_products(array('status' => 'publish', 'limit' => 8, 'orderby' => 'date', 'order' => 'DESC', 'stock_status' => 'instock'));
     $afil = get_posts(array('post_type' => 'post', 'post_status' => 'publish', 'posts_per_page' => 6, 'meta_key' => 'rehub_offer_product_price', 'date_query' => array(array('after' => '4 days ago')), 'no_found_rows' => true));
+    $ok = function ($l) { return array_values(array_filter($l, function ($p) { return $p && (float) $p->get_price() > 0 && $p->get_catalog_visibility() !== 'hidden'; })); };
+    $oferta = $ok($oferta); $vendidos = $ok($vendidos); $nuevos = $ok($nuevos);
     $hero = $vendidos ? $vendidos[0] : null;
     ?>
 <div class="uotp">
