@@ -1,0 +1,25 @@
+{
+    "estilo": "F",
+    "col": "#b0164f",
+    "w": [
+        "SMARTWATCH,"
+    ],
+    "wf": "SMARTWATCH,",
+    "sec": "Moda y belleza",
+    "g": "Para el gimnasio por menos de $1,000",
+    "tit": [
+        {
+            "e": "Clave",
+            "t": "Para medir tu avance"
+        },
+        {
+            "e": "Clave",
+            "t": "Ropa cómoda para entrenar"
+        },
+        {
+            "e": "Clave",
+            "t": "Hidratación y recuperación"
+        }
+    ],
+    "imgs": []
+}
