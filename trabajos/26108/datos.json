@@ -1,0 +1,78 @@
+{
+    "id": 26108,
+    "marca": "Logitech G",
+    "modelo": "Pro X TKL Rapid",
+    "antes": 3999,
+    "precio": 1644.98,
+    "color": "#3fb6ff",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/31275T0zhhL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51G2Me8I0EL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41DyTmkFnFL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Quieres máxima velocidad en tus juegos?",
+            "voz": "Buscas máxima velocidad para ganar tus partidas en PC.",
+            "sub": "Buscas máxima velocidad para ganar tus partidas en PC."
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Pro X TKL Rapid",
+            "detalle": "Teclado mecánico gamer magnético",
+            "voz": "Es el teclado gaming Pro X TKL Rapid con interruptores magnéticos para jugadores competitivos.",
+            "sub": "Es el teclado gaming Pro X TKL Rapid con interruptores magnéticos para jugadores competitivos."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Disparo rápido",
+                    "Reactiva teclas sin soltarlas del todo"
+                ],
+                [
+                    "",
+                    "Accionamiento 35g",
+                    "Precisión de nivel de torneo en cada tecla"
+                ],
+                [
+                    "",
+                    "Keycontrol",
+                    "Crea comandos y combos multiacción"
+                ]
+            ],
+            "voz": "Tiene disparo rápido para reactivar teclas sin soltarlas, accionamiento de treinta y cinco gramos para precisión de torneo y control total con Keycontrol.",
+            "sub": "Tiene disparo rápido para reactiva teclas sin soltarlas, accionamiento de 35g para precisión de torneo y control total con Keycontrol."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Gaming",
+                "PC",
+                "Torneo"
+            ],
+            "voz": "Cómpralo en UltraOfertas para mejorar tu rendimiento competitivo y reducir la latencia.",
+            "sub": "Cómpralo en UltraOfertas para mejorar tu rendimiento competitivo y reducir la latencia."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba tres mil novecientos noventa y nueve pesos. Hoy está en mil seiscientos cuarenta y cinco pesos. Te ahorras dos mil trescientos cincuenta y cuatro.",
+            "sub": "Antes $3,999. Hoy $1,645. Te ahorras $2,354."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
