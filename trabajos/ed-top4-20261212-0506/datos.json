@@ -1,0 +1,90 @@
+{
+    "plantilla": "top4",
+    "color": "#ffe600",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precios al momento de publicar; pueden cambiar.",
+    "tts": "gemini",
+    "voz_edge": "es-MX-JorgeNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "titulo": "TOP 5",
+            "detalle": "Relojes · Venta Nocturna",
+            "voz": "Las 5 mejores ofertas en relojes de esta Venta Nocturna. Quédate hasta la número uno.",
+            "sub": "Las 5 mejores ofertas en relojes de esta Venta Nocturna. Quédate hasta la número 1",
+            "kicker": "VENTA NOCTURNA"
+        },
+        {
+            "tipo": "item",
+            "n": 5,
+            "img": "img_0.jpg",
+            "nombre": "Fossil FS5439 Reloj Hombre Blanco 44mm",
+            "antes": 2289,
+            "precio": 1442.07,
+            "pct": 37,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-RZGX",
+            "voz": "Número 5: Fossil Reloj Hombre Blanco 44mm, de 2,289 a 1,442 pesos.",
+            "sub": "Número 5: Fossil FS5439 Reloj Hombre Blanco 44mm, de $2,289 a $1,442"
+        },
+        {
+            "tipo": "item",
+            "n": 4,
+            "img": "img_1.jpg",
+            "nombre": "Skechers SR6286 Reloj Mujer Silicona Morado",
+            "antes": 699,
+            "precio": 367.34,
+            "pct": 47,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-SH5G",
+            "voz": "Número 4: Skechers Reloj Mujer Silicona Morado, de 699 a 367 pesos.",
+            "sub": "Número 4: Skechers SR6286 Reloj Mujer Silicona Morado, de $699 a $367"
+        },
+        {
+            "tipo": "item",
+            "n": 3,
+            "img": "img_2.jpg",
+            "nombre": "Fossil FS6121 Crosby",
+            "antes": 3959,
+            "precio": 1801.15,
+            "pct": 55,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-S9EF",
+            "voz": "Número 3: Fossil Crosby, de 3,959 a 1,801 pesos.",
+            "sub": "Número 3: Fossil FS6121 Crosby, de $3,959 a $1,801"
+        },
+        {
+            "tipo": "item",
+            "n": 2,
+            "img": "img_3.jpg",
+            "nombre": "Reloj AX ARMANI EXCHANGE AX1326 Silicona",
+            "antes": 3299,
+            "precio": 1495.28,
+            "pct": 55,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-SF85",
+            "voz": "Número 2: Reloj AX ARMANI EXCHANGE Silicona, de 3,299 a 1,495 pesos.",
+            "sub": "Número 2: Reloj AX ARMANI EXCHANGE AX1326 Silicona, de $3,299 a $1,495"
+        },
+        {
+            "tipo": "item",
+            "n": 1,
+            "img": "img_4.jpg",
+            "nombre": "Reloj Invicta Hombre Acero Inoxidable 40mm",
+            "antes": 2697.19,
+            "precio": 976.64,
+            "pct": 64,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-SESW",
+            "voz": "Número 1: Reloj Invicta Hombre Acero Inoxidable 40mm, de 2,697 a 977 pesos.",
+            "sub": "Número 1: Reloj Invicta Hombre Acero Inoxidable 40mm, de $2,697 a $977"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Cuál te llevas? Del 1 al 5",
+            "voz": "Los enlaces están en ultraofertas punto eme equis. ¿Cuál te llevas? Comenta su número.",
+            "sub": "Los enlaces están en ultraofertas.mx. ¿Cuál te llevas? Comenta su número"
+        }
+    ],
+    "voz": "Fenrir",
+    "audio_unico": "voz_completa.wav"
+}
