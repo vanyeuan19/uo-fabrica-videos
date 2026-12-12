@@ -1,0 +1,90 @@
+{
+    "plantilla": "top4",
+    "color": "#ffe600",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precios al momento de publicar; pueden cambiar.",
+    "tts": "gemini",
+    "voz_edge": "es-MX-JorgeNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "titulo": "TOP 5",
+            "detalle": "Audio · Venta Nocturna",
+            "voz": "Las 5 mejores ofertas en audífonos y bocinas de esta Venta Nocturna. Quédate hasta la número uno.",
+            "sub": "Las 5 mejores ofertas en audífonos y bocinas de esta Venta Nocturna. Quédate hasta la número 1",
+            "kicker": "VENTA NOCTURNA"
+        },
+        {
+            "tipo": "item",
+            "n": 5,
+            "img": "img_0.jpg",
+            "nombre": "Marshall Kilburn III Bocina Bluetooth Portátil",
+            "antes": 7699,
+            "precio": 4999,
+            "pct": 35,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-S5H4",
+            "voz": "Número 5: Marshall Kilburn III Bocina Bluetooth Portátil, de 7,699 a 4,999 pesos.",
+            "sub": "Número 5: Marshall Kilburn III Bocina Bluetooth Portátil, de $7,699 a $4,999"
+        },
+        {
+            "tipo": "item",
+            "n": 4,
+            "img": "img_1.jpg",
+            "nombre": "Amazon Echo Pop Negro",
+            "antes": 999,
+            "precio": 649,
+            "pct": 35,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-SC5G",
+            "voz": "Número 4: Amazon Echo Pop Negro, de 999 a 649 pesos.",
+            "sub": "Número 4: Amazon Echo Pop Negro, de $999 a $649"
+        },
+        {
+            "tipo": "item",
+            "n": 3,
+            "img": "img_2.jpg",
+            "nombre": "Razer Barracuda X Edición Quartz Auriculares",
+            "antes": 2999,
+            "precio": 1099,
+            "pct": 63,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-SJ32",
+            "voz": "Número 3: Razer Barracuda X Edición Quartz Auriculares, de 2,999 a 1,099 pesos.",
+            "sub": "Número 3: Razer Barracuda X Edición Quartz Auriculares, de $2,999 a $1,099"
+        },
+        {
+            "tipo": "item",
+            "n": 2,
+            "img": "img_3.jpg",
+            "nombre": "Logitech G733 Audífonos Gaming Inalámbricos…",
+            "antes": 3999,
+            "precio": 2243.98,
+            "pct": 44,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-SCH4",
+            "voz": "Número 2: Logitech G733 Audífonos Gaming, de 3,999 a 2,244 pesos.",
+            "sub": "Número 2: Logitech G733 Audífonos Gaming Inalámbricos…, de $3,999 a $2,244"
+        },
+        {
+            "tipo": "item",
+            "n": 1,
+            "img": "img_4.jpg",
+            "nombre": "Audífonos Inalámbricos OWS Bluetooth 6.0 Negro",
+            "antes": 596,
+            "precio": 226.1,
+            "pct": 62,
+            "tienda": "Mercado Libre",
+            "codigo": "ULTRA-SE1M",
+            "voz": "Número 1: Audífonos Inalámbricos OWS Bluetooth 6.0 Negro, de 596 a 226 pesos.",
+            "sub": "Número 1: Audífonos Inalámbricos OWS Bluetooth 6.0 Negro, de $596 a $226"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Cuál te llevas? Del 1 al 5",
+            "voz": "Los enlaces están en ultraofertas punto eme equis. ¿Cuál te llevas? Comenta su número.",
+            "sub": "Los enlaces están en ultraofertas.mx. ¿Cuál te llevas? Comenta su número"
+        }
+    ],
+    "voz": "Fenrir",
+    "audio_unico": "voz_completa.wav"
+}
