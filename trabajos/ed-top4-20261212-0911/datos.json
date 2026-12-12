@@ -1,0 +1,90 @@
+{
+    "plantilla": "top4",
+    "color": "#ffe600",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precios al momento de publicar; pueden cambiar.",
+    "tts": "gemini",
+    "voz_edge": "es-MX-JorgeNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "titulo": "TOP 5",
+            "detalle": "Videojuegos · Venta Nocturna",
+            "voz": "Las 5 mejores ofertas en videojuegos de esta Venta Nocturna. Quédate hasta la número uno.",
+            "sub": "Las 5 mejores ofertas en videojuegos de esta Venta Nocturna. Quédate hasta la número 1",
+            "kicker": "VENTA NOCTURNA"
+        },
+        {
+            "tipo": "item",
+            "n": 5,
+            "img": "img_0.jpg",
+            "nombre": "SELECTSHOP Silla Gamer Reclinable Ergonómica…",
+            "antes": 2099,
+            "precio": 1349,
+            "pct": 36,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-S9SW",
+            "voz": "Número 5: SELECTSHOP Silla Gamer Reclinable, de 2,099 a 1,349 pesos.",
+            "sub": "Número 5: SELECTSHOP Silla Gamer Reclinable Ergonómica…, de $2,099 a $1,349"
+        },
+        {
+            "tipo": "item",
+            "n": 4,
+            "img": "img_1.jpg",
+            "nombre": "Mafia",
+            "antes": 1029,
+            "precio": 545.63,
+            "pct": 47,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-S5WH",
+            "voz": "Número 4: Mafia, de 1,029 a 546 pesos.",
+            "sub": "Número 4: Mafia, de $1,029 a $546"
+        },
+        {
+            "tipo": "item",
+            "n": 3,
+            "img": "img_2.jpg",
+            "nombre": "Resident Evil 4 PS5",
+            "antes": 799,
+            "precio": 420.09,
+            "pct": 47,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-SFQE",
+            "voz": "Número 3: Resident Evil 4 PS5, de 799 a 420 pesos.",
+            "sub": "Número 3: Resident Evil 4 PS5, de $799 a $420"
+        },
+        {
+            "tipo": "item",
+            "n": 2,
+            "img": "img_3.jpg",
+            "nombre": "Nioh Collection Standard Edition PlayStation 5",
+            "antes": 1499,
+            "precio": 599,
+            "pct": 60,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-S532",
+            "voz": "Número 2: Nioh Collection Standard Edition PlayStation 5, de 1,499 a 599 pesos.",
+            "sub": "Número 2: Nioh Collection Standard Edition PlayStation 5, de $1,499 a $599"
+        },
+        {
+            "tipo": "item",
+            "n": 1,
+            "img": "img_4.jpg",
+            "nombre": "Razer BlackWidow V3 Green Switch Special",
+            "antes": 2499.99,
+            "precio": 899,
+            "pct": 64,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-SM6Q",
+            "voz": "Número 1: Razer BlackWidow V3 Green Switch Special, de 2,500 a 899 pesos.",
+            "sub": "Número 1: Razer BlackWidow V3 Green Switch Special, de $2,500 a $899"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Cuál te llevas? Del 1 al 5",
+            "voz": "Los enlaces están en ultraofertas punto eme equis. ¿Cuál te llevas? Comenta su número.",
+            "sub": "Los enlaces están en ultraofertas.mx. ¿Cuál te llevas? Comenta su número"
+        }
+    ],
+    "voz": "Fenrir",
+    "audio_unico": "voz_completa.wav"
+}
