@@ -1,0 +1,78 @@
+{
+    "id": 26088,
+    "marca": "Armani Exchange",
+    "modelo": "AX1326 Silicona Negro",
+    "antes": 3299,
+    "precio": 1495.28,
+    "color": "#3fb6ff",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41hGWdHKIdL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/312mxPQEDNL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31+ZF4-a0VL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas un reloj versátil y negro?",
+            "voz": "Conoce este reloj Armani Exchange completamente negro para hombre.",
+            "sub": "Conoce este reloj Armani Exchange completamente negro para hombre."
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "AX1326 Silicona Negro",
+            "detalle": "Reloj deportivo minimalista en negro total",
+            "voz": "Es un modelo deportivo y casual con caja de cuarenta y cuatro milímetros, ideal para hombres que buscan un accesorio práctico y resistente.",
+            "sub": "Es un modelo deportivo y casual con caja de 44 mm, ideal para hombres que buscan un accesorio práctico y resistente."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Caja de resina",
+                    "De 44 mm con ventana de esfera mineral"
+                ],
+                [
+                    "",
+                    "Banda de silicona",
+                    "De 20 mm flexible y cómoda en calor"
+                ],
+                [
+                    "",
+                    "Resistencia al agua",
+                    "Hasta 50 m para natación recreativa"
+                ]
+            ],
+            "voz": "Tiene caja de resina de cuarenta y cuatro milímetros. Cuenta con banda de silicona cómoda. Y ofrece resistencia al agua de hasta cincuenta metros.",
+            "sub": "Tiene caja de resina de 44 mm. Cuenta con banda de silicona cómoda. Y ofrece resistencia al agua de hasta 50 m."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Estilo casual",
+                "Uso diario",
+                "Natación"
+            ],
+            "voz": "Conviene comprarlo porque combina diseño limpio, movimiento de cuarzo preciso y gran comodidad para tu día a día.",
+            "sub": "Conviene comprarlo porque combina diseño limpio, movimiento de cuarzo preciso y gran comodidad para tu día a día."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba tres mil doscientos noventa y nueve pesos. Hoy está en mil cuatrocientos noventa y cinco pesos. Te ahorras mil ochocientos cuatro.",
+            "sub": "Antes $3,299. Hoy $1,495. Te ahorras $1,804."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
