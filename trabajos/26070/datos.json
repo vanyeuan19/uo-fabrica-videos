@@ -1,0 +1,78 @@
+{
+    "id": 26070,
+    "marca": "LG",
+    "modelo": "LG QNED73 55 4K Smart TV",
+    "antes": 12999,
+    "precio": 6592.21,
+    "color": "#22e584",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/51I+9c0xDmL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41WTWJmpNfL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51SjlIWaGhL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas tele nueva con IA?",
+            "voz": "¿Buscas una pantalla nueva con inteligencia artificial para tu sala?",
+            "sub": "¿Buscas una pantalla nueva con inteligencia artificial para tu sala?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "LG QNED73 55 4K Smart TV",
+            "detalle": "Procesador alfa siete AI 4K Gen ocho",
+            "voz": "Esta Smart TV LG Qned de cincuenta y cinco pulgadas es ideal para ver series pelis y deportes con gran calidad.",
+            "sub": "Esta Smart TV LG Qned de 55 pulgadas es ideal para ver series pelis y deportes con gran calidad."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Pantalla 55 pulgadas",
+                    "Tamaño generoso para la sala."
+                ],
+                [
+                    "",
+                    "Procesador AI 4K",
+                    "Mejora nitidez y colores."
+                ],
+                [
+                    "",
+                    "webOS 25",
+                    "Acceso rápido a tus apps"
+                ]
+            ],
+            "voz": "Disfruta pantalla de cincuenta y cinco pulgadas con gran tamaño. Su procesador AI 4K mejora cada imagen. Además usa webOS veinticinco para tus apps.",
+            "sub": "Disfruta pantalla de 55 pulgadas con gran tamaño. Su procesador AI 4K mejora cada imagen. Además usa webOS 25 para tus apps."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Series",
+                "Películas",
+                "Deportes"
+            ],
+            "voz": "Cómprala ahora en Ultra Ofertas para mejorar tus películas y streaming con la mejor tecnología en casa.",
+            "sub": "Cómprala ahora en Ultra Ofertas para mejorar tus películas y streaming con la mejor tecnología en casa."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba doce mil novecientos noventa y nueve pesos. Hoy está en seis mil quinientos noventa y dos pesos. Te ahorras seis mil cuatrocientos siete.",
+            "sub": "Antes $12,999. Hoy $6,592. Te ahorras $6,407."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
