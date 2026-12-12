@@ -1,0 +1,27 @@
+{
+    "estilo": "F",
+    "col": "#c0392b",
+    "w": [
+        "GUAY",
+        "ABA"
+    ],
+    "wf": "GUAYABA",
+    "sec": "Noticias de ahorro",
+    "g": "Guayaba para el ponche",
+    "tit": [
+        {
+            "e": "PRECIO MINIMO",
+            "t": "La encuentras desde 20 pesos"
+        },
+        {
+            "e": "TEMPORADA",
+            "t": "Buen momento para comprar hoy"
+        },
+        {
+            "e": "CONSERVACION",
+            "t": "Consejos para elegir mejor fruta"
+        }
+    ],
+    "imgs": [],
+    "foto": "foto.jpg"
+}
