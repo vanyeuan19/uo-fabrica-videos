@@ -1,0 +1,78 @@
+{
+    "id": 25902,
+    "marca": "Fossil",
+    "modelo": "FS6121 Crosby",
+    "antes": 3959,
+    "precio": 1801.15,
+    "color": "#22e584",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41-Ay3zf-oL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31wfMgsi+GL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31GCdOD+2sL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas un reloj elegante y duradero?",
+            "voz": "¿Buscas un reloj clásico de acero que combine con todo?",
+            "sub": "¿Buscas un reloj clásico de acero que combine con todo?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "FS6121 Crosby",
+            "detalle": "Reloj acero inoxidable plateado",
+            "voz": "Es el reloj Fossil Crosby de acero inoxidable plateado, ideal para hombres que buscan un diseño versátil y duradero para el día a día.",
+            "sub": "Es el reloj Fossil Crosby de acero inoxidable plateado, ideal para hombres que buscan un diseño versátil y duradero para el día a día."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Caja rectangular",
+                    "de 42 mm con esfera azul"
+                ],
+                [
+                    "",
+                    "Movimiento de cuarzo",
+                    "analógico con fecha"
+                ],
+                [
+                    "",
+                    "Resistencia al agua",
+                    "hasta 50 metros o 5 ATM"
+                ]
+            ],
+            "voz": "Tiene caja rectangular de cuarenta y dos milímetros con esfera azul, movimiento de cuarzo analógico y resistencia al agua hasta cincuenta metros.",
+            "sub": "Tiene caja rectangular de 42 mm con esfera azul, movimiento de cuarzo analógico y resistencia al agua hasta 50 m."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Trabajo",
+                "Casual",
+                "Diario"
+            ],
+            "voz": "Cómpralo ahora en Ultra Ofertas y disfruta un diseño clásico y versátil que te acompaña siempre sin complicaciones.",
+            "sub": "Cómpralo ahora en Ultra Ofertas y disfruta un diseño clásico y versátil que te acompaña siempre sin complicaciones."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba tres mil novecientos cincuenta y nueve pesos. Hoy está en mil ochocientos uno pesos. Te ahorras dos mil ciento cincuenta y ocho.",
+            "sub": "Antes $3,959. Hoy $1,801. Te ahorras $2,158."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
