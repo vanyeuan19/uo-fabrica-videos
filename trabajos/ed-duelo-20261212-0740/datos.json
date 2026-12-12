@@ -1,0 +1,56 @@
+{
+    "plantilla": "duelo",
+    "color": "#3fb6ff",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precios al momento de publicar; pueden cambiar.",
+    "tts": "gemini",
+    "voz_edge": "es-MX-DaliaNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "titulo": "DUELO",
+            "detalle": "¿Cuál es mejor oferta?",
+            "voz": "Duelo de ofertas. ¿Cuál te llevas?",
+            "sub": "Duelo de ofertas. ¿Cuál te llevas?"
+        },
+        {
+            "tipo": "item",
+            "lado": 1,
+            "img": "img_0.jpg",
+            "nombre": "Khadlaj Empire Regent Eau de Parfum",
+            "antes": 925.09,
+            "precio": 393.36,
+            "pct": 57,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-SFD8",
+            "voz": "Opción 1: Khadlaj Empire Regent Eau de Parfum, a 393 pesos, con 57 por ciento de descuento.",
+            "sub": "Opción 1: Khadlaj Empire Regent Eau de Parfum, a $393 (-57%)"
+        },
+        {
+            "tipo": "item",
+            "lado": 2,
+            "img": "img_1.jpg",
+            "nombre": "Náutica Blue Sail Eau de Toilette",
+            "antes": 349,
+            "precio": 160,
+            "pct": 54,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-SFJB",
+            "voz": "Opción 2: Náutica Blue Sail Eau de Toilette, a 160 pesos, con 54 por ciento de descuento.",
+            "sub": "Opción 2: Náutica Blue Sail Eau de Toilette, a $160 (-54%)"
+        },
+        {
+            "tipo": "voto",
+            "titulo": "¿1 o 2?",
+            "voz": "Vota en comentarios: uno o dos.",
+            "sub": "Vota en comentarios: 1 o 2"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "Comenta 1 o 2",
+            "voz": "Los enlaces están en ultraofertas punto eme equis.",
+            "sub": "Los enlaces están en ultraofertas.mx"
+        }
+    ],
+    "voz": "Kore",
+    "audio_unico": "voz_completa.wav"
+}
