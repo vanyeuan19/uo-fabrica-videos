@@ -1,0 +1,78 @@
+{
+    "id": 26154,
+    "marca": "Hisense",
+    "modelo": "Refri Hisense 6.3 Pies",
+    "antes": 7399,
+    "precio": 4449,
+    "color": "#22e584",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/31YzMv+EJdL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41DGg5EsCYL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41K4P9DDIQL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas un refri compacto con dispensador?",
+            "voz": "¿Buscas un refri compacto con dispensador?",
+            "sub": "¿Buscas un refri compacto con dispensador?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Refri Hisense 6.3 Pies",
+            "detalle": "Diseño elegante en color negro",
+            "voz": "Este refrigerador Hisense de seis punto tres pies en color negro es ideal para departamentos y espacios reducidos.",
+            "sub": "Este refrigerador Hisense de 6.3 pies en color negro es ideal para departamentos y espacios reducidos."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Dispensador de agua",
+                    "Tanque interno para agua fresca y fría"
+                ],
+                [
+                    "",
+                    "Zona de enfriamiento",
+                    "Espacio para comida sobre congelación"
+                ],
+                [
+                    "",
+                    "Cajón con humedad",
+                    "Mantiene frutas y verduras más frescas"
+                ]
+            ],
+            "voz": "Tiene dispensador de agua con tanque interno. Incluye zona de enfriamiento y cajón de frutas y verduras con control de humedad.",
+            "sub": "Tiene dispensador de agua con tanque interno. Incluye zona de enfriamiento y cajón de frutas y verduras con control de humedad."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Departamentos",
+                "Oficinas",
+                "Cocinas pequeñas"
+            ],
+            "voz": "Conviene comprarlo porque ahorra espacio y ofrece funciones prácticas con diseño elegante para tu hogar.",
+            "sub": "Conviene comprarlo porque ahorra espacio y ofrece funciones prácticas con diseño elegante para tu hogar."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba siete mil trescientos noventa y nueve pesos. Hoy está en cuatro mil cuatrocientos cuarenta y nueve pesos. Te ahorras dos mil novecientos cincuenta.",
+            "sub": "Antes $7,399. Hoy $4,449. Te ahorras $2,950."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
