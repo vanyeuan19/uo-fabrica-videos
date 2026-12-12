@@ -1,0 +1,77 @@
+{
+    "plantilla": "top4",
+    "color": "#ffe600",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precios al momento de publicar; pueden cambiar.",
+    "tts": "gemini",
+    "voz_edge": "es-MX-DaliaNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "titulo": "TOP 4",
+            "detalle": "ver la final Chivas vs Cruz Azul",
+            "voz": "Mañana se define el campeón entre Chivas y Cruz Azul. Prepara la pantalla para la gran final con estas ofertas. Estas son las 4 mejores ofertas para ver la final Chivas vs Cruz Azul. Quédate hasta la número uno.",
+            "sub": "Mañana se define el campeón entre Chivas y Cruz Azul. Prepara la pantalla para la gran final con estas ofertas. Las 4 mejores ofertas. Quédate hasta la número 1",
+            "kicker": "FINAL LIGA MX APERTURA 2026:"
+        },
+        {
+            "tipo": "item",
+            "n": 4,
+            "img": "img_0.jpg",
+            "nombre": "TCL Smart TV 75\" 75Q65L QLED",
+            "antes": 16999,
+            "precio": 9999,
+            "pct": 41,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-S61M",
+            "voz": "Número 4: TCL Smart TV 75\" QLED, de 16,999 a 9,999 pesos.",
+            "sub": "Número 4: TCL Smart TV 75\" 75Q65L QLED, de $16,999 a $9,999"
+        },
+        {
+            "tipo": "item",
+            "n": 3,
+            "img": "img_1.jpg",
+            "nombre": "LG QNED73 55\" 4K Smart TV",
+            "antes": 12999,
+            "precio": 6592.21,
+            "pct": 49,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-SEP7",
+            "voz": "Número 3: LG 55\" 4K Smart TV, de 12,999 a 6,592 pesos.",
+            "sub": "Número 3: LG QNED73 55\" 4K Smart TV, de $12,999 a $6,592"
+        },
+        {
+            "tipo": "item",
+            "n": 2,
+            "img": "img_2.jpg",
+            "nombre": "Elíptica Athletic Works YK-10504E con Pantalla",
+            "antes": 3299,
+            "precio": 1600,
+            "pct": 52,
+            "tienda": "Walmart",
+            "codigo": "ULTRA-S4T3",
+            "voz": "Número 2: Elíptica Athletic Works con Pantalla, de 3,299 a 1,600 pesos.",
+            "sub": "Número 2: Elíptica Athletic Works YK-10504E con Pantalla, de $3,299 a $1,600"
+        },
+        {
+            "tipo": "item",
+            "n": 1,
+            "img": "img_3.jpg",
+            "nombre": "LG Pantalla 55 Pulgadas OLED EVO",
+            "antes": 34999,
+            "precio": 16499,
+            "pct": 53,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-SMBT",
+            "voz": "Número 1: LG Pantalla 55 Pulgadas OLED EVO, de 34,999 a 16,499 pesos.",
+            "sub": "Número 1: LG Pantalla 55 Pulgadas OLED EVO, de $34,999 a $16,499"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Cuál te llevas? 1, 2, 3 o 4",
+            "voz": "Los enlaces están en ultraofertas punto eme equis. ¿Cuál te llevas? Comenta su número.",
+            "sub": "Los enlaces están en ultraofertas.mx. ¿Cuál te llevas? Comenta su número"
+        }
+    ],
+    "voz": "Kore",
+    "audio_unico": "voz_completa.wav"
+}
