@@ -1,0 +1,117 @@
+{
+    "plantilla": "largo",
+    "id": 25747,
+    "modelo": "Spring Air Smith matrimonial + 2 almohadas",
+    "antes": 11449,
+    "precio": 4949,
+    "color": "#FFD400",
+    "tts": "gemini",
+    "voz_edge": "es-MX-JorgeNeural",
+    "pie": "#Publicidad · Contiene enlaces de afiliado. Precio publicado el 11 Dic 2026; puede cambiar. · Imágenes: Walmart",
+    "segs": [
+        {
+            "tipo": "gancho",
+            "titulo": "Cama completa a menos de mitad de precio",
+            "voz": "¿Colchón matrimonial, más dos almohadas, más cubrecolchón, a menos de la mitad de precio? Es el Spring Air Smith, en Walmart. Quédate, porque te digo por qué vale cada peso, y algo de este colchón que casi nadie sabe.",
+            "sub": "Colchón matrimonial + 2 almohadas + cubrecolchón a menos de la mitad de precio: Spring Air Smith. Quédate: te digo por qué vale cada peso.",
+            "img": "img_0.jpg",
+            "pexels": "17041569 34208854"
+        },
+        {
+            "tipo": "foto",
+            "rotulo": "Spring Air Smith",
+            "detalle": "Matrimonial · 135 × 190 × 26 cm",
+            "voz": "Es un colchón matrimonial de firmeza media. Mide un metro treinta y cinco por uno noventa, y tiene veintiséis centímetros de alto. Y no llega solo: trae dos almohadas y un cubrecolchón. Lo recibes y esa misma noche estrenas cama completa.",
+            "sub": "Matrimonial de firmeza media: 1.35 × 1.90 m y 26 cm de alto. Incluye 2 almohadas y cubrecolchón.",
+            "img": "img_0.jpg"
+        },
+        {
+            "tipo": "numero",
+            "detalle": "Resortes templados · unidad Bonell · Posture Comfort",
+            "kicker": "RESORTES",
+            "numero": "325",
+            "voz": "Por dentro tiene trescientos veinticinco resortes templados, en una unidad Bonell con tecnología Posture Comfort. Spring Air los produce especialmente para que sean uniformes y duren más. Traducido: soporte parejo, de la cabeza a los pies.",
+            "sub": "325 resortes templados en unidad Bonell con tecnología Posture Comfort: uniformes y duraderos. Soporte parejo de la cabeza a los pies.",
+            "img": "img_0.jpg"
+        },
+        {
+            "tipo": "sabias",
+            "numero": "54%",
+            "dato": "del tiempo dormimos de lado, y 38% boca arriba",
+            "voz": "¿Sabías que, según la Sleep Foundation, los adultos pasamos más de la mitad de la noche de lado, y casi cuatro de cada diez horas boca arriba? Un colchón de confort medio como el Smith está pensado justo para esas dos posturas: cómodo para el hombro y firme para la espalda.",
+            "sub": "¿Sabías que dormimos de lado el 54% del tiempo y boca arriba el 38%? (Sleep Foundation). El confort medio del Smith está pensado para esas dos posturas.",
+            "pexels": "7883968 29532417"
+        },
+        {
+            "tipo": "specs",
+            "voz": "Los datos clave. Firmeza media: ni muy duro ni muy suave. Colchoneta tipo pillow integrada, con capas de espuma que alivian la presión en hombros, cadera y pies. Un aislante Combipad Orthorelax, para que nunca sientas los resortes. Y el sistema Never Turn.",
+            "sub": "Firmeza media. Colchoneta pillow integrada que alivia hombros, cadera y pies. Aislante Combipad Orthorelax. Sistema Never Turn.",
+            "specs": [
+                [
+                    "",
+                    "Firmeza media",
+                    "ni muy duro ni muy suave"
+                ],
+                [
+                    "",
+                    "Colchoneta pillow",
+                    "integrada, con capas de espuma"
+                ],
+                [
+                    "",
+                    "Combipad Orthorelax",
+                    "aislante: no sientes los resortes"
+                ]
+            ],
+            "img": "img_0.jpg"
+        },
+        {
+            "tipo": "lista",
+            "kicker": "LO QUE CASI NADIE SABE",
+            "icono": "🤫",
+            "voz": "Ahora, lo que casi nadie sabe. Este colchón no se voltea nunca: su sistema Never Turn está hecho para durar sin darle la vuelta. Los colchones Spring Air están avalados por el Colegio de Quiroprácticos de México. Y su colchoneta da soporte extra justo en cuello y cintura.",
+            "sub": "No se voltea nunca (Never Turn). Spring Air está avalada por el Colegio de Quiroprácticos de México. Soporte extra en cuello y cintura.",
+            "items": [
+                "No se voltea nunca: sistema Never Turn",
+                "Spring Air está avalada por el Colegio de Quiroprácticos de México",
+                "Su colchoneta da soporte extra a cuello y cintura"
+            ],
+            "pexels": "6114429"
+        },
+        {
+            "tipo": "foto",
+            "rotulo": "Ideal para",
+            "detalle": "Parejas, cuarto de visitas y primera recámara",
+            "voz": "¿Para quién es ideal? Para la pareja que quiere estrenar cama antes de las fiestas. Para el cuarto de visitas, que en diciembre se llena. Para quien se independiza y quiere armar su recámara de una vez. Y para quien duerme de lado o boca arriba y busca un apoyo parejo.",
+            "sub": "Para parejas que quieren estrenar cama, el cuarto de visitas de diciembre, tu primera recámara y quien duerme de lado o boca arriba.",
+            "img": "img_0.jpg",
+            "pexels": "7749088"
+        },
+        {
+            "tipo": "lista",
+            "kicker": "POR QUÉ VALE LA PENA",
+            "icono": "✓",
+            "voz": "¿Por qué vale la pena? Porque te llevas colchón, dos almohadas y cubrecolchón en una sola compra. Porque sus trescientos veinticinco resortes templados te dan soporte parejo. Porque su firmeza media equilibra soporte y confort. Y porque nunca lo tienes que voltear. Por lo que cuesta hoy, es una gran compra.",
+            "sub": "Colchón, 2 almohadas y cubrecolchón en una compra. 325 resortes templados. Firmeza media. No se voltea. Por lo que cuesta hoy, es una gran compra.",
+            "items": [
+                "Colchón + 2 almohadas + cubrecolchón",
+                "325 resortes templados",
+                "Firmeza media: soporte y confort",
+                "Nunca lo tienes que voltear"
+            ]
+        },
+        {
+            "tipo": "precio",
+            "voz": "Normalmente cuesta 11,449 pesos, y hoy lo encontramos en 4,949. Te ahorras 6,500 pesos.",
+            "sub": "Antes $11,449. Hoy $4,949. Te ahorras $6,500."
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿De lado o boca arriba?",
+            "voz": "Si ya querías estrenar cama, el momento es hoy. El enlace está en ultraofertas punto eme equis. Y cuéntame en los comentarios: ¿tú duermes de lado o boca arriba?",
+            "sub": "Si ya querías estrenar cama, el momento es hoy. Enlace en ultraofertas.mx. ¿Tú duermes de lado o boca arriba?"
+        }
+    ],
+    "voz": "Fenrir",
+    "audio_unico": "voz_completa.wav"
+}
