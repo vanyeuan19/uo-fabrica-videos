@@ -1,0 +1,30 @@
+{
+    "estilo": "H",
+    "col": "#3f7d12",
+    "w": [
+        "REGA",
+        "LOS"
+    ],
+    "wf": "REGALOS",
+    "sec": "Por menos de…",
+    "g": "Regalos para ella por menos de $1,000",
+    "tit": [
+        {
+            "e": "RELOJES",
+            "t": "Relojes que siempre se agradecen"
+        },
+        {
+            "e": "PERFUMES",
+            "t": "Un perfume para regalar sin fallar"
+        },
+        {
+            "e": "CALZADO",
+            "t": "Calzado de marca para todos"
+        }
+    ],
+    "imgs": [
+        "p1.jpg",
+        "p2.jpg",
+        "p3.jpg"
+    ]
+}
