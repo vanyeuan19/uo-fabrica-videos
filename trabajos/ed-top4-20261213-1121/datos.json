@@ -1,0 +1,90 @@
+{
+    "plantilla": "top4",
+    "color": "#ffe600",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precios al momento de publicar; pueden cambiar.",
+    "tts": "gemini",
+    "voz_edge": "es-MX-JorgeNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "titulo": "TOP 5",
+            "detalle": "ver la final Chivas vs Cruz Azul",
+            "voz": "Hoy se define el campeón entre Chivas y Cruz Azul, y la final se transmite solo por streaming. Prepara tu pantalla con estas ofertas. Estas son las 5 mejores ofertas para ver la final Chivas vs Cruz Azul. Quédate hasta la número uno.",
+            "sub": "Hoy se define el campeón entre Chivas y Cruz Azul, y la final se transmite solo por streaming. Prepara tu pantalla con estas ofertas. Las 5 mejores ofertas. Quédate hasta la número 1",
+            "kicker": "HOY SE JUEGA LA FINAL DE VUE"
+        },
+        {
+            "tipo": "item",
+            "n": 5,
+            "img": "img_0.jpg",
+            "nombre": "Magcubic Proyector Portátil HY300PRO Android…",
+            "antes": 1299.99,
+            "precio": 899.99,
+            "pct": 31,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-SPEF",
+            "voz": "Número 5: Magcubic Proyector Portátil, de 1,300 a 900 pesos.",
+            "sub": "Número 5: Magcubic Proyector Portátil HY300PRO Android…, de $1,300 a $900"
+        },
+        {
+            "tipo": "item",
+            "n": 4,
+            "img": "img_1.jpg",
+            "nombre": "FINYQBET Mini Proyector Portátil Android 4K",
+            "antes": 899,
+            "precio": 569.05,
+            "pct": 37,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-T0C1",
+            "voz": "Número 4: FINYQBET Mini Proyector Portátil Android 4K, de 899 a 569 pesos.",
+            "sub": "Número 4: FINYQBET Mini Proyector Portátil Android 4K, de $899 a $569"
+        },
+        {
+            "tipo": "item",
+            "n": 3,
+            "img": "img_2.jpg",
+            "nombre": "Amazon Fire TV Stick 4K",
+            "antes": 1499,
+            "precio": 699,
+            "pct": 53,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-T1AK",
+            "voz": "Número 3: Amazon Fire TV Stick 4K, de 1,499 a 699 pesos.",
+            "sub": "Número 3: Amazon Fire TV Stick 4K, de $1,499 a $699"
+        },
+        {
+            "tipo": "item",
+            "n": 2,
+            "img": "img_3.jpg",
+            "nombre": "Amazon Fire TV Stick 4K Plus",
+            "antes": 1599,
+            "precio": 749,
+            "pct": 53,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-T1FP",
+            "voz": "Número 2: Amazon Fire TV Stick 4K Plus, de 1,599 a 749 pesos.",
+            "sub": "Número 2: Amazon Fire TV Stick 4K Plus, de $1,599 a $749"
+        },
+        {
+            "tipo": "item",
+            "n": 1,
+            "img": "img_4.jpg",
+            "nombre": "Amazon Fire TV Stick HD",
+            "antes": 1199,
+            "precio": 499,
+            "pct": 58,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-T12V",
+            "voz": "Número 1: Amazon Fire TV Stick HD, de 1,199 a 499 pesos.",
+            "sub": "Número 1: Amazon Fire TV Stick HD, de $1,199 a $499"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Cuál te llevas? Del 1 al 5",
+            "voz": "Los enlaces están en ultraofertas punto eme equis. ¿Cuál te llevas? Comenta su número.",
+            "sub": "Los enlaces están en ultraofertas.mx. ¿Cuál te llevas? Comenta su número"
+        }
+    ],
+    "voz": "Fenrir",
+    "audio_unico": "voz_completa.wav"
+}
