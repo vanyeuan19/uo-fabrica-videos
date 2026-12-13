@@ -1,0 +1,78 @@
+{
+    "id": 26560,
+    "marca": "Sony",
+    "modelo": "Sony HT-S40R",
+    "antes": 8399,
+    "precio": 4799,
+    "color": "#3fb6ff",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/21Jsb7EhHyL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41eHzcga9QL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51vFZy+Y8FL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Quieres cine en casa con 600 W?",
+            "voz": "¿Quieres el mejor sonido para tus películas en casa?",
+            "sub": "¿Quieres el mejor sonido para tus películas en casa?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Sony HT-S40R",
+            "detalle": "Sistema Surround 5.1 canales de 600 W",
+            "voz": "Conoce este sistema de Sony con seiscientos watts de potencia y bocinas posteriores inalámbricas para transformar tu sala.",
+            "sub": "Conoce este sistema de Sony con 600 W de potencia y bocinas posteriores inalámbricas para transformar tu sala."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Potencia de 600 W",
+                    "Sonido Surround de 5.1 canales"
+                ],
+                [
+                    "",
+                    "Bocinas inalámbricas",
+                    "Sin cables por toda la sala"
+                ],
+                [
+                    "",
+                    "Conectividad total",
+                    "Entradas HDMI ARC y Bluetooth"
+                ]
+            ],
+            "voz": "Ofrece seiscientos watts con cinco punto un canales. Cuenta con bocinas posteriores inalámbricas. Y tiene conectividad bluetooth y entradas h d m i.",
+            "sub": "Ofrece 600 W con 5.1 canales. Cuenta con bocinas posteriores inalámbricas. Y tiene conectividad Bluetooth y entradas HDMI."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Sala",
+                "Películas",
+                "Series"
+            ],
+            "voz": "Es ideal si buscas mejorar el audio de tu televisión sin complicaciones ni cables cruzando toda la habitación.",
+            "sub": "Es ideal si buscas mejorar el audio de tu televisión sin complicaciones ni cables cruzando toda la habitación."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba ocho mil trescientos noventa y nueve pesos. Hoy está en cuatro mil setecientos noventa y nueve pesos. Te ahorras tres mil seiscientos.",
+            "sub": "Antes $8,399. Hoy $4,799. Te ahorras $3,600."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
