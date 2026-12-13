@@ -1,0 +1,78 @@
+{
+    "id": 26263,
+    "marca": "HP",
+    "modelo": "Laptop 15-fc0265la",
+    "antes": 17995,
+    "precio": 10399,
+    "color": "#ff3d7f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41nOg+KymKL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41JVR1pZvpL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41dYRdfJ99L._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas laptop para estudio y trabajo?",
+            "voz": "¿Buscas una laptop rápida para tus tareas diarias?",
+            "sub": "¿Buscas una laptop rápida para tus tareas diarias?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Laptop 15-fc0265la",
+            "detalle": "Procesador AMD Ryzen 5 y SSD de 512 GB",
+            "voz": "Conoce esta laptop HP de quince punto seis pulgadas ideal para estudiantes y profesionales independientes en México.",
+            "sub": "Conoce esta laptop HP de 15.6 pulgadas ideal para estudiantes y profesionales independientes en México."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Procesador",
+                    "AMD Ryzen 5 con cuatro núcleos"
+                ],
+                [
+                    "",
+                    "Almacenamiento",
+                    "Estado sólido de 512 GB"
+                ],
+                [
+                    "",
+                    "Pantalla",
+                    "FHD de 15.6 pulgadas antirreflectante"
+                ]
+            ],
+            "voz": "Tiene procesador AMD Ryzen 5, disco de estado sólido de quinientos doce gigabytes y pantalla full hd de quince punto seis pulgadas.",
+            "sub": "Tiene procesador AMD Ryzen 5, disco de estado sólido de 512 GB y pantalla FHD de 15.6 pulgadas."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Estudio",
+                "Oficina",
+                "Trabajo"
+            ],
+            "voz": "Cómprala ahora en UltraOfertas punto mx para renovar tu equipo con un año de garantía en México.",
+            "sub": "Cómprala ahora en UltraOfertas.mx para renovar tu equipo con 1 año de garantía en México."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba diecisiete mil novecientos noventa y cinco pesos. Hoy está en diez mil trescientos noventa y nueve pesos. Te ahorras siete mil quinientos noventa y seis.",
+            "sub": "Antes $17,995. Hoy $10,399. Te ahorras $7,596."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
