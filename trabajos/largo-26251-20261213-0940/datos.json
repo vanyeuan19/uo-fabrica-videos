@@ -1,0 +1,117 @@
+{
+    "plantilla": "largo",
+    "id": 26251,
+    "modelo": "LG OLED evo AI C6 55\"",
+    "antes": 34999,
+    "precio": 16499,
+    "color": "#FFD400",
+    "tts": "gemini",
+    "voz_edge": "es-MX-JorgeNeural",
+    "pie": "#Publicidad · Contiene enlaces de afiliado. Precio publicado el 12 Dic 2026; puede cambiar. · Imágenes: Amazon",
+    "segs": [
+        {
+            "tipo": "gancho",
+            "titulo": "OLED de LG a menos de mitad de precio",
+            "voz": "Hoy se juega la final, Chivas contra Cruz Azul, y solo se va a ver por streaming. ¿Y si la ves en una pantalla OLED de LG de cincuenta y cinco pulgadas, a menos de la mitad de precio? Es la LG OLED evo C6, modelo dos mil veintiséis. Quédate, porque te digo por qué vale cada peso, y algo de esta pantalla que casi nadie sabe.",
+            "sub": "Final Chivas vs Cruz Azul solo por streaming. ¿Y si la ves en una LG OLED de 55\" a menos de la mitad de precio? Quédate: te digo por qué vale cada peso.",
+            "img": "img_0.jpg",
+            "pexels": "34514063 32020842"
+        },
+        {
+            "tipo": "foto",
+            "rotulo": "LG OLED evo AI C6",
+            "detalle": "55\" · 4K · webOS 26 · modelo 2026",
+            "voz": "Es la serie C de LG, la del modelo dos mil veintiséis. Pantalla OLED de cincuenta y cinco pulgadas, resolución 4K y sistema webOS veintiséis. Y es delgadísima: mide cuatro punto cinco centímetros de grosor, sin la base.",
+            "sub": "Serie C de LG, modelo 2026: OLED de 55\", 4K y webOS 26. Solo 4.5 cm de grosor sin base.",
+            "img": "img_1.jpg"
+        },
+        {
+            "tipo": "numero",
+            "detalle": "AI 4K Gen3 con Doble Motor AI",
+            "kicker": "PROCESADOR",
+            "numero": "α11",
+            "voz": "Por dentro trae el procesador alfa once AI de tercera generación, con doble motor de inteligencia artificial. Es el mismo chip que LG pone en su modelo más caro, la G seis. Ajusta solo la imagen y el sonido según lo que estás viendo: partido, película o serie.",
+            "sub": "Procesador α11 AI 4K Gen3 con Doble Motor AI, el mismo de la G6. Ajusta imagen y sonido según lo que ves.",
+            "img": "img_0.jpg"
+        },
+        {
+            "tipo": "sabias",
+            "numero": "8.3 M",
+            "dato": "de píxeles que se encienden y se apagan solos",
+            "voz": "¿Sabías que una pantalla 4K tiene más de ocho millones de píxeles? En una OLED, cada uno da su propia luz y se apaga por completo cuando hace falta. Por eso el negro es negro de verdad, y el pasto de la cancha se ve vivo, aunque veas el partido con la luz apagada.",
+            "sub": "¿Sabías que una pantalla 4K tiene más de 8 millones de píxeles? En una OLED cada uno se enciende y se apaga solo: negros perfectos y colores vivos.",
+            "pexels": "34514063"
+        },
+        {
+            "tipo": "specs",
+            "voz": "Los datos clave. Llega hasta ciento sesenta y cinco hercios con VRR, y tiene un tiempo de respuesta de menos de una décima de milisegundo. Trae cuatro entradas HDMI con 4K a ciento veinte hercios. Y tiene Dolby Vision y Dolby Atmos, con sonido de cuarenta watts.",
+            "sub": "Hasta 165 Hz con VRR. Respuesta de menos de 0.1 ms. 4 HDMI con 4K a 120 Hz. Dolby Vision, Dolby Atmos y 40 W de sonido.",
+            "specs": [
+                [
+                    "",
+                    "165 Hz",
+                    "con VRR · 120 Hz nativos"
+                ],
+                [
+                    "",
+                    "< 0.1 ms",
+                    "de tiempo de respuesta"
+                ],
+                [
+                    "",
+                    "4 HDMI",
+                    "4K a 120 Hz, eARC, VRR y ALLM"
+                ]
+            ],
+            "img": "img_2.jpg",
+            "pexels": "5636838 3796622"
+        },
+        {
+            "tipo": "lista",
+            "kicker": "LO QUE CASI NADIE SABE",
+            "icono": "🤫",
+            "voz": "Ahora, lo que casi nadie sabe. Con webOS Re:New, LG la actualiza gratis hasta por cinco años. Su asistente de inteligencia artificial tiene alerta deportiva, para que no se te pase ningún partido. Y tiene certificación de luz azul reducida, para que tus ojos descansen en maratones largos.",
+            "sub": "Hasta 5 años de actualizaciones gratis (webOS Re:New). Alerta deportiva con su asistente AI. Certificación de luz azul reducida RPF40.",
+            "items": [
+                "Hasta 5 años de actualizaciones gratis de webOS",
+                "Su asistente te avisa de los partidos con Alerta deportiva",
+                "Certificación de luz azul reducida RPF40"
+            ]
+        },
+        {
+            "tipo": "foto",
+            "rotulo": "Ideal para",
+            "detalle": "Futboleros, gamers y amantes del cine",
+            "voz": "¿Para quién es ideal? Para el futbolero que quiere ver cada jornada de la Liga MX como en el estadio. Para el gamer con consola o PC, que va a jugar a ciento sesenta y cinco hercios. Para la familia que arma noche de películas. Y para quien quiere estrenar pantalla en Navidad.",
+            "sub": "Para futboleros, gamers con consola o PC, noches de películas en familia y quien quiere estrenar pantalla en Navidad.",
+            "img": "img_0.jpg",
+            "pexels": "32020842"
+        },
+        {
+            "tipo": "lista",
+            "kicker": "POR QUÉ VALE LA PENA",
+            "icono": "✓",
+            "voz": "¿Por qué vale la pena? Porque es OLED, con negros perfectos y colores reales. Porque trae el procesador alfa once, el mismo del modelo más alto de LG. Porque sus ciento sesenta y cinco hercios hacen que el futbol y los juegos se vean súper fluidos. Y porque ganó los premios What Hi-Fi de dos mil veintiséis. Por lo que cuesta hoy, es una gran compra.",
+            "sub": "OLED con negros perfectos, procesador α11 de la G6, 165 Hz para deportes y juegos, y ganadora de los What Hi-Fi? Awards 2026. Por lo que cuesta hoy, es una gran compra.",
+            "items": [
+                "OLED con negros perfectos",
+                "Procesador α11, el mismo de la G6",
+                "165 Hz para deportes y juegos",
+                "Ganadora de los What Hi-Fi? Awards 2026"
+            ]
+        },
+        {
+            "tipo": "precio",
+            "voz": "Normalmente cuesta 34,999 pesos, y hoy lo encontramos en 16,499. Te ahorras 18,500 pesos.",
+            "sub": "Antes $34,999. Hoy $16,499. Te ahorras $18,500."
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Chivas o Cruz Azul?",
+            "voz": "Si querías la pantalla para ver la final como se debe, el momento es hoy. El enlace está en ultraofertas punto eme equis. Y cuéntame en los comentarios: ¿quién se lleva el título, Chivas o Cruz Azul?",
+            "sub": "¿La pantalla para ver la final como se debe? El momento es hoy. Enlace en ultraofertas.mx. ¿Quién se lleva el título: Chivas o Cruz Azul?"
+        }
+    ],
+    "voz": "Fenrir",
+    "audio_unico": "voz_completa.wav"
+}
