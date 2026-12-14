@@ -1,0 +1,56 @@
+{
+    "plantilla": "duelo",
+    "color": "#3fb6ff",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precios al momento de publicar; pueden cambiar.",
+    "tts": "gemini",
+    "voz_edge": "es-MX-DaliaNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "titulo": "DUELO",
+            "detalle": "¿Cuál es mejor oferta?",
+            "voz": "Duelo de ofertas. ¿Cuál te llevas?",
+            "sub": "Duelo de ofertas. ¿Cuál te llevas?"
+        },
+        {
+            "tipo": "item",
+            "lado": 1,
+            "img": "img_0.jpg",
+            "nombre": "Hisense QD6S 43\" 4K Smart TV",
+            "antes": 8999,
+            "precio": 4999,
+            "pct": 44,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-TBMS",
+            "voz": "Opción 1: Hisense QD6S 43\" 4K Smart TV, a 4,999 pesos, con 44 por ciento de descuento.",
+            "sub": "Opción 1: Hisense QD6S 43\" 4K Smart TV, a $4,999 (-44%)"
+        },
+        {
+            "tipo": "item",
+            "lado": 2,
+            "img": "img_1.jpg",
+            "nombre": "Motorola Smart TV 50 Pulgadas 4K",
+            "antes": 8059,
+            "precio": 5299,
+            "pct": 34,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-TCFP",
+            "voz": "Opción 2: Motorola Smart TV 50 Pulgadas 4K, a 5,299 pesos, con 34 por ciento de descuento.",
+            "sub": "Opción 2: Motorola Smart TV 50 Pulgadas 4K, a $5,299 (-34%)"
+        },
+        {
+            "tipo": "voto",
+            "titulo": "¿1 o 2?",
+            "voz": "Vota en comentarios: uno o dos.",
+            "sub": "Vota en comentarios: 1 o 2"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "Comenta 1 o 2",
+            "voz": "Los enlaces están en ultraofertas punto eme equis.",
+            "sub": "Los enlaces están en ultraofertas.mx"
+        }
+    ],
+    "voz": "Kore",
+    "audio_unico": "voz_completa.wav"
+}
