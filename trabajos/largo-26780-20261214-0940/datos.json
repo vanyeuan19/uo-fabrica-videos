@@ -1,0 +1,117 @@
+{
+    "plantilla": "largo",
+    "id": 26780,
+    "modelo": "Dyson V11",
+    "antes": 14999,
+    "precio": 7499,
+    "color": "#FFD400",
+    "tts": "gemini",
+    "voz_edge": "es-MX-JorgeNeural",
+    "pie": "#Publicidad · Contiene enlaces de afiliado. Precio publicado el 13 Dic 2026; puede cambiar. · Imágenes: Amazon",
+    "segs": [
+        {
+            "tipo": "gancho",
+            "titulo": "Una Dyson a mitad de precio",
+            "voz": "¿Vienen visitas para Navidad y la casa tiene que brillar? Esta es la Dyson V11, una de las aspiradoras inalámbricas más famosas del mundo, y hoy está a mitad de precio. Quédate, porque te digo por qué vale cada peso, y algo de esta aspiradora que casi nadie sabe.",
+            "sub": "¿Visitas en Navidad y la casa tiene que brillar? Dyson V11 inalámbrica, hoy a mitad de precio. Quédate: te digo por qué vale cada peso.",
+            "img": "img_0.jpg",
+            "pexels": "6308497 35282436"
+        },
+        {
+            "tipo": "foto",
+            "rotulo": "Dyson V11",
+            "detalle": "Inalámbrica · se vuelve aspiradora de mano",
+            "voz": "Es una aspiradora vertical sin cable. Pasas del piso a la alfombra sin buscar enchufes. Y si le quitas el tubo, se convierte en aspiradora de mano, para el sillón, las escaleras o el coche. Así limpias toda la casa con un solo aparato.",
+            "sub": "Vertical y sin cable: del piso a la alfombra sin enchufes. Quitas el tubo y es aspiradora de mano para sillón, escaleras o coche.",
+            "img": "img_1.jpg"
+        },
+        {
+            "tipo": "numero",
+            "detalle": "air watts en modo Boost",
+            "kicker": "SUCCIÓN",
+            "numero": "185 AW",
+            "voz": "Su succión llega a ciento ochenta y cinco air watts en su modo más potente. Dyson dice que tiene sesenta por ciento más potencia que su modelo V8. Traducido: levanta polvo fino, migajas y pelo con fuerza de aspiradora de cable, pero sin cable.",
+            "sub": "Hasta 185 air watts de succión. 60% más potencia que la Dyson V8, según la marca. Fuerza de aspiradora de cable, sin cable.",
+            "img": "img_0.jpg"
+        },
+        {
+            "tipo": "sabias",
+            "numero": "2,000",
+            "dato": "vueltas por segundo da su motor",
+            "voz": "¿Sabías que su motor Hyperdymium gira hasta a ciento veinticinco mil revoluciones por minuto? Son más de dos mil vueltas por segundo. Y sus catorce ciclones generan una fuerza de más de setenta y nueve mil G, que avienta el polvo al depósito para que el filtro no se tape y no pierda succión.",
+            "sub": "¿Sabías que su motor gira hasta 125,000 rpm? Más de 2,000 vueltas por segundo. Sus 14 ciclones generan más de 79,000 G para que no pierda succión.",
+            "pexels": "5234909"
+        },
+        {
+            "tipo": "specs",
+            "voz": "Los datos clave. Hasta sesenta minutos de autonomía, según el modo. Una pantalla LCD en el mango que te dice cuánta batería te queda, al segundo. Filtración sellada que atrapa el noventa y nueve punto noventa y nueve por ciento de las partículas de hasta cero punto tres micras. Y un depósito de casi ocho décimos de litro.",
+            "sub": "Hasta 60 min de autonomía. Pantalla LCD con la batería restante al segundo. Atrapa 99.99% de partículas de hasta 0.3 micras. Depósito de 0.77 L.",
+            "specs": [
+                [
+                    "",
+                    "60 min",
+                    "de autonomía, según el modo"
+                ],
+                [
+                    "",
+                    "LCD",
+                    "batería restante al segundo"
+                ],
+                [
+                    "",
+                    "99.99%",
+                    "de partículas de hasta 0.3 micras"
+                ]
+            ],
+            "img": "img_2.jpg"
+        },
+        {
+            "tipo": "lista",
+            "kicker": "LO QUE CASI NADIE SABE",
+            "icono": "🤫",
+            "voz": "Ahora, lo que casi nadie sabe. Su cabezal Motorbar trae un peine antienredos que va quitando el pelo del cepillo mientras aspiras, ideal si tienes perro o gato. La pantalla te avisa cuándo toca darle mantenimiento. Y la batería se quita y se pone con un clic.",
+            "sub": "Cabezal Motorbar con peine antienredos: quita el pelo del cepillo mientras aspiras. La pantalla avisa del mantenimiento. Batería que se cambia con un clic.",
+            "items": [
+                "Su cepillo trae un peine que quita el pelo solo",
+                "La pantalla te avisa cuándo dar mantenimiento",
+                "La batería se quita y se pone con un clic"
+            ],
+            "pexels": "6000759"
+        },
+        {
+            "tipo": "foto",
+            "rotulo": "Ideal para",
+            "detalle": "Mascotas, depas, el coche y regalo de Navidad",
+            "voz": "¿Para quién es ideal? Para quien tiene mascotas y pelo hasta en el sillón. Para quien vive en depa y quiere algo práctico. Para dejar el coche impecable antes de salir de vacaciones. Y como regalo de Navidad para alguien que lo va a usar todos los días.",
+            "sub": "Para casas con mascotas, depas, dejar el coche impecable antes de vacaciones y como regalo de Navidad que se usa diario.",
+            "img": "img_0.jpg",
+            "pexels": "3201315"
+        },
+        {
+            "tipo": "lista",
+            "kicker": "POR QUÉ VALE LA PENA",
+            "icono": "✓",
+            "voz": "¿Por qué vale la pena? Porque tiene succión de verdad, sin cable. Porque aguanta hasta una hora. Porque su pantalla te dice exactamente cuánto te queda. Y porque es piso, alfombra y aspiradora de mano en uno. Por lo que cuesta hoy, es una gran compra.",
+            "sub": "Succión de verdad sin cable, hasta 1 hora de autonomía, pantalla con la batería al segundo y 3 en 1: piso, alfombra y de mano. Por lo que cuesta hoy, es una gran compra.",
+            "items": [
+                "185 AW de succión sin cable",
+                "Hasta 60 minutos de autonomía",
+                "Pantalla LCD con la batería al segundo",
+                "Piso, alfombra y de mano en uno"
+            ]
+        },
+        {
+            "tipo": "precio",
+            "voz": "Normalmente cuesta 14,999 pesos, y hoy lo encontramos en 7,499. Te ahorras 7,500 pesos.",
+            "sub": "Antes $14,999. Hoy $7,499. Te ahorras $7,500."
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿El perro, el gato o tú?",
+            "voz": "Deja la casa lista para las visitas de diciembre, sin pelear con cables. El enlace está en ultraofertas punto eme equis. Y cuéntame en los comentarios: en tu casa, ¿quién deja más pelo, el perro, el gato o tú?",
+            "sub": "Casa lista para las visitas de diciembre, sin cables. Enlace en ultraofertas.mx. ¿Quién deja más pelo en tu casa: el perro, el gato o tú?"
+        }
+    ],
+    "voz": "Fenrir",
+    "audio_unico": "voz_completa.wav"
+}
