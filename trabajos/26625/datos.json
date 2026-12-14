@@ -1,0 +1,78 @@
+{
+    "id": 26625,
+    "marca": "Cuba",
+    "modelo": "Cuba Green EDT 100 ml",
+    "antes": 285,
+    "precio": 104.3,
+    "color": "#ff8a1f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41hntfUONYL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31mNuaJGXVL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41pmp11dy4L._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas un aroma clásico y fresco?",
+            "voz": "¿Buscas un perfume clásico para el día a día?",
+            "sub": "¿Buscas un perfume clásico para el día a día?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Cuba Green EDT 100 ml",
+            "detalle": "Fragancia clásica de origen francés",
+            "voz": "Es el Cuba Green Eau de Toilette de cien mililitros, ideal para hombres que buscan una fragancia amaderada de estilo tradicional.",
+            "sub": "Es el Cuba Green Eau de Toilette de 100 ml, ideal para hombres que buscan una fragancia amaderada de estilo tradicional."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Familia olfativa",
+                    "Amaderada Chipre con notas verdes"
+                ],
+                [
+                    "",
+                    "Notas principales",
+                    "Vetiver y musgo de roble"
+                ],
+                [
+                    "",
+                    "Origen y año",
+                    "Desde Francia, lanzado en 1988"
+                ]
+            ],
+            "voz": "Es de familia amaderada chipre con notas verdes. Incluye vetiver y musgo de roble. Es originario de Francia y lanzado en mil novecientos ochenta y ocho.",
+            "sub": "Es de familia amaderada chipre con notas verdes. Incluye vetiver y musgo de roble. Es originario de Francia y lanzado en 1988."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Uso diario",
+                "Salidas casuales",
+                "Refrescar"
+            ],
+            "voz": "Tiene una presentación práctica y económica de cien mililitros, perfecta para salidas casuales o después de la ducha.",
+            "sub": "Tiene una presentación práctica y económica de 100 ml, perfecta para salidas casuales o después de la ducha."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba doscientos ochenta y cinco pesos. Hoy está en ciento cuatro pesos. Te ahorras ciento ochenta y uno.",
+            "sub": "Antes $285. Hoy $104. Te ahorras $181."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
