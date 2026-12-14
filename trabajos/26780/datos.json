@@ -1,0 +1,78 @@
+{
+    "id": 26780,
+    "marca": "UltraOfertas.mx",
+    "modelo": "Dyson V11 Inalámbrica",
+    "antes": 14999,
+    "precio": 7499,
+    "color": "#3fb6ff",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/31dqYMog-ML._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41cWAtxuDGL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41YQaStgr8L._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Limpieza profunda sin cables?",
+            "voz": "¿Quieres limpiar toda tu casa sin cables que te estorben?",
+            "sub": "¿Quieres limpiar toda tu casa sin cables que te estorben?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Dyson V11 Inalámbrica",
+            "detalle": "Pantalla LCD y cabezal Motorbar",
+            "voz": "Conoce la aspiradora inalámbrica Dyson V11, ideal para una limpieza profunda en cualquier espacio de tu hogar.",
+            "sub": "Conoce la aspiradora inalámbrica Dyson V11, ideal para una limpieza profunda en cualquier espacio de tu hogar."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Pantalla LCD",
+                    "Muestra modos y batería restante"
+                ],
+                [
+                    "",
+                    "Cabezal Motorbar",
+                    "Limpia profundamente todo tipo de suelos"
+                ],
+                [
+                    "",
+                    "Aspiradora de mano",
+                    "Se convierte para autos y tapizados"
+                ]
+            ],
+            "voz": "Tiene pantalla LCD con batería restante, cabezal Motorbar para todo tipo de suelos, y se convierte en aspiradora de mano.",
+            "sub": "Tiene pantalla LCD con batería restante, cabezal Motorbar para todo tipo de suelos, y se convierte en aspiradora de mano."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Hogar",
+                "Automóvil",
+                "Tapizados"
+            ],
+            "voz": "Es versátil y resistente para una limpieza profunda y sin límites. Cómprala en Amazon México desde UltraOfertas.mx.",
+            "sub": "Es versátil y resistente para una limpieza profunda y sin límites. Cómprala en Amazon México desde UltraOfertas.mx."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba catorce mil novecientos noventa y nueve pesos. Hoy está en siete mil cuatrocientos noventa y nueve pesos. Te ahorras siete mil quinientos.",
+            "sub": "Antes $14,999. Hoy $7,499. Te ahorras $7,500."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
