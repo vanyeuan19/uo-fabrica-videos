@@ -1,0 +1,28 @@
+{
+    "estilo": "F",
+    "col": "#9a4a17",
+    "w": [
+        "PLAN",
+        "CHAS"
+    ],
+    "wf": "PLANCHAS",
+    "sec": "Hogar y cocina",
+    "g": "¿Plancha cara o barata? Lo que encontró la Profeco en 23 modelos",
+    "tit": [
+        {
+            "e": "Estudio Profeco",
+            "t": "Analizan veintitrés modelos diferentes"
+        },
+        {
+            "e": "Calidad y precio",
+            "t": "Compara caro contra barato"
+        },
+        {
+            "e": "Recomendaciones",
+            "t": "Qué revisar antes de comprar"
+        }
+    ],
+    "imgs": [
+        "p1.jpg"
+    ]
+}
