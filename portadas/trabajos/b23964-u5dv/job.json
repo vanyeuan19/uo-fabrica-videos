@@ -1,0 +1,30 @@
+{
+    "estilo": "H",
+    "col": "#9a4a17",
+    "w": [
+        "BOCINAS",
+        "Y CINE"
+    ],
+    "wf": "BOCINAS Y CINE",
+    "sec": "Hogar y cocina",
+    "g": "Música y cine para las fiestas",
+    "tit": [
+        {
+            "e": "GUÍA DE COMPRA",
+            "t": "Cómo elegir tu bocina ideal"
+        },
+        {
+            "e": "CINE EN CASA",
+            "t": "Noches de película en casa"
+        },
+        {
+            "e": "PRUEBA DE CALIDAD",
+            "t": "Probamos bocinas JBL y LG"
+        }
+    ],
+    "imgs": [
+        "p1.jpg",
+        "p2.jpg",
+        "p3.jpg"
+    ]
+}
