@@ -1,0 +1,31 @@
+{
+    "estilo": "D",
+    "col": "#9a4a17",
+    "w": [
+        "HOGAR",
+        "POR",
+        "MENOS"
+    ],
+    "wf": "HOGAR POR MENOS DE TRESCIENTOS PESOS",
+    "sec": "Hogar y cocina",
+    "g": "Hogar por menos de $300",
+    "tit": [
+        {
+            "e": "Baño nuevo",
+            "t": "Cambia tu regadera gastando poco dinero"
+        },
+        {
+            "e": "Descanso",
+            "t": "Coloca cortinas blackout en tu recámara"
+        },
+        {
+            "e": "Revisión",
+            "t": "Compara precios antes de comprar productos"
+        }
+    ],
+    "imgs": [
+        "p1.jpg",
+        "p2.jpg",
+        "p3.jpg"
+    ]
+}
