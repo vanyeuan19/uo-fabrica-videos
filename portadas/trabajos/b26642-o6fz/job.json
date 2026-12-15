@@ -1,0 +1,28 @@
+{
+    "estilo": "F",
+    "col": "#b34700",
+    "w": [
+        "NOCTURNA",
+        "DE",
+        "LIVERPOOL"
+    ],
+    "wf": "NOCTURNA DE LIVERPOOL",
+    "sec": "Eventos",
+    "g": "Hoy cierra la Nocturna y hay 10% en Home Depot con Banamex",
+    "tit": [
+        {
+            "e": "Último día",
+            "t": "Hoy cierra la gran venta"
+        },
+        {
+            "e": "Home Depot",
+            "t": "Diez por ciento con Banamex"
+        },
+        {
+            "e": "Próximamente",
+            "t": "Ciento veinte horas de promoción"
+        }
+    ],
+    "imgs": [],
+    "foto": "foto.jpg"
+}
