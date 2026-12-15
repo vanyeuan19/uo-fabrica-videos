@@ -1,0 +1,26 @@
+{
+    "estilo": "G",
+    "col": "#c0392b",
+    "w": [
+        "DICIEMBRE:"
+    ],
+    "wf": "DICIEMBRE:",
+    "sec": "Noticias de ahorro",
+    "g": "Profeco vigila precios y básculas en diciembre",
+    "tit": [
+        {
+            "e": "Clave",
+            "t": "Qué está revisando la Profeco"
+        },
+        {
+            "e": "Clave",
+            "t": "Operativos en los estados"
+        },
+        {
+            "e": "Clave",
+            "t": "Tus derechos al comprar"
+        }
+    ],
+    "imgs": [],
+    "foto": "foto.jpg"
+}
