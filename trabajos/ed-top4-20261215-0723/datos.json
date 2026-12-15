@@ -1,0 +1,90 @@
+{
+    "plantilla": "top4",
+    "color": "#ffe600",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precios al momento de publicar; pueden cambiar.",
+    "tts": "gemini",
+    "voz_edge": "es-MX-DaliaNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "titulo": "TOP 5",
+            "detalle": "Moda · Navidad",
+            "voz": "Las 5 mejores ofertas en moda de esta Navidad. Quédate hasta la número uno.",
+            "sub": "Las 5 mejores ofertas en moda de esta Navidad. Quédate hasta la número 1",
+            "kicker": "NAVIDAD"
+        },
+        {
+            "tipo": "item",
+            "n": 5,
+            "img": "img_0.jpg",
+            "nombre": "Tommy Hilfiger Playera Hombre MW0MW39995-SCX",
+            "antes": 999,
+            "precio": 340.02,
+            "pct": 66,
+            "tienda": "Mercado Libre",
+            "codigo": "ULTRA-TFWH",
+            "voz": "Número 5: Tommy Hilfiger Playera Hombre, de 999 a 340 pesos.",
+            "sub": "Número 5: Tommy Hilfiger Playera Hombre MW0MW39995-SCX, de $999 a $340"
+        },
+        {
+            "tipo": "item",
+            "n": 4,
+            "img": "img_1.jpg",
+            "nombre": "Chamarra Táctica Impermeable Antiviento Unisex",
+            "antes": 999,
+            "precio": 290,
+            "pct": 71,
+            "tienda": "Mercado Libre",
+            "codigo": "ULTRA-TEP7",
+            "voz": "Número 4: Chamarra Táctica Impermeable Antiviento Unisex, de 999 a 290 pesos.",
+            "sub": "Número 4: Chamarra Táctica Impermeable Antiviento Unisex, de $999 a $290"
+        },
+        {
+            "tipo": "item",
+            "n": 3,
+            "img": "img_2.jpg",
+            "nombre": "Bolsa Trasera Impermeable Rhinowalk 10/20/30…",
+            "antes": 1229.09,
+            "precio": 344.5,
+            "pct": 72,
+            "tienda": "Aliexpress",
+            "codigo": "ULTRA-TVJB",
+            "voz": "Número 3: Bolsa Trasera Impermeable Rhinowalk, de 1,229 a 345 pesos.",
+            "sub": "Número 3: Bolsa Trasera Impermeable Rhinowalk 10/20/30…, de $1,229 a $345"
+        },
+        {
+            "tipo": "item",
+            "n": 2,
+            "img": "img_3.jpg",
+            "nombre": "Adidas México Anthem Chamarra Hombre Café",
+            "antes": 2699,
+            "precio": 726.04,
+            "pct": 73,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-TN9C",
+            "voz": "Número 2: Adidas México Anthem Chamarra Hombre Café, de 2,699 a 726 pesos.",
+            "sub": "Número 2: Adidas México Anthem Chamarra Hombre Café, de $2,699 a $726"
+        },
+        {
+            "tipo": "item",
+            "n": 1,
+            "img": "img_4.jpg",
+            "nombre": "Tenis Hombre Zapatillas Negros Blancos Running",
+            "antes": 997.5,
+            "precio": 255.16,
+            "pct": 74,
+            "tienda": "Mercado Libre",
+            "codigo": "ULTRA-TGZ6",
+            "voz": "Número 1: Tenis Hombre Zapatillas Negros Blancos Running, de 998 a 255 pesos.",
+            "sub": "Número 1: Tenis Hombre Zapatillas Negros Blancos Running, de $998 a $255"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Cuál te llevas? Del 1 al 5",
+            "voz": "Los enlaces están en ultraofertas punto eme equis. ¿Cuál te llevas? Comenta su número.",
+            "sub": "Los enlaces están en ultraofertas.mx. ¿Cuál te llevas? Comenta su número"
+        }
+    ],
+    "voz": "Kore",
+    "audio_unico": "voz_completa.wav"
+}
