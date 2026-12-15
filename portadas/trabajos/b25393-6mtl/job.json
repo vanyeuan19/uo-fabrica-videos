@@ -1,0 +1,29 @@
+{
+    "estilo": "H",
+    "col": "#9b1c6c",
+    "w": [
+        "AUDIFONOS"
+    ],
+    "wf": "AUDIFONOS",
+    "sec": "Gaming",
+    "g": "Para gamers por menos de $1,000",
+    "tit": [
+        {
+            "e": "Clave",
+            "t": "Juegos para Xbox"
+        },
+        {
+            "e": "Clave",
+            "t": "Para escuchar cada paso"
+        },
+        {
+            "e": "Clave",
+            "t": "Para llevar el equipo a todos"
+        }
+    ],
+    "imgs": [
+        "p1.jpg",
+        "p2.jpg",
+        "p3.jpg"
+    ]
+}
