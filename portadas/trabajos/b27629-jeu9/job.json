@@ -1,0 +1,29 @@
+{
+    "estilo": "H",
+    "col": "#3f7d12",
+    "w": [
+        "ARRANCADOR"
+    ],
+    "wf": "ARRANCADOR",
+    "sec": "Por menos de…",
+    "g": "Para tu auto o moto por menos de $1,500",
+    "tit": [
+        {
+            "e": "Clave",
+            "t": "El que te saca del apuro"
+        },
+        {
+            "e": "Clave",
+            "t": "Para manejar más tranquilo"
+        },
+        {
+            "e": "Clave",
+            "t": "Para los que se mueven en"
+        }
+    ],
+    "imgs": [
+        "p1.jpg",
+        "p2.jpg",
+        "p3.jpg"
+    ]
+}
