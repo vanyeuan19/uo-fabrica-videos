@@ -1,0 +1,29 @@
+{
+    "estilo": "H",
+    "col": "#9a4a17",
+    "w": [
+        "CALENTADOR"
+    ],
+    "wf": "CALENTADOR",
+    "sec": "Hogar y cocina",
+    "g": "Casa lista para el frío",
+    "tit": [
+        {
+            "e": "Clave",
+            "t": "Agua caliente cuando la necesitas"
+        },
+        {
+            "e": "Clave",
+            "t": "Limpieza antes de las visitas"
+        },
+        {
+            "e": "Clave",
+            "t": "En la cocina"
+        }
+    ],
+    "imgs": [
+        "p1.jpg",
+        "p2.jpg",
+        "p3.jpg"
+    ]
+}
