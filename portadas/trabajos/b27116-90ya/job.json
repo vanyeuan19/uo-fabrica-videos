@@ -1,0 +1,30 @@
+{
+    "estilo": "H",
+    "col": "#b0164f",
+    "w": [
+        "REGA",
+        "LOS"
+    ],
+    "wf": "REGALOS",
+    "sec": "Moda y belleza",
+    "g": "Regalos para él por menos de $1,000",
+    "tit": [
+        {
+            "e": "Fragancias diarias",
+            "t": "Opciones ideales para todos los días"
+        },
+        {
+            "e": "Cuidado personal",
+            "t": "Artículos útiles de uso cotidiano"
+        },
+        {
+            "e": "Entretenimiento",
+            "t": "Opciones para jugar o ver series"
+        }
+    ],
+    "imgs": [
+        "p1.jpg",
+        "p2.jpg",
+        "p3.jpg"
+    ]
+}
