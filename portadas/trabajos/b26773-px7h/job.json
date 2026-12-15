@@ -1,0 +1,29 @@
+{
+    "estilo": "F",
+    "col": "#8a5a00",
+    "w": [
+        "AVENGERS:"
+    ],
+    "wf": "AVENGERS:",
+    "sec": "Regalos",
+    "g": "CORRE ANTES DE QUE VUELEN",
+    "tit": [
+        {
+            "e": "Clave",
+            "t": "Cuándo se estrena en México"
+        },
+        {
+            "e": "Clave",
+            "t": "Una preventa histórica, aunque no la"
+        },
+        {
+            "e": "Clave",
+            "t": "Cómo ir al cine sin gastar"
+        }
+    ],
+    "imgs": [
+        "p1.jpg",
+        "p2.jpg",
+        "p3.jpg"
+    ]
+}
