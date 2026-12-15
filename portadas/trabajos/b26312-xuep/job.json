@@ -1,0 +1,28 @@
+{
+    "estilo": "G",
+    "col": "#b34700",
+    "w": [
+        "120",
+        "HORAS",
+        "BANAMEX"
+    ],
+    "wf": "120 HORAS BANAMEX",
+    "sec": "Eventos",
+    "g": "120 Horas Banamex del 17 al 21",
+    "tit": [
+        {
+            "e": "Registro previo",
+            "t": "Regístrate del 17 al 21"
+        },
+        {
+            "e": "Bonificación",
+            "t": "Gana hasta mil pesos"
+        },
+        {
+            "e": "Participación",
+            "t": "Consulta las bases completas"
+        }
+    ],
+    "imgs": [],
+    "foto": "foto.jpg"
+}
