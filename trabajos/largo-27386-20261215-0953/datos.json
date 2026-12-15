@@ -1,0 +1,115 @@
+{
+    "plantilla": "largo",
+    "id": 27386,
+    "modelo": "1MORE HQ36",
+    "antes": 4389,
+    "precio": 1117,
+    "color": "#FFD400",
+    "tts": "edge",
+    "voz_edge": "es-MX-DaliaNeural",
+    "pie": "#Publicidad · Contiene enlaces de afiliado. Precio publicado el 15 Dic 2026; puede cambiar. · Imágenes: Mercado Libre",
+    "segs": [
+        {
+            "tipo": "gancho",
+            "titulo": "60 horas de música, estilo vinil",
+            "voz": "¿Te imaginas cargar tus audífonos una vez y olvidarte del cable por días? Estos son los 1MORE HQ36: cancelan el ruido, tienen estilo de disco de vinil y llegan a sesenta horas de batería. Quédate, porque te digo por qué valen cada peso, y algo de ellos que casi nadie sabe.",
+            "sub": "1MORE HQ36: cancelan el ruido, estilo vinil y hasta 60 horas de batería. Quédate: te digo por qué valen cada peso.",
+            "img": "img_0.jpg",
+            "pexels": "36452379 36056985"
+        },
+        {
+            "tipo": "foto",
+            "rotulo": "1MORE Classic HQ36",
+            "detalle": "Diadema · inalámbricos · Bluetooth 6.0",
+            "voz": "Son audífonos de diadema, inalámbricos, con Bluetooth seis punto cero. Su diseño retro está inspirado en los discos de vinil. Y son muy ligeros: pesan ciento noventa y tres gramos, así que los llevas puestos en el camión, en la oficina o en la casa.",
+            "sub": "De diadema, inalámbricos y con Bluetooth 6.0. Diseño retro inspirado en los vinilos y solo 193 gramos.",
+            "img": "img_0.jpg"
+        },
+        {
+            "tipo": "numero",
+            "detalle": "de reproducción máxima, según la marca",
+            "kicker": "BATERÍA",
+            "numero": "60 h",
+            "voz": "La batería es su gran carta. La marca promete hasta sesenta horas de reproducción, según el modo que uses. Haz la cuenta: si escuchas dos horas al día, son hasta treinta días con una sola carga. Y se llenan en unas dos horas.",
+            "sub": "Hasta 60 horas de reproducción, según el modo. Con 2 horas al día, son hasta 30 días por carga. Se llenan en unas 2 horas.",
+            "img": "img_0.jpg"
+        },
+        {
+            "tipo": "sabias",
+            "numero": "1948",
+            "dato": "el año en que salió el disco LP",
+            "voz": "¿Sabías que el disco de vinil de larga duración, el famoso LP, salió en mil novecientos cuarenta y ocho? Cabían unos veintitrés minutos de música por lado. Hoy, con ese mismo estilo en la cabeza, traes horas y horas de canciones sin voltear nada.",
+            "sub": "¿Sabías que el disco LP salió en 1948? Cabían unos 23 minutos por lado. Hoy traes ese estilo, con horas y horas de música.",
+            "pexels": "30554637 36056985"
+        },
+        {
+            "tipo": "specs",
+            "voz": "Los datos clave. Cancelación de ruido híbrida de hasta treinta y seis decibeles, para bajarle al motor del avión o al ruido de la calle. Bocinas de cuarenta milímetros. Y certificación Hi-Res inalámbrica con LDAC, que transmite unas tres veces más datos que el Bluetooth convencional.",
+            "sub": "Cancelación de ruido híbrida de hasta 36 dB. Bocinas de 40 mm. Hi-Res inalámbrico con LDAC: unas 3 veces más datos que el Bluetooth convencional.",
+            "specs": [
+                [
+                    "",
+                    "36 dB",
+                    "de reducción de ruido, hasta"
+                ],
+                [
+                    "",
+                    "40 mm",
+                    "en cada bocina"
+                ],
+                [
+                    "",
+                    "LDAC",
+                    "audio Hi-Res inalámbrico"
+                ]
+            ],
+            "img": "img_0.jpg",
+            "pexels": "11292266"
+        },
+        {
+            "tipo": "lista",
+            "kicker": "LO QUE CASI NADIE SABE",
+            "icono": "🤫",
+            "voz": "Ahora, lo que casi nadie sabe. Su audio espacial sigue el movimiento de tu cabeza, para que el sonido te envuelva. Tienen modo transparencia, para oír lo que pasa a tu alrededor sin quitártelos. Y también se pueden usar con cable.",
+            "sub": "Audio espacial que sigue tu cabeza. Modo transparencia para oír tu entorno sin quitártelos. Y también funcionan con cable.",
+            "items": [
+                "El audio espacial sigue el movimiento de tu cabeza",
+                "Modo transparencia para oír lo que pasa afuera",
+                "También se usan con cable"
+            ]
+        },
+        {
+            "tipo": "foto",
+            "rotulo": "Ideal para",
+            "detalle": "Viajes, oficina, estudio y regalo de Navidad",
+            "voz": "¿Para quién son ideales? Para quien viaja en estas vacaciones y quiere un vuelo tranquilo. Para quien estudia o trabaja con ruido alrededor. Para quien ama la música y el estilo retro. Y como regalo de Navidad que se usa todos los días.",
+            "sub": "Para viajar en vacaciones, estudiar o trabajar con ruido, amantes del estilo retro y como regalo de Navidad.",
+            "img": "img_0.jpg",
+            "pexels": "38043523"
+        },
+        {
+            "tipo": "lista",
+            "kicker": "POR QUÉ VALE LA PENA",
+            "icono": "✓",
+            "voz": "¿Por qué valen la pena? Porque la batería te dura días. Porque le bajan al ruido y te dejan solo con tu música. Porque tienen sonido Hi-Res, y en su app eliges entre seis perfiles. Y porque se pliegan y van contigo a todos lados. Por lo que cuestan hoy, es una gran compra.",
+            "sub": "Batería para días, cancelación de ruido, sonido Hi-Res con 6 perfiles en su app, y plegables. Por lo que cuestan hoy, es una gran compra.",
+            "items": [
+                "Hasta 60 horas de batería",
+                "Cancelación de ruido de hasta 36 dB",
+                "Sonido Hi-Res con LDAC",
+                "Plegables, ligeros y con estilo"
+            ]
+        },
+        {
+            "tipo": "precio",
+            "voz": "Normalmente cuesta 4,389 pesos, y hoy lo encontramos en 1,117. Te ahorras 3,272 pesos.",
+            "sub": "Antes $4,389. Hoy $1,117. Te ahorras $3,272."
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Vinil o streaming?",
+            "voz": "Ponle buena música a tu diciembre. El enlace está en ultraofertas punto eme equis. Y cuéntame en los comentarios: ¿tú eres de vinil o de streaming?, ¿y qué canción pondrías primero?",
+            "sub": "Ponle buena música a tu diciembre. Enlace en ultraofertas.mx. ¿Vinil o streaming? ¿Qué canción pondrías primero?"
+        }
+    ]
+}
