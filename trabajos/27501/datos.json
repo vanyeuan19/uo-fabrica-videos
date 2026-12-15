@@ -1,0 +1,78 @@
+{
+    "id": 27501,
+    "marca": "Fossil",
+    "modelo": "Reloj Fossil Sport FS6045",
+    "antes": 4679,
+    "precio": 1870,
+    "color": "#ff8a1f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41moEvKdTPL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31Vjjb8t78L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31W9MPBulZL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas un reloj versátil y clásico?",
+            "voz": "¿Buscas un accesorio elegante para todos los días?",
+            "sub": "¿Buscas un accesorio elegante para todos los días?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Reloj Fossil Sport FS6045",
+            "detalle": "Acero inoxidable y cronógrafo",
+            "voz": "Conoce este reloj de acero inoxidable con esfera negra para hombre, ideal para un estilo casual.",
+            "sub": "Conoce este reloj de acero inoxidable con esfera negra para hombre, ideal para un estilo casual."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Caja redonda",
+                    "42 mm de diámetro en acero"
+                ],
+                [
+                    "",
+                    "Lectura precisa",
+                    "Movimiento de cuarzo y cronógrafo"
+                ],
+                [
+                    "",
+                    "Resistencia al agua",
+                    "Hasta 50 m para natación poco profunda"
+                ]
+            ],
+            "voz": "Tiene caja de cuarenta y dos milímetros en acero. Cuenta con movimiento de cuarzo y cronógrafo. Es resistente al agua hasta cincuenta metros.",
+            "sub": "Tiene caja de 42 mm en acero. Cuenta con movimiento de cuarzo y cronógrafo. Es resistente al agua hasta 50 m."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Uso diario",
+                "Ocasión casual",
+                "Estilo clásico"
+            ],
+            "voz": "Conviene comprarlo porque ofrece una construcción robusta de acero y un diseño versátil que combina con todo.",
+            "sub": "Conviene comprarlo porque ofrece una construcción robusta de acero y un diseño versátil que combina con todo."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba cuatro mil seiscientos setenta y nueve pesos. Hoy está en mil ochocientos setenta pesos. Te ahorras dos mil ochocientos nueve.",
+            "sub": "Antes $4,679. Hoy $1,870. Te ahorras $2,809."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
