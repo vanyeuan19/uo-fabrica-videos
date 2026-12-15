@@ -1,0 +1,29 @@
+{
+    "estilo": "H",
+    "col": "#9a4a17",
+    "w": [
+        "NAVIDENA"
+    ],
+    "wf": "NAVIDENA",
+    "sec": "Hogar y cocina",
+    "g": "Cocina y mesa navideña por menos de $1,000",
+    "tit": [
+        {
+            "e": "Clave",
+            "t": "Una batería completa para estrenar"
+        },
+        {
+            "e": "Clave",
+            "t": "Café para las mañanas frías"
+        },
+        {
+            "e": "Clave",
+            "t": "Agua sin cargar el garrafón"
+        }
+    ],
+    "imgs": [
+        "p1.jpg",
+        "p2.jpg",
+        "p3.jpg"
+    ]
+}
