@@ -1,0 +1,31 @@
+{
+    "estilo": "G",
+    "col": "#b0164f",
+    "w": [
+        "BELLEZA",
+        "Y CUIDA",
+        "DO"
+    ],
+    "wf": "BELLEZA Y CUIDADO PERSONAL",
+    "sec": "Moda y belleza",
+    "g": "Belleza y cuidado personal por menos de $500",
+    "tit": [
+        {
+            "e": "Cuidado facial",
+            "t": "CeraVe y Eucerin accesibles"
+        },
+        {
+            "e": "Ahorro real",
+            "t": "Productos efectivos por menos de quinientos"
+        },
+        {
+            "e": "Guía de compra",
+            "t": "Cómo elegir bien tu rutina"
+        }
+    ],
+    "imgs": [
+        "p1.jpg",
+        "p2.jpg",
+        "p3.jpg"
+    ]
+}
