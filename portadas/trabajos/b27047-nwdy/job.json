@@ -1,0 +1,30 @@
+{
+    "estilo": "D",
+    "col": "#3f7d12",
+    "w": [
+        "GAD",
+        "GETS"
+    ],
+    "wf": "GADGETS",
+    "sec": "Por menos de…",
+    "g": "Gadgets de tecnología por menos de $1,500",
+    "tit": [
+        {
+            "e": "SEGURIDAD",
+            "t": "Cámaras sin cables instalados"
+        },
+        {
+            "e": "AUDIO",
+            "t": "Audífonos para cada persona"
+        },
+        {
+            "e": "PRECIO",
+            "t": "Tecnología por menos de mil quinientos"
+        }
+    ],
+    "imgs": [
+        "p1.jpg",
+        "p2.jpg",
+        "p3.jpg"
+    ]
+}
