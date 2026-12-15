@@ -1,0 +1,28 @@
+{
+    "estilo": "G",
+    "col": "#c0392b",
+    "w": [
+        "TAR",
+        "JET",
+        "AS"
+    ],
+    "wf": "TARJETAS DE CRÉDITO",
+    "sec": "Noticias de ahorro",
+    "g": "HSBC o Banamex",
+    "tit": [
+        {
+            "e": "PROMOCIONES",
+            "t": "Las dos promociones frente a frente"
+        },
+        {
+            "e": "DEVOLUCIÓN",
+            "t": "Cuánto te devuelve cada banco"
+        },
+        {
+            "e": "CONVENIENCIA",
+            "t": "Cuándo conviene usar cada tarjeta"
+        }
+    ],
+    "imgs": [],
+    "foto": "foto.jpg"
+}
