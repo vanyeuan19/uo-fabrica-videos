@@ -1,0 +1,88 @@
+{
+    "plantilla": "top4",
+    "color": "#ffe600",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precios al momento de publicar; pueden cambiar.",
+    "tts": "edge",
+    "voz_edge": "es-MX-JorgeNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "titulo": "TOP 5",
+            "detalle": "Tablets · Navidad",
+            "voz": "Las 5 mejores ofertas en tablets y lectores de esta Navidad. Quédate hasta la número uno.",
+            "sub": "Las 5 mejores ofertas en tablets y lectores de esta Navidad. Quédate hasta la número 1",
+            "kicker": "NAVIDAD"
+        },
+        {
+            "tipo": "item",
+            "n": 5,
+            "img": "img_0.jpg",
+            "nombre": "Amazon Kids Tablet 11",
+            "antes": 5999,
+            "precio": 3699,
+            "pct": 38,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-TCYZ",
+            "voz": "Número 5: Amazon Kids Tablet 11, de 5,999 a 3,699 pesos.",
+            "sub": "Número 5: Amazon Kids Tablet 11, de $5,999 a $3,699"
+        },
+        {
+            "tipo": "item",
+            "n": 4,
+            "img": "img_1.jpg",
+            "nombre": "Amazon Alexa Tablet 11 8GB RAM",
+            "antes": 6899,
+            "precio": 3999,
+            "pct": 42,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-TAP7",
+            "voz": "Número 4: Amazon Alexa Tablet 11 8GB RAM, de 6,899 a 3,999 pesos.",
+            "sub": "Número 4: Amazon Alexa Tablet 11 8GB RAM, de $6,899 a $3,999"
+        },
+        {
+            "tipo": "item",
+            "n": 3,
+            "img": "img_2.jpg",
+            "nombre": "Logitech Combo Touch iPad Pro 11\"",
+            "antes": 5499,
+            "precio": 3169,
+            "pct": 42,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-TKN0",
+            "voz": "Número 3: Logitech Combo Touch iPad Pro 11\", de 5,499 a 3,169 pesos.",
+            "sub": "Número 3: Logitech Combo Touch iPad Pro 11\", de $5,499 a $3,169"
+        },
+        {
+            "tipo": "item",
+            "n": 2,
+            "img": "img_3.jpg",
+            "nombre": "Amazon Alexa Tablet 8 64GB Verde",
+            "antes": 3999,
+            "precio": 2299,
+            "pct": 43,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-TWH4",
+            "voz": "Número 2: Amazon Alexa Tablet 8 64GB Verde, de 3,999 a 2,299 pesos.",
+            "sub": "Número 2: Amazon Alexa Tablet 8 64GB Verde, de $3,999 a $2,299"
+        },
+        {
+            "tipo": "item",
+            "n": 1,
+            "img": "img_4.jpg",
+            "nombre": "Amazon Alexa Tablet 8 4GB/128GB Grafito",
+            "antes": 4899,
+            "precio": 2799,
+            "pct": 43,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-TWP7",
+            "voz": "Número 1: Amazon Alexa Tablet 8 4GB/128GB Grafito, de 4,899 a 2,799 pesos.",
+            "sub": "Número 1: Amazon Alexa Tablet 8 4GB/128GB Grafito, de $4,899 a $2,799"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Cuál te llevas? Del 1 al 5",
+            "voz": "Los enlaces están en ultraofertas punto eme equis. ¿Cuál te llevas? Comenta su número.",
+            "sub": "Los enlaces están en ultraofertas.mx. ¿Cuál te llevas? Comenta su número"
+        }
+    ]
+}
