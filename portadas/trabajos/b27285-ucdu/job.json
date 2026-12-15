@@ -1,0 +1,26 @@
+{
+    "estilo": "F",
+    "col": "#c0392b",
+    "w": [
+        "INSTANTANEAS"
+    ],
+    "wf": "INSTANTANEAS",
+    "sec": "Noticias de ahorro",
+    "g": "CUIDADO CON LO QUE COMES",
+    "tit": [
+        {
+            "e": "Clave",
+            "t": "Qué analizó la Profeco"
+        },
+        {
+            "e": "Clave",
+            "t": "Las que no cumplieron"
+        },
+        {
+            "e": "Clave",
+            "t": "Sodio y precios"
+        }
+    ],
+    "imgs": [],
+    "foto": "foto.jpg"
+}
