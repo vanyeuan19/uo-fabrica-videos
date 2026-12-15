@@ -1,0 +1,30 @@
+{
+    "estilo": "G",
+    "col": "#2b50aa",
+    "w": [
+        "ESCRI",
+        "TORIO"
+    ],
+    "wf": "ESCRITORIO EN CASA",
+    "sec": "Tecnología",
+    "g": "Arma tu escritorio en casa",
+    "tit": [
+        {
+            "e": "LA SILLA IDEAL",
+            "t": "Empieza tu espacio con comodidad"
+        },
+        {
+            "e": "MONITOR LG",
+            "t": "Elige una pantalla más grande"
+        },
+        {
+            "e": "RESPALDOS SEGUROS",
+            "t": "Mantén tus archivos a la mano"
+        }
+    ],
+    "imgs": [
+        "p1.jpg",
+        "p2.jpg",
+        "p3.jpg"
+    ]
+}
