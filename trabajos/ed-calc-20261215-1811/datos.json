@@ -1,0 +1,75 @@
+{
+    "plantilla": "top4",
+    "color": "#ff7a00",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precios y promociones al momento de publicar; pueden cambiar.",
+    "tts": "edge",
+    "voz_edge": "es-MX-JorgeNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "kicker": "NAVIDAD",
+            "titulo": "TU TARJETA",
+            "detalle": "te ahorra todavía más",
+            "voz": "Esta Navidad, tu tarjeta te puede ahorrar todavía más. Mira cuánto te queda cada oferta pagando con el banco correcto.",
+            "sub": "Esta Navidad tu tarjeta te ahorra todavía más. Mira cuánto te queda cada oferta"
+        },
+        {
+            "tipo": "item",
+            "n": 1,
+            "img": "img_0.jpg",
+            "nombre": "Hisense 65\" 4K MiniLED Smart TV",
+            "antes": 9007.16,
+            "precio": 8207.16,
+            "pct": 9,
+            "tienda": "Amazon + Santander",
+            "codigo": "Cupón SANTAOD26",
+            "voz": "Hisense 65\" 4K MiniLED Smart TV ya está en oferta en 9,007 pesos. Con tarjeta Santander te descuentan 800 pesos más y te queda en 8,207.",
+            "sub": "Hisense 65\" 4K MiniLED Smart TV: $9,007 → $8,207 con Santander"
+        },
+        {
+            "tipo": "item",
+            "n": 2,
+            "img": "img_1.jpg",
+            "nombre": "Samsung Galaxy Tab S11 AI Tablet",
+            "antes": 12759,
+            "precio": 11959,
+            "pct": 6,
+            "tienda": "Amazon + Santander",
+            "codigo": "Cupón SANTAOD26",
+            "voz": "Samsung Galaxy Tab S11 AI Tablet ya está en oferta en 12,759 pesos. Con tarjeta Santander te descuentan 800 pesos más y te queda en 11,959.",
+            "sub": "Samsung Galaxy Tab S11 AI Tablet: $12,759 → $11,959 con Santander"
+        },
+        {
+            "tipo": "item",
+            "n": 3,
+            "img": "img_2.jpg",
+            "nombre": "Potensic ATOM 2 Dron 4K HDR",
+            "antes": 7299,
+            "precio": 6569,
+            "pct": 10,
+            "tienda": "Amazon + Santander",
+            "codigo": "Cupón SANTAOD26",
+            "voz": "Potensic ATOM 2 Dron 4K HDR ya está en oferta en 7,299 pesos. Con tarjeta Santander te descuentan 730 pesos más y te queda en 6,569.",
+            "sub": "Potensic ATOM 2 Dron 4K HDR: $7,299 → $6,569 con Santander"
+        },
+        {
+            "tipo": "item",
+            "n": 4,
+            "img": "img_3.jpg",
+            "nombre": "Cama Hospitalaria Eléctrica 6 Posiciones 4",
+            "antes": 13159,
+            "precio": 12659,
+            "pct": 4,
+            "tienda": "Mercado Libre + DiDi",
+            "codigo": "Cupón DIDIHOHO",
+            "voz": "Cama Hospitalaria Eléctrica 6 Posiciones 4 ya está en oferta en 13,159 pesos. Con tarjeta DiDi te descuentan 500 pesos más y te queda en 12,659.",
+            "sub": "Cama Hospitalaria Eléctrica 6 Posiciones 4: $13,159 → $12,659 con DiDi"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Con qué banco pagas?",
+            "voz": "Haz la cuenta con tu tarjeta en la calculadora bancaria de ultraofertas punto eme equis. Abre cualquier oferta y te dice cuánto pagas. ¿Con qué banco pagas? Coméntalo.",
+            "sub": "Calcula con tu tarjeta en ultraofertas.mx. ¿Con qué banco pagas?"
+        }
+    ]
+}
