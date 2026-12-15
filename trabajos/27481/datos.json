@@ -1,0 +1,78 @@
+{
+    "id": 27481,
+    "marca": "Fossil",
+    "modelo": "Reloj Cronógrafo CH2565",
+    "antes": 3718.99,
+    "precio": 1409,
+    "color": "#ff8a1f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41LVYqd85FL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/316Uqw+SegL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31-WITJ47vL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas un reloj versátil y llamativo?",
+            "voz": "¿Buscas un reloj versátil que llame la atención?",
+            "sub": "¿Buscas un reloj versátil que llame la atención?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Reloj Cronógrafo CH2565",
+            "detalle": "Acero inoxidable y correa de cuero",
+            "voz": "Conoce este reloj Fossil de cuarenta y cinco milímetros con cronógrafo y correa de piel de becerro, ideal para hombres que valoran la funcionalidad sin sacrificar estética.",
+            "sub": "Conoce este reloj Fossil de 45 mm con cronógrafo y correa de piel de becerro, ideal para hombres que valoran la funcionalidad sin sacrificar estética."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Caja de 45 mm",
+                    "Presencia clara y fácil lectura en muñeca"
+                ],
+                [
+                    "",
+                    "Movimiento de cuarzo",
+                    "Bajo mantenimiento y precisión cotidiana"
+                ],
+                [
+                    "",
+                    "Correa con tachuelas",
+                    "Piel de becerro con carácter artesanal"
+                ]
+            ],
+            "voz": "Tiene una caja de cuarenta y cinco milímetros para gran presencia en la muñeca. Su movimiento de cuarzo ofrece bajo mantenimiento. Y su correa de piel de becerro con tachuelas le da un estilo distintivo.",
+            "sub": "Tiene una caja de 45 mm para gran presencia en la muñeca. Su movimiento de cuarzo ofrece bajo mantenimiento. Y su correa de piel de becerro con tachuelas le da un estilo distintivo."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Casual",
+                "Smart-casual",
+                "Diario"
+            ],
+            "voz": "Combina acero y cuero con un diseño funcional perfecto para usar todos los días. Consíguelo en UltraOfertas punto mx.",
+            "sub": "Combina acero y cuero con un diseño funcional perfecto para usar todos los días. Consíguelo en UltraOfertas.mx."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba tres mil setecientos diecinueve pesos. Hoy está en mil cuatrocientos nueve pesos. Te ahorras dos mil trescientos diez.",
+            "sub": "Antes $3,719. Hoy $1,409. Te ahorras $2,310."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
