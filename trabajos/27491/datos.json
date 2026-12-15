@@ -1,0 +1,78 @@
+{
+    "id": 27491,
+    "marca": "Diesel",
+    "modelo": "DZ2238 Stinger Plomizo",
+    "antes": 4399,
+    "precio": 1729,
+    "color": "#ff3d7f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41rXOvqjIlL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41fQNneSqoL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31dKVOJUinL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas un reloj con presencia?",
+            "voz": "¿Buscas un accesorio con mucha presencia para tu estilo diario?",
+            "sub": "¿Buscas un accesorio con mucha presencia para tu estilo diario?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "DZ2238 Stinger Plomizo",
+            "detalle": "reloj de acero para hombre",
+            "voz": "Conoce el reloj Diesel Stinger plomizo, ideal para hombres que quieren destacar.",
+            "sub": "Conoce el reloj Diesel DZ2238 Stinger plomizo, ideal para hombres que quieren destacar."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Caja de 44 mm",
+                    "acero inoxidable en tono plomizo"
+                ],
+                [
+                    "",
+                    "Esfera azul",
+                    "efecto rayos de sol muy llamativo"
+                ],
+                [
+                    "",
+                    "Resistente al agua",
+                    "hasta 50 metros y 5 ATM"
+                ]
+            ],
+            "voz": "Tiene caja de cuarenta y cuatro milímetros en tono plomizo. Su esfera azul tiene efecto rayos de sol. Y soporta hasta cincuenta metros de agua.",
+            "sub": "Tiene caja de 44 mm en tono plomizo. Su esfera azul tiene efecto rayos de sol. Y soporta hasta 50 metros de agua."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Estilo diario",
+                "Natación ligera",
+                "Acero inoxidable"
+            ],
+            "voz": "Cómpralo en UltraOfertas.mx para elevar tu estilo cotidiano con un diseño moderno, resistente y muy sólido.",
+            "sub": "Cómpralo en UltraOfertas.mx para elevar tu estilo cotidiano con un diseño moderno, resistente y muy sólido."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba cuatro mil trescientos noventa y nueve pesos. Hoy está en mil setecientos veintinueve pesos. Te ahorras dos mil seiscientos setenta.",
+            "sub": "Antes $4,399. Hoy $1,729. Te ahorras $2,670."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
