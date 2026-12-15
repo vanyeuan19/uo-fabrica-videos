@@ -1,0 +1,31 @@
+{
+    "estilo": "D",
+    "col": "#3f7d12",
+    "w": [
+        "INTER",
+        "CAM",
+        "BIOS"
+    ],
+    "wf": "INTERCAMBIOS",
+    "sec": "Por menos de…",
+    "g": "Detalles para intercambio por menos de $200",
+    "tit": [
+        {
+            "e": "Luces y decoración",
+            "t": "Detalles para iluminar espacios festivos"
+        },
+        {
+            "e": "Coleccionables Pokémon",
+            "t": "Artículos sorpresa para fans dedicados"
+        },
+        {
+            "e": "Cuidado personal",
+            "t": "Opciones útiles que todos agradecen"
+        }
+    ],
+    "imgs": [
+        "p1.jpg",
+        "p2.jpg",
+        "p3.jpg"
+    ]
+}
