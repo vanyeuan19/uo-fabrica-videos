@@ -1,0 +1,78 @@
+{
+    "id": 27826,
+    "marca": "Polaroid",
+    "modelo": "Hi-Print 2 Gen",
+    "antes": 2177.8,
+    "precio": 1162.46,
+    "color": "#22e584",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/31qi6FwpRoL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31uCrt0GPNL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51A9AMy9iWL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Quieres imprimir tus fotos ya?",
+            "voz": "¿Quieres imprimir tus fotos directo desde el celular?",
+            "sub": "¿Quieres imprimir tus fotos directo desde el celular?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Hi-Print 2 Gen",
+            "detalle": "Impresora de fotos Bluetooth 2x3",
+            "voz": "Conoce la Polaroid Hi-Print de segunda generación, una impresora fotográfica portátil perfecta para personalizar tus recuerdos favoritos donde sea.",
+            "sub": "Conoce la Polaroid Hi-Print de segunda generación, una impresora fotográfica portátil perfecta para personalizar tus recuerdos favoritos donde sea."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Tecnología DYE-SUB",
+                    "Fotos vibrantes en menos de cincuenta segundos"
+                ],
+                [
+                    "",
+                    "Conexión Bluetooth",
+                    "Enlace inalámbrico fácil con iOS y Android"
+                ],
+                [
+                    "",
+                    "Diseño portátil",
+                    "Batería recargable para llevar a todos lados"
+                ]
+            ],
+            "voz": "Usa tecnología DYE-SUB para fotos en menos de cincuenta segundos. Conexión Bluetooth inalámbrica para iOS y Android. Diseño portátil con batería recargable.",
+            "sub": "Usa tecnología DYE-SUB para fotos en menos de 50 s. Conexión Bluetooth inalámbrica para iOS y Android. Diseño portátil con batería recargable."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Celular",
+                "Mochila",
+                "Viajes"
+            ],
+            "voz": "Cómprala en UltraOfertas punto eme equ equis y lleva tus recuerdos a todos lados de forma práctica y rápida.",
+            "sub": "Cómprala en UltraOfertas.mx y lleva tus recuerdos a todos lados de forma práctica y rápida."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba dos mil ciento setenta y ocho pesos. Hoy está en mil ciento sesenta y dos pesos. Te ahorras mil quince.",
+            "sub": "Antes $2,178. Hoy $1,162. Te ahorras $1,015."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
