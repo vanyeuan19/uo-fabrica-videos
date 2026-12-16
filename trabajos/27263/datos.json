@@ -1,0 +1,78 @@
+{
+    "id": 27263,
+    "marca": "Craftsman",
+    "modelo": "Aspiradora V20 45 CFM",
+    "antes": 1854.84,
+    "precio": 788.43,
+    "color": "#ff3d7f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/31tyheZQRVL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51k4jpG-SSL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51OFQWIxPZL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Cansado de los cables al limpiar?",
+            "voz": "Buscas una aspiradora portátil y sin cables para limpiar rápido.",
+            "sub": "Buscas una aspiradora portátil y sin cables para limpiar rápido."
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Aspiradora V20 45 CFM",
+            "detalle": "Inalámbrica y de mano",
+            "voz": "Conoce la aspiradora de mano inalámbrica Craftsman V20, ideal para limpiar tu hogar y tu auto sin complicaciones.",
+            "sub": "Conoce la aspiradora de mano inalámbrica Craftsman V20, ideal para limpiar tu hogar y tu auto sin complicaciones."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "45 CFM",
+                    "Recoge residuos grandes y pequeños"
+                ],
+                [
+                    "",
+                    "Filtración 2 etapas",
+                    "Mantiene la potencia de succión"
+                ],
+                [
+                    "",
+                    "Cuenco grande",
+                    "Requiere menos vaciado de polvo"
+                ]
+            ],
+            "voz": "Tiene cuarenta y cinco CFM para recoger residuos, filtración de dos etapas para mantener la succión y un cuenco grande para vaciar menos.",
+            "sub": "Tiene 45 CFM para recoger residuos, filtración de 2 etapas para mantener la succión y un cuenco grande para vaciar menos."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Hogar",
+                "Auto",
+                "Escaleras"
+            ],
+            "voz": "Cómprala hoy en UltraOfertas para limpiezas rápidas en espacios pequeños. Nota que la batería y el cargador se venden por separado.",
+            "sub": "Cómprala hoy en UltraOfertas para limpiezas rápidas en espacios pequeños. Nota que la batería y el cargador se venden por separado."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba mil ochocientos cincuenta y cinco pesos. Hoy está en setecientos ochenta y ocho pesos. Te ahorras mil sesenta y seis.",
+            "sub": "Antes $1,855. Hoy $788. Te ahorras $1,066."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "tts": "edge",
+    "voz_edge": "es-MX-JorgeNeural"
+}
