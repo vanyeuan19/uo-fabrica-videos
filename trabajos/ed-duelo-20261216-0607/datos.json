@@ -1,0 +1,56 @@
+{
+    "plantilla": "duelo",
+    "color": "#3fb6ff",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precios al momento de publicar; pueden cambiar.",
+    "tts": "gemini",
+    "voz_edge": "es-MX-JorgeNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "titulo": "DUELO",
+            "detalle": "¿Cuál es mejor oferta?",
+            "voz": "Duelo de ofertas. ¿Cuál te llevas?",
+            "sub": "Duelo de ofertas. ¿Cuál te llevas?"
+        },
+        {
+            "tipo": "item",
+            "lado": 1,
+            "img": "img_0.jpg",
+            "nombre": "Fossil CH2565 Reloj Cronógrafo Acero Inoxida…",
+            "antes": 3718.99,
+            "precio": 1409,
+            "pct": 62,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-TTSW",
+            "voz": "Opción 1: Fossil Reloj Cronógrafo Acero, a 1,409 pesos, con 62 por ciento de descuento.",
+            "sub": "Opción 1: Fossil CH2565 Reloj Cronógrafo Acero Inoxida…, a $1,409 (-62%)"
+        },
+        {
+            "tipo": "item",
+            "lado": 2,
+            "img": "img_1.jpg",
+            "nombre": "Reloj Armani Exchange AX7101 Smart Caballero",
+            "antes": 4969,
+            "precio": 2191,
+            "pct": 56,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-V9T3",
+            "voz": "Opción 2: Reloj Armani Exchange Smart Caballero, a 2,191 pesos, con 56 por ciento de descuento.",
+            "sub": "Opción 2: Reloj Armani Exchange AX7101 Smart Caballero, a $2,191 (-56%)"
+        },
+        {
+            "tipo": "voto",
+            "titulo": "¿1 o 2?",
+            "voz": "Vota en comentarios: uno o dos.",
+            "sub": "Vota en comentarios: 1 o 2"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "Comenta 1 o 2",
+            "voz": "Los enlaces están en ultraofertas punto eme equis.",
+            "sub": "Los enlaces están en ultraofertas.mx"
+        }
+    ],
+    "voz": "Fenrir",
+    "audio_unico": "voz_completa.wav"
+}
