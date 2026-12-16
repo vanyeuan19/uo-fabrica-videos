@@ -1,0 +1,78 @@
+{
+    "id": 27376,
+    "marca": "Garmin",
+    "modelo": "Forerunner 165 Music",
+    "antes": 6299,
+    "precio": 4200,
+    "color": "#3fb6ff",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41WUDyGSmCL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31z1K7l6PnL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41XHYvCAKOL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas correr sin llevar el celular?",
+            "voz": "¿Quieres correr sin cargar el celular y alcanzar tus metas?",
+            "sub": "¿Quieres correr sin cargar el celular y alcanzar tus metas?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Forerunner 165 Music",
+            "detalle": "Reloj Deportivo Mist Grey",
+            "voz": "Conoce el Garmin Forerunner 165 Music, un reloj deportivo diseñado para corredores que buscan planes de entrenamiento y música integrada.",
+            "sub": "Conoce el Garmin Forerunner 165 Music, un reloj deportivo diseñado para corredores que buscan planes de entrenamiento y música integrada."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Garmin Coach",
+                    "Planes de entrenamiento adaptables."
+                ],
+                [
+                    "",
+                    "Informe matutino",
+                    "Revisa tu salud y sueño al despertar."
+                ],
+                [
+                    "",
+                    "Batería potente",
+                    "Hasta 11 días en modo smartwatch."
+                ]
+            ],
+            "voz": "Tiene Garmin Coach con planes adaptables. Al despertar consulta tu informe matutino de salud. Y disfruta hasta once días de batería en modo smartwatch.",
+            "sub": "Tiene Garmin Coach con planes adaptables. Al despertar consulta tu informe matutino de salud. Y disfruta hasta 11 días de batería en modo smartwatch."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Correr",
+                "Entrenar",
+                "Música"
+            ],
+            "voz": "Cómpralo hoy en UltraOfertas punto MX para mejorar tu rendimiento con música y monitoreo diario.",
+            "sub": "Cómpralo hoy en UltraOfertas.mx para mejorar tu rendimiento con música y monitoreo diario."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba seis mil doscientos noventa y nueve pesos. Hoy está en cuatro mil doscientos pesos. Te ahorras dos mil noventa y nueve.",
+            "sub": "Antes $6,299. Hoy $4,200. Te ahorras $2,099."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
