@@ -1,0 +1,54 @@
+{
+    "plantilla": "duelo",
+    "color": "#3fb6ff",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precios al momento de publicar; pueden cambiar.",
+    "tts": "edge",
+    "voz_edge": "es-MX-JorgeNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "titulo": "DUELO",
+            "detalle": "¿Cuál es mejor oferta?",
+            "voz": "Duelo de ofertas. ¿Cuál te llevas?",
+            "sub": "Duelo de ofertas. ¿Cuál te llevas?"
+        },
+        {
+            "tipo": "item",
+            "lado": 1,
+            "img": "img_0.jpg",
+            "nombre": "Khadlaj Maison L'or Noir Eau de",
+            "antes": 1500,
+            "precio": 439.9,
+            "pct": 71,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-VAKJ",
+            "voz": "Opción 1: Khadlaj Maison L'or Noir Eau de, a 440 pesos, con 71 por ciento de descuento.",
+            "sub": "Opción 1: Khadlaj Maison L'or Noir Eau de, a $440 (-71%)"
+        },
+        {
+            "tipo": "item",
+            "lado": 2,
+            "img": "img_1.jpg",
+            "nombre": "Afnan 9PM Eau de Parfum para",
+            "antes": 789,
+            "precio": 431,
+            "pct": 45,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-V9Z6",
+            "voz": "Opción 2: Afnan 9PM Eau de Parfum para, a 431 pesos, con 45 por ciento de descuento.",
+            "sub": "Opción 2: Afnan 9PM Eau de Parfum para, a $431 (-45%)"
+        },
+        {
+            "tipo": "voto",
+            "titulo": "¿1 o 2?",
+            "voz": "Vota en comentarios: uno o dos.",
+            "sub": "Vota en comentarios: 1 o 2"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "Comenta 1 o 2",
+            "voz": "Los enlaces están en ultraofertas punto eme equis.",
+            "sub": "Los enlaces están en ultraofertas.mx"
+        }
+    ]
+}
