@@ -1,0 +1,78 @@
+{
+    "id": 27768,
+    "marca": "Steve Madden",
+    "modelo": "Bolsa Tote Negra",
+    "antes": 2999,
+    "precio": 1211.68,
+    "color": "#3fb6ff",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/31zyfrs9ikL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31Kh1Vv8zYL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31S-Vhe7WIL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas la bolsa tote perfecta?",
+            "voz": "¿Necesitas una bolsa tote elegante y con espacio real?",
+            "sub": "¿Necesitas una bolsa tote elegante y con espacio real?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Bolsa Tote Negra",
+            "detalle": "Gran capacidad de 50 por 33 cm",
+            "voz": "Es una bolsa tote grande de Steve Madden en color negro, ideal para profesionales y estudiantes.",
+            "sub": "Es una bolsa tote grande de Steve Madden en color negro, ideal para profesionales y estudiantes."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Gran capacidad",
+                    "Espacio amplio para laptop y documentos"
+                ],
+                [
+                    "",
+                    "Construcción resistente",
+                    "Materiales que mantienen su forma"
+                ],
+                [
+                    "",
+                    "Diseño versátil",
+                    "Ideal para oficina y universidad"
+                ]
+            ],
+            "voz": "Tiene gran capacidad para laptop y documentos. Su construcción resistente mantiene su forma. Es un diseño versátil ideal para oficina y universidad.",
+            "sub": "Tiene gran capacidad para laptop y documentos. Su construcción resistente mantiene su forma. Es un diseño versátil ideal para oficina y universidad."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Trabajo",
+                "Universidad",
+                "Viajes"
+            ],
+            "voz": "Te conviene comprarla porque combina estilo y gran capacidad para tu día a día con la calidad de Steve Madden.",
+            "sub": "Te conviene comprarla porque combina estilo y gran capacidad para tu día a día con la calidad de Steve Madden."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba dos mil novecientos noventa y nueve pesos. Hoy está en mil doscientos doce pesos. Te ahorras mil setecientos ochenta y siete.",
+            "sub": "Antes $2,999. Hoy $1,212. Te ahorras $1,787."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
