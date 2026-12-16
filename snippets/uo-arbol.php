@@ -725,6 +725,7 @@ h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.12;margin:0 0 10px}
 .sobre.abierto:before{transform:rotateX(180deg);opacity:0}.sobre.abierto:after{opacity:0}
 .sobre.abierto .sobre-tap{display:none}.sobre.abierto .sobre-nombre{display:block;animation:sube .5s both}
 @keyframes flota{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-6px) rotate(1deg)}}
+.nota-op{max-width:560px;margin:16px auto 0;font-size:14.5px;opacity:.9;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:10px 14px}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--tinta);color:#fff;border-radius:12px;padding:12px 18px;font-weight:700;z-index:60;display:none;max-width:90vw;text-align:center}
 .oculto{display:none!important}
 .dueno-bar{background:var(--oro2);color:#3a2a00;padding:10px 16px;font-weight:800;font-size:14.5px;text-align:center}
@@ -739,7 +740,7 @@ h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.12;margin:0 0 10px}
 <div class="modal" id="m-regalo" role="dialog" aria-modal="true" aria-labelledby="m-regalo-t">
  <div class="caja-m">
   <h3 id="m-regalo-t">🎁 Deja un regalo con mensaje</h3>
-  <p style="color:var(--gris);margin:0 0 14px">Tu mensaje queda envuelto bajo el árbol y se abre el <b class="j-abre"></b>. Nadie lo puede leer antes.</p>
+  <p style="color:var(--gris);margin:0 0 14px">Tu mensaje queda envuelto bajo el árbol y se abre el <b class="j-abre"></b>. Es secreto: solo el dueño del árbol lo podrá leer, y nadie antes de esa fecha.</p>
   <span style="font-weight:800;font-size:14.5px">Elige el color de tu regalo</span>
   <div class="colores" id="colores"></div>
   <label class="campo"><span>Tu nombre</span><input id="r-de" maxlength="40" placeholder="Ej. Tu tía Lupe" autocomplete="name"></label>
@@ -879,7 +880,7 @@ function tarjetaHTML(r){
       '<p style="margin:0 0 10px">¿Quieres que también puedan regalarte una tarjeta digital de Amazon? Pon el correo donde te gustaría recibirla.</p><div class="fila"><input id="o-correo" type="email" inputmode="email" placeholder="tu@correo.com" autocomplete="email"><button class="btn btn-pino btn-sm" id="o-correo-g">Guardar</button></div><label style="display:flex;gap:8px;align-items:flex-start;margin-top:8px;font-size:14px"><input type="checkbox" id="o-acepto" style="margin-top:3px"> Acepto que quien abra mi árbol y elija regalarme una tarjeta vea este correo para mandármela.</label>')+'<div class="err" id="o-err"></div></div>';
   }
   if(!r.tarjeta)return '';
-  return '<section class="secc" style="padding-top:0" id="tarjetas"><div class="wrap"><h2>🎟️ Regálale una tarjeta de regalo</h2><p class="intro">¿No sabes qué elegir? Una tarjeta digital de Amazon le llega a '+esc(r.nombre)+' a su correo y la usa en lo que quiera.</p>'+
+  return '<section class="secc" style="padding-top:0" id="tarjetas"><div class="wrap"><h2>🎟️ Regálale una tarjeta de regalo</h2><p class="intro">Opcional. Si quieres darle algo y no sabes qué, una tarjeta digital de Amazon le llega a '+esc(r.nombre)+' a su correo y la usa en lo que quiera.</p>'+
    '<div class="montos">'+montosTarjeta(r.tope).map(function(m){return '<button class="monto" data-monto="'+m+'"><small>Tarjeta Amazon</small><b>'+dinero(m)+'</b></button>'}).join('')+'</div></div></section>';
 }
 function modalTarjeta(monto){
@@ -975,7 +976,7 @@ function canalesHTML(){return '<div class="canales"><h3 style="font-family:Fraun
 function pantallaCrear(){
   document.title='Crea tu árbol de regalos y deseos | UltraOfertas';
   app.innerHTML='<section class="hero"><div class="nieve" id="nv"></div><div class="wrap grid2">'+
-  '<div><h1>Tu árbol de regalos <em>y deseos</em></h1><p class="lead">Crea tu árbol gratis, pon lo que te gustaría recibir y compártelo. Tus amigos te dejan regalos con mensaje que se abren en Navidad, en Día de Reyes o en la fecha que tú elijas… y saben exactamente qué regalarte.</p>'+
+  '<div><h1>Tu árbol de regalos <em>y deseos</em></h1><p class="lead">Crea tu árbol gratis y compártelo: tus amigos y familia te dejan mensajes secretos envueltos como regalo, que solo tú lees cuando se abre en Navidad, en Día de Reyes o en la fecha que elijas. Y si alguien quiere regalarte algo, verá tu lista de deseos.</p>'+
   '<div class="escena" id="esc">'+escenaSVG([{icono:'rojo'},{icono:'dorado'},{icono:'azul'},{icono:'verde'},{icono:'rosa'},{icono:'morado'},{icono:'rojo'},{icono:'dorado'}])+'</div></div>'+
   '<div class="tarjeta" id="crear"><h2 style="font-size:26px">Crea tu árbol</h2>'+
   '<label class="campo"><span>¿De quién es el árbol?</span><input id="c-nombre" maxlength="40" placeholder="Ej. Ana, La familia Pérez, Mateo"></label>'+
@@ -990,7 +991,7 @@ function pantallaCrear(){
   '<section class="secc"><div class="wrap"><h2>Así funciona</h2><p class="intro">Tres pasos y listo. Funciona en cualquier celular, sin instalar nada.</p><div class="pasos">'+
   '<div class="paso"><b class="n">1</b><h3>Crea tu árbol</h3><p>Ponle tu nombre y elige cuándo se abren los regalos: Navidad, Reyes o la fecha que quieras.</p></div>'+
   '<div class="paso"><b class="n">2</b><h3>Arma tu lista de deseos</h3><p>Pega el enlace de lo que te gustaría de Amazon, Mercado Libre u otra tienda. Nosotros sacamos la foto y el precio.</p></div>'+
-  '<div class="paso"><b class="n">3</b><h3>Compártelo</h3><p>Mándalo por WhatsApp o redes. Te dejan mensajes que se abren en la fecha, o te regalan algo de tu lista. Pueden apartarlo para que no te repitan regalos, y tú no ves qué apartaron: sigue siendo sorpresa.</p></div>'+
+  '<div class="paso"><b class="n">3</b><h3>Compártelo</h3><p>Mándalo por WhatsApp o redes. Te dejan mensajes secretos que solo tú lees cuando se abre el árbol. Si además quieren regalarte algo (siempre opcional), ven tu lista o te mandan una tarjeta.</p></div>'+
   '</div></div></section><section class="secc" style="padding-top:0"><div class="wrap"><div class="panel centro" style="background:#eef6ff;border-color:#cfe0f5"><h3>👥 ¿Organizas un intercambio o amigo secreto?</h3><p style="margin:0 0 12px">Escribe los nombres y nosotros sorteamos. Cada quien recibe su enlace por WhatsApp con su amigo secreto y su lista de deseos.</p><a class="btn btn-pino" href="'+C.base+'intercambio/">Organizar intercambio gratis</a></div></div></section><section class="secc" style="padding-top:0"><div class="wrap">'+canalesHTML()+'</div></section>';
   nieveCanvas($('#nv'));escenaJS($('#esc'),{alTocar:function(g){burbuja(g,'🎁 ¡Crea tu árbol y que te llenen de regalos!')}});
   $('#c-correo').addEventListener('input',function(){$('#c-acepto-w').classList.toggle('oculto',!this.value.trim())});
@@ -1017,11 +1018,11 @@ function pinta(){
   '<div class="escena'+(r.abierto?' abierto':'')+'" id="esc">'+escenaSVG(r.regalos,{nuevo:window.UOARBOL_NUEVO})+'</div>'+
   '<p style="margin:12px 0 0;font-size:17px"><b>'+r.regalos.length+'</b> '+(r.regalos.length===1?'regalo':'regalos')+' bajo el árbol · '+(r.abierto?'¡ya se abrieron!':'se abren el <b>'+esc(r.abre_txt)+'</b>')+'</p>'+
   (r.abierto?'':'<div class="cuenta" id="cuenta"></div>')+
-  '<div class="acciones">'+(r.dueno?'<button class="btn btn-oro" data-compartir>📤 Compartir mi árbol</button><a class="btn btn-claro" href="#deseos" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.4)">✨ Mi lista de deseos</a>':'<button class="btn btn-rojo" data-regalar>🎁 Dejar un regalo con mensaje</button>'+(r.deseos.length?'<a class="btn btn-oro" href="#deseos">✨ Ver su lista de deseos</a>':'')+(r.tarjeta?'<a class="btn btn-claro" href="#tarjetas">🎟️ Regalar tarjeta</a>':''))+'</div></div></section>';
+  '<div class="acciones">'+(r.dueno?'<button class="btn btn-oro" data-compartir>📤 Compartir mi árbol</button><a class="btn btn-claro" href="#deseos" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.4)">✨ Mi lista de deseos</a>':'<button class="btn btn-rojo" data-regalar>🎁 Dejar un regalo con mensaje</button>'+(r.deseos.length?'<a class="btn btn-oro" href="#deseos">✨ Ver su lista de deseos</a>':'')+(r.tarjeta?'<a class="btn btn-claro" href="#tarjetas">🎟️ Regalar tarjeta</a>':''))+'</div>'+(r.dueno?'<p class="nota-op">💌 Lo más bonito de tu árbol son los mensajes secretos: solo tú los lees cuando se abra. Que te regalen algo de tu lista o una tarjeta siempre es opcional.</p>':'<p class="nota-op">💌 Lo principal es tu mensaje secreto: solo '+esc(r.nombre)+' lo podrá leer cuando se abra. Regalar algo de su lista o una tarjeta es totalmente opcional.</p>')+'</div></section>';
   if(r.dueno){
     h+='<section class="secc" style="padding-bottom:0"><div class="wrap"><div class="panel'+(nuevo?'':' oculto')+'" id="p-nuevo"><h3>🎉 ¡Tu árbol está listo!</h3><p style="margin:0 0 10px">Este es tu <b>enlace secreto de dueño</b>: con él puedes editar tu lista desde cualquier celular. Guárdalo y no lo compartas.</p><div class="fila"><input readonly id="lk-dueno" value="'+esc(link+'#k='+clave)+'"><button class="btn btn-pino btn-sm" data-copiar="#lk-dueno">Copiar</button></div><p style="margin:12px 0 6px">Y este es el enlace para <b>compartir</b> con tu familia y amigos:</p><div class="fila"><input readonly id="lk-pub" value="'+esc(link)+'"><button class="btn btn-pino btn-sm" data-copiar="#lk-pub">Copiar</button></div><div class="acciones" style="justify-content:flex-start"><a class="btn btn-wa btn-sm" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent('🎄 Déjame un regalo en mi árbol y mira mi lista de deseos: '+link)+'">Compartir por WhatsApp</a></div></div></div></section>';
   }
-  h+='<section class="secc" id="deseos"><div class="wrap"><h2>✨ '+(r.dueno?'Tu lista de deseos':'La lista de deseos de '+esc(r.nombre))+'</h2><p class="intro">'+(r.dueno?'Pega el enlace de lo que te gustaría recibir. Tus invitados lo ven con foto y precio, y pueden apartarlo para no repetirse (tú no ves qué apartaron).':'Regálale algo que de verdad quiere. Si lo vas a comprar, apártalo para que nadie más lo repita: '+esc(r.nombre)+' no se entera.')+'</p>';
+  h+='<section class="secc" id="deseos"><div class="wrap"><h2>✨ '+(r.dueno?'Tu lista de deseos':'La lista de deseos de '+esc(r.nombre))+'</h2><p class="intro">'+(r.dueno?'Busca o pega lo que te gustaría recibir. Tus invitados lo ven con foto y precio, y si quieren regalarte algo pueden apartarlo para no repetirse (tú no ves qué apartaron). Es opcional para ellos: lo principal son sus mensajes.':'Opcional: si quieres además darle algo, aquí está lo que de verdad quiere. Si lo vas a comprar, apártalo para que nadie más lo repita: '+esc(r.nombre)+' no se entera.')+'</p>';
   if(r.dueno){var lleno=r.deseos.length>=r.max;h+='<div class="panel" id="p-deseo"><h3>Agregar un deseo <small class="cont-d">'+r.deseos.length+' de '+r.max+'</small></h3>'+(lleno?'<p style="margin:0">Tu lista está completa. Quita un deseo para agregar otro.</p>':'<form class="fila" id="d-form" autocomplete="off"><input id="d-url" type="search" enterkeyhint="search" placeholder="¿Qué te gustaría? Ej. bocina, audífonos, lego"><button class="btn btn-pino btn-sm" id="d-buscar" type="submit">Buscar</button></form><small style="display:block;color:var(--gris);font-size:13px;margin-top:6px">Busca por palabra en nuestras ofertas y en Amazon, o pega el enlace de cualquier tienda.</small><div id="d-res"></div><div id="d-prev"></div>')+'<div class="err" id="d-err"></div></div>'}
   if(r.dueno){h+=tarjetaHTML(r)}
   if(r.deseos.length){h+='<div class="deseos">';r.deseos.forEach(function(d){
