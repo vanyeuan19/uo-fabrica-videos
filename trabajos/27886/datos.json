@@ -1,0 +1,78 @@
+{
+    "id": 27886,
+    "marca": "Lenovo",
+    "modelo": "IdeaPad Slim 3",
+    "antes": 31499,
+    "precio": 19980.77,
+    "color": "#22e584",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41-5PvgcrWL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/410qYwiTqQL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31TmezUY9GL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas velocidad y gran espacio?",
+            "voz": "¿Quieres una laptop potente con veinticuatro gigas de memoria y un tera de espacio?",
+            "sub": "¿Quieres una laptop potente con 24GB de memoria y 1TB de espacio?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "IdeaPad Slim 3",
+            "detalle": "Intel Core Ultra 7 y 24GB RAM",
+            "voz": "Conoce la Lenovo IdeaPad Slim 3 con procesador Intel Core Ultra 7, ideal para estudiantes y profesionales exigentes.",
+            "sub": "Conoce la Lenovo IdeaPad Slim 3 con procesador Intel Core Ultra 7, ideal para estudiantes y profesionales exigentes."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "P",
+                    "a"
+                ],
+                [
+                    "",
+                    "2",
+                    "4"
+                ],
+                [
+                    "",
+                    "I",
+                    "n"
+                ]
+            ],
+            "voz": "Tiene pantalla de quince punto tres pulgadas, veinticuatro gigas de RAM con un tera de almacenamiento y procesador Intel Core Ultra siete.",
+            "sub": "Tiene pantalla de 15.3\", 24GB de RAM con 1TB de almacenamiento y procesador Intel Core Ultra 7."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Estudio",
+                "Trabajo",
+                "Oficina"
+            ],
+            "voz": "Cómprala ahora en UltraOfertas para mejorar tu productividad diaria con inteligencia artificial integrada.",
+            "sub": "Cómprala ahora en UltraOfertas para mejorar tu productividad diaria con inteligencia artificial integrada."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba treinta y un mil cuatrocientos noventa y nueve pesos. Hoy está en diecinueve mil novecientos ochenta y uno pesos. Te ahorras once mil quinientos dieciocho.",
+            "sub": "Antes $31,499. Hoy $19,981. Te ahorras $11,518."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
