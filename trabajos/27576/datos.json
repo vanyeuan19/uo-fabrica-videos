@@ -1,0 +1,78 @@
+{
+    "id": 27576,
+    "marca": "JBL",
+    "modelo": "JBL Charge 6 Roja",
+    "antes": 4299,
+    "precio": 2199,
+    "color": "#3fb6ff",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41rQmRB4pgL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31lzmOBMVmL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41zpGkOAoxL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas potencia brutal y música sin parar?",
+            "voz": "¿Quieres una bocina portátil que aguante todo el día con sonido increíble?",
+            "sub": "¿Quieres una bocina portátil que aguante todo el día con sonido increíble?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "JBL Charge 6 Roja",
+            "detalle": "Bocina portátil con 24 horas de batería",
+            "voz": "Conoce la bocina portátil JBL Charge 6 Bluetooth en color rojo, ideal para llevar tu música a exteriores con la máxima potencia.",
+            "sub": "Conoce la bocina portátil JBL Charge 6 Bluetooth en color rojo, ideal para llevar tu música a exteriores con la máxima potencia."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Sonido JBL Pro",
+                    "Con AI Sound Boost y graves potentes"
+                ],
+                [
+                    "",
+                    "Batería extrema",
+                    "Hasta 24 horas de música continua"
+                ],
+                [
+                    "",
+                    "Conexión total",
+                    "Empareja varios altavoces con Auracast"
+                ]
+            ],
+            "voz": "Disfruta sonido Pro con IA para menos distorsión, hasta veinticuatro horas de batería continua y conexión múltiple con Auracast para tus fiestas.",
+            "sub": "Disfruta sonido Pro con IA para menos distorsión, hasta 24 horas de batería continua y conexión múltiple con Auracast para tus fiestas."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Alberca",
+                "Playa",
+                "Fiesta"
+            ],
+            "voz": "Compra esta bocina en UltraOfertas punto mx si buscas resistencia al agua, gran potencia y batería para llevar la fiesta a cualquier lugar.",
+            "sub": "Compra esta bocina en UltraOfertas.mx si buscas resistencia al agua, gran potencia y batería para llevar la fiesta a cualquier lugar."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba cuatro mil doscientos noventa y nueve pesos. Hoy está en dos mil ciento noventa y nueve pesos. Te ahorras dos mil cien.",
+            "sub": "Antes $4,299. Hoy $2,199. Te ahorras $2,100."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
