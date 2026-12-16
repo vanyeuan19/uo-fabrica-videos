@@ -1,0 +1,78 @@
+{
+    "id": 27563,
+    "marca": "JBL",
+    "modelo": "Flip 7 Bocina Portátil",
+    "antes": 3699,
+    "precio": 1677,
+    "color": "#ff3d7f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41hwn9kT0DL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41zpGkOAoxL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31lzmOBMVmL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas bocina para exteriores?",
+            "voz": "¿Quieres una bocina portátil que te acompañe a todas partes?",
+            "sub": "¿Quieres una bocina portátil que te acompañe a todas partes?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Flip 7 Bocina Portátil",
+            "detalle": "Diseño portátil en color azul",
+            "voz": "Conoce la JBL Flip 7 Azul, ideal para llevar tu música al aire libre y disfrutar reuniones casuales.",
+            "sub": "Conoce la JBL Flip 7 Azul, ideal para llevar tu música al aire libre y disfrutar reuniones casuales."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Portátil",
+                    "Diseño fácil de transportar"
+                ],
+                [
+                    "",
+                    "Conectividad",
+                    "Bluetooth integrado sin cables"
+                ],
+                [
+                    "",
+                    "Protección",
+                    "Resistente al agua y salpicaduras"
+                ]
+            ],
+            "voz": "Tiene diseño portátil fácil de transportar. Cuenta con conectividad Bluetooth integrada. Es resistente al agua para mayor tranquilidad.",
+            "sub": "Tiene diseño portátil fácil de transportar. Cuenta con conectividad Bluetooth integrada. Es resistente al agua para mayor tranquilidad."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Exteriores",
+                "Reuniones",
+                "Viajes"
+            ],
+            "voz": "Te conviene comprarla porque es una bocina portátil práctica y versátil para tu día a día.",
+            "sub": "Te conviene comprarla porque es una bocina portátil práctica y versátil para tu día a día."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba tres mil seiscientos noventa y nueve pesos. Hoy está en mil seiscientos setenta y siete pesos. Te ahorras dos mil veintidós.",
+            "sub": "Antes $3,699. Hoy $1,677. Te ahorras $2,022."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "tts": "edge",
+    "voz_edge": "es-MX-JorgeNeural"
+}
