@@ -1,0 +1,30 @@
+{
+    "estilo": "H",
+    "col": "#3f7d12",
+    "w": [
+        "GA",
+        "DGETS"
+    ],
+    "wf": "GADGETS",
+    "sec": "Por menos de…",
+    "g": "Gadgets por menos de $300",
+    "tit": [
+        {
+            "e": "POWERNBANK",
+            "t": "Bateria portatil economica"
+        },
+        {
+            "e": "AUDIFONOS",
+            "t": "Escucha musica sin gastar"
+        },
+        {
+            "e": "CONECTIVIDAD",
+            "t": "Hub para mas puertos"
+        }
+    ],
+    "imgs": [
+        "p1.jpg",
+        "p2.jpg",
+        "p3.jpg"
+    ]
+}
