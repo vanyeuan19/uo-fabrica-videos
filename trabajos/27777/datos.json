@@ -1,0 +1,78 @@
+{
+    "id": 27777,
+    "marca": "Larisha",
+    "modelo": "Bandolera para Cámara",
+    "antes": 2424.35,
+    "precio": 1001.91,
+    "color": "#ff8a1f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41vTGb+dnML._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51u-ovfRsUL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51zpd0vs+vL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas bolsa para tu cámara?",
+            "voz": "¿Cansada de cargar una mochila voluminosa para tu cámara?",
+            "sub": "¿Cansada de cargar una mochila voluminosa para tu cámara?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Bandolera para Cámara",
+            "detalle": "Logotipo Latte",
+            "voz": "Conoce la bandolera Larisha tipo latte, compacta y práctica para salidas ligeras y uso diario con estilo.",
+            "sub": "Conoce la bandolera Larisha tipo latte, compacta y práctica para salidas ligeras y uso diario con estilo."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Bolsillos organizados",
+                    "1 interior y 1 exterior con cierre"
+                ],
+                [
+                    "",
+                    "Dimensiones",
+                    "21.8 cm por 6.9 cm por 17 cm"
+                ],
+                [
+                    "",
+                    "Detalles estéticos",
+                    "Herrajes dorados brillantes"
+                ]
+            ],
+            "voz": "Tiene un bolsillo interior con cierre. Mide veintiuno punto ocho por seis punto nueve por diecisiete centímetros. Y cuenta con herrajes dorados brillantes.",
+            "sub": "Tiene un bolsillo interior con cierre. Mide 21.8 cm por 6.9 cm por 17 cm. Y cuenta con herrajes dorados brillantes."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Cámara",
+                "Paseos",
+                "Uso diario"
+            ],
+            "voz": "Consíguela hoy en UltraOfertas para llevar tu cámara y tus objetos personales manteniendo siempre las manos libres.",
+            "sub": "Consíguela hoy en UltraOfertas para llevar tu cámara y tus objetos personales manteniendo siempre las manos libres."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba dos mil cuatrocientos veinticuatro pesos. Hoy está en mil dos pesos. Te ahorras mil cuatrocientos veintidós.",
+            "sub": "Antes $2,424. Hoy $1,002. Te ahorras $1,422."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
