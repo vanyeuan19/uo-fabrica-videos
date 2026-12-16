@@ -1,0 +1,78 @@
+{
+    "id": 27987,
+    "marca": "Khadlaj",
+    "modelo": "Maison L’or Noir EDP",
+    "antes": 1500,
+    "precio": 439.9,
+    "color": "#ff3d7f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/4180yp3bGcL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41dl7IBduoL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31rWWr1GOyL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas un perfume sofisticado y único?",
+            "voz": "¿Buscas un perfume sofisticado y único hoy?",
+            "sub": "¿Buscas un perfume sofisticado y único hoy?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Maison L’or Noir EDP",
+            "detalle": "Perfume unisex de 100 ml",
+            "voz": "Conoce este eau de parfum unisex de cien mililitros ideal para quienes disfrutan de aromas orientales y amaderados.",
+            "sub": "Conoce este eau de parfum unisex de 100 ml ideal para quienes disfrutan de aromas orientales y amaderados."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Notas de salida",
+                    "Frambuesa y rosa"
+                ],
+                [
+                    "",
+                    "Notas de corazón",
+                    "Incienso y madera de cade"
+                ],
+                [
+                    "",
+                    "Notas de fondo",
+                    "Vainilla, amberxtreme y oud"
+                ]
+            ],
+            "voz": "Tiene salida de frambuesa y rosa. Pasa a un corazón de incienso y madera de cade. Cierra con vainilla, amberxtreme y oud.",
+            "sub": "Tiene salida de frambuesa y rosa. Pasa a un corazón de incienso y madera de cade. Cierra con vainilla, amberxtreme y oud."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Uso diario",
+                "Regalo ideal",
+                "Aroma oriental"
+            ],
+            "voz": "Es perfecto para usar a cualquier hora del día y destacar con su compleja evolución aromática.",
+            "sub": "Es perfecto para usar a cualquier hora del día y destacar con su compleja evolución aromática."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba mil quinientos pesos. Hoy está en cuatrocientos cuarenta pesos. Te ahorras mil sesenta.",
+            "sub": "Antes $1,500. Hoy $440. Te ahorras $1,060."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
