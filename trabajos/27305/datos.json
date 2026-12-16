@@ -1,0 +1,78 @@
+{
+    "id": 27305,
+    "marca": "Adidas",
+    "modelo": "Chamarra Anthem México",
+    "antes": 2699,
+    "precio": 726.04,
+    "color": "#ff8a1f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41AfhRHZnIL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31M8X-7gKhL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/311CN-1M2DL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas la chamarra de México?",
+            "voz": "¿Quieres llevar los colores de la selección con estilo?",
+            "sub": "¿Quieres llevar los colores de la selección con estilo?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Chamarra Anthem México",
+            "detalle": "Doble faz con escudo oficial",
+            "voz": "Es la chamarra oficial Adidas Anthem de México en color café, ideal para los aficionados al futbol y hombres adultos.",
+            "sub": "Es la chamarra oficial Adidas Anthem de México en color café, ideal para los aficionados al futbol y hombres adultos."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Doble faz",
+                    "Diseño reversible para más versatilidad"
+                ],
+                [
+                    "",
+                    "Poliéster 100%",
+                    "Tejido reciclado resistente al desgarre"
+                ],
+                [
+                    "",
+                    "Escudo oficial",
+                    "Muestra tu apoyo al futbol mexicano"
+                ]
+            ],
+            "voz": "Tiene diseño doble faz versátil, tejido de poliéster ciento por ciento reciclado y resistente al desgarre, y el escudo oficial de la selección.",
+            "sub": "Tiene diseño doble faz versátil, tejido de poliéster 100% reciclado y resistente al desgarre, y el escudo oficial de la selección."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Aficionados",
+                "Clima templado",
+                "Día a día"
+            ],
+            "voz": "Es perfecta para apoyar a la selección y usarla cómodamente en clima templado durante tus actividades diarias.",
+            "sub": "Es perfecta para apoyar a la selección y usarla cómodamente en clima templado durante tus actividades diarias."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba dos mil seiscientos noventa y nueve pesos. Hoy está en setecientos veintiséis pesos. Te ahorras mil novecientos setenta y tres.",
+            "sub": "Antes $2,699. Hoy $726. Te ahorras $1,973."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
