@@ -1,0 +1,78 @@
+{
+    "id": 27381,
+    "marca": "Dolce & Gabbana",
+    "modelo": "K Eau de Parfum 100 ml",
+    "antes": 1950.02,
+    "precio": 1118.94,
+    "color": "#ff8a1f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/414WWJUaWqL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31d3R1lzNtL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31970FYDhRL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas un perfume formal y duradero?",
+            "voz": "¿Quieres una fragancia masculina de lujo que dure horas en tu piel?",
+            "sub": "¿Quieres una fragancia masculina de lujo que dure horas en tu piel?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "K Eau de Parfum 100 ml",
+            "detalle": "Fragancia de lujo para hombre",
+            "voz": "Conoce Dolce y Gabbana K Eau de Parfum de tres punto tres onzas, ideal para hombres modernos que buscan una fragancia versátil.",
+            "sub": "Conoce Dolce & Gabbana K Eau de Parfum de 3.3 oz, ideal para hombres modernos que buscan una fragancia versátil."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Fabricado en Francia",
+                    "Estándares europeos de calidad"
+                ],
+                [
+                    "",
+                    "Presentación 100 ml",
+                    "Tamaño versátil para uso diario"
+                ],
+                [
+                    "",
+                    "Eau de parfum",
+                    "Mayor concentración de aroma"
+                ]
+            ],
+            "voz": "Es fabricado en Francia con altos estándares. Su presentación de cien mililitros es perfecta. Y al ser eau de parfum ofrece gran duración.",
+            "sub": "Es fabricado en Francia con altos estándares. Su presentación de 100 ml es perfecta. Y al ser eau de parfum ofrece gran duración."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Uso diario",
+                "Viajes",
+                "Oficina"
+            ],
+            "voz": "Es una marca reconocida con aplicación en spray muy práctica. Cómpralo hoy en Ultra Ofertas.",
+            "sub": "Es una marca reconocida con aplicación en spray muy práctica. Cómpralo hoy en Ultra Ofertas."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba mil novecientos cincuenta pesos. Hoy está en mil ciento diecinueve pesos. Te ahorras ochocientos treinta y uno.",
+            "sub": "Antes $1,950. Hoy $1,119. Te ahorras $831."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "tts": "edge",
+    "voz_edge": "es-MX-JorgeNeural"
+}
