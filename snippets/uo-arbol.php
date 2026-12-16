@@ -17,6 +17,7 @@ if (!defined('ABSPATH')) { return; }
 if (!function_exists('uoarbol_tz')) {
 
 define('UOARBOL_V', '3');
+define('UOARBOL_MAX_DESEOS', 15);
 
 function uoarbol_off() { return (bool) get_option('uoarbol_off'); }
 function uoarbol_tz() { return wp_timezone(); }
@@ -179,6 +180,52 @@ function uoarbol_tienda_nombre($t) {
     return isset($m[$t]) ? $m[$t] : ucfirst($t);
 }
 
+/* Buscar por palabras: ofertas del catálogo (últimos 90 días) y productos de Amazon (Creators API) */
+function uoarbol_ref_post($id) {
+    $p = get_post($id);
+    if (!$p || $p->post_type !== 'post' || $p->post_status !== 'publish') { return null; }
+    $num = function ($v) { return (float) preg_replace('~[^0-9.]~', '', str_replace(',', '', (string) $v)); };
+    $pr = $num(get_post_meta($id, 'rehub_offer_product_price', true)); $old = $num(get_post_meta($id, 'rehub_offer_product_price_old', true));
+    $img = get_the_post_thumbnail_url($id, 'medium'); if (!$img) { return null; }
+    $orig = (string) get_post_meta($id, '_uopm_product_url_orig', true);
+    $dest = $orig !== '' ? $orig : (string) get_post_meta($id, 'rehub_offer_product_url', true);
+    $h = preg_replace('~^www\.~', '', strtolower((string) parse_url($dest, PHP_URL_HOST))); $pt = explode('.', $h);
+    $tienda = $h === '' ? '' : (strpos($h, 'amazon') !== false || $h === 'amzn.to' ? 'amazon' : (strpos($h, 'mercadoli') !== false || $h === 'meli.la' ? 'mercadolibre' : (count($pt) >= 2 ? $pt[count($pt) - 2] : $h)));
+    return array('titulo' => html_entity_decode(get_the_title($p), ENT_QUOTES, 'UTF-8'), 'precio' => $pr, 'antes' => $old > $pr ? $old : 0, 'img' => $img, 'tienda' => $tienda,
+        'url' => get_permalink($p), 'url_af' => $orig !== '' ? uoarbol_afiliado($orig) : add_query_arg('utm_source', 'arbol', get_permalink($p)));
+}
+function uoarbol_buscar($q) {
+    $k = 'uoarbol_bq_' . md5(mb_strtolower($q));
+    $c = get_transient($k);
+    if (is_array($c)) { return $c; }
+    $ofertas = array(); $amz = array();
+    $wq = new WP_Query(array('post_type' => 'post', 'post_status' => 'publish', 's' => $q, 'posts_per_page' => 20, 'no_found_rows' => true, 'orderby' => 'date', 'order' => 'DESC',
+        'date_query' => array(array('after' => '90 days ago')), 'fields' => 'ids'));
+    foreach ($wq->posts as $id) {
+        $x = uoarbol_ref_post((int) $id);
+        if (!$x || $x['precio'] <= 0) { continue; }
+        $ref = 'p' . (int) $id; set_transient('uoarbol_ref_' . md5($ref), $x, 3 * HOUR_IN_SECONDS);
+        $ofertas[] = array('ref' => $ref, 'titulo' => wp_trim_words($x['titulo'], 12, '…'), 'precio' => $x['precio'], 'dsc' => $x['antes'] > 0 ? (int) round(100 - $x['precio'] * 100 / $x['antes']) : 0, 'img' => $x['img'], 'tienda' => uoarbol_tienda_nombre($x['tienda']));
+        if (count($ofertas) >= 6) { break; }
+    }
+    if (function_exists('ru_amazon_search_items')) {
+        try { $r = ru_amazon_search_items($q, 10); } catch (\Throwable $e) { $r = false; }
+        if (is_array($r)) {
+            foreach ($r as $it) {
+                if (!preg_match('~/(?:dp|gp/product)/([A-Z0-9]{10})~', (string) $it['url'], $mm)) { continue; }
+                $pr = function_exists('uoan_num') ? uoan_num($it['price']) : (float) preg_replace('~[^0-9.]~', '', str_replace(',', '', (string) $it['price']));
+                $url = 'https://www.amazon.com.mx/dp/' . $mm[1];
+                $x = array('titulo' => wp_strip_all_tags((string) $it['title']), 'precio' => $pr, 'img' => esc_url_raw($it['image']), 'tienda' => 'amazon', 'url' => $url, 'url_af' => uoarbol_afiliado($url));
+                $ref = 'a' . $mm[1]; set_transient('uoarbol_ref_' . md5($ref), $x, 3 * HOUR_IN_SECONDS);
+                $amz[] = array('ref' => $ref, 'titulo' => wp_trim_words($x['titulo'], 12, '…'), 'precio' => $pr, 'dsc' => 0, 'img' => $x['img'], 'tienda' => 'Amazon');
+            }
+        }
+    }
+    $out = array('ofertas' => $ofertas, 'amazon' => $amz);
+    set_transient($k, $out, HOUR_IN_SECONDS);
+    return $out;
+}
+
 /* Ofertas reales del sitio hasta un tope (>=15 % de descuento), para «¿no sabes qué regalar?» */
 function uoarbol_ideas($tope) {
     $tope = max(0, (int) $tope);
@@ -336,7 +383,7 @@ function uoarbol_ajax() {
         }
         $abre = new DateTime($a['abre'], uoarbol_tz());
         uoarbol_json(array('ok' => true, 'nombre' => $a['nombre'], 'ocasion' => $a['ocasion'], 'abre' => $abre->format('c'), 'abre_txt' => wp_date('j \d\e F', $abre->getTimestamp()),
-            'abierto' => $abierto, 'tope' => (int) $a['tope'], 'dueno' => $dueno, 'tarjeta' => $a['correo'] !== '', 'correo' => $dueno ? $a['correo'] : '', 'deseos' => $deseos, 'regalos' => $regalos, 'url' => home_url('/arbol/' . $a['codigo'] . '/')));
+            'abierto' => $abierto, 'tope' => (int) $a['tope'], 'max' => UOARBOL_MAX_DESEOS, 'dueno' => $dueno, 'tarjeta' => $a['correo'] !== '', 'correo' => $dueno ? $a['correo'] : '', 'deseos' => $deseos, 'regalos' => $regalos, 'url' => home_url('/arbol/' . $a['codigo'] . '/')));
     }
 
     if ($op === 'regalo') {
@@ -381,10 +428,28 @@ function uoarbol_ajax() {
         uoarbol_json(array('ok' => true, 'titulo' => $p['titulo'], 'precio' => $p['precio'], 'img' => $p['img'], 'tienda' => uoarbol_tienda_nombre($p['tienda'])));
     }
 
+    if ($op === 'buscar') {
+        if (!$dueno) { uoarbol_json(array('ok' => false, 'error' => 'Solo el dueño del árbol puede buscar deseos.')); }
+        $q = uoarbol_txt($R('q'), 60);
+        if (mb_strlen($q) < 2) { uoarbol_json(array('ok' => false, 'error' => 'Escribe qué buscas, por ejemplo: bocina, audífonos, lego.')); }
+        if (!uoarbol_freno('buscar', 30, 10 * MINUTE_IN_SECONDS)) { uoarbol_json(array('ok' => false, 'error' => 'Espera un momento antes de buscar otra vez.')); }
+        uoarbol_json(array('ok' => true) + uoarbol_buscar($q));
+    }
+
     if ($op === 'deseo') {
         if (!$post || !$dueno) { uoarbol_json(array('ok' => false, 'error' => 'Solo el dueño del árbol puede agregar deseos.')); }
         $n = (int) $wpdb->get_var($wpdb->prepare('SELECT COUNT(*) FROM ' . uoarbol_t('i') . " WHERE arbol_id=%d AND tipo='deseo'", $a['id']));
-        if ($n >= 40) { uoarbol_json(array('ok' => false, 'error' => 'Tu lista ya tiene 40 deseos.')); }
+        if ($n >= UOARBOL_MAX_DESEOS) { uoarbol_json(array('ok' => false, 'error' => 'Tu lista ya tiene ' . UOARBOL_MAX_DESEOS . ' deseos, el máximo. Quita uno para agregar otro.')); }
+        $ref = (string) $R('ref');
+        if ($ref !== '') {
+            $x = get_transient('uoarbol_ref_' . md5($ref));
+            if (!is_array($x) && preg_match('~^p(\d+)$~', $ref, $mm)) { $x = uoarbol_ref_post((int) $mm[1]); }
+            if (!is_array($x) && preg_match('~^a([A-Z0-9]{10})$~', $ref, $mm)) { $pp = uoarbol_producto('https://www.amazon.com.mx/dp/' . $mm[1]); if ($pp && $pp['titulo'] !== '') { $x = array('titulo' => $pp['titulo'], 'precio' => $pp['precio'], 'img' => $pp['img'], 'tienda' => 'amazon', 'url' => $pp['url_final'], 'url_af' => uoarbol_afiliado($pp['url_final'])); } }
+            if (!is_array($x)) { uoarbol_json(array('ok' => false, 'error' => 'Ese producto ya no está disponible. Búscalo otra vez.')); }
+            $wpdb->insert(uoarbol_t('i'), array('arbol_id' => $a['id'], 'tipo' => 'deseo', 'titulo' => mb_substr($x['titulo'], 0, 200), 'url' => $x['url'], 'url_af' => $x['url_af'],
+                'img' => $x['img'], 'precio' => (float) $x['precio'], 'tienda' => $x['tienda'], 'mensaje' => '', 'creado' => $ahora, 'ip' => uoarbol_ip()));
+            uoarbol_json(array('ok' => (bool) $wpdb->insert_id));
+        }
         $p = uoarbol_producto($R('url'));
         if (!$p) { uoarbol_json(array('ok' => false, 'error' => 'Pega un enlace que empiece con https://')); }
         $tit = uoarbol_txt($R('titulo'), 200); if ($tit === '') { $tit = $p['titulo']; }
@@ -641,6 +706,9 @@ h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.12;margin:0 0 10px}
 .monto:hover{transform:translateY(-3px)}
 .monto small{display:block;font-size:12px;opacity:.8;font-weight:700}
 .monto b{display:block;font-size:26px;font-weight:900;color:#ff9900}
+.res{margin-top:10px;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:10px}.res .idea div{font-size:13px}.res .idea{background:#fff}.res .idea .ti{display:block;font-size:12px;color:var(--gris);margin:2px 0 8px}.res .idea .btn{width:100%}
+.res-t{font-family:Nunito,sans-serif;font-size:15px;margin:16px 0 0}
+.cont-d{font-family:Nunito,sans-serif;font-size:13px;font-weight:800;color:var(--gris);margin-left:6px}
 .pasos-t{margin:0 0 12px;padding-left:20px}.pasos-t li{margin-bottom:12px}
 .lista-p{display:grid;gap:10px;max-width:760px;margin:0 auto}
 .part{background:var(--papel);border:1px solid var(--borde);border-radius:16px;padding:12px 14px;display:grid;gap:8px;grid-template-columns:minmax(0,1fr)}
@@ -884,6 +952,16 @@ function grupoYo(p){
       b.disabled=true;api('i_milista',{codigo:C.grupo,token:p},true).then(function(x){b.disabled=false;if(!x.ok){toast(x.error||'No se pudo');return}if(x.clave){guardaClave(x.codigo,x.clave);location.href=C.base+x.codigo+'/#k='+x.clave+'&nuevo=1'}else{location.href=C.base+x.codigo+'/'}})});
   });
 }
+function buscarDeseos(q,b){
+  b.disabled=true;b.textContent='Buscando…';$('#d-res').innerHTML='<div class="vacio" style="margin-top:10px">Buscando «'+esc(q)+'» en nuestras ofertas y en Amazon…</div>';
+  api('buscar',{codigo:C.codigo,clave:clave,q:q}).then(function(r){b.disabled=false;b.textContent='Buscar';var el=$('#d-res');if(!el)return;
+    if(!r.ok){el.innerHTML='';$('#d-err').textContent=r.error||'No se pudo';return}
+    function cards(arr){return '<div class="ideas res">'+arr.map(function(i){return '<div class="idea"><img loading="lazy" src="'+esc(i.img)+'" alt=""><div>'+esc(i.titulo)+'<b>'+(i.precio>0?dinero(i.precio):'')+(i.dsc>0?'<i>-'+i.dsc+'%</i>':'')+'</b><span class="ti">'+esc(i.tienda)+'</span><button class="btn btn-oro btn-sm" data-ref="'+esc(i.ref)+'">➕ Agregar</button></div></div>'}).join('')+'</div>'}
+    var h='';if(r.ofertas.length){h+='<h4 class="res-t">🔥 En nuestras ofertas (con descuento)</h4>'+cards(r.ofertas)}
+    if(r.amazon.length){h+='<h4 class="res-t">📦 En Amazon</h4>'+cards(r.amazon)}
+    if(!h){h='<div class="vacio" style="margin-top:10px">No encontramos «'+esc(q)+'». Prueba con otra palabra o pega el enlace del producto.</div>'}
+    el.innerHTML=h});
+}
 function cuenta(el,iso){
   var t=new Date(iso).getTime();
   function f(){var d=t-Date.now();if(d<=0){el.innerHTML='<div><b>🎉</b><small>¡YA!</small></div>';return}
@@ -944,7 +1022,7 @@ function pinta(){
     h+='<section class="secc" style="padding-bottom:0"><div class="wrap"><div class="panel'+(nuevo?'':' oculto')+'" id="p-nuevo"><h3>🎉 ¡Tu árbol está listo!</h3><p style="margin:0 0 10px">Este es tu <b>enlace secreto de dueño</b>: con él puedes editar tu lista desde cualquier celular. Guárdalo y no lo compartas.</p><div class="fila"><input readonly id="lk-dueno" value="'+esc(link+'#k='+clave)+'"><button class="btn btn-pino btn-sm" data-copiar="#lk-dueno">Copiar</button></div><p style="margin:12px 0 6px">Y este es el enlace para <b>compartir</b> con tu familia y amigos:</p><div class="fila"><input readonly id="lk-pub" value="'+esc(link)+'"><button class="btn btn-pino btn-sm" data-copiar="#lk-pub">Copiar</button></div><div class="acciones" style="justify-content:flex-start"><a class="btn btn-wa btn-sm" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent('🎄 Déjame un regalo en mi árbol y mira mi lista de deseos: '+link)+'">Compartir por WhatsApp</a></div></div></div></section>';
   }
   h+='<section class="secc" id="deseos"><div class="wrap"><h2>✨ '+(r.dueno?'Tu lista de deseos':'La lista de deseos de '+esc(r.nombre))+'</h2><p class="intro">'+(r.dueno?'Pega el enlace de lo que te gustaría recibir. Tus invitados lo ven con foto y precio, y pueden apartarlo para no repetirse (tú no ves qué apartaron).':'Regálale algo que de verdad quiere. Si lo vas a comprar, apártalo para que nadie más lo repita: '+esc(r.nombre)+' no se entera.')+'</p>';
-  if(r.dueno){h+='<div class="panel"><h3>Agregar un deseo</h3><div class="fila"><input id="d-url" type="url" inputmode="url" placeholder="Pega el enlace del producto (Amazon, Mercado Libre…)"><button class="btn btn-pino btn-sm" id="d-buscar">Buscar</button></div><div id="d-prev"></div><div class="err" id="d-err"></div></div>'}
+  if(r.dueno){var lleno=r.deseos.length>=r.max;h+='<div class="panel" id="p-deseo"><h3>Agregar un deseo <small class="cont-d">'+r.deseos.length+' de '+r.max+'</small></h3>'+(lleno?'<p style="margin:0">Tu lista está completa. Quita un deseo para agregar otro.</p>':'<form class="fila" id="d-form" autocomplete="off"><input id="d-url" type="search" enterkeyhint="search" placeholder="¿Qué te gustaría? Ej. bocina, audífonos, lego"><button class="btn btn-pino btn-sm" id="d-buscar" type="submit">Buscar</button></form><small style="display:block;color:var(--gris);font-size:13px;margin-top:6px">Busca por palabra en nuestras ofertas y en Amazon, o pega el enlace de cualquier tienda.</small><div id="d-res"></div><div id="d-prev"></div>')+'<div class="err" id="d-err"></div></div>'}
   if(r.dueno){h+=tarjetaHTML(r)}
   if(r.deseos.length){h+='<div class="deseos">';r.deseos.forEach(function(d){
     h+='<div class="deseo'+(d.apartado?' apartado':'')+'"><div class="im">'+(d.img?'<img loading="lazy" src="'+esc(d.img)+'" alt="">':'<span>🎁</span>')+'</div><div class="cu"><h3>'+esc(d.titulo)+'</h3>'+(d.precio>0?'<div class="pr">'+dinero(d.precio)+'</div>':'')+'<div class="ti">en '+esc(d.tienda)+'</div>'+
@@ -960,6 +1038,7 @@ function pinta(){
   '<div class="acciones"><a class="btn btn-claro" href="/tarjetas-de-regalo-ultraofertas/">🎟️ Tarjetas de regalo</a><a class="btn btn-claro" href="/navidad/">🎄 Más regalos con descuento</a></div></div></section>';
   h+='<section class="secc" style="padding-top:0"><div class="wrap">'+canalesHTML()+(r.dueno?'':'<div class="centro" style="margin-top:18px"><a class="btn btn-oro" href="'+C.base+'">🎄 Crear mi propio árbol</a></div>')+'</div></section>';
   app.innerHTML=h;nieveCanvas($('#nv'));if(!r.abierto){cuenta($('#cuenta'),r.abre)}
+  if(window.UOARBOL_Q&&$('#d-url')){$('#d-url').value=window.UOARBOL_Q;buscarDeseos(window.UOARBOL_Q,$('#d-buscar'))}window.UOARBOL_Q='';
   escenaJS($('#esc'),{alTocar:function(g){burbuja(g,r.abierto?(r.dueno?'💌 Tus mensajes están aquí abajo':'🎉 ¡Estos regalos ya se abrieron!'):'🔒 Envuelto hasta el '+r.abre_txt+'. Nadie lo puede abrir antes.')}});
   if(window.UOARBOL_NUEVO){window.UOARBOL_NUEVO=0;setTimeout(confeti,500);var e0=$('#esc');if(e0)e0.scrollIntoView({behavior:'smooth',block:'center'})}
   Array.prototype.forEach.call(document.querySelectorAll('.j-abre'),function(e){e.textContent=r.abre_txt});
@@ -970,7 +1049,8 @@ function compartir(){var r=estado,t='🎄 Déjame un regalo en mi árbol y mira 
 function copiar(sel){var i=$(sel);i.select();try{navigator.clipboard.writeText(i.value).then(function(){toast('¡Copiado!')},function(){document.execCommand('copy');toast('¡Copiado!')})}catch(e){document.execCommand('copy');toast('¡Copiado!')}}
 function modalRegalo(){var m=$('#m-regalo');var cs=['rojo','verde','azul','dorado','morado','rosa'];$('#colores').innerHTML=cs.map(function(c,i){return '<label><input type="radio" name="col" value="'+c+'"'+(i===0?' checked':'')+'><span class="caja c-'+c+'"></span></label>'}).join('');$('#r-err').textContent='';m.classList.add('ver');setTimeout(function(){$('#r-de').focus()},50)}
 document.addEventListener('click',function(e){
-  var t=e.target.closest('[data-regalar],[data-compartir],[data-copiar],[data-cerrar],[data-apartar],[data-desapartar],[data-quitar],[data-monto],[data-correo-quitar],#o-correo-g,#r-enviar,#d-buscar,#d-agregar');if(!t)return;
+  var t=e.target.closest('[data-regalar],[data-compartir],[data-copiar],[data-cerrar],[data-apartar],[data-desapartar],[data-quitar],[data-monto],[data-correo-quitar],[data-ref],#o-correo-g,#r-enviar,#d-buscar,#d-agregar');if(!t)return;
+  if(t.hasAttribute('data-ref')){t.disabled=true;t.textContent='Agregando…';api('deseo',{codigo:C.codigo,clave:clave,ref:t.getAttribute('data-ref')},true).then(function(x){if(!x.ok){t.disabled=false;t.textContent='➕ Agregar';$('#d-err').textContent=x.error||'No se pudo';return}toast('✨ Agregado a tu lista');window.UOARBOL_Q=$('#d-url')?$('#d-url').value:'';cargar().then(function(){var d=$('#p-deseo');if(d)d.scrollIntoView({block:'start'})})});return}
   if(t.hasAttribute('data-monto')){modalTarjeta(+t.getAttribute('data-monto'));return}
   if(t.hasAttribute('data-correo-quitar')){if(!confirm('¿Ya no quieres recibir tarjetas? Quitamos tu correo del árbol.'))return;api('correo',{codigo:C.codigo,clave:clave,correo:''},true).then(function(){toast('Listo, quitamos tu correo');cargar()});return}
   if(t.id==='o-correo-g'){$('#o-err').textContent='';api('correo',{codigo:C.codigo,clave:clave,correo:$('#o-correo').value.trim(),acepto:$('#o-acepto').checked?1:''},true).then(function(x){if(!x.ok){$('#o-err').textContent=x.error||'No se pudo';return}toast('🎟️ Listo, ya pueden regalarte tarjetas');cargar()});return}
@@ -982,7 +1062,9 @@ document.addEventListener('click',function(e){
     api('apartar',{codigo:C.codigo,id:t.getAttribute(q?'data-desapartar':'data-apartar'),quitar:q?1:''},true).then(function(r){if(r.ok){toast(q?'Listo, quedó libre otra vez':'¡Apartado! Nadie más lo va a repetir');cargar()}else{toast(r.error||'No se pudo')}})}
   else if(t.hasAttribute('data-quitar')){if(!confirm('¿Quitarlo de tu árbol?'))return;api('quitar',{codigo:C.codigo,clave:clave,id:t.getAttribute('data-quitar')},true).then(function(){cargar()})}
   else if(t.id==='r-enviar'){t.disabled=true;var col=$('input[name=col]:checked');api('regalo',{codigo:C.codigo,de:$('#r-de').value,mensaje:$('#r-msg').value,icono:col?col.value:'rojo'},true).then(function(r){t.disabled=false;if(!r.ok){$('#r-err').textContent=r.error||'No se pudo';return}$('#m-regalo').classList.remove('ver');$('#r-msg').value='';toast('🎁 ¡Tu regalo quedó bajo el árbol!');window.UOARBOL_NUEVO=1;cargar()})}
-  else if(t.id==='d-buscar'){var u=$('#d-url').value.trim();$('#d-err').textContent='';if(!/^https?:\/\//i.test(u)){$('#d-err').textContent='Pega un enlace que empiece con https://';return}t.disabled=true;t.textContent='Buscando…';
+  else if(t.id==='d-buscar'){e.preventDefault();var u=$('#d-url').value.trim();$('#d-err').textContent='';$('#d-prev').innerHTML='';
+    if(!/^https?:\/\//i.test(u)){if(u.length<2){$('#d-err').textContent='Escribe qué buscas, por ejemplo: bocina, audífonos, lego.';return}buscarDeseos(u,t);return}
+    t.disabled=true;t.textContent='Buscando…';$('#d-res').innerHTML='';
     api('producto',{codigo:C.codigo,clave:clave,url:u}).then(function(r){t.disabled=false;t.textContent='Buscar';if(!r.ok){$('#d-err').textContent=r.error||'No se pudo';return}
       $('#d-prev').innerHTML='<div class="prev">'+(r.img?'<img src="'+esc(r.img)+'" alt="">':'<span style="font-size:40px">🎁</span>')+'<div style="flex:1"><label class="campo" style="margin:0 0 6px"><span>Nombre</span><input id="d-tit" maxlength="200" value="'+esc(r.titulo)+'" placeholder="¿Qué es?"></label><div style="font-size:14px;color:var(--gris)">'+(r.precio>0?dinero(r.precio)+' · ':'')+esc(r.tienda)+'</div></div></div><div class="acciones" style="justify-content:flex-start"><button class="btn btn-oro btn-sm" id="d-agregar">Agregar a mi lista</button></div>'})}
   else if(t.id==='d-agregar'){t.disabled=true;api('deseo',{codigo:C.codigo,clave:clave,url:$('#d-url').value.trim(),titulo:$('#d-tit')?$('#d-tit').value:''},true).then(function(r){t.disabled=false;if(!r.ok){$('#d-err').textContent=r.error||'No se pudo';return}toast('✨ Agregado a tu lista');$('#d-url').value='';$('#d-prev').innerHTML='';cargar().then(function(){var d=$('#deseos');if(d)d.scrollIntoView()})})}
