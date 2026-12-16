@@ -1,0 +1,78 @@
+{
+    "id": 27555,
+    "marca": "Bogner",
+    "modelo": "Horno Freidora BAF25",
+    "antes": 3699,
+    "precio": 1997.1,
+    "color": "#ff3d7f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41fXEGRQYkL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51vvaEoyDwL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51WNqzoKvmL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas un horno con gran capacidad?",
+            "voz": "¿Buscas un horno freidora grande para toda la familia?",
+            "sub": "¿Buscas un horno freidora grande para toda la familia?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Horno Freidora BAF25",
+            "detalle": "Capacidad de 25 litros y 6 en 1",
+            "voz": "Conoce el horno freidora Bogner de veinticinco litros en acero inoxidable, ideal para familias numerosas que buscan versatilidad.",
+            "sub": "Conoce el horno freidora Bogner de 25L en acero inoxidable, ideal para familias numerosas que buscan versatilidad."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "25 litros",
+                    "Gran capacidad para porciones grandes"
+                ],
+                [
+                    "",
+                    "6 en 1",
+                    "Asa, hornea, rostiza, tuesta, fríe y deshidrata"
+                ],
+                [
+                    "",
+                    "90°C a 230°C",
+                    "Control preciso de temperatura y tiempo"
+                ]
+            ],
+            "voz": "Tiene veinticinco litros de capacidad, seis funciones en un equipo, y temperatura ajustable de noventa a doscientos treinta grados.",
+            "sub": "Tiene 25L de capacidad, 6 funciones en un equipo, y temperatura ajustable de 90°C a 230°C."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Familias",
+                "Meal prep",
+                "Cocina"
+            ],
+            "voz": "Cómpralo para cocinar más saludable con menos aceite y preparar múltiples alimentos al mismo tiempo en un solo equipo.",
+            "sub": "Cómpralo para cocinar más saludable con menos aceite y preparar múltiples alimentos al mismo tiempo en un solo equipo."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba tres mil seiscientos noventa y nueve pesos. Hoy está en mil novecientos noventa y siete pesos. Te ahorras mil setecientos dos.",
+            "sub": "Antes $3,699. Hoy $1,997. Te ahorras $1,702."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "tts": "edge",
+    "voz_edge": "es-MX-JorgeNeural"
+}
