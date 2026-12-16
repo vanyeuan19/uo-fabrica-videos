@@ -1,0 +1,78 @@
+{
+    "id": 27864,
+    "marca": "RCA",
+    "modelo": "RC-CAF4",
+    "antes": 1999,
+    "precio": 799,
+    "color": "#3fb6ff",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41YwJSmZllL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41jN6fdR6WL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41Lf1kx+BSL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Quieres café recién molido en casa?",
+            "voz": "¿Quieres disfrutar café recién molido todas las mañanas sin ocupar espacio?",
+            "sub": "¿Quieres disfrutar café recién molido todas las mañanas sin ocupar espacio?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "RC-CAF4",
+            "detalle": "Cafetera con molino 4 tazas",
+            "voz": "Es la cafetera con molino RCA ideal para amantes del café fresco en cocinas pequeñas.",
+            "sub": "Es la cafetera con molino RCA ideal para amantes del café fresco en cocinas pequeñas."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Molino integrado",
+                    "Muele café al instante para mayor frescura"
+                ],
+                [
+                    "",
+                    "Gran versatilidad",
+                    "Usa café en grano o molido hasta 4 tazas"
+                ],
+                [
+                    "",
+                    "Práctica y segura",
+                    "Válvula antigoteo y apagado automático"
+                ]
+            ],
+            "voz": "Tiene molino integrado para café fresco al instante. Es compatible con grano o molido hasta cuatro tazas. Incluye válvula antigoteo y apagado automático.",
+            "sub": "Tiene molino integrado para café fresco al instante. Es compatible con grano o molido hasta 4 tazas. Incluye válvula antigoteo y apagado automático."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Cocina",
+                "Espresso",
+                "Hogar"
+            ],
+            "voz": "Cómprala en UltraOfertas para tener café fresco y caliente cada mañana de forma muy sencilla.",
+            "sub": "Cómprala en UltraOfertas para tener café fresco y caliente cada mañana de forma muy sencilla."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba mil novecientos noventa y nueve pesos. Hoy está en setecientos noventa y nueve pesos. Te ahorras mil doscientos.",
+            "sub": "Antes $1,999. Hoy $799. Te ahorras $1,200."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "tts": "edge",
+    "voz_edge": "es-MX-DaliaNeural"
+}
