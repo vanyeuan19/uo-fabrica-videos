@@ -1,0 +1,115 @@
+{
+    "plantilla": "largo",
+    "id": 27401,
+    "modelo": "Dashcam Essgoo 4K",
+    "antes": 3990,
+    "precio": 1037.4,
+    "color": "#FFD400",
+    "tts": "edge",
+    "voz_edge": "es-MX-DaliaNeural",
+    "pie": "#Publicidad · Contiene enlaces de afiliado. Precio publicado el 15 Dic 2026; puede cambiar. · Imágenes: Mercado Libre",
+    "segs": [
+        {
+            "tipo": "gancho",
+            "titulo": "5 ángulos grabando tu viaje",
+            "voz": "¿Y si tu coche pudiera contar exactamente lo que pasó en cada viaje? Esta cámara para auto de Essgoo graba hasta cinco ángulos al mismo tiempo. Quédate, porque te digo por qué vale cada peso, y algo de estas cámaras que casi nadie sabe.",
+            "sub": "¿Y si tu coche pudiera contar lo que pasó en cada viaje? Esta cámara Essgoo graba hasta 5 ángulos a la vez. Quédate: te digo por qué vale cada peso.",
+            "img": "img_0.jpg",
+            "pexels": "30562670 4434242"
+        },
+        {
+            "tipo": "foto",
+            "rotulo": "Dashcam Essgoo 4K",
+            "detalle": "5 canales · Wi-Fi · visión nocturna",
+            "voz": "Es una dashcam: una cámara que va en tu auto o camioneta y graba el camino mientras manejas. Tú vas con la vista al frente y las manos en el volante, y ella se encarga de guardar el recorrido.",
+            "sub": "Una dashcam va en tu auto o camioneta y graba el camino mientras manejas. Tú al volante; ella guarda el recorrido.",
+            "img": "img_1.jpg"
+        },
+        {
+            "tipo": "numero",
+            "detalle": "canales de video simultáneos",
+            "kicker": "ÁNGULOS A LA VEZ",
+            "numero": "5",
+            "voz": "Su gran carta son los cinco canales. Puede cubrir el frente, la parte de atrás, los lados y el interior, según cómo la configures. Es como tener cinco pares de ojos extra cuidando tu viaje.",
+            "sub": "Hasta 5 canales: frente, atrás, lados e interior, según la configuración. Como 5 pares de ojos extra.",
+            "img": "img_0.jpg"
+        },
+        {
+            "tipo": "sabias",
+            "numero": "2013",
+            "dato": "el año en que las dashcams ayudaron a la ciencia",
+            "voz": "¿Sabías que las cámaras de auto ayudaron a rastrear un meteoro? En febrero de dos mil trece, una bola de fuego cruzó el cielo de Cheliábinsk, en Rusia. Muchos conductores la grabaron sin querer, y los científicos usaron esos videos para calcular su trayectoria.",
+            "sub": "¿Sabías que en 2013 las dashcams grabaron el meteoro de Cheliábinsk, en Rusia? Los científicos usaron esos videos para calcular su trayectoria.",
+            "pexels": "30560393"
+        },
+        {
+            "tipo": "specs",
+            "voz": "Los datos clave. Graba hasta en 4K, una resolución con cuatro veces los píxeles del Full HD. Tiene Wi-Fi, para ver las grabaciones en tu celular sin sacar la memoria. Y tiene visión nocturna, para que el regreso de la posada también quede grabado.",
+            "sub": "Graba hasta en 4K: 4 veces los píxeles del Full HD. Wi-Fi para ver los videos en tu celular. Y visión nocturna para el regreso de la posada.",
+            "specs": [
+                [
+                    "",
+                    "4K",
+                    "resolución máxima"
+                ],
+                [
+                    "",
+                    "Wi-Fi",
+                    "para ver los videos en tu celular"
+                ],
+                [
+                    "",
+                    "Visión nocturna",
+                    "para tus viajes de noche"
+                ]
+            ],
+            "img": "img_1.jpg",
+            "pexels": "36601677 19653393"
+        },
+        {
+            "tipo": "lista",
+            "kicker": "LO QUE CASI NADIE SABE",
+            "icono": "🤫",
+            "voz": "Ahora, lo que casi nadie sabe. En México es legal llevar una cámara en tu auto. Si hay un accidente, el video original, sin editar, puede servir como evidencia. Y la revista Consumer Reports recomienda justo resolución 4K, para que el video te ayude en los trámites con la aseguradora.",
+            "sub": "En México es legal llevar cámara en el auto. El video original, sin editar, puede servir como evidencia. Y Consumer Reports recomienda 4K para los trámites con la aseguradora.",
+            "items": [
+                "En México es legal llevar cámara en el auto",
+                "El video original puede servir como evidencia",
+                "Consumer Reports sugiere 4K para trámites del seguro"
+            ]
+        },
+        {
+            "tipo": "foto",
+            "rotulo": "Ideal para",
+            "detalle": "Carretera, ciudad, trabajo y regalo de Navidad",
+            "voz": "¿Para quién es ideal? Para la familia que sale a carretera en estas vacaciones. Para quien maneja todos los días en la ciudad. Para quien trabaja con su auto o su camioneta. Y como regalo de Navidad para el que ama su coche.",
+            "sub": "Para la familia que sale a carretera, quien maneja diario en la ciudad, quien trabaja con su auto y como regalo de Navidad.",
+            "img": "img_0.jpg",
+            "pexels": "30141697 32013500"
+        },
+        {
+            "tipo": "lista",
+            "kicker": "POR QUÉ VALE LA PENA",
+            "icono": "✓",
+            "voz": "¿Por qué vale la pena? Porque un solo equipo cubre hasta cinco ángulos. Porque graba hasta en 4K. Porque ves tus videos desde el celular. Porque te acompaña de día y de noche. Y porque también guarda lo bonito: ese atardecer en la carretera o la llegada con la familia. Por lo que cuesta hoy, es una gran compra.",
+            "sub": "Hasta 5 ángulos, video de hasta 4K, Wi-Fi, y de día y de noche. También guarda lo bonito del viaje. Por lo que cuesta hoy, es una gran compra.",
+            "items": [
+                "Hasta 5 ángulos en un solo equipo",
+                "Video de hasta 4K",
+                "Tus videos en el celular por Wi-Fi",
+                "Graba de día y de noche"
+            ]
+        },
+        {
+            "tipo": "precio",
+            "voz": "Normalmente cuesta 3,990 pesos, y hoy lo encontramos en 1,037. Te ahorras 2,953 pesos.",
+            "sub": "Antes $3,990. Hoy $1,037. Te ahorras $2,953."
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Playa o montaña?",
+            "voz": "Que tu próximo viaje quede grabado de principio a fin. El enlace está en ultraofertas punto eme equis. Y cuéntame en los comentarios: ¿a dónde vas a manejar en estas vacaciones, a la playa o a la montaña?",
+            "sub": "Que tu próximo viaje quede grabado. Enlace en ultraofertas.mx. ¿A dónde manejas estas vacaciones: playa o montaña?"
+        }
+    ]
+}
