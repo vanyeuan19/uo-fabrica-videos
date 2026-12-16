@@ -1,0 +1,78 @@
+{
+    "id": 27878,
+    "marca": "Roborock",
+    "modelo": "Roborock Q7 L5+",
+    "antes": 15999,
+    "precio": 5999,
+    "color": "#22e584",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41PhXuVSpmL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51gs8XMbUpL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41oN-A15ipL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Cansado de limpiar el suelo diario?",
+            "voz": "Olvídate de limpiar el piso todos los días con este robot aspirador inteligente.",
+            "sub": "Olvídate de limpiar el piso todos los días con este robot aspirador inteligente."
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Roborock Q7 L5+",
+            "detalle": "Robot aspiradora con autovaciado",
+            "voz": "Conoce la Roborock Q7 L5+, la aspiradora y trapeador perfecta para casas con mascotas.",
+            "sub": "Conoce la Roborock Q7 L5+, la aspiradora y trapeador perfecta para casas con mascotas."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Autovaciado 7 semanas",
+                    "Bolsa de polvo de 2.7 L para olvidarte de vaciar"
+                ],
+                [
+                    "",
+                    "Succión 8000 Pa",
+                    "Potencia HyperForce para polvo y pelos"
+                ],
+                [
+                    "",
+                    "Navegación LiDAR",
+                    "Mapeo inteligente rápido de tu casa"
+                ]
+            ],
+            "voz": "Tiene autovaciado de siete semanas con bolsa de dos punto siete litros. Su potencia HyperForce de ocho mil pascales elimina todo. Y su navegación LiDAR mapea tu casa rápido.",
+            "sub": "Tiene autovaciado de 7 semanas con bolsa de 2.7 L. Su potencia HyperForce de 8000 Pa elimina todo. Y su navegación LiDAR mapea tu casa rápido."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Hogar",
+                "Mascotas",
+                "Pisos"
+            ],
+            "voz": "Cómprala en UltraOfertas punto mx y disfruta una limpieza automática y sin esfuerzo todos los días.",
+            "sub": "Cómprala en UltraOfertas.mx y disfruta una limpieza automática y sin esfuerzo todos los días."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba quince mil novecientos noventa y nueve pesos. Hoy está en cinco mil novecientos noventa y nueve pesos. Te ahorras diez mil.",
+            "sub": "Antes $15,999. Hoy $5,999. Te ahorras $10,000."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
