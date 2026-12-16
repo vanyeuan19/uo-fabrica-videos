@@ -1,0 +1,78 @@
+{
+    "id": 27609,
+    "marca": "Hisense",
+    "modelo": "Smart TV Hisense 50 QD6S",
+    "antes": 10299,
+    "precio": 5899,
+    "color": "#ff8a1f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41PkxCH-xpL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51VlDJZy3dL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41B4GGK5naL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas tele nueva para tu sala?",
+            "voz": "¿Quieres una pantalla cuatro K con súper color para tu sala?",
+            "sub": "¿Quieres una pantalla 4K con súper color para tu sala?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Smart TV Hisense 50 QD6S",
+            "detalle": "Smart TV 4K de 50 pulgadas",
+            "voz": "Llévate este televisor de cincuenta pulgadas con inteligencia artificial y alta definición ideal para toda la familia.",
+            "sub": "Llévate este televisor de 50 pulgadas con inteligencia artificial y alta definición ideal para toda la familia."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Colores Hi-QLED",
+                    "Disfruta imágenes vibrantes y reales"
+                ],
+                [
+                    "",
+                    "AI 4K Upscaler",
+                    "Reconstruye detalles y afina texturas"
+                ],
+                [
+                    "",
+                    "Dolby Vision Atmos",
+                    "Sonido y cine unidos en tu casa"
+                ]
+            ],
+            "voz": "Tiene colores vibrantes con alta tecnología, procesador con inteligencia artificial para mejorar cada textura y sonido envolvente para tus películas.",
+            "sub": "Tiene colores vibrantes con alta tecnología, procesador con inteligencia artificial para mejorar cada textura y sonido envolvente para tus películas."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Sala",
+                "Series",
+                "Gaming"
+            ],
+            "voz": "Cómprala hoy en Amazon México para disfrutar cine y videojuegos con la mejor fluidez y protección visual.",
+            "sub": "Cómprala hoy en Amazon México para disfrutar cine y videojuegos con la mejor fluidez y protección visual."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba diez mil doscientos noventa y nueve pesos. Hoy está en cinco mil ochocientos noventa y nueve pesos. Te ahorras cuatro mil cuatrocientos.",
+            "sub": "Antes $10,299. Hoy $5,899. Te ahorras $4,400."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
