@@ -1,0 +1,90 @@
+{
+    "plantilla": "top4",
+    "color": "#ffe600",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precios al momento de publicar; pueden cambiar.",
+    "tts": "gemini",
+    "voz_edge": "es-MX-DaliaNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "titulo": "TOP 5",
+            "detalle": "Cámaras · Navidad",
+            "voz": "Las 5 mejores ofertas en cámaras de esta Navidad. Quédate hasta la número uno.",
+            "sub": "Las 5 mejores ofertas en cámaras de esta Navidad. Quédate hasta la número 1",
+            "kicker": "NAVIDAD"
+        },
+        {
+            "tipo": "item",
+            "n": 5,
+            "img": "img_0.jpg",
+            "nombre": "DJI Mini 3",
+            "antes": 13499,
+            "precio": 5809.83,
+            "pct": 57,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-V7RN",
+            "voz": "Número 5: DJI Mini 3, de 13,499 a 5,810 pesos.",
+            "sub": "Número 5: DJI Mini 3, de $13,499 a $5,810"
+        },
+        {
+            "tipo": "item",
+            "n": 4,
+            "img": "img_1.jpg",
+            "nombre": "GoPro MAX2 8K 360",
+            "antes": 10899,
+            "precio": 6591.69,
+            "pct": 40,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-TS2V",
+            "voz": "Número 4: GoPro MAX2 8K 360, de 10,899 a 6,592 pesos.",
+            "sub": "Número 4: GoPro MAX2 8K 360, de $10,899 a $6,592"
+        },
+        {
+            "tipo": "item",
+            "n": 3,
+            "img": "img_2.jpg",
+            "nombre": "Larisha Bandolera para Cámara Logotipo Latte",
+            "antes": 2424.35,
+            "precio": 1001.91,
+            "pct": 59,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-V41M",
+            "voz": "Número 3: Larisha Bandolera para Cámara Logotipo Latte, de 2,424 a 1,002 pesos.",
+            "sub": "Número 3: Larisha Bandolera para Cámara Logotipo Latte, de $2,424 a $1,002"
+        },
+        {
+            "tipo": "item",
+            "n": 2,
+            "img": "img_3.jpg",
+            "nombre": "Axnen Mini Dron Doble Cámara +",
+            "antes": 2573.55,
+            "precio": 713.41,
+            "pct": 72,
+            "tienda": "Mercado Libre",
+            "codigo": "ULTRA-TJFP",
+            "voz": "Número 2: Axnen Mini Dron Doble Cámara +, de 2,574 a 713 pesos.",
+            "sub": "Número 2: Axnen Mini Dron Doble Cámara +, de $2,574 a $713"
+        },
+        {
+            "tipo": "item",
+            "n": 1,
+            "img": "img_4.jpg",
+            "nombre": "Mini UPS 6000 mAh 12V Batería",
+            "antes": 529.67,
+            "precio": 138.85,
+            "pct": 74,
+            "tienda": "Mercado Libre",
+            "codigo": "ULTRA-TGT3",
+            "voz": "Número 1: Mini UPS 6000 mAh 12V Batería, de 530 a 139 pesos.",
+            "sub": "Número 1: Mini UPS 6000 mAh 12V Batería, de $530 a $139"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Cuál te llevas? Del 1 al 5",
+            "voz": "Los enlaces están en ultraofertas punto eme equis. ¿Cuál te llevas? Comenta su número.",
+            "sub": "Los enlaces están en ultraofertas.mx. ¿Cuál te llevas? Comenta su número"
+        }
+    ],
+    "voz": "Kore",
+    "audio_unico": "voz_completa.wav"
+}
