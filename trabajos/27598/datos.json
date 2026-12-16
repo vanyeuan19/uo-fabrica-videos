@@ -1,0 +1,78 @@
+{
+    "id": 27598,
+    "marca": "UltraOfertas.mx",
+    "modelo": "Reloj Cuarzo 60928",
+    "antes": 2656.4,
+    "precio": 1393,
+    "color": "#22e584",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/51cuXLwilNL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/21Bay+dWCeL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41JrjWwUjKS._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas un reloj formal y práctico?",
+            "voz": "¿Buscas un reloj formal y práctico para todos los días?",
+            "sub": "¿Buscas un reloj formal y práctico para todos los días?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Reloj Cuarzo 60928",
+            "detalle": "Caja de 39 mm con cristal mineral",
+            "voz": "Este reloj de cuarzo para caballero es ideal para quienes buscan un accesorio práctico para el día a día.",
+            "sub": "Este reloj de cuarzo para caballero es ideal para quienes buscan un accesorio práctico para el día a día."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Maquinaria de cuarzo",
+                    "Funcionamiento constante y directo"
+                ],
+                [
+                    "",
+                    "Caja de 39 mm",
+                    "Tamaño versátil y discreto"
+                ],
+                [
+                    "",
+                    "Resistencia al agua",
+                    "Hasta 50 m para natación ligera"
+                ]
+            ],
+            "voz": "Tiene maquinaria de cuarzo para funcionamiento constante, caja de treinta y nueve milímetros y resistencia al agua de hasta cincuenta metros para natación ligera.",
+            "sub": "Tiene maquinaria de cuarzo para funcionamiento constante, caja de 39 mm y resistencia al agua de hasta 50 m para natación ligera."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Trabajo",
+                "Casual",
+                "Natación"
+            ],
+            "voz": "Consíguelo ahora en UltraOfertas punto equis eme y disfruta su diseño tradicional y fechador visible.",
+            "sub": "Consíguelo ahora en UltraOfertas.mx y disfruta su diseño tradicional y fechador visible."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba dos mil seiscientos cincuenta y seis pesos. Hoy está en mil trescientos noventa y tres pesos. Te ahorras mil doscientos sesenta y tres.",
+            "sub": "Antes $2,656. Hoy $1,393. Te ahorras $1,263."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "tts": "edge",
+    "voz_edge": "es-MX-DaliaNeural"
+}
