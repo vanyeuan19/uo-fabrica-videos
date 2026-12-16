@@ -1,0 +1,78 @@
+{
+    "id": 27624,
+    "marca": "UltraOfertas.mx",
+    "modelo": "Dolce Gusto Genio S Plus",
+    "antes": 3099,
+    "precio": 1703,
+    "color": "#3fb6ff",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/31TXTvAf9kL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/3149M+NtMKL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/410SfoCuhbL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Quieres café perfecto en treinta segundos?",
+            "voz": "¿Quieres café perfecto en treinta segundos sin batallar?",
+            "sub": "¿Quieres café perfecto en 30 segundos sin batallar?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Dolce Gusto Genio S Plus",
+            "detalle": "Cafetera automática roja de cápsulas",
+            "voz": "Es la cafetera Dolce Gusto Genio S Plus en color rojo, ideal para amantes del café en casa.",
+            "sub": "Es la cafetera Dolce Gusto Genio S Plus en color rojo, ideal para amantes del café en casa."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Sistema automático",
+                    "Se detiene sola al terminar"
+                ],
+                [
+                    "",
+                    "15 bares de presión",
+                    "Calienta en 30 segundos"
+                ],
+                [
+                    "",
+                    "Más de 30 bebidas",
+                    "Frías y calientes con cápsulas"
+                ]
+            ],
+            "voz": "Es automática y se detiene sola. Alcanza quince bares y calienta en treinta segundos. Prepara más de treinta bebidas frías y calientes.",
+            "sub": "Es automática y se detiene sola. Alcanza 15 bares y calienta en 30 segundos. Prepara más de 30 bebidas frías y calientes."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Cocina",
+                "Oficina",
+                "Regalo"
+            ],
+            "voz": "Ideal si buscas variedad de bebidas, rapidez en tus mañanas y tienes espacio limitado en la cocina.",
+            "sub": "Ideal si buscas variedad de bebidas, rapidez en tus mañanas y tienes espacio limitado en la cocina."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba tres mil noventa y nueve pesos. Hoy está en mil setecientos tres pesos. Te ahorras mil trescientos noventa y seis.",
+            "sub": "Antes $3,099. Hoy $1,703. Te ahorras $1,396."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "tts": "edge",
+    "voz_edge": "es-MX-DaliaNeural"
+}
