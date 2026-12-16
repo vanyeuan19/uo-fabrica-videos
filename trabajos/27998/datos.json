@@ -1,0 +1,78 @@
+{
+    "id": 27998,
+    "marca": "Lenovo",
+    "modelo": "Tab Plus 11.5",
+    "antes": 7399,
+    "precio": 4499,
+    "color": "#22e584",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41VUJH+7WyL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/412z0rZeBNL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/21ljVx9Zs5L._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas tablet con funda y audífonos?",
+            "voz": "¿Quieres una tablet con gran sonido y funda incluida?",
+            "sub": "¿Quieres una tablet con gran sonido y funda incluida?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Tab Plus 11.5",
+            "detalle": "Pantalla 2K y ocho altavoces JBL",
+            "voz": "Es la Lenovo Tab Plus de once punto cinco pulgadas con pantalla dos K y ocho gigabytes de RAM.",
+            "sub": "Es la Lenovo Tab Plus de 11.5 pulgadas con pantalla 2K y 8GB de RAM."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Pantalla",
+                    "11.5 pulgadas 2K"
+                ],
+                [
+                    "",
+                    "Sonido",
+                    "8 altavoces JBL y Dolby Atmos"
+                ],
+                [
+                    "",
+                    "Extras",
+                    "Incluye funda y audífonos Moto"
+                ]
+            ],
+            "voz": "Tiene pantalla de once punto cinco pulgadas dos K, ocho altavoces JBL con sonido Dolby Atmos y además incluye funda y audífonos Moto.",
+            "sub": "Tiene pantalla de 11.5 pulgadas 2K, 8 altavoces JBL con sonido Dolby Atmos y además incluye funda y audífonos Moto."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Películas",
+                "Música",
+                "Videollamadas"
+            ],
+            "voz": "Cómprala en UltraOfertas punto eme equis para disfrutar tu contenido favorito con diseño elegante y resistente.",
+            "sub": "Cómprala en UltraOfertas.mx para disfrutar tu contenido favorito con diseño elegante y resistente."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba siete mil trescientos noventa y nueve pesos. Hoy está en cuatro mil cuatrocientos noventa y nueve pesos. Te ahorras dos mil novecientos.",
+            "sub": "Antes $7,399. Hoy $4,499. Te ahorras $2,900."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
