@@ -1,0 +1,30 @@
+{
+    "estilo": "D",
+    "col": "#9a4a17",
+    "w": [
+        "CAMAS",
+        "EXTRAS"
+    ],
+    "wf": "CAMAS EXTRAS",
+    "sec": "Hogar y cocina",
+    "g": "Visitas a dormir",
+    "tit": [
+        {
+            "e": "ANTES DE COMPRAR",
+            "t": "¿Qué debes responder antes de elegir?"
+        },
+        {
+            "e": "OPCIÓN CORTA",
+            "t": "Colchón inflable para parejas y visitas"
+        },
+        {
+            "e": "VISITAS FRECUENTES",
+            "t": "Colchón individual cómodo y resistente"
+        }
+    ],
+    "imgs": [
+        "p1.jpg",
+        "p2.jpg",
+        "p3.jpg"
+    ]
+}
