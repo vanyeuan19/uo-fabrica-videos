@@ -1,0 +1,78 @@
+{
+    "id": 28305,
+    "marca": "Steve Madden",
+    "modelo": "Bolsa Tote Bmojave Tan",
+    "antes": 2999,
+    "precio": 1016.49,
+    "color": "#ff8a1f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41oGahk5DWL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41D8NBXpr+L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41CSyKuYUmL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas una bolsa amplia y elegante?",
+            "voz": "¿Buscas una bolsa amplia y elegante para el trabajo?",
+            "sub": "¿Buscas una bolsa amplia y elegante para el trabajo?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Bolsa Tote Bmojave Tan",
+            "detalle": "Bolsa tote de gran capacidad en tono tan",
+            "voz": "Conoce la bolsa tote Steve Madden Bmojave Tan, ideal para llevar tu laptop y accesorios con estilo formal.",
+            "sub": "Conoce la bolsa tote Steve Madden Bmojave Tan, ideal para llevar tu laptop y accesorios con estilo formal."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Gran capacidad",
+                    "Espacio amplio con organización interior"
+                ],
+                [
+                    "",
+                    "Construcción resistente",
+                    "Materiales premium que mantienen su forma"
+                ],
+                [
+                    "",
+                    "Uso versátil",
+                    "Ideal para oficina, universidad y viajes"
+                ]
+            ],
+            "voz": "Tiene gran capacidad con organización interior. Su construcción con materiales premium mantiene su forma. Es ideal para oficina y universidad.",
+            "sub": "Tiene gran capacidad con organización interior. Su construcción con materiales premium mantiene su forma. Es ideal para oficina y universidad."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Oficina",
+                "Universidad",
+                "Viajes"
+            ],
+            "voz": "Cómprala en UltraOfertas punto eme equis para llevar tus cosas con gran elegancia y estilo todos los días.",
+            "sub": "Cómprala en UltraOfertas.mx para llevar tus cosas con gran elegancia y estilo todos los días."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba dos mil novecientos noventa y nueve pesos. Hoy está en mil dieciséis pesos. Te ahorras mil novecientos ochenta y tres.",
+            "sub": "Antes $2,999. Hoy $1,016. Te ahorras $1,983."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
