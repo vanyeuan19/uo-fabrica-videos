@@ -138,7 +138,7 @@ function uoarbol_cat() {
         'anionuevo' => array('d' => array('an-globos', 'an-bola', 'an-brindis', 'an-uvas'), 'm' => array('auld', 'alegria', 'turca', 'canon'), 'e' => '🎆'),
         'reyes' => array('d' => array('re-rosca', 're-camellos', 're-zapatos', 'reyes'), 'm' => array('adeste', 'hark', 'joy', 'tannen'), 'e' => '👑'),
         'cumple' => array('d' => array('cu-pastel', 'cu-globos', 'cu-pinata', 'cu-cupcakes'), 'm' => array('hbd', 'cucaracha', 'minueto', 'turca'), 'e' => '🎂'),
-        'amor' => array('d' => array('am-frasco', 'am-cartas', 'am-globo', 'am-arbol'), 'm' => array('elisa', 'canon', 'nupcial', 'brahms'), 'e' => '💘'),
+        'amor' => array('d' => array('am-frasco', 'am-cartas', 'am-globo', 'am-arbol'), 'm' => array('alegria', 'canon', 'elisa', 'minueto'), 'e' => '💌'),
         'mama' => array('d' => array('ma-ramo', 'ma-jardin', 'ma-corazon', 'ma-mariposas'), 'm' => array('brahms', 'elisa', 'minueto', 'canon'), 'e' => '💐'),
         'grad' => array('d' => array('gr-birretes', 'gr-pizarron', 'gr-cohete', 'gr-trofeo'), 'm' => array('alegria', 'turca', 'joy', 'minueto'), 'e' => '🎓'),
         'fecha' => array('d' => array('fe-estrellas', 'fe-caja', 'cu-globos', 'cu-pastel'), 'm' => array('hbd', 'alegria', 'canon', 'cucaracha'), 'e' => '🎁'),
@@ -1101,7 +1101,7 @@ var EVENTOS={
   anionuevo:{n:'Año Nuevo',e:'🎆',f:'31 dic → 1 de enero',d:['an-globos','an-bola','an-brindis','an-uvas'],m:['auld','alegria','turca','canon']},
   reyes:{n:'Día de Reyes',e:'👑',f:'6 de enero',d:['re-rosca','re-camellos','re-zapatos','reyes'],m:['adeste','hark','joy','tannen']},
   cumple:{n:'Cumpleaños',e:'🎂',f:'tú eliges el día',fecha:1,d:['cu-pastel','cu-globos','cu-pinata','cu-cupcakes'],m:['hbd','cucaracha','minueto','turca']},
-  amor:{n:'San Valentín',e:'💘',f:'14 de febrero',d:['am-frasco','am-cartas','am-globo','am-arbol'],m:['elisa','canon','nupcial','brahms']},
+  amor:{n:'Amor y Amistad',e:'💌',f:'14 de febrero',d:['am-frasco','am-cartas','am-globo','am-arbol'],m:['alegria','canon','elisa','minueto']},
   mama:{n:'Día de las Madres',e:'💐',f:'10 de mayo',d:['ma-ramo','ma-jardin','ma-corazon','ma-mariposas'],m:['brahms','elisa','minueto','canon']},
   grad:{n:'Graduación',e:'🎓',f:'tú eliges el día',fecha:1,d:['gr-birretes','gr-pizarron','gr-cohete','gr-trofeo'],m:['alegria','turca','joy','minueto']},
   fecha:{n:'Otra fecha',e:'🎁',f:'aniversario, despedida…',fecha:1,d:['fe-estrellas','fe-caja','cu-globos','cu-pastel'],m:['hbd','alegria','canon','cucaracha']}
@@ -1166,6 +1166,7 @@ function mas(n,max,x,y){return n>max?'<g><rect x="'+(x-30)+'" y="'+(y-16)+'" wid
 function anioDe(o){var d=o&&o.abre?new Date(o.abre):new Date();var y=d.getFullYear();if(d.getMonth()===11)y++;return y}
 function ciudad(y,col,seed){var s='',x=0,k=0;while(x<400){var w=18+rnd(k+seed)*24,h=40+rnd(k+seed+7)*80;s+='<rect x="'+x.toFixed(0)+'" y="'+(y-h).toFixed(0)+'" width="'+w.toFixed(0)+'" height="'+(h+60).toFixed(0)+'" fill="'+col+'"/>';
   for(var yy=y-h+8;yy<y+40;yy+=11)for(var xx=x+4;xx<x+w-5;xx+=7){if(rnd(xx*3+yy)<.32)s+='<rect class="ven" x="'+xx.toFixed(0)+'" y="'+yy.toFixed(0)+'" width="3" height="4" fill="#ffd98a" style="animation-delay:'+((xx*yy)%5000)+'ms"/>'}x+=w;k++}return s}
+var AMIS='<text x="200" y="34" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="900" font-size="21" fill="#fff">¡Feliz día del Amor y la Amistad!</text>';
 var ESC={
 /* ===== NAVIDAD ===== */
 'nv-chimenea':{n:'Chimenea con botas',t:'La chimenea de',bg:'linear-gradient(170deg,#3a1d14,#5a2a1a 55%,#2a120c)',img:['#3a1d14','#2a120c'],fx:'chispas',
@@ -1291,26 +1292,26 @@ var ESC={
    s+=adG(i,'<path d="M'+(x-13)+' '+y+' l4 -22 h18 l4 22z" fill="#f6d4a8" stroke="#d9a76a"/><path d="M'+(x-16)+' '+(y-22)+' q0 -18 16 -20 q16 2 16 20z" fill="'+c+'"/><circle cx="'+x+'" cy="'+(y-44)+'" r="4" fill="#e2483f"/>'+emoT(x,y-28,11,g.emoji),'pop')}
   return s+mas(n,max,350,240)}},
 /* ===== SAN VALENTÍN ===== */
-'am-frasco':{n:'Frasco de corazones',t:'El frasco de amor de',bg:'linear-gradient(170deg,#8e0e3c,#c2185b 60%,#ff7aa2)',img:['#8e0e3c','#ff7aa2'],fx:'corazones',
+'am-frasco':{n:'Frasco de cariño',t:'El frasco de cariño de',bg:'linear-gradient(170deg,#8e0e3c,#c2185b 60%,#ff7aa2)',img:['#8e0e3c','#ff7aa2'],fx:'corazones',
  svg:function(R){var s='<g transform="translate(200,250)"><path d="M-90 -110 Q-102 -80 -100 -40 L-94 120 Q-92 140 -72 140 L72 140 Q92 140 94 120 L100 -40 Q102 -80 90 -110z" fill="rgba(255,255,255,.18)" stroke="rgba(255,255,255,.9)" stroke-width="3"/>';
   var n=R.length,max=28;for(var i=0;i<Math.min(n,max);i++){var g=R[i],x=-68+((i*37)%136),y=118-Math.floor(i/5)*24,c=colDe(g);s+=adG(i,'<path d="'+corazonP(x,y,14)+'" fill="'+(g.icono==='rojo'||!g.icono?'#ff2d6b':c)+'" stroke="#fff" stroke-width="1"/>'+emoT(x,y-1,10,g.emoji),'pop')}
   s+='<rect x="-74" y="-136" width="148" height="28" rx="8" fill="#c9356b" stroke="#fff" stroke-width="2"/><path d="M-80 -70 Q-86 20 -78 110" stroke="#fff" stroke-width="5" opacity=".45" fill="none" stroke-linecap="round"/>';
-  s+='<g transform="translate(0,-40)"><rect x="-48" y="-18" width="96" height="36" rx="8" fill="#fff6f9"/><text y="7" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="900" font-size="17" fill="#c9356b">Para ti</text></g></g>';
+  s+='<g transform="translate(0,-40)"><rect x="-58" y="-18" width="116" height="36" rx="8" fill="#fff6f9"/><text y="7" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="900" font-size="15" fill="#c9356b">Con cariño</text></g></g>';s=AMIS+s;
   return s+mas(n,max,350,425)}},
-'am-cartas':{n:'Tendedero de cartas',t:'Las cartas de amor para',bg:'linear-gradient(170deg,#5a1030,#9b2b4a 60%,#e06a7a)',img:['#5a1030','#e06a7a'],fx:'corazones',
- svg:function(R){var s='<text x="200" y="60" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-weight="700" font-size="34" fill="#fff">Con todo mi amor</text>';
+'am-cartas':{n:'Tendedero de cartas',t:'Las cartas para',bg:'linear-gradient(170deg,#5a1030,#9b2b4a 60%,#e06a7a)',img:['#5a1030','#e06a7a'],fx:'corazones',
+ svg:function(R){var s='<text x="200" y="60" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-weight="700" font-size="34" fill="#fff">Amor y Amistad</text>';
   var L=[[20,120,380,104],[20,250,380,240],[20,370,380,362]];L.forEach(function(l){s+='<path d="M'+l[0]+' '+l[1]+' Q200 '+(l[1]+30)+' '+l[2]+' '+l[3]+'" stroke="#f6d4a8" stroke-width="2" fill="none"/>'});
   var n=R.length,max=21;for(var i=0;i<Math.min(n,max);i++){var g=R[i],f=Math.floor(i/7),k=i%7,l=L[f],t=(k+.5)/7,x=l[0]+(l[2]-l[0])*t,y=(1-t)*(1-t)*l[1]+2*(1-t)*t*(l[1]+30)+t*t*l[3],c=colDe(g);
    s+=adG(i,'<rect x="'+(x-2)+'" y="'+(y-6)+'" width="4" height="12" fill="#c9a46a"/><rect x="'+(x-20)+'" y="'+(y+4)+'" width="40" height="28" rx="2" fill="#fff6f0"/><path d="M'+(x-20)+' '+(y+4)+' l20 16 l20 -16" stroke="#e0b8b0" fill="none"/><path d="'+corazonP(x,y+19,6)+'" fill="'+c+'"/>'+emoT(x+14,y+28,8,g.emoji),'')}
   return s+mas(n,max,350,425)}},
-'am-globo':{n:'Globo de corazón',claro:1,t:'El globo de amor de',bg:'linear-gradient(175deg,#ffb3c7,#ff7aa2 55%,#c9356b)',img:['#ff7aa2','#c9356b'],fx:'corazones',
+'am-globo':{n:'Globo de corazón',claro:1,t:'El globo de',bg:'linear-gradient(175deg,#ffb3c7,#ff7aa2 55%,#c9356b)',img:['#ff7aa2','#c9356b'],fx:'corazones',
  svg:function(R){var s='';for(var c=0;c<5;c++){var cx=rnd(c+101)*400,cy=60+rnd(c+102)*300;s+='<g fill="#fff" opacity=".35"><ellipse cx="'+cx+'" cy="'+cy+'" rx="34" ry="13"/><ellipse cx="'+(cx+18)+'" cy="'+(cy-8)+'" rx="20" ry="12"/></g>'}
   s+='<g class="fl"><path d="'+corazonP(200,150,92)+'" fill="#e2185b"/><path d="'+corazonP(200,150,92)+'" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="3"/><path d="M150 100 q-20 30 -10 60" stroke="#fff" stroke-width="8" opacity=".35" fill="none" stroke-linecap="round"/><path d="M170 236 L182 292 M230 236 L218 292" stroke="#7a4a2a" stroke-width="2"/><rect x="178" y="290" width="44" height="34" rx="5" fill="#a0632e"/><rect x="178" y="290" width="44" height="8" fill="#7a4a2a"/></g>';
-  var n=R.length,max=20;for(var i=0;i<Math.min(n,max);i++){var g=R[i],x=30+rnd(i+111)*340,y=40+rnd(i+112)*370;if(Math.abs(x-200)<100&&y<330)x=x<200?x-100:x+100;x=Math.max(24,Math.min(376,x));var c=colDe(g);s+=adG(i,'<path d="M'+x.toFixed(0)+' '+(y+12).toFixed(0)+' q-4 14 2 24" stroke="#fff" fill="none" stroke-width=".8"/><path d="'+corazonP(x,y,14)+'" fill="'+c+'"/>'+emoT(x,y-1,10,g.emoji),'fl')}
+  s+=AMIS.replace('fill="#fff"','fill="#c2185b"');var n=R.length,max=20;for(var i=0;i<Math.min(n,max);i++){var g=R[i],x=30+rnd(i+111)*340,y=40+rnd(i+112)*370;if(Math.abs(x-200)<100&&y<330)x=x<200?x-100:x+100;x=Math.max(24,Math.min(376,x));var c=colDe(g);s+=adG(i,'<path d="M'+x.toFixed(0)+' '+(y+12).toFixed(0)+' q-4 14 2 24" stroke="#fff" fill="none" stroke-width=".8"/><path d="'+corazonP(x,y,14)+'" fill="'+c+'"/>'+emoT(x,y-1,10,g.emoji),'fl')}
   return s+mas(n,max,350,425)}},
-'am-arbol':{n:'Árbol de corazones',t:'El árbol del amor de',bg:'linear-gradient(170deg,#3a0f2a,#7a1f4a 60%,#c2416b)',img:['#3a0f2a','#c2416b'],fx:'corazones',
+'am-arbol':{n:'Árbol de la amistad',t:'El árbol de la amistad de',bg:'linear-gradient(170deg,#3a0f2a,#7a1f4a 60%,#c2416b)',img:['#3a0f2a','#c2416b'],fx:'corazones',
  svg:function(R){var s='<ellipse cx="200" cy="420" rx="200" ry="26" fill="#2a0a1e"/><path d="M190 420 C190 360 182 320 160 280 M190 400 C200 340 220 300 250 266 M186 340 C160 320 130 300 110 300 M200 330 C230 316 270 300 300 304 M175 300 C170 250 150 210 140 180 M215 290 C225 240 250 200 270 176" stroke="#5a2e1a" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M180 440 L186 380 L204 380 L210 440Z" fill="#5a2e1a"/>';
-  var H=[[140,170],[160,140],[200,126],[240,140],[268,170],[120,210],[160,200],[200,180],[240,196],[282,214],[100,256],[140,250],[180,236],[220,232],[260,244],[300,262],[110,296],[150,284],[250,282],[296,300],[200,270],[130,140],[270,130],[200,94]];
+  s=AMIS+s;var H=[[140,170],[160,140],[200,126],[240,140],[268,170],[120,210],[160,200],[200,180],[240,196],[282,214],[100,256],[140,250],[180,236],[220,232],[260,244],[300,262],[110,296],[150,284],[250,282],[296,300],[200,270],[130,140],[270,130],[200,94]];
   var n=R.length,max=H.length;for(var i=0;i<Math.min(n,max);i++){var g=R[i],p=H[i],c=colDe(g);s+=adG(i,'<path d="'+corazonP(p[0],p[1],16)+'" fill="'+(g.icono==='verde'?'#ff6b9a':c)+'" stroke="#fff" stroke-opacity=".6"/>'+emoT(p[0],p[1]-1,10,g.emoji),'')}
   for(var j=n;j<Math.min(max,n+6);j++){var q=H[j];s+='<path d="'+corazonP(q[0],q[1],8)+'" fill="#ff9dbd" opacity=".35"/>'}
   return s+mas(n,max,350,40)}},
@@ -1584,7 +1585,7 @@ function canalesHTML(){return '<div class="canales"><h3 style="font-family:Fraun
 function pantallaCrear(){
   document.title='Crea tu árbol de regalos y deseos | UltraOfertas';
   app.innerHTML='<section class="hero"><div class="nieve" id="nv"></div><div class="wrap grid2">'+
-  '<div><h1>Tu árbol de regalos <em>y deseos</em></h1>'+actividadHTML()+'<p class="lead">Crea tu árbol gratis y compártelo: tus amigos y familia te dejan mensajes secretos que solo tú lees cuando se abre en Navidad, Año Nuevo, Reyes, tu cumpleaños, San Valentín, Día de las Madres o la fecha que elijas. Elige entre más de 30 diseños con música. Y si alguien quiere regalarte algo, verá tu lista de deseos.</p>'+
+  '<div><h1>Tu árbol de regalos <em>y deseos</em></h1>'+actividadHTML()+'<p class="lead">Crea tu árbol gratis y compártelo: tus amigos y familia te dejan mensajes secretos que solo tú lees cuando se abre en Navidad, Año Nuevo, Reyes, tu cumpleaños, el Día del Amor y la Amistad, Día de las Madres o la fecha que elijas. Elige entre más de 30 diseños con música. Y si alguien quiere regalarte algo, verá tu lista de deseos.</p>'+
   '<div class="escena" id="esc">'+escenaSVG(['rojo','dorado','azul','verde','rosa','morado','rojo','dorado','azul','verde','rosa','morado'].map(function(c,i){return {icono:c,emoji:EMOJIS[i]}}))+'</div></div>'+
   '<div class="tarjeta" id="crear"><h2 style="font-size:26px">Crea tu árbol</h2>'+
   '<label class="campo"><span>¿De quién es el árbol?</span><input id="c-nombre" maxlength="40" placeholder="Ej. Ana, La familia Pérez, Mateo"></label>'+
@@ -1814,7 +1815,7 @@ var c1="#2f8f68",c2="#e2483f",c3="#f0b630",c4="#3f78e0",c5="#9156db",c6="#ec6fa6
 new Chart(document.getElementById("uoa1"),{type:"line",data:{labels:S.dias,datasets:[{label:"Árboles",data:S.serie.arboles,borderColor:c1,backgroundColor:c1+"33",fill:true,tension:.35},{label:"Mensajes",data:S.serie.mensajes,borderColor:c2,tension:.35},{label:"Deseos",data:S.serie.deseos,borderColor:c3,tension:.35},{label:"Intercambios",data:S.serie.intercambios,borderColor:c5,tension:.35}]},options:{responsive:true,interaction:{mode:"index",intersect:false},scales:{y:{beginAtZero:true,ticks:{precision:0}}}}});
 var k=S.kpi;new Chart(document.getElementById("uoa2"),{type:"bar",data:{labels:["Visitas","Mensajes","Deseos","Clics tienda","Clics tarjeta"],datasets:[{data:[k.visitas,k.mensajes,k.deseos,k.clics,k.clics_tarjeta],backgroundColor:[c4,c2,c3,c1,c5],borderRadius:6}]},options:{indexAxis:"y",plugins:{legend:{display:false}},scales:{x:{beginAtZero:true,ticks:{precision:0}}}}});
 new Chart(document.getElementById("uoa3"),{type:"bar",data:{labels:S.dias,datasets:[{label:"Clics a tiendas",data:S.serie.clics_tienda,backgroundColor:c1,borderRadius:4},{label:"Clics a tarjetas",data:S.serie.clics_tarjeta,backgroundColor:c5,borderRadius:4},{label:"Búsquedas",data:S.serie.busquedas,type:"line",borderColor:c3,tension:.35}]},options:{scales:{x:{stacked:true},y:{stacked:true,beginAtZero:true,ticks:{precision:0}}}}});
-var oc={navidad:"Navidad",anionuevo:"Año Nuevo",reyes:"Reyes",cumple:"Cumpleaños",amor:"San Valentín",mama:"Día de las Madres",grad:"Graduación",fecha:"Otra fecha"};new Chart(document.getElementById("uoa4"),{type:"doughnut",data:{labels:S.ocasion.map(function(x){return oc[x.k]||x.k}),datasets:[{data:S.ocasion.map(function(x){return +x.n}),backgroundColor:[c1,c5,c3,c4]}]},options:{plugins:{legend:{position:"bottom"}}}});
+var oc={navidad:"Navidad",anionuevo:"Año Nuevo",reyes:"Reyes",cumple:"Cumpleaños",amor:"Amor y Amistad",mama:"Día de las Madres",grad:"Graduación",fecha:"Otra fecha"};new Chart(document.getElementById("uoa4"),{type:"doughnut",data:{labels:S.ocasion.map(function(x){return oc[x.k]||x.k}),datasets:[{data:S.ocasion.map(function(x){return +x.n}),backgroundColor:[c1,c5,c3,c4]}]},options:{plugins:{legend:{position:"bottom"}}}});
 var hs=[];for(var i=0;i<24;i++){hs.push(0)}S.hora.forEach(function(x){hs[+x.h]=+x.n});new Chart(document.getElementById("uoa5"),{type:"bar",data:{labels:hs.map(function(_,i){return i+"h"}),datasets:[{label:"Mensajes",data:hs,backgroundColor:c2,borderRadius:4}]},options:{plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,ticks:{precision:0}}}}});
 var tn={clasico:"Clásico",nevado:"Nevado",dorado:"Dorado",rosa:"Rosa",reyes:"Reyes"};new Chart(document.getElementById("uoa6"),{type:"doughnut",data:{labels:S.tema.map(function(x){return tn[x.k]||x.k}),datasets:[{data:S.tema.map(function(x){return +x.n}),backgroundColor:[c1,"#9fd3c7",c3,c6,c5]}]},options:{plugins:{legend:{position:"bottom"}}}});
 })();</script></div>';
