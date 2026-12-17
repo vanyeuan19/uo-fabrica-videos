@@ -248,7 +248,7 @@ function uoarbol_abierto($a) {
 /* v5: eventos, diseños (máx. 12 letras) y músicas permitidas */
 function uoarbol_cat() {
     return array(
-        'navidad' => array('d' => array('clasico', 'nevado', 'dorado', 'rosa', 'nv-chimenea', 'nv-casita', 'nv-trineo'), 'm' => array('nochepaz', 'jingle', 'wewish', 'deck'), 'e' => '🎄'),
+        'navidad' => array('d' => array('clasico', 'nv-chimenea', 'nv-casita', 'nv-trineo'), 'm' => array('nochepaz', 'jingle', 'wewish', 'deck'), 'e' => '🎄'),
         'anionuevo' => array('d' => array('an-globos', 'an-bola', 'an-brindis', 'an-uvas'), 'm' => array('auld', 'alegria', 'turca', 'canon'), 'e' => '🎆'),
         'reyes' => array('d' => array('re-rosca', 're-camellos', 're-zapatos', 'reyes'), 'm' => array('adeste', 'hark', 'joy', 'tannen'), 'e' => '👑'),
         'cumple' => array('d' => array('cu-pastel', 'cu-globos', 'cu-pinata', 'cu-cupcakes'), 'm' => array('hbd', 'cucaracha', 'minueto', 'turca'), 'e' => '🎂'),
@@ -495,8 +495,9 @@ function uoarbol_ajax() {
         if ($priv && (mb_strlen($pw) < 4 || mb_strlen($pw) > 40)) { uoarbol_json(array('ok' => false, 'error' => $tipo === 'bebe' ? 'El árbol de tu bebé es privado: elige una contraseña de 4 a 40 letras o números.' : 'La contraseña debe tener de 4 a 40 letras o números.')); }
         $codigo = uoarbol_codigo_nuevo(); if ($codigo === '') { uoarbol_json(array('ok' => false, 'error' => 'Intenta de nuevo.')); }
         $clave = wp_generate_password(20, false, false);
+        $ac = sanitize_key($R('ac')); $estilo0 = in_array($ac, array('pino', 'bosque', 'nevado', 'dorado', 'rosa', 'rojo', 'morado', 'azul', 'turquesa', 'plata', 'negro', 'champana'), true) ? wp_json_encode(array('ac' => $ac)) : ''; /* v15: color del árbol */
         $wpdb->insert(uoarbol_t('a'), array('codigo' => $codigo, 'clave' => hash('sha256', $clave . wp_salt('auth')), 'nombre' => $nombre, 'ocasion' => $oc, 'tema' => $tema, 'musica' => $musica,
-            'abre' => $abre->format('Y-m-d H:i:s'), 'tope' => $tope, 'correo' => $correo, 'creado' => $ahora, 'ip' => uoarbol_ip(), 'privado' => $priv ? 1 : 0, 'pclave' => $priv ? uoarbol_pw($codigo, $pw) : '', 'tipo' => $tipo));
+            'abre' => $abre->format('Y-m-d H:i:s'), 'tope' => $tope, 'correo' => $correo, 'creado' => $ahora, 'ip' => uoarbol_ip(), 'privado' => $priv ? 1 : 0, 'pclave' => $priv ? uoarbol_pw($codigo, $pw) : '', 'tipo' => $tipo, 'estilo' => $estilo0));
         if (!$wpdb->insert_id) { uoarbol_json(array('ok' => false, 'error' => 'No se pudo crear. Intenta de nuevo.')); }
         uoarbol_ev('arbol');
         uoarbol_json(array('ok' => true, 'codigo' => $codigo, 'clave' => $clave, 'url' => uoarbol_url($codigo . '/')));
@@ -716,7 +717,7 @@ function uoarbol_ajax() {
         $cambio = array(); $err = '';
         if (isset($_REQUEST['bienvenida'])) { $b = uoarbol_txt($R('bienvenida'), 200); if ($b !== '' && !uoarbol_limpio($b, true)) { uoarbol_json(array('ok' => false, 'error' => 'Tu bienvenida tiene palabras no permitidas.')); } $cambio['bienvenida'] = $b; $cambio['bien_rep'] = 0; }
         if (isset($_REQUEST['estilo'])) { $es = json_decode(wp_unslash((string) $R('estilo')), true); $ok = array();
-            if (is_array($es)) { if (isset($es['f']) && in_array($es['f'], array('', 'noche', 'bosque', 'vino', 'oceano', 'atardecer', 'rosa', 'dorado', 'cielo'), true)) { $ok['f'] = $es['f']; } if (isset($es['p']) && in_array($es['p'], array('', 'nieve', 'chispas', 'confeti', 'corazones', 'petalos', 'estrellas', 'fuegos', 'nada'), true)) { $ok['p'] = $es['p']; } }
+            if (is_array($es)) { if (isset($es['f']) && in_array($es['f'], array('', 'noche', 'bosque', 'vino', 'oceano', 'atardecer', 'rosa', 'dorado', 'cielo'), true)) { $ok['f'] = $es['f']; } if (isset($es['p']) && in_array($es['p'], array('', 'nieve', 'chispas', 'confeti', 'corazones', 'petalos', 'estrellas', 'fuegos', 'nada'), true)) { $ok['p'] = $es['p']; } if (isset($es['ac']) && in_array($es['ac'], array('pino', 'bosque', 'nevado', 'dorado', 'rosa', 'rojo', 'morado', 'azul', 'turquesa', 'plata', 'negro', 'champana'), true)) { $ok['ac'] = $es['ac']; } }
             $cambio['estilo'] = wp_json_encode(array_filter($ok)); }
         if (trim((string) $R('fecha')) !== '' && !$abierto) { $d = uoarbol_fecha_ocasion('fecha', $R('fecha'));
             if ($d && preg_match('~^(\d{1,2}):(\d{2})$~', (string) $R('hora'), $hm)) { $d->setTime(min(23, (int) $hm[1]), min(59, (int) $hm[2])); }
@@ -1127,6 +1128,7 @@ h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.12;margin:0 0 10px}
 .a3-bt{position:absolute;right:6px;bottom:6px;z-index:3;border:0;border-radius:999px;background:rgba(0,0,0,.42);color:#fff;font:800 12px Nunito,sans-serif;padding:6px 11px;cursor:pointer}
 .a3-pista{position:absolute;left:50%;top:12px;transform:translateX(-50%);z-index:3;background:rgba(0,0,0,.5);color:#fff;font:800 13px Nunito,sans-serif;padding:7px 13px;border-radius:999px;transition:opacity .6s;pointer-events:none;white-space:nowrap}.a3-pista.fuera{opacity:0}.escena:not(.con3d) .a3-pista{display:none}
 @media (max-width:380px){.cj-mats{grid-template-columns:repeat(2,1fr)}}
+.acol{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-bottom:12px}.acol .ac{display:flex;flex-direction:column;align-items:center;gap:3px;border:0;background:none;cursor:pointer;padding:2px;font:800 10.5px Nunito,sans-serif;color:var(--tinta)}.acol .ac i{width:34px;height:34px;border-radius:50%;border:2px solid rgba(0,0,0,.12);display:block}.acol .ac.on i{box-shadow:0 0 0 2px var(--papel),0 0 0 4px var(--tinta)}
 .colores{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:8px}
 .colores label{cursor:pointer}
 .colores input{position:absolute;opacity:0}
@@ -1316,6 +1318,22 @@ var TEMAS={
   rosa:{n:'Rosa',a:['#f7a8c9','#d0548c'],b:['#f294bb','#b9427a'],tronco:'#6b3f3a',guir:'#fff1f6',sombra:'#6d1f45',nieve:0},
   reyes:{n:'Reyes',a:['#9a6be0','#5b2ea6'],b:['#8b5bd6','#4a2391'],tronco:'#5a3a22',guir:'#f2c14e',sombra:'#2b1259',nieve:0,corona:1}
 };
+/* v15 (17 dic): un solo árbol con paleta de colores (antes: clásico, nevado, dorado y rosa como diseños aparte) */
+var ACOL={pino:{n:'Pino',a:['#4cc08a','#1d7a53'],b:['#43b47f','#18694a'],guir:'#f2c14e',sombra:'#0d3b28',nieve:0},
+ bosque:{n:'Bosque',a:['#2f8f5e','#0f4a30'],b:['#2a8456','#0c3f28'],guir:'#f2c14e',sombra:'#06261a',nieve:0},
+ nevado:{n:'Nevado',a:['#d9f0ec','#7fb8ad'],b:['#c8e6e0','#6aa79b'],guir:'#ffffff',sombra:'#2c5a52',nieve:1},
+ dorado:{n:'Dorado',a:['#f6d77c','#c08d1f'],b:['#efcb62','#a97812'],guir:'#fff3c4',sombra:'#5a3d05',nieve:0},
+ rosa:{n:'Rosa',a:['#f7a8c9','#d0548c'],b:['#f294bb','#b9427a'],guir:'#fff1f6',sombra:'#6d1f45',nieve:0},
+ rojo:{n:'Rojo',a:['#e5514f','#a3202a'],b:['#d9433f','#8f1a23'],guir:'#ffe08a',sombra:'#4a0b10',nieve:0},
+ morado:{n:'Morado',a:['#9a6be0','#5b2ea6'],b:['#8b5bd6','#4a2391'],guir:'#f2c14e',sombra:'#2b1259',nieve:0},
+ azul:{n:'Azul',a:['#5b8fe8','#2448a6'],b:['#4f82de','#1d3c93'],guir:'#fff3c4',sombra:'#0f1f52',nieve:0},
+ turquesa:{n:'Turquesa',a:['#45c4c0','#13807d'],b:['#3ab6b2','#0f716e'],guir:'#fff3c4',sombra:'#06403e',nieve:0},
+ plata:{n:'Plateado',a:['#f2f4f7','#aab4c0'],b:['#e6eaef','#97a3b1'],guir:'#ffffff',sombra:'#4a5562',nieve:1},
+ negro:{n:'Negro',a:['#4a4f57','#15171b'],b:['#40454c','#101215'],guir:'#f2c14e',sombra:'#000000',nieve:0},
+ champana:{n:'Champaña',a:['#f3e3c3','#c9a86b'],b:['#ecd8b2','#b8945a'],guir:'#ffffff',sombra:'#5a4320',nieve:0}};
+function temaDe(tema,ac){var T=TEMAS[tema]||TEMAS.clasico;if(ac&&ACOL[ac]){var o={};for(var k in T)o[k]=T[k];var c=ACOL[ac];['a','b','guir','sombra','nieve'].forEach(function(k){o[k]=c[k]});return o}return T}
+function acDe(tema){try{return (typeof estado!=='undefined'&&estado&&estado.tema===tema)?(estiloDe(estado).ac||''):''}catch(_){return ''}}
+function acolHTML(sel,attr){return '<div class="acol">'+Object.keys(ACOL).map(function(k){var c=ACOL[k];return '<button type="button" class="ac'+(sel===k?' on':'')+'" '+attr+'="'+k+'" aria-label="'+c.n+'"><i style="background:linear-gradient(135deg,'+c.a[0]+','+c.a[1]+')"></i><span>'+c.n+'</span></button>'}).join('')+'</div>'}
 var EMOJIS=['🎁','❤️','⭐','🎄','⛄','🦌','🎅','👑','✨','🦄','🌸','🐶','🐱','⚽','🎮','🍫'];
 function nivelDe(n){return n>=20?4:n>=10?3:n>=5?2:1}
 function rnd(i){var x=Math.sin(i*9301+49297)*233280;return x-Math.floor(x)}
@@ -1345,7 +1363,7 @@ var SVGN=0;
 function escenaSVG(regalos,opt){opt=opt||{};regalos=regalos||[];if(ESC[opt.tema])return escenaNueva(regalos,opt);var k=++SVGN;return escenaArbol(regalos,opt).replace(/(id="|url\(#)(t1|t2|halo|suelo|brillo)(?=["\)])/g,'$1$2_'+k)}
 function escenaArbol(regalos,opt){
   opt=opt||{};regalos=regalos||[];
-  var T=TEMAS[opt.tema]||TEMAS.clasico,n=regalos.length,nv=nivelDe(n),max=22,vis=regalos.slice(0,max);
+  var T=temaDe(opt.tema,opt.ac!=null?opt.ac:acDe(opt.tema)),n=regalos.length,nv=nivelDe(n),max=22,vis=regalos.slice(0,max);
   var guir=[[[150,138],[250,150]],[[128,196],[272,210]],[[104,256],[296,272]],[[84,318],[316,332]]],luces='',k=0,lc=['#ffd36b','#ff7a6b','#7fd4ff','#fff3c4','#9dffb8'];
   guir.forEach(function(gr,gi){var m=6+gi*2+(nv>=3?4:0);for(var j=0;j<=m;j++){var t=j/m,x=gr[0][0]+(gr[1][0]-gr[0][0])*t,y=gr[0][1]+(gr[1][1]-gr[0][1])*t+Math.sin(t*Math.PI)*14;
     luces+='<circle class="bombilla" cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+(nv>=3?3.6:4.2)+'" fill="'+lc[k%5]+'" style="animation-delay:'+((k*137)%1600)+'ms"/>';k++}});
@@ -1448,7 +1466,7 @@ var SON={ctx:null,on:false,tm:null,
 
 /* ---------- Eventos, diseños y música (v5) ---------- */
 var EVENTOS={
-  navidad:{n:'Navidad',e:'🎄',f:'25 de diciembre',d:['clasico','nevado','dorado','rosa','nv-chimenea','nv-casita','nv-trineo'],m:['nochepaz','jingle','wewish','deck']},
+  navidad:{n:'Navidad',e:'🎄',f:'25 de diciembre',d:['clasico','nv-chimenea','nv-casita','nv-trineo'],m:['nochepaz','jingle','wewish','deck']},
   anionuevo:{n:'Año Nuevo',e:'🎆',f:'31 dic → 1 de enero',d:['an-globos','an-bola','an-brindis','an-uvas'],m:['auld','alegria','turca','canon']},
   reyes:{n:'Día de Reyes',e:'👑',f:'6 de enero',d:['re-rosca','re-camellos','re-zapatos','reyes'],m:['adeste','hark','joy','tannen']},
   cumple:{n:'Cumpleaños',e:'🎂',f:'tú eliges el día',fecha:1,d:['cu-pastel','cu-globos','cu-pinata','cu-cupcakes'],m:['hbd','cucaracha','minueto','turca']},
@@ -1628,10 +1646,10 @@ function a3Regalo(T,k,i){
  g.add(tg);g.userData.tapa=tg;g.userData.h=h;return g}
 function a3Emoji(T,e){var cv=document.createElement('canvas');cv.width=cv.height=96;var x=cv.getContext('2d');x.font='64px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(e||'🎁',48,54);var t=new T.CanvasTexture(cv);t.colorSpace=T.SRGBColorSpace;return new T.Sprite(new T.SpriteMaterial({map:t,depthWrite:false}))}
 function a3Monta(cont,r,opt){
- if(!cont||!a3Puede()||ESC[r.tema])return;opt=opt||{};
+ if(cont)cont.classList.remove('con3d');if(!cont||!a3Puede()||ESC[r.tema])return;opt=opt||{};
  a3Three().then(function(T){if(!document.body.contains(cont))return;
   var svg=cont.querySelector('svg.escena-svg');if(!svg)return;
-  var TM=TEMAS[r.tema]||TEMAS.clasico,cv=document.createElement('canvas'),pref='1';try{pref=localStorage.getItem('uoarbol3d')||'1'}catch(_){}cv.className='a3';if(pref!=='0')cont.classList.add('con3d');cont.insertBefore(cv,cont.firstChild);
+  var TM=temaDe(r.tema,estiloDe(r).ac),cv=document.createElement('canvas'),pref='1';try{pref=localStorage.getItem('uoarbol3d')||'1'}catch(_){}cv.className='a3';if(pref!=='0')cont.classList.add('con3d');cont.insertBefore(cv,cont.firstChild);
   var rd;try{rd=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'low-power'})}catch(_){cv.remove();cont.classList.remove('con3d');return}
   rd.setPixelRatio(Math.min(window.devicePixelRatio||1,2));rd.outputColorSpace=T.SRGBColorSpace;rd.toneMapping=T.NoToneMapping;
   var sc=new T.Scene(),cam=new T.PerspectiveCamera(32,400/440,.1,100);cam.position.set(0,3.3,12.4);cam.lookAt(0,2.0,0);
@@ -1955,7 +1973,7 @@ function escenaNueva(regalos,opt){
   var d=ESC[opt.tema],n=regalos.length,nv=nivelDe(n);
   return '<svg xmlns="http://www.w3.org/2000/svg" class="escena-svg esc2 nivel-'+nv+'" viewBox="0 0 400 440" width="400" height="440" role="img" aria-label="'+esc(d.n)+' con '+n+' mensajes">'+d.svg(regalos,opt)+'</svg>';
 }
-function disenoDe(t){return ESC[t]||(TEMAS[t]?{n:TEMAS[t].n==='Reyes'?'Árbol de Reyes':'Árbol '+TEMAS[t].n.toLowerCase(),t:'El árbol de',bg:'',img:null,fx:'nieve'}:null)}
+function disenoDe(t){return ESC[t]||(TEMAS[t]?{n:TEMAS[t].n==='Reyes'?'Árbol de Reyes':(t==='clasico'?'Árbol de Navidad':'Árbol '+TEMAS[t].n.toLowerCase()),t:'El árbol de',bg:'',img:null,fx:'nieve'}:null)}
 function tituloDe(r){var d=disenoDe(r.tema)||disenoDe('clasico');return d.t}
 function muestra(n){var cj=['cu.br.00.0','so.lu.03.2','al.me.04.4','pl.es.07.0','cu.co.10.1','so.ho.11.2','al.ra.00.2','cu.ma.06.0','pl.lu.13.0','cu.me.09.1','so.es.01.0','al.co.12.2','cu.ho.14.3','pl.br.02.5'];return ['rojo','dorado','azul','verde','rosa','morado','rojo','dorado','azul','verde','rosa','morado','rojo','dorado'].slice(0,n||12).map(function(c,i){return {icono:c,caja:cj[i],emoji:EMOJIS[i%EMOJIS.length]}})}
 function fondoHero(el,tema){if(!el)return;var d=ESC[tema];el.style.background=d?d.bg:'';el.setAttribute('data-fx',d?d.fx:'nieve')}
@@ -2022,6 +2040,7 @@ function initPersonaliza(r){var v=$('#p-voz');if(v){grabadora(v,30,function(b){P
   var pf=$('#p-foto');if(pf)pf.addEventListener('change',function(){eligeFoto(pf,function(b){if(!b)return;toast('Subiendo…');apiArch('perfil',{codigo:C.codigo,clave:clave},{foto:b}).then(function(x){toast(x.ok?'📷 ¡Listo, ya está tu foto!':(x.error||'No se pudo'));cargar()})})})}
 function guardaEstilo(cambio){var e=Object.assign({},estiloDe(estado),cambio);Object.keys(e).forEach(function(k){if(!e[k])delete e[k]});api('perfil',{codigo:C.codigo,clave:clave,estilo:JSON.stringify(e)},true).then(function(x){if(x.ok){toast('✨ Guardado');cargar()}else{toast(x.error||'No se pudo')}})}
 function accionesPZ(t){
+  if(t.hasAttribute('data-ac-a')){guardaEstilo({ac:t.getAttribute('data-ac-a')});return true}
   if(t.hasAttribute('data-fondo-a')){guardaEstilo({f:t.getAttribute('data-fondo-a')});return true}
   if(t.hasAttribute('data-efecto')){guardaEstilo({p:t.getAttribute('data-efecto')});return true}
   if(t.hasAttribute('data-pz')){var a=t.getAttribute('data-pz');t.disabled=true;
@@ -2108,7 +2127,7 @@ function compartirImagen(tipo,fondo){
 function previewCompartir(fondo){var im=$('#img-prev');if(!im||!estado)return;imagenArbol(estado,'historia',fondo).then(function(b){var u=URL.createObjectURL(b);im.onload=function(){setTimeout(function(){URL.revokeObjectURL(u)},1000)};im.src=u}).catch(function(){})}
 
 /* ---------- Dueño: estilos, pista diaria, avisos, abrir uno por uno ---------- */
-function temasHTML(r){var ev=evDe(r);return '<div class="disenos">'+ev.d.map(function(k){return disenoBtn(k,(r.tema||ev.d[0])===k,'data-tema')}).join('')+'</div>'}
+function temasHTML(r){var ev=evDe(r),d=ev.d.slice();if(d.indexOf(r.tema)<0&&TEMAS[r.tema])d.unshift(r.tema);return '<div class="disenos">'+d.map(function(k){return disenoBtn(k,(r.tema||ev.d[0])===k,'data-tema')}).join('')+'</div>'+(TEMAS[r.tema]?'<p style="margin:10px 0 6px;font-weight:800;font-size:14.5px">🎨 Color del árbol</p>'+acolHTML(estiloDe(r).ac||'','data-ac-a'):'')}
 function disenoBtn(k,on,attr){var d=disenoDe(k),bg=ESC[k]?ESC[k].bg:'linear-gradient(170deg,#0d2a22,#123a2f)';return '<button type="button" class="diseno'+(on?' activo':'')+'" '+attr+'="'+k+'" style="background:'+bg+'"><i class="mini">'+escenaSVG(muestra(8),{tema:k,sinBolas:0})+'</i><span>'+esc(d.n)+'</span></button>'}
 function musicasHTML(ev,sel,attr){return ev.m.map(function(k){return '<span class="chip mus'+(sel===k?' activo':'')+'"><b '+attr+'="'+k+'" style="cursor:pointer">🎵 '+esc(CANCIONES[k].n)+'</b><button type="button" class="oir" data-oir="'+k+'">▶ Escuchar</button></span>'}).join('')+'<span class="chip mus'+(sel==='no'?' activo':'')+'"><b '+attr+'="no" style="cursor:pointer">🔇 Sin música</b></span>'}
 function nivelHTML(r){var n=r.regalos.length,nv=nivelDe(n),sig=nv===1?5:nv===2?10:nv===3?20:0,nom=(esArbol(r.tema)?['','🌱 Arbolito','✨ Árbol nevado','💡 Árbol brillante','🌟 Árbol de estrella']:['','🌱 Comenzando','✨ Bonito','💡 Brillante','🌟 Espectacular'])[nv];
@@ -2336,7 +2355,7 @@ function canalesHTML(){return '<div class="canales"><h3 style="font-family:Fraun
 function pantallaCrear(){
   document.title='Crea tu árbol de regalos y deseos | UltraOfertas';
   app.innerHTML='<section class="hero"><div class="nieve" id="nv"></div><div class="wrap grid2">'+
-  '<div><h1 class="h-crear">Tu árbol de regalos <em>y deseos</em></h1>'+'<div class="escena" id="esc">'+escenaSVG(muestra(12))+'</div>'+actividadHTML()+'<p class="lead">Crea tu árbol gratis y compártelo: tus amigos y familia te dejan mensajes secretos que solo tú lees cuando se abre en Navidad, Año Nuevo, Reyes, tu cumpleaños, el Día del Amor y la Amistad, Día de las Madres o la fecha que elijas. Elige entre más de 30 diseños con música. Y si alguien quiere regalarte algo, verá tu lista de deseos.</p></div>'+
+  '<div><h1 class="h-crear">Tu árbol de regalos <em>y deseos</em></h1>'+'<div class="escena" id="esc">'+escenaSVG(muestra(12))+'</div>'+actividadHTML()+'<p class="lead">Crea tu árbol gratis y compártelo: tus amigos y familia te dejan mensajes secretos que solo tú lees cuando se abre en Navidad, Año Nuevo, Reyes, tu cumpleaños, el Día del Amor y la Amistad, Día de las Madres o la fecha que elijas. Elige entre más de 25 diseños con música. Y si alguien quiere regalarte algo, verá tu lista de deseos.</p></div>'+
   '<div class="tarjeta" id="crear"><h2 style="font-size:26px">Crea tu árbol</h2>'+
   '<span style="font-weight:800;font-size:14.5px;display:block;margin-bottom:6px">¿Para quién es?</span>'+
   '<div class="ocs ev8 tipos">'+TIPOS.map(function(t,i){return '<input type="radio" name="tipo" id="tp-'+t[0]+'" value="'+t[0]+'"'+(i===0?' checked':'')+'><label for="tp-'+t[0]+'">'+t[1]+'<small>'+t[2]+'</small></label>'}).join('')+'</div>'+
@@ -2346,7 +2365,7 @@ function pantallaCrear(){
   '<label class="campo oculto" id="c-fecha-w" style="margin-top:12px"><span>¿Qué día se abre?</span><input type="date" id="c-fecha"></label>'+
   '<label class="campo oculto" id="c-hora-w"><span>¿A qué hora se abre?</span><input type="time" id="c-hora" value="00:00"></label><a href="#" id="c-otra" style="display:inline-block;margin:10px 0 2px;font-weight:800;font-size:14px;color:var(--pino)">⏰ Elegir otra fecha u hora</a>'+
   '<label class="c-priv-l"><input type="checkbox" id="c-priv"> <span><b>🔒 Hacerlo privado</b><br><small>Solo entra quien tenga la contraseña que tú elijas. Ideal para tu bebé, tu familia y amigos cercanos.</small></span></label><label class="campo oculto" id="c-pw-w"><span>Contraseña para entrar</span><input id="c-pw" maxlength="40" autocomplete="off" placeholder="Mínimo 4 letras o números"></label>'+
-  '<span style="font-weight:800;font-size:14.5px;display:block;margin:14px 0 2px">2. Elige el diseño</span><div class="disenos" id="c-dis"></div>'+
+  '<span style="font-weight:800;font-size:14.5px;display:block;margin:14px 0 2px">2. Elige el diseño</span><div class="disenos" id="c-dis"></div><div id="c-ac-w"><span style="font-weight:800;font-size:14.5px;display:block;margin:4px 0 6px">🎨 Color del árbol</span><div id="c-ac"></div></div>'+
   '<span style="font-weight:800;font-size:14.5px;display:block;margin:4px 0 2px">3. Música de fondo</span><div class="musicas" id="c-mus"></div>'+
   '<label class="campo" style="margin-top:12px"><span>Presupuesto sugerido para regalarte (opcional)</span><select id="c-tope"><option value="0">Sin tope</option><option value="200">Hasta $200</option><option value="300">Hasta $300</option><option value="500">Hasta $500</option><option value="800">Hasta $800</option><option value="1000">Hasta $1,000</option><option value="2000">Hasta $2,000</option></select><small>Sirve para sugerir ideas de regalo con descuento a tus invitados.</small></label>'+
   '<label class="campo"><span>Tu correo para recibir tarjetas de regalo (opcional)</span><input id="c-correo" type="email" inputmode="email" maxlength="120" placeholder="tu@correo.com" autocomplete="email"><small>Si lo pones, tus invitados podrán regalarte una tarjeta digital de Amazon: les diremos que la manden a este correo. No lo usamos para nada más.</small></label>'+
@@ -2359,23 +2378,23 @@ function pantallaCrear(){
   '<div class="paso"><b class="n">2</b><h3>Arma tu lista de deseos</h3><p>Pega el enlace de lo que te gustaría de Amazon, Mercado Libre u otra tienda. Nosotros sacamos la foto y el precio.</p></div>'+
   '<div class="paso"><b class="n">3</b><h3>Compártelo</h3><p>Mándalo por WhatsApp o redes. Te dejan mensajes secretos que solo tú lees cuando se abre el árbol. Si además quieren regalarte algo (siempre opcional), ven tu lista o te mandan una tarjeta.</p></div>'+
   '</div></div></section><section class="secc" style="padding-top:0"><div class="wrap"><div class="panel centro" style="background:#eef6ff;border-color:#cfe0f5"><h3>👥 ¿Organizas un intercambio o amigo secreto?</h3><p style="margin:0 0 12px">Escribe los nombres y nosotros sorteamos. Cada quien recibe su enlace por WhatsApp con su amigo secreto y su lista de deseos.</p><a class="btn btn-pino" href="'+C.base+'intercambio/">Organizar intercambio gratis</a></div></div></section><section class="secc" style="padding-top:0"><div class="wrap">'+canalesHTML()+'</div></section>';
-  var selT='clasico',selM='nochepaz',heroC=document.querySelector('.hero'),OTRA=false;
+  var selT='clasico',selM='nochepaz',selAC='pino',heroC=document.querySelector('.hero'),OTRA=false;
   function opciones(){var oc=$('input[name=oc]:checked').value,ev=EVENTOS[oc];if(ev.d.indexOf(selT)<0)selT=ev.d[0];if(ev.m.indexOf(selM)<0&&selM!=='no')selM=ev.m[0];
     $('#c-fecha-w').classList.toggle('oculto',!ev.fecha&&!OTRA);$('#c-hora-w').classList.toggle('oculto',!ev.fecha&&!OTRA);$('#c-otra').classList.toggle('oculto',!!ev.fecha||OTRA||oc==='memoria');
     $('#c-dis').innerHTML=ev.d.map(function(k){return disenoBtn(k,k===selT,'data-sel-tema')}).join('');
     $('#c-mus').innerHTML=musicasHTML(ev,selM,'data-sel-mus');verPrevia()}
-  function verPrevia(){$('#esc').innerHTML=escenaSVG(muestra(12),{tema:selT});fondoHero(heroC,selT);heroC.classList.toggle('claro',!!(ESC[selT]&&ESC[selT].claro));NIEVE.fx=ESC[selT]?ESC[selT].fx:'nieve'}
+  function verPrevia(){var ac=TEMAS[selT]?selAC:'';$('#c-ac-w').classList.toggle('oculto',!TEMAS[selT]);$('#c-ac').innerHTML=acolHTML(selAC,'data-sel-ac');$('#esc').innerHTML=escenaSVG(muestra(12),{tema:selT,ac:ac});a3Limpia();a3Monta($('#esc'),{tema:selT,regalos:muestra(14),estilo:{ac:ac}},{});fondoHero(heroC,selT);heroC.classList.toggle('claro',!!(ESC[selT]&&ESC[selT].claro));NIEVE.fx=ESC[selT]?ESC[selT].fx:'nieve'}
   function ajustaTit(){var h=document.querySelector('.h-crear');if(!h)return;h.style.fontSize='';var f=parseFloat(getComputedStyle(h).fontSize);while(h.scrollWidth>h.clientWidth+1&&f>14){f-=.5;h.style.fontSize=f+'px'}}
   ajustaTit();addEventListener('resize',ajustaTit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(ajustaTit);
   nieveCanvas($('#nv'));escenaJS($('#esc'),{alTocar:function(g){burbuja(g,'🎁 ¡Crea el tuyo y que te llenen de mensajes!')}});cargaActividad();opciones();
-  $('#crear').addEventListener('click',function(e){if(e.target.id==='c-otra'){e.preventDefault();OTRA=true;opciones();return}var b=e.target.closest('[data-sel-tema]');if(b){selT=b.getAttribute('data-sel-tema');Array.prototype.forEach.call(document.querySelectorAll('[data-sel-tema]'),function(x){x.classList.toggle('activo',x===b)});verPrevia();return}
+  $('#crear').addEventListener('click',function(e){if(e.target.id==='c-otra'){e.preventDefault();OTRA=true;opciones();return}var ac=e.target.closest('[data-sel-ac]');if(ac){selAC=ac.getAttribute('data-sel-ac');verPrevia();return}var b=e.target.closest('[data-sel-tema]');if(b){selT=b.getAttribute('data-sel-tema');Array.prototype.forEach.call(document.querySelectorAll('[data-sel-tema]'),function(x){x.classList.toggle('activo',x===b)});verPrevia();return}
     var m=e.target.closest('[data-sel-mus]');if(m){selM=m.getAttribute('data-sel-mus');Array.prototype.forEach.call(document.querySelectorAll('#c-mus .chip'),function(x){x.classList.toggle('activo',x.contains(m))});if(selM!=='no'){SON.fija=0;SON.prueba(selM)}else{SON.para()}}});
   $('#f-cod').addEventListener('submit',function(ev){ev.preventDefault();var c=$('#i-cod').value.trim().toLowerCase().replace(/[^a-z0-9]/g,'');if(c.length!==6){$('#cod-err').textContent='El código tiene 6 letras y números.';return}location.href=C.base+c+'/'});
   $('#c-correo').addEventListener('input',function(){$('#c-acepto-w').classList.toggle('oculto',!this.value.trim())});
   Array.prototype.forEach.call(document.querySelectorAll('input[name=oc]'),function(r){r.addEventListener('change',opciones)});
   $('#c-btn').addEventListener('click',function(){
     var b=this,oc=$('input[name=oc]:checked').value;$('#c-err').textContent='';b.disabled=true;b.textContent='Creando…';
-    SON.para();api('crear',{nombre:$('#c-nombre').value,ocasion:oc,tema:selT,musica:selM,fecha:$('#c-fecha-w').classList.contains('oculto')?'':$('#c-fecha').value,hora:$('#c-hora-w').classList.contains('oculto')?'':$('#c-hora').value,tope:$('#c-tope').value,correo:$('#c-correo').value.trim(),acepto:$('#c-acepto').checked?1:'',tipo:(document.querySelector('input[name=tipo]:checked')||{}).value||'yo',privado:$('#c-priv')&&$('#c-priv').checked?1:'',pw:$('#c-pw')?$('#c-pw').value:''},true).then(function(r){
+    SON.para();api('crear',{nombre:$('#c-nombre').value,ocasion:oc,tema:selT,ac:TEMAS[selT]?selAC:'',musica:selM,fecha:$('#c-fecha-w').classList.contains('oculto')?'':$('#c-fecha').value,hora:$('#c-hora-w').classList.contains('oculto')?'':$('#c-hora').value,tope:$('#c-tope').value,correo:$('#c-correo').value.trim(),acepto:$('#c-acepto').checked?1:'',tipo:(document.querySelector('input[name=tipo]:checked')||{}).value||'yo',privado:$('#c-priv')&&$('#c-priv').checked?1:'',pw:$('#c-pw')?$('#c-pw').value:''},true).then(function(r){
       b.disabled=false;b.textContent='Crear mi árbol gratis';
       if(!r.ok){$('#c-err').textContent=r.error||'No se pudo crear.';return}
       guardaClave(r.codigo,r.clave);location.href=C.base+r.codigo+'/#k='+r.clave+'&nuevo=1';
@@ -2446,7 +2465,7 @@ function compartir(){var r=estado,t=evDe(r).e+' Déjame un mensaje secreto y mir
 function copiar(sel){var i=$(sel);i.select();try{navigator.clipboard.writeText(i.value).then(function(){toast('¡Copiado!')},function(){document.execCommand('copy');toast('¡Copiado!')})}catch(e){document.execCommand('copy');toast('¡Copiado!')}}
 function modalRegalo(){var m=$('#m-regalo');$('#emojis').innerHTML=((estado&&estado.tipo==='recuerdo')?EMOJIS_MEM:EMOJIS).map(function(e,i){return '<label><input type="radio" name="emo" value="'+e+'"'+(i===0?' checked':'')+'><span>'+e+'</span></label>'}).join('');cajaUI();$('#r-err').textContent='';adjuntosRegalo();m.classList.add('ver');setTimeout(function(){$('#r-de').focus()},50)}
 document.addEventListener('click',function(e){
-  var t=e.target.closest('[data-regalar],[data-compartir],[data-copiar],[data-cerrar],[data-apartar],[data-desapartar],[data-quitar],[data-monto],[data-correo-quitar],[data-ref],[data-musica],[data-abrir],[data-img],[data-fondo],[data-copiar-texto],[data-tema],[data-pista],[data-oir],[data-musica-sel],.red,#o-correo-g,#r-enviar,#d-buscar,#d-agregar,[data-fondo-a],[data-efecto],[data-pz],[data-voz-dueno],[data-reportar]');if(!t)return;if(accionesPZ(t))return;
+  var t=e.target.closest('[data-regalar],[data-compartir],[data-copiar],[data-cerrar],[data-apartar],[data-desapartar],[data-quitar],[data-monto],[data-correo-quitar],[data-ref],[data-musica],[data-abrir],[data-img],[data-fondo],[data-copiar-texto],[data-tema],[data-pista],[data-oir],[data-musica-sel],.red,#o-correo-g,#r-enviar,#d-buscar,#d-agregar,[data-fondo-a],[data-ac-a],[data-efecto],[data-pz],[data-voz-dueno],[data-reportar]');if(!t)return;if(accionesPZ(t))return;
   if(t.hasAttribute('data-ref')){t.disabled=true;t.textContent='Agregando…';api('deseo',{codigo:C.codigo,clave:clave,ref:t.getAttribute('data-ref')},true).then(function(x){if(!x.ok){t.disabled=false;t.textContent='➕ Agregar';$('#d-err').textContent=x.error||'No se pudo';return}toast('✨ Agregado a tu lista');window.UOARBOL_Q=$('#d-url')?$('#d-url').value:'';cargar().then(function(){var d=$('#p-deseo');if(d)d.scrollIntoView({block:'start'})})});return}
   if(t.hasAttribute('data-monto')){modalTarjeta(+t.getAttribute('data-monto'));return}
   if(t.hasAttribute('data-musica')){var mk=estado&&estado.musica;if(mk==='no')mk='';SON.fija=1;var sonando=SON.musica(mk||(estado?evDe(estado).m[0]:'nochepaz'));try{localStorage.setItem('uoarbol_mus_off',sonando?'0':'1')}catch(_){}return}
