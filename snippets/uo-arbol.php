@@ -876,6 +876,9 @@ h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.12;margin:0 0 10px}
 .esc2 .copa{transition:transform .4s}
 .escena.abierto .esc2 .tapa-c{transform:translate(-30px,-40px) rotate(-30deg);transition:transform .8s}
 @media (max-width:520px){.ocs.ev8{grid-template-columns:repeat(2,1fr)}.disenos{grid-template-columns:repeat(2,1fr)}}
+.hero .grid2{align-items:start}
+.hero .h-crear{white-space:nowrap;font-size:clamp(16px,2.9vw,38px);margin:0 0 6px}
+@media (max-width:760px){.hero .h-crear{font-size:min(6.1vw,30px);margin:0 0 4px;text-align:center}.hero .escena{max-width:min(100%,calc((100svh - 175px)*.909))}.hero .actividad{text-align:center}}
 .musica{position:absolute;left:12px;top:12px;z-index:3;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.25);color:#fff;border-radius:999px;padding:7px 12px;font-weight:800;font-size:13px;cursor:pointer}
 .pista{background:linear-gradient(135deg,#fff7e0,#ffeec2);border:1.5px dashed #e0b84a;border-radius:16px;padding:14px 16px;margin-top:10px;font-weight:800;animation:sube .4s both}
 .emojis{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
@@ -1585,8 +1588,7 @@ function canalesHTML(){return '<div class="canales"><h3 style="font-family:Fraun
 function pantallaCrear(){
   document.title='Crea tu árbol de regalos y deseos | UltraOfertas';
   app.innerHTML='<section class="hero"><div class="nieve" id="nv"></div><div class="wrap grid2">'+
-  '<div><h1>Tu árbol de regalos <em>y deseos</em></h1>'+actividadHTML()+'<p class="lead">Crea tu árbol gratis y compártelo: tus amigos y familia te dejan mensajes secretos que solo tú lees cuando se abre en Navidad, Año Nuevo, Reyes, tu cumpleaños, el Día del Amor y la Amistad, Día de las Madres o la fecha que elijas. Elige entre más de 30 diseños con música. Y si alguien quiere regalarte algo, verá tu lista de deseos.</p>'+
-  '<div class="escena" id="esc">'+escenaSVG(['rojo','dorado','azul','verde','rosa','morado','rojo','dorado','azul','verde','rosa','morado'].map(function(c,i){return {icono:c,emoji:EMOJIS[i]}}))+'</div></div>'+
+  '<div><h1 class="h-crear">Tu árbol de regalos <em>y deseos</em></h1>'+'<div class="escena" id="esc">'+escenaSVG(muestra(12))+'</div>'+actividadHTML()+'<p class="lead">Crea tu árbol gratis y compártelo: tus amigos y familia te dejan mensajes secretos que solo tú lees cuando se abre en Navidad, Año Nuevo, Reyes, tu cumpleaños, el Día del Amor y la Amistad, Día de las Madres o la fecha que elijas. Elige entre más de 30 diseños con música. Y si alguien quiere regalarte algo, verá tu lista de deseos.</p></div>'+
   '<div class="tarjeta" id="crear"><h2 style="font-size:26px">Crea tu árbol</h2>'+
   '<label class="campo"><span>¿De quién es el árbol?</span><input id="c-nombre" maxlength="40" placeholder="Ej. Ana, La familia Pérez, Mateo"></label>'+
   '<span style="font-weight:800;font-size:14.5px;display:block;margin-bottom:6px">1. ¿Qué celebras?</span>'+
@@ -1611,6 +1613,8 @@ function pantallaCrear(){
     $('#c-dis').innerHTML=ev.d.map(function(k){return disenoBtn(k,k===selT,'data-sel-tema')}).join('');
     $('#c-mus').innerHTML=musicasHTML(ev,selM,'data-sel-mus');verPrevia()}
   function verPrevia(){$('#esc').innerHTML=escenaSVG(muestra(12),{tema:selT});fondoHero(heroC,selT);heroC.classList.toggle('claro',!!(ESC[selT]&&ESC[selT].claro));NIEVE.fx=ESC[selT]?ESC[selT].fx:'nieve'}
+  function ajustaTit(){var h=document.querySelector('.h-crear');if(!h)return;h.style.fontSize='';var f=parseFloat(getComputedStyle(h).fontSize);while(h.scrollWidth>h.clientWidth+1&&f>14){f-=.5;h.style.fontSize=f+'px'}}
+  ajustaTit();addEventListener('resize',ajustaTit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(ajustaTit);
   nieveCanvas($('#nv'));escenaJS($('#esc'),{alTocar:function(g){burbuja(g,'🎁 ¡Crea el tuyo y que te llenen de mensajes!')}});cargaActividad();opciones();
   $('#crear').addEventListener('click',function(e){var b=e.target.closest('[data-sel-tema]');if(b){selT=b.getAttribute('data-sel-tema');Array.prototype.forEach.call(document.querySelectorAll('[data-sel-tema]'),function(x){x.classList.toggle('activo',x===b)});verPrevia();return}
     var m=e.target.closest('[data-sel-mus]');if(m){selM=m.getAttribute('data-sel-mus');Array.prototype.forEach.call(document.querySelectorAll('#c-mus .chip'),function(x){x.classList.toggle('activo',x.contains(m))});if(selM!=='no'){SON.fija=0;SON.prueba(selM)}else{SON.para()}}});
