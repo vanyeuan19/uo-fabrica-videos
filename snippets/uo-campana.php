@@ -1,7 +1,7 @@
 /* UO-CAMPANA · Campaña Mi Árbol Navidad y Año Nuevo 2026 (17 dic 2026, Claude, aprobada por Sergio)
    - 6 publicaciones programadas (17, 19, 21, 23, 27 y 30 dic) a Telegram, página de Facebook, Instagram y Threads.
    - Usa las credenciales que ya existen: bot de Telegram (uocod_tg), token de página/IG (uosoc_sec/uoed_meta), Threads (uosoc_sec th_token).
-   - El canal de WhatsApp, los grupos de Facebook y TikTok se publican desde el Chrome de Sergio (no tienen API).
+   - Canal de WhatsApp: lo publica el repartidor (666) desde el Chrome de casa (v1.2). Grupos de FB: programados en Facebook. TikTok: a mano.
    - Interruptor: opción uocamp_on (1 = publica). Estado: admin-ajax.php?action=uocamp&op=estado (admin). Termina solo el 31 dic. */
 if (!defined('ABSPATH')) { return; }
 
@@ -152,3 +152,61 @@ add_action('wp_ajax_uocamp', function () {
     $plan = array(); foreach (uocamp_plan() as $id => $p) { $plan[$id] = array('t' => $p['t'], 'media' => $p['media']); }
     wp_send_json(array('ok' => true, 'on' => (int) get_option('uocamp_on'), 'media' => get_option('uocamp_media'), 'plan' => $plan, 'est' => uocamp_est(), 'log' => array_slice((array) get_option('uocamp_log', array()), 0, 30), 'cron' => wp_next_scheduled('uocamp_paso')));
 });
+
+/* ---------- v1.2 (17 dic 14:30, pedido de Sergio): canal de WhatsApp por el repartidor (666) del Chrome de casa ----------
+   Como las dinamicas (702): el sitio decide y la extension de la PC publica. Publicaciones 2-6, 5 min despues de la hora
+   del plan; validas hasta 6 h despues (si la PC estuvo apagada, despues ya no). Estado en uocamp_est[id]['wa']. */
+function uocamp_wa_toca() {
+    $e = uocamp_est(); $ahora = time();
+    foreach (uocamp_plan() as $id => $p) {
+        if ($id < 2 || !empty($e[$id]['wa']['ok'])) { continue; }
+        $t = uocamp_ts($p['t']) + 5 * MINUTE_IN_SECONDS;
+        if ($t <= $ahora && $ahora - $t < 6 * HOUR_IN_SECONDS && (int) (isset($e[$id]['wa']['n']) ? $e[$id]['wa']['n'] : 0) < 3) { return $id; }
+    }
+    return 0;
+}
+add_action('wp_ajax_uorep_trabajo', function () {
+    if (!current_user_can('manage_options') || !function_exists('uorep_cfg') || !function_exists('uorep_est') || !function_exists('uorep_guarda')) { return; }
+    if (!get_option('uocamp_on')) { return; }
+    $rc = uorep_cfg();
+    if ($rc['modo'] === 'apagado' || get_option('uorep_off') || get_option('uo_pausa_trabajos')) { return; }
+    $d = isset($rc['dest']['wa']) ? $rc['dest']['wa'] : null;
+    if (!$d || empty($d['on']) || trim((string) $d['nombre']) === '') { return; }
+    $er = uorep_est(); $ahora = time();
+    if (!empty($er['res'])) { return; }
+    foreach (array('wa') as $r) { if (!empty($er['pausa'][$r]['hasta']) && $ahora < (int) $er['pausa'][$r]['hasta']) { return; } }
+    $id = uocamp_wa_toca();
+    if (!$id) { return; }
+    $p = uocamp_plan()[$id];
+    $texto = uocamp_texto($p, 'wa');
+    $img = uocamp_media($p['media'] === 'anio' ? 'anio' : 'post');
+    $job = wp_generate_password(12, false);
+    $er['res'] = array('job' => $job, 'dst' => 'wa', 'id' => 0, 'ts' => $ahora, 'camp' => $id);
+    $er['latido'] = $ahora; $er['ult_motivo'] = 'campaña Mi Árbol #' . $id;
+    uorep_guarda($er);
+    wp_send_json(array('ok' => true, 'n' => wp_create_nonce('uorep'), 'job' => array(
+        'job' => $job, 'dst' => 'wa', 'tipo' => 'wa', 'nombre' => $d['nombre'], 'url' => '', 'modo' => $rc['modo'],
+        'id' => 0, 'titulo' => (string) strtok($texto, "\n"), 'texto' => $texto, 'img' => $img)));
+}, 3);
+add_action('wp_ajax_uorep_resultado', function () {
+    if (!current_user_can('manage_options') || !function_exists('uorep_est')) { return; }
+    $er = uorep_est(); $r = isset($er['res']) ? $er['res'] : null;
+    if (!$r || empty($r['camp'])) { return; }
+    $in = json_decode((string) file_get_contents('php://input'), true);
+    if (!is_array($in) || !wp_verify_nonce(isset($in['n']) ? $in['n'] : '', 'uorep') || (string) $r['job'] !== (string) (isset($in['job']) ? $in['job'] : '')) { return; }
+    $id = (int) $r['camp']; $er['res'] = null;
+    $estado = sanitize_key(isset($in['estado']) ? $in['estado'] : '');
+    $det = substr(sanitize_text_field(isset($in['detalle']) ? (string) $in['detalle'] : ''), 0, 300);
+    $e = uocamp_est(); $n = (int) (isset($e[$id]['wa']['n']) ? $e[$id]['wa']['n'] : 0) + 1;
+    if ($estado === 'publicado') { $e[$id]['wa'] = array('ok' => 'canal WhatsApp ' . $det, 'n' => $n); uorep_anota($er, 'PUBLICADA · wa · campaña Mi Árbol #' . $id); }
+    else {
+        $e[$id]['wa'] = array('err' => $estado . ' ' . $det, 'n' => $n);
+        uorep_anota($er, 'ERROR campaña · wa · #' . $id . ' · ' . $estado . ' ' . $det);
+        if ($estado === 'bloqueo') { $er['pausa']['wa'] = array('hasta' => time() + 48 * HOUR_IN_SECONDS, 'motivo' => $det); }
+        elseif ($estado === 'sin_sesion') { $er['pausa']['wa'] = array('hasta' => time() + 6 * HOUR_IN_SECONDS, 'motivo' => $det); }
+    }
+    update_option('uocamp_est', $e, false);
+    uocamp_log('#' . $id . ' wa: ' . ($estado === 'publicado' ? 'publicado' : 'ERROR ' . $estado . ' ' . $det));
+    if (function_exists('uorep_guarda')) { uorep_guarda($er); }
+    wp_send_json(array('ok' => true));
+}, 3);
