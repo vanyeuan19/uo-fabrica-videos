@@ -197,6 +197,7 @@ No se activó nada. Decide tú.", true); }
         return array('ok' => 0, 'msg' => 'revisar');
     }
     $wpdb->update(uoarbol_t('a'), array('premium' => 1), array('id' => $fila['arbol_id']));
+    $ar = $wpdb->get_row($wpdb->prepare('SELECT * FROM ' . uoarbol_t('a') . ' WHERE id=%d', $fila['arbol_id']), ARRAY_A); if ($ar) { uoarbol_correo_compra($ar, $cor); }
     $upd['estado'] = 'procesada'; $upd['nota'] = 'Captura ' . (isset($cap['id']) ? $cap['id'] : '') . ' via ' . $via;
     $wpdb->update($t, $upd, array('id' => $fila['id'])); delete_transient($lock);
     uoarbol_ev('premium');
@@ -214,6 +215,17 @@ add_filter('uopp_orden_externa', function ($r, $oid, $orden, $via) {
     if (isset($orden['status']) && $orden['status'] === 'APPROVED' && function_exists('uopp_api')) { $c = uopp_api('POST', '/v2/checkout/orders/' . $oid . '/capture', new stdClass(), 'uoar-k-' . $oid); $orden = $c['ok'] ? $c['json'] : uopp_lee_orden($oid); }
     return uoarbol_pp_procesa($oid, $orden, $via);
 }, 10, 4);
+function uoarbol_lb_tk($a) { return substr(hash_hmac('sha256', 'libro|' . $a['id'] . '|' . $a['clave'], wp_salt('auth')), 0, 24); }
+function uoarbol_correo_compra($a, $correo) {
+    if (!$correo || !is_email($correo)) { return; }
+    $rec = isset($a['tipo']) && $a['tipo'] === 'recuerdo'; $lk = uoarbol_url($a['codigo'] . '/') . '#lb=' . uoarbol_lb_tk($a);
+    $abre = new DateTime($a['abre'], uoarbol_tz()); $abierto = $abre <= new DateTime('now', uoarbol_tz());
+    $asunto = $rec ? '📖 Tu libro de recuerdos de ' . $a['nombre'] . ' está listo' : '⭐ Tu árbol «' . $a['nombre'] . '» ya es Premium';
+    $cuerpo = "Hola:\n\nGracias por tu pago. " . ($rec ? "Tu libro de recuerdos en memoria de {$a['nombre']} ya está listo." : "Tu árbol «{$a['nombre']}» ya es Premium: se guarda para siempre con sus fotos y voces y no muestra publicidad.") . "\n\n"
+        . ($rec || $abierto ? "Descárgalo aquí (PDF y también la imagen del árbol), las veces que quieras:\n$lk\n\nSi llegan más mensajes, vuelve a entrar al mismo enlace y se descarga actualizado.\n" : "Tu libro de recuerdos se podrá descargar cuando se abra tu árbol, el " . wp_date('j \\d\\e F', $abre->getTimestamp()) . ". Guarda este enlace para descargarlo ese día:\n$lk\n")
+        . "\nEste enlace es solo para ti: muestra los mensajes de tu árbol. No lo compartas.\n\nCon cariño,\nUltraOfertas.mx · miarbol.ultraofertas.mx\n";
+    wp_mail($correo, $asunto, $cuerpo, array('Reply-To: UltraOfertas <info@ultraofertas.mx>'));
+}
 function uoarbol_get($codigo) {
     global $wpdb;
     if (!preg_match('~^[a-z0-9]{6}$~', (string) $codigo)) { return null; }
@@ -599,6 +611,7 @@ function uoarbol_ajax() {
     $a = uoarbol_get(sanitize_key($R('codigo')));
     if (!$a) { uoarbol_json(array('ok' => false, 'error' => 'Este árbol no existe.')); }
     $dueno = uoarbol_es_dueno($a, (string) $R('clave'));
+    $lbok = !empty($a['premium']) && (string) $R('lb') !== '' && hash_equals(uoarbol_lb_tk($a), (string) $R('lb')); /* enlace de descarga del correo */
     $abierto = uoarbol_abierto($a);
     if ($op === 'entrar') {
         if (!$post) { uoarbol_json(array('ok' => false, 'error' => 'metodo'), 405); }
@@ -608,7 +621,7 @@ function uoarbol_ajax() {
         $wpdb->query($wpdb->prepare('UPDATE ' . uoarbol_t('a') . ' SET pentradas=pentradas+1 WHERE id=%d', $a['id']));
         uoarbol_json(array('ok' => true, 'acc' => uoarbol_acc($a)));
     }
-    if (!empty($a['privado']) && !$dueno && !hash_equals(uoarbol_acc($a), (string) $R('acc'))) { uoarbol_json(array('ok' => false, 'privado' => true, 'error' => 'Este árbol es privado.')); }
+    if (!empty($a['privado']) && !$dueno && !($lbok && in_array($op, array('libro', 'mediam'), true)) && !hash_equals(uoarbol_acc($a), (string) $R('acc'))) { uoarbol_json(array('ok' => false, 'privado' => true, 'error' => 'Este árbol es privado.')); }
     if ($op === 'pp_orden') {
         if (!$post || !$dueno) { uoarbol_json(array('ok' => false), 403); }
         if (!empty($a['premium'])) { uoarbol_json(array('ok' => false, 'ya' => true)); }
@@ -630,16 +643,17 @@ function uoarbol_ajax() {
         uoarbol_json(array('ok' => (bool) $res['ok'], 'error' => $res['ok'] ? '' : ($res['msg'] === 'no_completada' ? 'PayPal aún no confirma el pago. Si se cobró, se activará solo en unos minutos.' : 'No pudimos confirmar el pago. Si se cobró, escríbenos a info@ultraofertas.mx y lo activamos.')));
     }
     if ($op === 'libro') {
-        if (!$post || !$dueno) { uoarbol_json(array('ok' => false), 403); }
+        if (!$post || !($dueno || $lbok)) { uoarbol_json(array('ok' => false, 'error' => 'Este enlace no es válido.')); }
         if (empty($a['premium'])) { uoarbol_json(array('ok' => false, 'error' => 'El libro de recuerdos es parte del premium.')); }
         $rec = $a['tipo'] === 'recuerdo';
-        if (!$rec && !$abierto) { uoarbol_json(array('ok' => false, 'error' => 'Tu libro estará listo cuando se abra el árbol.')); }
+        $info = array('nombre' => $a['nombre'], 'tema' => $a['tema'] !== '' ? $a['tema'] : 'clasico', 'tipo' => $a['tipo'], 'abre' => (new DateTime($a['abre'], uoarbol_tz()))->format('c'), 'abre_txt' => wp_date('j \d\e F', (new DateTime($a['abre'], uoarbol_tz()))->getTimestamp()));
+        if (!$rec && !$abierto) { uoarbol_json(array('ok' => false, 'info' => $info, 'error' => 'Tu libro estará listo cuando se abra el árbol, el ' . $info['abre_txt'] . '. Vuelve a entrar a este enlace ese día.')); }
         $med = array(); foreach ($wpdb->get_results($wpdb->prepare('SELECT id, item_id, uso FROM ' . uoarbol_t('m') . " WHERE arbol_id=%d AND uso IN ('mfoto','mvoz')", $a['id']), ARRAY_A) as $md) { $med[(int) $md['item_id']][$md['uso'] === 'mfoto' ? 'mf' : 'mv'] = (int) $md['id']; }
         $out = array();
         foreach ($wpdb->get_results($wpdb->prepare('SELECT id, de, mensaje, emoji, icono, creado FROM ' . uoarbol_t('i') . " WHERE arbol_id=%d AND tipo='regalo' AND oculto=0 ORDER BY id ASC", $a['id']), ARRAY_A) as $it) {
             $out[] = array('de' => $it['de'], 'mensaje' => $it['mensaje'], 'emoji' => $it['emoji'] !== '' ? $it['emoji'] : '💌', 'icono' => $it['icono'], 'cuando' => wp_date('j \d\e F \d\e Y', strtotime($it['creado'])), 'mf' => isset($med[(int) $it['id']]['mf']) ? $med[(int) $it['id']]['mf'] : 0, 'mv' => isset($med[(int) $it['id']]['mv']) ? $med[(int) $it['id']]['mv'] : 0);
         }
-        uoarbol_json(array('ok' => true, 'regalos' => $out, 'fecha' => $rec ? '' : wp_date('j \d\e F \d\e Y', (new DateTime($a['abre'], uoarbol_tz()))->getTimestamp())));
+        uoarbol_json(array('ok' => true, 'info' => $info, 'regalos' => $out, 'fecha' => $rec ? '' : wp_date('j \d\e F \d\e Y', (new DateTime($a['abre'], uoarbol_tz()))->getTimestamp())));
     }
     if ($op === 'codueno') {
         if (!$post || !uoarbol_es_principal($a, (string) $R('clave'))) { uoarbol_json(array('ok' => false, 'error' => 'Solo quien creó el árbol puede invitar o quitar co-dueños.')); }
@@ -715,7 +729,7 @@ function uoarbol_ajax() {
         uoarbol_json(array('ok' => $err === '', 'error' => $err));
     }
     if ($op === 'mediam') {
-        if (!$post || !($dueno || (isset($a['tipo']) && in_array($a['tipo'], array('familia', 'recuerdo'), true))) || !$abierto) { status_header(403); exit; }
+        if (!$post || !($dueno || $lbok || (isset($a['tipo']) && in_array($a['tipo'], array('familia', 'recuerdo'), true))) || !$abierto) { status_header(403); exit; }
         $m = $wpdb->get_row($wpdb->prepare('SELECT * FROM ' . uoarbol_t('m') . " WHERE id=%d AND arbol_id=%d AND uso IN ('mfoto','mvoz')", (int) $R('m'), $a['id']), ARRAY_A);
         if (!$m) { status_header(404); exit; }
         header('Cache-Control: private, no-store'); uoarbol_sirve_media($m);
@@ -2074,9 +2088,9 @@ function modalPremium(){var r=estado,rec=r.tipo==='recuerdo',o=document.createEl
   document.body.appendChild(o);o.addEventListener('click',function(e){if(e.target===o||e.target.closest('.pp-x'))o.remove()});
   cargaSDK().then(function(){var b=$('#pp-btns');b.innerHTML='';return paypal.Buttons({style:{layout:'vertical',shape:'pill',label:'pay'},
     createOrder:function(){return api('pp_orden',{codigo:C.codigo,clave:clave},true).then(function(x){if(x.ya){o.remove();cargar();throw new Error('ya')}if(!x.ok){$('#pp-err').textContent=x.error||'No se pudo iniciar el pago.';throw new Error('orden')}return x.id})},
-    onApprove:function(d){b.innerHTML='<p>Confirmando tu pago…</p>';return api('pp_capturar',{codigo:C.codigo,clave:clave,orden:d.orderID},true).then(function(x){if(x.ok){o.remove();toast(rec?'📖 ¡Listo! Ya puedes descargar tu libro':'⭐ ¡Listo! Tu árbol es Premium');cargar()}else{$('#pp-err').textContent=x.error||'No pudimos confirmar el pago. Si se cobró, escríbenos a info@ultraofertas.mx y lo activamos.'}})},
+    onApprove:function(d){b.innerHTML='<p>Confirmando tu pago…</p>';return api('pp_capturar',{codigo:C.codigo,clave:clave,orden:d.orderID},true).then(function(x){if(x.ok){o.remove();toast((rec?'📖 ¡Listo! Ya puedes descargar tu libro':'⭐ ¡Listo! Tu árbol es Premium')+'. Te mandamos también un correo con tu enlace de descarga.');cargar()}else{$('#pp-err').textContent=x.error||'No pudimos confirmar el pago. Si se cobró, escríbenos a info@ultraofertas.mx y lo activamos.'}})},
     onError:function(){if(!$('#pp-err').textContent)$('#pp-err').textContent='PayPal no pudo completar el pago. Intenta de nuevo.'}}).render('#pp-btns')}).catch(function(e){if(e&&e.message==='ya')return;$('#pp-btns').innerHTML='';if(!$('#pp-err').textContent)$('#pp-err').textContent='No se pudo cargar PayPal. Revisa tu conexión e intenta de nuevo.'})}
-function fotoData(id){var f=new URLSearchParams({action:'uoarbol',op:'mediam',codigo:C.codigo,clave:clave,m:id});if(accDe())f.set('acc',accDe());
+function fotoData(id){var f=new URLSearchParams({action:'uoarbol',op:'mediam',codigo:C.codigo,clave:clave,m:id,lb:LB});if(accDe())f.set('acc',accDe());
   return fetch(C.ajax,{method:'POST',body:f}).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){return new Promise(function(ok){var fr=new FileReader();fr.onload=function(){ok(fr.result)};fr.onerror=function(){ok('')};fr.readAsDataURL(b)})}).catch(function(){return ''})}
 function portadaPNG(svg,cols){return new Promise(function(ok){var W=1200,H=1320,img=new Image();img.onload=function(){var c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d'),g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,cols[0]);g.addColorStop(1,cols[1]);x.fillStyle=g;x.fillRect(0,0,W,H);x.drawImage(img,0,0,W,H);ok(c.toDataURL('image/png'))};img.onerror=function(){ok('')};
   img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg.replace(/class="adorno[^"]*"/g,'').replace(/ style="animation-delay:[^"]*"/g,''))})}
@@ -2090,7 +2104,7 @@ function libroHTML(r,L,png,fotos){var d=ESC[r.tema]||{},cols=d.img||['#173d2f','
   h+='<div class="lb-pg lb-fin" style="background:linear-gradient('+cols[0]+','+cols[1]+')"><h2>'+(rec?'Con amor, de quienes te recuerdan':'Con cariño, de')+'</h2><p class="lb-nom">'+nombres.map(esc).join(' · ')+'</p><div class="lb-marca">Hecho con cariño en miarbol.ultraofertas.mx</div></div>';
   return '<div class="lb">'+h+'</div>'}
 function libro(soloImg){var r=estado;toast(soloImg?'Preparando la imagen…':'Preparando tu libro… puede tardar unos segundos');
-  api('libro',{codigo:C.codigo,clave:clave},true).then(function(L){if(!L.ok){toast(L.error||'Todavía no disponible');return}
+  api('libro',{codigo:C.codigo,clave:clave,lb:LB},true).then(function(L){if(!L.ok){toast(L.error||'Todavía no disponible');return}
     var d=ESC[r.tema]||{},cols=d.img||['#173d2f','#0b2219'];
     return portadaPNG(escenaSVG(L.regalos,{tema:r.tema,abre:r.abre}),cols).then(function(png){
       if(soloImg){if(png)baja(png,'arbol-'+C.codigo+'.png');else toast('No se pudo crear la imagen');return}
@@ -2165,7 +2179,15 @@ function pantallaCrear(){
 }
 
 /* ---------- Árbol ---------- */
-function cargar(){var pv=window.UOPV?0:1;window.UOPV=1;return api('ver',{codigo:C.codigo,clave:clave,pv:pv,pp:/[?&]patro_prev=1/.test(location.search)?1:0}).then(function(r){if(!r.ok&&r.privado){candado();return}if(!r.ok){app.innerHTML='<section class="secc"><div class="wrap centro"><h2>Este árbol no existe</h2><p class="intro">Revisa el enlace o crea el tuyo.</p><a class="btn btn-oro" href="'+C.base+'">Crear mi árbol</a></div></section>';return}estado=r;pinta()})}
+var LB=(location.hash.match(/lb=([a-f0-9]{24})/)||[])[1]||'';
+function libroPagina(){app.innerHTML='<section class="hero"><div class="wrap centro" style="padding:40px 0"><p class="lead">Cargando tu libro…</p></div></section>';
+  return api('libro',{codigo:C.codigo,lb:LB},true).then(function(L){var i=L.info||{};if(i.nombre){estado={nombre:i.nombre,tema:i.tema,tipo:i.tipo,abre:i.abre,abre_txt:i.abre_txt,regalos:L.regalos||[],premium:1}}
+    var r=estado||{tema:'clasico',nombre:'',regalos:[]},esc_=ESC[r.tema],t=r.nombre?(tituloDe(r)+' '+r.nombre):'Libro de recuerdos';
+    app.innerHTML='<section class="hero'+(esc_&&esc_.claro?' claro':'')+'"'+(esc_?' style="background:'+esc_.bg+'"':'')+'><div class="nieve" id="nv"></div><div class="wrap centro"><p style="margin:0 0 6px;font-weight:800;letter-spacing:.05em;opacity:.85">📖 '+(r.tipo==='recuerdo'?'LIBRO DE RECUERDOS':'TU LIBRO DE MENSAJES')+'</p><h1>'+esc(t)+'</h1>'+(r.nombre?'<div class="escena abierto" id="esc">'+escenaSVG(r.regalos,{tema:r.tema,abre:r.abre})+'</div>':'')+
+      (L.ok?'<p style="margin:12px 0 0;font-size:17px"><b>'+L.regalos.length+'</b> '+(L.regalos.length===1?'mensaje':'mensajes')+'</p><div class="acciones"><button class="btn btn-oro" data-libro>📖 Descargar libro (PDF)</button><button class="btn btn-claro" data-libro-img style="background:transparent;color:inherit;border-color:rgba(255,255,255,.45)">🖼️ Imagen del árbol</button></div><p style="font-size:13.5px;opacity:.8;margin:14px 0 0">Este enlace es solo para ti. Si llegan más mensajes, vuelve a entrar y se descarga actualizado.</p>':'<p class="lead" style="margin:16px auto 0">'+esc(L.error||'Este enlace no es válido.')+'</p>')+
+      '<p style="margin:22px 0 0;font-size:14px"><a href="'+C.base+(r.nombre?C.codigo+'/':'')+'" style="color:inherit">Ver el árbol</a></p></div></section>';
+    try{nieveCanvas($('#nv'),'estrellas')}catch(e){}})}
+function cargar(){if(LB&&!clave&&!estado)return libroPagina();var pv=window.UOPV?0:1;window.UOPV=1;return api('ver',{codigo:C.codigo,clave:clave,pv:pv,pp:/[?&]patro_prev=1/.test(location.search)?1:0}).then(function(r){if(!r.ok&&r.privado){candado();return}if(!r.ok){app.innerHTML='<section class="secc"><div class="wrap centro"><h2>Este árbol no existe</h2><p class="intro">Revisa el enlace o crea el tuyo.</p><a class="btn btn-oro" href="'+C.base+'">Crear mi árbol</a></div></section>';return}estado=r;pinta()})}
 function pinta(){
   var r=estado,link=r.url,nuevo=/nuevo=1/.test(location.hash),nuevos=revisaNuevos(r);
   var EV=evDe(r),DIS=ESC[r.tema];document.title=tituloDe(r)+' '+r.nombre+' '+EV.e;
