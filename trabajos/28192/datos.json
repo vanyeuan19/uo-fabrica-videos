@@ -1,0 +1,78 @@
+{
+    "id": 28192,
+    "marca": "SHANDABULIU",
+    "modelo": "Luces Carámbano 24 LED 11m",
+    "antes": 599,
+    "precio": 129,
+    "color": "#3fb6ff",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/5102+qkuJgL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51tMPMSMGTL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/5114XDxsQOL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas un efecto cascada navideño?",
+            "voz": "¿Quieres un efecto cascada navideño en tu casa?",
+            "sub": "¿Quieres un efecto cascada navideño en tu casa?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Luces Carámbano 24 LED 11m",
+            "detalle": "Efecto cascada realista en blanco frío",
+            "voz": "Conoce estas luces de carámbano de once punto treinta y cinco metros con veinticuatro tubos LED, ideales para decorar aleros o terrazas.",
+            "sub": "Conoce estas luces de carámbano de 11.35 m con 24 tubos LED, ideales para decorar aleros o terrazas."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Efecto Lluvia de Estrellas",
+                    "Simula un flujo descendente como meteoros"
+                ],
+                [
+                    "",
+                    "Protección IP44",
+                    "Resistentes al agua para interior y exterior"
+                ],
+                [
+                    "",
+                    "Conexión en Serie",
+                    "Se pueden conectar hasta dos grupos juntos"
+                ]
+            ],
+            "voz": "Disfruta un efecto de lluvia de estrellas dinámico. Tienen protección impermeable i pe cuarenta para exterior. Además, puedes conectar hasta dos grupos juntos.",
+            "sub": "Disfruta un efecto de lluvia de estrellas dinámico. Tienen protección IP44 para exterior. Además, puedes conectar hasta dos grupos juntos."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Aleros",
+                "Jardines",
+                "Terrazas"
+            ],
+            "voz": "Consigue una decoración mágica y segura con bajo voltaje. Aprovecha y encuéntralas en UltraOfertas punto eme equis.",
+            "sub": "Consigue una decoración mágica y segura con bajo voltaje. Aprovecha y encuéntralas en UltraOfertas.mx."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba quinientos noventa y nueve pesos. Hoy está en ciento veintinueve pesos. Te ahorras cuatrocientos setenta.",
+            "sub": "Antes $599. Hoy $129. Te ahorras $470."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
