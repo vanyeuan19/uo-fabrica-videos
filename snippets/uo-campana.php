@@ -68,9 +68,11 @@ function uocamp_red($id, $p, $red) {
             list($c, $j) = uocamp_http($gv . $m['page'] . '/video_reels', array('upload_phase' => 'start', 'access_token' => $m['tok']));
             if ($c !== 200 || empty($j['video_id'])) { return array('err' => 'fb start ' . uocamp_err($c, $j)); }
             $vid = $j['video_id'];
-            $r = wp_remote_post('https://rupload.facebook.com/video-upload/' . $m['gv'] . '/' . $vid, array('timeout' => 120, 'headers' => array('Authorization' => 'OAuth ' . $m['tok'], 'file_url' => $url)));
-            $jj = is_wp_error($r) ? array() : json_decode(wp_remote_retrieve_body($r), true);
-            if (empty($jj['success'])) { return array('err' => 'fb subida ' . (is_wp_error($r) ? $r->get_error_message() : mb_substr(wp_remote_retrieve_body($r), 0, 160))); }
+            $up = wp_upload_dir(); $ruta = str_replace($up['baseurl'], $up['basedir'], $url); /* subida binaria: Facebook no puede leer /uploads por robots.txt */
+            $bytes = is_readable($ruta) ? file_get_contents($ruta) : '';
+            if ($bytes === '' || !function_exists('uoed_rupload')) { return array('err' => 'fb sin archivo local'); }
+            $u = uoed_rupload('https://rupload.facebook.com/video-upload/' . $m['gv'] . '/' . $vid, $m['tok'], $bytes);
+            if ($u !== true) { return array('err' => 'fb subida ' . $u); }
             list($c, $j) = uocamp_http($gv . $m['page'] . '/video_reels', array('upload_phase' => 'finish', 'video_id' => $vid, 'video_state' => 'PUBLISHED', 'description' => mb_substr($txt, 0, 2000), 'access_token' => $m['tok']));
             return ($c === 200 && !empty($j['success'])) ? array('ok' => 'reel ' . $vid) : array('err' => 'fb finish ' . uocamp_err($c, $j));
         }
@@ -145,6 +147,7 @@ add_action('wp_ajax_uocamp', function () {
     $op = sanitize_key($_REQUEST['op'] ?? '');
     if ($op === 'media' && $_SERVER['REQUEST_METHOD'] === 'POST') { $m = array(); foreach (array('reel', 'story', 'post', 'anio') as $k) { $m[$k] = esc_url_raw((string) wp_unslash($_POST[$k] ?? '')); } update_option('uocamp_media', $m, false); }
     if ($op === 'on' && $_SERVER['REQUEST_METHOD'] === 'POST') { update_option('uocamp_on', (int) ($_POST['v'] ?? 0), false); }
+    if ($op === 'reintentar' && $_SERVER['REQUEST_METHOD'] === 'POST') { $e = uocamp_est(); $i = (int) ($_POST['id'] ?? 0); $rd = sanitize_key($_POST['red'] ?? ''); if (isset($e[$i][$rd]['err'])) { unset($e[$i][$rd]); update_option('uocamp_est', $e, false); } }
     if ($op === 'ahora' && $_SERVER['REQUEST_METHOD'] === 'POST') { delete_transient('uocamp_lock'); uocamp_paso((int) ($_POST['id'] ?? 0)); }
     $plan = array(); foreach (uocamp_plan() as $id => $p) { $plan[$id] = array('t' => $p['t'], 'media' => $p['media']); }
     wp_send_json(array('ok' => true, 'on' => (int) get_option('uocamp_on'), 'media' => get_option('uocamp_media'), 'plan' => $plan, 'est' => uocamp_est(), 'log' => array_slice((array) get_option('uocamp_log', array()), 0, 30), 'cron' => wp_next_scheduled('uocamp_paso')));
