@@ -1,0 +1,77 @@
+{
+    "plantilla": "top4",
+    "color": "#ff7a00",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precios y promociones al momento de publicar; pueden cambiar.",
+    "tts": "gemini",
+    "voz_edge": "es-MX-DaliaNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "kicker": "NAVIDAD",
+            "titulo": "TU TARJETA",
+            "detalle": "te ahorra todavía más",
+            "voz": "Esta Navidad, tu tarjeta te puede ahorrar todavía más. Mira cuánto te queda cada oferta pagando con el banco correcto.",
+            "sub": "Esta Navidad tu tarjeta te ahorra todavía más. Mira cuánto te queda cada oferta"
+        },
+        {
+            "tipo": "item",
+            "n": 1,
+            "img": "img_0.jpg",
+            "nombre": "Oster Cafetera Espresso Perfect Brew BVSTEM7…",
+            "antes": 6599,
+            "precio": 5939,
+            "pct": 10,
+            "tienda": "Amazon + Banamex",
+            "codigo": "Bonificación",
+            "voz": "Oster Cafetera Espresso Perfect Brew ya está en oferta en 6,599 pesos. Pagando con Banamex te bonifican 660 pesos, así que te sale en 5,939.",
+            "sub": "Oster Cafetera Espresso Perfect Brew BVSTEM7…: $6,599 → $5,939 con Banamex"
+        },
+        {
+            "tipo": "item",
+            "n": 2,
+            "img": "img_1.jpg",
+            "nombre": "JVC Pantalla 50\" LED Smart TV",
+            "antes": 5399,
+            "precio": 4899,
+            "pct": 9,
+            "tienda": "Amazon + BBVA",
+            "codigo": "Cupón BBVAOD26",
+            "voz": "JVC Pantalla 50\" LED Smart TV ya está en oferta en 5,399 pesos. Con tarjeta BBVA te descuentan 500 pesos más y te queda en 4,899.",
+            "sub": "JVC Pantalla 50\" LED Smart TV: $5,399 → $4,899 con BBVA"
+        },
+        {
+            "tipo": "item",
+            "n": 3,
+            "img": "img_2.jpg",
+            "nombre": "Shark FacialPro Glow",
+            "antes": 5473,
+            "precio": 4973,
+            "pct": 9,
+            "tienda": "Amazon + BBVA",
+            "codigo": "Cupón BBVAOD26",
+            "voz": "Shark FacialPro Glow ya está en oferta en 5,473 pesos. Con tarjeta BBVA te descuentan 500 pesos más y te queda en 4,973.",
+            "sub": "Shark FacialPro Glow: $5,473 → $4,973 con BBVA"
+        },
+        {
+            "tipo": "item",
+            "n": 4,
+            "img": "img_3.jpg",
+            "nombre": "Lenovo Tablet Tab Plus 11",
+            "antes": 4499,
+            "precio": 4049,
+            "pct": 10,
+            "tienda": "Amazon + Nu",
+            "codigo": "Cupón NUOD26",
+            "voz": "Lenovo Tablet Tab Plus 11 ya está en oferta en 4,499 pesos. Con tarjeta Nu te descuentan 450 pesos más y te queda en 4,049.",
+            "sub": "Lenovo Tablet Tab Plus 11: $4,499 → $4,049 con Nu"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Con qué banco pagas?",
+            "voz": "Haz la cuenta con tu tarjeta en la calculadora bancaria de ultraofertas punto eme equis. Abre cualquier oferta y te dice cuánto pagas. ¿Con qué banco pagas? Coméntalo.",
+            "sub": "Calcula con tu tarjeta en ultraofertas.mx. ¿Con qué banco pagas?"
+        }
+    ],
+    "voz": "Kore",
+    "audio_unico": "voz_completa.wav"
+}
