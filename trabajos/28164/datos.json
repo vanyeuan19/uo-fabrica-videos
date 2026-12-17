@@ -1,0 +1,78 @@
+{
+    "id": 28164,
+    "marca": "Sony",
+    "modelo": "ULT Field 5 Blanco",
+    "antes": 6499,
+    "precio": 3641,
+    "color": "#3fb6ff",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41UYkNpJNaL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41rZHBP-seL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31fvLmXcV6L._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Quieres graves que transformen tu música?",
+            "voz": "¿Quieres graves que transformen tu música en todas partes?",
+            "sub": "¿Quieres graves que transformen tu música en todas partes?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "ULT Field 5 Blanco",
+            "detalle": "Bocina portátil con graves potentes",
+            "voz": "Conoce la bocina Sony ULT Field 5, ideal para quienes buscan llevar sonido potente a reuniones y exteriores.",
+            "sub": "Conoce la bocina Sony ULT Field 5, ideal para quienes buscan llevar sonido potente a reuniones y exteriores."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Botón ULT",
+                    "Graves profundos ajustables"
+                ],
+                [
+                    "",
+                    "Diseño portátil",
+                    "Correa para hombro y resistencia"
+                ],
+                [
+                    "",
+                    "Luces 360°",
+                    "Iluminación sincronizada con app"
+                ]
+            ],
+            "voz": "Disfruta de sonido potente con botón ULT para graves profundos, diseño portátil resistente al polvo y óxido, más luces de fiesta de trescientos sesenta grados sincronizadas.",
+            "sub": "Disfruta de sonido potente con botón ULT para graves profundos, diseño portátil resistente al polvo y óxido, más luces de fiesta de 360° sincronizadas."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Exteriores",
+                "Reuniones",
+                "Fiestas"
+            ],
+            "voz": "Cómprala en UltraOfertas punto mx para llevar tu música favorita a cualquier lugar con la mejor potencia y diseño resistente.",
+            "sub": "Cómprala en UltraOfertas.mx para llevar tu música favorita a cualquier lugar con la mejor potencia y diseño resistente."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba seis mil cuatrocientos noventa y nueve pesos. Hoy está en tres mil seiscientos cuarenta y uno pesos. Te ahorras dos mil ochocientos cincuenta y ocho.",
+            "sub": "Antes $6,499. Hoy $3,641. Te ahorras $2,858."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
