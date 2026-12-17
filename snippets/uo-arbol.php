@@ -1626,7 +1626,7 @@ function a3Monta(cont,r,opt){
   var TM=TEMAS[r.tema]||TEMAS.clasico,cv=document.createElement('canvas'),pref='1';try{pref=localStorage.getItem('uoarbol3d')||'1'}catch(_){}cv.className='a3';if(pref!=='0')cont.classList.add('con3d');cont.insertBefore(cv,cont.firstChild);
   var rd;try{rd=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'low-power'})}catch(_){cv.remove();cont.classList.remove('con3d');return}
   rd.setPixelRatio(Math.min(window.devicePixelRatio||1,2));rd.outputColorSpace=T.SRGBColorSpace;rd.toneMapping=T.NoToneMapping;
-  var sc=new T.Scene(),cam=new T.PerspectiveCamera(32,400/440,.1,100);cam.position.set(0,3.1,11.2);cam.lookAt(0,2.05,0);
+  var sc=new T.Scene(),cam=new T.PerspectiveCamera(32,400/440,.1,100);cam.position.set(0,3.3,12.4);cam.lookAt(0,2.0,0);
   /* luz ambiental hecha a mano (sin cargar más archivos) para que el metal y el brillo se vean */
   var es=new T.Scene(),cg=new T.SphereGeometry(10,24,16),cm=new T.MeshBasicMaterial({side:T.BackSide,vertexColors:true}),pos=cg.attributes.position,col=[];for(var v=0;v<pos.count;v++){var yy=pos.getY(v)/10;var cc=new T.Color().setRGB(.55+.35*yy,.55+.3*yy,.6+.3*yy);col.push(cc.r,cc.g,cc.b)}cg.setAttribute('color',new T.Float32BufferAttribute(col,3));es.add(new T.Mesh(cg,cm));
   [[4,6,3,'#fff6e0',3],[-5,3,-2,'#cfe8ff',2],[0,-4,5,'#ffe2c4',1]].forEach(function(a){var m=new T.Mesh(new T.BoxGeometry(3,3,3),new T.MeshBasicMaterial({color:new T.Color(a[3]).multiplyScalar(a[4])}));m.position.set(a[0],a[1],a[2]);es.add(m)});
@@ -1634,7 +1634,7 @@ function a3Monta(cont,r,opt){
   sc.add(new T.HemisphereLight(0xfff4e0,0x2a3b34,.9));var dl=new T.DirectionalLight(0xffffff,1.6);dl.position.set(4,8,6);sc.add(dl);
   var mundo=new T.Group();sc.add(mundo);
   /* base nevada */
-  var base=new T.Mesh(new T.CylinderGeometry(3.2,3.35,.22,64),new T.MeshStandardMaterial({color:0xf4f7f6,roughness:.9}));base.position.y=-.11;mundo.add(base);
+  var base=new T.Mesh(new T.CylinderGeometry(2.85,2.95,.2,64),new T.MeshStandardMaterial({color:0xf4f7f6,roughness:.9}));base.position.y=-.11;mundo.add(base);
   /* árbol: capas de conos con el color del tema */
   var capas=[[1.0,2.0,1.5],[1.62,1.78,1.35],[2.2,1.52,1.2],[2.75,1.24,1.08],[3.25,.96,.95],[3.7,.68,.82],[4.08,.42,.66]],arbol=new T.Group();mundo.add(arbol);
   var tronco=new T.Mesh(new T.CylinderGeometry(.22,.28,1.1,16),new T.MeshStandardMaterial({color:TM.tronco,roughness:.9}));tronco.position.y=.5;arbol.add(tronco);
@@ -1652,7 +1652,7 @@ function a3Monta(cont,r,opt){
    var bo=new T.Mesh(new T.SphereGeometry(.13,18,14),new T.MeshPhysicalMaterial({color:cc,metalness:.5,roughness:.2,clearcoat:1}));bo.position.set(Math.cos(a)*ra,yy,Math.sin(a)*ra);bo.userData.i=e;arbol.add(bo);toc.push(bo);
    var sp=a3Emoji(T,g.emoji);sp.scale.set(.2,.2,.2);sp.position.copy(bo.position).multiplyScalar(1.08);sp.position.y=yy;sp.userData.i=e;arbol.add(sp)}
   /* regalos alrededor del árbol, con su caja */
-  var reg=[],nR=Math.min(R.length,48),anillos=[[2.05,10],[2.7,16],[1.55,8],[3.0,14]],ix=0;
+  var reg=[],nR=Math.min(R.length,48),anillos=[[1.95,10],[2.5,15],[1.5,8],[2.72,13]],ix=0;
   anillos.forEach(function(an,ai){for(var z=0;z<an[1]&&ix<nR;z++,ix++){var k=a3Caja(R[ix],ix),o=a3Regalo(T,k,ix),a=(z/an[1])*Math.PI*2+ai*.37+rnd(ix)*.2,rr=an[0]+(rnd(ix+5)-.5)*.18;
    o.position.set(Math.cos(a)*rr,0,Math.sin(a)*rr);o.rotation.y=-a+rnd(ix+9)*.8;o.userData.i=ix;o.traverse(function(x){x.userData.i=ix});
    if(r.abierto){o.userData.tapa.position.y+=.18;o.userData.tapa.rotation.z=.5}
