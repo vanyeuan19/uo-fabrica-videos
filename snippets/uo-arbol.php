@@ -15,7 +15,7 @@
 if (!defined('ABSPATH')) { return; }
 if (!function_exists('uoarbol_tz')) {
 
-define('UOARBOL_V', '10');
+define('UOARBOL_V', '11');
 define('UOARBOL_MAX_DESEOS', 15);
 
 /* Enlaces: con el subdominio activo (opción uoarbol_sub = 1) quedan como miarbol.ultraofertas.mx/<codigo> */
@@ -23,7 +23,7 @@ function uoarbol_sub_host() { return 'miarbol.' . preg_replace('~^www\.~', '', (
 function uoarbol_url($p = '') { return get_option('uoarbol_sub') ? 'https://' . uoarbol_sub_host() . '/' . ltrim($p, '/') : home_url('/arbol/' . ltrim($p, '/')); }
 function uoarbol_off() { return (bool) get_option('uoarbol_off'); }
 function uoarbol_tz() { return wp_timezone(); }
-function uoarbol_t($a) { global $wpdb; $m = array('i' => 'uoarbol_item', 'g' => 'uoarbol_grupo', 'p' => 'uoarbol_part', 'm' => 'uoarbol_media'); return $wpdb->prefix . (isset($m[$a]) ? $m[$a] : 'uoarbol'); }
+function uoarbol_t($a) { global $wpdb; $m = array('i' => 'uoarbol_item', 'g' => 'uoarbol_grupo', 'p' => 'uoarbol_part', 'm' => 'uoarbol_media', 'pg' => 'uoarbol_pago'); return $wpdb->prefix . (isset($m[$a]) ? $m[$a] : 'uoarbol'); }
 
 function uoarbol_instalar() {
     global $wpdb;
@@ -46,6 +46,7 @@ function uoarbol_instalar() {
  privado tinyint(1) NOT NULL DEFAULT 0,
  tipo varchar(8) NOT NULL DEFAULT 'yo',
  codue varchar(1500) NOT NULL DEFAULT '',
+ premium tinyint(1) NOT NULL DEFAULT 0,
  pclave char(64) NOT NULL DEFAULT '',
  pentradas int(11) NOT NULL DEFAULT 0,
  visitas int(11) NOT NULL DEFAULT 0,
@@ -101,6 +102,20 @@ function uoarbol_instalar() {
  KEY grupo_id (grupo_id),
  UNIQUE KEY token (token)
 ) $c;");
+    dbDelta("CREATE TABLE " . uoarbol_t('pg') . " (
+ id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+ orden_id varchar(40) NOT NULL,
+ arbol_id bigint(20) unsigned NOT NULL,
+ monto decimal(8,2) NOT NULL DEFAULT 0,
+ estado varchar(16) NOT NULL DEFAULT 'creada',
+ correo varchar(190) NOT NULL DEFAULT '',
+ nota varchar(255) NOT NULL DEFAULT '',
+ creado datetime NOT NULL,
+ actualizado datetime NOT NULL,
+ PRIMARY KEY  (id),
+ UNIQUE KEY orden_id (orden_id),
+ KEY arbol_id (arbol_id)
+) $c;");
     dbDelta("CREATE TABLE " . uoarbol_t('m') . " (
  id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
  arbol_id bigint(20) unsigned NOT NULL,
@@ -149,6 +164,56 @@ function uoarbol_codigo_nuevo($t = 'a') {
 /* Árbol privado: solo entra quien sabe la contraseña. La contraseña se guarda como hash; el permiso de entrada (acc) cambia solo si cambia la contraseña. */
 function uoarbol_pw($codigo, $pw) { return hash('sha256', 'pw|' . $codigo . '|' . mb_strtolower(trim((string) $pw)) . wp_salt('auth')); }
 function uoarbol_acc($a) { return substr(hash_hmac('sha256', 'acc|' . $a['id'] . '|' . $a['pclave'], wp_salt('auth')), 0, 32); }
+/* ---- v11: premium opcional y libro de recuerdos. Cobro con la misma app de PayPal del snippet 415 (uopp_*), en MXN, verificado en el servidor ---- */
+function uoarbol_precio() { return max(1, (int) get_option('uoarbol_precio', 49)); }
+function uoarbol_pp_ok() { return function_exists('uopp_listo') && function_exists('uopp_api') && uopp_listo() && !get_option('uoarbol_pp_off'); }
+function uoarbol_pp_cliente() { if (function_exists('uocaja_paypal')) { $x = (string) uocaja_paypal(); if ($x !== '') { return $x; } } return function_exists('uopp_conf') ? (string) uopp_conf()['id'] : ''; }
+function uoarbol_pp_procesa($oid, $orden, $via) {
+    global $wpdb; $t = uoarbol_t('pg'); $ahora = current_time('mysql');
+    $fila = $wpdb->get_row($wpdb->prepare("SELECT p.*, a.codigo, a.nombre, a.tipo FROM $t p JOIN " . uoarbol_t('a') . " a ON a.id=p.arbol_id WHERE p.orden_id=%s", $oid), ARRAY_A);
+    if (!$fila) { return array('ok' => 0, 'msg' => 'desconocida'); }
+    if ($fila['estado'] === 'procesada') { return array('ok' => 1, 'msg' => 'ya'); }
+    $lock = 'uoar_lock_' . $oid; if (get_transient($lock)) { return array('ok' => 1, 'msg' => 'en_curso'); } set_transient($lock, 1, 60);
+    $pu = isset($orden['purchase_units'][0]) ? $orden['purchase_units'][0] : array(); $cap = isset($pu['payments']['captures'][0]) ? $pu['payments']['captures'][0] : array();
+    $st = isset($orden['status']) ? $orden['status'] : ''; $cst = isset($cap['status']) ? $cap['status'] : '';
+    $val = isset($cap['amount']['value']) ? (float) $cap['amount']['value'] : 0; $cur = isset($cap['amount']['currency_code']) ? $cap['amount']['currency_code'] : '';
+    $cid = isset($pu['custom_id']) ? $pu['custom_id'] : ''; $pye = isset($pu['payee']['email_address']) ? strtolower($pu['payee']['email_address']) : '';
+    $cor = isset($orden['payer']['email_address']) ? sanitize_email($orden['payer']['email_address']) : '';
+    $upd = array('actualizado' => $ahora, 'correo' => $cor);
+    if ($st !== 'COMPLETED' || $cst !== 'COMPLETED') {
+        $upd['estado'] = $cst === 'PENDING' ? 'pendiente' : 'no_pagada'; $upd['nota'] = substr('PayPal ' . $st . '/' . $cst . ' via ' . $via, 0, 250);
+        $wpdb->update($t, $upd, array('id' => $fila['id'])); delete_transient($lock);
+        if ($cst === 'PENDING' && function_exists('uopp_avisa')) { uopp_avisa('Pago de árbol retenido en PayPal', "La orden $oid del árbol {$fila['codigo']} quedó PENDIENTE en PayPal (por ejemplo, por aceptar pagos en pesos). No se activó nada todavía.", true); }
+        return array('ok' => 0, 'msg' => 'no_completada');
+    }
+    $cuadra = abs($val - (float) $fila['monto']) < 0.01 && $cur === 'MXN' && $cid === 'ar|' . $fila['codigo'] && ($pye === '' || !function_exists('uopp_payee') || $pye === uopp_payee());
+    if (!$cuadra) {
+        $upd['estado'] = 'revisar'; $upd['nota'] = substr("No cuadra: $val $cur, ref $cid, payee $pye", 0, 250);
+        $wpdb->update($t, $upd, array('id' => $fila['id'])); delete_transient($lock);
+        if (function_exists('uopp_avisa')) { uopp_avisa('Pago de árbol que NO cuadra', "Orden $oid
+" . $upd['nota'] . "
+Árbol: {$fila['codigo']}
+No se activó nada. Decide tú.", true); }
+        return array('ok' => 0, 'msg' => 'revisar');
+    }
+    $wpdb->update(uoarbol_t('a'), array('premium' => 1), array('id' => $fila['arbol_id']));
+    $upd['estado'] = 'procesada'; $upd['nota'] = 'Captura ' . (isset($cap['id']) ? $cap['id'] : '') . ' via ' . $via;
+    $wpdb->update($t, $upd, array('id' => $fila['id'])); delete_transient($lock);
+    uoarbol_ev('premium');
+    if (function_exists('uopp_avisa')) { uopp_avisa('Venta: árbol ' . ($fila['tipo'] === 'recuerdo' ? 'libro de recuerdos' : 'premium') . ' por $' . $fila['monto'] . ' MXN', "Árbol: {$fila['nombre']} ({$fila['codigo']}) · tipo {$fila['tipo']}
+Pagó: $cor
+Orden PayPal: $oid
+Ya quedó activado." ); }
+    return array('ok' => 1, 'msg' => 'listo');
+}
+/* El aviso de PayPal (webhook del 415) entrega aquí las órdenes del árbol */
+add_filter('uopp_orden_externa', function ($r, $oid, $orden, $via) {
+    if ($r !== null) { return $r; }
+    global $wpdb; uoarbol_listo();
+    if (!$wpdb->get_var($wpdb->prepare('SELECT id FROM ' . uoarbol_t('pg') . ' WHERE orden_id=%s', $oid))) { return null; }
+    if (isset($orden['status']) && $orden['status'] === 'APPROVED' && function_exists('uopp_api')) { $c = uopp_api('POST', '/v2/checkout/orders/' . $oid . '/capture', new stdClass(), 'uoar-k-' . $oid); $orden = $c['ok'] ? $c['json'] : uopp_lee_orden($oid); }
+    return uoarbol_pp_procesa($oid, $orden, $via);
+}, 10, 4);
 function uoarbol_get($codigo) {
     global $wpdb;
     if (!preg_match('~^[a-z0-9]{6}$~', (string) $codigo)) { return null; }
@@ -178,6 +243,7 @@ function uoarbol_cat() {
         'mama' => array('d' => array('ma-ramo', 'ma-jardin', 'ma-corazon', 'ma-mariposas'), 'm' => array('brahms', 'elisa', 'minueto', 'canon'), 'e' => '💐'),
         'grad' => array('d' => array('gr-birretes', 'gr-pizarron', 'gr-cohete', 'gr-trofeo'), 'm' => array('alegria', 'turca', 'joy', 'minueto'), 'e' => '🎓'),
         'fecha' => array('d' => array('fe-estrellas', 'fe-caja', 'cu-globos', 'cu-pastel'), 'm' => array('hbd', 'alegria', 'canon', 'cucaracha'), 'e' => '🎁'),
+        'memoria' => array('d' => array('me-velas', 'me-cielo', 'me-flores', 'me-arbol'), 'm' => array('canon', 'elisa', 'brahms', 'minueto'), 'e' => '🕯️'),
     );
 }
 /* ---- v6: filtros de texto (público: también groserías; mensajes secretos: solo lo explícito) ---- */
@@ -220,12 +286,13 @@ function uoarbol_sirve_media($m) {
 add_action('uoarbol_limpia', function () {
     global $wpdb; uoarbol_listo();
     $lim = (new DateTime('now', uoarbol_tz()))->modify('-90 days')->format('Y-m-d H:i:s');
-    $wpdb->query($wpdb->prepare('DELETE m FROM ' . uoarbol_t('m') . ' m JOIN ' . uoarbol_t('a') . " a ON a.id=m.arbol_id WHERE m.uso IN ('mfoto','mvoz') AND a.abre < %s", $lim));
+    $wpdb->query($wpdb->prepare('DELETE m FROM ' . uoarbol_t('m') . ' m JOIN ' . uoarbol_t('a') . " a ON a.id=m.arbol_id WHERE m.uso IN ('mfoto','mvoz') AND a.abre < %s AND a.premium=0 AND a.tipo<>'recuerdo'", $lim)); /* premium y recuerdo: se guardan para siempre */
     $wpdb->query('DELETE m FROM ' . uoarbol_t('m') . ' m LEFT JOIN ' . uoarbol_t('a') . ' a ON a.id=m.arbol_id WHERE a.id IS NULL');
 });
 function uoarbol_fijo($mes, $dia, $tz, $hoy) { $y = (int) $hoy->format('Y'); $d = new DateTime(sprintf('%04d-%02d-%02d 00:00:00', $y, $mes, $dia), $tz); if ($d <= $hoy) { $d->modify('+1 year'); } return $d; }
 function uoarbol_fecha_ocasion($oc, $fecha) {
     $tz = uoarbol_tz(); $hoy = new DateTime('now', $tz); $y = (int) $hoy->format('Y');
+    if ($oc === 'memoria') { return (new DateTime('now', $tz))->modify('-1 minute'); } /* árbol de recuerdo: abierto desde el primer momento */
     if ($oc === 'navidad') { $d = new DateTime($y . '-12-25 00:00:00', $tz); if ($d < $hoy) { $d->modify('+1 year'); } return $d; }
     if ($oc === 'reyes') { $d = new DateTime(($y + ((int) $hoy->format('n') >= 2 ? 1 : 0)) . '-01-06 00:00:00', $tz); if ($d < $hoy) { $d->modify('+1 year'); } return $d; }
     if ($oc === 'anionuevo') { return uoarbol_fijo(1, 1, $tz, $hoy); }
@@ -238,7 +305,7 @@ function uoarbol_fecha_ocasion($oc, $fecha) {
     return null;
 }
 
-function uoarbol_emojis() { return array('🎁', '❤️', '⭐', '🎄', '⛄', '🦌', '🎅', '👑', '✨', '🦄', '🌸', '🐶', '🐱', '⚽', '🎮', '🍫'); }
+function uoarbol_emojis() { return array('🎁', '❤️', '⭐', '🎄', '⛄', '🦌', '🎅', '👑', '✨', '🦄', '🌸', '🐶', '🐱', '⚽', '🎮', '🍫', '🕯️', '🤍', '🌹', '🕊️', '🙏', '🌼', '💐', '🌙', '🌈', '🦋'); }
 
 /* Sorteo sin que nadie se toque a sí mismo (permutación sin puntos fijos) */
 function uoarbol_sortear($gid) {
@@ -409,7 +476,8 @@ function uoarbol_ajax() {
         $tope = max(0, min(100000, (int) $R('tope', 0)));
         $correo = sanitize_email((string) $R('correo'));
         if ($correo !== '' && (!is_email($correo) || !$R('acepto'))) { uoarbol_json(array('ok' => false, 'error' => is_email($correo) ? 'Marca la casilla para aceptar que tus invitados vean tu correo al regalarte una tarjeta.' : 'Revisa tu correo.')); }
-        $tipo = sanitize_key($R('tipo', 'yo')); if (!in_array($tipo, array('yo', 'familia', 'pareja', 'bebe'), true)) { $tipo = 'yo'; }
+        $tipo = sanitize_key($R('tipo', 'yo')); if (!in_array($tipo, array('yo', 'familia', 'pareja', 'bebe', 'recuerdo'), true)) { $tipo = 'yo'; }
+        if ($tipo === 'recuerdo' || $oc === 'memoria') { $tipo = 'recuerdo'; $oc = 'memoria'; if (!in_array($tema, $cat['memoria']['d'], true)) { $tema = $cat['memoria']['d'][0]; } if ($musica !== 'no' && !in_array($musica, $cat['memoria']['m'], true)) { $musica = $cat['memoria']['m'][0]; } $abre = uoarbol_fecha_ocasion('memoria', ''); }
         $priv = $R('privado') === '1' || $tipo === 'bebe'; $pw = trim((string) wp_unslash($R('pw')));
         if ($priv && (mb_strlen($pw) < 4 || mb_strlen($pw) > 40)) { uoarbol_json(array('ok' => false, 'error' => $tipo === 'bebe' ? 'El árbol de tu bebé es privado: elige una contraseña de 4 a 40 letras o números.' : 'La contraseña debe tener de 4 a 40 letras o números.')); }
         $codigo = uoarbol_codigo_nuevo(); if ($codigo === '') { uoarbol_json(array('ok' => false, 'error' => 'Intenta de nuevo.')); }
@@ -541,6 +609,38 @@ function uoarbol_ajax() {
         uoarbol_json(array('ok' => true, 'acc' => uoarbol_acc($a)));
     }
     if (!empty($a['privado']) && !$dueno && !hash_equals(uoarbol_acc($a), (string) $R('acc'))) { uoarbol_json(array('ok' => false, 'privado' => true, 'error' => 'Este árbol es privado.')); }
+    if ($op === 'pp_orden') {
+        if (!$post || !$dueno) { uoarbol_json(array('ok' => false), 403); }
+        if (!empty($a['premium'])) { uoarbol_json(array('ok' => false, 'ya' => true)); }
+        if (!uoarbol_pp_ok()) { uoarbol_json(array('ok' => false, 'error' => 'El pago no está disponible en este momento. Intenta más tarde.')); }
+        if (!uoarbol_freno('pp' . $a['id'], 12, HOUR_IN_SECONDS)) { uoarbol_json(array('ok' => false, 'error' => 'Demasiados intentos. Espera un rato.')); }
+        $monto = number_format(uoarbol_precio(), 2, '.', '');
+        $r = uopp_api('POST', '/v2/checkout/orders', array('intent' => 'CAPTURE', 'purchase_units' => array(array('custom_id' => 'ar|' . $a['codigo'], 'description' => ($a['tipo'] === 'recuerdo' ? 'Libro de recuerdos' : 'Árbol premium') . ' · miarbol ' . $a['codigo'], 'amount' => array('currency_code' => 'MXN', 'value' => $monto))),
+            'application_context' => array('brand_name' => 'UltraOfertas', 'shipping_preference' => 'NO_SHIPPING', 'user_action' => 'PAY_NOW')), 'uoar-c-' . wp_generate_uuid4());
+        if (!$r['ok'] || empty($r['json']['id'])) { uoarbol_json(array('ok' => false, 'error' => 'PayPal no respondió. Intenta de nuevo.')); }
+        $wpdb->insert(uoarbol_t('pg'), array('orden_id' => $r['json']['id'], 'arbol_id' => $a['id'], 'monto' => $monto, 'estado' => 'creada', 'creado' => $ahora, 'actualizado' => $ahora));
+        uoarbol_json(array('ok' => true, 'id' => $r['json']['id']));
+    }
+    if ($op === 'pp_capturar') {
+        if (!$post || !$dueno) { uoarbol_json(array('ok' => false), 403); }
+        $oid = preg_replace('/[^A-Z0-9]/', '', strtoupper((string) $R('orden')));
+        if (!$wpdb->get_var($wpdb->prepare('SELECT id FROM ' . uoarbol_t('pg') . ' WHERE orden_id=%s AND arbol_id=%d', $oid, $a['id']))) { uoarbol_json(array('ok' => false, 'error' => 'Orden desconocida.')); }
+        $c = uopp_api('POST', '/v2/checkout/orders/' . $oid . '/capture', new stdClass(), 'uoar-k-' . $oid);
+        $res = uoarbol_pp_procesa($oid, ($c['ok'] && !empty($c['json'])) ? $c['json'] : uopp_lee_orden($oid), 'navegador');
+        uoarbol_json(array('ok' => (bool) $res['ok'], 'error' => $res['ok'] ? '' : ($res['msg'] === 'no_completada' ? 'PayPal aún no confirma el pago. Si se cobró, se activará solo en unos minutos.' : 'No pudimos confirmar el pago. Si se cobró, escríbenos a info@ultraofertas.mx y lo activamos.')));
+    }
+    if ($op === 'libro') {
+        if (!$post || !$dueno) { uoarbol_json(array('ok' => false), 403); }
+        if (empty($a['premium'])) { uoarbol_json(array('ok' => false, 'error' => 'El libro de recuerdos es parte del premium.')); }
+        $rec = $a['tipo'] === 'recuerdo';
+        if (!$rec && !$abierto) { uoarbol_json(array('ok' => false, 'error' => 'Tu libro estará listo cuando se abra el árbol.')); }
+        $med = array(); foreach ($wpdb->get_results($wpdb->prepare('SELECT id, item_id, uso FROM ' . uoarbol_t('m') . " WHERE arbol_id=%d AND uso IN ('mfoto','mvoz')", $a['id']), ARRAY_A) as $md) { $med[(int) $md['item_id']][$md['uso'] === 'mfoto' ? 'mf' : 'mv'] = (int) $md['id']; }
+        $out = array();
+        foreach ($wpdb->get_results($wpdb->prepare('SELECT id, de, mensaje, emoji, icono, creado FROM ' . uoarbol_t('i') . " WHERE arbol_id=%d AND tipo='regalo' AND oculto=0 ORDER BY id ASC", $a['id']), ARRAY_A) as $it) {
+            $out[] = array('de' => $it['de'], 'mensaje' => $it['mensaje'], 'emoji' => $it['emoji'] !== '' ? $it['emoji'] : '💌', 'icono' => $it['icono'], 'cuando' => wp_date('j \d\e F \d\e Y', strtotime($it['creado'])), 'mf' => isset($med[(int) $it['id']]['mf']) ? $med[(int) $it['id']]['mf'] : 0, 'mv' => isset($med[(int) $it['id']]['mv']) ? $med[(int) $it['id']]['mv'] : 0);
+        }
+        uoarbol_json(array('ok' => true, 'regalos' => $out, 'fecha' => $rec ? '' : wp_date('j \d\e F \d\e Y', (new DateTime($a['abre'], uoarbol_tz()))->getTimestamp())));
+    }
     if ($op === 'codueno') {
         if (!$post || !uoarbol_es_principal($a, (string) $R('clave'))) { uoarbol_json(array('ok' => false, 'error' => 'Solo quien creó el árbol puede invitar o quitar co-dueños.')); }
         $lista = uoarbol_codue($a);
@@ -585,7 +685,7 @@ function uoarbol_ajax() {
                     'apartado' => $dueno ? false : (bool) $it['apartado']); /* el dueño no ve lo apartado: es sorpresa */
             } else {
                 $g = array('id' => (int) $it['id'], 'icono' => $it['icono'], 'emoji' => $it['emoji'] !== '' ? $it['emoji'] : '🎁');
-                $lee = $dueno || (isset($a['tipo']) && $a['tipo'] === 'familia'); /* árbol familiar: al abrirse, todos los que entran leen los mensajes */
+                $lee = $dueno || (isset($a['tipo']) && in_array($a['tipo'], array('familia', 'recuerdo'), true)); /* árbol familiar: al abrirse, todos los que entran leen los mensajes */
                 if ($abierto && $lee && isset($medm[(int) $it['id']])) { $g += $medm[(int) $it['id']]; }
                 if ($abierto && $lee) { $g['de'] = $it['de']; $g['mensaje'] = $it['mensaje']; } /* los mensajes solo los lee el dueño */
                 $regalos[] = $g;
@@ -593,7 +693,7 @@ function uoarbol_ajax() {
         }
         $abre = new DateTime($a['abre'], uoarbol_tz());
         uoarbol_json(array('ok' => true, 'nombre' => $a['nombre'], 'ocasion' => $a['ocasion'], 'abre' => $abre->format('c'), 'abre_txt' => wp_date('j \d\e F', $abre->getTimestamp()),
-            'abierto' => $abierto, 'tope' => (int) $a['tope'], 'max' => UOARBOL_MAX_DESEOS, 'dueno' => $dueno, 'tarjeta' => $a['correo'] !== '', 'tema' => $a['tema'] !== '' ? $a['tema'] : 'clasico', 'musica' => isset($a['musica']) && $a['musica'] !== '' ? $a['musica'] : '', 'bienvenida' => (!empty($a['bienvenida']) && ((int) $a['bien_rep'] !== 1 || $dueno)) ? $a['bienvenida'] : '', 'bien_rep' => $dueno ? (int) $a['bien_rep'] : 0, 'estilo' => !empty($a['estilo']) ? (json_decode($a['estilo'], true) ?: new stdClass()) : new stdClass(), 'medios' => $pub, 'correo' => $dueno ? $a['correo'] : '', 'deseos' => $deseos, 'regalos' => $regalos, 'url' => uoarbol_url($a['codigo'] . '/'), 'patro' => empty($a['privado']) ? uoarbol_patro_pub($R('pv') === '1' && !$dueno, $R('pp') === '1') : null, 'privado' => (int) $a['privado'], 'tipo' => isset($a['tipo']) && $a['tipo'] !== '' ? $a['tipo'] : 'yo', 'principal' => $dueno && uoarbol_es_principal($a, (string) $R('clave')), 'codue' => ($dueno && uoarbol_es_principal($a, (string) $R('clave'))) ? array_map(function ($c) { return array('id' => (int) $c['id'], 'n' => (string) $c['n'], 'c' => (string) $c['c']); }, uoarbol_codue($a)) : array(), 'entradas' => $dueno ? (int) $a['pentradas'] : 0));
+            'abierto' => $abierto, 'tope' => (int) $a['tope'], 'max' => UOARBOL_MAX_DESEOS, 'dueno' => $dueno, 'tarjeta' => $a['correo'] !== '', 'tema' => $a['tema'] !== '' ? $a['tema'] : 'clasico', 'musica' => isset($a['musica']) && $a['musica'] !== '' ? $a['musica'] : '', 'bienvenida' => (!empty($a['bienvenida']) && ((int) $a['bien_rep'] !== 1 || $dueno)) ? $a['bienvenida'] : '', 'bien_rep' => $dueno ? (int) $a['bien_rep'] : 0, 'estilo' => !empty($a['estilo']) ? (json_decode($a['estilo'], true) ?: new stdClass()) : new stdClass(), 'medios' => $pub, 'correo' => $dueno ? $a['correo'] : '', 'deseos' => $deseos, 'regalos' => $regalos, 'url' => uoarbol_url($a['codigo'] . '/'), 'premium' => (int) $a['premium'], 'precio' => uoarbol_precio(), 'patro' => (empty($a['privado']) && empty($a['premium']) && $a['tipo'] !== 'recuerdo') ? uoarbol_patro_pub($R('pv') === '1' && !$dueno, $R('pp') === '1') : null, 'privado' => (int) $a['privado'], 'tipo' => isset($a['tipo']) && $a['tipo'] !== '' ? $a['tipo'] : 'yo', 'principal' => $dueno && uoarbol_es_principal($a, (string) $R('clave')), 'codue' => ($dueno && uoarbol_es_principal($a, (string) $R('clave'))) ? array_map(function ($c) { return array('id' => (int) $c['id'], 'n' => (string) $c['n'], 'c' => (string) $c['c']); }, uoarbol_codue($a)) : array(), 'entradas' => $dueno ? (int) $a['pentradas'] : 0));
     }
 
     if ($op === 'perfil') {
@@ -615,7 +715,7 @@ function uoarbol_ajax() {
         uoarbol_json(array('ok' => $err === '', 'error' => $err));
     }
     if ($op === 'mediam') {
-        if (!$post || !($dueno || (isset($a['tipo']) && $a['tipo'] === 'familia')) || !$abierto) { status_header(403); exit; }
+        if (!$post || !($dueno || (isset($a['tipo']) && in_array($a['tipo'], array('familia', 'recuerdo'), true))) || !$abierto) { status_header(403); exit; }
         $m = $wpdb->get_row($wpdb->prepare('SELECT * FROM ' . uoarbol_t('m') . " WHERE id=%d AND arbol_id=%d AND uso IN ('mfoto','mvoz')", (int) $R('m'), $a['id']), ARRAY_A);
         if (!$m) { status_header(404); exit; }
         header('Cache-Control: private, no-store'); uoarbol_sirve_media($m);
@@ -798,6 +898,7 @@ add_action('template_redirect', function () {
         uoarbol_listo();
         $a = uoarbol_get($codigo);
         if ($a && !empty($a['privado'])) { $titulo = 'Árbol privado 🔒 | UltraOfertas'; $desc = 'Este árbol es privado: solo entra quien tiene la contraseña.'; }
+        elseif ($a && isset($a['tipo']) && $a['tipo'] === 'recuerdo') { $titulo = 'En memoria de ' . $a['nombre'] . ' 🕯️'; $desc = 'Deja un mensaje de cariño en memoria de ' . $a['nombre'] . '.'; }
         elseif ($a) { $cat = uoarbol_cat(); $titulo = ($a['ocasion'] === 'navidad' && !preg_match('~^nv-~', (string) $a['tema']) ? 'El árbol de ' . $a['nombre'] : 'Mensajes secretos para ' . $a['nombre']) . ' ' . (isset($cat[$a['ocasion']]) ? $cat[$a['ocasion']]['e'] : '🎁'); $desc = 'Déjale un regalo con mensaje a ' . $a['nombre'] . ' o regálale algo de su lista de deseos. Se abre el ' . wp_date('j \d\e F', (new DateTime($a['abre'], uoarbol_tz()))->getTimestamp()) . '.'; }
         else { $titulo = 'Árbol no encontrado | UltraOfertas'; }
     }
@@ -816,7 +917,7 @@ add_action('template_redirect', function () {
 }, 0);
 
 function uoarbol_pagina($codigo, $titulo, $desc, $modo = 'arbol', $grupo = '') {
-    $cfg = array('ajax' => '/wp-admin/admin-ajax.php', 'codigo' => $codigo, 'modo' => $modo, 'grupo' => $grupo, 'home' => home_url('/'), 'base' => uoarbol_url(''), 'mus' => (object) array_filter((array) get_option('uoarbol_musica', array())),
+    $cfg = array('ajax' => '/wp-admin/admin-ajax.php', 'codigo' => $codigo, 'modo' => $modo, 'grupo' => $grupo, 'home' => home_url('/'), 'base' => uoarbol_url(''), 'pp' => uoarbol_pp_ok() ? uoarbol_pp_cliente() : '', 'mus' => (object) array_filter((array) get_option('uoarbol_musica', array())),
         'tg' => function_exists('uoinv_link') ? uoinv_link('tg', 'arbol') : 'https://t.me/UltraOfertasMXCanal',
         'wa' => function_exists('uoinv_link') ? uoinv_link('wa', 'arbol') : 'https://whatsapp.com/channel/0029VbCc8bgG8l5Go9Di5l1Y');
     $logo = '';
@@ -983,6 +1084,10 @@ h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.12;margin:0 0 10px}
 .canales p{opacity:.9;margin:0 0 14px}
 .canales .acciones a{min-width:150px}
 .tg{background:linear-gradient(135deg,#2AABEE,#1b7fb0);color:#fff}
+.prem{background:#fffaf0;border-color:#f0dfb4}.pp-ov{position:fixed;inset:0;background:rgba(10,20,15,.6);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px}.pp-caja{background:#fff;color:#1d2b24;border-radius:20px;max-width:420px;width:100%;padding:22px 20px 18px;position:relative;max-height:92vh;overflow:auto}.pp-caja h3{margin:0 0 8px;font-family:Fraunces,serif}.pp-caja ul{margin:0 0 10px;padding-left:20px}.pp-precio{font-weight:800;font-size:20px;margin:6px 0 12px}.pp-x{position:absolute;right:10px;top:8px;border:0;background:none;font-size:26px;cursor:pointer;color:#666}
+.lb{font-family:Nunito,sans-serif;color:#2b2620}.lb-pg{width:794px;height:1123px;box-sizing:border-box;position:relative;overflow:hidden}.lb-cov,.lb-fin{color:#fff;text-align:center;padding:70px 60px}.lb-cov .lb-k{letter-spacing:.2em;text-transform:uppercase;font-size:15px;opacity:.85}.lb-cov h1{font-family:Fraunces,serif;font-size:46px;line-height:1.1;margin:14px 0 18px}.lb-cov img{width:560px;border-radius:24px;box-shadow:0 20px 60px rgba(0,0,0,.35)}.lb-sub{font-size:20px;margin:22px 0 0;opacity:.95}.lb-marca{position:absolute;left:0;right:0;bottom:36px;font-size:14px;opacity:.8}
+.lb-int{background:#fbf7ef;padding:60px 64px 70px}.lb-msj{display:flex;gap:16px;background:#fff;border-left:8px solid #c9a46a;border-radius:16px;padding:20px 22px;margin:0 0 22px;box-shadow:0 2px 10px rgba(0,0,0,.06)}.lb-emo{font-size:36px;line-height:1}.lb-tx{flex:1}.lb-tx p{margin:0 0 10px;font-size:19px;line-height:1.5}.lb-tx img{max-width:100%;max-height:300px;border-radius:12px;display:block;margin:6px 0 10px}.lb-de{font-weight:800;color:#6b5a44;font-size:16px}.lb-voz{font-size:14px;color:#8a7a64;margin:0 0 8px}.lb-pie{position:absolute;left:0;right:0;bottom:26px;text-align:center;font-size:13px;color:#9a8c78}
+.lb-fin h2{font-family:Fraunces,serif;font-size:38px;margin:280px 0 24px}.lb-nom{font-size:21px;line-height:1.7;max-width:620px;margin:0 auto}
 .co-it{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-top:1px solid #f3dbe1}.co-ok{background:#fff;border:1px solid #f3c9d3;border-radius:12px;padding:12px;margin-top:10px}.dueno-co{background:#eef6ff;border:1px solid #cfe0f5;border-radius:14px;padding:12px 14px;font-weight:700}
 .c-priv-l{display:flex;gap:10px;align-items:flex-start;margin:14px 0 4px;font-size:14.5px;cursor:pointer}.c-priv-l input{margin-top:4px;width:18px;height:18px}.c-priv-l small{color:var(--gris)}
 .patro{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 16px;font-size:12.5px;color:#6b7a74;background:#f6f8f7;border-bottom:1px solid #e6ece9}
@@ -1324,7 +1429,8 @@ var EVENTOS={
   amor:{n:'Amor y Amistad',e:'💌',f:'14 de febrero',d:['am-frasco','am-cartas','am-globo','am-arbol'],m:['alegria','canon','elisa','minueto']},
   mama:{n:'Día de las Madres',e:'💐',f:'10 de mayo',d:['ma-ramo','ma-jardin','ma-corazon','ma-mariposas'],m:['brahms','elisa','minueto','canon']},
   grad:{n:'Graduación',e:'🎓',f:'tú eliges el día',fecha:1,d:['gr-birretes','gr-pizarron','gr-cohete','gr-trofeo'],m:['alegria','turca','joy','minueto']},
-  fecha:{n:'Otra fecha',e:'🎁',f:'aniversario, despedida…',fecha:1,d:['fe-estrellas','fe-caja','cu-globos','cu-pastel'],m:['hbd','alegria','canon','cucaracha']}
+  fecha:{n:'Otra fecha',e:'🎁',f:'aniversario, despedida…',fecha:1,d:['fe-estrellas','fe-caja','cu-globos','cu-pastel'],m:['hbd','alegria','canon','cucaracha']},
+  memoria:{n:'En memoria',e:'🕯️',f:'siempre abierto',d:['me-velas','me-cielo','me-flores','me-arbol'],m:['canon','elisa','brahms','minueto']}
 };
 var EV_ORDEN=['navidad','anionuevo','reyes','cumple','amor','mama','grad','fecha'];
 function evDe(r){return EVENTOS[r&&r.ocasion]||EVENTOS.navidad}
@@ -1594,7 +1700,37 @@ var ESC={
  svg:function(R){var s='<g transform="translate(200,340)"><rect x="-90" y="-40" width="180" height="110" rx="6" fill="#e2483f"/><rect x="-90" y="-40" width="60" height="110" fill="#000" opacity=".08"/><rect x="-12" y="-40" width="24" height="110" fill="#ffd166"/><g class="tapa-c"><rect x="-100" y="-66" width="200" height="30" rx="5" fill="#ff6b6b" transform="rotate(-14 -100 -36)"/></g></g>';
   s+='<path d="M150 300 L120 120 M250 300 L280 120 M200 300 L200 100" stroke="#ffd166" stroke-width="1.5" stroke-dasharray="4 6" opacity=".6"/>';
   var n=R.length,max=20;for(var i=0;i<Math.min(n,max);i++){var g=R[i],x=50+rnd(i+221)*300,y=40+rnd(i+222)*230,c=colDe(g);s+=adG(i,'<rect x="'+(x-14).toFixed(0)+'" y="'+(y-11).toFixed(0)+'" width="28" height="22" rx="3" fill="'+c+'"/><rect x="'+(x-2).toFixed(0)+'" y="'+(y-11).toFixed(0)+'" width="4" height="22" fill="#fff" opacity=".8"/>'+emoT(x,y-20,10,g.emoji),'fl')}
-  return s+mas(n,max,350,425)}}
+  return s+mas(n,max,350,425)}},
+/* ===== EN MEMORIA (sobrios: sin confeti, sin regalos) ===== */
+'me-velas':{n:'Velas encendidas',t:'En memoria de',bg:'radial-gradient(110% 80% at 50% 85%,#4a2c14,#1e130c 55%,#0b0806)',img:['#2a1a0e','#0b0806'],fx:'nada',
+ svg:function(R){var s='<defs><radialGradient id="mvH" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd98a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient><linearGradient id="mvC" x1="0" x2="1"><stop offset="0" stop-color="#f3e9d6"/><stop offset=".6" stop-color="#fffaf0"/><stop offset="1" stop-color="#d9cbb0"/></linearGradient></defs>';
+  s+='<rect x="0" y="372" width="400" height="68" fill="#2a1a10"/><rect x="0" y="372" width="400" height="5" fill="#5a3a22"/>';
+  s+='<g transform="translate(200,300)"><circle cx="0" cy="-92" r="70" fill="url(#mvH)"/><rect x="-22" y="-70" width="44" height="142" rx="6" fill="url(#mvC)"/><path d="M-22 -66 Q0 -58 22 -66" stroke="#e6dac0" stroke-width="3" fill="none"/><line x1="0" y1="-70" x2="0" y2="-80" stroke="#3a2a1a" stroke-width="2"/><path class="llama" d="M0 -112 Q14 -88 0 -79 Q-14 -88 0 -112Z" fill="#ffb84a"/><path class="llama l2" d="M0 -100 Q7 -88 0 -82 Q-7 -88 0 -100Z" fill="#fff3c4"/></g>';
+  var n=R.length,max=18;for(var i=0;i<Math.min(n,max);i++){var g=R[i],fila=i<9?0:1,k=fila?i-9:i,lado=k%2?1:-1,paso=Math.floor(k/2)+1,x=200+lado*paso*40+(fila?20*lado:0),y=fila?412:372,h=fila?26+rnd(i+301)*14:34+rnd(i+301)*26;
+   s+=adG(i,'<circle cx="'+x.toFixed(0)+'" cy="'+(y-h-14).toFixed(0)+'" r="22" fill="url(#mvH)"/><rect x="'+(x-8).toFixed(0)+'" y="'+(y-h).toFixed(0)+'" width="16" height="'+h.toFixed(0)+'" rx="3" fill="url(#mvC)"/><path class="llama" d="M'+x.toFixed(0)+' '+(y-h-22).toFixed(0)+' Q'+(x+6).toFixed(0)+' '+(y-h-10).toFixed(0)+' '+x.toFixed(0)+' '+(y-h-4).toFixed(0)+' Q'+(x-6).toFixed(0)+' '+(y-h-10).toFixed(0)+' '+x.toFixed(0)+' '+(y-h-22).toFixed(0)+'Z" fill="#ffc15a"/>'+emoT(x,y-h/2,9,g.emoji),'')}
+  return s+mas(n,max,350,40)}},
+'me-cielo':{n:'Una estrella en el cielo',t:'En memoria de',bg:'linear-gradient(#03040e,#0a1030 55%,#1c2350)',img:['#03040e','#1c2350'],fx:'estrellas',
+ svg:function(R){var s=cielo(140,440,331)+'<circle cx="300" cy="86" r="34" fill="#efe6c8" opacity=".9"/><circle cx="314" cy="78" r="32" fill="#0a1030"/>';
+  s+='<path d="M-10 440 Q120 380 220 405 Q320 430 410 395 V440Z" fill="#070a1c"/>';
+  s+='<g transform="translate(200,150)"><circle r="34" fill="#fff6d0" opacity=".12"/><path d="'+estrellaP(0,0,22,9)+'" fill="#fffbe6"/></g>';
+  var n=R.length,max=30;for(var i=0;i<Math.min(n,max);i++){var g=R[i],a=i*2.399,rad=70+Math.sqrt(i)*42,x=200+Math.cos(a)*rad*1.15,y=150+Math.sin(a)*rad*.62;if(y>360)y=360-rnd(i+341)*40;x=Math.max(22,Math.min(378,x));
+   s+=adG(i,'<circle cx="'+x.toFixed(0)+'" cy="'+y.toFixed(0)+'" r="13" fill="#fff6d0" opacity=".1"/><path d="'+estrellaP(x,y,9,3.6)+'" fill="#fff8dc"/>'+emoT(x,y+20,8,g.emoji),'pop')}
+  return s+mas(n,max,350,425)}},
+'me-flores':{n:'Flores blancas',t:'En memoria de',bg:'linear-gradient(170deg,#1f2e2a,#33483f 60%,#5a6e60)',img:['#1f2e2a','#5a6e60'],fx:'petalos',
+ svg:function(R){var s='<g transform="translate(200,330)"><path d="M-46 -40 L-34 70 H34 L46 -40Z" fill="#c9d6d0" opacity=".9"/><path d="M-46 -40 L-34 70 H-14 L-24 -40Z" fill="#fff" opacity=".25"/><ellipse cx="0" cy="-40" rx="46" ry="8" fill="#e6eeea"/></g>';
+  s+='<path d="M200 292 Q190 220 150 160 M200 292 Q205 210 210 130 M200 292 Q215 220 255 165 M200 292 Q170 240 110 215 M200 292 Q235 240 295 220" stroke="#5f8a6e" stroke-width="3" fill="none"/>';
+  function flor(x,y,r,c){var p='';for(var k=0;k<6;k++){var a=k*Math.PI/3;p+='<ellipse cx="'+(x+Math.cos(a)*r*.8).toFixed(1)+'" cy="'+(y+Math.sin(a)*r*.8).toFixed(1)+'" rx="'+(r*.62).toFixed(1)+'" ry="'+(r*.42).toFixed(1)+'" transform="rotate('+(k*60)+' '+(x+Math.cos(a)*r*.8).toFixed(1)+' '+(y+Math.sin(a)*r*.8).toFixed(1)+')" fill="'+c+'"/>'}return p+'<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+(r*.32).toFixed(1)+'" fill="#f3d27a"/>'}
+  s+=flor(150,160,16,'#fbfbf6')+flor(210,130,18,'#ffffff')+flor(255,165,16,'#f7f4ea')+flor(110,215,14,'#fbfbf6')+flor(295,220,14,'#ffffff');
+  var n=R.length,max=22;for(var i=0;i<Math.min(n,max);i++){var g=R[i],a=-Math.PI+(i+.5)*Math.PI/Math.min(Math.max(n,6),max),rad=135+(i%2)*38,x=200+Math.cos(a)*rad,y=250+Math.sin(a)*rad*.95;
+   s+=adG(i,flor(x,y,11,i%3?'#ffffff':'#f6efe2')+emoT(x,y+21,8,g.emoji),'fl')}
+  return s+mas(n,max,350,425)}},
+'me-arbol':{n:'Árbol de la vida',t:'En memoria de',bg:'linear-gradient(#e9e4d6,#d6dccb 55%,#b9c7ad)',claro:1,img:['#cfd6c2','#9fb28f'],fx:'petalos',
+ svg:function(R){var s='<path d="M-10 440 Q200 392 410 440Z" fill="#8fa77e"/><path d="M190 410 Q194 330 186 280 Q176 240 150 214 M200 410 Q204 320 214 270 Q226 232 262 206 M196 300 Q170 290 128 268 M206 290 Q240 282 286 262 M200 410 Q198 340 200 240" stroke="#6d5a46" stroke-width="13" fill="none" stroke-linecap="round"/>';
+  s+='<g fill="#7f9c6c" opacity=".55"><circle cx="200" cy="170" r="92"/><circle cx="120" cy="215" r="62"/><circle cx="282" cy="210" r="64"/><circle cx="160" cy="120" r="58"/><circle cx="246" cy="122" r="58"/></g>';
+  s+='<path d="M66 92 q10 -10 20 0 q-4 -12 10 -14 q-8 10 -2 18 q-14 4 -28 -4Z" fill="#fff" opacity=".9"/><path d="M318 70 q10 -10 20 0 q-4 -12 10 -14 q-8 10 -2 18 q-14 4 -28 -4Z" fill="#fff" opacity=".9"/>';
+  var n=R.length,max=28;for(var i=0;i<Math.min(n,max);i++){var g=R[i],a=rnd(i+361)*Math.PI*2,rad=Math.sqrt(rnd(i+362))*108,x=200+Math.cos(a)*rad*1.25,y=172+Math.sin(a)*rad*.72;
+   s+=adG(i,'<ellipse cx="'+x.toFixed(0)+'" cy="'+y.toFixed(0)+'" rx="13" ry="9" fill="#f6f1df" transform="rotate('+((rnd(i+363)-.5)*60).toFixed(0)+' '+x.toFixed(0)+' '+y.toFixed(0)+')"/>'+emoT(x,y,10,g.emoji),'fl')}
+  return s+mas(n,max,350,40)}}
 };
 function escenaNueva(regalos,opt){
   var d=ESC[opt.tema],n=regalos.length,nv=nivelDe(n);
@@ -1728,7 +1864,7 @@ function imagenArbol(r,tipo,fondo){
     return new Promise(function(ok){cv.toBlob(function(b){ok(b)},'image/png')});
   });
 }
-function textoCompartir(r){if(r.tipo==='familia')return '👨‍👩‍👧 Este es el árbol de '+(/^familia\b/i.test(r.nombre)?'la ':'')+r.nombre+'. Si eres de la familia o nos conoces, déjanos un mensaje o tus buenos deseos para toda la familia'+(r.abierto?'':'; lo abrimos todos juntos el '+r.abre_txt)+'. '+r.url+(r.privado?' 🔒 Es privado: pídeme la contraseña.':'');return textoCompartir0(r).replace('Déjame un mensaje secreto',r.tipo==='familia'||r.tipo==='pareja'?'Déjanos un mensaje':'Déjame un mensaje secreto')+(r.privado?' 🔒 Es privado: pídeme la contraseña.':'')}
+function textoCompartir(r){if(r.tipo==='recuerdo')return '🕯️ Hicimos un árbol en memoria de '+r.nombre+'. Si quieres, déjale un mensaje o un recuerdo: '+r.url+(r.privado?' 🔒 Es privado: pídeme la contraseña.':'');if(r.tipo==='familia')return '👨‍👩‍👧 Este es el árbol de '+(/^familia\b/i.test(r.nombre)?'la ':'')+r.nombre+'. Si eres de la familia o nos conoces, déjanos un mensaje o tus buenos deseos para toda la familia'+(r.abierto?'':'; lo abrimos todos juntos el '+r.abre_txt)+'. '+r.url+(r.privado?' 🔒 Es privado: pídeme la contraseña.':'');return textoCompartir0(r).replace('Déjame un mensaje secreto',r.tipo==='familia'||r.tipo==='pareja'?'Déjanos un mensaje':'Déjame un mensaje secreto')+(r.privado?' 🔒 Es privado: pídeme la contraseña.':'')}
 function textoCompartir0(r){var d=diasFaltan(r.abre);return evDe(r).e+' Déjame un mensaje secreto'+(esArbol(r.tema)?' en mi árbol':'')+(r.abierto?'':', lo abro el '+r.abre_txt)+'. '+r.url+' 🎁'}
 function panelCompartir(r){
   var u=encodeURIComponent(r.url),t=encodeURIComponent(textoCompartir(r));
@@ -1882,12 +2018,14 @@ function cuenta(el,iso){
   f();setInterval(f,1000);
 }
 function patroHTML(r){var p=r.patro;if(!p||!p.m)return '';return '<div class="patro"><a href="'+esc(p.u)+'" target="_blank" rel="sponsored nofollow noopener">'+esc(p.t)+' '+(p.l?'<img src="'+esc(p.l)+'" alt="" loading="lazy">':'')+'<b>'+esc(p.m)+'</b></a><span class="patro-pub">Publicidad</span></div>'}
-var TIPOS=[['yo','🙋 Para mí','solo tú lees los mensajes'],['familia','👨‍👩‍👧 Para mi familia','todos leen los mensajes'],['pareja','💑 Para una pareja','boda, aniversario…'],['bebe','👶 Para mi bebé','privado con contraseña']];
-function quienLee(r){return r.tipo==='familia'?'lo leerán todos los que entren a este árbol familiar':(r.tipo==='pareja'?'solo '+esc(r.nombre)+' lo podrán leer':'solo '+esc(r.nombre)+' lo podrá leer')}
+var TIPOS=[['yo','🙋 Para mí','solo tú lees los mensajes'],['familia','👨‍👩‍👧 Para mi familia','todos leen los mensajes'],['pareja','💑 Para una pareja','boda, aniversario…'],['bebe','👶 Para mi bebé','privado con contraseña'],['recuerdo','🕯️ En memoria','para recordar a alguien']];
+function quienLee(r){return r.tipo==='recuerdo'?'lo podrán leer su familia y quienes entren a este árbol':r.tipo==='familia'?'lo leerán todos los que entren a este árbol familiar':(r.tipo==='pareja'?'solo '+esc(r.nombre)+' lo podrán leer':'solo '+esc(r.nombre)+' lo podrá leer')}
 document.addEventListener('change',function(e){if(!e.target||e.target.name!=='tipo')return;var v=e.target.value,l=$('#c-nombre-l'),n=$('#c-nombre'),p=$('#c-priv'),w=$('#c-pw-w');
-  var T={yo:['¿De quién es el árbol?','Ej. Ana'],familia:['Nombre de la familia','Ej. Familia Pérez'],pareja:['Nombres de la pareja','Ej. Ana y Luis'],bebe:['Nombre del bebé','Ej. Mateo']}[v];if(l){l.textContent=T[0];n.placeholder=T[1]}
+  var T={yo:['¿De quién es el árbol?','Ej. Ana'],familia:['Nombre de la familia','Ej. Familia Pérez'],pareja:['Nombres de la pareja','Ej. Ana y Luis'],bebe:['Nombre del bebé','Ej. Mateo'],recuerdo:['Nombre de la persona','Ej. Abuelita Rosa']}[v];
+  var rec=v==='recuerdo',ew=$('#c-ev-w');if(ew)ew.classList.toggle('oculto',rec);['#c-tope','#c-correo'].forEach(function(s){var x=$(s);if(x&&x.closest('.campo'))x.closest('.campo').classList.toggle('oculto',rec)});var aw=$('#c-acepto-w');if(aw&&rec)aw.classList.add('oculto');
+  var om=$('#oc-memoria');if(om){if(rec&&!om.checked){om.checked=true;om.dispatchEvent(new Event('change',{bubbles:true}))}else if(!rec&&om.checked){var f=$('#oc-navidad');f.checked=true;f.dispatchEvent(new Event('change',{bubbles:true}))}}if(l){l.textContent=T[0];n.placeholder=T[1]}
   if(p){if(v==='bebe'){p.checked=true;p.disabled=true;if(w)w.classList.remove('oculto')}else if(p.disabled){p.disabled=false;p.checked=false;if(w)w.classList.add('oculto')}}});
-function coDuenoHTML(r){if(r.tipo!=='pareja'&&r.tipo!=='familia')return '';
+function coDuenoHTML(r){if(r.tipo!=='pareja'&&r.tipo!=='familia'&&r.tipo!=='recuerdo')return '';
   if(!r.principal)return '<section class="secc" style="padding-bottom:0"><div class="wrap"><div class="dueno-co">👥 Eres co-dueño(a) de este árbol: puedes leer los mensajes cuando se abra, personalizarlo y compartirlo.</div></div></section>';
   var par=r.tipo==='pareja',L=r.codue||[];
   var h='<section class="secc" style="padding-bottom:0"><div class="wrap"><div class="panel" id="p-co" style="background:#fff4f6;border-color:#f3c9d3"><h3>'+(par?'💑 Invita a tu pareja como dueña(o)':'👥 Co-dueños (opcional)')+'</h3><p style="margin:0 0 10px">'+(par?'Crea una invitación para tu pareja: con su propio enlace podrá leer los mensajes cuando se abra, personalizar el árbol y compartirlo en sus redes.':'Si quieres que alguien más lo administre contigo (cambiar diseño, fecha o contraseña), crea su invitación. Para que la familia y sus conocidos dejen y lean mensajes no hace falta: usa «Compartir».')+'</p>';
@@ -1919,6 +2057,60 @@ document.addEventListener('click',function(e){var b=e.target.closest('[data-priv
   if(on==='1'&&pw.length<4){$('#pv-err2').textContent='La contraseña debe tener al menos 4 letras o números.';return}
   b.disabled=true;api('privado',{codigo:C.codigo,clave:clave,privado:on,pw:on==='1'?pw:''},true).then(function(r){b.disabled=false;if(!r.ok){$('#pv-err2').textContent=r.error||'No se pudo guardar.';return}cargar()})});
 document.addEventListener('change',function(e){if(e.target&&e.target.id==='c-priv'){var w=$('#c-pw-w');if(w)w.classList.toggle('oculto',!e.target.checked)}});
+/* ---- v11: árbol de recuerdo, premium opcional (PayPal) y libro de recuerdos ---- */
+var EMOJIS_MEM=['🕯️','🤍','🌹','🕊️','🙏','⭐','🌼','💐','🌙','🌈','🦋','✨'];
+function secW(x){return '<section class="secc" style="padding-bottom:0"><div class="wrap">'+x+'</div></section>'}
+function premHTML(r){if(!r.dueno)return '';var rec=r.tipo==='recuerdo',hay=r.regalos.length>0,listo=hay&&(r.abierto||rec);
+  if(r.premium)return secW('<div class="panel prem"><h3>'+(rec?'📖 Tu libro de recuerdos':'⭐ Tu árbol es Premium')+'</h3><p style="margin:0 0 10px">'+(rec?'Gracias. El árbol sigue abierto para siempre y puedes descargar el libro cuando quieras, también cuando lleguen más mensajes.':'Se guarda para siempre con sus fotos y voces, sin publicidad.')+'</p>'+
+    (listo?'<div class="acciones" style="justify-content:flex-start;margin:0"><button class="btn btn-oro btn-sm" data-libro>📖 Descargar libro (PDF)</button><button class="btn btn-claro btn-sm" data-libro-img>🖼️ Imagen del árbol</button></div>':'<p style="color:var(--gris);font-size:14px;margin:0">'+(rec?'Cuando haya mensajes podrás descargar tu libro.':'Tu libro de recuerdos se podrá descargar cuando se abra el árbol.')+'</p>')+'</div>');
+  if(!C.pp)return '';
+  if(rec)return hay?secW('<div class="panel prem"><h3>📖 Libro de recuerdos</h3><p style="margin:0 0 10px">Un recuerdo diseñado con el árbol y cada mensaje que le dejaron, con su nombre y sus fotos, para descargar y guardar. Pago único de $'+r.precio+'. El árbol sigue abierto y gratis para siempre.</p><button class="btn btn-pino btn-sm" data-premium>Quiero el libro</button></div>'):'';
+  return secW('<div class="panel prem"><h3>⭐ Premium <small style="font-weight:600;color:var(--gris)">(opcional)</small></h3><p style="margin:0 0 10px">Todo lo que ves es gratis. Si quieres, por $'+r.precio+' (pago único): tu árbol se guarda para siempre con fotos y voces (normalmente se borran 90 días después de abrirse), te llevas el libro de recuerdos en PDF y no muestra publicidad.</p><button class="btn btn-claro btn-sm" data-premium>Ver premium</button></div>')}
+function cargaJS(src){return new Promise(function(ok,no){var s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+function cargaSDK(){if(window.paypal&&window.paypal.Buttons)return Promise.resolve();if(cargaSDK.p)return cargaSDK.p;
+  return cargaSDK.p=cargaJS('https://www.paypal.com/sdk/js?client-id='+encodeURIComponent(C.pp)+'&currency=MXN&intent=capture&components=buttons&locale=es_MX').catch(function(e){cargaSDK.p=null;throw e})}
+function modalPremium(){var r=estado,rec=r.tipo==='recuerdo',o=document.createElement('div');o.className='pp-ov';
+  o.innerHTML='<div class="pp-caja" role="dialog" aria-modal="true"><button class="pp-x" aria-label="Cerrar">×</button><h3>'+(rec?'📖 Libro de recuerdos':'⭐ Árbol Premium')+'</h3><ul>'+(rec?'<li>Portada con el árbol y su nombre</li><li>Cada mensaje con quién lo escribió y su foto</li><li>Descarga en PDF y como imagen, las veces que quieras</li>':'<li>Se guarda para siempre con fotos y voces</li><li>Libro de recuerdos en PDF</li><li>Sin publicidad</li>')+'</ul><p class="pp-precio">$'+r.precio+' MXN · pago único</p><div id="pp-btns"><p style="color:var(--gris)">Cargando PayPal…</p></div><div class="err" id="pp-err"></div><p style="font-size:12.5px;color:var(--gris);margin:10px 0 0">Pago seguro con PayPal (cuenta o tarjeta). Lo cobra UltraOfertas.mx.</p></div>';
+  document.body.appendChild(o);o.addEventListener('click',function(e){if(e.target===o||e.target.closest('.pp-x'))o.remove()});
+  cargaSDK().then(function(){var b=$('#pp-btns');b.innerHTML='';return paypal.Buttons({style:{layout:'vertical',shape:'pill',label:'pay'},
+    createOrder:function(){return api('pp_orden',{codigo:C.codigo,clave:clave},true).then(function(x){if(x.ya){o.remove();cargar();throw new Error('ya')}if(!x.ok){$('#pp-err').textContent=x.error||'No se pudo iniciar el pago.';throw new Error('orden')}return x.id})},
+    onApprove:function(d){b.innerHTML='<p>Confirmando tu pago…</p>';return api('pp_capturar',{codigo:C.codigo,clave:clave,orden:d.orderID},true).then(function(x){if(x.ok){o.remove();toast(rec?'📖 ¡Listo! Ya puedes descargar tu libro':'⭐ ¡Listo! Tu árbol es Premium');cargar()}else{$('#pp-err').textContent=x.error||'No pudimos confirmar el pago. Si se cobró, escríbenos a info@ultraofertas.mx y lo activamos.'}})},
+    onError:function(){if(!$('#pp-err').textContent)$('#pp-err').textContent='PayPal no pudo completar el pago. Intenta de nuevo.'}}).render('#pp-btns')}).catch(function(e){if(e&&e.message==='ya')return;$('#pp-btns').innerHTML='';if(!$('#pp-err').textContent)$('#pp-err').textContent='No se pudo cargar PayPal. Revisa tu conexión e intenta de nuevo.'})}
+function fotoData(id){var f=new URLSearchParams({action:'uoarbol',op:'mediam',codigo:C.codigo,clave:clave,m:id});if(accDe())f.set('acc',accDe());
+  return fetch(C.ajax,{method:'POST',body:f}).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){return new Promise(function(ok){var fr=new FileReader();fr.onload=function(){ok(fr.result)};fr.onerror=function(){ok('')};fr.readAsDataURL(b)})}).catch(function(){return ''})}
+function portadaPNG(svg,cols){return new Promise(function(ok){var W=1200,H=1320,img=new Image();img.onload=function(){var c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d'),g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,cols[0]);g.addColorStop(1,cols[1]);x.fillStyle=g;x.fillRect(0,0,W,H);x.drawImage(img,0,0,W,H);ok(c.toDataURL('image/png'))};img.onerror=function(){ok('')};
+  img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg.replace(/class="adorno[^"]*"/g,'').replace(/ style="animation-delay:[^"]*"/g,''))})}
+function baja(url,nom){var a=document.createElement('a');a.href=url;a.download=nom;document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},500)}
+function libroHTML(r,L,png,fotos){var d=ESC[r.tema]||{},cols=d.img||['#173d2f','#0b2219'],tit=(tituloDe(r)+' '+r.nombre).trim(),rec=r.tipo==='recuerdo',pg=1;
+  var pie=function(){pg++;return '<div class="lb-pie">'+esc(tit)+' · '+pg+'</div>'};
+  var h='<div class="lb-pg lb-cov" style="background:linear-gradient('+cols[0]+','+cols[1]+')"><div class="lb-k">'+(rec?'Libro de recuerdos':'Libro de mensajes')+'</div><h1>'+esc(tit)+'</h1>'+(png?'<img src="'+png+'" alt="">':'')+'<p class="lb-sub">'+L.regalos.length+' '+(L.regalos.length===1?'mensaje':'mensajes')+(L.fecha?' · '+esc(L.fecha):'')+'</p><div class="lb-marca">miarbol.ultraofertas.mx</div></div>';
+  var pag=[],act=[],peso=0;L.regalos.forEach(function(g,i){var w=fotos[i]?2:1+(g.mensaje.length>360?1:0);if(peso+w>4&&act.length){pag.push(act);act=[];peso=0}act.push(i);peso+=w});if(act.length)pag.push(act);
+  pag.forEach(function(ids){h+='<div class="lb-pg lb-int">';ids.forEach(function(i){var g=L.regalos[i];h+='<div class="lb-msj" style="border-left-color:'+colDe(g)+'"><div class="lb-emo">'+esc(g.emoji||'💌')+'</div><div class="lb-tx"><p>'+esc(g.mensaje).replace(/\n/g,'<br>')+'</p>'+(fotos[i]?'<img src="'+fotos[i]+'" alt="">':'')+(g.mv?'<div class="lb-voz">🎙️ Incluía una nota de voz</div>':'')+'<div class="lb-de">— '+esc(g.de||'Alguien que te quiere')+(g.cuando?' · '+esc(g.cuando):'')+'</div></div></div>'});h+=pie()+'</div>'});
+  var nombres=[];L.regalos.forEach(function(g){var n=(g.de||'').trim();if(n&&nombres.indexOf(n)<0)nombres.push(n)});
+  h+='<div class="lb-pg lb-fin" style="background:linear-gradient('+cols[0]+','+cols[1]+')"><h2>'+(rec?'Con amor, de quienes te recuerdan':'Con cariño, de')+'</h2><p class="lb-nom">'+nombres.map(esc).join(' · ')+'</p><div class="lb-marca">Hecho con cariño en miarbol.ultraofertas.mx</div></div>';
+  return '<div class="lb">'+h+'</div>'}
+function libro(soloImg){var r=estado;toast(soloImg?'Preparando la imagen…':'Preparando tu libro… puede tardar unos segundos');
+  api('libro',{codigo:C.codigo,clave:clave},true).then(function(L){if(!L.ok){toast(L.error||'Todavía no disponible');return}
+    var d=ESC[r.tema]||{},cols=d.img||['#173d2f','#0b2219'];
+    return portadaPNG(escenaSVG(L.regalos,{tema:r.tema,abre:r.abre}),cols).then(function(png){
+      if(soloImg){if(png)baja(png,'arbol-'+C.codigo+'.png');else toast('No se pudo crear la imagen');return}
+      return Promise.all(L.regalos.map(function(g){return g.mf?fotoData(g.mf):Promise.resolve('')})).then(function(fotos){
+        return cargaJS('https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js').then(function(){return cargaJS('https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js')}).then(function(){
+          var box=document.createElement('div');box.style.cssText='position:fixed;left:-12000px;top:0;width:794px';box.innerHTML=libroHTML(r,L,png,fotos);document.body.appendChild(box);
+          var pdf=new window.jspdf.jsPDF({unit:'px',format:[794,1123],hotfixes:['px_scaling']}),pags=[].slice.call(box.querySelectorAll('.lb-pg')),i=0;
+          function sig(){if(i>=pags.length){pdf.save('libro-de-recuerdos-'+C.codigo+'.pdf');box.remove();toast('📖 Libro descargado');return}
+            return html2canvas(pags[i],{scale:2,useCORS:true,backgroundColor:'#ffffff',width:794,height:1123}).then(function(cv){if(i>0)pdf.addPage([794,1123]);pdf.addImage(cv.toDataURL('image/jpeg',.9),'JPEG',0,0,794,1123);i++;return sig()})}
+          return sig()})})})}).catch(function(){toast('No se pudo generar el libro. Intenta de nuevo.')})}
+/* Árbol de recuerdo: quita lo que no va con el duelo (ventas, regalos, cuenta regresiva) */
+function ajustaRecuerdo(r){if(r.tipo!=='recuerdo')return;
+  ['#deseos','#ideas','#tarjetas','#compartir-tips'].forEach(function(s){var e=$(s);if(e){var sc=e.closest('section');(sc||e).style.display='none'}});
+  Array.prototype.forEach.call(document.querySelectorAll('.canales,.nivel-chip,[data-abrir],.p-intercambio'),function(e){var sc=e.classList.contains('canales')?e.closest('section'):null;(sc||e).style.display='none'});
+  Array.prototype.forEach.call(document.querySelectorAll('[data-regalar]'),function(b){b.textContent='🕯️ Dejar un mensaje'});
+  Array.prototype.forEach.call(document.querySelectorAll('a[href="#deseos"]'),function(b){b.style.display='none'});
+  Array.prototype.forEach.call(document.querySelectorAll('a[href="#tarjetas"]'),function(b){b.style.display='none'});
+  Array.prototype.forEach.call(document.querySelectorAll('.hero p'),function(p){if(/bajo el árbol|secreto|se abren|se abrieron/.test(p.textContent))p.innerHTML='<b>'+r.regalos.length+'</b> '+(r.regalos.length===1?'mensaje de cariño':'mensajes de cariño')})}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-premium],[data-libro],[data-libro-img]');if(!b||!estado)return;e.preventDefault();
+  if(b.hasAttribute('data-premium'))modalPremium();else libro(b.hasAttribute('data-libro-img'))});
 function canalesHTML(){return '<div class="canales"><h3 style="font-family:Fraunces,serif">¿Buscas ideas de regalo con descuento real?</h3><p>Todos los días publicamos ofertas verificadas. Recíbelas gratis en tu celular.</p><div class="acciones"><a class="btn tg" href="'+esc(C.tg)+'" rel="nofollow">Telegram</a><a class="btn btn-wa" href="'+esc(C.wa)+'" rel="nofollow">WhatsApp</a></div></div>'}
 
 /* ---------- Crear ---------- */
@@ -1930,8 +2122,8 @@ function pantallaCrear(){
   '<span style="font-weight:800;font-size:14.5px;display:block;margin-bottom:6px">¿Para quién es?</span>'+
   '<div class="ocs ev8 tipos">'+TIPOS.map(function(t,i){return '<input type="radio" name="tipo" id="tp-'+t[0]+'" value="'+t[0]+'"'+(i===0?' checked':'')+'><label for="tp-'+t[0]+'">'+t[1]+'<small>'+t[2]+'</small></label>'}).join('')+'</div>'+
   '<label class="campo" style="margin-top:12px"><span id="c-nombre-l">¿De quién es el árbol?</span><input id="c-nombre" maxlength="40" placeholder="Ej. Ana"></label>'+
-  '<span style="font-weight:800;font-size:14.5px;display:block;margin-bottom:6px">1. ¿Qué celebras?</span>'+
-  '<div class="ocs ev8">'+EV_ORDEN.map(function(k,i){var e=EVENTOS[k];return '<input type="radio" name="oc" id="oc-'+k+'" value="'+k+'"'+(i===0?' checked':'')+'><label for="oc-'+k+'">'+e.e+' '+e.n+'<small>'+e.f+'</small></label>'}).join('')+'</div>'+
+  '<div id="c-ev-w"><span style="font-weight:800;font-size:14.5px;display:block;margin-bottom:6px">1. ¿Qué celebras?</span>'+
+  '<div class="ocs ev8">'+EV_ORDEN.map(function(k,i){var e=EVENTOS[k];return '<input type="radio" name="oc" id="oc-'+k+'" value="'+k+'"'+(i===0?' checked':'')+'><label for="oc-'+k+'">'+e.e+' '+e.n+'<small>'+e.f+'</small></label>'}).join('')+'</div><input type="radio" name="oc" id="oc-memoria" value="memoria" hidden></div>'+
   '<label class="campo oculto" id="c-fecha-w" style="margin-top:12px"><span>¿Qué día se abre?</span><input type="date" id="c-fecha"></label>'+
   '<label class="campo oculto" id="c-hora-w"><span>¿A qué hora se abre?</span><input type="time" id="c-hora" value="00:00"></label><a href="#" id="c-otra" style="display:inline-block;margin:10px 0 2px;font-weight:800;font-size:14px;color:var(--pino)">⏰ Elegir otra fecha u hora</a>'+
   '<label class="c-priv-l"><input type="checkbox" id="c-priv"> <span><b>🔒 Hacerlo privado</b><br><small>Solo entra quien tenga la contraseña que tú elijas. Ideal para tu bebé, tu familia y amigos cercanos.</small></span></label><label class="campo oculto" id="c-pw-w"><span>Contraseña para entrar</span><input id="c-pw" maxlength="40" autocomplete="off" placeholder="Mínimo 4 letras o números"></label>'+
@@ -1950,7 +2142,7 @@ function pantallaCrear(){
   '</div></div></section><section class="secc" style="padding-top:0"><div class="wrap"><div class="panel centro" style="background:#eef6ff;border-color:#cfe0f5"><h3>👥 ¿Organizas un intercambio o amigo secreto?</h3><p style="margin:0 0 12px">Escribe los nombres y nosotros sorteamos. Cada quien recibe su enlace por WhatsApp con su amigo secreto y su lista de deseos.</p><a class="btn btn-pino" href="'+C.base+'intercambio/">Organizar intercambio gratis</a></div></div></section><section class="secc" style="padding-top:0"><div class="wrap">'+canalesHTML()+'</div></section>';
   var selT='clasico',selM='nochepaz',heroC=document.querySelector('.hero'),OTRA=false;
   function opciones(){var oc=$('input[name=oc]:checked').value,ev=EVENTOS[oc];if(ev.d.indexOf(selT)<0)selT=ev.d[0];if(ev.m.indexOf(selM)<0&&selM!=='no')selM=ev.m[0];
-    $('#c-fecha-w').classList.toggle('oculto',!ev.fecha&&!OTRA);$('#c-hora-w').classList.toggle('oculto',!ev.fecha&&!OTRA);$('#c-otra').classList.toggle('oculto',!!ev.fecha||OTRA);
+    $('#c-fecha-w').classList.toggle('oculto',!ev.fecha&&!OTRA);$('#c-hora-w').classList.toggle('oculto',!ev.fecha&&!OTRA);$('#c-otra').classList.toggle('oculto',!!ev.fecha||OTRA||oc==='memoria');
     $('#c-dis').innerHTML=ev.d.map(function(k){return disenoBtn(k,k===selT,'data-sel-tema')}).join('');
     $('#c-mus').innerHTML=musicasHTML(ev,selM,'data-sel-mus');verPrevia()}
   function verPrevia(){$('#esc').innerHTML=escenaSVG(muestra(12),{tema:selT});fondoHero(heroC,selT);heroC.classList.toggle('claro',!!(ESC[selT]&&ESC[selT].claro));NIEVE.fx=ESC[selT]?ESC[selT].fx:'nieve'}
@@ -1985,7 +2177,7 @@ function pinta(){
   '<div class="nivel-chip">'+['','🌱','✨','💡','🌟'][nivelDe(r.regalos.length)]+' Nivel '+nivelDe(r.regalos.length)+'</div>'+bienvenidaHTML(r)+
   '<p style="margin:12px 0 0;font-size:17px"><b>'+r.regalos.length+'</b> '+(esArbol(r.tema)?(r.regalos.length===1?'regalo':'regalos')+' bajo el árbol':(r.regalos.length===1?'mensaje secreto':'mensajes secretos'))+' · '+(r.abierto?'¡ya se abrieron!':'se abren el <b>'+esc(r.abre_txt)+'</b>')+'</p>'+
   (r.abierto?'':'<div class="cuenta" id="cuenta"></div>')+
-  '<div class="acciones">'+(r.dueno?(r.abierto&&r.regalos.length?'<button class="btn btn-rojo" data-abrir>🎁 Abrir mis regalos uno por uno</button>':'')+'<a class="btn btn-oro" href="#compartir">📤 Compartir mi árbol</a><a class="btn btn-claro" href="#deseos" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.4)">✨ Mi lista de deseos</a>':'<button class="btn btn-rojo" data-regalar>🎁 Dejar un regalo con mensaje</button>'+(r.deseos.length?'<a class="btn btn-oro" href="#deseos">✨ Ver su lista de deseos</a>':'')+(r.tarjeta?'<a class="btn btn-claro" href="#tarjetas">🎟️ Regalar tarjeta</a>':''))+'</div>'+(r.dueno?'<p class="nota-op">💌 Lo más bonito de tu árbol son los mensajes secretos: solo tú los lees cuando se abra. Que te regalen algo de tu lista o una tarjeta siempre es opcional.</p>':'<p class="nota-op">💌 '+(r.tipo==='familia'?'Seas de la familia o un conocido, deja tus buenos deseos para toda la familia: ':'Lo principal es tu mensaje: ')+quienLee(r)+' cuando se abra. Regalar algo de su lista o una tarjeta es totalmente opcional.</p>')+'</div></section>';
+  '<div class="acciones">'+(r.dueno?(r.abierto&&r.regalos.length?'<button class="btn btn-rojo" data-abrir>🎁 Abrir mis regalos uno por uno</button>':'')+'<a class="btn btn-oro" href="#compartir">📤 Compartir mi árbol</a><a class="btn btn-claro" href="#deseos" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.4)">✨ Mi lista de deseos</a>':'<button class="btn btn-rojo" data-regalar>🎁 Dejar un regalo con mensaje</button>'+(r.deseos.length?'<a class="btn btn-oro" href="#deseos">✨ Ver su lista de deseos</a>':'')+(r.tarjeta?'<a class="btn btn-claro" href="#tarjetas">🎟️ Regalar tarjeta</a>':''))+'</div>'+(r.dueno?'<p class="nota-op">💌 Lo más bonito de tu árbol son los mensajes secretos: solo tú los lees cuando se abra. Que te regalen algo de tu lista o una tarjeta siempre es opcional.</p>':'<p class="nota-op">💌 '+(r.tipo==='recuerdo'?'Deja unas palabras de cariño: ':r.tipo==='familia'?'Seas de la familia o un conocido, deja tus buenos deseos para toda la familia: ':'Lo principal es tu mensaje: ')+quienLee(r)+(r.tipo==='recuerdo'?'.':' cuando se abra. Regalar algo de su lista o una tarjeta es totalmente opcional.')+'</p>')+'</div></section>';
   h+=patroHTML(r);
   if(r.dueno){
     h+='<section class="secc" style="padding-bottom:0"><div class="wrap"><div class="panel'+(nuevo?'':' oculto')+'" id="p-nuevo"><h3>🎉 ¡Tu árbol está listo!</h3><p style="margin:0 0 10px">Este es tu <b>enlace secreto de dueño</b>: con él puedes editar tu lista desde cualquier celular. Guárdalo y no lo compartas.</p><div class="fila"><input readonly id="lk-dueno" value="'+esc(link+'#k='+clave)+'"><button class="btn btn-pino btn-sm" data-copiar="#lk-dueno">Copiar</button></div><p style="margin:12px 0 6px">Y este es el enlace para <b>compartir</b> con tu familia y amigos:</p><div class="fila"><input readonly id="lk-pub" value="'+esc(link)+'"><button class="btn btn-pino btn-sm" data-copiar="#lk-pub">Copiar</button></div><div class="acciones" style="justify-content:flex-start"><a class="btn btn-wa btn-sm" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent('🎄 Déjame un regalo en mi árbol y mira mi lista de deseos: '+link)+'">Compartir por WhatsApp</a></div></div></div></section>';
@@ -1995,7 +2187,7 @@ function pinta(){
     h+='<section class="secc" style="padding-bottom:0"><div class="wrap"><div class="herr"><div class="panel"><h3>🎨 Tu diseño</h3>'+nivelHTML(r)+'<p style="margin:12px 0 6px;font-weight:800;font-size:14.5px">Cambia el diseño cuando quieras</p>'+temasHTML(r)+'<p style="margin:4px 0 6px;font-weight:800;font-size:14.5px">Música de fondo</p><div class="musicas">'+musicasHTML(EV,r.musica||EV.m[0],'data-musica-sel')+'</div></div>'+
       '<div class="panel"><h3>🔍 La pista del día</h3><p style="margin:0">'+(r.abierto?'¡Ya puedes leer todos tus mensajes!':'Cada día puedes espiar una pista de tus regalos, sin arruinar la sorpresa.')+'</p>'+(r.abierto?'':'<button class="btn btn-pino btn-sm" data-pista style="margin-top:10px">Ver la pista de hoy</button><div id="pista"></div>')+'</div></div></div></section>';
   }
-  if(r.dueno){h+=coDuenoHTML(r)+privHTML(r)+personalizaHTML(r)}
+  if(r.dueno){h+=coDuenoHTML(r)+privHTML(r)+personalizaHTML(r)+premHTML(r)}
   h+='<section class="secc" id="deseos"><div class="wrap"><h2>✨ '+(r.dueno?'Tu lista de deseos':'La lista de deseos de '+esc(r.nombre))+'</h2><p class="intro">'+(r.dueno?'Busca o pega lo que te gustaría recibir. Tus invitados lo ven con foto y precio, y si quieren regalarte algo pueden apartarlo para no repetirse (tú no ves qué apartaron). Es opcional para ellos: lo principal son sus mensajes.':'Opcional: si quieres además darle algo, aquí está lo que de verdad quiere. Si lo vas a comprar, apártalo para que nadie más lo repita: '+esc(r.nombre)+' no se entera.')+'</p>';
   if(r.dueno){var lleno=r.deseos.length>=r.max;h+='<div class="panel" id="p-deseo"><h3>Agregar un deseo <small class="cont-d">'+r.deseos.length+' de '+r.max+'</small></h3>'+(lleno?'<p style="margin:0">Tu lista está completa. Quita un deseo para agregar otro.</p>':'<form class="fila" id="d-form" autocomplete="off"><input id="d-url" type="search" enterkeyhint="search" placeholder="¿Qué te gustaría? Ej. bocina, audífonos, lego"><button class="btn btn-pino btn-sm" id="d-buscar" type="submit">Buscar</button></form><small style="display:block;color:var(--gris);font-size:13px;margin-top:6px">Busca por palabra en nuestras ofertas y en Amazon, o pega el enlace de cualquier tienda.</small><div id="d-res"></div><div id="d-prev"></div>')+'<div class="err" id="d-err"></div></div>'}
   if(r.dueno){h+=tarjetaHTML(r)}
@@ -2008,23 +2200,24 @@ function pinta(){
   else{h+='<div class="vacio">'+(r.dueno?'Tu lista está vacía. Agrega lo que te gustaría recibir 👆':esc(r.nombre)+' todavía no ha puesto deseos. ¡Déjale un regalo con mensaje o mira estas ideas!')+'</div>'}
   h+='</div></section>';
   if(!r.dueno){h+=tarjetaHTML(r)}
-  if(r.abierto&&(r.dueno||r.tipo==='familia')&&r.regalos.length){h+='<section class="secc" style="padding-top:0"><div class="wrap"><h2>💌 '+(r.dueno?'Los mensajes de tu árbol':'Los mensajes de la familia')+'</h2><div class="mensajes">';r.regalos.forEach(function(g,i){h+='<div class="msj" style="border-top-color:var(--'+(g.icono==='verde'?'pino2':(g.icono==='dorado'?'oro':'rojo'))+');animation-delay:'+(i*90)+'ms">'+(r.dueno?'<button class="x" data-quitar="'+g.id+'">ocultar</button>':'')+'<p>'+esc(g.mensaje)+'</p><div class="de">— '+esc(g.de)+'</div>'+mediosMsjHTML(g)+'</div>'});h+='</div></div></section>'}
+  if(r.abierto&&(r.dueno||r.tipo==='familia'||r.tipo==='recuerdo')&&r.regalos.length){h+='<section class="secc" style="padding-top:0"><div class="wrap"><h2>'+(r.tipo==='recuerdo'?'🕯️ Mensajes de cariño':'💌 '+(r.dueno?'Los mensajes de tu árbol':'Los mensajes de la familia'))+'</h2><div class="mensajes">';r.regalos.forEach(function(g,i){h+='<div class="msj" style="border-top-color:var(--'+(g.icono==='verde'?'pino2':(g.icono==='dorado'?'oro':'rojo'))+');animation-delay:'+(i*90)+'ms">'+(r.dueno?'<button class="x" data-quitar="'+g.id+'">ocultar</button>':'')+'<p>'+esc(g.mensaje)+'</p><div class="de">— '+esc(g.de)+'</div>'+mediosMsjHTML(g)+'</div>'});h+='</div></div></section>'}
   h+='<section class="secc" style="padding-top:0"><div class="wrap"><h2>🎁 ¿No sabes qué regalar?</h2><p class="intro">Ofertas reales con descuento, revisadas por UltraOfertas'+(r.tope?' — hasta '+dinero(r.tope):'')+'.</p><div class="ideas" id="ideas"><div class="vacio" style="grid-column:1/-1">Cargando ideas…</div></div>'+
   '<div class="acciones"><a class="btn btn-claro" href="'+C.home+'tarjetas-de-regalo-ultraofertas/">🎟️ Tarjetas de regalo</a><a class="btn btn-claro" href="'+C.home+'navidad/">🎄 Más regalos con descuento</a></div></div></section>';
   h+='<section class="secc" style="padding-top:0"><div class="wrap">'+canalesHTML()+(r.dueno?'':'<div class="centro" style="margin-top:18px"><a class="btn btn-oro" href="'+C.base+'">🎄 Crear mi propio árbol</a></div>')+'</div></section>';
-  app.innerHTML=h;nieveCanvas($('#nv'),fxDe(r));if(r.dueno){initPersonaliza(r);setTimeout(function(){presume(r)},1800)}cargaMedios(app);if(!r.abierto){cuenta($('#cuenta'),r.abre)}
+  app.innerHTML=h;nieveCanvas($('#nv'),fxDe(r));if(r.dueno){initPersonaliza(r);if(r.tipo!=='recuerdo')setTimeout(function(){presume(r)},1800)}cargaMedios(app);if(!r.abierto){cuenta($('#cuenta'),r.abre)}ajustaRecuerdo(r);
   if(window.UOARBOL_Q&&$('#d-url')){$('#d-url').value=window.UOARBOL_Q;buscarDeseos(window.UOARBOL_Q,$('#d-buscar'))}window.UOARBOL_Q='';
   escenaJS($('#esc'),{alTocar:function(g,i){var x=r.regalos[i]||{};burbuja(g,r.abierto?(r.dueno?'💌 Ábrelos uno por uno con el botón rojo':'🎉 ¡Estos regalos ya se abrieron!'):(x.emoji||'🎁')+' Un regalo de alguien que te quiere. 🔒 Envuelto hasta el '+r.abre_txt+'.')}});
   if(r.dueno){previewCompartir('noche');if(nuevos>0&&!window.UOARBOL_NUEVO){setTimeout(function(){toast('🎁 ¡Te llegaron '+nuevos+(nuevos===1?' regalo nuevo':' regalos nuevos')+' desde tu última visita!');confeti()},700)}}
   if(window.UOARBOL_NUEVO){window.UOARBOL_NUEVO=0;setTimeout(confeti,500);var e0=$('#esc');if(e0)e0.scrollIntoView({behavior:'smooth',block:'center'})}
   Array.prototype.forEach.call(document.querySelectorAll('.j-abre'),function(e){e.textContent=r.abre_txt});
-  Array.prototype.forEach.call(document.querySelectorAll('.j-quien'),function(e){e.textContent=r.tipo==='familia'?'Lo leerán todos los que entren a este árbol familiar, y nadie antes de esa fecha.':(r.tipo==='pareja'?'Es secreto: solo la pareja lo podrá leer, y nadie antes de esa fecha.':'Es secreto: solo el dueño del árbol lo podrá leer, y nadie antes de esa fecha.')});
+  if(r.tipo==='recuerdo')Array.prototype.forEach.call(document.querySelectorAll('.j-abre'),function(e){var p=e.parentNode;if(p)p.innerHTML='Tu mensaje quedará en este árbol de recuerdo. Lo podrán leer su familia y quienes entren a él.'});
+  Array.prototype.forEach.call(document.querySelectorAll('.j-quien'),function(e){e.textContent=r.tipo==='recuerdo'?'Lo podrán leer su familia y quienes entren a este árbol.':r.tipo==='familia'?'Lo leerán todos los que entren a este árbol familiar, y nadie antes de esa fecha.':(r.tipo==='pareja'?'Es secreto: solo la pareja lo podrá leer, y nadie antes de esa fecha.':'Es secreto: solo el dueño del árbol lo podrá leer, y nadie antes de esa fecha.')});
   api('ideas',{tope:r.tope}).then(function(x){var el=$('#ideas');if(!el)return;if(!x.ok||!x.ideas.length){el.innerHTML='<div class="vacio" style="grid-column:1/-1">Mira las <a href="'+C.home+'">ofertas de hoy</a> en UltraOfertas.</div>';return}
     el.innerHTML=x.ideas.map(function(i){return '<a class="idea" href="'+esc(i.u)+'"><img loading="lazy" src="'+esc(i.img)+'" alt=""><div>'+esc(i.t)+'<b>'+dinero(i.p)+'<i>-'+i.d+'%</i></b></div></a>'}).join('')});
 }
 function compartir(){var r=estado,t=evDe(r).e+' Déjame un mensaje secreto y mira mi lista de deseos: ';if(navigator.share){navigator.share({title:'El árbol de '+r.nombre,text:t,url:r.url}).catch(function(){})}else{window.open('https://wa.me/?text='+encodeURIComponent(t+r.url),'_blank')}}
 function copiar(sel){var i=$(sel);i.select();try{navigator.clipboard.writeText(i.value).then(function(){toast('¡Copiado!')},function(){document.execCommand('copy');toast('¡Copiado!')})}catch(e){document.execCommand('copy');toast('¡Copiado!')}}
-function modalRegalo(){var m=$('#m-regalo');$('#emojis').innerHTML=EMOJIS.map(function(e,i){return '<label><input type="radio" name="emo" value="'+e+'"'+(i===0?' checked':'')+'><span>'+e+'</span></label>'}).join('');var cs=['rojo','verde','azul','dorado','morado','rosa'];$('#colores').innerHTML=cs.map(function(c,i){return '<label><input type="radio" name="col" value="'+c+'"'+(i===0?' checked':'')+'><span class="caja c-'+c+'"></span></label>'}).join('');$('#r-err').textContent='';adjuntosRegalo();m.classList.add('ver');setTimeout(function(){$('#r-de').focus()},50)}
+function modalRegalo(){var m=$('#m-regalo');$('#emojis').innerHTML=((estado&&estado.tipo==='recuerdo')?EMOJIS_MEM:EMOJIS).map(function(e,i){return '<label><input type="radio" name="emo" value="'+e+'"'+(i===0?' checked':'')+'><span>'+e+'</span></label>'}).join('');var cs=['rojo','verde','azul','dorado','morado','rosa'];$('#colores').innerHTML=cs.map(function(c,i){return '<label><input type="radio" name="col" value="'+c+'"'+(i===0?' checked':'')+'><span class="caja c-'+c+'"></span></label>'}).join('');$('#r-err').textContent='';adjuntosRegalo();m.classList.add('ver');setTimeout(function(){$('#r-de').focus()},50)}
 document.addEventListener('click',function(e){
   var t=e.target.closest('[data-regalar],[data-compartir],[data-copiar],[data-cerrar],[data-apartar],[data-desapartar],[data-quitar],[data-monto],[data-correo-quitar],[data-ref],[data-musica],[data-abrir],[data-img],[data-fondo],[data-copiar-texto],[data-tema],[data-pista],[data-oir],[data-musica-sel],.red,#o-correo-g,#r-enviar,#d-buscar,#d-agregar,[data-fondo-a],[data-efecto],[data-pz],[data-voz-dueno],[data-reportar]');if(!t)return;if(accionesPZ(t))return;
   if(t.hasAttribute('data-ref')){t.disabled=true;t.textContent='Agregando…';api('deseo',{codigo:C.codigo,clave:clave,ref:t.getAttribute('data-ref')},true).then(function(x){if(!x.ok){t.disabled=false;t.textContent='➕ Agregar';$('#d-err').textContent=x.error||'No se pudo';return}toast('✨ Agregado a tu lista');window.UOARBOL_Q=$('#d-url')?$('#d-url').value:'';cargar().then(function(){var d=$('#p-deseo');if(d)d.scrollIntoView({block:'start'})})});return}
