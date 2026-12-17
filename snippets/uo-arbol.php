@@ -15,7 +15,7 @@
 if (!defined('ABSPATH')) { return; }
 if (!function_exists('uoarbol_tz')) {
 
-define('UOARBOL_V', '9');
+define('UOARBOL_V', '10');
 define('UOARBOL_MAX_DESEOS', 15);
 
 /* Enlaces: con el subdominio activo (opción uoarbol_sub = 1) quedan como miarbol.ultraofertas.mx/<codigo> */
@@ -45,6 +45,7 @@ function uoarbol_instalar() {
  estilo varchar(120) NOT NULL DEFAULT '',
  privado tinyint(1) NOT NULL DEFAULT 0,
  tipo varchar(8) NOT NULL DEFAULT 'yo',
+ codue varchar(1500) NOT NULL DEFAULT '',
  pclave char(64) NOT NULL DEFAULT '',
  pentradas int(11) NOT NULL DEFAULT 0,
  visitas int(11) NOT NULL DEFAULT 0,
@@ -153,7 +154,15 @@ function uoarbol_get($codigo) {
     if (!preg_match('~^[a-z0-9]{6}$~', (string) $codigo)) { return null; }
     return $wpdb->get_row($wpdb->prepare('SELECT * FROM ' . uoarbol_t('a') . ' WHERE codigo=%s', $codigo), ARRAY_A);
 }
-function uoarbol_es_dueno($a, $clave) { return $a && is_string($clave) && $clave !== '' && hash_equals($a['clave'], hash('sha256', $clave . wp_salt('auth'))); }
+function uoarbol_es_principal($a, $clave) { return $a && is_string($clave) && $clave !== '' && hash_equals($a['clave'], hash('sha256', $clave . wp_salt('auth'))); }
+function uoarbol_codue($a) { $l = !empty($a['codue']) ? json_decode((string) $a['codue'], true) : array(); return is_array($l) ? array_values(array_filter($l, 'is_array')) : array(); }
+function uoarbol_es_dueno($a, $clave) {
+    if (uoarbol_es_principal($a, $clave)) { return true; }
+    if (!$a || !is_string($clave) || $clave === '') { return false; }
+    $h = hash('sha256', $clave . wp_salt('auth'));
+    foreach (uoarbol_codue($a) as $c) { if (isset($c['h']) && hash_equals((string) $c['h'], $h)) { return true; } } /* co-dueño: mismo poder que el dueño salvo invitar/quitar co-dueños */
+    return false;
+}
 function uoarbol_abierto($a) {
     $abre = new DateTime($a['abre'], uoarbol_tz());
     return (new DateTime('now', uoarbol_tz())) >= $abre;
@@ -532,6 +541,23 @@ function uoarbol_ajax() {
         uoarbol_json(array('ok' => true, 'acc' => uoarbol_acc($a)));
     }
     if (!empty($a['privado']) && !$dueno && !hash_equals(uoarbol_acc($a), (string) $R('acc'))) { uoarbol_json(array('ok' => false, 'privado' => true, 'error' => 'Este árbol es privado.')); }
+    if ($op === 'codueno') {
+        if (!$post || !uoarbol_es_principal($a, (string) $R('clave'))) { uoarbol_json(array('ok' => false, 'error' => 'Solo quien creó el árbol puede invitar o quitar co-dueños.')); }
+        $lista = uoarbol_codue($a);
+        if ($R('acc') === 'quitar') {
+            $id = (int) $R('id'); $lista = array_values(array_filter($lista, function ($c) use ($id) { return (int) $c['id'] !== $id; }));
+            $wpdb->update(uoarbol_t('a'), array('codue' => $lista ? wp_json_encode($lista, JSON_UNESCAPED_UNICODE) : ''), array('id' => $a['id']));
+            uoarbol_json(array('ok' => true));
+        }
+        if (count($lista) >= 5) { uoarbol_json(array('ok' => false, 'error' => 'Máximo 5 co-dueños. Quita a alguien para invitar a otra persona.')); }
+        $n = uoarbol_txt($R('nombre'), 30);
+        if (mb_strlen($n) < 1) { uoarbol_json(array('ok' => false, 'error' => 'Escribe el nombre de la persona.')); }
+        if (!uoarbol_limpio($n, true)) { uoarbol_json(array('ok' => false, 'error' => 'El nombre tiene palabras no permitidas.')); }
+        $k = wp_generate_password(20, false, false); $id = 1; foreach ($lista as $c) { $id = max($id, (int) $c['id'] + 1); }
+        $lista[] = array('id' => $id, 'n' => $n, 'h' => hash('sha256', $k . wp_salt('auth')), 'c' => current_time('Y-m-d'));
+        $wpdb->update(uoarbol_t('a'), array('codue' => wp_json_encode($lista, JSON_UNESCAPED_UNICODE)), array('id' => $a['id']));
+        uoarbol_json(array('ok' => true, 'clave' => $k, 'id' => $id));
+    }
     if ($op === 'privado') {
         if (!$dueno || !$post) { uoarbol_json(array('ok' => false), 403); }
         $on = $R('privado') === '1'; $pw = trim((string) wp_unslash($R('pw')));
@@ -567,7 +593,7 @@ function uoarbol_ajax() {
         }
         $abre = new DateTime($a['abre'], uoarbol_tz());
         uoarbol_json(array('ok' => true, 'nombre' => $a['nombre'], 'ocasion' => $a['ocasion'], 'abre' => $abre->format('c'), 'abre_txt' => wp_date('j \d\e F', $abre->getTimestamp()),
-            'abierto' => $abierto, 'tope' => (int) $a['tope'], 'max' => UOARBOL_MAX_DESEOS, 'dueno' => $dueno, 'tarjeta' => $a['correo'] !== '', 'tema' => $a['tema'] !== '' ? $a['tema'] : 'clasico', 'musica' => isset($a['musica']) && $a['musica'] !== '' ? $a['musica'] : '', 'bienvenida' => (!empty($a['bienvenida']) && ((int) $a['bien_rep'] !== 1 || $dueno)) ? $a['bienvenida'] : '', 'bien_rep' => $dueno ? (int) $a['bien_rep'] : 0, 'estilo' => !empty($a['estilo']) ? (json_decode($a['estilo'], true) ?: new stdClass()) : new stdClass(), 'medios' => $pub, 'correo' => $dueno ? $a['correo'] : '', 'deseos' => $deseos, 'regalos' => $regalos, 'url' => uoarbol_url($a['codigo'] . '/'), 'patro' => empty($a['privado']) ? uoarbol_patro_pub($R('pv') === '1' && !$dueno, $R('pp') === '1') : null, 'privado' => (int) $a['privado'], 'tipo' => isset($a['tipo']) && $a['tipo'] !== '' ? $a['tipo'] : 'yo', 'entradas' => $dueno ? (int) $a['pentradas'] : 0));
+            'abierto' => $abierto, 'tope' => (int) $a['tope'], 'max' => UOARBOL_MAX_DESEOS, 'dueno' => $dueno, 'tarjeta' => $a['correo'] !== '', 'tema' => $a['tema'] !== '' ? $a['tema'] : 'clasico', 'musica' => isset($a['musica']) && $a['musica'] !== '' ? $a['musica'] : '', 'bienvenida' => (!empty($a['bienvenida']) && ((int) $a['bien_rep'] !== 1 || $dueno)) ? $a['bienvenida'] : '', 'bien_rep' => $dueno ? (int) $a['bien_rep'] : 0, 'estilo' => !empty($a['estilo']) ? (json_decode($a['estilo'], true) ?: new stdClass()) : new stdClass(), 'medios' => $pub, 'correo' => $dueno ? $a['correo'] : '', 'deseos' => $deseos, 'regalos' => $regalos, 'url' => uoarbol_url($a['codigo'] . '/'), 'patro' => empty($a['privado']) ? uoarbol_patro_pub($R('pv') === '1' && !$dueno, $R('pp') === '1') : null, 'privado' => (int) $a['privado'], 'tipo' => isset($a['tipo']) && $a['tipo'] !== '' ? $a['tipo'] : 'yo', 'principal' => $dueno && uoarbol_es_principal($a, (string) $R('clave')), 'codue' => ($dueno && uoarbol_es_principal($a, (string) $R('clave'))) ? array_map(function ($c) { return array('id' => (int) $c['id'], 'n' => (string) $c['n'], 'c' => (string) $c['c']); }, uoarbol_codue($a)) : array(), 'entradas' => $dueno ? (int) $a['pentradas'] : 0));
     }
 
     if ($op === 'perfil') {
@@ -957,6 +983,7 @@ h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.12;margin:0 0 10px}
 .canales p{opacity:.9;margin:0 0 14px}
 .canales .acciones a{min-width:150px}
 .tg{background:linear-gradient(135deg,#2AABEE,#1b7fb0);color:#fff}
+.co-it{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-top:1px solid #f3dbe1}.co-ok{background:#fff;border:1px solid #f3c9d3;border-radius:12px;padding:12px;margin-top:10px}.dueno-co{background:#eef6ff;border:1px solid #cfe0f5;border-radius:14px;padding:12px 14px;font-weight:700}
 .c-priv-l{display:flex;gap:10px;align-items:flex-start;margin:14px 0 4px;font-size:14.5px;cursor:pointer}.c-priv-l input{margin-top:4px;width:18px;height:18px}.c-priv-l small{color:var(--gris)}
 .patro{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 16px;font-size:12.5px;color:#6b7a74;background:#f6f8f7;border-bottom:1px solid #e6ece9}
 .patro a{color:#6b7a74;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
@@ -1860,7 +1887,20 @@ function quienLee(r){return r.tipo==='familia'?'lo leerán todos los que entren 
 document.addEventListener('change',function(e){if(!e.target||e.target.name!=='tipo')return;var v=e.target.value,l=$('#c-nombre-l'),n=$('#c-nombre'),p=$('#c-priv'),w=$('#c-pw-w');
   var T={yo:['¿De quién es el árbol?','Ej. Ana'],familia:['Nombre de la familia','Ej. Familia Pérez'],pareja:['Nombres de la pareja','Ej. Ana y Luis'],bebe:['Nombre del bebé','Ej. Mateo']}[v];if(l){l.textContent=T[0];n.placeholder=T[1]}
   if(p){if(v==='bebe'){p.checked=true;p.disabled=true;if(w)w.classList.remove('oculto')}else if(p.disabled){p.disabled=false;p.checked=false;if(w)w.classList.add('oculto')}}});
-function coDuenoHTML(r){if(r.tipo!=='pareja'&&r.tipo!=='familia')return '';var lk=r.url+'#k='+clave,par=r.tipo==='pareja';
+function coDuenoHTML(r){if(r.tipo!=='pareja'&&r.tipo!=='familia')return '';
+  if(!r.principal)return '<section class="secc" style="padding-bottom:0"><div class="wrap"><div class="dueno-co">👥 Eres co-dueño(a) de este árbol: puedes leer los mensajes cuando se abra, personalizarlo y compartirlo.</div></div></section>';
+  var par=r.tipo==='pareja',L=r.codue||[];
+  var h='<section class="secc" style="padding-bottom:0"><div class="wrap"><div class="panel" id="p-co" style="background:#fff4f6;border-color:#f3c9d3"><h3>'+(par?'💑 Invita a tu pareja como dueña(o)':'👥 Co-dueños (opcional)')+'</h3><p style="margin:0 0 10px">'+(par?'Crea una invitación para tu pareja: con su propio enlace podrá leer los mensajes cuando se abra, personalizar el árbol y compartirlo en sus redes.':'Si quieres que alguien más lo administre contigo (cambiar diseño, fecha o contraseña), crea su invitación. Para que la familia y sus conocidos dejen y lean mensajes no hace falta: usa «Compartir».')+'</p>';
+  if(L.length)h+='<div class="co-lista">'+L.map(function(c){return '<div class="co-it"><span>👤 <b>'+esc(c.n)+'</b> <small style="color:var(--gris)">desde '+esc(c.c)+'</small></span><button class="btn btn-claro btn-sm" data-co-quitar="'+c.id+'">Quitar acceso</button></div>'}).join('')+'</div>';
+  if(L.length<5)h+='<div class="fila" style="margin-top:8px"><input id="co-n" maxlength="30" placeholder="'+(par?'Nombre de tu pareja':'Nombre (ej. Mamá)')+'"><button class="btn btn-pino btn-sm" data-co-crear>Crear invitación</button></div>';
+  return h+'<div id="co-inv"></div><div class="err" id="co-err"></div><p style="margin:10px 0 0;font-size:13.5px;color:var(--gris)">Cada persona tiene su propio enlace. Si le quitas el acceso, su enlace deja de servir y el tuyo sigue igual.</p></div></div></section>'}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-co-crear],[data-co-quitar]');if(!b||!estado)return;e.preventDefault();var r=estado;
+  if(b.hasAttribute('data-co-quitar')){b.disabled=true;api('codueno',{codigo:C.codigo,clave:clave,acc:'quitar',id:b.getAttribute('data-co-quitar')},true).then(function(x){if(x.ok){toast('Acceso quitado');cargar()}else{b.disabled=false;$('#co-err').textContent=x.error||'No se pudo.'}});return}
+  var n=($('#co-n')||{}).value||'';n=n.trim();if(!n){$('#co-err').textContent='Escribe el nombre de la persona.';return}b.disabled=true;$('#co-err').textContent='';
+  api('codueno',{codigo:C.codigo,clave:clave,acc:'agregar',nombre:n},true).then(function(x){b.disabled=false;if(!x.ok){$('#co-err').textContent=x.error||'No se pudo.';return}
+    var lk=r.url+'#k='+x.clave,t=(r.tipo==='pareja'?'💑 Creé nuestro árbol de mensajes «'+r.nombre+'». Con este enlace también eres dueño(a): podrás leer los mensajes cuando se abra, personalizarlo y compartirlo en tus redes.':'👥 Te hice co-dueño(a) del árbol «'+r.nombre+'»: con este enlace puedes administrarlo conmigo.')+' Es solo para ti, no lo reenvíes: '+lk;
+    $('#co-n').value='';$('#co-inv').innerHTML='<div class="co-ok"><p style="margin:0 0 8px">✅ Invitación para <b>'+esc(n)+'</b> lista. Mándasela ahora: por seguridad este enlace solo se muestra esta vez (si se pierde, quita el acceso y crea otra).</p><div class="acciones" style="justify-content:flex-start;margin:0"><a class="btn btn-wa btn-sm" href="https://wa.me/?text='+encodeURIComponent(t)+'" target="_blank" rel="noopener">Mandar por WhatsApp</a><button class="btn btn-claro btn-sm" data-copiar-inv="'+esc(t)+'">Copiar invitación</button></div></div>'})});
+function coDuenoHTMLviejo(r){if(r.tipo!=='pareja'&&r.tipo!=='familia')return '';var lk=r.url+'#k='+clave,par=r.tipo==='pareja';
   var t=(par?'💑 Creé nuestro árbol de mensajes «'+r.nombre+'». Con este enlace también eres dueño(a): puedes leer los mensajes cuando se abra, personalizarlo y compartirlo en tus redes. ':'👨‍👩‍👧 Creé el árbol de la familia «'+r.nombre+'». Con este enlace también lo administras: puedes personalizarlo, ocultar mensajes y compartirlo. ')+'Es solo para ti, no lo reenvíes: '+lk;
   return '<section class="secc" style="padding-bottom:0"><div class="wrap"><div class="panel" style="background:#fff4f6;border-color:#f3c9d3"><h3>'+(par?'💑 Invita a tu pareja como dueña(o)':'👨‍👩‍👧 Invita a quien quieras que lo administre contigo')+'</h3><p style="margin:0 0 10px">'+(par?'Mándale este enlace de dueño a tu pareja: así los dos leen los mensajes cuando se abra, lo personalizan y lo comparten en sus redes.':'Mándale este enlace de dueño a otro adulto de la familia (por ejemplo, tu pareja o tus papás) para que lo administre contigo. Para que la familia y sus conocidos dejen mensajes, usa el enlace normal de «Compartir»: '+(r.privado?'con la contraseña, ':'')+'todos los que entren leerán los mensajes cuando se abra.')+'</p>'+
   '<div class="acciones" style="justify-content:flex-start"><a class="btn btn-wa btn-sm" href="https://wa.me/?text='+encodeURIComponent(t)+'" target="_blank" rel="noopener">Mandar por WhatsApp</a><button class="btn btn-claro btn-sm" data-copiar-inv="'+esc(t)+'">Copiar invitación</button></div><p style="margin:10px 0 0;font-size:13.5px;color:var(--gris)">Ojo: es el mismo enlace de dueño que el tuyo; dáselo solo a quien confíes.</p></div></div></section>'}
