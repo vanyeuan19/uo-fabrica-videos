@@ -1,0 +1,27 @@
+{
+    "estilo": "F",
+    "col": "#c0392b",
+    "w": [
+        "COMPRAS",
+        "ONLINE"
+    ],
+    "wf": "COMPRAS ONLINE NAVIDAD",
+    "sec": "Noticias de ahorro",
+    "g": "¿Tu regalo en línea llega antes de Navidad? El viernes 18 es clave",
+    "tit": [
+        {
+            "e": "FECHAS CLAVE",
+            "t": "El viernes 18 es decisivo"
+        },
+        {
+            "e": "TIENDAS",
+            "t": "Amazon Mercado Libre Shein Temu"
+        },
+        {
+            "e": "RECOMENDACIÓN",
+            "t": "Cuatro cosas que conviene revisar"
+        }
+    ],
+    "imgs": [],
+    "foto": "foto.jpg"
+}
