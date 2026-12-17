@@ -843,8 +843,8 @@ h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.12;margin:0 0 10px}
 .diseno span{display:block;padding:4px 3px 6px;background:rgba(0,0,0,.35);line-height:1.15}
 .diseno.activo{border-color:var(--oro);box-shadow:0 0 0 3px rgba(242,193,78,.45)}
 .musicas{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
-.chip.mus{font-size:13px}.chip.mus b{font-weight:800}.chip.mus .oir{border:0;background:#eaf6f0;border-radius:999px;width:24px;height:24px;cursor:pointer;font-size:11px;margin-left:2px}
-.chip.mus.sonando .oir{background:var(--oro)}
+.chip.mus{font-size:13px;padding:5px 6px 5px 12px}.chip.mus b{font-weight:800}.chip.mus .oir{border:0;background:var(--pino);color:#fff;border-radius:999px;padding:6px 10px;cursor:pointer;font:800 12px Nunito,sans-serif;margin-left:4px;white-space:nowrap}
+.chip.mus .oir.sonando{background:var(--oro);color:#1a1200;animation:parpa 1.2s ease-in-out infinite}
 .hero.claro{color:#2a2140}.hero.claro h1 em{color:#c2185b}.hero.claro:before,.hero[data-fx]:not([data-fx="nieve"]):after{display:none}
 .hero.claro .cuenta div{background:rgba(255,255,255,.55);border-color:rgba(0,0,0,.08)}.hero.claro .cuenta b{color:#c2185b}
 .hero.claro .nivel-chip{background:rgba(255,255,255,.5);border-color:rgba(0,0,0,.1)}
@@ -1133,12 +1133,27 @@ var CANCIONES={
 var NOTAS={C:0,'C#':1,Db:1,D:2,'D#':3,Eb:3,E:4,F:5,'F#':6,Gb:6,G:7,'G#':8,Ab:8,A:9,'A#':10,Bb:10,B:11};
 function frec(n){var m=n.match(/^([A-G][#b]?)(\d)$/);if(!m)return 0;return 440*Math.pow(2,(NOTAS[m[1]]+12*(+m[2]+1)-69)/12)}
 function melodia(s){return s.split(/\s+/).filter(Boolean).map(function(t){var p=t.split(':');return [p[0]==='R'?0:frec(p[0]),p[1]?parseFloat(p[1]):1]})}
-SON.cual='';
-SON.toca=function(key){var s=this,c=CANCIONES[key]||CANCIONES.nochepaz;clearTimeout(s.tm);s.on=true;s.cual=key;var m=melodia(c.m),b=c.b;
-  function vuelta(){if(!s.on||s.cual!==key)return;var t=0;m.forEach(function(x){if(x[0])s.nota(x[0],t,Math.max(.25,x[1]*b*1.5),.06);t+=x[1]*b});s.tm=setTimeout(vuelta,(t+1.4)*1000)}vuelta()};
-SON.para=function(){this.on=false;this.cual='';clearTimeout(this.tm)};
+/* La música se genera como audio WAV (sonido de cajita musical) y se toca con un reproductor normal:
+   así suena fuerte, se oye aunque el iPhone esté en silencio y tiene botón de reproducir y pausar. */
+SON.cual='';SON.wav={};SON.el=null;
+SON.genera=function(key){if(this.wav[key])return this.wav[key];var c=CANCIONES[key]||CANCIONES.nochepaz,m=melodia(c.m),b=c.b,SR=22050,tot=0;
+  m.forEach(function(x){tot+=x[1]*b});var N=Math.ceil((tot+1.2)*SR),buf=new Float32Array(N),t=0;
+  m.forEach(function(x){var f=x[0],d=x[1]*b;if(f){var len=Math.min(N-Math.floor(t*SR),Math.floor((d*1.6+.25)*SR)),i0=Math.floor(t*SR),dec=Math.max(.35,d*1.1);
+    for(var i=0;i<len;i++){var tt=i/SR,env=Math.min(1,tt/.008)*Math.exp(-tt/dec),w=2*Math.PI*f*tt;
+      buf[i0+i]+=env*(Math.sin(w)+.45*Math.sin(2*w)+.18*Math.sin(3*w)+.08*Math.sin(4.2*w)*Math.exp(-tt*6))}
+    var fb=f/2;for(var j=0;j<len;j++){var t2=j/SR;buf[i0+j]+=.25*Math.min(1,t2/.01)*Math.exp(-t2/(dec*1.4))*Math.sin(2*Math.PI*fb*t2)}}t+=d});
+  var pk=0;for(var k=0;k<N;k++){var a=Math.abs(buf[k]);if(a>pk)pk=a}var g=pk?.85/pk:1;
+  var dv=new DataView(new ArrayBuffer(44+N*2));function st(o,x){for(var q=0;q<x.length;q++)dv.setUint8(o+q,x.charCodeAt(q))}
+  st(0,'RIFF');dv.setUint32(4,36+N*2,true);st(8,'WAVE');st(12,'fmt ');dv.setUint32(16,16,true);dv.setUint16(20,1,true);dv.setUint16(22,1,true);dv.setUint32(24,SR,true);dv.setUint32(28,SR*2,true);dv.setUint16(32,2,true);dv.setUint16(34,16,true);st(36,'data');dv.setUint32(40,N*2,true);
+  for(var z=0;z<N;z++){var v=Math.max(-1,Math.min(1,buf[z]*g));dv.setInt16(44+z*2,v*32767,true)}
+  return this.wav[key]=URL.createObjectURL(new Blob([dv],{type:'audio/wav'}))};
+SON.toca=function(key){var s=this;key=CANCIONES[key]?key:'nochepaz';if(!s.el){s.el=new Audio();s.el.loop=true;s.el.preload='auto';s.el.addEventListener('pause',function(){s.on=false;s.marca()});s.el.addEventListener('play',function(){s.on=true;s.marca()})}
+  clearTimeout(s.tp);if(s.cual!==key){s.el.src=s.genera(key);s.cual=key}s.on=true;var p=s.el.play();if(p&&p.catch)p.catch(function(){s.on=false;s.marca();toast('Toca otra vez ▶ para escuchar')});s.marca()};
+SON.para=function(){this.on=false;clearTimeout(this.tp);if(this.el)this.el.pause();this.marca()};
 SON.musica=function(key){if(this.on){this.para();return false}this.toca(key||(estado&&estado.musica)||'nochepaz');return true};
-SON.prueba=function(key){var s=this;if(s.on&&s.cual===key){s.para();return false}s.toca(key);clearTimeout(s.tp);s.tp=setTimeout(function(){if(s.cual===key)s.para();Array.prototype.forEach.call(document.querySelectorAll('[data-oir]'),function(x){x.classList.remove('sonando')})},12000);return true};
+SON.prueba=function(key){var s=this;if(s.on&&s.cual===key){s.para();return false}s.toca(key);clearTimeout(s.tp);s.tp=setTimeout(function(){if(s.cual===key&&!s.fija)s.para()},20000);return true};
+SON.marca=function(){var s=this;Array.prototype.forEach.call(document.querySelectorAll('[data-oir]'),function(x){var on=s.on&&x.getAttribute('data-oir')===s.cual;x.classList.toggle('sonando',on);x.textContent=on?'⏸ Pausar':'▶ Escuchar'});
+  var mb=document.querySelector('[data-musica]');if(mb)mb.textContent=s.on?'⏸ Música':'▶ Música'};
 
 /* ---- escenas nuevas: cada mensaje es un adorno tocable (clase .adorno, data-i) ---- */
 function colDe(g){return (COLS[g.icono]||COLS.rojo)[0]}
@@ -1597,7 +1612,7 @@ function pantallaCrear(){
   function verPrevia(){$('#esc').innerHTML=escenaSVG(muestra(12),{tema:selT});fondoHero(heroC,selT);heroC.classList.toggle('claro',!!(ESC[selT]&&ESC[selT].claro));NIEVE.fx=ESC[selT]?ESC[selT].fx:'nieve'}
   nieveCanvas($('#nv'));escenaJS($('#esc'),{alTocar:function(g){burbuja(g,'🎁 ¡Crea el tuyo y que te llenen de mensajes!')}});cargaActividad();opciones();
   $('#crear').addEventListener('click',function(e){var b=e.target.closest('[data-sel-tema]');if(b){selT=b.getAttribute('data-sel-tema');Array.prototype.forEach.call(document.querySelectorAll('[data-sel-tema]'),function(x){x.classList.toggle('activo',x===b)});verPrevia();return}
-    var m=e.target.closest('[data-sel-mus]');if(m){selM=m.getAttribute('data-sel-mus');Array.prototype.forEach.call(document.querySelectorAll('#c-mus .chip'),function(x){x.classList.toggle('activo',x.contains(m))});if(selM!=='no'){SON.prueba(selM)}else{SON.para()}}});
+    var m=e.target.closest('[data-sel-mus]');if(m){selM=m.getAttribute('data-sel-mus');Array.prototype.forEach.call(document.querySelectorAll('#c-mus .chip'),function(x){x.classList.toggle('activo',x.contains(m))});if(selM!=='no'){SON.fija=0;SON.prueba(selM)}else{SON.para()}}});
   $('#f-cod').addEventListener('submit',function(ev){ev.preventDefault();var c=$('#i-cod').value.trim().toLowerCase().replace(/[^a-z0-9]/g,'');if(c.length!==6){$('#cod-err').textContent='El código tiene 6 letras y números.';return}location.href=C.base+c+'/'});
   $('#c-correo').addEventListener('input',function(){$('#c-acepto-w').classList.toggle('oculto',!this.value.trim())});
   Array.prototype.forEach.call(document.querySelectorAll('input[name=oc]'),function(r){r.addEventListener('change',opciones)});
@@ -1619,7 +1634,7 @@ function pinta(){
   var oc=EV.e+' '+(r.ocasion==='fecha'?'Su día':EV.n);
   var h='';
   if(r.dueno){h+='<div class="dueno-bar">👑 Estás viendo tu árbol como dueño. Guarda tu enlace secreto para poder editarlo desde otro celular.</div>'}
-  h+='<section class="hero'+(DIS&&DIS.claro?' claro':'')+'"'+(DIS?' style="background:'+DIS.bg+'" data-fx="'+DIS.fx+'"':'')+'><div class="nieve" id="nv"></div><button class="musica" data-musica>'+(SON.on?'🔊 Música':'🔈 Música')+'</button><div class="wrap centro"><p style="margin:0 0 6px;font-weight:800;letter-spacing:.05em;opacity:.85">'+oc.toUpperCase()+'</p><h1>'+esc(tituloDe(r))+' <em>'+esc(r.nombre)+'</em></h1>'+
+  h+='<section class="hero'+(DIS&&DIS.claro?' claro':'')+'"'+(DIS?' style="background:'+DIS.bg+'" data-fx="'+DIS.fx+'"':'')+'><div class="nieve" id="nv"></div><button class="musica" data-musica>'+(SON.on?'⏸ Música':'▶ Música')+'</button><div class="wrap centro"><p style="margin:0 0 6px;font-weight:800;letter-spacing:.05em;opacity:.85">'+oc.toUpperCase()+'</p><h1>'+esc(tituloDe(r))+' <em>'+esc(r.nombre)+'</em></h1>'+
   '<div class="escena'+(r.abierto?' abierto':'')+'" id="esc">'+escenaSVG(r.regalos,{tema:r.tema,abre:r.abre,nuevos:window.UOARBOL_NUEVO?1:nuevos})+'</div>'+
   '<div class="nivel-chip">'+['','🌱','✨','💡','🌟'][nivelDe(r.regalos.length)]+' Nivel '+nivelDe(r.regalos.length)+'</div>'+
   '<p style="margin:12px 0 0;font-size:17px"><b>'+r.regalos.length+'</b> '+(esArbol(r.tema)?(r.regalos.length===1?'regalo':'regalos')+' bajo el árbol':(r.regalos.length===1?'mensaje secreto':'mensajes secretos'))+' · '+(r.abierto?'¡ya se abrieron!':'se abren el <b>'+esc(r.abre_txt)+'</b>')+'</p>'+
@@ -1665,8 +1680,8 @@ document.addEventListener('click',function(e){
   var t=e.target.closest('[data-regalar],[data-compartir],[data-copiar],[data-cerrar],[data-apartar],[data-desapartar],[data-quitar],[data-monto],[data-correo-quitar],[data-ref],[data-musica],[data-abrir],[data-img],[data-fondo],[data-copiar-texto],[data-tema],[data-pista],[data-oir],[data-musica-sel],.red,#o-correo-g,#r-enviar,#d-buscar,#d-agregar');if(!t)return;
   if(t.hasAttribute('data-ref')){t.disabled=true;t.textContent='Agregando…';api('deseo',{codigo:C.codigo,clave:clave,ref:t.getAttribute('data-ref')},true).then(function(x){if(!x.ok){t.disabled=false;t.textContent='➕ Agregar';$('#d-err').textContent=x.error||'No se pudo';return}toast('✨ Agregado a tu lista');window.UOARBOL_Q=$('#d-url')?$('#d-url').value:'';cargar().then(function(){var d=$('#p-deseo');if(d)d.scrollIntoView({block:'start'})})});return}
   if(t.hasAttribute('data-monto')){modalTarjeta(+t.getAttribute('data-monto'));return}
-  if(t.hasAttribute('data-musica')){var mk=estado&&estado.musica;if(mk==='no')mk='';var on=SON.musica(mk||(estado?evDe(estado).m[0]:'nochepaz'));t.textContent=on?'🔊 Música':'🔈 Música';return}
-  if(t.hasAttribute('data-oir')){var k0=t.getAttribute('data-oir'),son=SON.prueba(k0);Array.prototype.forEach.call(document.querySelectorAll('[data-oir]'),function(x){x.classList.toggle('sonando',son&&x===t)});return}
+  if(t.hasAttribute('data-musica')){var mk=estado&&estado.musica;if(mk==='no')mk='';SON.fija=1;SON.musica(mk||(estado?evDe(estado).m[0]:'nochepaz'));return}
+  if(t.hasAttribute('data-oir')){SON.fija=0;SON.prueba(t.getAttribute('data-oir'));return}
   if(t.hasAttribute('data-musica-sel')){var mu=t.getAttribute('data-musica-sel');api('tema',{codigo:C.codigo,clave:clave,musica:mu},true).then(function(x){if(x.ok){estado.musica=mu;toast(mu==='no'?'🔇 Sin música':'🎵 '+CANCIONES[mu].n);if(mu!=='no')SON.toca(mu);else SON.para();cargar()}});return}
   if(t.hasAttribute('data-abrir')){abrirUnoPorUno();return}
   if(t.hasAttribute('data-img')){var fo=document.querySelector('[data-fondo].activo');compartirImagen(t.getAttribute('data-img'),fo?fo.getAttribute('data-fondo'):'noche');api('evento',{e:'imagen'});return}
