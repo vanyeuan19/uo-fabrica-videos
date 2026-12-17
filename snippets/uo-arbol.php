@@ -302,6 +302,7 @@ function uoarbol_ajax() {
         if (!current_user_can('manage_options')) { uoarbol_json(array('ok' => false), 403); }
         if ($op === 'instalar') { uoarbol_instalar(); }
         if (isset($_REQUEST['sub'])) { update_option('uoarbol_sub', $_REQUEST['sub'] ? 1 : 0, false); }
+        if (isset($_REQUEST['musica'])) { $mm = json_decode(wp_unslash((string) $_REQUEST['musica']), true); $ok = array(); if (is_array($mm)) { foreach ($mm as $k => $u) { $k = sanitize_key($k); $u = esc_url_raw($u); if ($k !== '' && $u !== '') { $ok[$k] = $u; } } } update_option('uoarbol_musica', $ok, false); }
         if (isset($_REQUEST['og'])) { update_option('uoarbol_og', esc_url_raw(wp_unslash($_REQUEST['og'])), false); }
         $ta = uoarbol_t('a'); $ti = uoarbol_t('i');
         uoarbol_json(array('ok' => true, 'off' => uoarbol_off(), 'arboles' => (int) $wpdb->get_var("SELECT COUNT(*) FROM $ta"),
@@ -618,7 +619,7 @@ add_action('template_redirect', function () {
 }, 0);
 
 function uoarbol_pagina($codigo, $titulo, $desc, $modo = 'arbol', $grupo = '') {
-    $cfg = array('ajax' => '/wp-admin/admin-ajax.php', 'codigo' => $codigo, 'modo' => $modo, 'grupo' => $grupo, 'home' => home_url('/'), 'base' => uoarbol_url(''),
+    $cfg = array('ajax' => '/wp-admin/admin-ajax.php', 'codigo' => $codigo, 'modo' => $modo, 'grupo' => $grupo, 'home' => home_url('/'), 'base' => uoarbol_url(''), 'mus' => (object) array_filter((array) get_option('uoarbol_musica', array())),
         'tg' => function_exists('uoinv_link') ? uoinv_link('tg', 'arbol') : 'https://t.me/UltraOfertasMXCanal',
         'wa' => function_exists('uoinv_link') ? uoinv_link('wa', 'arbol') : 'https://whatsapp.com/channel/0029VbCc8bgG8l5Go9Di5l1Y');
     $logo = '';
@@ -1151,7 +1152,7 @@ SON.genera=function(key){if(this.wav[key])return this.wav[key];var c=CANCIONES[k
   for(var z=0;z<N;z++){var v=Math.max(-1,Math.min(1,buf[z]*g));dv.setInt16(44+z*2,v*32767,true)}
   return this.wav[key]=URL.createObjectURL(new Blob([dv],{type:'audio/wav'}))};
 SON.toca=function(key){var s=this;key=CANCIONES[key]?key:'nochepaz';if(!s.el){s.el=new Audio();s.el.loop=true;s.el.preload='auto';s.el.addEventListener('pause',function(){s.on=false;s.marca()});s.el.addEventListener('play',function(){s.on=true;s.marca()})}
-  clearTimeout(s.tp);if(s.cual!==key){s.el.src=s.genera(key);s.cual=key}s.on=true;var p=s.el.play();if(p&&p.catch)p.catch(function(){s.on=false;s.marca();toast('Toca otra vez ▶ para escuchar')});s.marca()};
+  clearTimeout(s.tp);if(s.cual!==key){s.el.src=(C.mus&&C.mus[key])?C.mus[key]:s.genera(key);s.cual=key}s.on=true;var p=s.el.play();if(p&&p.catch)p.catch(function(){s.on=false;s.marca();toast('Toca otra vez ▶ para escuchar')});s.marca()};
 SON.para=function(){this.on=false;clearTimeout(this.tp);if(this.el)this.el.pause();this.marca()};
 SON.musica=function(key){if(this.on){this.para();return false}this.toca(key||(estado&&estado.musica)||'nochepaz');return true};
 SON.prueba=function(key){var s=this;if(s.on&&s.cual===key){s.para();return false}s.toca(key);clearTimeout(s.tp);s.tp=setTimeout(function(){if(s.cual===key&&!s.fija)s.para()},20000);return true};
