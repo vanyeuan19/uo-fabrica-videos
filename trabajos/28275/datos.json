@@ -1,0 +1,78 @@
+{
+    "id": 28275,
+    "marca": "DJI",
+    "modelo": "DJI Osmo Mobile 6",
+    "antes": 2930.17,
+    "precio": 1488.56,
+    "color": "#ff3d7f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/410tUje2gdL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51xDByYJp3L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41QmxEC-+bL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Cansado de videos temblorosos?",
+            "voz": "¿Cansado de videos temblorosos en tu celular?",
+            "sub": "¿Cansado de videos temblorosos en tu celular?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "DJI Osmo Mobile 6",
+            "detalle": "Estabilizador cardán 3 ejes",
+            "voz": "Conoce este estabilizador de mano para celular de tres ejes ideal para creadores y viajeros.",
+            "sub": "Conoce este estabilizador de mano para celular de 3 ejes ideal para creadores y viajeros."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Estabilización 3 ejes",
+                    "Elimina movimientos temblorosos en video"
+                ],
+                [
+                    "",
+                    "Seguimiento automático",
+                    "ActiveTrack 6.0 sigue tus movimientos"
+                ],
+                [
+                    "",
+                    "Diseño ligero",
+                    "Pesa solo 305 g y es extensible"
+                ]
+            ],
+            "voz": "Disfruta estabilización de tres ejes, seguimiento automático ActiveTrack seis punto cero y un diseño ligero de trescientos cinco gramos.",
+            "sub": "Disfruta estabilización de 3 ejes, seguimiento automático ActiveTrack 6.0 y un diseño ligero de 305 g."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Viajes",
+                "TikTok",
+                "Familia"
+            ],
+            "voz": "Cómpralo ahora en UltraOfertas punto MX para crear videos profesionales y fluidos al instante.",
+            "sub": "Cómpralo ahora en UltraOfertas.mx para crear videos profesionales y fluidos al instante."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba dos mil novecientos treinta pesos. Hoy está en mil cuatrocientos ochenta y nueve pesos. Te ahorras mil cuatrocientos cuarenta y dos.",
+            "sub": "Antes $2,930. Hoy $1,489. Te ahorras $1,442."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
