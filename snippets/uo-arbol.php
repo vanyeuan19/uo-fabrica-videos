@@ -480,6 +480,16 @@ function uoarbol_ajax() {
         if (!$m || !hash_equals($m['tk'], (string) $R('t')) || !in_array($m['uso'], array('foto', 'voz'), true) || ($m['reportado'] && !$adm)) { status_header(404); exit; }
         header('Cache-Control: ' . ($m['reportado'] ? 'no-store' : 'public, max-age=86400')); uoarbol_sirve_media($m);
     }
+    if ($op === 'patro') {
+        if (!current_user_can('manage_options') || !$post || !wp_verify_nonce((string) $R('n'), 'uoarbol_rev')) { uoarbol_json(array('ok' => false), 403); }
+        $url = esc_url_raw(trim((string) $R('url'))); $logo = esc_url_raw(trim((string) $R('logo')));
+        $fe = function ($x) { $x = trim((string) $x); return preg_match('~^\d{4}-\d{2}-\d{2}$~', $x) ? $x : ''; };
+        $p = array('on' => $R('on') === '1' ? 1 : 0, 'marca' => mb_substr(sanitize_text_field((string) $R('marca')), 0, 60), 'url' => preg_match('~^https?://~', $url) ? $url : '', 'logo' => preg_match('~^https://~', $logo) ? $logo : '',
+            'texto' => mb_substr(sanitize_text_field((string) $R('texto')), 0, 40), 'desde' => $fe($R('desde')), 'hasta' => $fe($R('hasta')));
+        if ($p['on'] && ($p['marca'] === '' || $p['url'] === '')) { uoarbol_json(array('ok' => false, 'error' => 'Para encenderlo hacen falta la marca y su enlace.')); }
+        update_option('uoarbol_patro', $p, false);
+        uoarbol_json(array('ok' => true, 'activo' => (bool) uoarbol_patro()));
+    }
     if ($op === 'rev') {
         if (!current_user_can('manage_options') || !$post || !wp_verify_nonce((string) $R('n'), 'uoarbol_rev')) { uoarbol_json(array('ok' => false), 403); }
         $que = sanitize_key($R('que')); $id = (int) $R('id'); $acc = sanitize_key($R('acc'));
@@ -525,7 +535,7 @@ function uoarbol_ajax() {
         }
         $abre = new DateTime($a['abre'], uoarbol_tz());
         uoarbol_json(array('ok' => true, 'nombre' => $a['nombre'], 'ocasion' => $a['ocasion'], 'abre' => $abre->format('c'), 'abre_txt' => wp_date('j \d\e F', $abre->getTimestamp()),
-            'abierto' => $abierto, 'tope' => (int) $a['tope'], 'max' => UOARBOL_MAX_DESEOS, 'dueno' => $dueno, 'tarjeta' => $a['correo'] !== '', 'tema' => $a['tema'] !== '' ? $a['tema'] : 'clasico', 'musica' => isset($a['musica']) && $a['musica'] !== '' ? $a['musica'] : '', 'bienvenida' => (!empty($a['bienvenida']) && ((int) $a['bien_rep'] !== 1 || $dueno)) ? $a['bienvenida'] : '', 'bien_rep' => $dueno ? (int) $a['bien_rep'] : 0, 'estilo' => !empty($a['estilo']) ? (json_decode($a['estilo'], true) ?: new stdClass()) : new stdClass(), 'medios' => $pub, 'correo' => $dueno ? $a['correo'] : '', 'deseos' => $deseos, 'regalos' => $regalos, 'url' => uoarbol_url($a['codigo'] . '/')));
+            'abierto' => $abierto, 'tope' => (int) $a['tope'], 'max' => UOARBOL_MAX_DESEOS, 'dueno' => $dueno, 'tarjeta' => $a['correo'] !== '', 'tema' => $a['tema'] !== '' ? $a['tema'] : 'clasico', 'musica' => isset($a['musica']) && $a['musica'] !== '' ? $a['musica'] : '', 'bienvenida' => (!empty($a['bienvenida']) && ((int) $a['bien_rep'] !== 1 || $dueno)) ? $a['bienvenida'] : '', 'bien_rep' => $dueno ? (int) $a['bien_rep'] : 0, 'estilo' => !empty($a['estilo']) ? (json_decode($a['estilo'], true) ?: new stdClass()) : new stdClass(), 'medios' => $pub, 'correo' => $dueno ? $a['correo'] : '', 'deseos' => $deseos, 'regalos' => $regalos, 'url' => uoarbol_url($a['codigo'] . '/'), 'patro' => uoarbol_patro_pub($R('pv') === '1' && !$dueno, $R('pp') === '1')));
     }
 
     if ($op === 'perfil') {
@@ -691,11 +701,18 @@ add_action('template_redirect', function () {
     $host = isset($_SERVER['HTTP_HOST']) ? strtolower((string) $_SERVER['HTTP_HOST']) : '';
     if ($host === uoarbol_sub_host()) {
         if (strpos($path, '/wp-') === 0) { return; }
-        if (!preg_match('~^/(ir/\d+|ir/tarjeta|[a-zA-Z0-9]{6}|intercambio|i/[a-z0-9]{6})?/?$~', $path)) { wp_redirect('https://' . uoarbol_sub_host() . '/', 302); exit; }
+        if (!preg_match('~^/(ir/\d+|ir/tarjeta|ir/patro|[a-zA-Z0-9]{6}|intercambio|i/[a-z0-9]{6})?/?$~', $path)) { wp_redirect('https://' . uoarbol_sub_host() . '/', 302); exit; }
         $path = '/arbol' . ($path === '/' ? '/' : $path);
     }
-    if (!preg_match('~^/arbol(?:/(ir/(\d+)|ir/tarjeta|[a-zA-Z0-9]{6}|intercambio|i/([a-z0-9]{6})))?/?$~', $path, $m)) { return; }
+    if (!preg_match('~^/arbol(?:/(ir/(\d+)|ir/tarjeta|ir/patro|[a-zA-Z0-9]{6}|intercambio|i/([a-z0-9]{6})))?/?$~', $path, $m)) { return; }
     global $wpdb;
+    if (isset($m[1]) && $m[1] === 'ir/patro') {
+        $pp = uoarbol_patro(); nocache_headers(); header('X-Robots-Tag: noindex, nofollow');
+        if (!$pp) { wp_safe_redirect(uoarbol_url('')); exit; }
+        $ua = isset($_SERVER['HTTP_USER_AGENT']) ? (string) $_SERVER['HTTP_USER_AGENT'] : '';
+        if (!preg_match('~bot|crawl|spider|preview|facebookexternalhit|whatsapp|telegram~i', $ua)) { uoarbol_ev('patro_c'); }
+        wp_redirect($pp['url'], 302); exit;
+    }
     if (isset($m[1]) && $m[1] === 'ir/tarjeta') {
         $c = get_option('uoarbol_clics_tarjeta', array()); if (!is_array($c)) { $c = array(); } $d = current_time('Y-m-d');
         $ua = isset($_SERVER['HTTP_USER_AGENT']) ? (string) $_SERVER['HTTP_USER_AGENT'] : '';
@@ -907,6 +924,11 @@ h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.12;margin:0 0 10px}
 .canales p{opacity:.9;margin:0 0 14px}
 .canales .acciones a{min-width:150px}
 .tg{background:linear-gradient(135deg,#2AABEE,#1b7fb0);color:#fff}
+.patro{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 16px;font-size:12.5px;color:#6b7a74;background:#f6f8f7;border-bottom:1px solid #e6ece9}
+.patro a{color:#6b7a74;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.patro a b{color:#3d4a45;font-weight:700}
+.patro img{height:16px;width:auto;max-width:80px;object-fit:contain;opacity:.9}
+.patro-pub{font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;color:#8a968f;border:1px solid #d5ddd9;border-radius:999px;padding:1px 7px}
 .pie{background:var(--noche);color:#cfe0d8;padding:26px 0 40px;font-size:13.5px;text-align:center}
 .pie a{color:#fff}
 /* modal */
@@ -1796,6 +1818,7 @@ function cuenta(el,iso){
     el.innerHTML='<div><b>'+D+'</b><small>DÍAS</small></div><div><b>'+H+'</b><small>HRS</small></div><div><b>'+M+'</b><small>MIN</small></div><div><b>'+S+'</b><small>SEG</small></div>'}
   f();setInterval(f,1000);
 }
+function patroHTML(r){var p=r.patro;if(!p||!p.m)return '';return '<div class="patro"><a href="'+esc(p.u)+'" target="_blank" rel="sponsored nofollow noopener">'+esc(p.t)+' '+(p.l?'<img src="'+esc(p.l)+'" alt="" loading="lazy">':'')+'<b>'+esc(p.m)+'</b></a><span class="patro-pub">Publicidad</span></div>'}
 function canalesHTML(){return '<div class="canales"><h3 style="font-family:Fraunces,serif">¿Buscas ideas de regalo con descuento real?</h3><p>Todos los días publicamos ofertas verificadas. Recíbelas gratis en tu celular.</p><div class="acciones"><a class="btn tg" href="'+esc(C.tg)+'" rel="nofollow">Telegram</a><a class="btn btn-wa" href="'+esc(C.wa)+'" rel="nofollow">WhatsApp</a></div></div>'}
 
 /* ---------- Crear ---------- */
@@ -1847,7 +1870,7 @@ function pantallaCrear(){
 }
 
 /* ---------- Árbol ---------- */
-function cargar(){return api('ver',{codigo:C.codigo,clave:clave}).then(function(r){if(!r.ok){app.innerHTML='<section class="secc"><div class="wrap centro"><h2>Este árbol no existe</h2><p class="intro">Revisa el enlace o crea el tuyo.</p><a class="btn btn-oro" href="'+C.base+'">Crear mi árbol</a></div></section>';return}estado=r;pinta()})}
+function cargar(){var pv=window.UOPV?0:1;window.UOPV=1;return api('ver',{codigo:C.codigo,clave:clave,pv:pv,pp:/[?&]patro_prev=1/.test(location.search)?1:0}).then(function(r){if(!r.ok){app.innerHTML='<section class="secc"><div class="wrap centro"><h2>Este árbol no existe</h2><p class="intro">Revisa el enlace o crea el tuyo.</p><a class="btn btn-oro" href="'+C.base+'">Crear mi árbol</a></div></section>';return}estado=r;pinta()})}
 function pinta(){
   var r=estado,link=r.url,nuevo=/nuevo=1/.test(location.hash),nuevos=revisaNuevos(r);
   var EV=evDe(r),DIS=ESC[r.tema];document.title=tituloDe(r)+' '+r.nombre+' '+EV.e;
@@ -1860,6 +1883,7 @@ function pinta(){
   '<p style="margin:12px 0 0;font-size:17px"><b>'+r.regalos.length+'</b> '+(esArbol(r.tema)?(r.regalos.length===1?'regalo':'regalos')+' bajo el árbol':(r.regalos.length===1?'mensaje secreto':'mensajes secretos'))+' · '+(r.abierto?'¡ya se abrieron!':'se abren el <b>'+esc(r.abre_txt)+'</b>')+'</p>'+
   (r.abierto?'':'<div class="cuenta" id="cuenta"></div>')+
   '<div class="acciones">'+(r.dueno?(r.abierto&&r.regalos.length?'<button class="btn btn-rojo" data-abrir>🎁 Abrir mis regalos uno por uno</button>':'')+'<a class="btn btn-oro" href="#compartir">📤 Compartir mi árbol</a><a class="btn btn-claro" href="#deseos" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.4)">✨ Mi lista de deseos</a>':'<button class="btn btn-rojo" data-regalar>🎁 Dejar un regalo con mensaje</button>'+(r.deseos.length?'<a class="btn btn-oro" href="#deseos">✨ Ver su lista de deseos</a>':'')+(r.tarjeta?'<a class="btn btn-claro" href="#tarjetas">🎟️ Regalar tarjeta</a>':''))+'</div>'+(r.dueno?'<p class="nota-op">💌 Lo más bonito de tu árbol son los mensajes secretos: solo tú los lees cuando se abra. Que te regalen algo de tu lista o una tarjeta siempre es opcional.</p>':'<p class="nota-op">💌 Lo principal es tu mensaje secreto: solo '+esc(r.nombre)+' lo podrá leer cuando se abra. Regalar algo de su lista o una tarjeta es totalmente opcional.</p>')+'</div></section>';
+  h+=patroHTML(r);
   if(r.dueno){
     h+='<section class="secc" style="padding-bottom:0"><div class="wrap"><div class="panel'+(nuevo?'':' oculto')+'" id="p-nuevo"><h3>🎉 ¡Tu árbol está listo!</h3><p style="margin:0 0 10px">Este es tu <b>enlace secreto de dueño</b>: con él puedes editar tu lista desde cualquier celular. Guárdalo y no lo compartas.</p><div class="fila"><input readonly id="lk-dueno" value="'+esc(link+'#k='+clave)+'"><button class="btn btn-pino btn-sm" data-copiar="#lk-dueno">Copiar</button></div><p style="margin:12px 0 6px">Y este es el enlace para <b>compartir</b> con tu familia y amigos:</p><div class="fila"><input readonly id="lk-pub" value="'+esc(link)+'"><button class="btn btn-pino btn-sm" data-copiar="#lk-pub">Copiar</button></div><div class="acciones" style="justify-content:flex-start"><a class="btn btn-wa btn-sm" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent('🎄 Déjame un regalo en mi árbol y mira mi lista de deseos: '+link)+'">Compartir por WhatsApp</a></div></div></div></section>';
   }
@@ -1947,6 +1971,21 @@ HTML;
 }
 
 /* ---------- Panel de administración: Herramientas → Árbol de regalos ---------- */
+/* Patrocinio: una línea discreta «Con el apoyo de <marca> · Publicidad» bajo el árbol. Apagado hasta que Sergio tenga la primera marca. */
+function uoarbol_patro() {
+    $p = get_option('uoarbol_patro', array());
+    if (!is_array($p) || empty($p['on']) || empty($p['marca']) || empty($p['url'])) { return null; }
+    $hoy = current_time('Y-m-d');
+    if ((!empty($p['desde']) && $hoy < $p['desde']) || (!empty($p['hasta']) && $hoy > $p['hasta'])) { return null; }
+    return $p;
+}
+function uoarbol_patro_pub($cuenta = false, $vista_previa = false) {
+    $p = uoarbol_patro();
+    if (!$p && $vista_previa && current_user_can('manage_options')) { $p = get_option('uoarbol_patro', array()); if (!is_array($p) || empty($p['marca'])) { $p = array('marca' => 'Tu marca aquí', 'logo' => '', 'texto' => ''); } }
+    if (!$p) { return null; }
+    if ($cuenta && uoarbol_patro()) { uoarbol_ev('patro_v'); }
+    return array('m' => $p['marca'], 'l' => isset($p['logo']) ? $p['logo'] : '', 't' => !empty($p['texto']) ? $p['texto'] : 'Con el apoyo de', 'u' => uoarbol_url('ir/patro'));
+}
 function uoarbol_ev($e, $n = 1) {
     $o = get_option('uoarbol_ev', array()); if (!is_array($o)) { $o = array(); }
     $d = current_time('Y-m-d'); if (!isset($o[$d])) { $o[$d] = array(); }
@@ -2023,6 +2062,20 @@ function uoarbol_admin() {
         echo '<div class="uoa-rep">' . ($r['uso'] === 'foto' ? '<img src="' . $u . '" style="max-width:160px;max-height:160px;border-radius:8px">' : '<audio controls preload="none" src="' . $u . '"></audio>') . '<div><b>' . esc_html($r['nombre']) . '</b> · ' . esc_html($r['codigo']) . ' · ' . ($r['uso'] === 'foto' ? 'foto' : 'nota de voz') . '<br><button class="button button-primary" data-rev="media" data-id="' . (int) $r['id'] . '" data-acc="aprobar">Aprobar</button> <button class="button" data-rev="media" data-id="' . (int) $r['id'] . '" data-acc="borrar">Borrar</button></div></div>'; }
     foreach ($rept as $r) { echo '<div class="uoa-rep"><div style="max-width:420px">«' . esc_html($r['bienvenida']) . '»</div><div><b>' . esc_html($r['nombre']) . '</b> · ' . esc_html($r['codigo']) . ' · bienvenida<br><button class="button button-primary" data-rev="texto" data-id="' . (int) $r['id'] . '" data-acc="aprobar">Aprobar</button> <button class="button" data-rev="texto" data-id="' . (int) $r['id'] . '" data-acc="borrar">Borrar</button></div></div>'; }
     echo '</div><style>.uoa-rep{display:flex;gap:14px;align-items:center;padding:10px 0;border-top:1px solid #f0f0f1}</style><script>document.addEventListener("click",function(e){var b=e.target.closest("[data-rev]");if(!b)return;b.disabled=true;var p=new URLSearchParams({action:"uoarbol",op:"rev",n:' . wp_json_encode($nonce) . ',que:b.dataset.rev,id:b.dataset.id,acc:b.dataset.acc});fetch(' . wp_json_encode($aj) . ',{method:"POST",body:p}).then(function(r){return r.json()}).then(function(x){if(x.ok){b.closest(".uoa-rep").remove()}else{b.disabled=false;alert("No se pudo")}})})</script>';
+    $pa = get_option('uoarbol_patro', array()); if (!is_array($pa)) { $pa = array(); } $pa += array('on' => 0, 'marca' => '', 'url' => '', 'logo' => '', 'texto' => '', 'desde' => '', 'hasta' => '');
+    $ev = get_option('uoarbol_ev', array()); $pv = 0; $pc = 0; if (is_array($ev)) { foreach ($ev as $d => $x) { if ($d >= (new DateTime('now', uoarbol_tz()))->modify('-30 days')->format('Y-m-d')) { $pv += isset($x['patro_v']) ? (int) $x['patro_v'] : 0; $pc += isset($x['patro_c']) ? (int) $x['patro_c'] : 0; } } }
+    $act = (bool) uoarbol_patro(); $ej = uoarbol_url(''); $ej2 = $wpdb->get_var('SELECT codigo FROM ' . uoarbol_t('a') . ' ORDER BY id DESC LIMIT 1');
+    echo '<div class="uoa-p" style="margin:12px 0"><h2>🤝 Patrocinio «Con el apoyo de…» — ' . ($act ? '<span style="color:#008a20">ENCENDIDO</span>' : '<span style="color:#646970">apagado</span>') . '</h2><p style="margin-top:0;color:#646970">Una línea pequeña bajo el árbol de todos los árboles, con la etiqueta «Publicidad». Déjalo apagado hasta tener la primera marca. Últimos 30 días: <b>' . number_format($pv) . '</b> vistas · <b>' . number_format($pc) . '</b> clics' . ($pv ? ' (' . round($pc * 100 / $pv, 1) . ' %)' : '') . '.' . ($ej2 ? ' <a href="' . esc_url(uoarbol_url($ej2 . '/') . '?patro_prev=1') . '" target="_blank">Ver cómo se ve</a> (solo tú, aunque esté apagado).' : '') . '</p>';
+    echo '<form id="uoa-patro" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;align-items:end">'
+        . '<label>Marca<br><input name="marca" maxlength="60" value="' . esc_attr($pa['marca']) . '" style="width:100%"></label>'
+        . '<label>Enlace de la marca<br><input name="url" type="url" value="' . esc_attr($pa['url']) . '" placeholder="https://" style="width:100%"></label>'
+        . '<label>Logo (URL https, opcional)<br><input name="logo" type="url" value="' . esc_attr($pa['logo']) . '" placeholder="https://…/logo.png" style="width:100%"></label>'
+        . '<label>Texto<br><input name="texto" maxlength="40" value="' . esc_attr($pa['texto']) . '" placeholder="Con el apoyo de" style="width:100%"></label>'
+        . '<label>Desde (opcional)<br><input name="desde" type="date" value="' . esc_attr($pa['desde']) . '"></label>'
+        . '<label>Hasta (opcional)<br><input name="hasta" type="date" value="' . esc_attr($pa['hasta']) . '"></label>'
+        . '<label><input type="checkbox" name="on" value="1"' . checked((int) $pa['on'], 1, false) . '> Encendido</label>'
+        . '<div><button class="button button-primary" type="submit">Guardar patrocinio</button> <span id="uoa-patro-r" style="margin-left:8px"></span></div></form></div>';
+    echo '<script>document.getElementById("uoa-patro").addEventListener("submit",function(e){e.preventDefault();var f=new FormData(e.target);f.append("action","uoarbol");f.append("op","patro");f.append("n",' . wp_json_encode($nonce) . ');if(!e.target.on.checked)f.set("on","0");var r=document.getElementById("uoa-patro-r");r.textContent="Guardando…";fetch(' . wp_json_encode($aj) . ',{method:"POST",body:f,credentials:"same-origin"}).then(function(x){return x.json()}).then(function(j){r.textContent=j.ok?(j.activo?"Guardado: ya se muestra en los árboles.":"Guardado (no se muestra: apagado o fuera de fechas)."):(j.error||"No se pudo guardar.");if(j.ok)setTimeout(function(){location.reload()},900)})});</script>';
     echo '<div class="uoa-g">' . $card('Árboles', $k['arboles'], '+' . $k['arboles_hoy'] . ' hoy') . $card('Mensajes secretos', $k['mensajes'], '+' . $k['mensajes_hoy'] . ' hoy') . $card('Visitas a árboles', $k['visitas']) .
         $card('Árboles con mensajes', $k['con_mensajes'], $pct($k['con_mensajes'], $k['arboles']) . ' del total') . $card('Deseos en listas', $k['deseos'], $k['con_deseos'] . ' árboles con lista') . $card('Clics a tiendas', $k['clics'], $pct($k['clics'], $k['deseos']) . ' por deseo') .
         $card('Deseos apartados', $k['apartados']) . $card('Clics a tarjetas Amazon', $k['clics_tarjeta'], $k['con_correo'] . ' árboles aceptan tarjeta') . $card('Búsquedas de deseos', $k['busquedas']) .
