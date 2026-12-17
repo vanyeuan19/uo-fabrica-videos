@@ -15,7 +15,7 @@
 if (!defined('ABSPATH')) { return; }
 if (!function_exists('uoarbol_tz')) {
 
-define('UOARBOL_V', '8');
+define('UOARBOL_V', '9');
 define('UOARBOL_MAX_DESEOS', 15);
 
 /* Enlaces: con el subdominio activo (opción uoarbol_sub = 1) quedan como miarbol.ultraofertas.mx/<codigo> */
@@ -44,6 +44,7 @@ function uoarbol_instalar() {
  bien_rep tinyint(1) NOT NULL DEFAULT 0,
  estilo varchar(120) NOT NULL DEFAULT '',
  privado tinyint(1) NOT NULL DEFAULT 0,
+ tipo varchar(8) NOT NULL DEFAULT 'yo',
  pclave char(64) NOT NULL DEFAULT '',
  pentradas int(11) NOT NULL DEFAULT 0,
  visitas int(11) NOT NULL DEFAULT 0,
@@ -399,12 +400,13 @@ function uoarbol_ajax() {
         $tope = max(0, min(100000, (int) $R('tope', 0)));
         $correo = sanitize_email((string) $R('correo'));
         if ($correo !== '' && (!is_email($correo) || !$R('acepto'))) { uoarbol_json(array('ok' => false, 'error' => is_email($correo) ? 'Marca la casilla para aceptar que tus invitados vean tu correo al regalarte una tarjeta.' : 'Revisa tu correo.')); }
-        $priv = $R('privado') === '1'; $pw = trim((string) wp_unslash($R('pw')));
-        if ($priv && (mb_strlen($pw) < 4 || mb_strlen($pw) > 40)) { uoarbol_json(array('ok' => false, 'error' => 'La contraseña debe tener de 4 a 40 letras o números.')); }
+        $tipo = sanitize_key($R('tipo', 'yo')); if (!in_array($tipo, array('yo', 'familia', 'pareja', 'bebe'), true)) { $tipo = 'yo'; }
+        $priv = $R('privado') === '1' || $tipo === 'bebe'; $pw = trim((string) wp_unslash($R('pw')));
+        if ($priv && (mb_strlen($pw) < 4 || mb_strlen($pw) > 40)) { uoarbol_json(array('ok' => false, 'error' => $tipo === 'bebe' ? 'El árbol de tu bebé es privado: elige una contraseña de 4 a 40 letras o números.' : 'La contraseña debe tener de 4 a 40 letras o números.')); }
         $codigo = uoarbol_codigo_nuevo(); if ($codigo === '') { uoarbol_json(array('ok' => false, 'error' => 'Intenta de nuevo.')); }
         $clave = wp_generate_password(20, false, false);
         $wpdb->insert(uoarbol_t('a'), array('codigo' => $codigo, 'clave' => hash('sha256', $clave . wp_salt('auth')), 'nombre' => $nombre, 'ocasion' => $oc, 'tema' => $tema, 'musica' => $musica,
-            'abre' => $abre->format('Y-m-d H:i:s'), 'tope' => $tope, 'correo' => $correo, 'creado' => $ahora, 'ip' => uoarbol_ip(), 'privado' => $priv ? 1 : 0, 'pclave' => $priv ? uoarbol_pw($codigo, $pw) : ''));
+            'abre' => $abre->format('Y-m-d H:i:s'), 'tope' => $tope, 'correo' => $correo, 'creado' => $ahora, 'ip' => uoarbol_ip(), 'privado' => $priv ? 1 : 0, 'pclave' => $priv ? uoarbol_pw($codigo, $pw) : '', 'tipo' => $tipo));
         if (!$wpdb->insert_id) { uoarbol_json(array('ok' => false, 'error' => 'No se pudo crear. Intenta de nuevo.')); }
         uoarbol_ev('arbol');
         uoarbol_json(array('ok' => true, 'codigo' => $codigo, 'clave' => $clave, 'url' => uoarbol_url($codigo . '/')));
@@ -557,14 +559,15 @@ function uoarbol_ajax() {
                     'apartado' => $dueno ? false : (bool) $it['apartado']); /* el dueño no ve lo apartado: es sorpresa */
             } else {
                 $g = array('id' => (int) $it['id'], 'icono' => $it['icono'], 'emoji' => $it['emoji'] !== '' ? $it['emoji'] : '🎁');
-                if ($abierto && $dueno && isset($medm[(int) $it['id']])) { $g += $medm[(int) $it['id']]; }
-                if ($abierto && $dueno) { $g['de'] = $it['de']; $g['mensaje'] = $it['mensaje']; } /* los mensajes solo los lee el dueño */
+                $lee = $dueno || (isset($a['tipo']) && $a['tipo'] === 'familia'); /* árbol familiar: al abrirse, todos los que entran leen los mensajes */
+                if ($abierto && $lee && isset($medm[(int) $it['id']])) { $g += $medm[(int) $it['id']]; }
+                if ($abierto && $lee) { $g['de'] = $it['de']; $g['mensaje'] = $it['mensaje']; } /* los mensajes solo los lee el dueño */
                 $regalos[] = $g;
             }
         }
         $abre = new DateTime($a['abre'], uoarbol_tz());
         uoarbol_json(array('ok' => true, 'nombre' => $a['nombre'], 'ocasion' => $a['ocasion'], 'abre' => $abre->format('c'), 'abre_txt' => wp_date('j \d\e F', $abre->getTimestamp()),
-            'abierto' => $abierto, 'tope' => (int) $a['tope'], 'max' => UOARBOL_MAX_DESEOS, 'dueno' => $dueno, 'tarjeta' => $a['correo'] !== '', 'tema' => $a['tema'] !== '' ? $a['tema'] : 'clasico', 'musica' => isset($a['musica']) && $a['musica'] !== '' ? $a['musica'] : '', 'bienvenida' => (!empty($a['bienvenida']) && ((int) $a['bien_rep'] !== 1 || $dueno)) ? $a['bienvenida'] : '', 'bien_rep' => $dueno ? (int) $a['bien_rep'] : 0, 'estilo' => !empty($a['estilo']) ? (json_decode($a['estilo'], true) ?: new stdClass()) : new stdClass(), 'medios' => $pub, 'correo' => $dueno ? $a['correo'] : '', 'deseos' => $deseos, 'regalos' => $regalos, 'url' => uoarbol_url($a['codigo'] . '/'), 'patro' => empty($a['privado']) ? uoarbol_patro_pub($R('pv') === '1' && !$dueno, $R('pp') === '1') : null, 'privado' => (int) $a['privado'], 'entradas' => $dueno ? (int) $a['pentradas'] : 0));
+            'abierto' => $abierto, 'tope' => (int) $a['tope'], 'max' => UOARBOL_MAX_DESEOS, 'dueno' => $dueno, 'tarjeta' => $a['correo'] !== '', 'tema' => $a['tema'] !== '' ? $a['tema'] : 'clasico', 'musica' => isset($a['musica']) && $a['musica'] !== '' ? $a['musica'] : '', 'bienvenida' => (!empty($a['bienvenida']) && ((int) $a['bien_rep'] !== 1 || $dueno)) ? $a['bienvenida'] : '', 'bien_rep' => $dueno ? (int) $a['bien_rep'] : 0, 'estilo' => !empty($a['estilo']) ? (json_decode($a['estilo'], true) ?: new stdClass()) : new stdClass(), 'medios' => $pub, 'correo' => $dueno ? $a['correo'] : '', 'deseos' => $deseos, 'regalos' => $regalos, 'url' => uoarbol_url($a['codigo'] . '/'), 'patro' => empty($a['privado']) ? uoarbol_patro_pub($R('pv') === '1' && !$dueno, $R('pp') === '1') : null, 'privado' => (int) $a['privado'], 'tipo' => isset($a['tipo']) && $a['tipo'] !== '' ? $a['tipo'] : 'yo', 'entradas' => $dueno ? (int) $a['pentradas'] : 0));
     }
 
     if ($op === 'perfil') {
@@ -586,7 +589,7 @@ function uoarbol_ajax() {
         uoarbol_json(array('ok' => $err === '', 'error' => $err));
     }
     if ($op === 'mediam') {
-        if (!$post || !$dueno || !$abierto) { status_header(403); exit; }
+        if (!$post || !($dueno || (isset($a['tipo']) && $a['tipo'] === 'familia')) || !$abierto) { status_header(403); exit; }
         $m = $wpdb->get_row($wpdb->prepare('SELECT * FROM ' . uoarbol_t('m') . " WHERE id=%d AND arbol_id=%d AND uso IN ('mfoto','mvoz')", (int) $R('m'), $a['id']), ARRAY_A);
         if (!$m) { status_header(404); exit; }
         header('Cache-Control: private, no-store'); uoarbol_sirve_media($m);
@@ -1110,7 +1113,7 @@ h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.12;margin:0 0 10px}
 <div class="modal" id="m-regalo" role="dialog" aria-modal="true" aria-labelledby="m-regalo-t">
  <div class="caja-m">
   <h3 id="m-regalo-t">🎁 Deja un regalo con mensaje</h3>
-  <p style="color:var(--gris);margin:0 0 14px">Tu mensaje queda envuelto bajo el árbol y se abre el <b class="j-abre"></b>. Es secreto: solo el dueño del árbol lo podrá leer, y nadie antes de esa fecha.</p>
+  <p style="color:var(--gris);margin:0 0 14px">Tu mensaje queda envuelto bajo el árbol y se abre el <b class="j-abre"></b>. <span class="j-quien">Es secreto: solo el dueño del árbol lo podrá leer, y nadie antes de esa fecha.</span></p>
   <span style="font-weight:800;font-size:14.5px">Elige la etiqueta de tu regalo</span>
   <div class="emojis" id="emojis"></div>
   <span style="font-weight:800;font-size:14.5px">Y el color del papel</span>
@@ -1618,7 +1621,7 @@ var ADJ={foto:null,voz:null};
 function adjuntosRegalo(){ADJ={foto:null,voz:null};var p=$('#r-foto-prev');if(p)p.innerHTML='';var v=$('#r-voz');if(v){var n=v.cloneNode(false);v.parentNode.replaceChild(n,v);grabadora(n,30,function(b){ADJ.voz=b})}}
 /* medios secretos de los mensajes: solo el dueño, ya abierto */
 function cargaMedios(root){Array.prototype.forEach.call((root||document).querySelectorAll('[data-mm]'),function(el){if(el.getAttribute('data-ok'))return;el.setAttribute('data-ok','1');var id=el.getAttribute('data-mm'),tipo=el.getAttribute('data-tipo');
-  var f=new URLSearchParams({action:'uoarbol',op:'mediam',codigo:C.codigo,clave:clave,m:id});fetch(C.ajax,{method:'POST',body:f}).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){var u=URL.createObjectURL(b);el.innerHTML=tipo==='f'?'<img src="'+u+'" alt="Foto del mensaje" style="max-width:100%;border-radius:12px;margin-top:8px">':'<audio controls src="'+u+'" style="width:100%;margin-top:8px"></audio>'}).catch(function(){el.innerHTML=''})})}
+  var f=new URLSearchParams({action:'uoarbol',op:'mediam',codigo:C.codigo,clave:clave,m:id});if(accDe())f.set('acc',accDe());fetch(C.ajax,{method:'POST',body:f}).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){var u=URL.createObjectURL(b);el.innerHTML=tipo==='f'?'<img src="'+u+'" alt="Foto del mensaje" style="max-width:100%;border-radius:12px;margin-top:8px">':'<audio controls src="'+u+'" style="width:100%;margin-top:8px"></audio>'}).catch(function(){el.innerHTML=''})})}
 function mediosMsjHTML(g){return (g.mf?'<div data-mm="'+g.mf+'" data-tipo="f"></div>':'')+(g.mv?'<div data-mm="'+g.mv+'" data-tipo="v"></div>':'')}
 /* bienvenida pública con foto y voz del dueño */
 function bienvenidaHTML(r){var m=r.medios||{},t=r.bienvenida||'';if(!t&&!m.voz)return '';
@@ -1698,7 +1701,7 @@ function imagenArbol(r,tipo,fondo){
     return new Promise(function(ok){cv.toBlob(function(b){ok(b)},'image/png')});
   });
 }
-function textoCompartir(r){return textoCompartir0(r)+(r.privado?' 🔒 Es privado: pídeme la contraseña.':'')}
+function textoCompartir(r){if(r.tipo==='familia')return '👨‍👩‍👧 Este es el árbol de '+(/^familia\b/i.test(r.nombre)?'la ':'')+r.nombre+'. Si eres de la familia o nos conoces, déjanos un mensaje o tus buenos deseos para toda la familia'+(r.abierto?'':'; lo abrimos todos juntos el '+r.abre_txt)+'. '+r.url+(r.privado?' 🔒 Es privado: pídeme la contraseña.':'');return textoCompartir0(r).replace('Déjame un mensaje secreto',r.tipo==='familia'||r.tipo==='pareja'?'Déjanos un mensaje':'Déjame un mensaje secreto')+(r.privado?' 🔒 Es privado: pídeme la contraseña.':'')}
 function textoCompartir0(r){var d=diasFaltan(r.abre);return evDe(r).e+' Déjame un mensaje secreto'+(esArbol(r.tema)?' en mi árbol':'')+(r.abierto?'':', lo abro el '+r.abre_txt)+'. '+r.url+' 🎁'}
 function panelCompartir(r){
   var u=encodeURIComponent(r.url),t=encodeURIComponent(textoCompartir(r));
@@ -1852,6 +1855,16 @@ function cuenta(el,iso){
   f();setInterval(f,1000);
 }
 function patroHTML(r){var p=r.patro;if(!p||!p.m)return '';return '<div class="patro"><a href="'+esc(p.u)+'" target="_blank" rel="sponsored nofollow noopener">'+esc(p.t)+' '+(p.l?'<img src="'+esc(p.l)+'" alt="" loading="lazy">':'')+'<b>'+esc(p.m)+'</b></a><span class="patro-pub">Publicidad</span></div>'}
+var TIPOS=[['yo','🙋 Para mí','solo tú lees los mensajes'],['familia','👨‍👩‍👧 Para mi familia','todos leen los mensajes'],['pareja','💑 Para una pareja','boda, aniversario…'],['bebe','👶 Para mi bebé','privado con contraseña']];
+function quienLee(r){return r.tipo==='familia'?'lo leerán todos los que entren a este árbol familiar':(r.tipo==='pareja'?'solo '+esc(r.nombre)+' lo podrán leer':'solo '+esc(r.nombre)+' lo podrá leer')}
+document.addEventListener('change',function(e){if(!e.target||e.target.name!=='tipo')return;var v=e.target.value,l=$('#c-nombre-l'),n=$('#c-nombre'),p=$('#c-priv'),w=$('#c-pw-w');
+  var T={yo:['¿De quién es el árbol?','Ej. Ana'],familia:['Nombre de la familia','Ej. Familia Pérez'],pareja:['Nombres de la pareja','Ej. Ana y Luis'],bebe:['Nombre del bebé','Ej. Mateo']}[v];if(l){l.textContent=T[0];n.placeholder=T[1]}
+  if(p){if(v==='bebe'){p.checked=true;p.disabled=true;if(w)w.classList.remove('oculto')}else if(p.disabled){p.disabled=false;p.checked=false;if(w)w.classList.add('oculto')}}});
+function coDuenoHTML(r){if(r.tipo!=='pareja'&&r.tipo!=='familia')return '';var lk=r.url+'#k='+clave,par=r.tipo==='pareja';
+  var t=(par?'💑 Creé nuestro árbol de mensajes «'+r.nombre+'». Con este enlace también eres dueño(a): puedes leer los mensajes cuando se abra, personalizarlo y compartirlo en tus redes. ':'👨‍👩‍👧 Creé el árbol de la familia «'+r.nombre+'». Con este enlace también lo administras: puedes personalizarlo, ocultar mensajes y compartirlo. ')+'Es solo para ti, no lo reenvíes: '+lk;
+  return '<section class="secc" style="padding-bottom:0"><div class="wrap"><div class="panel" style="background:#fff4f6;border-color:#f3c9d3"><h3>'+(par?'💑 Invita a tu pareja como dueña(o)':'👨‍👩‍👧 Invita a quien quieras que lo administre contigo')+'</h3><p style="margin:0 0 10px">'+(par?'Mándale este enlace de dueño a tu pareja: así los dos leen los mensajes cuando se abra, lo personalizan y lo comparten en sus redes.':'Mándale este enlace de dueño a otro adulto de la familia (por ejemplo, tu pareja o tus papás) para que lo administre contigo. Para que la familia y sus conocidos dejen mensajes, usa el enlace normal de «Compartir»: '+(r.privado?'con la contraseña, ':'')+'todos los que entren leerán los mensajes cuando se abra.')+'</p>'+
+  '<div class="acciones" style="justify-content:flex-start"><a class="btn btn-wa btn-sm" href="https://wa.me/?text='+encodeURIComponent(t)+'" target="_blank" rel="noopener">Mandar por WhatsApp</a><button class="btn btn-claro btn-sm" data-copiar-inv="'+esc(t)+'">Copiar invitación</button></div><p style="margin:10px 0 0;font-size:13.5px;color:var(--gris)">Ojo: es el mismo enlace de dueño que el tuyo; dáselo solo a quien confíes.</p></div></div></section>'}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-copiar-inv]');if(!b)return;var tx=b.getAttribute('data-copiar-inv');try{navigator.clipboard.writeText(tx).then(function(){toast('📋 Invitación copiada')},function(){prompt('Copia la invitación:',tx)})}catch(x){prompt('Copia la invitación:',tx)}});
 function accDe(){if(window.UOACC)return window.UOACC;try{return localStorage.getItem('uoarbol_acc_'+C.codigo)||''}catch(e){return ''}}
 function candado(){window.UOACC='';try{localStorage.removeItem('uoarbol_acc_'+C.codigo)}catch(e){}
   app.innerHTML='<section class="hero"><div class="wrap centro" style="padding-top:30px;padding-bottom:40px"><div style="font-size:56px;line-height:1">🔒</div><h1>Árbol <em>privado</em></h1><p class="lead" style="margin:0 auto 20px">Solo pueden entrar las personas que tienen la contraseña. Pídesela a quien te compartió el enlace.</p><div class="panel" style="max-width:360px;margin:0 auto;text-align:left;color:#1d2b24"><label class="campo"><span>Contraseña</span><input id="pv-pw" type="password" autocomplete="current-password" maxlength="40"></label><div class="err" id="pv-err"></div><button class="btn btn-rojo" id="pv-ok" style="width:100%">Entrar</button></div><p style="margin:22px 0 0;font-size:14px;opacity:.85"><a href="'+C.base+'" style="color:#fff">Crea tu propio árbol gratis</a></p></div></section>';
@@ -1874,7 +1887,9 @@ function pantallaCrear(){
   app.innerHTML='<section class="hero"><div class="nieve" id="nv"></div><div class="wrap grid2">'+
   '<div><h1 class="h-crear">Tu árbol de regalos <em>y deseos</em></h1>'+'<div class="escena" id="esc">'+escenaSVG(muestra(12))+'</div>'+actividadHTML()+'<p class="lead">Crea tu árbol gratis y compártelo: tus amigos y familia te dejan mensajes secretos que solo tú lees cuando se abre en Navidad, Año Nuevo, Reyes, tu cumpleaños, el Día del Amor y la Amistad, Día de las Madres o la fecha que elijas. Elige entre más de 30 diseños con música. Y si alguien quiere regalarte algo, verá tu lista de deseos.</p></div>'+
   '<div class="tarjeta" id="crear"><h2 style="font-size:26px">Crea tu árbol</h2>'+
-  '<label class="campo"><span>¿De quién es el árbol?</span><input id="c-nombre" maxlength="40" placeholder="Ej. Ana, La familia Pérez, Mateo"></label>'+
+  '<span style="font-weight:800;font-size:14.5px;display:block;margin-bottom:6px">¿Para quién es?</span>'+
+  '<div class="ocs ev8 tipos">'+TIPOS.map(function(t,i){return '<input type="radio" name="tipo" id="tp-'+t[0]+'" value="'+t[0]+'"'+(i===0?' checked':'')+'><label for="tp-'+t[0]+'">'+t[1]+'<small>'+t[2]+'</small></label>'}).join('')+'</div>'+
+  '<label class="campo" style="margin-top:12px"><span id="c-nombre-l">¿De quién es el árbol?</span><input id="c-nombre" maxlength="40" placeholder="Ej. Ana"></label>'+
   '<span style="font-weight:800;font-size:14.5px;display:block;margin-bottom:6px">1. ¿Qué celebras?</span>'+
   '<div class="ocs ev8">'+EV_ORDEN.map(function(k,i){var e=EVENTOS[k];return '<input type="radio" name="oc" id="oc-'+k+'" value="'+k+'"'+(i===0?' checked':'')+'><label for="oc-'+k+'">'+e.e+' '+e.n+'<small>'+e.f+'</small></label>'}).join('')+'</div>'+
   '<label class="campo oculto" id="c-fecha-w" style="margin-top:12px"><span>¿Qué día se abre?</span><input type="date" id="c-fecha"></label>'+
@@ -1909,7 +1924,7 @@ function pantallaCrear(){
   Array.prototype.forEach.call(document.querySelectorAll('input[name=oc]'),function(r){r.addEventListener('change',opciones)});
   $('#c-btn').addEventListener('click',function(){
     var b=this,oc=$('input[name=oc]:checked').value;$('#c-err').textContent='';b.disabled=true;b.textContent='Creando…';
-    SON.para();api('crear',{nombre:$('#c-nombre').value,ocasion:oc,tema:selT,musica:selM,fecha:$('#c-fecha-w').classList.contains('oculto')?'':$('#c-fecha').value,hora:$('#c-hora-w').classList.contains('oculto')?'':$('#c-hora').value,tope:$('#c-tope').value,correo:$('#c-correo').value.trim(),acepto:$('#c-acepto').checked?1:'',privado:$('#c-priv')&&$('#c-priv').checked?1:'',pw:$('#c-pw')?$('#c-pw').value:''},true).then(function(r){
+    SON.para();api('crear',{nombre:$('#c-nombre').value,ocasion:oc,tema:selT,musica:selM,fecha:$('#c-fecha-w').classList.contains('oculto')?'':$('#c-fecha').value,hora:$('#c-hora-w').classList.contains('oculto')?'':$('#c-hora').value,tope:$('#c-tope').value,correo:$('#c-correo').value.trim(),acepto:$('#c-acepto').checked?1:'',tipo:(document.querySelector('input[name=tipo]:checked')||{}).value||'yo',privado:$('#c-priv')&&$('#c-priv').checked?1:'',pw:$('#c-pw')?$('#c-pw').value:''},true).then(function(r){
       b.disabled=false;b.textContent='Crear mi árbol gratis';
       if(!r.ok){$('#c-err').textContent=r.error||'No se pudo crear.';return}
       guardaClave(r.codigo,r.clave);location.href=C.base+r.codigo+'/#k='+r.clave+'&nuevo=1';
@@ -1925,12 +1940,12 @@ function pinta(){
   var oc=EV.e+' '+(r.ocasion==='fecha'?'Su día':EV.n);
   var h='';
   if(r.dueno){h+='<div class="dueno-bar">👑 Estás viendo tu árbol como dueño. Guarda tu enlace secreto para poder editarlo desde otro celular.</div>'}
-  h+='<section class="hero'+(claroDe(r)?' claro':'')+'"'+(fondoDe(r)?' style="background:'+fondoDe(r)+'"':'')+' data-fx="'+fxDe(r)+'"><div class="nieve" id="nv"></div><button class="musica" data-musica>'+(SON.on?'⏸ Música':'▶ Música')+'</button><div class="wrap centro"><p style="margin:0 0 6px;font-weight:800;letter-spacing:.05em;opacity:.85">'+oc.toUpperCase()+'</p><h1>'+esc(tituloDe(r))+' <em>'+esc(r.nombre)+'</em></h1>'+
+  h+='<section class="hero'+(claroDe(r)?' claro':'')+'"'+(fondoDe(r)?' style="background:'+fondoDe(r)+'"':'')+' data-fx="'+fxDe(r)+'"><div class="nieve" id="nv"></div><button class="musica" data-musica>'+(SON.on?'⏸ Música':'▶ Música')+'</button><div class="wrap centro"><p style="margin:0 0 6px;font-weight:800;letter-spacing:.05em;opacity:.85">'+oc.toUpperCase()+'</p><h1>'+esc(tituloDe(r))+' <em>'+esc((r.tipo==='familia'&&/^familia\b/i.test(r.nombre)&&/ (de|para)$/.test(tituloDe(r))?'la ':'')+r.nombre)+'</em></h1>'+
   '<div class="escena'+(r.abierto?' abierto':'')+'" id="esc">'+escenaSVG(r.regalos,{tema:r.tema,abre:r.abre,nuevos:window.UOARBOL_NUEVO?1:nuevos})+(r.medios&&r.medios.foto?'<img class="av-esc" src="'+esc(r.medios.foto)+'" alt="Foto de '+esc(r.nombre)+'">':'')+'</div>'+
   '<div class="nivel-chip">'+['','🌱','✨','💡','🌟'][nivelDe(r.regalos.length)]+' Nivel '+nivelDe(r.regalos.length)+'</div>'+bienvenidaHTML(r)+
   '<p style="margin:12px 0 0;font-size:17px"><b>'+r.regalos.length+'</b> '+(esArbol(r.tema)?(r.regalos.length===1?'regalo':'regalos')+' bajo el árbol':(r.regalos.length===1?'mensaje secreto':'mensajes secretos'))+' · '+(r.abierto?'¡ya se abrieron!':'se abren el <b>'+esc(r.abre_txt)+'</b>')+'</p>'+
   (r.abierto?'':'<div class="cuenta" id="cuenta"></div>')+
-  '<div class="acciones">'+(r.dueno?(r.abierto&&r.regalos.length?'<button class="btn btn-rojo" data-abrir>🎁 Abrir mis regalos uno por uno</button>':'')+'<a class="btn btn-oro" href="#compartir">📤 Compartir mi árbol</a><a class="btn btn-claro" href="#deseos" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.4)">✨ Mi lista de deseos</a>':'<button class="btn btn-rojo" data-regalar>🎁 Dejar un regalo con mensaje</button>'+(r.deseos.length?'<a class="btn btn-oro" href="#deseos">✨ Ver su lista de deseos</a>':'')+(r.tarjeta?'<a class="btn btn-claro" href="#tarjetas">🎟️ Regalar tarjeta</a>':''))+'</div>'+(r.dueno?'<p class="nota-op">💌 Lo más bonito de tu árbol son los mensajes secretos: solo tú los lees cuando se abra. Que te regalen algo de tu lista o una tarjeta siempre es opcional.</p>':'<p class="nota-op">💌 Lo principal es tu mensaje secreto: solo '+esc(r.nombre)+' lo podrá leer cuando se abra. Regalar algo de su lista o una tarjeta es totalmente opcional.</p>')+'</div></section>';
+  '<div class="acciones">'+(r.dueno?(r.abierto&&r.regalos.length?'<button class="btn btn-rojo" data-abrir>🎁 Abrir mis regalos uno por uno</button>':'')+'<a class="btn btn-oro" href="#compartir">📤 Compartir mi árbol</a><a class="btn btn-claro" href="#deseos" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.4)">✨ Mi lista de deseos</a>':'<button class="btn btn-rojo" data-regalar>🎁 Dejar un regalo con mensaje</button>'+(r.deseos.length?'<a class="btn btn-oro" href="#deseos">✨ Ver su lista de deseos</a>':'')+(r.tarjeta?'<a class="btn btn-claro" href="#tarjetas">🎟️ Regalar tarjeta</a>':''))+'</div>'+(r.dueno?'<p class="nota-op">💌 Lo más bonito de tu árbol son los mensajes secretos: solo tú los lees cuando se abra. Que te regalen algo de tu lista o una tarjeta siempre es opcional.</p>':'<p class="nota-op">💌 '+(r.tipo==='familia'?'Seas de la familia o un conocido, deja tus buenos deseos para toda la familia: ':'Lo principal es tu mensaje: ')+quienLee(r)+' cuando se abra. Regalar algo de su lista o una tarjeta es totalmente opcional.</p>')+'</div></section>';
   h+=patroHTML(r);
   if(r.dueno){
     h+='<section class="secc" style="padding-bottom:0"><div class="wrap"><div class="panel'+(nuevo?'':' oculto')+'" id="p-nuevo"><h3>🎉 ¡Tu árbol está listo!</h3><p style="margin:0 0 10px">Este es tu <b>enlace secreto de dueño</b>: con él puedes editar tu lista desde cualquier celular. Guárdalo y no lo compartas.</p><div class="fila"><input readonly id="lk-dueno" value="'+esc(link+'#k='+clave)+'"><button class="btn btn-pino btn-sm" data-copiar="#lk-dueno">Copiar</button></div><p style="margin:12px 0 6px">Y este es el enlace para <b>compartir</b> con tu familia y amigos:</p><div class="fila"><input readonly id="lk-pub" value="'+esc(link)+'"><button class="btn btn-pino btn-sm" data-copiar="#lk-pub">Copiar</button></div><div class="acciones" style="justify-content:flex-start"><a class="btn btn-wa btn-sm" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent('🎄 Déjame un regalo en mi árbol y mira mi lista de deseos: '+link)+'">Compartir por WhatsApp</a></div></div></div></section>';
@@ -1940,7 +1955,7 @@ function pinta(){
     h+='<section class="secc" style="padding-bottom:0"><div class="wrap"><div class="herr"><div class="panel"><h3>🎨 Tu diseño</h3>'+nivelHTML(r)+'<p style="margin:12px 0 6px;font-weight:800;font-size:14.5px">Cambia el diseño cuando quieras</p>'+temasHTML(r)+'<p style="margin:4px 0 6px;font-weight:800;font-size:14.5px">Música de fondo</p><div class="musicas">'+musicasHTML(EV,r.musica||EV.m[0],'data-musica-sel')+'</div></div>'+
       '<div class="panel"><h3>🔍 La pista del día</h3><p style="margin:0">'+(r.abierto?'¡Ya puedes leer todos tus mensajes!':'Cada día puedes espiar una pista de tus regalos, sin arruinar la sorpresa.')+'</p>'+(r.abierto?'':'<button class="btn btn-pino btn-sm" data-pista style="margin-top:10px">Ver la pista de hoy</button><div id="pista"></div>')+'</div></div></div></section>';
   }
-  if(r.dueno){h+=privHTML(r)+personalizaHTML(r)}
+  if(r.dueno){h+=coDuenoHTML(r)+privHTML(r)+personalizaHTML(r)}
   h+='<section class="secc" id="deseos"><div class="wrap"><h2>✨ '+(r.dueno?'Tu lista de deseos':'La lista de deseos de '+esc(r.nombre))+'</h2><p class="intro">'+(r.dueno?'Busca o pega lo que te gustaría recibir. Tus invitados lo ven con foto y precio, y si quieren regalarte algo pueden apartarlo para no repetirse (tú no ves qué apartaron). Es opcional para ellos: lo principal son sus mensajes.':'Opcional: si quieres además darle algo, aquí está lo que de verdad quiere. Si lo vas a comprar, apártalo para que nadie más lo repita: '+esc(r.nombre)+' no se entera.')+'</p>';
   if(r.dueno){var lleno=r.deseos.length>=r.max;h+='<div class="panel" id="p-deseo"><h3>Agregar un deseo <small class="cont-d">'+r.deseos.length+' de '+r.max+'</small></h3>'+(lleno?'<p style="margin:0">Tu lista está completa. Quita un deseo para agregar otro.</p>':'<form class="fila" id="d-form" autocomplete="off"><input id="d-url" type="search" enterkeyhint="search" placeholder="¿Qué te gustaría? Ej. bocina, audífonos, lego"><button class="btn btn-pino btn-sm" id="d-buscar" type="submit">Buscar</button></form><small style="display:block;color:var(--gris);font-size:13px;margin-top:6px">Busca por palabra en nuestras ofertas y en Amazon, o pega el enlace de cualquier tienda.</small><div id="d-res"></div><div id="d-prev"></div>')+'<div class="err" id="d-err"></div></div>'}
   if(r.dueno){h+=tarjetaHTML(r)}
@@ -1953,7 +1968,7 @@ function pinta(){
   else{h+='<div class="vacio">'+(r.dueno?'Tu lista está vacía. Agrega lo que te gustaría recibir 👆':esc(r.nombre)+' todavía no ha puesto deseos. ¡Déjale un regalo con mensaje o mira estas ideas!')+'</div>'}
   h+='</div></section>';
   if(!r.dueno){h+=tarjetaHTML(r)}
-  if(r.abierto&&r.dueno&&r.regalos.length){h+='<section class="secc" style="padding-top:0"><div class="wrap"><h2>💌 Los mensajes de tu árbol</h2><div class="mensajes">';r.regalos.forEach(function(g,i){h+='<div class="msj" style="border-top-color:var(--'+(g.icono==='verde'?'pino2':(g.icono==='dorado'?'oro':'rojo'))+');animation-delay:'+(i*90)+'ms">'+(r.dueno?'<button class="x" data-quitar="'+g.id+'">ocultar</button>':'')+'<p>'+esc(g.mensaje)+'</p><div class="de">— '+esc(g.de)+'</div>'+mediosMsjHTML(g)+'</div>'});h+='</div></div></section>'}
+  if(r.abierto&&(r.dueno||r.tipo==='familia')&&r.regalos.length){h+='<section class="secc" style="padding-top:0"><div class="wrap"><h2>💌 '+(r.dueno?'Los mensajes de tu árbol':'Los mensajes de la familia')+'</h2><div class="mensajes">';r.regalos.forEach(function(g,i){h+='<div class="msj" style="border-top-color:var(--'+(g.icono==='verde'?'pino2':(g.icono==='dorado'?'oro':'rojo'))+');animation-delay:'+(i*90)+'ms">'+(r.dueno?'<button class="x" data-quitar="'+g.id+'">ocultar</button>':'')+'<p>'+esc(g.mensaje)+'</p><div class="de">— '+esc(g.de)+'</div>'+mediosMsjHTML(g)+'</div>'});h+='</div></div></section>'}
   h+='<section class="secc" style="padding-top:0"><div class="wrap"><h2>🎁 ¿No sabes qué regalar?</h2><p class="intro">Ofertas reales con descuento, revisadas por UltraOfertas'+(r.tope?' — hasta '+dinero(r.tope):'')+'.</p><div class="ideas" id="ideas"><div class="vacio" style="grid-column:1/-1">Cargando ideas…</div></div>'+
   '<div class="acciones"><a class="btn btn-claro" href="'+C.home+'tarjetas-de-regalo-ultraofertas/">🎟️ Tarjetas de regalo</a><a class="btn btn-claro" href="'+C.home+'navidad/">🎄 Más regalos con descuento</a></div></div></section>';
   h+='<section class="secc" style="padding-top:0"><div class="wrap">'+canalesHTML()+(r.dueno?'':'<div class="centro" style="margin-top:18px"><a class="btn btn-oro" href="'+C.base+'">🎄 Crear mi propio árbol</a></div>')+'</div></section>';
@@ -1963,6 +1978,7 @@ function pinta(){
   if(r.dueno){previewCompartir('noche');if(nuevos>0&&!window.UOARBOL_NUEVO){setTimeout(function(){toast('🎁 ¡Te llegaron '+nuevos+(nuevos===1?' regalo nuevo':' regalos nuevos')+' desde tu última visita!');confeti()},700)}}
   if(window.UOARBOL_NUEVO){window.UOARBOL_NUEVO=0;setTimeout(confeti,500);var e0=$('#esc');if(e0)e0.scrollIntoView({behavior:'smooth',block:'center'})}
   Array.prototype.forEach.call(document.querySelectorAll('.j-abre'),function(e){e.textContent=r.abre_txt});
+  Array.prototype.forEach.call(document.querySelectorAll('.j-quien'),function(e){e.textContent=r.tipo==='familia'?'Lo leerán todos los que entren a este árbol familiar, y nadie antes de esa fecha.':(r.tipo==='pareja'?'Es secreto: solo la pareja lo podrá leer, y nadie antes de esa fecha.':'Es secreto: solo el dueño del árbol lo podrá leer, y nadie antes de esa fecha.')});
   api('ideas',{tope:r.tope}).then(function(x){var el=$('#ideas');if(!el)return;if(!x.ok||!x.ideas.length){el.innerHTML='<div class="vacio" style="grid-column:1/-1">Mira las <a href="'+C.home+'">ofertas de hoy</a> en UltraOfertas.</div>';return}
     el.innerHTML=x.ideas.map(function(i){return '<a class="idea" href="'+esc(i.u)+'"><img loading="lazy" src="'+esc(i.img)+'" alt=""><div>'+esc(i.t)+'<b>'+dinero(i.p)+'<i>-'+i.d+'%</i></b></div></a>'}).join('')});
 }
