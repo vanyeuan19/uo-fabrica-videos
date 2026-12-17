@@ -1,0 +1,78 @@
+{
+    "id": 28169,
+    "marca": "Acer Predator",
+    "modelo": "Cestus 315",
+    "antes": 999,
+    "precio": 329,
+    "color": "#ff8a1f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/319WVJ5ogvL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41L8KxRbkNS._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/415Jvi4jukL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas precisión en tus juegos?",
+            "voz": "¿Quieres mejorar tu puntería y ganar todas tus partidas en la PC?",
+            "sub": "¿Quieres mejorar tu puntería y ganar todas tus partidas en la PC?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Cestus 315",
+            "detalle": "Ratón Gaming 8 Botones",
+            "voz": "Conoce el ratón gaming Acer Predator Cestus 315, ideal para jugadores que buscan velocidad y control total.",
+            "sub": "Conoce el ratón gaming Acer Predator Cestus 315, ideal para jugadores que buscan velocidad y control total."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Sensor PixArt",
+                    "Hasta 6500 DPI ajustables"
+                ],
+                [
+                    "",
+                    "Tasa de sondeo",
+                    "1000 Hz de respuesta rápida"
+                ],
+                [
+                    "",
+                    "Diseño ergonómico",
+                    "8 botones y 10 millones clics"
+                ]
+            ],
+            "voz": "Tiene un sensor PixArt con seis mil quinientos DPI. Su tasa de sondeo es de mil hertz. Cuenta con ocho botones y gran ergonomía.",
+            "sub": "Tiene un sensor PixArt con 6,500 DPI. Su tasa de sondeo es de 1000 Hz. Cuenta con 8 botones y gran ergonomía."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Gaming",
+                "PC",
+                "Escritorio"
+            ],
+            "voz": "Cómpralo ya para reducir el retraso, disparar más rápido y jugar con máxima comodidad por mucho tiempo.",
+            "sub": "Cómpralo ya para reducir el retraso, disparar más rápido y jugar con máxima comodidad por mucho tiempo."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba novecientos noventa y nueve pesos. Hoy está en trescientos veintinueve pesos. Te ahorras seiscientos setenta.",
+            "sub": "Antes $999. Hoy $329. Te ahorras $670."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
