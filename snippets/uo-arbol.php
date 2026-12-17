@@ -1504,6 +1504,14 @@ SON.toca=function(key){var s=this;key=CANCIONES[key]?key:'nochepaz';if(!s.el){s.
 SON.para=function(){this.on=false;clearTimeout(this.tp);if(this.el)this.el.pause();this.marca()};
 SON.musica=function(key){if(this.on){this.para();return false}this.toca(key||(estado&&estado.musica)||'nochepaz');return true};
 SON.prueba=function(key){var s=this;if(s.on&&s.cual===key){s.para();return false}s.toca(key);clearTimeout(s.tp);s.tp=setTimeout(function(){if(s.cual===key&&!s.fija)s.para()},20000);return true};
+/* v14 (17 dic): la música empieza sola al entrar al árbol. Si el navegador no deja sonar sin tocar, empieza con el primer toque en cualquier parte. Si la persona la pausa, se respeta en sus siguientes visitas. */
+SON.auto=function(r){var s=this;if(s.autoHecho||!r||r.musica==='no')return;s.autoHecho=1;try{if(localStorage.getItem('uoarbol_mus_off')==='1')return}catch(_){}
+  var key=r.musica||(evDe(r).m||[])[0]||'nochepaz';key=CANCIONES[key]?key:'nochepaz';
+  if(!s.el){s.el=new Audio();s.el.loop=true;s.el.preload='auto';s.el.addEventListener('pause',function(){s.on=false;s.marca()});s.el.addEventListener('play',function(){s.on=true;s.marca()})}
+  if(s.cual!==key){s.el.src=(C.mus&&C.mus[key])?C.mus[key]:s.genera(key);s.cual=key}s.fija=1;
+  var evs=['pointerdown','touchend','keydown','click'];function quita(){evs.forEach(function(t){document.removeEventListener(t,alToque,true)})}
+  function alToque(e){quita();if(e&&e.target&&e.target.closest&&e.target.closest('[data-musica],[data-oir]'))return;if(s.on)return;var p=s.el.play();if(p&&p.catch)p.catch(function(){})}
+  var p=s.el.play();if(p&&p.then)p.then(function(){s.on=true;s.marca()}).catch(function(){s.on=false;s.marca();evs.forEach(function(t){document.addEventListener(t,alToque,true)})})};
 SON.marca=function(){var s=this;Array.prototype.forEach.call(document.querySelectorAll('[data-oir]'),function(x){var on=s.on&&x.getAttribute('data-oir')===s.cual;x.classList.toggle('sonando',on);x.textContent=on?'⏸ Pausar':'▶ Escuchar'});
   var mb=document.querySelector('[data-musica]');if(mb)mb.textContent=s.on?'⏸ Música':'▶ Música'};
 
@@ -2425,7 +2433,7 @@ function pinta(){
   h+='<section class="secc" style="padding-top:0"><div class="wrap">'+canalesHTML()+(r.dueno?'':'<div class="centro" style="margin-top:18px"><a class="btn btn-oro" href="'+C.base+'">🎄 Crear mi propio árbol</a></div>')+'</div></section>';
   app.innerHTML=h;nieveCanvas($('#nv'),fxDe(r));if(r.dueno){initPersonaliza(r);if(r.tipo!=='recuerdo')setTimeout(function(){presume(r)},1800)}cargaMedios(app);if(!r.abierto){cuenta($('#cuenta'),r.abre)}ajustaRecuerdo(r);
   if(window.UOARBOL_Q&&$('#d-url')){$('#d-url').value=window.UOARBOL_Q;buscarDeseos(window.UOARBOL_Q,$('#d-buscar'))}window.UOARBOL_Q='';
-  escenaJS($('#esc'),{alTocar:function(g,i){var x=r.regalos[i]||{};burbuja(g,r.abierto?(r.dueno?'💌 Ábrelos uno por uno con el botón rojo':'🎉 ¡Estos regalos ya se abrieron!'):(x.emoji||'🎁')+' Un regalo de alguien que te quiere. 🔒 Envuelto hasta el '+r.abre_txt+'.')}});a3Limpia();a3Monta($('#esc'),r,{nuevos:window.UOARBOL_NUEVO?1:0});
+  escenaJS($('#esc'),{alTocar:function(g,i){var x=r.regalos[i]||{};burbuja(g,r.abierto?(r.dueno?'💌 Ábrelos uno por uno con el botón rojo':'🎉 ¡Estos regalos ya se abrieron!'):(x.emoji||'🎁')+' Un regalo de alguien que te quiere. 🔒 Envuelto hasta el '+r.abre_txt+'.')}});a3Limpia();a3Monta($('#esc'),r,{nuevos:window.UOARBOL_NUEVO?1:0});SON.auto(r);
   if(r.dueno){previewCompartir('noche');if(nuevos>0&&!window.UOARBOL_NUEVO){setTimeout(function(){toast('🎁 ¡Te llegaron '+nuevos+(nuevos===1?' regalo nuevo':' regalos nuevos')+' desde tu última visita!');confeti()},700)}}
   if(window.UOARBOL_NUEVO){window.UOARBOL_NUEVO=0;setTimeout(confeti,500);var e0=$('#esc');if(e0)e0.scrollIntoView({behavior:'smooth',block:'center'})}
   Array.prototype.forEach.call(document.querySelectorAll('.j-abre'),function(e){e.textContent=r.abre_txt});
@@ -2441,7 +2449,7 @@ document.addEventListener('click',function(e){
   var t=e.target.closest('[data-regalar],[data-compartir],[data-copiar],[data-cerrar],[data-apartar],[data-desapartar],[data-quitar],[data-monto],[data-correo-quitar],[data-ref],[data-musica],[data-abrir],[data-img],[data-fondo],[data-copiar-texto],[data-tema],[data-pista],[data-oir],[data-musica-sel],.red,#o-correo-g,#r-enviar,#d-buscar,#d-agregar,[data-fondo-a],[data-efecto],[data-pz],[data-voz-dueno],[data-reportar]');if(!t)return;if(accionesPZ(t))return;
   if(t.hasAttribute('data-ref')){t.disabled=true;t.textContent='Agregando…';api('deseo',{codigo:C.codigo,clave:clave,ref:t.getAttribute('data-ref')},true).then(function(x){if(!x.ok){t.disabled=false;t.textContent='➕ Agregar';$('#d-err').textContent=x.error||'No se pudo';return}toast('✨ Agregado a tu lista');window.UOARBOL_Q=$('#d-url')?$('#d-url').value:'';cargar().then(function(){var d=$('#p-deseo');if(d)d.scrollIntoView({block:'start'})})});return}
   if(t.hasAttribute('data-monto')){modalTarjeta(+t.getAttribute('data-monto'));return}
-  if(t.hasAttribute('data-musica')){var mk=estado&&estado.musica;if(mk==='no')mk='';SON.fija=1;SON.musica(mk||(estado?evDe(estado).m[0]:'nochepaz'));return}
+  if(t.hasAttribute('data-musica')){var mk=estado&&estado.musica;if(mk==='no')mk='';SON.fija=1;var sonando=SON.musica(mk||(estado?evDe(estado).m[0]:'nochepaz'));try{localStorage.setItem('uoarbol_mus_off',sonando?'0':'1')}catch(_){}return}
   if(t.hasAttribute('data-oir')){SON.fija=0;SON.prueba(t.getAttribute('data-oir'));return}
   if(t.hasAttribute('data-musica-sel')){var mu=t.getAttribute('data-musica-sel');api('tema',{codigo:C.codigo,clave:clave,musica:mu},true).then(function(x){if(x.ok){estado.musica=mu;toast(mu==='no'?'🔇 Sin música':'🎵 '+CANCIONES[mu].n);if(mu!=='no')SON.toca(mu);else SON.para();cargar()}});return}
   if(t.hasAttribute('data-abrir')){abrirUnoPorUno();return}
