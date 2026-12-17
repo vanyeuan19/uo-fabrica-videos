@@ -1,0 +1,114 @@
+{
+    "plantilla": "largo",
+    "id": 27896,
+    "modelo": "DJI Mini 3",
+    "antes": 13499,
+    "precio": 5809.83,
+    "color": "#FFD400",
+    "tts": "edge",
+    "voz_edge": "es-MX-JorgeNeural",
+    "pie": "#Publicidad · Contiene enlaces de afiliado. Precio publicado el 15 Dic 2026; puede cambiar. · Imágenes: Amazon",
+    "segs": [
+        {
+            "tipo": "gancho",
+            "titulo": "Tus vacaciones, vistas desde el cielo",
+            "voz": "¿Y si tus vacaciones se vieran como una película, grabadas desde el cielo? Este dron cabe en tu mochila y graba en 4K. Es el DJI Mini 3. Quédate, porque te digo por qué vale cada peso, y algo de este dron que casi nadie sabe.",
+            "sub": "¿Y si tus vacaciones se vieran como una película desde el cielo? El DJI Mini 3 cabe en tu mochila y graba en 4K. Quédate: te digo por qué vale cada peso.",
+            "img": "img_0.jpg",
+            "pexels": "35407650 36371118"
+        },
+        {
+            "tipo": "foto",
+            "rotulo": "DJI Mini 3",
+            "detalle": "Plegable · 4K HDR · video vertical",
+            "voz": "Es un dron con cámara, plegable y muy ligero. Doblas los brazos, lo guardas y te lo llevas a la playa, al pueblo o a la montaña. El despegue y el aterrizaje son automáticos, así que es un gran primer dron.",
+            "sub": "Dron con cámara, plegable y muy ligero. Despegue y aterrizaje automáticos: un gran primer dron.",
+            "img": "img_1.jpg"
+        },
+        {
+            "tipo": "numero",
+            "detalle": "con su batería estándar",
+            "kicker": "PESO AL DESPEGAR",
+            "numero": "248 g",
+            "voz": "Su gran carta es el peso: doscientos cuarenta y ocho gramos. Es casi lo mismo que un cuarto de kilo de tortillas. Y en ese tamaño lleva cámara, batería y un estabilizador de tres ejes para que tus tomas salgan suaves.",
+            "sub": "Pesa 248 gramos, casi un cuarto de kilo de tortillas. Con cámara, batería y estabilizador de 3 ejes para tomas suaves.",
+            "img": "img_0.jpg"
+        },
+        {
+            "tipo": "sabias",
+            "numero": "+500",
+            "dato": "muestras de ballenas reunidas con drones",
+            "voz": "¿Sabías que los drones ayudan a cuidar a las ballenas? La organización Ocean Alliance vuela drones sobre ellas para recoger el soplo que lanzan al respirar. Así estudian su salud sin molestarlas. Ya reunieron más de quinientas muestras, y parte de ese trabajo se hizo aquí, en el Mar de Cortés.",
+            "sub": "¿Sabías que los drones ayudan a cuidar ballenas? Ocean Alliance recoge su soplo para estudiar su salud sin molestarlas. Más de 500 muestras, parte de ellas en el Mar de Cortés.",
+            "pexels": "39637093 13433624 36002927"
+        },
+        {
+            "tipo": "specs",
+            "voz": "Los datos clave. Graba video en 4K con HDR, para que el cielo y el mar se vean con sus colores reales. Vuela hasta treinta y ocho minutos con una sola batería, según DJI. Y resiste vientos de hasta treinta y ocho kilómetros por hora.",
+            "sub": "Video 4K HDR con colores reales. Hasta 38 minutos de vuelo por batería, según DJI. Resiste vientos de hasta 38 km/h.",
+            "specs": [
+                [
+                    "",
+                    "4K HDR",
+                    "video con colores muy reales"
+                ],
+                [
+                    "",
+                    "38 min",
+                    "de vuelo máximo por batería"
+                ],
+                [
+                    "",
+                    "Viento nivel 5",
+                    "resiste hasta 38 km/h"
+                ]
+            ],
+            "img": "img_2.jpg"
+        },
+        {
+            "tipo": "lista",
+            "kicker": "LO QUE CASI NADIE SABE",
+            "icono": "🤫",
+            "voz": "Ahora, lo que casi nadie sabe. Uno: en México, los drones de hasta doscientos cincuenta gramos no necesitan registro. Solo vuélalo de día, siempre a la vista y lejos de aeropuertos. Dos: su cámara gira noventa grados y graba vertical de verdad, lista para tus historias y reels. Y tres: si se pierde la señal o baja la batería, regresa solo a su punto de partida.",
+            "sub": "1: en México, hasta 250 g no necesita registro; vuela de día, a la vista y lejos de aeropuertos. 2: su cámara gira 90° y graba vertical de verdad. 3: si se pierde la señal o baja la batería, regresa solo.",
+            "items": [
+                "Por su peso, en México no requiere registro",
+                "Su cámara gira 90° para video vertical",
+                "Regresa solo a su punto de partida"
+            ]
+        },
+        {
+            "tipo": "foto",
+            "rotulo": "Ideal para",
+            "detalle": "Viajes, familia, creadores y regalo de Navidad",
+            "voz": "¿Para quién es ideal? Para quien viaja y quiere recuerdos distintos. Para la foto de toda la familia desde arriba. Para quien crea contenido. Y como regalo de Navidad, de esos que se estrenan el mismo día.",
+            "sub": "Para quien viaja, para la foto familiar desde arriba, para quien crea contenido y como regalo de Navidad.",
+            "img": "img_0.jpg",
+            "pexels": "36906465 28459255"
+        },
+        {
+            "tipo": "lista",
+            "kicker": "POR QUÉ VALE LA PENA",
+            "icono": "✓",
+            "voz": "¿Por qué vale la pena? Porque hace tomas de cine con un toque: se aleja, sube o gira a tu alrededor él solito. Porque graba en 4K, horizontal o vertical. Porque tienes tiempo de sobra para buscar tu mejor toma. Y porque la prensa especializada, como TechRadar, destaca su calidad de imagen. Por lo que cuesta hoy, es una gran compra.",
+            "sub": "Tomas de cine con un toque, 4K horizontal o vertical, hasta 38 minutos por batería y calidad de imagen destacada por TechRadar. Por lo que cuesta hoy, es una gran compra.",
+            "items": [
+                "Tomas de cine con un toque",
+                "Video 4K HDR, horizontal o vertical",
+                "Hasta 38 minutos por batería",
+                "Ligero, plegable y de marca DJI"
+            ]
+        },
+        {
+            "tipo": "precio",
+            "voz": "Normalmente cuesta 13,499 pesos, y hoy lo encontramos en 5,810. Te ahorras 7,689 pesos.",
+            "sub": "Antes $13,499. Hoy $5,810. Te ahorras $7,689."
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Mar o montaña?",
+            "voz": "Que este año tus recuerdos se vean desde las alturas. El enlace está en ultraofertas punto eme equis. Y cuéntame en los comentarios: ¿qué grabarías primero desde el cielo, el mar o la montaña?",
+            "sub": "Que tus recuerdos se vean desde las alturas. Enlace en ultraofertas.mx. ¿Qué grabarías primero: el mar o la montaña?"
+        }
+    ]
+}
