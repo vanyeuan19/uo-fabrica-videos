@@ -878,7 +878,7 @@ h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.12;margin:0 0 10px}
 @media (max-width:520px){.ocs.ev8{grid-template-columns:repeat(2,1fr)}.disenos{grid-template-columns:repeat(2,1fr)}}
 .hero .grid2{align-items:start}
 .hero .h-crear{white-space:nowrap;font-size:clamp(16px,2.9vw,38px);margin:0 0 6px}
-@media (max-width:760px){.hero .h-crear{font-size:min(6.1vw,30px);margin:0 0 4px;text-align:center}.hero .escena{max-width:min(100%,calc((100svh - 175px)*.909))}.hero .actividad{text-align:center}}
+@media (max-width:760px){.hero .h-crear{font-size:min(6.1vw,30px);margin:10px 0 4px;text-align:center}.hero:after{top:5px!important;right:8px!important;width:24px!important;height:24px!important}.hero .escena{max-width:min(100%,calc((100svh - 175px)*.909))}.hero .actividad{text-align:center}}
 .musica{position:absolute;left:12px;top:12px;z-index:3;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.25);color:#fff;border-radius:999px;padding:7px 12px;font-weight:800;font-size:13px;cursor:pointer}
 .pista{background:linear-gradient(135deg,#fff7e0,#ffeec2);border:1.5px dashed #e0b84a;border-radius:16px;padding:14px 16px;margin-top:10px;font-weight:800;animation:sube .4s both}
 .emojis{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
