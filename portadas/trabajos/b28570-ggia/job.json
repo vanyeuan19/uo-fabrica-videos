@@ -1,0 +1,30 @@
+{
+    "estilo": "D",
+    "col": "#3f7d12",
+    "w": [
+        "AUDI",
+        "FONOS"
+    ],
+    "wf": "AUDÍFONOS",
+    "sec": "Por menos de…",
+    "g": "Audífonos por menos de $1,000",
+    "tit": [
+        {
+            "e": "OFERTA",
+            "t": "Modelos por menos de mil pesos"
+        },
+        {
+            "e": "USO",
+            "t": "Para oficina y clases diarias"
+        },
+        {
+            "e": "VIAJE",
+            "t": "Con cancelación de ruido activa"
+        }
+    ],
+    "imgs": [
+        "p1.jpg",
+        "p2.jpg",
+        "p3.jpg"
+    ]
+}
