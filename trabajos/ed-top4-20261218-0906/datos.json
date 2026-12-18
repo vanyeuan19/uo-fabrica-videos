@@ -1,0 +1,90 @@
+{
+    "plantilla": "top4",
+    "color": "#ffe600",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precios al momento de publicar; pueden cambiar.",
+    "tts": "gemini",
+    "voz_edge": "es-MX-DaliaNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "titulo": "TOP 5",
+            "detalle": "Relojes · Navidad",
+            "voz": "Las 5 mejores ofertas en relojes de esta Navidad. Quédate hasta la número uno.",
+            "sub": "Las 5 mejores ofertas en relojes de esta Navidad. Quédate hasta la número 1",
+            "kicker": "NAVIDAD"
+        },
+        {
+            "tipo": "item",
+            "n": 5,
+            "img": "img_0.jpg",
+            "nombre": "Guess GWDENESA3 Tenis Negro Mujer Talla",
+            "antes": 2499,
+            "precio": 866.15,
+            "pct": 65,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-VP85",
+            "voz": "Número 5: Guess Tenis Negro Mujer Talla, de 2,499 a 866 pesos.",
+            "sub": "Número 5: Guess GWDENESA3 Tenis Negro Mujer Talla, de $2,499 a $866"
+        },
+        {
+            "tipo": "item",
+            "n": 4,
+            "img": "img_1.jpg",
+            "nombre": "Nine West Reloj Pulsera Oro Rosa",
+            "antes": 929,
+            "precio": 514.31,
+            "pct": 45,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-W6C1",
+            "voz": "Número 4: Nine West Reloj Pulsera Oro Rosa, de 929 a 514 pesos.",
+            "sub": "Número 4: Nine West Reloj Pulsera Oro Rosa, de $929 a $514"
+        },
+        {
+            "tipo": "item",
+            "n": 3,
+            "img": "img_2.jpg",
+            "nombre": "Skechers SR6079 Reloj Unisex Negro",
+            "antes": 699,
+            "precio": 379,
+            "pct": 46,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-VRD8",
+            "voz": "Número 3: Skechers Reloj Unisex Negro, de 699 a 379 pesos.",
+            "sub": "Número 3: Skechers SR6079 Reloj Unisex Negro, de $699 a $379"
+        },
+        {
+            "tipo": "item",
+            "n": 2,
+            "img": "img_3.jpg",
+            "nombre": "Reloj Skechers SR6227 Ardmore para Dama",
+            "antes": 599,
+            "precio": 320.9,
+            "pct": 46,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-W67Y",
+            "voz": "Número 2: Reloj Skechers Ardmore para Dama, de 599 a 321 pesos.",
+            "sub": "Número 2: Reloj Skechers SR6227 Ardmore para Dama, de $599 a $321"
+        },
+        {
+            "tipo": "item",
+            "n": 1,
+            "img": "img_4.jpg",
+            "nombre": "Timex Expedition 43mm Pulsera de Piel",
+            "antes": 1607.91,
+            "precio": 810.48,
+            "pct": 50,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-W5XR",
+            "voz": "Número 1: Timex Expedition 43mm Pulsera de Piel, de 1,608 a 810 pesos.",
+            "sub": "Número 1: Timex Expedition 43mm Pulsera de Piel, de $1,608 a $810"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Cuál te llevas? Del 1 al 5",
+            "voz": "Los enlaces están en ultraofertas punto eme equis. ¿Cuál te llevas? Comenta su número.",
+            "sub": "Los enlaces están en ultraofertas.mx. ¿Cuál te llevas? Comenta su número"
+        }
+    ],
+    "voz": "Kore",
+    "audio_unico": "voz_completa.wav"
+}
