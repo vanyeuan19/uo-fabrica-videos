@@ -8,7 +8,7 @@ if (!defined('ABSPATH')) { return; }
 function uocamp_tz() { return new DateTimeZone('America/Cancun'); }
 function uocamp_ts($s) { return (new DateTime($s, uocamp_tz()))->getTimestamp(); }
 function uocamp_url() { return 'https://miarbol.ultraofertas.mx'; }
-function uocamp_plan() {
+function uocamp_plan0() {
     $u = uocamp_url(); $ig = '✍️ Escríbelo en tu navegador: miarbol.ultraofertas.mx';
     $h = '#Navidad #AñoNuevo #MensajesSecretos';
     return array(
@@ -27,8 +27,44 @@ function uocamp_plan() {
             'tg' => "🥂 ¿Qué te desean para el 2027? Crea tu árbol de Año Nuevo gratis: te dejan deseos secretos que se abren a las 12 de la noche del 31 🎆\n\n👉 $u"),
         6 => array('t' => '2026-12-30 18:30', 'media' => 'anio',
             'tg' => "🎆 ¡Mañana se acaba el año! Crea tu árbol y recibe los deseos de tu gente para el 2027 justo a la medianoche 🥂\n\n👉 $u"),
+        /* v1.3 (18 dic): mañana y noche hasta Nochebuena. Solo salen con la opción uocamp_ok2=1 (aprobación de Sergio). */
+        7 => array('t' => '2026-12-18 20:40', 'media' => 'post', 'ap' => 1,
+            'tg' => "🌙 Antes de dormir: crea tu árbol de deseos en 1 minuto y mándalo al grupo de la familia. Mañana amaneces con mensajes secretos 💌 que se abren el 24 🎄\n\nGratis 👉 $u"),
+        8 => array('t' => '2026-12-19 20:10', 'media' => 'post', 'ap' => 1,
+            'tg' => "💑 ¿Qué te diría tu pareja si fuera secreto? Hagan un árbol para los dos y ábranlo juntos en Nochebuena 🎄\n\nGratis y sin registro 👉 $u"),
+        9 => array('t' => '2026-12-20 10:10', 'media' => 'post', 'ap' => 1,
+            'tg' => "☕ ¡Buenos días! Faltan 4 días para Nochebuena 🎄 Crea tu árbol gratis, compártelo en tus historias y deja que tus amigos te escriban lo que nunca te dicen 💌\n\n👉 $u"),
+        10 => array('t' => '2026-12-20 20:10', 'media' => 'post', 'ap' => 1,
+            'tg' => "👶 ¿Primera Navidad de tu bebé? Haz su árbol: abuelos, tíos y padrinos le dejan mensajes y fotos para que los lea cuando crezca 💛\n\nPrivado con contraseña y gratis 👉 $u"),
+        11 => array('t' => '2026-12-21 09:50', 'media' => 'post', 'ap' => 1,
+            'tg' => "🎁 En tu árbol también puedes poner tu lista de deseos: así tu familia sabe qué regalarte y nadie repite 😉\n\nCréalo gratis 👉 $u"),
+        12 => array('t' => '2026-12-22 09:50', 'media' => 'post', 'ap' => 1,
+            'tg' => "⏳ Faltan 2 días para Nochebuena. Si creas tu árbol hoy, tu gente tiene todo mañana para escribirte 💌 y se abre el 24 🎄\n\nGratis 👉 $u"),
+        13 => array('t' => '2026-12-22 20:10', 'media' => 'post', 'ap' => 1,
+            'tg' => "🤫 Nadie ve los mensajes antes de tiempo: todo se abre al mismo tiempo en Nochebuena 🎄 ¿Te animas?\n\nCrea el tuyo gratis 👉 $u"),
+        14 => array('t' => '2026-12-23 20:30', 'media' => 'post', 'ap' => 1,
+            'tg' => "🌟 Última noche antes de Nochebuena. Crea tu árbol ahora y mándalo al grupo de la familia: mañana lo abren todos juntos 🎄💌\n\nGratis 👉 $u"),
+        15 => array('t' => '2026-12-24 10:00', 'media' => 'post', 'ap' => 1,
+            'tg' => "🎄 ¡Hoy es Nochebuena! Todavía estás a tiempo: crea tu árbol en 1 minuto y comparte el enlace. Los mensajes se abren esta noche 💌\n\nGratis 👉 $u"),
+        16 => array('t' => '2026-12-26 10:10', 'media' => 'anio', 'ap' => 1,
+            'tg' => "🥂 Ya pasó Navidad… ¡ahora va el Año Nuevo! Crea tu árbol gratis y recibe los deseos secretos de tu gente para el 2027, se abren a las 12 de la noche del 31 🎆\n\nGratis 👉 $u"),
+        17 => array('t' => '2026-12-26 20:10', 'media' => 'anio', 'ap' => 1,
+            'tg' => "👨‍👩‍👧 Este Año Nuevo, que toda la familia se deje sus deseos para el 2027 y los abran juntos a la medianoche 🎆\n\nGratis 👉 $u"),
+        18 => array('t' => '2026-12-28 10:10', 'media' => 'anio', 'ap' => 1,
+            'tg' => "☕ ¡Buenos días! ¿Qué te desean para el 2027? Crea tu árbol de Año Nuevo y compártelo en tus historias 🥂\n\nGratis 👉 $u"),
+        19 => array('t' => '2026-12-28 20:10', 'media' => 'anio', 'ap' => 1,
+            'tg' => "💑 ¿Qué le deseas a tu pareja para el 2027? Hagan un árbol para los dos y ábranlo juntos en Año Nuevo 🎆\n\nGratis 👉 $u"),
+        20 => array('t' => '2026-12-29 10:10', 'media' => 'anio', 'ap' => 1,
+            'tg' => "⏳ Faltan 2 días para Año Nuevo. Si creas tu árbol hoy, tu gente tiene tiempo de escribirte sus deseos para el 2027 🥂\n\nGratis 👉 $u"),
+        21 => array('t' => '2026-12-29 20:10', 'media' => 'anio', 'ap' => 1,
+            'tg' => "🤫 Nadie ve los deseos antes de tiempo: todo se abre al mismo tiempo a las 12 de la noche del 31 🎆 ¿Te animas?\n\nGratis 👉 $u"),
+        22 => array('t' => '2026-12-30 10:10', 'media' => 'anio', 'ap' => 1,
+            'tg' => "🌟 Último día completo del año para crear tu árbol y mandarlo al grupo de la familia 🥂\n\nGratis 👉 $u"),
+        23 => array('t' => '2026-12-31 10:00', 'media' => 'anio', 'ap' => 1,
+            'tg' => "🎆 ¡Hoy se acaba el año! Todavía estás a tiempo: crea tu árbol en 1 minuto y comparte el enlace. Los deseos se abren a la medianoche 🥂\n\nGratis 👉 $u"),
     );
 }
+function uocamp_plan() { $ok = get_option('uocamp_ok2') === '1'; return array_filter(uocamp_plan0(), function ($p) use ($ok) { return empty($p['ap']) || $ok; }); }
 /* Texto por red: si no hay uno propio, sale del de Telegram (Instagram sin enlace clicable, Threads ≤ 500) */
 function uocamp_texto($p, $red) {
     if (!empty($p[$red])) { return $p[$red]; }

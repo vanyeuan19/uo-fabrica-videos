@@ -274,7 +274,14 @@ function uoarbol_correo_compra($a, $correo) {
 function uoarbol_get($codigo) {
     global $wpdb;
     if (!preg_match('~^[a-z0-9]{6}$~', (string) $codigo)) { return null; }
-    return $wpdb->get_row($wpdb->prepare('SELECT * FROM ' . uoarbol_t('a') . ' WHERE codigo=%s', $codigo), ARRAY_A);
+    $a = $wpdb->get_row($wpdb->prepare('SELECT * FROM ' . uoarbol_t('a') . ' WHERE codigo=%s', $codigo), ARRAY_A);
+    if ($a && uoarbol_es_creador($a)) { $a['premium'] = 1; $a['nivel'] = max(3, (int) ($a['nivel'] ?? 0)); } /* v51: árboles del administrador (Sergio) = premium completo sin pagar */
+    return $a;
+}
+function uoarbol_es_creador($a) {
+    static $m = array(); $u = (int) ($a['usuario'] ?? 0); if ($u <= 0) { return false; }
+    if (!isset($m[$u])) { $m[$u] = user_can($u, 'manage_options') || get_user_meta($u, 'uoarbol_gratis', true) === '1'; }
+    return $m[$u];
 }
 function uoarbol_es_principal($a, $clave) { return $a && is_string($clave) && $clave !== '' && hash_equals($a['clave'], hash('sha256', $clave . wp_salt('auth'))); }
 function uoarbol_codue($a) { $l = !empty($a['codue']) ? json_decode((string) $a['codue'], true) : array(); return is_array($l) ? array_values(array_filter($l, 'is_array')) : array(); }
