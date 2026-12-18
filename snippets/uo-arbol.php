@@ -15,7 +15,7 @@
 if (!defined('ABSPATH')) { return; }
 if (!function_exists('uoarbol_tz')) {
 
-define('UOARBOL_V', '20');
+define('UOARBOL_V', '21');
 define('UOARBOL_MAX_DESEOS', 15);
 
 /* Enlaces: con el subdominio activo (opción uoarbol_sub = 1) quedan como miarbol.ultraofertas.mx/<codigo> */
@@ -42,7 +42,7 @@ function uoarbol_instalar() {
  musica varchar(12) NOT NULL DEFAULT '',
  bienvenida varchar(200) NOT NULL DEFAULT '',
  bien_rep tinyint(1) NOT NULL DEFAULT 0,
- estilo varchar(120) NOT NULL DEFAULT '',
+ estilo varchar(700) NOT NULL DEFAULT '',
  boda varchar(1500) NOT NULL DEFAULT '',
  privado tinyint(1) NOT NULL DEFAULT 0,
  tipo varchar(8) NOT NULL DEFAULT 'yo',
@@ -971,7 +971,9 @@ function uoarbol_ajax() {
         if (isset($_REQUEST['bienvenida'])) { $b = uoarbol_txt($R('bienvenida'), 200); if ($b !== '' && !uoarbol_limpio($b, true)) { uoarbol_json(array('ok' => false, 'error' => 'Tu bienvenida tiene palabras no permitidas.')); } $cambio['bienvenida'] = $b; $cambio['bien_rep'] = 0; }
         if (isset($_REQUEST['amz_lista'])) { $lu = uoarbol_lista_ok(wp_unslash((string) $_REQUEST['amz_lista'])); if ($lu === false) { $lg = get_option('uoarbol_lista_rech', array()); if (!is_array($lg)) { $lg = array(); } $lg[] = current_time('mysql') . ' ' . mb_substr(wp_unslash((string) $_REQUEST['amz_lista']), 0, 300); update_option('uoarbol_lista_rech', array_slice($lg, -15), false); uoarbol_json(array('ok' => false, 'error' => 'Ese enlace no es de una lista de deseos de Amazon. En Amazon abre tu lista, toca Compartir y copia el enlace.')); }
             $ea = !empty($a['estilo']) ? json_decode((string) $a['estilo'], true) : array(); if (!is_array($ea)) { $ea = array(); } if ($lu === '') { unset($ea['al']); } else { $ea['al'] = $lu; }
-            $wpdb->update(uoarbol_t('a'), array('estilo' => wp_json_encode($ea)), array('id' => $a['id'])); $a['estilo'] = wp_json_encode($ea); uoarbol_json(array('ok' => true, 'alista' => $lu)); } /* v43 */
+            $okg = $wpdb->update(uoarbol_t('a'), array('estilo' => wp_json_encode($ea)), array('id' => $a['id'])); $chk = json_decode((string) $wpdb->get_var($wpdb->prepare('SELECT estilo FROM ' . uoarbol_t('a') . ' WHERE id=%d', $a['id'])), true);
+            if ($okg === false || (string) (is_array($chk) && isset($chk['al']) ? $chk['al'] : '') !== (string) $lu) { uoarbol_json(array('ok' => false, 'error' => 'No se pudo guardar tu lista. Inténtalo otra vez en un momento.')); }
+            uoarbol_json(array('ok' => true, 'alista' => $lu)); } /* v43, v45: se comprueba que quedó guardada */
         if (isset($_REQUEST['estilo'])) { $es = json_decode(wp_unslash((string) $R('estilo')), true); $ok = array();
             if (is_array($es)) { if (isset($es['f']) && in_array($es['f'], array('', 'noche', 'bosque', 'vino', 'oceano', 'atardecer', 'rosa', 'dorado', 'cielo'), true)) { $ok['f'] = $es['f']; } if (isset($es['p']) && in_array($es['p'], array('', 'nieve', 'chispas', 'confeti', 'corazones', 'petalos', 'estrellas', 'fuegos', 'nada'), true)) { $ok['p'] = $es['p']; } foreach (array('pu' => array('es', 'ro', 'co', 'lu', 'fl', 'cp', 'mo', 'cr'), 'pc' => array('or', 'pl', 'cb', 'ro', 'bl'), 'lu' => array('co', 'ca', 'bl', 'az', 'ro', 'no'), 'bo' => array('cr', 'an', 'ce', 'do', 'pl', 'no'), 'mf' => array('1', '2', '3', '4', '5', '6', '7'), 'rt' => array('0', '1')) as $ak => $av) { if (isset($es[$ak]) && in_array($es[$ak], $av, true)) { $ok[$ak] = $es[$ak]; } } if (isset($es['ac']) && in_array($es['ac'], array('pino', 'salvia', 'marino', 'vino', 'lino', 'ciruela', 'rosa', 'petroleo', 'lavanda', 'bosque', 'nieve', 'arena', 'cielo', 'carbon', 'nevado', 'dorado', 'rojo', 'morado', 'azul', 'turquesa', 'plata', 'negro', 'champana'), true)) { $ok['ac'] = $es['ac']; } }
             $ea = !empty($a['estilo']) ? json_decode((string) $a['estilo'], true) : array(); if (is_array($ea) && isset($ea['rol'])) { $ok['rol'] = $ea['rol']; } /* v33 */ if (is_array($ea) && !empty($ea['al'])) { $ok['al'] = $ea['al']; } /* v43 */
