@@ -15,7 +15,7 @@
 if (!defined('ABSPATH')) { return; }
 if (!function_exists('uoarbol_tz')) {
 
-define('UOARBOL_V', '19');
+define('UOARBOL_V', '20');
 define('UOARBOL_MAX_DESEOS', 15);
 
 /* Enlaces: con el subdominio activo (opción uoarbol_sub = 1) quedan como miarbol.ultraofertas.mx/<codigo> */
@@ -150,6 +150,7 @@ function uoarbol_instalar() {
  datos mediumblob NOT NULL,
  orden int(11) NOT NULL DEFAULT 0,
  nota varchar(90) NOT NULL DEFAULT '',
+ enc varchar(20) NOT NULL DEFAULT '',
  ruta varchar(120) NOT NULL DEFAULT '',
  creado datetime NOT NULL,
  reportado tinyint(1) NOT NULL DEFAULT 0,
@@ -905,8 +906,8 @@ function uoarbol_ajax() {
         if (!$dueno && uoarbol_freno('v' . $a['id'], 1, 30 * MINUTE_IN_SECONDS)) { $wpdb->query($wpdb->prepare('UPDATE ' . uoarbol_t('a') . ' SET visitas=visitas+1 WHERE id=%d', $a['id'])); }
         $items = $wpdb->get_results($wpdb->prepare('SELECT * FROM ' . uoarbol_t('i') . ' WHERE arbol_id=%d AND oculto=0 ORDER BY id ASC', $a['id']), ARRAY_A);
         $medm = array(); $alb = array(); $pub = array('foto' => '', 'voz' => '', 'foto_rep' => 0, 'voz_rep' => 0);
-        foreach ($wpdb->get_results($wpdb->prepare('SELECT id, item_id, uso, tk, reportado, orden, nota FROM ' . uoarbol_t('m') . ' WHERE arbol_id=%d ORDER BY orden ASC, id ASC', $a['id']), ARRAY_A) as $md) {
-            if ((int) $md['item_id'] === 0 && $md['uso'] === 'album') { if (!$md['reportado'] || $dueno) { $alb[] = array('id' => (int) $md['id'], 'nota' => (string) $md['nota'], 'th' => '/wp-admin/admin-ajax.php?action=uoarbol&op=media&m=' . (int) $md['id'] . '&t=' . $md['tk'] . (!empty($a['privado']) ? '&a=' . uoarbol_acc($a) : '') . '&s=1'); } continue; }
+        foreach ($wpdb->get_results($wpdb->prepare('SELECT id, item_id, uso, tk, reportado, orden, nota, enc FROM ' . uoarbol_t('m') . ' WHERE arbol_id=%d ORDER BY orden ASC, id ASC', $a['id']), ARRAY_A) as $md) {
+            if ((int) $md['item_id'] === 0 && $md['uso'] === 'album') { if (!$md['reportado'] || $dueno) { $alb[] = array('id' => (int) $md['id'], 'nota' => (string) $md['nota'], 'enc' => (string) $md['enc'], 'th' => '/wp-admin/admin-ajax.php?action=uoarbol&op=media&m=' . (int) $md['id'] . '&t=' . $md['tk'] . (!empty($a['privado']) ? '&a=' . uoarbol_acc($a) : '') . '&s=1'); } continue; }
             if ((int) $md['item_id'] === 0) { if (!$md['reportado'] || $dueno) { $pub[$md['uso']] = admin_url('admin-ajax.php') . '?action=uoarbol&op=media&m=' . (int) $md['id'] . '&t=' . $md['tk'] . (!empty($a['privado']) ? '&a=' . uoarbol_acc($a) : ''); } $pub[$md['uso'] . '_rep'] = (int) $md['reportado']; }
             else { $medm[(int) $md['item_id']][$md['uso'] === 'mfoto' ? 'mf' : ($md['uso'] === 'mvid' ? 'md' : 'mv')] = (int) $md['id']; }
         }
@@ -946,6 +947,8 @@ function uoarbol_ajax() {
             $cambio['abre'] = $d->format('Y-m-d H:i:s'); }
         if ($cambio) { $wpdb->update(uoarbol_t('a'), $cambio, array('id' => $a['id'])); }
         if ((string) $R('alb_orden') !== '') { foreach (array_slice(array_map('intval', explode(',', (string) $R('alb_orden'))), 0, 20) as $pos => $mid) { $wpdb->query($wpdb->prepare('UPDATE ' . uoarbol_t('m') . " SET orden=%d WHERE id=%d AND arbol_id=%d AND uso='album'", $pos + 1, $mid, $a['id'])); } } /* v30 */
+        if ((int) $R('alb_eid')) { $en = (string) $R('alb_enc'); if (!preg_match('~^(\d{1,3}),(\d{1,3}),(\d{3})$~', $en, $em) || (int) $em[1] > 100 || (int) $em[2] > 100 || (int) $em[3] < 100 || (int) $em[3] > 300) { $en = ''; } /* v41: encuadre de la foto dentro del marco (x,y,zoom) */
+            $wpdb->query($wpdb->prepare('UPDATE ' . uoarbol_t('m') . " SET enc=%s WHERE id=%d AND arbol_id=%d AND uso='album'", $en, (int) $R('alb_eid'), $a['id'])); }
         if ((int) $R('alb_nid')) { $nt = uoarbol_txt($R('alb_nota'), 90); if ($nt !== '' && !uoarbol_limpio($nt, true)) { uoarbol_json(array('ok' => false, 'error' => 'La nota tiene palabras no permitidas.')); } $wpdb->query($wpdb->prepare('UPDATE ' . uoarbol_t('m') . " SET nota=%s WHERE id=%d AND arbol_id=%d AND uso='album'", $nt, (int) $R('alb_nid'), $a['id'])); }
         if ((int) $R('quitar_album')) { $wpdb->query($wpdb->prepare('DELETE FROM ' . uoarbol_t('m') . " WHERE id=%d AND arbol_id=%d AND uso='album'", (int) $R('quitar_album'), $a['id'])); }
         if (!empty($_FILES['album']['tmp_name'])) {
@@ -1551,6 +1554,10 @@ h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.12;margin:0 0 10px}
 @media (max-width:800px){.vv{grid-template-columns:1fr}.vv-qr img{width:60vw}}
 .vv-acc,.vv-tg{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}.vv-aviso{background:#fff3e0;border-radius:12px;padding:8px 12px;margin:6px 0;font-weight:700}
 .vv-it{display:flex;gap:10px;justify-content:space-between;align-items:center;border-top:1px solid #eee;padding:10px 0}.vv-it p{margin:0}.vv-it small{color:var(--gris)}.vv-b{display:flex;flex-direction:column;gap:6px}.vv-ft img{max-width:120px;max-height:120px;border-radius:10px;display:block;margin-bottom:6px}
+/* v41: ajustar foto */
+.pz-aj{position:absolute;left:4px;bottom:4px;border:0;border-radius:999px;background:rgba(255,255,255,.92);font-size:11.5px;font-weight:800;padding:3px 8px;cursor:pointer}
+.aj-caja{max-width:440px}.aj-w{position:relative;margin:8px auto;width:min(100%,340px)}.aj-w canvas{width:100%;height:auto;display:block;border-radius:14px;touch-action:none;cursor:grab;box-shadow:0 6px 20px rgba(0,0,0,.15)}
+.aj-sp{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--gris)}.aj-z{display:flex;align-items:center;gap:8px;font-weight:700;margin:6px 0 10px}.aj-z input{flex:1}
 /* v36: retos */
 .reto-c{background:linear-gradient(135deg,#fff6e0,#ffeef2);border:1px dashed #e3b65b;border-radius:16px;padding:12px 14px;margin:4px 0 14px;display:flex;flex-direction:column;gap:4px}
 .reto-c span{font-weight:800;font-size:13px;color:#a9822f;text-transform:uppercase;letter-spacing:.4px}.reto-c b{font-size:17px}.reto-c small{color:var(--gris)}.reto-c .rep{align-self:flex-start}
@@ -2809,7 +2816,8 @@ function marcoOrnamental(X,Y,w,h,c){var p=new Path2D(),k=c;p.moveTo(X+k,Y);p.lin
   p.lineTo(X+w*.62,Y+h);p.quadraticCurveTo(X+w*.5,Y+h+k*.6,X+w*.38,Y+h);p.lineTo(X+k,Y+h);p.quadraticCurveTo(X+k*.2,Y+h-k*.2,X,Y+h-k);
   p.lineTo(X,Y+h*.55);p.quadraticCurveTo(X-k*.5,Y+h*.5,X,Y+h*.45);p.lineTo(X,Y+k);p.quadraticCurveTo(X+k*.2,Y+k*.2,X+k,Y);p.closePath();return p}
 /* foto que llena una forma (cover) */
-function foto(x,img,clip,bx){x.save();x.clip(clip);var iw=img.naturalWidth||img.width,ih=img.naturalHeight||img.height,s=Math.max(bx[2]/iw,bx[3]/ih);x.drawImage(img,bx[0]+(bx[2]-iw*s)/2,bx[1]+(bx[3]-ih*s)/2,iw*s,ih*s);x.restore()}
+var ENC=null;function foto(x,img,clip,bx){x.save();x.clip(clip);var iw=img.naturalWidth||img.width,ih=img.naturalHeight||img.height,e=ENC||[50,42,100],s=Math.max(bx[2]/iw,bx[3]/ih)*e[2]/100,dw=iw*s,dh=ih*s;
+  var dx=bx[0]+bx[2]/2-dw*e[0]/100,dy=bx[1]+bx[3]/2-dh*e[1]/100;dx=Math.min(bx[0],Math.max(bx[0]+bx[2]-dw,dx));dy=Math.min(bx[1],Math.max(bx[1]+bx[3]-dh,dy));x.drawImage(img,dx,dy,dw,dh);x.restore()}
 function textos(x,nom,nota,y,col,col2,fuente,placa){x.textAlign='center';if(placa!==false){x.save();x.shadowColor='rgba(0,0,0,.08)';x.shadowBlur=16;x.fillStyle=placa||'rgba(255,255,255,.82)';var pp=new Path2D();pp.roundRect(W*.24,y-68,W*.52,nota?146:100,46);x.fill(pp);x.restore()}var gv=fuente&&fuente.indexOf('Great')>=0,st=gv?'400 ':'italic 700 ',fs=gv?84:64,ff=fuente||'Fraunces,Georgia,serif';x.font=st+fs+'px '+ff;while(x.measureText(nom).width>W*(placa===false?.7:.47)&&fs>24){fs-=2;x.font=st+fs+'px '+ff}
   x.fillStyle=col;x.fillText(nom,W/2,y);if(nota){var nf=36;x.font='600 '+nf+'px Nunito,system-ui,sans-serif';while(x.measureText(nota).width>W*.48&&nf>14){nf--;x.font='600 '+nf+'px Nunito,system-ui,sans-serif'}x.fillStyle=col2;x.fillText(nota,W/2,y+nf+18)}}
 /* ---------- diseños de bebé ---------- */
@@ -2906,8 +2914,24 @@ D['bd-noche']={n:'Noche dorada',b:1,f:function(x,img,nom,nota){var g=x.createLin
   x.strokeStyle=col;x.lineWidth=2;[[60,60],[W-60,60],[60,H-60],[W-60,H-60]].forEach(function(p,i){var fx=i%2?-1:1,fy=i>1?-1:1;x.beginPath();x.moveTo(p[0],p[1]+fy*160);x.lineTo(p[0],p[1]);x.lineTo(p[0]+fx*160,p[1]);x.stroke();x.beginPath();x.moveTo(p[0]+fx*14,p[1]+fy*110);x.lineTo(p[0]+fx*14,p[1]+fy*14);x.lineTo(p[0]+fx*110,p[1]+fy*14);x.stroke()});
   nombresBoda(x,nom,nota,1170,'#f3d98b','rgba(255,255,255,.8)',false)}};
 
-function dibuja(k,img,nom,nota,v){var kk=String(k).split(':');k=kk[0];v=v||kk[1];var c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d');(D[k]||D['bb-luna']).f(x,img,nom||'',nota||'',v||'o');return c}
+function dibuja(k,img,nom,nota,v,enc){var kk=String(k).split(':');k=kk[0];v=v||kk[1];ENC=null;if(enc){var ep=String(enc).split(',').map(Number);if(ep.length===3&&ep.every(function(n){return n>=0}))ENC=ep}var c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d');(D[k]||D['bb-luna']).f(x,img,nom||'',nota||'',v||'o');return c}
 return {D:D,dibuja:dibuja}})();
+/* v41: ajustar la foto dentro del marco (mover con el dedo y acercar) */
+function albAjusta(i){var r=estado,f=(r.album||[])[i];if(!f)return;var g=albG();var src=f.th.replace('&s=1','')+(g?'&g='+encodeURIComponent(g):'')+'&wv=2';
+  var e=(f.enc?String(f.enc).split(',').map(Number):[50,42,100]);if(e.length!==3)e=[50,42,100];
+  var o=document.createElement('div');o.className='pp-ov aj-ov';o.innerHTML='<div class="pp-caja aj-caja" role="dialog" aria-modal="true"><button class="pp-x" aria-label="Cerrar">×</button><h3>✂️ Ajusta la foto en el marco</h3><p class="pz-n">Arrastra la foto con el dedo para acomodarla y usa la barra para acercar. Así se verá en el álbum.</p><div class="aj-w"><canvas id="aj-c" width="432" height="540"></canvas><div class="aj-sp">Cargando…</div></div><label class="aj-z">🔍 Acercar <input type="range" id="aj-z" min="100" max="300" value="'+e[2]+'"></label><div class="acciones"><button class="btn btn-claro btn-sm" data-aj-cen>Centrar</button><button class="btn btn-pino" data-aj-ok>Guardar</button></div></div>';
+  document.body.appendChild(o);var cv=o.querySelector('#aj-c'),cx=cv.getContext('2d'),im=null,pend=0;
+  function pinta(){pend=0;if(!im)return;var m=marcoAlbum(im,mfDe(r),r,f.nota||'',e.join(','));cx.clearRect(0,0,cv.width,cv.height);cx.drawImage(m,0,0,cv.width,cv.height)}
+  function pide(){if(!pend){pend=1;requestAnimationFrame(pinta)}}
+  cargaImg(src).then(function(x){im=x;var sp=o.querySelector('.aj-sp');if(sp)sp.remove();bodaFuentes().then(pide)}).catch(function(){var sp=o.querySelector('.aj-sp');if(sp)sp.textContent='No se pudo cargar la foto.'});
+  var ar=null;cv.addEventListener('pointerdown',function(ev){ar={x:ev.clientX,y:ev.clientY,e0:e.slice()};cv.setPointerCapture(ev.pointerId)});
+  cv.addEventListener('pointermove',function(ev){if(!ar||!im)return;var k=100/(e[2]/100)/ (cv.getBoundingClientRect().width*.65);e[0]=Math.max(0,Math.min(100,Math.round(ar.e0[0]-(ev.clientX-ar.x)*k)));e[1]=Math.max(0,Math.min(100,Math.round(ar.e0[1]-(ev.clientY-ar.y)*k)));pide()});
+  cv.addEventListener('pointerup',function(){ar=null});cv.addEventListener('pointercancel',function(){ar=null});
+  o.querySelector('#aj-z').addEventListener('input',function(ev){e[2]=+ev.target.value;pide()});
+  o.addEventListener('click',function(ev){if(ev.target===o||ev.target.closest('.pp-x')){o.remove();return}
+    if(ev.target.closest('[data-aj-cen]')){e=[50,42,100];o.querySelector('#aj-z').value=100;pide();return}
+    var b=ev.target.closest('[data-aj-ok]');if(b){b.disabled=true;var val=e.map(function(n){return String(Math.round(n))});val[2]=('00'+val[2]).slice(-3);api('perfil',{codigo:C.codigo,clave:clave,alb_eid:f.id,alb_enc:val.join(',')},true).then(function(x){if(x.ok){f.enc=val.join(',');toast('✂️ Foto ajustada');o.remove()}else{b.disabled=false;toast(x.error||'No se pudo')}})}})}
+document.addEventListener('click',function(ev){var b=ev.target.closest('[data-alb-aj]');if(b&&estado){ev.preventDefault();albAjusta(+b.getAttribute('data-alb-aj'))}});
 /* v36: retos para los invitados de la boda */
 var RETOS=['','Tómate una selfie con los novios 📸','Brinda con alguien que no conocías 🥂','Baila una canción completa 💃','Foto con la persona más elegante de tu mesa 👔','Pídele a un abuelito su mejor consejo de matrimonio 👴','Foto del detalle más bonito de la decoración 🌸','Que toda tu mesa salude a la cámara 👋','Foto con quien vino de más lejos ✈️','Cuéntales cómo conociste a los novios 💌','Foto de tus zapatos en la pista 👠','Haz reír a alguien de la familia de los novios 😂','Foto del primer baile de los novios 💞'];
 var RETO=0;function retoOn(r){return r&&r.ocasion==='boda'&&(estiloDe(r)||{}).rt!=='0'}
@@ -3012,10 +3036,10 @@ function mfDe(r){var e=estiloDe(r)||{};return +(e.mf||((r.boda||{}).mar)||1)}
 function albEditorHTML(r){var A=r.album||[],fam=famDe(r),mk=mfDe(r);
   return '<div class="pz-albw"><b>📸 Álbum de fotos</b><p class="pz-n">Hasta 10 fotos. Los invitados las ven en chiquito y, cuando dejan su regalo, abren el álbum completo con su marco y tus notas.</p>'+
   (A.length>1?'<p class="pz-n">↔️ <b>Orden:</b> la foto 1 es la primera que verán. Muévelas con las flechas ◀ ▶.</p>':'')+
-  '<div class="pz-alb2">'+A.map(function(f,i){return '<div class="pz-ab2"><div class="pz-im"><img src="'+esc(f.th)+'" alt=""><span class="pz-num">'+(i+1)+'</span><button class="pz-x" data-alb-q="'+f.id+'" aria-label="Quitar foto">×</button></div><div class="pz-fl">'+(i?'<button data-alb-mv="'+i+'" data-d="-1" aria-label="Mover antes">◀</button>':'<span></span>')+(i<A.length-1?'<button data-alb-mv="'+i+'" data-d="1" aria-label="Mover después">▶</button>':'<span></span>')+'</div><input class="pz-nota" data-alb-n="'+f.id+'" maxlength="90" placeholder="Nota corta (ej. Mi primer día 💛)" value="'+esc(f.nota||'')+'"></div>'}).join('')+
+  '<div class="pz-alb2">'+A.map(function(f,i){return '<div class="pz-ab2"><div class="pz-im"><img src="'+esc(f.th)+'" alt=""><span class="pz-num">'+(i+1)+'</span><button class="pz-x" data-alb-q="'+f.id+'" aria-label="Quitar foto">×</button><button class="pz-aj" data-alb-aj="'+i+'">✂️ Ajustar</button></div><div class="pz-fl">'+(i?'<button data-alb-mv="'+i+'" data-d="-1" aria-label="Mover antes">◀</button>':'<span></span>')+(i<A.length-1?'<button data-alb-mv="'+i+'" data-d="1" aria-label="Mover después">▶</button>':'<span></span>')+'</div><input class="pz-nota" data-alb-n="'+f.id+'" maxlength="90" placeholder="Nota corta (ej. Mi primer día 💛)" value="'+esc(f.nota||'')+'"></div>'}).join('')+
   (A.length<10?'<label class="pz-ab2 pz-mas2">＋<small>Agregar fotos</small><input type="file" accept="image/*" multiple id="p-alb" hidden></label>':'')+'</div><p class="pz-n">'+A.length+' de 10 · Las notas se guardan solas al terminar de escribir.</p>'+
   (A.length?'<b style="display:block;margin:10px 0 6px">Marco de las fotos</b><div class="bm-g">'+MARCOS[fam].map(function(n,i){return '<button class="bm-b'+(mk===i+1?' activo':'')+'" data-mf="'+(i+1)+'"><canvas class="mf-c" data-k="'+(i+1)+'" width="150" height="170"></canvas><span>'+n+'</span></button>'}).join('')+'</div>':'')+'</div>'}
-function marcoAlbum(img,k,r,nota){var fam=famDe(r),nom=fam==='boda'?bodaNombres(r):r.nombre;if(fam==='boda')return marcoFoto(img,k,nom,nota||'');if(fam==='bebe')return MP.dibuja(MPB.bebe[(k||1)-1]||MPB.bebe[0],img,nom,nota||'');if(fam!=='bebe')return marcoFotoV1(img,k,nom,nota||'');
+function marcoAlbum(img,k,r,nota,enc){var fam=famDe(r),nom=fam==='boda'?bodaNombres(r):r.nombre;if(fam==='boda')return marcoFoto(img,k,nom,nota||'',enc);if(fam==='bebe')return MP.dibuja(MPB.bebe[(k||1)-1]||MPB.bebe[0],img,nom,nota||'',0,enc);if(fam!=='bebe')return marcoFotoV1(img,k,nom,nota||'');
   var w=img.naturalWidth||img.width,h=img.naturalHeight||img.height,u=w/1000,m=Math.round(w*.08),band=Math.round(w*.22),W=w+2*m,H=h+m+band,c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d');x.textAlign='center';
   var P={1:['#eaf5fd','#cfe6f7','#5b8db8'],2:['#fff0f4','#fbd9e3','#c2557a'],3:['#fffaf0','#f5ead6','#9a7350'],4:['#1f2a4d','#2d3a66','#f3d98b']}[k],g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,P[0]);g.addColorStop(1,P[1]);x.fillStyle=g;x.fillRect(0,0,W,H);
   function nube(X,Y,s){x.fillStyle='#fff';x.beginPath();x.arc(X,Y,22*s,0,7);x.arc(X+26*s,Y-10*s,28*s,0,7);x.arc(X+56*s,Y,22*s,0,7);x.rect(X,Y,56*s,22*s);x.fill()}
@@ -3051,7 +3075,7 @@ function albAbre(i){var a=(estado&&estado.album)||[],g=albG();if(!a.length)retur
   if(!g){albAviso();return}
   var lb=$('#alb-lb');if(!lb){lb=document.createElement('div');lb.id='alb-lb';lb.className='alb-lb';document.body.appendChild(lb)}
   var k=i,mk=mfDe(estado),hechas={};function url(f){var vn='';try{vn=localStorage.getItem('uoarbol_vn_'+C.codigo)||''}catch(e){}return f.th.replace('&s=1','')+'&g='+encodeURIComponent(g)+'&wv=2'+(vn?'&vn='+encodeURIComponent(vn):'')}
-  function enm(j){if(hechas[j])return Promise.resolve(hechas[j]);return cargaImg(url(a[j])).then(function(im){if(!im)return url(a[j]);try{hechas[j]=marcoAlbum(im,mk,estado,a[j].nota||'').toDataURL('image/jpeg',.9)}catch(e){hechas[j]=url(a[j]);hechas['n'+j]=1}return hechas[j]})}
+  function enm(j){if(hechas[j])return Promise.resolve(hechas[j]);return cargaImg(url(a[j])).then(function(im){if(!im)return url(a[j]);try{hechas[j]=marcoAlbum(im,mk,estado,a[j].nota||'',a[j].enc||'').toDataURL('image/jpeg',.9)}catch(e){hechas[j]=url(a[j]);hechas['n'+j]=1}return hechas[j]})}
   function pon(){var j=k;lb.innerHTML='<button class="alb-x" data-albx aria-label="Cerrar">×</button><div class="alb-c">'+(k+1)+' / '+a.length+'</div>'+(a.length>1?'<button class="alb-p" data-albm="-1" aria-label="Anterior">‹</button><button class="alb-s" data-albm="1" aria-label="Siguiente">›</button>':'')+'<div class="alb-car"><div class="alb-sp">Cargando…</div></div>'+(a.length>1?'<div class="alb-pt">'+a.map(function(_,q){return '<i'+(q===k?' class="on"':'')+'></i>'}).join('')+'</div>':'')+'<p class="alb-h">Desliza para ver la siguiente ↔️</p>';
     bodaFuentes().then(function(){return enm(j)}).then(function(src){if(j!==k)return;var c=lb.querySelector('.alb-car');if(c)c.innerHTML='<img src="'+src+'" alt="Foto '+(j+1)+'">'+((hechas['n'+j]||src.indexOf('data:')!==0)&&a[j].nota?'<p class="alb-nt">'+esc(a[j].nota)+'</p>':'')});if(a[k+1])setTimeout(function(){enm(k+1)},300)}
   lb._mv=function(d){k=(k+d+a.length)%a.length;pon()};pon();lb.classList.add('ver');document.body.style.overflow='hidden'}
@@ -3433,7 +3457,7 @@ function bodaFecha(r,L){return (L&&L.fecha)||(r&&r.abre_largo)||''}
 function bodaMuestra(){var c=document.createElement('canvas');c.width=600;c.height=450;var x=c.getContext('2d'),g=x.createLinearGradient(0,0,0,450);g.addColorStop(0,'#f3c9c0');g.addColorStop(1,'#9c7aa0');x.fillStyle=g;x.fillRect(0,0,600,450);x.fillStyle='#fff3ea';x.beginPath();x.arc(250,170,48,0,7);x.arc(350,160,46,0,7);x.fill();x.fillStyle='#fff';x.fillRect(195,225,110,225);x.fillStyle='#2c2c44';x.fillRect(305,210,100,240);return c}
 function bodaMarcosPinta(){var r=estado;if(!r)return;var mu=bodaMuestra(),nom=bodaNombres(r),fe=bodaFecha(r);[].slice.call(document.querySelectorAll('canvas.bm-c')).forEach(function(cv){var m=marcoFoto(mu,+cv.getAttribute('data-k'),nom,fe),x=cv.getContext('2d'),s=Math.min(cv.width/m.width,cv.height/m.height);x.clearRect(0,0,cv.width,cv.height);x.drawImage(m,(cv.width-m.width*s)/2,(cv.height-m.height*s)/2,m.width*s,m.height*s)})}
 var MPB={bebe:['bb-luna','bb-osita','bb-osito','bb-arcoiris','bb-jirafa','bb-estrellas','bb-estrellas:a'],boda:['bd-flores','bd-acuarela','bd-filigrana','bd-eucalipto','bd-noche']};
-function marcoFoto(img,k,nom,fecha){return MP.dibuja(MPB.boda[(k||1)-1]||MPB.boda[0],img,nom,fecha)} /* v38: marcos ilustrados de boda */
+function marcoFoto(img,k,nom,fecha,enc){return MP.dibuja(MPB.boda[(k||1)-1]||MPB.boda[0],img,nom,fecha,0,enc)} /* v38: marcos ilustrados de boda */
 function marcoFotoV1(img,k,nom,fecha){var w=img.naturalWidth||img.width,h=img.naturalHeight||img.height,u=w/1000,m=Math.round(w*(k===3?.045:.07)),band=Math.round(w*(k===3?.26:.2)),W=w+2*m,H=h+m+band,c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d');x.textAlign='center';
   function rr(X,Y,ww,hh,ra){x.beginPath();x.moveTo(X+ra,Y);x.arcTo(X+ww,Y,X+ww,Y+hh,ra);x.arcTo(X+ww,Y+hh,X,Y+hh,ra);x.arcTo(X,Y+hh,X,Y,ra);x.arcTo(X,Y,X+ww,Y,ra);x.closePath()}
   function rosa(X,Y,ra,col){x.fillStyle=col;x.beginPath();x.arc(X,Y,ra,0,7);x.fill();x.strokeStyle='rgba(255,255,255,.55)';x.lineWidth=ra*.12;for(var q=0;q<3;q++){x.beginPath();x.arc(X,Y,ra*(.75-q*.22),q*1.2,q*1.2+4.2);x.stroke()}}
