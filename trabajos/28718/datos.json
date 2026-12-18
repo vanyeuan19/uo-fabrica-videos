@@ -1,0 +1,78 @@
+{
+    "id": 28718,
+    "marca": "Polk",
+    "modelo": "MagniFi MAX AX",
+    "antes": 12550.31,
+    "precio": 8090.78,
+    "color": "#22e584",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/31m8eqmEDvL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41Ec6Y9HPPL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41VqBz0joYL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Quieres mejor audio en tu tele?",
+            "voz": "¿Quieres mejorar el sonido de tu televisión en casa?",
+            "sub": "¿Quieres mejorar el sonido de tu televisión en casa?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "MagniFi MAX AX",
+            "detalle": "Barra de sonido",
+            "voz": "Esta barra de sonido busca ofrecer mayor claridad en diálogos y potencia general para quienes buscan mejorar notablemente el audio de su televisión.",
+            "sub": "Esta barra de sonido ofrece mayor claridad en diálogos y potencia general para tu televisión."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Claridad en diálogos",
+                    "Mejora las voces en películas y series"
+                ],
+                [
+                    "",
+                    "Conexión inalámbrica",
+                    "Reproduce música desde teléfonos o tabletas"
+                ],
+                [
+                    "",
+                    "Instalación directa",
+                    "Proceso de configuración y conexión directo"
+                ]
+            ],
+            "voz": "Ofrece gran claridad en diálogos para películas. Permite reproducir música de forma inalámbrica. Su instalación y configuración es directa.",
+            "sub": "Ofrece gran claridad en diálogos. Permite reproducir música de forma inalámbrica. Su instalación y configuración es directa."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Películas",
+                "Música",
+                "Sala"
+            ],
+            "voz": "Conviene comprarla porque mejora de inmediato el sonido de cualquier televisión con un equipo directo y de marca reconocida.",
+            "sub": "Conviene comprarla porque mejora de inmediato el sonido de cualquier televisión con un equipo directo y de marca reconocida."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba doce mil quinientos cincuenta pesos. Hoy está en ocho mil noventa y uno pesos. Te ahorras cuatro mil cuatrocientos sesenta.",
+            "sub": "Antes $12,550. Hoy $8,091. Te ahorras $4,460."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
