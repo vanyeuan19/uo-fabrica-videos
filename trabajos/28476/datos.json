@@ -1,0 +1,78 @@
+{
+    "id": 28476,
+    "marca": "JVC",
+    "modelo": "Pantalla 50 Pulgadas 4K",
+    "antes": 8799,
+    "precio": 5399,
+    "color": "#3fb6ff",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41NrXY-68sL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41ccDTt2gjL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51A6FRrmUYL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Quieres renovar tu televisión?",
+            "voz": "Buscas una pantalla grande y fácil de usar para tu casa",
+            "sub": "Buscas una pantalla grande y fácil de usar para tu casa"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Pantalla 50 Pulgadas 4K",
+            "detalle": "Roku TV con control desde celular",
+            "voz": "Es una pantalla de cincuenta pulgadas con resolución cuatro K y sistema Roku integrado ideal para tu sala o recámara",
+            "sub": "Es una pantalla de 50 pulgadas con resolución 4K y sistema Roku integrado ideal para tu sala o recámara"
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Resolución cuatro K",
+                    "Imágenes con detalles finos y colores vivos"
+                ],
+                [
+                    "",
+                    "Sistema Roku TV",
+                    "Navegación sencilla y tus apps favoritas"
+                ],
+                [
+                    "",
+                    "Control por celular",
+                    "Búsqueda por voz y audio privado con audífonos"
+                ]
+            ],
+            "voz": "Tiene resolución cuatro K para imágenes muy claras sistema Roku fácil de usar y puedes controlarla con tu celular",
+            "sub": "Tiene resolución 4K para imágenes muy claras, sistema Roku fácil de usar y puedes controlarla con tu celular"
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Sala",
+                "Recámara",
+                "Streaming"
+            ],
+            "voz": "Te conviene porque es práctica tiene gran tamaño y puedes ver todo tu contenido de streaming favorito sin complicaciones",
+            "sub": "Te conviene porque es práctica, tiene gran tamaño y puedes ver todo tu contenido de streaming favorito sin complicaciones"
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba ocho mil setecientos noventa y nueve pesos. Hoy está en cinco mil trescientos noventa y nueve pesos. Te ahorras tres mil cuatrocientos.",
+            "sub": "Antes $8,799. Hoy $5,399. Te ahorras $3,400."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
