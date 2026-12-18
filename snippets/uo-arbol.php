@@ -1186,7 +1186,7 @@ add_action('template_redirect', function () { /* v50: «Mis árboles» en el dom
     $path = (string) parse_url(isset($_SERVER['REQUEST_URI']) ? $_SERVER['REQUEST_URI'] : '', PHP_URL_PATH);
     if (!preg_match('~^/mis-arboles/?$~', $path)) { return; }
     $host = strtolower((string) (isset($_SERVER['HTTP_HOST']) ? $_SERVER['HTTP_HOST'] : '')); if ($host === uoarbol_sub_host()) { wp_redirect(home_url('/mis-arboles/'), 302); exit; }
-    uoarbol_listo(); nocache_headers(); header('X-Robots-Tag: noindex, nofollow'); header('Content-Type: text/html; charset=utf-8'); header('X-Frame-Options: SAMEORIGIN');
+    uoarbol_listo(); global $wp_query; if ($wp_query) { $wp_query->is_404 = false; } status_header(200); nocache_headers(); header('X-Robots-Tag: noindex, nofollow'); header('Content-Type: text/html; charset=utf-8'); header('X-Frame-Options: SAMEORIGIN');
     echo uoarbol_mis_arboles(); exit;
 }, 1);
 function uoarbol_mis_arboles() {
@@ -1217,7 +1217,7 @@ function uoarbol_mis_arboles() {
     $cat = uoarbol_cat();
     $h .= '<a href="' . esc_url(wp_logout_url(home_url('/mis-arboles/'))) . '">Cerrar sesión</a></div><h1>Mis árboles</h1><p class="sub">Hola, ' . esc_html($u->display_name ? $u->display_name : $u->user_login) . '. Aquí están todos tus árboles.</p>';
     if ($nuevos) { $h .= '<div class="ok">✔ Guardamos ' . $nuevos . ($nuevos === 1 ? ' árbol' : ' árboles') . ' en tu cuenta.</div>'; }
-    if ($topados || (!$pro && $ya_mes >= $tope_mes)) { $h .= '<div class="c" style="border-color:#e9c46a;background:#fff7e0"><b>🌟 ¿Organizas eventos?</b><p style="margin:6px 0 10px">Tu cuenta personal guarda hasta ' . $tope_mes . ' árboles nuevos por mes' . ($topados ? ' y ya llegaste a ese límite: ' . $topados . ($topados === 1 ? ' árbol no se guardó' : ' árboles no se guardaron') . ' en tu cuenta (siguen funcionando con su enlace de dueño)' : '') . '. Si eres wedding planner u organizas bodas, XV años, cumpleaños o cualquier fiesta, el <b>Plan Profesional</b> te deja crear todos los árboles que necesites.</p><a class="b p" href="mailto:infoultraofertas@gmail.com?subject=' . rawurlencode('Quiero el Plan Profesional de Mi Árbol') . '&body=' . rawurlencode('Hola, organizo eventos y me interesa el Plan Profesional de Mi Árbol. Mi cuenta: ' . $u->user_email) . '">Quiero el Plan Profesional</a></div>'; }
+    if ($topados || (!$pro && $ya_mes >= $tope_mes)) { $h .= '<div class="c" style="border-color:#e9c46a;background:#fff7e0"><b>🌟 ¿Organizas eventos?</b><p style="margin:6px 0 10px">Tu cuenta personal guarda hasta ' . $tope_mes . ' árboles nuevos por mes' . ($topados ? ' y ya llegaste a ese límite: ' . $topados . ($topados === 1 ? ' árbol no se guardó' : ' árboles no se guardaron') . ' en tu cuenta (siguen funcionando con su enlace de dueño)' : '') . '. Si eres wedding planner u organizas bodas, XV años, cumpleaños o cualquier fiesta, el <b>Plan Profesional</b> te deja crear todos los árboles que necesites.</p><a class="b p" href="' . esc_url((string) get_option('uoarbol_pro_contacto', home_url('/contacto/'))) . '">Quiero el Plan Profesional</a></div>'; }
     elseif (!$pro) { $h .= '<p class="n">Tu cuenta personal: ' . $ya_mes . ' de ' . $tope_mes . ' árboles nuevos este mes.</p>'; }
     else { $h .= '<p class="n">⭐ Plan Profesional: árboles sin límite.</p>'; }
     $h .= '<a class="b o" href="https://' . esc_attr(uoarbol_sub_host()) . '/">➕ Crear un árbol nuevo</a><p class="n" style="text-align:center;margin:0 0 16px">Después de crearlo, toca «Guardar en mi cuenta» para que aparezca aquí.</p>';
