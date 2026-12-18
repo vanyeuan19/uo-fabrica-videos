@@ -1,0 +1,78 @@
+{
+    "id": 28617,
+    "marca": "Confidence",
+    "modelo": "Beauty Kit Medium",
+    "antes": 2329,
+    "precio": 530,
+    "color": "#ff8a1f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/31BQbkC7keL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31drn0B3oFL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41elb5cHEdL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas un maquillaje que cuide tu piel?",
+            "voz": "¿Quieres un maquillaje rápido que además cuide tu piel sensible?",
+            "sub": "¿Quieres un maquillaje rápido que además cuide tu piel sensible?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Beauty Kit Medium",
+            "detalle": "CC Cream FPS 50 y accesorios",
+            "voz": "Conoce este kit mediano con protector solar y accesorios ideales para ti.",
+            "sub": "Conoce este kit mediano con protector solar y accesorios ideales para ti."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "FPS 50+",
+                    "protección solar integrada"
+                ],
+                [
+                    "",
+                    "24 horas",
+                    "larga duración sin retoques"
+                ],
+                [
+                    "",
+                    "Vitamina E",
+                    "fórmula con ácido hialurónico"
+                ]
+            ],
+            "voz": "Tiene protector solar con factor cincuenta. Dura hasta veinticuatro horas sin retoques. Su fórmula incluye vitamina E y ácido hialurónico.",
+            "sub": "Tiene protector solar con factor 50. Dura hasta 24 horas sin retoques. Su fórmula incluye vitamina E y ácido hialurónico."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Viaje",
+                "Piel sensible",
+                "Maquillaje"
+            ],
+            "voz": "Cómpralo ya en Ultra Ofertas MX y simplifica tu rutina diaria de belleza.",
+            "sub": "Cómpralo ya en Ultra Ofertas MX y simplifica tu rutina diaria de belleza."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba dos mil trescientos veintinueve pesos. Hoy está en quinientos treinta pesos. Te ahorras mil setecientos noventa y nueve.",
+            "sub": "Antes $2,329. Hoy $530. Te ahorras $1,799."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
