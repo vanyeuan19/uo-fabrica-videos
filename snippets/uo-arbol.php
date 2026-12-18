@@ -386,15 +386,14 @@ function uoarbol_marca_agua($m, $vn = '') {
     $txt = 'miarbol.ultraofertas.mx'; $tw = strlen($txt) * 9 + 8; $t = imagecreatetruecolor($tw, 22); imagesavealpha($t, true); imagealphablending($t, false);
     imagefill($t, 0, 0, imagecolorallocatealpha($t, 0, 0, 0, 127));
     imagestring($t, 5, 5, 4, $txt, imagecolorallocatealpha($t, 0, 0, 0, 95)); imagestring($t, 5, 4, 3, $txt, imagecolorallocatealpha($t, 255, 255, 255, 70));
-    $esc = max(1.2, $nw / 520); $sw = (int) ($tw * $esc); $sh = (int) (22 * $esc); imagealphablending($o, true);
-    for ($y = -$sh, $fila = 0; $y < $nh + $sh; $y += (int) ($sh * 3.2), $fila++) { for ($x = ($fila % 2 ? -$sw / 2 : 0); $x < $nw; $x += (int) ($sw * 1.25)) { imagecopyresampled($o, $t, (int) $x, (int) $y, 0, 0, $sw, $sh, $tw, 22); } }
+    /* v39: marca solo en las esquinas (Sergio: que no tape la foto) */
+    $esc = max(1.0, $nw / 900); $sw = (int) ($tw * $esc); $sh = (int) (22 * $esc); $mg = (int) (14 * $esc); imagealphablending($o, true);
+    imagecopyresampled($o, $t, $nw - $sw - $mg, $nh - $sh - $mg, 0, 0, $sw, $sh, $tw, 22); imagecopyresampled($o, $t, $mg, $mg, 0, 0, $sw, $sh, $tw, 22);
     imagedestroy($t);
-    /* v33: prueba 2 · marca con el nombre de quien la ve (lo dio al dejar su regalo): así nadie se anima a compartir la captura */
     $vn = trim(preg_replace('~[^A-Za-z0-9 .\-]+~', '', remove_accents((string) $vn))); $vn = substr($vn, 0, 30);
     if ($vn !== '') { $lin = 'Vista por ' . $vn . ' - ' . wp_date('d/m/Y'); $lw = strlen($lin) * 9 + 12; $b = imagecreatetruecolor($lw, 24); imagesavealpha($b, true); imagealphablending($b, false);
-        imagefill($b, 0, 0, imagecolorallocatealpha($b, 0, 0, 0, 80)); imagestring($b, 5, 6, 4, $lin, imagecolorallocatealpha($b, 255, 255, 255, 25));
-        $e2 = max(1.4, $nw / 420); $bw = (int) min($nw * 0.92, $lw * $e2); $bh = (int) ($bw * 24 / $lw);
-        foreach (array(0.28, 0.72) as $fy) { imagecopyresampled($o, $b, (int) (($nw - $bw) / 2), (int) ($nh * $fy - $bh / 2), 0, 0, $bw, $bh, $lw, 24); } imagedestroy($b); }
+        imagefill($b, 0, 0, imagecolorallocatealpha($b, 0, 0, 0, 90)); imagestring($b, 5, 6, 4, $lin, imagecolorallocatealpha($b, 255, 255, 255, 35));
+        $bw = (int) ($lw * $esc); $bh = (int) (24 * $esc); imagecopyresampled($o, $b, $mg, $nh - $bh - $mg, 0, 0, $bw, $bh, $lw, 24); imagedestroy($b); }
     ob_start(); imagejpeg($o, null, 80); $m['datos'] = ob_get_clean(); imagedestroy($o); $m['mime'] = 'image/jpeg'; return $m;
 }
 function uoarbol_sirve_media($m) {
