@@ -64,13 +64,41 @@ function uocamp_plan0() {
             'tg' => "🎆 ¡Hoy se acaba el año! Todavía estás a tiempo: crea tu árbol en 1 minuto y comparte el enlace. Los deseos se abren a la medianoche 🥂\n\nGratis 👉 $u"),
     );
 }
-function uocamp_plan() { $ok = get_option('uocamp_ok2') === '1'; return array_filter(uocamp_plan0(), function ($p) use ($ok) { return empty($p['ap']) || $ok; }); }
+/* v1.4 (18 dic, pedido de Sergio): desde enero, campañas de los otros eventos (bodas primero, luego XV años), una al día del 3 al 31 de enero. Gratis, sin precios. */
+function uocamp_plan_ene() {
+    $b = 'https://miarbol.ultraofertas.mx/bodas/'; $x = 'https://miarbol.ultraofertas.mx/xv/';
+    $tb = array(
+        array('boda', "💍 ¿Te casas este año? Que cada invitado te deje un recuerdo.\n\nPonen un QR en las mesas, sus invitados lo escanean y les dejan un mensaje bonito con su foto de la fiesta. Ustedes lo leen todo al final de la noche 💛\n\nGratis 👉 $b"),
+        array('bodaa', "¿Conoces a alguien que se va a casar? 💍\n\nMándale esto: con Mi Árbol sus invitados escanean un QR en la fiesta y les dejan mensajes y fotos para leerlos al terminar la boda. Es gratis y se arma en un minuto.\n\n👉 $b"),
+        array('boda', "📖 El libro de firmas que nadie vuelve a abrir… ahora es un QR.\n\nTus invitados escanean, escriben y suben su foto de la fiesta. Todo queda guardado en el árbol de tu boda 💛\n\nGratis 👉 $b"),
+        array('boda', "💌 Lo más bonito de una boda son las palabras de la gente que te quiere. Que no se pierdan: pon un QR en las mesas y guárdalas todas en el árbol de tu boda.\n\nGratis 👉 $b"),
+        array('bodaa', "👰🤵 Damas de honor, primos, mamás de la novia: ¿quién se casa este año? Pásenle esta idea para su boda 💍 Un QR en las mesas y cada invitado les deja un mensaje con foto.\n\nGratis 👉 $b"),
+        array('boda', "📸 Las fotos que toman tus invitados en tu boda casi nunca te llegan. Con Mi Árbol, cada quien sube la suya junto a un mensaje para ustedes 💛\n\nGratis 👉 $b"),
+        array('boda', "💍 Ideas para tu boda 2027: 1️⃣ crea el árbol de tu boda, 2️⃣ imprime la tarjeta con el QR (ya viene diseñada, estilo invitación), 3️⃣ tus invitados te dejan mensajes y fotos.\n\nGratis 👉 $b"),
+    );
+    $tx = array(
+        array('xv', "👑 ¿Tus XV años este año? Que cada invitado te deje un recuerdo: con un QR en las mesas te dejan un mensaje con su foto, su voz o un video del vals 💜\n\nGratis 👉 $x"),
+        array('xv', "💜 Mamás de quinceañera: un QR en las mesas para que familia y amigos le dejen a su hija mensajes, fotos y videos de su gran día. Todo guardado en un solo lugar.\n\nGratis 👉 $x"),
+        array('xv', "🎬 El vals, la sorpresa, el brindis… Tus invitados lo graban y te lo dejan en el árbol de tus XV con un mensaje bonito 👑\n\nGratis 👉 $x"),
+    );
+    $out = array(); $ib = 0; $ix = 0;
+    for ($d = 3; $d <= 31; $d++) {
+        $esxv = ($d % 3 === 1);
+        $p = $esxv ? $tx[$ix++ % count($tx)] : $tb[$ib++ % count($tb)];
+        $out[100 + $d] = array('t' => sprintf('2027-01-%02d %s', $d, $d % 2 ? '12:40' : '19:40'), 'media' => $p[0], 'tg' => $p[1]);
+    }
+    return $out;
+}
+function uocamp_plan() { $ok = get_option('uocamp_ok2') === '1'; return array_filter(uocamp_plan0() + uocamp_plan_ene(), function ($p) use ($ok) { return empty($p['ap']) || $ok; }); }
 /* Texto por red: si no hay uno propio, sale del de Telegram (Instagram sin enlace clicable, Threads ≤ 500) */
 function uocamp_texto($p, $red) {
     if (!empty($p[$red])) { return $p[$red]; }
     $t = $p['tg'];
-    if ($red === 'fb') { return $t . "\n#Navidad #AñoNuevo #MiÁrbol"; }
-    if ($red === 'ig') { return str_replace('👉 ' . uocamp_url(), '✍️ Escríbelo en tu navegador: miarbol.ultraofertas.mx', $t) . "\n#Navidad #AñoNuevo #MensajesSecretos"; }
+    $m = isset($p['media']) ? $p['media'] : '';
+    $hf = in_array($m, array('boda', 'bodaa'), true) ? '#boda #bodas2027 #novios #ideasparaboda' : ($m === 'xv' ? '#XVaños #quinceañera #misXV #ideasparaXV' : '#Navidad #AñoNuevo #MiÁrbol');
+    $hi = in_array($m, array('boda', 'bodaa'), true) ? '#boda #bodas2027 #novios #ideasparaboda #bodamexicana #comprometidos' : ($m === 'xv' ? '#XVaños #quinceañera #misXV #ideasparaXV #fiestadeXV' : '#Navidad #AñoNuevo #MensajesSecretos');
+    if ($red === 'fb') { return $t . "\n" . $hf; }
+    if ($red === 'ig') { return preg_replace_callback('~👉 https://(miarbol\.ultraofertas\.mx[^\s]*?)/?(\s|$)~u', function ($mm) { return '✍️ Escríbelo en tu navegador: ' . $mm[1] . $mm[2]; }, str_replace('Gratis 👉', "Gratis 💛\n👉", $t)) . "\n" . $hi; }
     if ($red === 'th') { return mb_substr(preg_replace("~\n+~", ' ', $t), 0, 495); }
     return $t;
 }
@@ -175,13 +203,13 @@ function uocamp_paso($forzar = 0) {
     delete_transient('uocamp_lock');
 }
 add_filter('cron_schedules', function ($s) { $s['uocamp5'] = array('interval' => 300, 'display' => 'Cada 5 min (campaña)'); return $s; });
-add_action('init', function () { if (time() < uocamp_ts('2026-12-31 23:59')) { if (!wp_next_scheduled('uocamp_paso')) { wp_schedule_event(time() + 60, 'uocamp5', 'uocamp_paso'); } } elseif ($n = wp_next_scheduled('uocamp_paso')) { wp_unschedule_event($n, 'uocamp_paso'); } });
+add_action('init', function () { if (time() < uocamp_ts('2027-02-01 23:59')) { if (!wp_next_scheduled('uocamp_paso')) { wp_schedule_event(time() + 60, 'uocamp5', 'uocamp_paso'); } } elseif ($n = wp_next_scheduled('uocamp_paso')) { wp_unschedule_event($n, 'uocamp_paso'); } });
 add_action('uocamp_paso', 'uocamp_paso');
 
 add_action('wp_ajax_uocamp', function () {
     if (!current_user_can('manage_options')) { wp_send_json(array('ok' => false), 403); }
     $op = sanitize_key($_REQUEST['op'] ?? '');
-    if ($op === 'media' && $_SERVER['REQUEST_METHOD'] === 'POST') { $m = array(); foreach (array('reel', 'story', 'post', 'anio') as $k) { $m[$k] = esc_url_raw((string) wp_unslash($_POST[$k] ?? '')); } update_option('uocamp_media', $m, false); }
+    if ($op === 'media' && $_SERVER['REQUEST_METHOD'] === 'POST') { $m = array(); foreach (array('reel', 'story', 'post', 'anio', 'boda', 'bodaa', 'xv') as $k) { $m[$k] = esc_url_raw((string) wp_unslash($_POST[$k] ?? '')); } update_option('uocamp_media', $m, false); }
     if ($op === 'on' && $_SERVER['REQUEST_METHOD'] === 'POST') { update_option('uocamp_on', (int) ($_POST['v'] ?? 0), false); }
     if ($op === 'reintentar' && $_SERVER['REQUEST_METHOD'] === 'POST') { $e = uocamp_est(); $i = (int) ($_POST['id'] ?? 0); $rd = sanitize_key($_POST['red'] ?? ''); if (isset($e[$i][$rd]['err'])) { unset($e[$i][$rd]); update_option('uocamp_est', $e, false); } }
     if ($op === 'ahora' && $_SERVER['REQUEST_METHOD'] === 'POST') { delete_transient('uocamp_lock'); uocamp_paso((int) ($_POST['id'] ?? 0)); }
