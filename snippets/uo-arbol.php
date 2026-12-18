@@ -160,7 +160,15 @@ function uoarbol_instalar() {
 }
 function uoarbol_listo() { if (get_option('uoarbol_db') !== UOARBOL_V) { uoarbol_instalar(); } }
 
-function uoarbol_ip() { $ip = isset($_SERVER['HTTP_CF_CONNECTING_IP']) ? $_SERVER['HTTP_CF_CONNECTING_IP'] : (isset($_SERVER['REMOTE_ADDR']) ? $_SERVER['REMOTE_ADDR'] : ''); return substr(hash('sha256', $ip . wp_salt('nonce')), 0, 16); }
+/* v32: la cabecera CF-Connecting-IP solo vale si quien conecta es Cloudflare; si no, cualquiera la inventa y se salta los topes de intentos */
+function uoarbol_de_cf($ip) {
+    $r = array('173.245.48.0/20', '103.21.244.0/22', '103.22.200.0/22', '103.31.4.0/22', '141.101.64.0/18', '108.162.192.0/18', '190.93.240.0/20', '188.114.96.0/20', '197.234.240.0/22', '198.41.128.0/17', '162.158.0.0/15', '104.16.0.0/13', '104.24.0.0/14', '172.64.0.0/13', '131.0.72.0/22', '2400:cb00::/32', '2606:4700::/32', '2803:f800::/32', '2405:b500::/32', '2405:8100::/32', '2a06:98c0::/29', '2c0f:f248::/32');
+    $b = @inet_pton($ip); if ($b === false) { return false; }
+    foreach ($r as $c) { list($red, $n) = explode('/', $c); $rb = @inet_pton($red); if ($rb === false || strlen($rb) !== strlen($b)) { continue; } $n = (int) $n; $by = intdiv($n, 8); $bi = $n % 8;
+        if (strncmp($b, $rb, $by) !== 0) { continue; } if ($bi === 0) { return true; } $m = chr((0xff << (8 - $bi)) & 0xff); if ((($b[$by] ^ $rb[$by]) & $m) === chr(0)) { return true; } }
+    return false;
+}
+function uoarbol_ip() { $ra = isset($_SERVER['REMOTE_ADDR']) ? $_SERVER['REMOTE_ADDR'] : ''; $ip = (!empty($_SERVER['HTTP_CF_CONNECTING_IP']) && uoarbol_de_cf($ra)) ? $_SERVER['HTTP_CF_CONNECTING_IP'] : $ra; return substr(hash('sha256', $ip . wp_salt('nonce')), 0, 16); }
 /* Tope de peticiones por IP: $n en $seg segundos para la accion $k */
 function uoarbol_freno($k, $n, $seg) {
     $t = 'uoarbol_f_' . $k . '_' . uoarbol_ip();
@@ -551,7 +559,7 @@ function uoarbol_ajax() {
         $tipo = sanitize_key($R('tipo', 'yo')); if (!in_array($tipo, array('yo', 'familia', 'pareja', 'bebe', 'recuerdo'), true)) { $tipo = 'yo'; }
         if ($tipo === 'recuerdo' || $oc === 'memoria') { $tipo = 'recuerdo'; $oc = 'memoria'; if (!in_array($tema, $cat['memoria']['d'], true)) { $tema = $cat['memoria']['d'][0]; } if ($musica !== 'no' && !in_array($musica, $cat['memoria']['m'], true)) { $musica = $cat['memoria']['m'][0]; } $abre = uoarbol_fecha_ocasion('memoria', ''); }
         $priv = $R('privado') === '1' || $tipo === 'bebe'; $pw = trim((string) wp_unslash($R('pw')));
-        if ($priv && (mb_strlen($pw) < 4 || mb_strlen($pw) > 40)) { uoarbol_json(array('ok' => false, 'error' => $tipo === 'bebe' ? 'El árbol de tu bebé es privado: elige una contraseña de 4 a 40 letras o números.' : 'La contraseña debe tener de 4 a 40 letras o números.')); }
+        if ($priv && (mb_strlen($pw) < 6 || mb_strlen($pw) > 40)) { uoarbol_json(array('ok' => false, 'error' => $tipo === 'bebe' ? 'El árbol de tu bebé es privado: elige una contraseña de 6 a 40 letras o números.' : 'La contraseña debe tener de 6 a 40 letras o números.')); }
         $codigo = uoarbol_codigo_nuevo(); if ($codigo === '') { uoarbol_json(array('ok' => false, 'error' => 'Intenta de nuevo.')); }
         $clave = wp_generate_password(20, false, false);
         $es0 = array(); foreach (array('pu' => array('es', 'ro', 'co', 'lu', 'fl', 'cp', 'mo', 'cr'), 'pc' => array('or', 'pl', 'cb', 'ro', 'bl'), 'lu' => array('co', 'ca', 'bl', 'az', 'ro', 'no'), 'bo' => array('cr', 'an', 'ce', 'do', 'pl', 'no')) as $ak => $av) { $vv = sanitize_key($R($ak)); if (in_array($vv, $av, true)) { $es0[$ak] = $vv; } } /* v16 */
@@ -718,7 +726,9 @@ function uoarbol_ajax() {
         if (!$post) { uoarbol_json(array('ok' => false, 'error' => 'metodo'), 405); }
         if (empty($a['privado'])) { uoarbol_json(array('ok' => true, 'acc' => '')); }
         if (!uoarbol_freno('entrar' . $a['id'], 12, HOUR_IN_SECONDS)) { uoarbol_json(array('ok' => false, 'error' => 'Demasiados intentos. Espera un rato y vuelve a intentar.')); }
-        if (!hash_equals($a['pclave'], uoarbol_pw($a['codigo'], wp_unslash((string) $R('pw'))))) { uoarbol_json(array('ok' => false, 'error' => 'Contraseña incorrecta. Pídesela a quien te compartió el árbol.')); }
+        $kf = 'uoarbol_pwfal_' . $a['id']; $fal = (int) get_transient($kf);
+        if ($fal >= 40) { uoarbol_json(array('ok' => false, 'error' => 'Este árbol recibió muchos intentos con contraseña equivocada y quedó protegido un rato. Intenta en una hora.')); } /* v32: tope para todas las IP juntas */
+        if (!hash_equals($a['pclave'], uoarbol_pw($a['codigo'], wp_unslash((string) $R('pw'))))) { set_transient($kf, $fal + 1, HOUR_IN_SECONDS); usleep(400000); uoarbol_json(array('ok' => false, 'error' => 'Contraseña incorrecta. Pídesela a quien te compartió el árbol.')); }
         $wpdb->query($wpdb->prepare('UPDATE ' . uoarbol_t('a') . ' SET pentradas=pentradas+1 WHERE id=%d', $a['id']));
         uoarbol_json(array('ok' => true, 'acc' => uoarbol_acc($a)));
     }
@@ -780,7 +790,7 @@ function uoarbol_ajax() {
     if ($op === 'privado') {
         if (!$dueno || !$post) { uoarbol_json(array('ok' => false), 403); }
         $on = $R('privado') === '1'; $pw = trim((string) wp_unslash($R('pw')));
-        if ($pw !== '' && (mb_strlen($pw) < 4 || mb_strlen($pw) > 40)) { uoarbol_json(array('ok' => false, 'error' => 'La contraseña debe tener de 4 a 40 letras o números.')); }
+        if ($pw !== '' && (mb_strlen($pw) < 6 || mb_strlen($pw) > 40)) { uoarbol_json(array('ok' => false, 'error' => 'La contraseña debe tener de 6 a 40 letras o números.')); }
         if ($on && $pw === '' && empty($a['pclave'])) { uoarbol_json(array('ok' => false, 'error' => 'Elige una contraseña.')); }
         $upd = array('privado' => $on ? 1 : 0); if ($on && $pw !== '') { $upd['pclave'] = uoarbol_pw($a['codigo'], $pw); }
         $wpdb->update(uoarbol_t('a'), $upd, array('id' => $a['id']));
@@ -1045,6 +1055,7 @@ add_action('template_redirect', function () {
     }
     status_header(200);
     header('Content-Type: text/html; charset=utf-8');
+    header('X-Frame-Options: SAMEORIGIN'); header('X-Content-Type-Options: nosniff'); header('Referrer-Policy: strict-origin-when-cross-origin'); header("Content-Security-Policy: frame-ancestors 'self'; object-src 'none'; base-uri 'self'"); header('Permissions-Policy: geolocation=(), camera=(self), microphone=(self)'); /* v32 */
     if ($codigo !== '' || $modo === 'grupo') { header('X-Robots-Tag: noindex, nofollow'); }
     echo uoarbol_pagina($codigo, $titulo, $desc, $modo, $grupo);
     exit;
@@ -1518,6 +1529,7 @@ function api(op,datos,post){if(op==='crear'&&datos&&datos.ocasion==='boda'&&type
   var p=new URLSearchParams();p.set('action','uoarbol');p.set('op',op);
   for(var k in (datos||{})){p.set(k,datos[k])}
   if(C.codigo&&!p.has('acc')){var ta=accDe();if(ta)p.set('acc',ta)}
+  if(p.get('clave')||p.get('pw')||p.get('acc'))post=true; /* v32: llaves y contraseñas nunca en la dirección (quedarían en registros) */
   var o=post?{method:'POST',body:p,headers:{'Content-Type':'application/x-www-form-urlencoded'}}:{};
   var u=C.ajax+(post?'':'?'+p.toString());
   return fetch(u,o).then(function(r){return r.json()}).catch(function(){return {ok:false,error:'Sin conexión. Intenta de nuevo.'}});
@@ -2597,8 +2609,10 @@ function imagenArbol(r,tipo,fondo){
 }
 /* v29: textos para compartir personalizados por tipo y evento; en árboles privados, la contraseña (solo en mensajes privados, nunca en redes públicas) */
 function pwK(){return 'uoarbol_pw_'+C.codigo}
-function pwLee(){try{return localStorage.getItem(pwK())||''}catch(e){return ''}}
-function pwGuarda(p){try{if(p)localStorage.setItem(pwK(),p)}catch(e){}}
+/* v32: la contraseña vive solo en esta pestaña (sessionStorage) y se borra de lo que guardaron versiones anteriores */
+try{Object.keys(localStorage).forEach(function(k){if(/^uoarbol_pw_[a-z0-9]{6}$/.test(k))localStorage.removeItem(k)})}catch(e){}
+function pwLee(){try{return sessionStorage.getItem(pwK())||''}catch(e){return ''}}
+function pwGuarda(p){try{if(p)sessionStorage.setItem(pwK(),p)}catch(e){}}
 function pwIncluye(){try{return localStorage.getItem(pwK()+'_inc')!=='0'}catch(e){return true}}
 function textoBase(r){var n=r.nombre,ab=r.abierto,f=r.abre_txt,cuando=function(pre){return ab?'':(pre||'; lo abro el ')+f},oc=r.ocasion;
   if(r.tipo==='recuerdo')return '🕯️ Hicimos un árbol en memoria de '+n+' para recordarle con todo nuestro cariño. Si quieres, déjale un mensaje, un recuerdo o una foto. Gracias por acompañarnos 🤍';
@@ -2623,7 +2637,7 @@ function panelCompartir(r){
   '<div class="tips"><b>Tips:</b> en historias de Instagram y Facebook pon el <b>sticker de «Enlace»</b> y pega tu link. En WhatsApp, pega el texto con enlace al subir la imagen. En TikTok o publicaciones, pon el link en tu perfil o di tu código: <b>'+esc(String(C.codigo).toUpperCase())+'</b>.</div></div></div></section>';
 }
 function compartirRefresca(){var r=estado;if(!r)return;var p=$('#tx-prev');if(p)p.innerHTML=esc(textoCompartir(r)).replace(/\n/g,'<br>');var w=document.querySelector('.redes .wa');if(w)w.href='https://wa.me/?text='+encodeURIComponent(textoCompartir(r));var tg=document.querySelector('.redes .tg');if(tg)tg.href='https://t.me/share/url?url='+encodeURIComponent(r.url)+'&text='+encodeURIComponent(textoCompartir(r).replace('\n👉 '+r.url,''))}
-document.addEventListener('input',function(e){if(e.target&&e.target.id==='pw-txt'){try{var v=e.target.value.trim();if(v)localStorage.setItem(pwK(),v);else localStorage.removeItem(pwK())}catch(_){}compartirRefresca()}});
+document.addEventListener('input',function(e){if(e.target&&e.target.id==='pw-txt'){try{var v=e.target.value.trim();if(v)sessionStorage.setItem(pwK(),v);else sessionStorage.removeItem(pwK())}catch(_){}compartirRefresca()}});
 document.addEventListener('change',function(e){if(e.target&&e.target.id==='pw-inc'){try{localStorage.setItem(pwK()+'_inc',e.target.checked?'1':'0')}catch(_){}compartirRefresca()}});
 function compartirImagen(tipo,fondo){
   var r=estado;toast('Preparando tu imagen…');
@@ -2803,7 +2817,7 @@ function privHTML(r){var on=!!r.privado,n=r.entradas||0;
   '<div class="fila"><input id="pv-nueva" maxlength="40" autocomplete="off" placeholder="'+(on?'Nueva contraseña':'Elige una contraseña')+'"><button class="btn btn-pino btn-sm" data-priv="1">'+(on?'Cambiar':'🔒 Hacer privado')+'</button></div>'+
   (on?'<p style="margin:10px 0 0;font-size:14px;color:var(--gris)">Si cambias la contraseña, todos tendrán que escribir la nueva. <a href="#" data-priv="0" style="font-weight:800;color:var(--pino)">Hacerlo público</a></p>':'')+'<div class="err" id="pv-err2"></div></div></div></section>'}
 document.addEventListener('click',function(e){var b=e.target.closest('[data-priv]');if(!b||!estado)return;e.preventDefault();var on=b.getAttribute('data-priv'),pw=($('#pv-nueva')||{}).value||'';pw=pw.trim();
-  if(on==='1'&&pw.length<4){$('#pv-err2').textContent='La contraseña debe tener al menos 4 letras o números.';return}
+  if(on==='1'&&pw.length&&pw.length<6){$('#pv-err2').textContent='La contraseña debe tener al menos 6 letras o números.';return}
   b.disabled=true;api('privado',{codigo:C.codigo,clave:clave,privado:on,pw:on==='1'?pw:''},true).then(function(r){b.disabled=false;if(!r.ok){$('#pv-err2').textContent=r.error||'No se pudo guardar.';return}if(on==='1')pwGuarda(pw);cargar()})});
 document.addEventListener('change',function(e){if(e.target&&e.target.id==='c-priv'){var w=$('#c-pw-w');if(w)w.classList.toggle('oculto',!e.target.checked)}});
 /* ---- v11: árbol de recuerdo, premium opcional (PayPal) y libro de recuerdos ---- */
@@ -2989,7 +3003,7 @@ function pantallaCrear(){
   '<div class="ocs ev8 ev9">'+EV_ORDEN.map(function(k,i){var e=EVENTOS[k];return '<input type="radio" name="oc" id="oc-'+k+'" value="'+k+'"'+(i===0?' checked':'')+'><label for="oc-'+k+'">'+e.e+' '+e.n+'<small>'+e.f+'</small></label>'}).join('')+'</div><input type="radio" name="oc" id="oc-memoria" value="memoria" hidden></div>'+
   bodaCamposHTML()+'<label class="campo oculto" id="c-fecha-w" style="margin-top:12px"><span id="c-fecha-l">¿Qué día se abre?</span><input type="date" id="c-fecha"></label>'+
   '<label class="campo oculto" id="c-hora-w"><span>¿A qué hora se abre?</span><input type="time" id="c-hora" value="00:00"></label><a href="#" id="c-otra" style="display:inline-block;margin:10px 0 2px;font-weight:800;font-size:14px;color:var(--pino)">⏰ Elegir otra fecha u hora</a>'+
-  '<label class="c-priv-l"><input type="checkbox" id="c-priv"> <span><b>🔒 Hacerlo privado</b><br><small>Solo entra quien tenga la contraseña que tú elijas. Ideal para tu bebé, tu familia y amigos cercanos.</small></span></label><label class="campo oculto" id="c-pw-w"><span>Contraseña para entrar</span><input id="c-pw" maxlength="40" autocomplete="off" placeholder="Mínimo 4 letras o números"></label>'+
+  '<label class="c-priv-l"><input type="checkbox" id="c-priv"> <span><b>🔒 Hacerlo privado</b><br><small>Solo entra quien tenga la contraseña que tú elijas. Ideal para tu bebé, tu familia y amigos cercanos.</small></span></label><label class="campo oculto" id="c-pw-w"><span>Contraseña para entrar</span><input id="c-pw" maxlength="40" autocomplete="off" placeholder="Mínimo 6 letras o números"></label>'+
   '<span style="font-weight:800;font-size:14.5px;display:block;margin:14px 0 2px">2. Elige el diseño</span><div class="disenos" id="c-dis"></div><div id="c-ac-w"><span style="font-weight:800;font-size:14.5px;display:block;margin:4px 0 6px">🎨 Color del árbol</span><div id="c-ac"></div><div id="c-ad"></div></div>'+
   '<span style="font-weight:800;font-size:14.5px;display:block;margin:4px 0 2px">3. Música de fondo</span><div class="musicas" id="c-mus"></div>'+
   '<label class="campo" style="margin-top:12px"><span>Presupuesto sugerido para regalarte (opcional)</span><select id="c-tope"><option value="0">Sin tope</option><option value="200">Hasta $200</option><option value="300">Hasta $300</option><option value="500">Hasta $500</option><option value="800">Hasta $800</option><option value="1000">Hasta $1,000</option><option value="2000">Hasta $2,000</option></select><small>Sirve para sugerir ideas de regalo con descuento a tus invitados.</small></label>'+
