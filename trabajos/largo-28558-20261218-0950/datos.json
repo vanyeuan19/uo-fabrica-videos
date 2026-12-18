@@ -1,0 +1,114 @@
+{
+    "plantilla": "largo",
+    "id": 28558,
+    "modelo": "Samsung Neo QLED 4K QN90D 65″",
+    "antes": 44499,
+    "precio": 13359,
+    "color": "#FFD400",
+    "tts": "edge",
+    "voz_edge": "es-MX-DaliaNeural",
+    "pie": "#Publicidad · Contiene enlaces de afiliado. Precio publicado el 17 Dic 2026; puede cambiar. · Imágenes: Amazon",
+    "segs": [
+        {
+            "tipo": "gancho",
+            "titulo": "Tu sala, convertida en cine",
+            "voz": "¿Te imaginas ver la final, o tu película favorita, como si estuvieras en el cine, pero en tu sala? Esta es una pantalla Samsung Neo QLED 4K de sesenta y cinco pulgadas, de la serie QN90D. Quédate, porque te digo por qué vale cada peso, y algo de esta tele que casi nadie sabe.",
+            "sub": "¿Ver la final o tu película favorita como en el cine, pero en tu sala? Samsung Neo QLED 4K de 65″, serie QN90D. Quédate: te digo por qué vale cada peso.",
+            "img": "img_0.jpg",
+            "pexels": "34153818 4231454"
+        },
+        {
+            "tipo": "foto",
+            "rotulo": "Samsung Neo QLED 4K",
+            "detalle": "65″ · serie QN90D · Mini LED",
+            "voz": "Por dentro tiene miles de Mini LED, unos focos diminutos que Samsung controla por zonas con su tecnología Quantum Matrix. Así, lo negro se ve más negro y lo brillante brilla de verdad, en la misma escena.",
+            "sub": "Miles de Mini LED controlados por zonas con Quantum Matrix: negros más profundos y brillos reales en la misma escena.",
+            "img": "img_1.jpg"
+        },
+        {
+            "tipo": "numero",
+            "detalle": "en su procesador NQ4 AI Gen2",
+            "kicker": "REDES NEURONALES DE IA",
+            "numero": "20",
+            "voz": "Su cerebro es el procesador NQ4 AI Gen2, con veinte redes neuronales de inteligencia artificial. Toma lo que ves, la tele abierta, una serie o un video, y lo afina para que se acerque a la calidad 4K.",
+            "sub": "Procesador NQ4 AI Gen2 con 20 redes neuronales de IA: afina tus series, la tele abierta y tus videos para acercarlos al 4K.",
+            "img": "img_0.jpg"
+        },
+        {
+            "tipo": "sabias",
+            "numero": "2,030",
+            "dato": "colores Pantone validados en esta pantalla",
+            "voz": "¿Sabías que Pantone, la empresa que pone los colores de referencia del diseño en el mundo, revisó esta pantalla? La validó para mostrar dos mil treinta colores Pantone y ciento diez tonos de piel. O sea: los colores se ven como los pensó quien los creó.",
+            "sub": "¿Sabías que Pantone validó esta pantalla? 2,030 colores Pantone y 110 tonos de piel: los colores se ven como los pensó quien los creó."
+        },
+        {
+            "tipo": "specs",
+            "voz": "Los datos clave. Llega hasta ciento cuarenta y cuatro hercios en juegos de PC, para que todo se mueva suavecito. Tiene Dolby Atmos y sonido 4.2.2 que sigue lo que pasa en pantalla. Y su tecnología antirreflejo te ayuda a ver bien aunque entre luz por la ventana.",
+            "sub": "Hasta 144 Hz en juegos de PC. Dolby Atmos con sonido 4.2.2 que sigue la acción. Antirreflejo para ver bien aunque entre luz.",
+            "specs": [
+                [
+                    "",
+                    "144 Hz",
+                    "movimiento fluido para jugar en PC"
+                ],
+                [
+                    "",
+                    "Dolby Atmos",
+                    "sonido 4.2.2 que sigue la acción"
+                ],
+                [
+                    "",
+                    "Antirreflejo",
+                    "se ve bien aunque entre luz"
+                ]
+            ],
+            "img": "img_2.jpg"
+        },
+        {
+            "tipo": "lista",
+            "kicker": "LO QUE CASI NADIE SABE",
+            "icono": "🤫",
+            "voz": "Ahora, lo que casi nadie sabe. Uno: trae un hub SmartThings integrado, para manejar focos y aparatos compatibles desde la misma tele. Dos: su modo AI Energy ajusta el brillo según la luz del cuarto y te ayuda a ahorrar energía. Y tres: si en casa hay ruido, su amplificador de voz sube los diálogos para que no te pierdas nada.",
+            "sub": "1: hub SmartThings integrado para focos y aparatos compatibles. 2: modo AI Energy ajusta el brillo y ahorra energía. 3: si hay ruido, sube los diálogos.",
+            "items": [
+                "Trae un hub SmartThings para tu casa",
+                "Modo AI Energy que ajusta el brillo",
+                "Sube los diálogos cuando hay ruido"
+            ]
+        },
+        {
+            "tipo": "foto",
+            "rotulo": "Ideal para",
+            "detalle": "Futbol, maratones de series, videojuegos y la familia",
+            "voz": "¿Para quién es ideal? Para quien no se pierde un partido. Para los maratones de series en familia. Para quien juega videojuegos. Y como regalo de Navidad, o para estrenar con el aguinaldo.",
+            "sub": "Para el futbol, los maratones de series en familia, los videojuegos y como regalo de Navidad o para estrenar con el aguinaldo.",
+            "img": "img_0.jpg",
+            "pexels": "2249402 2657257"
+        },
+        {
+            "tipo": "lista",
+            "kicker": "POR QUÉ VALE LA PENA",
+            "icono": "✓",
+            "voz": "¿Por qué vale la pena? Porque RTINGS, uno de los laboratorios de pantallas más serios, califica su brillo como sobresaliente. Porque TechRadar la llamó ideal para ver deportes y una de las mejores teles de su año. Porque sus colores están validados por Pantone. Y porque ya trae Dolby Atmos. Por lo que cuesta hoy, es una gran compra.",
+            "sub": "Brillo sobresaliente según RTINGS, ideal para deportes según TechRadar, colores validados por Pantone y Dolby Atmos. Por lo que cuesta hoy, es una gran compra.",
+            "items": [
+                "Brillo sobresaliente según RTINGS",
+                "Ideal para deportes según TechRadar",
+                "Colores validados por Pantone",
+                "Sonido Dolby Atmos integrado"
+            ]
+        },
+        {
+            "tipo": "precio",
+            "voz": "Normalmente cuesta 44,499 pesos, y hoy lo encontramos en 13,359. Te ahorras 31,140 pesos.",
+            "sub": "Antes $44,499. Hoy $13,359. Te ahorras $31,140."
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Películas o futbol?",
+            "voz": "Que esta temporada tu sala se sienta como el mejor lugar de la casa. El enlace está en ultraofertas punto eme equis. Y cuéntame en los comentarios: ¿qué estrenarías primero en esta pantalla, una película o un partido de futbol?",
+            "sub": "Que tu sala sea el mejor lugar de la casa. Enlace en ultraofertas.mx. ¿Qué estrenarías primero: una película o un partido?",
+            "pexels": "4231453 5366414"
+        }
+    ]
+}
