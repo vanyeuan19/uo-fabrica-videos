@@ -486,7 +486,7 @@ function uoarbol_afiliado($url) {
 function uoarbol_corto($t, $max = 10) {
     $t = trim(preg_replace('~\s+~u', ' ', html_entity_decode(wp_strip_all_tags((string) $t), ENT_QUOTES, 'UTF-8')));
     if ($t === '' || mb_strlen($t) <= 42) { return $t; }
-    $corta = function ($x) { $x = trim((string) $x); $c = function_exists('ru_amazon_shorten_title') ? trim((string) ru_amazon_shorten_title($x)) : ''; if ($c === '') { $c = preg_split('~\s*(?:,|;| - | – | — | \| |\(|\[)\s*~u', $x)[0]; } return trim($c, " ,;-–—|"); };
+    $corta = function ($x) { $x = trim((string) $x); $c = function_exists('ru_amazon_shorten_title') ? trim((string) ru_amazon_shorten_title($x)) : ''; if ($c === '') { $c = $x; } $c = preg_split('~\s*(?:,|;| - | – | — | \| |\(|\[)\s*~u', $c)[0]; return trim($c, " ,;-–—|"); };
     $c = $corta($t);
     if (count(preg_split('~\s+~u', $c)) <= 2 && preg_match('~^[^,]{1,30},\s*(.+)$~u', $t, $m)) { $c2 = $corta($m[1]); if ($c2 !== '') { $c = $c2; } }
     $w = preg_split('~\s+~u', $c);
