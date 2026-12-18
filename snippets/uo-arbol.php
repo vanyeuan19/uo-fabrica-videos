@@ -534,7 +534,7 @@ function uoarbol_buscar($q) {
 /* v38: ideas de regalo según el evento del árbol (bebé, boda, graduación...) */
 function uoarbol_ideas_re($tema) {
     $re = array(
-        'bebe' => 'beb[eé]|pa[ñn]al|toallitas|carriola|cuna|bibe?r[oó]n|mamila|chup[oó]n|portabeb|baby|reci[eé]n nacid|huggies|pampers|kleenbeb|absorsec|monitor de beb|silla (de|para) (auto|coche)|andadera|babero|ba[ñn]era|cambiador|corral|mordedera|sonaja|infantil|ni[ñn]o|ni[ñn]a|fisher|chicco|graco|evenflo',
+        'bebe' => 'beb[eé]|pa[ñn]al|toallitas|carriola|cuna|bibe?r[oó]n|mamila|chup[oó]n|portabeb|baby|reci[eé]n nacid|huggies|pampers|kleenbeb|absorsec|monitor de beb|silla (de|para) (auto|coche)|andadera|babero|ba[ñn]era|cambiador|corral|mordedera|sonaja|gimnasio para beb|meses|lactancia|extractor de leche|chicco|graco|evenflo|fisher[- ]price',
         'boda' => 'vajilla|cubiertos|s[aá]banas|edred[oó]n|cobertor|toallas|almohada|colch[oó]n|olla|sart[eé]n|bater[ií]a de cocina|licuadora|cafetera|freidora|horno|microondas|tostador|batidora|aspiradora|copas|vasos|cuchillos|robot|refrigerador|lavadora|maleta|vino|smart tv|pantalla|cama|recamara|electrodom',
         'grad' => 'laptop|port[aá]til|aud[ií]fonos|mochila|reloj|smartwatch|tablet|ipad|bocina|teclado|mouse|monitor|celular|kindle|perfume|cartera|maleta',
         'mama' => 'perfume|fragancia|bolsa|cartera|reloj|joyer|aretes|collar|crema|maquillaje|secadora|plancha para (el )?cabello|cafetera|freidora|licuadora|pijama|bata|flores',
@@ -546,7 +546,7 @@ function uoarbol_ideas_re($tema) {
 }
 function uoarbol_ideas($tope, $tema = '') {
     $tope = max(0, (int) $tope); $tema = sanitize_key($tema); $rx = uoarbol_ideas_re($tema);
-    $k = 'uoarbol_ideas_' . $tope . '_' . ($rx !== '' ? $tema : 'g');
+    $k = 'uoarbol_ideas_' . $tope . '_' . ($rx !== '' ? $tema . substr(md5($rx), 0, 6) : 'g');
     $c = get_transient($k);
     if (is_array($c)) { return $c; }
     $q = get_posts(array('post_type' => 'post', 'post_status' => 'publish', 'posts_per_page' => $rx !== '' ? 600 : 120, 'no_found_rows' => true,
