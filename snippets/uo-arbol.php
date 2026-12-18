@@ -2239,18 +2239,44 @@ window.addEventListener('resize',function(){ajustaNom()});try{document.fonts.rea
 /* ---- v22: codigo QR para imprimir (bodas, fiestas: los invitados escanean y dejan su mensaje) ---- */
 function qrLib(){if(window.qrcode)return Promise.resolve(window.qrcode);return new Promise(function(ok,mal){var sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js';sc.onload=function(){window.qrcode?ok(window.qrcode):mal()};sc.onerror=mal;document.head.appendChild(sc)})}
 function qrTarjeta(r){return qrLib().then(function(qrcode){
-  var q=qrcode(0,'M');q.addData(r.url);q.make();var n=q.getModuleCount();
-  var W=1080,H=1440,cv=document.createElement('canvas');cv.width=W;cv.height=H;var x=cv.getContext('2d'),d=ESC[r.tema],cols=d&&d.img?d.img:['#0d2a22','#1f5a44'],claro=d&&d.claro;
-  var g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,cols[0]);g.addColorStop(1,cols[1]);x.fillStyle=g;x.fillRect(0,0,W,H);
-  var tx=claro?'#3a2a2a':'#fff',boda=r.ocasion==='boda',nos=boda||r.tipo==='pareja'||r.tipo==='familia';x.textAlign='center';x.fillStyle=tx;
-  x.font='900 64px Fraunces,Georgia,serif';x.fillText(evDe(r).e,W/2,130);
-  x.font='800 46px Nunito,sans-serif';x.fillText(boda?'¡Déjanos un mensaje en nuestra boda!':(nos?'¡Déjanos un mensaje!':'¡Déjame un mensaje!'),W/2,210);
-  var nom=r.nombre,fs=92;x.font='900 '+fs+'px Fraunces,Georgia,serif';while(x.measureText(nom).width>W-120&&fs>40){fs-=4;x.font='900 '+fs+'px Fraunces,Georgia,serif'}x.fillStyle=claro?'#9a5a6a':'#f2c14e';x.fillText(nom,W/2,330);
-  var Q=640,qx=(W-Q)/2,qy=400,pad=44;x.fillStyle='#fff';x.beginPath();if(x.roundRect)x.roundRect(qx-pad,qy-pad,Q+pad*2,Q+pad*2,40);else x.rect(qx-pad,qy-pad,Q+pad*2,Q+pad*2);x.fill();
-  var c=Q/n;x.fillStyle='#111';for(var i=0;i<n;i++)for(var j=0;j<n;j++)if(q.isDark(i,j))x.fillRect(Math.floor(qx+j*c),Math.floor(qy+i*c),Math.ceil(c),Math.ceil(c));
-  x.fillStyle=tx;x.font='800 44px Nunito,sans-serif';x.fillText('📷 Escanea con la cámara de tu celular',W/2,1170);
-  x.font='600 34px Nunito,sans-serif';x.globalAlpha=.85;x.fillText(boda?'Deja tus buenos deseos y tu foto de la fiesta 💌':'Deja tu mensaje secreto 💌',W/2,1230);
-  x.globalAlpha=.75;x.font='700 32px Nunito,sans-serif';x.fillText(String(r.url).replace(/^https?:\/\//,'').replace(/\/$/,''),W/2,1340);x.globalAlpha=1;
+  /* v23: tarjeta tipo invitacion: papel marfil, marco dorado, ramitas y un mensaje que invita a dejar mensaje y foto */
+  var q=qrcode(0,'H');q.addData(r.url);q.make();var n=q.getModuleCount();
+  var W=1200,H=1700,cv=document.createElement('canvas');cv.width=W;cv.height=H;var x=cv.getContext('2d');
+  var boda=r.ocasion==='boda',nos=boda||r.tipo==='pareja'||r.tipo==='familia',d=ESC[r.tema],ORO='#b8893a',ORO2='#d9b36a',TINTA='#3d2f2a',AC=boda?'#c98a9a':((d&&d.img&&d.img[1])||'#c98a9a');
+  function rr(X,Y,w,h,ra){x.beginPath();x.moveTo(X+ra,Y);x.arcTo(X+w,Y,X+w,Y+h,ra);x.arcTo(X+w,Y+h,X,Y+h,ra);x.arcTo(X,Y+h,X,Y,ra);x.arcTo(X,Y,X+w,Y,ra);x.closePath()}
+  function hoja(X,Y,l,a,c){x.save();x.translate(X,Y);x.rotate(a);x.beginPath();x.moveTo(0,0);x.quadraticCurveTo(l*.5,-l*.32,l,0);x.quadraticCurveTo(l*.5,l*.32,0,0);x.fillStyle=c;x.fill();x.restore()}
+  function rosa(X,Y,ra,c){x.save();x.fillStyle=c;x.beginPath();x.arc(X,Y,ra,0,7);x.fill();x.strokeStyle='rgba(255,255,255,.55)';x.lineWidth=ra*.12;for(var k=0;k<3;k++){x.beginPath();x.arc(X,Y,ra*(.75-k*.22),k*1.2,k*1.2+4.2);x.stroke()}x.restore()}
+  function ramita(X,Y,dir,esc){x.save();x.translate(X,Y);x.scale(dir*esc,esc);x.strokeStyle='#8fa585';x.lineWidth=3;x.beginPath();x.moveTo(0,0);x.bezierCurveTo(60,10,120,40,170,95);x.stroke();
+    [[30,6,-.9],[58,12,.5],[84,22,-.7],[108,38,.6],[130,55,-.5],[150,72,.8]].forEach(function(h,k){hoja(h[0],h[1],34-k*2,h[2],k%2?'#9cb898':'#7f9c78')});
+    rosa(12,4,26,AC);rosa(52,-18,18,'#f3d9d3');rosa(-16,30,16,'#f6efe2');x.restore()}
+  /* papel */
+  var g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#fffaf2');g.addColorStop(1,'#f6ebdc');x.fillStyle=g;x.fillRect(0,0,W,H);
+  for(var p=0;p<900;p++){x.fillStyle='rgba(140,110,80,'+(rnd(p+901)*.05).toFixed(3)+')';x.fillRect(rnd(p+902)*W,rnd(p+903)*H,2,2)}
+  /* marco doble dorado */
+  x.strokeStyle=ORO;x.lineWidth=5;rr(44,44,W-88,H-88,28);x.stroke();x.strokeStyle=ORO2;x.lineWidth=2;rr(64,64,W-128,H-128,20);x.stroke();
+  [[64,64],[W-64,64],[64,H-64],[W-64,H-64]].forEach(function(c){x.fillStyle=ORO;x.beginPath();x.arc(c[0],c[1],7,0,7);x.fill()});
+  ramita(78,96,1,1.1);ramita(W-78,96,-1,1.1);ramita(78,H-96,1,-1.1);ramita(W-78,H-96,-1,-1.1);
+  x.textAlign='center';
+  /* encabezado */
+  if(boda){x.save();x.strokeStyle=ORO;x.lineWidth=6;x.beginPath();x.arc(W/2-20,190,30,0,7);x.stroke();x.beginPath();x.arc(W/2+20,190,30,0,7);x.stroke();x.restore()}
+  else{x.font='72px serif';x.fillText(evDe(r).e,W/2,215)}
+  x.fillStyle=ORO;x.font='800 34px Nunito,sans-serif';var et=(boda?'NUESTRA BODA':evDe(r).n.toUpperCase());x.fillText(et.split('').join(String.fromCharCode(8202)),W/2,280);
+  var nom=boda?String(r.nombre).replace(/\s+y\s+/i,' & '):r.nombre,fs=118;x.font='italic 900 '+fs+'px Fraunces,Georgia,serif';while(x.measureText(nom).width>W-260&&fs>50){fs-=4;x.font='italic 900 '+fs+'px Fraunces,Georgia,serif'}
+  x.fillStyle=TINTA;x.fillText(nom,W/2,405);
+  if(r.abre_txt&&boda){x.fillStyle=ORO;x.font='700 34px Nunito,sans-serif';x.fillText('— '+r.abre_txt+' —',W/2,462)}
+  /* mensaje */
+  var msj=boda?['Gracias por acompañarnos en este día tan especial.','Escanea el código y déjanos un mensaje bonito','y una foto de la fiesta. Los leeremos con mucho','cariño cuando termine la celebración. 💛']
+    :(nos?['Escanea el código y déjanos un mensaje bonito.','Si quieres, agrega una foto. 💌']:['Escanea el código y déjame un mensaje secreto.','Si quieres, agrega una foto. 💌']);
+  x.fillStyle=TINTA;x.font='italic 500 38px Fraunces,Georgia,serif';msj.forEach(function(l,k){x.fillText(l,W/2,540+k*52)});
+  /* QR con marco y corazon al centro */
+  var Q=600,qx=(W-Q)/2,qy=540+msj.length*52+40,pad=34;x.save();x.shadowColor='rgba(120,90,50,.18)';x.shadowBlur=30;x.fillStyle='#fff';rr(qx-pad,qy-pad,Q+pad*2,Q+pad*2,34);x.fill();x.restore();
+  x.strokeStyle=ORO2;x.lineWidth=3;rr(qx-pad,qy-pad,Q+pad*2,Q+pad*2,34);x.stroke();
+  var c=Q/n;x.fillStyle=TINTA;for(var i=0;i<n;i++)for(var j=0;j<n;j++)if(q.isDark(i,j))x.fillRect(Math.floor(qx+j*c),Math.floor(qy+i*c),Math.ceil(c),Math.ceil(c));
+  var cx0=W/2,cy0=qy+Q/2;x.fillStyle='#fff';x.beginPath();x.arc(cx0,cy0,62,0,7);x.fill();x.strokeStyle=ORO2;x.lineWidth=3;x.stroke();
+  x.fillStyle=AC;x.beginPath();var hs=30;x.moveTo(cx0,cy0+hs*.9);x.bezierCurveTo(cx0-hs*1.3,cy0+hs*.1,cx0-hs*.9,cy0-hs*.9,cx0,cy0-hs*.35);x.bezierCurveTo(cx0+hs*.9,cy0-hs*.9,cx0+hs*1.3,cy0+hs*.1,cx0,cy0+hs*.9);x.fill();
+  /* pie */
+  var py=qy+Q+pad+80;x.fillStyle=TINTA;x.font='800 38px Nunito,sans-serif';x.fillText('📷 Abre la cámara de tu celular y escanea',W/2,py);
+  x.fillStyle=ORO;x.font='700 30px Nunito,sans-serif';x.fillText(String(r.url).replace(/^https?:\/\//,'').replace(/\/$/,''),W/2,py+52);
   return new Promise(function(ok){cv.toBlob(function(b){ok(b)},'image/png')})})}
 function qrMuestra(r){toast('🔳 Preparando tu código QR…');(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(function(){return qrTarjeta(r)}).then(function(b){var u=URL.createObjectURL(b),lb=$('#alb-lb');
   if(!lb){lb=document.createElement('div');lb.id='alb-lb';lb.className='alb-lb';document.body.appendChild(lb)}
