@@ -1171,7 +1171,7 @@ add_action('template_redirect', function () {
     $host = isset($_SERVER['HTTP_HOST']) ? strtolower((string) $_SERVER['HTTP_HOST']) : '';
     if ($host === uoarbol_sub_host()) {
         if (strpos($path, '/wp-') === 0) { return; }
-        if (!preg_match('~^/(ir/\d+|ir/tarjeta|ir/patro|[a-zA-Z0-9]{6}|intercambio|bodas|xv|i/[a-z0-9]{6})?/?$~', $path)) { wp_redirect('https://' . uoarbol_sub_host() . '/', 302); exit; }
+        if (!preg_match('~^/(ir/\d+|ir/tarjeta|ir/patro|ir/l/[a-z0-9]{6}|[a-zA-Z0-9]{6}|intercambio|bodas|xv|i/[a-z0-9]{6})?/?$~', $path)) { wp_redirect('https://' . uoarbol_sub_host() . '/', 302); exit; }
         $path = '/arbol' . ($path === '/' ? '/' : $path);
     }
     if (!preg_match('~^/arbol(?:/(ir/(\d+)|ir/tarjeta|ir/patro|ir/l/[a-z0-9]{6}|[a-zA-Z0-9]{6}|intercambio|bodas|xv|i/([a-z0-9]{6})))?/?$~', $path, $m)) { return; }
