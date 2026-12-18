@@ -1,0 +1,75 @@
+{
+    "plantilla": "top4",
+    "color": "#ff7a00",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precios y promociones al momento de publicar; pueden cambiar.",
+    "tts": "edge",
+    "voz_edge": "es-MX-DaliaNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "kicker": "NAVIDAD",
+            "titulo": "TU TARJETA",
+            "detalle": "te ahorra todavía más",
+            "voz": "Esta Navidad, tu tarjeta te puede ahorrar todavía más. Mira cuánto te queda cada oferta pagando con el banco correcto.",
+            "sub": "Esta Navidad tu tarjeta te ahorra todavía más. Mira cuánto te queda cada oferta"
+        },
+        {
+            "tipo": "item",
+            "n": 1,
+            "img": "img_0.jpg",
+            "nombre": "Samsung Galaxy S26 Ultra Violeta 512GB",
+            "antes": 21279.44,
+            "precio": 20279.44,
+            "pct": 5,
+            "tienda": "Amazon + Banamex",
+            "codigo": "Bonificación",
+            "voz": "Samsung Galaxy S26 Ultra Violeta 512GB ya está en oferta en 21,279 pesos. Pagando con Banamex te bonifican 1,000 pesos, así que te sale en 20,279.",
+            "sub": "Samsung Galaxy S26 Ultra Violeta 512GB: $21,279 → $20,279 con Banamex"
+        },
+        {
+            "tipo": "item",
+            "n": 2,
+            "img": "img_1.jpg",
+            "nombre": "JBL PartyBox Ultimate",
+            "antes": 19739.06,
+            "precio": 18739.06,
+            "pct": 5,
+            "tienda": "Amazon + Banamex",
+            "codigo": "Bonificación",
+            "voz": "JBL PartyBox Ultimate ya está en oferta en 19,739 pesos. Pagando con Banamex te bonifican 1,000 pesos, así que te sale en 18,739.",
+            "sub": "JBL PartyBox Ultimate: $19,739 → $18,739 con Banamex"
+        },
+        {
+            "tipo": "item",
+            "n": 3,
+            "img": "img_2.jpg",
+            "nombre": "DREAME D20 Ultra",
+            "antes": 9999,
+            "precio": 8999,
+            "pct": 10,
+            "tienda": "Amazon + Banamex",
+            "codigo": "Bonificación",
+            "voz": "DREAME D20 Ultra ya está en oferta en 9,999 pesos. Pagando con Banamex te bonifican 1,000 pesos, así que te sale en 8,999.",
+            "sub": "DREAME D20 Ultra: $9,999 → $8,999 con Banamex"
+        },
+        {
+            "tipo": "item",
+            "n": 4,
+            "img": "img_3.jpg",
+            "nombre": "JBL PartyBox 520 Altavoz Portátil para",
+            "antes": 11135,
+            "precio": 10135,
+            "pct": 9,
+            "tienda": "Amazon + Banamex",
+            "codigo": "Bonificación",
+            "voz": "JBL PartyBox 520 Altavoz Portátil para ya está en oferta en 11,135 pesos. Pagando con Banamex te bonifican 1,000 pesos, así que te sale en 10,135.",
+            "sub": "JBL PartyBox 520 Altavoz Portátil para: $11,135 → $10,135 con Banamex"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Con qué banco pagas?",
+            "voz": "Haz la cuenta con tu tarjeta en la calculadora bancaria de ultraofertas punto eme equis. Abre cualquier oferta y te dice cuánto pagas. ¿Con qué banco pagas? Coméntalo.",
+            "sub": "Calcula con tu tarjeta en ultraofertas.mx. ¿Con qué banco pagas?"
+        }
+    ]
+}
