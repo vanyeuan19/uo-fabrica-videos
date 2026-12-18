@@ -1,0 +1,78 @@
+{
+    "id": 28576,
+    "marca": "JBL",
+    "modelo": "PartyBox Ultimate",
+    "antes": 35999,
+    "precio": 19739.06,
+    "color": "#3fb6ff",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/31CsOl3fD1L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31aJ40GW3yL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31D3S+qTR6L._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas sonido gigante para fiestas?",
+            "voz": "¿Quieres la fiesta más épica con sonido brutal?",
+            "sub": "¿Quieres la fiesta más épica con sonido brutal?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "PartyBox Ultimate",
+            "detalle": "Bocina 1100W LED Bluetooth IPX4",
+            "voz": "Conoce la bocina JBL PartyBox Ultimate, ideal para anfitriones y fiestas en casa o jardín con gran estilo.",
+            "sub": "Conoce la bocina JBL PartyBox Ultimate, ideal para anfitriones y fiestas en casa o jardín con gran estilo."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Potencia de mil cien W",
+                    "Sonido masivo para grandes espacios."
+                ],
+                [
+                    "",
+                    "Luz LED integrada",
+                    "Crea la atmósfera perfecta."
+                ],
+                [
+                    "",
+                    "Conexión Bluetooth",
+                    "Reproduce sin cables fácilmente."
+                ]
+            ],
+            "voz": "Disfruta mil cien watts de potencia para espacios grandes. Cuenta con luces LED y conexión inalámbrica Bluetooth para tu música.",
+            "sub": "Disfruta 1100 W de potencia para espacios grandes. Cuenta con luces LED y conexión inalámbrica Bluetooth para tu música."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Fiestas",
+                "Jardín",
+                "Reuniones"
+            ],
+            "voz": "Cómprala en UltraOfertas punto mx y domina cada reunión con máxima potencia y diversión.",
+            "sub": "Cómprala en UltraOfertas.mx y domina cada reunión con máxima potencia y diversión."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba treinta y cinco mil novecientos noventa y nueve pesos. Hoy está en diecinueve mil setecientos treinta y nueve pesos. Te ahorras dieciséis mil doscientos sesenta.",
+            "sub": "Antes $35,999. Hoy $19,739. Te ahorras $16,260."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
