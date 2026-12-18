@@ -15,7 +15,7 @@
 if (!defined('ABSPATH')) { return; }
 if (!function_exists('uoarbol_tz')) {
 
-define('UOARBOL_V', '13');
+define('UOARBOL_V', '14');
 define('UOARBOL_MAX_DESEOS', 15);
 
 /* Enlaces: con el subdominio activo (opción uoarbol_sub = 1) quedan como miarbol.ultraofertas.mx/<codigo> */
@@ -48,6 +48,7 @@ function uoarbol_instalar() {
  tipo varchar(8) NOT NULL DEFAULT 'yo',
  codue varchar(1500) NOT NULL DEFAULT '',
  premium tinyint(1) NOT NULL DEFAULT 0,
+ nivel tinyint(1) NOT NULL DEFAULT 0,
  pclave char(64) NOT NULL DEFAULT '',
  pentradas int(11) NOT NULL DEFAULT 0,
  visitas int(11) NOT NULL DEFAULT 0,
@@ -109,6 +110,7 @@ function uoarbol_instalar() {
  orden_id varchar(40) NOT NULL,
  arbol_id bigint(20) unsigned NOT NULL,
  monto decimal(8,2) NOT NULL DEFAULT 0,
+ nivel tinyint(1) NOT NULL DEFAULT 0,
  estado varchar(16) NOT NULL DEFAULT 'creada',
  correo varchar(190) NOT NULL DEFAULT '',
  nota varchar(255) NOT NULL DEFAULT '',
@@ -167,6 +169,9 @@ function uoarbol_codigo_nuevo($t = 'a') {
 function uoarbol_pw($codigo, $pw) { return hash('sha256', 'pw|' . $codigo . '|' . mb_strtolower(trim((string) $pw)) . wp_salt('auth')); }
 function uoarbol_acc($a) { return substr(hash_hmac('sha256', 'acc|' . $a['id'] . '|' . $a['pclave'], wp_salt('auth')), 0, 32); }
 /* ---- v11: premium opcional y libro de recuerdos. Cobro con la misma app de PayPal del snippet 415 (uopp_*), en MXN, verificado en el servidor ---- */
+/* v26: paquetes de recuerdo de boda (1 basico, 2 medio, 3 premium); subir de paquete paga la diferencia */
+function uoarbol_boda_precios() { return array(1 => max(1, (int) get_option('uoarbol_boda_p1', 99)), 2 => max(1, (int) get_option('uoarbol_boda_p2', 149)), 3 => max(1, (int) get_option('uoarbol_boda_p3', 199))); }
+function uoarbol_boda_n($n) { $x = array(1 => 'Básico', 2 => 'Medio', 3 => 'Premium'); return isset($x[$n]) ? $x[$n] : ''; }
 function uoarbol_precio() { return max(1, (int) get_option('uoarbol_precio', 49)); }
 function uoarbol_pp_ok() { return function_exists('uopp_listo') && function_exists('uopp_api') && uopp_listo() && !get_option('uoarbol_pp_off'); }
 function uoarbol_pp_cliente() { if (function_exists('uocaja_paypal')) { $x = (string) uocaja_paypal(); if ($x !== '') { return $x; } } return function_exists('uopp_conf') ? (string) uopp_conf()['id'] : ''; }
@@ -198,12 +203,15 @@ function uoarbol_pp_procesa($oid, $orden, $via) {
 No se activó nada. Decide tú.", true); }
         return array('ok' => 0, 'msg' => 'revisar');
     }
-    $wpdb->update(uoarbol_t('a'), array('premium' => 1), array('id' => $fila['arbol_id']));
+    if (!empty($fila['nivel'])) { /* v26: paquete de boda */
+        $nv = max((int) $wpdb->get_var($wpdb->prepare('SELECT nivel FROM ' . uoarbol_t('a') . ' WHERE id=%d', $fila['arbol_id'])), (int) $fila['nivel']);
+        $wpdb->update(uoarbol_t('a'), $nv >= 3 ? array('nivel' => $nv, 'premium' => 1) : array('nivel' => $nv), array('id' => $fila['arbol_id']));
+    } else { $wpdb->update(uoarbol_t('a'), array('premium' => 1), array('id' => $fila['arbol_id'])); }
     $ar = $wpdb->get_row($wpdb->prepare('SELECT * FROM ' . uoarbol_t('a') . ' WHERE id=%d', $fila['arbol_id']), ARRAY_A); if ($ar) { uoarbol_correo_compra($ar, $cor); }
     $upd['estado'] = 'procesada'; $upd['nota'] = 'Captura ' . (isset($cap['id']) ? $cap['id'] : '') . ' via ' . $via;
     $wpdb->update($t, $upd, array('id' => $fila['id'])); delete_transient($lock);
     uoarbol_ev('premium');
-    if (function_exists('uopp_avisa')) { uopp_avisa('Venta: árbol ' . ($fila['tipo'] === 'recuerdo' ? 'libro de recuerdos' : 'premium') . ' por $' . $fila['monto'] . ' MXN', "Árbol: {$fila['nombre']} ({$fila['codigo']}) · tipo {$fila['tipo']}
+    if (function_exists('uopp_avisa')) { uopp_avisa('Venta: árbol ' . (!empty($fila['nivel']) ? 'boda ' . uoarbol_boda_n((int) $fila['nivel']) : ($fila['tipo'] === 'recuerdo' ? 'libro de recuerdos' : 'premium')) . ' por $' . $fila['monto'] . ' MXN', "Árbol: {$fila['nombre']} ({$fila['codigo']}) · tipo {$fila['tipo']}
 Pagó: $cor
 Orden PayPal: $oid
 Ya quedó activado." ); }
@@ -223,7 +231,8 @@ function uoarbol_correo_compra($a, $correo) {
     $rec = isset($a['tipo']) && $a['tipo'] === 'recuerdo'; $lk = uoarbol_url($a['codigo'] . '/') . '#lb=' . uoarbol_lb_tk($a);
     $abre = new DateTime($a['abre'], uoarbol_tz()); $abierto = $abre <= new DateTime('now', uoarbol_tz());
     $asunto = $rec ? '📖 Tu libro de recuerdos de ' . $a['nombre'] . ' está listo' : '⭐ Tu árbol «' . $a['nombre'] . '» ya es Premium';
-    $cuerpo = "Hola:\n\nGracias por tu pago. " . ($rec ? "Tu libro de recuerdos en memoria de {$a['nombre']} ya está listo." : "Tu árbol «{$a['nombre']}» ya es Premium: se guarda para siempre con sus fotos y voces y no muestra publicidad.") . "\n\n"
+    if (!empty($a['nivel'])) { $asunto = '💍 Su paquete ' . uoarbol_boda_n((int) $a['nivel']) . ' de «' . $a['nombre'] . '» está listo'; }
+    $cuerpo = "Hola:\n\nGracias por tu pago. " . (!empty($a['nivel']) ? "Su paquete de recuerdo de boda (" . uoarbol_boda_n((int) $a['nivel']) . ") ya está activo." : '') . ($rec ? "Tu libro de recuerdos en memoria de {$a['nombre']} ya está listo." : "Tu árbol «{$a['nombre']}» ya es Premium: se guarda para siempre con sus fotos y voces y no muestra publicidad.") . "\n\n"
         . ($rec || $abierto ? "Descárgalo aquí (PDF y también la imagen del árbol), las veces que quieras:\n$lk\n\nSi llegan más mensajes, vuelve a entrar al mismo enlace y se descarga actualizado.\n" : "Tu libro de recuerdos se podrá descargar cuando se abra tu árbol, el " . wp_date('j \\d\\e F', $abre->getTimestamp()) . ". Guarda este enlace para descargarlo ese día:\n$lk\n")
         . "\nEste enlace es solo para ti: muestra los mensajes de tu árbol. No lo compartas.\n\nCon cariño,\nUltraOfertas.mx · miarbol.ultraofertas.mx\n";
     wp_mail($correo, $asunto, $cuerpo, array('Reply-To: UltraOfertas <info@ultraofertas.mx>'));
@@ -635,7 +644,7 @@ function uoarbol_ajax() {
     $a = uoarbol_get(sanitize_key($R('codigo')));
     if (!$a) { uoarbol_json(array('ok' => false, 'error' => 'Este árbol no existe.')); }
     $dueno = uoarbol_es_dueno($a, (string) $R('clave'));
-    $lbok = !empty($a['premium']) && (string) $R('lb') !== '' && hash_equals(uoarbol_lb_tk($a), (string) $R('lb')); /* enlace de descarga del correo */
+    $lbok = (!empty($a['premium']) || !empty($a['nivel'])) && (string) $R('lb') !== '' && hash_equals(uoarbol_lb_tk($a), (string) $R('lb')); /* enlace de descarga del correo */
     $abierto = uoarbol_abierto($a);
     if ($op === 'entrar') {
         if (!$post) { uoarbol_json(array('ok' => false, 'error' => 'metodo'), 405); }
@@ -648,14 +657,17 @@ function uoarbol_ajax() {
     if (!empty($a['privado']) && !$dueno && !($lbok && in_array($op, array('libro', 'mediam'), true)) && !hash_equals(uoarbol_acc($a), (string) $R('acc'))) { uoarbol_json(array('ok' => false, 'privado' => true, 'error' => 'Este árbol es privado.')); }
     if ($op === 'pp_orden') {
         if (!$post || !$dueno) { uoarbol_json(array('ok' => false), 403); }
-        if (!empty($a['premium'])) { uoarbol_json(array('ok' => false, 'ya' => true)); }
+        $bn = $a['ocasion'] === 'boda' ? max(0, min(3, (int) $R('nivel'))) : 0; $bya = (int) (isset($a['nivel']) ? $a['nivel'] : 0);
+        if ($bn) { if ($bn <= $bya) { uoarbol_json(array('ok' => false, 'ya' => true)); } }
+        elseif (!empty($a['premium'])) { uoarbol_json(array('ok' => false, 'ya' => true)); }
         if (!uoarbol_pp_ok()) { uoarbol_json(array('ok' => false, 'error' => 'El pago no está disponible en este momento. Intenta más tarde.')); }
         if (!uoarbol_freno('pp' . $a['id'], 12, HOUR_IN_SECONDS)) { uoarbol_json(array('ok' => false, 'error' => 'Demasiados intentos. Espera un rato.')); }
         $monto = number_format(uoarbol_precio(), 2, '.', '');
-        $r = uopp_api('POST', '/v2/checkout/orders', array('intent' => 'CAPTURE', 'purchase_units' => array(array('custom_id' => 'ar|' . $a['codigo'], 'description' => ($a['tipo'] === 'recuerdo' ? 'Libro de recuerdos' : 'Árbol premium') . ' · miarbol ' . $a['codigo'], 'amount' => array('currency_code' => 'MXN', 'value' => $monto))),
+        if ($bn) { $bp = uoarbol_boda_precios(); $monto = number_format($bp[$bn] - ($bya ? $bp[$bya] : 0), 2, '.', ''); } /* v26: solo la diferencia */
+        $r = uopp_api('POST', '/v2/checkout/orders', array('intent' => 'CAPTURE', 'purchase_units' => array(array('custom_id' => 'ar|' . $a['codigo'], 'description' => ($bn ? 'Recuerdo de boda ' . uoarbol_boda_n($bn) : ($a['tipo'] === 'recuerdo' ? 'Libro de recuerdos' : 'Árbol premium')) . ' · miarbol ' . $a['codigo'], 'amount' => array('currency_code' => 'MXN', 'value' => $monto))),
             'application_context' => array('brand_name' => 'UltraOfertas', 'shipping_preference' => 'NO_SHIPPING', 'user_action' => 'PAY_NOW')), 'uoar-c-' . wp_generate_uuid4());
         if (!$r['ok'] || empty($r['json']['id'])) { uoarbol_json(array('ok' => false, 'error' => 'PayPal no respondió. Intenta de nuevo.')); }
-        $wpdb->insert(uoarbol_t('pg'), array('orden_id' => $r['json']['id'], 'arbol_id' => $a['id'], 'monto' => $monto, 'estado' => 'creada', 'creado' => $ahora, 'actualizado' => $ahora));
+        $wpdb->insert(uoarbol_t('pg'), array('orden_id' => $r['json']['id'], 'arbol_id' => $a['id'], 'monto' => $monto, 'nivel' => $bn, 'estado' => 'creada', 'creado' => $ahora, 'actualizado' => $ahora));
         uoarbol_json(array('ok' => true, 'id' => $r['json']['id']));
     }
     if ($op === 'pp_capturar') {
@@ -668,9 +680,9 @@ function uoarbol_ajax() {
     }
     if ($op === 'libro') {
         if (!$post || !($dueno || $lbok)) { uoarbol_json(array('ok' => false, 'error' => 'Este enlace no es válido.')); }
-        if (empty($a['premium'])) { uoarbol_json(array('ok' => false, 'error' => 'El libro de recuerdos es parte del premium.')); }
+        if (empty($a['premium']) && empty($a['nivel'])) { uoarbol_json(array('ok' => false, 'error' => 'El libro de recuerdos es parte del premium.')); }
         $rec = $a['tipo'] === 'recuerdo';
-        $info = array('nombre' => $a['nombre'], 'ocasion' => $a['ocasion'], 'boda' => uoarbol_boda_de($a), 'tema' => $a['tema'] !== '' ? $a['tema'] : 'clasico', 'tipo' => $a['tipo'], 'abre' => (new DateTime($a['abre'], uoarbol_tz()))->format('c'), 'abre_txt' => wp_date('j \d\e F', (new DateTime($a['abre'], uoarbol_tz()))->getTimestamp()));
+        $info = array('nombre' => $a['nombre'], 'ocasion' => $a['ocasion'], 'boda' => uoarbol_boda_de($a), 'nivel' => (int) (isset($a['nivel']) ? $a['nivel'] : 0), 'musica' => isset($a['musica']) ? $a['musica'] : '', 'tema' => $a['tema'] !== '' ? $a['tema'] : 'clasico', 'tipo' => $a['tipo'], 'abre' => (new DateTime($a['abre'], uoarbol_tz()))->format('c'), 'abre_txt' => wp_date('j \d\e F', (new DateTime($a['abre'], uoarbol_tz()))->getTimestamp()));
         if (!$rec && !$abierto) { uoarbol_json(array('ok' => false, 'info' => $info, 'error' => 'Tu libro estará listo cuando se abra el árbol, el ' . $info['abre_txt'] . '. Vuelve a entrar a este enlace ese día.')); }
         $med = array(); foreach ($wpdb->get_results($wpdb->prepare('SELECT id, item_id, uso FROM ' . uoarbol_t('m') . " WHERE arbol_id=%d AND uso IN ('mfoto','mvoz')", $a['id']), ARRAY_A) as $md) { $med[(int) $md['item_id']][$md['uso'] === 'mfoto' ? 'mf' : 'mv'] = (int) $md['id']; }
         $out = array();
@@ -733,13 +745,14 @@ function uoarbol_ajax() {
         }
         $abre = new DateTime($a['abre'], uoarbol_tz());
         uoarbol_json(array('ok' => true, 'nombre' => $a['nombre'], 'ocasion' => $a['ocasion'], 'abre' => $abre->format('c'), 'abre_txt' => wp_date('j \d\e F', $abre->getTimestamp()),
-            'abierto' => $abierto, 'tope' => (int) $a['tope'], 'max' => UOARBOL_MAX_DESEOS, 'dueno' => $dueno, 'tarjeta' => $a['correo'] !== '', 'tema' => $a['tema'] !== '' ? $a['tema'] : 'clasico', 'musica' => isset($a['musica']) && $a['musica'] !== '' ? $a['musica'] : '', 'bienvenida' => (!empty($a['bienvenida']) && ((int) $a['bien_rep'] !== 1 || $dueno)) ? $a['bienvenida'] : '', 'bien_rep' => $dueno ? (int) $a['bien_rep'] : 0, 'estilo' => !empty($a['estilo']) ? (json_decode($a['estilo'], true) ?: new stdClass()) : new stdClass(), 'medios' => $pub, 'boda' => uoarbol_boda_de($a), 'abre_largo' => wp_date('j \\d\\e F \\d\\e Y', (new DateTime($a['abre'], uoarbol_tz()))->getTimestamp()), 'album' => $alb, 'albg' => $dueno ? uoarbol_albg($a) : '', 'correo' => $dueno ? $a['correo'] : '', 'deseos' => $deseos, 'regalos' => $regalos, 'url' => uoarbol_url($a['codigo'] . '/'), 'premium' => (int) $a['premium'], 'precio' => uoarbol_precio(), 'patro' => (empty($a['privado']) && empty($a['premium']) && $a['tipo'] !== 'recuerdo') ? uoarbol_patro_pub($R('pv') === '1' && !$dueno, $R('pp') === '1') : null, 'privado' => (int) $a['privado'], 'tipo' => isset($a['tipo']) && $a['tipo'] !== '' ? $a['tipo'] : 'yo', 'principal' => $dueno && uoarbol_es_principal($a, (string) $R('clave')), 'codue' => ($dueno && uoarbol_es_principal($a, (string) $R('clave'))) ? array_map(function ($c) { return array('id' => (int) $c['id'], 'n' => (string) $c['n'], 'c' => (string) $c['c']); }, uoarbol_codue($a)) : array(), 'entradas' => $dueno ? (int) $a['pentradas'] : 0));
+            'abierto' => $abierto, 'tope' => (int) $a['tope'], 'max' => UOARBOL_MAX_DESEOS, 'dueno' => $dueno, 'tarjeta' => $a['correo'] !== '', 'tema' => $a['tema'] !== '' ? $a['tema'] : 'clasico', 'musica' => isset($a['musica']) && $a['musica'] !== '' ? $a['musica'] : '', 'bienvenida' => (!empty($a['bienvenida']) && ((int) $a['bien_rep'] !== 1 || $dueno)) ? $a['bienvenida'] : '', 'bien_rep' => $dueno ? (int) $a['bien_rep'] : 0, 'estilo' => !empty($a['estilo']) ? (json_decode($a['estilo'], true) ?: new stdClass()) : new stdClass(), 'medios' => $pub, 'boda' => uoarbol_boda_de($a), 'abre_largo' => wp_date('j \\d\\e F \\d\\e Y', (new DateTime($a['abre'], uoarbol_tz()))->getTimestamp()), 'album' => $alb, 'albg' => $dueno ? uoarbol_albg($a) : '', 'correo' => $dueno ? $a['correo'] : '', 'deseos' => $deseos, 'regalos' => $regalos, 'url' => uoarbol_url($a['codigo'] . '/'), 'premium' => (int) $a['premium'], 'nivel' => (int) (isset($a['nivel']) ? $a['nivel'] : 0), 'bprecios' => $a['ocasion'] === 'boda' ? array_values(uoarbol_boda_precios()) : null, 'borra' => wp_date('j \\d\\e F \\d\\e Y', (new DateTime($a['abre'], uoarbol_tz()))->modify('+90 days')->getTimestamp()), 'precio' => uoarbol_precio(), 'patro' => (empty($a['privado']) && empty($a['premium']) && $a['tipo'] !== 'recuerdo') ? uoarbol_patro_pub($R('pv') === '1' && !$dueno, $R('pp') === '1') : null, 'privado' => (int) $a['privado'], 'tipo' => isset($a['tipo']) && $a['tipo'] !== '' ? $a['tipo'] : 'yo', 'principal' => $dueno && uoarbol_es_principal($a, (string) $R('clave')), 'codue' => ($dueno && uoarbol_es_principal($a, (string) $R('clave'))) ? array_map(function ($c) { return array('id' => (int) $c['id'], 'n' => (string) $c['n'], 'c' => (string) $c['c']); }, uoarbol_codue($a)) : array(), 'entradas' => $dueno ? (int) $a['pentradas'] : 0));
     }
 
     if ($op === 'perfil') {
         if (!$post || !$dueno) { uoarbol_json(array('ok' => false, 'error' => 'No permitido.')); }
         $cambio = array(); $err = '';
-        if ($R('b_set')) { $bd = uoarbol_boda_lee($R); if ($bd === false) { uoarbol_json(array('ok' => false, 'error' => 'Los datos de la boda tienen palabras no permitidas.')); } $cambio['boda'] = $bd ? wp_json_encode($bd) : ''; } /* v25 */
+        if ($R('b_mar') !== '' && $R('b_mar') !== null && $a['ocasion'] === 'boda') { $bm = uoarbol_boda_de($a) ?: array(); $bm['mar'] = (string) max(1, min(4, (int) $R('b_mar'))); $cambio['boda'] = wp_json_encode($bm); } /* v26 */
+        if ($R('b_set')) { $bd = uoarbol_boda_lee($R); if ($bd === false) { uoarbol_json(array('ok' => false, 'error' => 'Los datos de la boda tienen palabras no permitidas.')); } $bo = uoarbol_boda_de($a); if ($bo && isset($bo['mar'])) { $bd['mar'] = $bo['mar']; } $cambio['boda'] = $bd ? wp_json_encode($bd) : ''; } /* v25 */
         if (isset($_REQUEST['bienvenida'])) { $b = uoarbol_txt($R('bienvenida'), 200); if ($b !== '' && !uoarbol_limpio($b, true)) { uoarbol_json(array('ok' => false, 'error' => 'Tu bienvenida tiene palabras no permitidas.')); } $cambio['bienvenida'] = $b; $cambio['bien_rep'] = 0; }
         if (isset($_REQUEST['estilo'])) { $es = json_decode(wp_unslash((string) $R('estilo')), true); $ok = array();
             if (is_array($es)) { if (isset($es['f']) && in_array($es['f'], array('', 'noche', 'bosque', 'vino', 'oceano', 'atardecer', 'rosa', 'dorado', 'cielo'), true)) { $ok['f'] = $es['f']; } if (isset($es['p']) && in_array($es['p'], array('', 'nieve', 'chispas', 'confeti', 'corazones', 'petalos', 'estrellas', 'fuegos', 'nada'), true)) { $ok['p'] = $es['p']; } foreach (array('pu' => array('es', 'ro', 'co', 'lu', 'fl', 'cp', 'mo', 'cr'), 'pc' => array('or', 'pl', 'cb', 'ro', 'bl'), 'lu' => array('co', 'ca', 'bl', 'az', 'ro', 'no'), 'bo' => array('cr', 'an', 'ce', 'do', 'pl', 'no')) as $ak => $av) { if (isset($es[$ak]) && in_array($es[$ak], $av, true)) { $ok[$ak] = $es[$ak]; } } if (isset($es['ac']) && in_array($es['ac'], array('pino', 'salvia', 'marino', 'vino', 'lino', 'ciruela', 'rosa', 'petroleo', 'lavanda', 'bosque', 'nieve', 'arena', 'cielo', 'carbon', 'nevado', 'dorado', 'rojo', 'morado', 'azul', 'turquesa', 'plata', 'negro', 'champana'), true)) { $ok['ac'] = $es['ac']; } }
@@ -1140,6 +1153,13 @@ h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.12;margin:0 0 10px}
 .prem{background:#fffaf0;border-color:#f0dfb4}.pp-ov{position:fixed;inset:0;background:rgba(10,20,15,.6);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px}.pp-caja{background:#fff;color:#1d2b24;border-radius:20px;max-width:420px;width:100%;padding:22px 20px 18px;position:relative;max-height:92vh;overflow:auto}.pp-caja h3{margin:0 0 8px;font-family:Fraunces,serif}.pp-caja ul{margin:0 0 10px;padding-left:20px}.pp-precio{font-weight:800;font-size:20px;margin:6px 0 12px}.pp-x{position:absolute;right:10px;top:8px;border:0;background:none;font-size:26px;cursor:pointer;color:#666}
 .lb{font-family:Nunito,sans-serif;color:#2b2620}.lb-pg{width:794px;height:1123px;box-sizing:border-box;position:relative;overflow:hidden}.lb-cov,.lb-fin{color:#fff;text-align:center;padding:70px 60px}.lb-cov .lb-k{letter-spacing:.2em;text-transform:uppercase;font-size:15px;opacity:.85}.lb-cov h1{font-family:Fraunces,serif;font-size:46px;line-height:1.1;margin:14px 0 18px}.lb-cov img{width:560px;border-radius:24px;box-shadow:0 20px 60px rgba(0,0,0,.35)}.lb-sub{font-size:20px;margin:22px 0 0;opacity:.95}.lb-marca{position:absolute;left:0;right:0;bottom:36px;font-size:14px;opacity:.8}
 .lb-int{background:#fbf7ef;padding:60px 64px 70px}.lb-msj{display:flex;gap:16px;background:#fff;border-left:8px solid #c9a46a;border-radius:16px;padding:20px 22px;margin:0 0 22px;box-shadow:0 2px 10px rgba(0,0,0,.06)}.lb-emo{font-size:36px;line-height:1}.lb-tx{flex:1}.lb-tx p{margin:0 0 10px;font-size:19px;line-height:1.5}.lb-tx img{max-width:100%;max-height:300px;border-radius:12px;display:block;margin:6px 0 10px}.lb-de{font-weight:800;color:#6b5a44;font-size:16px}.lb-voz{font-size:14px;color:#8a7a64;margin:0 0 8px}.lb-pie{position:absolute;left:0;right:0;bottom:26px;text-align:center;font-size:13px;color:#9a8c78}
+/* v26: paquetes de boda */
+.bp-g{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.bp-g:has(> :nth-child(2):last-child){grid-template-columns:repeat(2,1fr)}@media (max-width:640px){.bp-g,.bp-g:has(> :nth-child(2):last-child){grid-template-columns:1fr}}
+.bp-t{background:#fff;border:1px solid #ecdcc0;border-radius:16px;padding:14px 14px 12px;display:flex;flex-direction:column}.bp-t.dest{border:2px solid #d9b36a;box-shadow:0 6px 18px rgba(185,140,60,.18)}
+.bp-n{font-weight:900;font-size:17px}.bp-p{font-family:Fraunces,serif;font-weight:900;font-size:28px;margin:4px 0 6px;color:#3d2f2a}.bp-p small{font-family:Nunito,sans-serif;font-size:12px;font-weight:700;color:var(--gris)}
+.bp-t ul{margin:0 0 12px;padding-left:18px;font-size:13.5px;line-height:1.45;flex:1}.bp-t .btn{align-self:flex-start}
+.bm-g{display:flex;gap:10px;flex-wrap:wrap}.bm-b{background:#fff;border:2px solid #ecdcc0;border-radius:12px;padding:6px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;font-weight:800;font-size:12.5px;color:#3d2f2a}.bm-b.activo{border-color:#c9a35a;box-shadow:0 0 0 3px rgba(201,163,90,.25)}.bm-c{width:96px;height:109px}
+.lbb-pol.fr{padding:0;background:none;box-shadow:0 8px 22px rgba(90,60,30,.18);border-radius:2px}.lbb-pol.fr img{height:auto;max-height:310px;object-fit:contain}.lbb-pol.chica.fr img{max-height:250px}
 /* v25: datos de boda */
 .bd-g{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}@media (max-width:520px){.bd-g{grid-template-columns:1fr}}
 .c-boda{background:#fff7f4;border:1px solid #f1d6cf;border-radius:14px;padding:4px 14px 8px;margin-top:10px}
@@ -2595,7 +2615,100 @@ document.addEventListener('change',function(e){if(e.target&&e.target.id==='c-pri
 /* ---- v11: árbol de recuerdo, premium opcional (PayPal) y libro de recuerdos ---- */
 var EMOJIS_MEM=['🕯️','🤍','🌹','🕊️','🙏','⭐','🌼','💐','🌙','🌈','🦋','✨'];
 function secW(x){return '<section class="secc" style="padding-bottom:0"><div class="wrap">'+x+'</div></section>'}
-function premHTML(r){if(!r.dueno)return '';var rec=r.tipo==='recuerdo',hay=r.regalos.length>0,listo=hay&&(r.abierto||rec);
+/* ---- v26: paquetes de recuerdo de boda: Básico (PDF), Medio (+fotos con marco), Premium (+video, voces, para siempre) ---- */
+var BPAQ=[{n:'Básico',e:'📖',it:['Libro de recuerdos en PDF con diseño de boda','Cada mensaje junto a la foto del invitado','Portada con sus nombres, la fecha y el lugar']},
+  {n:'Medio',e:'🖼️',it:['Todo lo del Básico','Todas las fotos de sus invitados y de su álbum para descargar','Cada foto con un marco de boda con sus nombres (4 diseños a elegir)','El libro en PDF también con su marco']},
+  {n:'Premium',e:'🎬',it:['Todo lo del Medio','Video recuerdo con las fotos, los mensajes y música','Las notas de voz de sus invitados para descargar','Su árbol guardado para siempre (no se borra nada)']}];
+var BMAR=['Dorado clásico','Flores','Polaroid','Noche elegante'];
+function bodaSlug(t){return String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||'boda'}
+function bodaPremHTML(r){var P=r.bprecios||[99,149,199],nv=r.nivel||0,listo=r.regalos.length>0&&r.abierto,h='';
+  function tarjeta(k,dif){var p=BPAQ[k-1];return '<div class="bp-t'+(k===2?' dest':'')+'"><div class="bp-n">'+p.e+' '+p.n+'</div><div class="bp-p">$'+dif+' <small>MXN'+(nv?' · solo la diferencia':'')+'</small></div><ul>'+p.it.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>'+(C.pp?'<button class="btn '+(k===2?'btn-oro':'btn-pino')+' btn-sm" data-bpaq="'+k+'">'+(nv?'Subir a '+p.n:'Quiero el '+p.n)+'</button>':'')+'</div>'}
+  if(!nv){h='<h3>💍 Llévense su boda de recuerdo</h3><p style="margin:0 0 12px">Todo lo que ven es gratis. Si quieren, al final se llevan sus recuerdos con un pago único. Y si después quieren más, solo pagan la diferencia.</p><div class="bp-g">'+[1,2,3].map(function(k){return tarjeta(k,P[k-1])}).join('')+'</div>'}
+  else{var p=BPAQ[nv-1];h='<h3>💍 Su paquete: '+p.e+' '+p.n+'</h3>'+(listo?'<div class="acciones" style="justify-content:flex-start;margin:0 0 10px"><button class="btn btn-oro btn-sm" data-libro>📖 Descargar libro (PDF)</button>'+(nv>=2?'<button class="btn btn-oro btn-sm" data-bfotos>🖼️ Descargar fotos con marco</button>':'')+(nv>=3?'<button class="btn btn-oro btn-sm" data-bvideo>🎬 Crear video recuerdo</button><button class="btn btn-claro btn-sm" data-bvoces>🎙️ Descargar notas de voz</button>':'')+'</div>':'<p style="color:var(--gris);font-size:14px;margin:0 0 10px">Sus recuerdos se podrán descargar cuando se abra el árbol, el '+esc(r.abre_txt||'')+'.</p>');
+    if(nv>=2){var mk=+((r.boda||{}).mar||1);h+='<b style="display:block;margin:6px 0 6px">Elijan el marco de sus fotos</b><div class="bm-g">'+BMAR.map(function(n,i){return '<button class="bm-b'+(mk===i+1?' activo':'')+'" data-bmar="'+(i+1)+'"><canvas class="bm-c" data-k="'+(i+1)+'" width="150" height="170"></canvas><span>'+n+'</span></button>'}).join('')+'</div>';setTimeout(bodaMarcosPinta,30)}
+    if(nv<3)h+='<p style="font-size:13.5px;color:var(--gris);margin:12px 0 8px">Las fotos y voces se guardan 90 días después de la boda (hasta el '+esc(r.borra||'')+'). Descárguenlas antes o suban a Premium para guardarlas para siempre.</p><div class="bp-g">'+[2,3].filter(function(k){return k>nv}).map(function(k){return tarjeta(k,P[k-1]-P[nv-1])}).join('')+'</div>'}
+  return secW('<div class="panel prem">'+h+'</div>')}
+function bodaFecha(r,L){return (L&&L.fecha)||(r&&r.abre_largo)||''}
+function bodaMuestra(){var c=document.createElement('canvas');c.width=600;c.height=450;var x=c.getContext('2d'),g=x.createLinearGradient(0,0,0,450);g.addColorStop(0,'#f3c9c0');g.addColorStop(1,'#9c7aa0');x.fillStyle=g;x.fillRect(0,0,600,450);x.fillStyle='#fff3ea';x.beginPath();x.arc(250,170,48,0,7);x.arc(350,160,46,0,7);x.fill();x.fillStyle='#fff';x.fillRect(195,225,110,225);x.fillStyle='#2c2c44';x.fillRect(305,210,100,240);return c}
+function bodaMarcosPinta(){var r=estado;if(!r)return;var mu=bodaMuestra(),nom=bodaNombres(r),fe=bodaFecha(r);[].slice.call(document.querySelectorAll('canvas.bm-c')).forEach(function(cv){var m=marcoFoto(mu,+cv.getAttribute('data-k'),nom,fe),x=cv.getContext('2d'),s=Math.min(cv.width/m.width,cv.height/m.height);x.clearRect(0,0,cv.width,cv.height);x.drawImage(m,(cv.width-m.width*s)/2,(cv.height-m.height*s)/2,m.width*s,m.height*s)})}
+function marcoFoto(img,k,nom,fecha){var w=img.naturalWidth||img.width,h=img.naturalHeight||img.height,u=w/1000,m=Math.round(w*(k===3?.045:.07)),band=Math.round(w*(k===3?.26:.2)),W=w+2*m,H=h+m+band,c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d');x.textAlign='center';
+  function rr(X,Y,ww,hh,ra){x.beginPath();x.moveTo(X+ra,Y);x.arcTo(X+ww,Y,X+ww,Y+hh,ra);x.arcTo(X+ww,Y+hh,X,Y+hh,ra);x.arcTo(X,Y+hh,X,Y,ra);x.arcTo(X,Y,X+ww,Y,ra);x.closePath()}
+  function rosa(X,Y,ra,col){x.fillStyle=col;x.beginPath();x.arc(X,Y,ra,0,7);x.fill();x.strokeStyle='rgba(255,255,255,.55)';x.lineWidth=ra*.12;for(var q=0;q<3;q++){x.beginPath();x.arc(X,Y,ra*(.75-q*.22),q*1.2,q*1.2+4.2);x.stroke()}}
+  function hoja(X,Y,l,a,col){x.save();x.translate(X,Y);x.rotate(a);x.beginPath();x.moveTo(0,0);x.quadraticCurveTo(l*.5,-l*.32,l,0);x.quadraticCurveTo(l*.5,l*.32,0,0);x.fillStyle=col;x.fill();x.restore()}
+  function ramo(X,Y,sx,sy){x.save();x.translate(X,Y);x.scale(sx*u,sy*u);[[40,8,-.5],[70,16,.4],[95,30,-.6],[118,48,.5]].forEach(function(q,i){hoja(q[0],q[1],46-i*4,q[2],i%2?'#9cb898':'#7f9c78')});rosa(20,6,34,'#d79aa6');rosa(64,-22,24,'#f3d9d3');rosa(-18,40,22,'#f6efe2');x.restore()}
+  var cols={1:['#fffaf2','#f3e6d4'],2:['#ffffff','#fdf4f2'],3:['#fffdf8','#f8f3ea'],4:['#232b4a','#151a30']}[k],g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,cols[0]);g.addColorStop(1,cols[1]);x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.drawImage(img,m,m,w,h);
+  if(k===1){x.strokeStyle='#c9a35a';x.lineWidth=Math.max(3,8*u);x.strokeRect(m*.35,m*.35,W-m*.7,H-m*.7);x.lineWidth=Math.max(1,3*u);x.strokeStyle='#e0c48a';x.strokeRect(m*.6,m*.6,W-m*1.2,H-m*1.2);x.strokeStyle='#c9a35a';x.lineWidth=Math.max(1,3*u);x.strokeRect(m-1,m-1,w+2,h+2)}
+  if(k===2){ramo(m*.3,m*.4,1,1);ramo(W-m*.3,H-band*.2,-1,-1)}
+  if(k===4){x.strokeStyle='#d9b36a';x.lineWidth=Math.max(1,3*u);x.strokeRect(m-8*u,m-8*u,w+16*u,h+16*u)}
+  var ty=m+h+band*(k===3?.5:.5),col={1:'#3d2f2a',2:'#b5677a',3:'#3d2f2a',4:'#e9c77a'}[k];
+  if(k===4){x.fillStyle=col;x.font='800 '+Math.round(band*.2)+'px Nunito,sans-serif';var t=String(nom).toUpperCase().split('').join(String.fromCharCode(8202));x.fillText(t,W/2,ty)}
+  else{var fs=Math.round(band*(k===3?.3:.34));x.font='italic 900 '+fs+'px Fraunces,Georgia,serif';while(x.measureText(nom).width>W*.88&&fs>10){fs-=2;x.font='italic 900 '+fs+'px Fraunces,Georgia,serif'}x.fillStyle=col;x.fillText(nom,W/2,ty)}
+  if(fecha){x.fillStyle=k===4?'rgba(255,255,255,.75)':(k===1?'#b8893a':'#8a7560');x.font='700 '+Math.round(band*.15)+'px Nunito,sans-serif';x.fillText(fecha,W/2,ty+band*.27)}
+  if(k===3){x.fillStyle='#d79aa6';x.beginPath();var hx=W-m*1.6,hy=m+h+band*.7,hs=band*.08;x.moveTo(hx,hy+hs*.9);x.bezierCurveTo(hx-hs*1.3,hy+hs*.1,hx-hs*.9,hy-hs*.9,hx,hy-hs*.35);x.bezierCurveTo(hx+hs*.9,hy-hs*.9,hx+hs*1.3,hy+hs*.1,hx,hy+hs*.9);x.fill()}
+  return c}
+function cargaImg(src){return new Promise(function(ok){if(!src){ok(null);return}var i=new Image();i.onload=function(){ok(i)};i.onerror=function(){ok(null)};i.src=src})}
+function bodaFuentes(){try{return Promise.all([document.fonts.load('italic 900 40px Fraunces'),document.fonts.load('800 40px Nunito'),document.fonts.load('italic 500 40px Fraunces')]).catch(function(){})}catch(e){return Promise.resolve()}}
+function bodaDatos(){return api('libro',{codigo:C.codigo,clave:clave,lb:LB},true).then(function(L){if(!L.ok)throw new Error(L.error||'Todavía no disponible');return L})}
+function zipLib(){return window.JSZip?Promise.resolve():cargaJS('https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js')}
+function bodaFotosZip(){var r=estado,nom=bodaNombres(r),k=+((r.boda||{}).mar||1);toast('🖼️ Preparando sus fotos con marco…');
+  return Promise.all([bodaDatos(),zipLib(),bodaFuentes()]).then(function(xx){var L=xx[0],fe=bodaFecha(r,L),zip=new JSZip(),n=0,lista=[];
+    (L.album||[]).forEach(function(q,i){lista.push({f:function(){return albData(q)},nom:'historia-'+(i+1)})});
+    L.regalos.forEach(function(g,i){if(g.mf)lista.push({f:function(){return fotoData(g.mf)},nom:(i+1)+'-'+bodaSlug(g.de)})});
+    if(!lista.length){toast('Todavía no hay fotos');return}
+    var i=0;function sig(){if(i>=lista.length){toast('📦 Empaquetando '+n+' fotos…');return zip.generateAsync({type:'blob'}).then(function(b){baja(URL.createObjectURL(b),'fotos-boda-'+bodaSlug(nom)+'.zip');toast('🖼️ ¡Listo! '+n+' fotos con marco')})}
+      var it=lista[i++];toast('🖼️ Foto '+i+' de '+lista.length+'…');return it.f().then(cargaImg).then(function(im){if(!im)return;var c=marcoFoto(im,k,nom,fe);return new Promise(function(ok){c.toBlob(function(b){if(b){n++;zip.file(String(n).padStart(2,'0')+'-'+it.nom+'.jpg',b)}ok()},'image/jpeg',.92)})}).then(sig)}
+    return sig()}).catch(function(e){toast(e&&e.message?e.message:'No se pudieron preparar las fotos')})}
+function bodaVocesZip(){var r=estado;toast('🎙️ Preparando las notas de voz…');
+  return Promise.all([bodaDatos(),zipLib()]).then(function(xx){var L=xx[0],zip=new JSZip(),n=0,lista=L.regalos.map(function(g,i){return {g:g,i:i}}).filter(function(o){return o.g.mv});
+    if(!lista.length){toast('No hay notas de voz');return}
+    return Promise.all(lista.map(function(o){var f=new URLSearchParams({action:'uoarbol',op:'mediam',codigo:C.codigo,clave:clave,m:o.g.mv,lb:LB});if(accDe())f.set('acc',accDe());
+      return fetch(C.ajax,{method:'POST',body:f}).then(function(x){if(!x.ok)throw 0;return x.blob()}).then(function(b){var ty=b.type||'',ext=/mp4|m4a|aac/.test(ty)?'m4a':/ogg/.test(ty)?'ogg':/mpeg/.test(ty)?'mp3':/wav/.test(ty)?'wav':'webm';n++;zip.file(String(o.i+1).padStart(2,'0')+'-'+bodaSlug(o.g.de)+'.'+ext,b)}).catch(function(){})})).then(function(){return zip.generateAsync({type:'blob'})}).then(function(b){baja(URL.createObjectURL(b),'voces-boda-'+bodaSlug(bodaNombres(r))+'.zip');toast('🎙️ ¡Listo! '+n+' notas de voz')})}).catch(function(e){toast(e&&e.message?e.message:'No se pudieron preparar las voces')})}
+/* video recuerdo: se graba en el navegador con el lienzo y la música del árbol */
+function bodaVideo(){var r=estado,nom=bodaNombres(r),k=+((r.boda||{}).mar||1);
+  if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream){toast('Tu navegador no puede crear el video. Prueba en Chrome o en un iPhone actualizado.');return}
+  var ov=document.createElement('div');ov.className='pp-ov';ov.innerHTML='<div class="pp-caja" style="text-align:center"><h3>🎬 Creando su video recuerdo</h3><canvas id="bv-c" width="360" height="640" style="width:180px;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.25)"></canvas><p id="bv-t" style="margin:10px 0 4px;font-weight:800">Preparando…</p><p style="font-size:13px;color:var(--gris);margin:0">Deja esta pantalla abierta hasta que termine. Se descarga solo.</p><button class="btn btn-claro btn-sm" id="bv-x" style="margin-top:10px">Cancelar</button></div>';document.body.appendChild(ov);
+  var cancel=false;$('#bv-x').onclick=function(){cancel=true;ov.remove()};
+  Promise.all([bodaDatos(),bodaFuentes()]).then(function(xx){var L=xx[0],fe=bodaFecha(r,L);$('#bv-t').textContent='Cargando fotos…';
+    return Promise.all([Promise.all((L.album||[]).map(function(q){return albData(q).then(cargaImg)})),Promise.all(L.regalos.map(function(g){return g.mf?fotoData(g.mf).then(cargaImg):Promise.resolve(null)}))]).then(function(ff){
+      var S=[{t:'por',d:5}];ff[0].forEach(function(im){if(im)S.push({t:'foto',im:im,d:3.5})});L.regalos.forEach(function(g,i){S.push({t:'msj',g:g,im:ff[1][i],d:ff[1][i]?5:4})});S.push({t:'fin',d:5});
+      var tot=S.reduce(function(a,b){return a+b.d},0),esc_=tot>180?Math.max(2.5/4,180/tot):1;S.forEach(function(s){s.d=Math.max(2.5,s.d*esc_)});tot=S.reduce(function(a,b){return a+b.d},0);
+      return grabaVideo(S,tot,nom,fe,L)})}).catch(function(e){if(!cancel){ov.remove();toast(e&&e.message?e.message:'No se pudo crear el video')}});
+  function grabaVideo(S,tot,nom,fe,L){return new Promise(function(fin){var W=720,H=1280,cv=document.createElement('canvas');cv.width=W;cv.height=H;var x=cv.getContext('2d'),pv=$('#bv-c'),px=pv?pv.getContext('2d'):null;
+    var A=window.AudioContext||window.webkitAudioContext,ac=new A(),dst=ac.createMediaStreamDestination(),mel=melodia((CANCIONES[(L.info&&L.info.musica)||r.musica]||CANCIONES.nupcial).m),bt=((CANCIONES[(L.info&&L.info.musica)||r.musica]||CANCIONES.nupcial).b)||.42,t0=ac.currentTime+.3,tt=0;
+    while(tt<tot){mel.forEach(function(n){if(n[0]&&tt<tot){var o=ac.createOscillator(),gg=ac.createGain(),o2=ac.createOscillator(),g2=ac.createGain(),st=t0+tt,du=n[1]*bt*1.6;o.frequency.value=n[0];o2.frequency.value=n[0]*2.01;gg.gain.setValueAtTime(0,st);gg.gain.linearRampToValueAtTime(.16,st+.02);gg.gain.exponentialRampToValueAtTime(.001,st+du);g2.gain.setValueAtTime(0,st);g2.gain.linearRampToValueAtTime(.04,st+.02);g2.gain.exponentialRampToValueAtTime(.001,st+du*.6);o.connect(gg).connect(dst);o2.connect(g2).connect(dst);o.start(st);o2.start(st);o.stop(st+du+.05);o2.stop(st+du+.05)}tt+=n[1]*bt});tt+=1.5}
+    var mt=['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'].filter(function(m){return MediaRecorder.isTypeSupported(m)})[0]||'';
+    var st=new MediaStream(cv.captureStream(30).getVideoTracks().concat(dst.stream.getAudioTracks())),rec=new MediaRecorder(st,mt?{mimeType:mt,videoBitsPerSecond:3500000}:{}),tr=[];rec.ondataavailable=function(e){if(e.data&&e.data.size)tr.push(e.data)};
+    rec.onstop=function(){try{ac.close()}catch(e){}if(cancel){fin();return}var ty=rec.mimeType||mt||'video/webm',b=new Blob(tr,{type:ty});ov.remove();baja(URL.createObjectURL(b),'video-boda-'+bodaSlug(nom)+(/mp4/.test(ty)?'.mp4':'.webm'));toast('🎬 ¡Listo! Su video recuerdo se descargó');fin()};
+    function fondo(){var g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#fffaf2');g.addColorStop(1,'#f3e3d3');x.fillStyle=g;x.fillRect(0,0,W,H);x.strokeStyle='#c9a35a';x.lineWidth=5;x.strokeRect(24,24,W-48,H-48);x.lineWidth=1.5;x.strokeStyle='#e0c48a';x.strokeRect(38,38,W-76,H-76)}
+    function anillos(cx,cy,ra){x.strokeStyle='#c9a35a';x.lineWidth=5;x.beginPath();x.arc(cx-ra*.55,cy,ra,0,7);x.stroke();x.beginPath();x.arc(cx+ra*.55,cy,ra,0,7);x.stroke()}
+    function lineas(txt,maxw,font){x.font=font;var ps=String(txt).split(/\s+/),l=[],a='';ps.forEach(function(p){var t=a?a+' '+p:p;if(x.measureText(t).width>maxw&&a){l.push(a);a=p}else a=t});if(a)l.push(a);return l}
+    function cubre(im,X,Y,ww,hh,z){var s=Math.max(ww/im.width,hh/im.height)*z,iw=im.width*s,ih=im.height*s;x.save();x.beginPath();x.rect(X,Y,ww,hh);x.clip();x.drawImage(im,X+(ww-iw)/2,Y+(hh-ih)/2,iw,ih);x.restore()}
+    function cabe(im,X,Y,ww,hh,z){var s=Math.min(ww/im.width,hh/im.height)*z,iw=im.width*s,ih=im.height*s;x.drawImage(im,X+(ww-iw)/2,Y+(hh-ih)/2,iw,ih)}
+    var marcadas=new Map();function enm(im){if(!marcadas.has(im))marcadas.set(im,marcoFoto(im,k,nom,fe));return marcadas.get(im)}
+    function dibuja(s,p){fondo();x.textAlign='center';var al=Math.min(1,p*4,(1-p)*4);x.globalAlpha=Math.max(0,al);
+      if(s.t==='por'){anillos(W/2,360,46);x.fillStyle='#b8893a';x.font='800 30px Nunito,sans-serif';x.fillText('NUESTRA BODA',W/2,470);var fs=84;x.font='italic 900 '+fs+'px Fraunces,Georgia,serif';while(x.measureText(nom).width>W-120&&fs>40){fs-=4;x.font='italic 900 '+fs+'px Fraunces,Georgia,serif'}x.fillStyle='#3d2f2a';x.fillText(nom,W/2,590);if(fe){x.fillStyle='#b8893a';x.font='700 32px Nunito,sans-serif';x.fillText(fe,W/2,660)}var bd=r.boda||{};if(bd.cer||bd.ciu){x.fillStyle='#8a7560';x.font='600 26px Nunito,sans-serif';var lt=[bd.cer,bd.ciu].filter(Boolean).join(' · '),lf=26;while(x.measureText(lt).width>W-110&&lf>15){lf--;x.font='600 '+lf+'px Nunito,sans-serif'}x.fillText(lt,W/2,710)}x.font='italic 500 34px Fraunces,Georgia,serif';x.fillStyle='#3d2f2a';x.fillText('Nuestro libro de recuerdos',W/2,860)}
+      else if(s.t==='foto'){x.fillStyle='#b8893a';x.font='800 26px Nunito,sans-serif';x.fillText('NUESTRA HISTORIA',W/2,120);cabe(enm(s.im),70,170,W-140,H-300,1+p*.04)}
+      else if(s.t==='msj'){var y=150;if(s.im){cabe(enm(s.im),80,110,W-160,620,1+p*.03);y=790}else{y=500;x.fillStyle='#d9b36a';x.font='900 120px Fraunces,Georgia,serif';x.fillText('“',W/2,y);y+=40}
+        var ls=lineas(s.g.mensaje,W-160,'italic 500 '+(s.im?34:40)+'px Fraunces,Georgia,serif');ls=ls.slice(0,s.im?6:10);x.fillStyle='#3d2f2a';ls.forEach(function(l,i){x.fillText(l,W/2,y+i*(s.im?46:54))});y+=ls.length*(s.im?46:54)+30;x.fillStyle='#a0705a';x.font='800 30px Nunito,sans-serif';x.fillText('— '+(s.g.de||'Alguien que los quiere')+' '+(s.g.emoji||''),W/2,y)}
+      else{anillos(W/2,380,40);x.fillStyle='#3d2f2a';x.font='italic 900 54px Fraunces,Georgia,serif';x.fillText('Gracias por ser parte',W/2,520);x.fillText('de nuestro día',W/2,590);x.font='italic 500 34px Fraunces,Georgia,serif';x.fillText('Con amor,',W/2,720);x.font='italic 900 58px Fraunces,Georgia,serif';x.fillText(nom,W/2,800);x.fillStyle='#a8977f';x.font='600 22px Nunito,sans-serif';x.fillText('miarbol.ultraofertas.mx',W/2,H-80)}
+      x.globalAlpha=1}
+    var ini=0;rec.start(1000);var t00=performance.now();ac.resume();
+    (function cuadro(){if(cancel){try{rec.stop()}catch(e){}return}var t=(performance.now()-t00)/1000;if(t>=tot){rec.stop();return}var a=0,i=0;while(i<S.length&&a+S[i].d<=t){a+=S[i].d;i++}var s=S[Math.min(i,S.length-1)];dibuja(s,(t-a)/s.d);if(px)px.drawImage(cv,0,0,360,640);var et=$('#bv-t');if(et)et.textContent='Grabando… '+Math.round(t*100/tot)+'%';requestAnimationFrame(cuadro)})()})}}
+document.addEventListener('click',function(e){var t=e.target;if(!estado)return;
+  var b=t.closest('[data-bpaq]');if(b){e.preventDefault();modalBoda(+b.getAttribute('data-bpaq'));return}
+  var m=t.closest('[data-bmar]');if(m){e.preventDefault();api('perfil',{codigo:C.codigo,clave:clave,b_mar:m.getAttribute('data-bmar')},true).then(function(x){toast(x.ok?'🖼️ Marco guardado: '+BMAR[+m.getAttribute('data-bmar')-1]:(x.error||'No se pudo'));cargar()});return}
+  if(t.closest('[data-bfotos]')){e.preventDefault();bodaFotosZip();return}
+  if(t.closest('[data-bvideo]')){e.preventDefault();bodaVideo();return}
+  if(t.closest('[data-bvoces]')){e.preventDefault();bodaVocesZip();return}});
+function modalBoda(nv){var r=estado,P=r.bprecios||[99,149,199],ya=r.nivel||0,p=BPAQ[nv-1],monto=P[nv-1]-(ya?P[ya-1]:0),o=document.createElement('div');o.className='pp-ov';
+  o.innerHTML='<div class="pp-caja" role="dialog" aria-modal="true"><button class="pp-x" aria-label="Cerrar">×</button><h3>'+p.e+' Recuerdo de boda · '+p.n+'</h3><ul>'+p.it.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul><p class="pp-precio">$'+monto+' MXN · pago único'+(ya?' (la diferencia)':'')+'</p><div id="pp-btns"><p style="color:var(--gris)">Cargando PayPal…</p></div><div class="err" id="pp-err"></div><p style="font-size:12.5px;color:var(--gris);margin:10px 0 0">Pago seguro con PayPal (cuenta o tarjeta). Lo cobra UltraOfertas.mx.</p></div>';
+  document.body.appendChild(o);o.addEventListener('click',function(e){if(e.target===o||e.target.closest('.pp-x'))o.remove()});
+  cargaSDK().then(function(){var b=$('#pp-btns');b.innerHTML='';return paypal.Buttons({style:{layout:'vertical',shape:'pill',label:'pay'},
+    createOrder:function(){return api('pp_orden',{codigo:C.codigo,clave:clave,nivel:nv},true).then(function(x){if(x.ya){o.remove();cargar();throw new Error('ya')}if(!x.ok){$('#pp-err').textContent=x.error||'No se pudo iniciar el pago.';throw new Error('orden')}return x.id})},
+    onApprove:function(d){b.innerHTML='<p>Confirmando su pago…</p>';return api('pp_capturar',{codigo:C.codigo,clave:clave,orden:d.orderID},true).then(function(x){if(x.ok){o.remove();toast('💍 ¡Listo! Ya tienen el paquete '+p.n+'. También les mandamos un correo con su enlace.');cargar()}else{$('#pp-err').textContent=x.error||'No pudimos confirmar el pago. Si se cobró, escríbenos a info@ultraofertas.mx y lo activamos.'}})},
+    onError:function(){if(!$('#pp-err').textContent)$('#pp-err').textContent='PayPal no pudo completar el pago. Intenta de nuevo.'}}).render('#pp-btns')}).catch(function(e){if(e&&e.message==='ya')return;$('#pp-btns').innerHTML='';if(!$('#pp-err').textContent)$('#pp-err').textContent='No se pudo cargar PayPal. Revisa tu conexión e intenta de nuevo.'})}
+function premHTML(r){if(!r.dueno)return '';if(r.ocasion==='boda'&&r.bprecios)return bodaPremHTML(r);var rec=r.tipo==='recuerdo',hay=r.regalos.length>0,listo=hay&&(r.abierto||rec);
   if(r.premium)return secW('<div class="panel prem"><h3>'+(rec?'📖 Tu libro de recuerdos':'⭐ Tu árbol es Premium')+'</h3><p style="margin:0 0 10px">'+(rec?'Gracias. El árbol sigue abierto para siempre y puedes descargar el libro cuando quieras, también cuando lleguen más mensajes.':'Se guarda para siempre con sus fotos y voces, sin publicidad.')+'</p>'+
     (listo?'<div class="acciones" style="justify-content:flex-start;margin:0"><button class="btn btn-oro btn-sm" data-libro>📖 Descargar libro (PDF)</button><button class="btn btn-claro btn-sm" data-libro-img>🖼️ Imagen del árbol</button></div>':'<p style="color:var(--gris);font-size:14px;margin:0">'+(rec?'Cuando haya mensajes podrás descargar tu libro.':'Tu libro de recuerdos se podrá descargar cuando se abra el árbol.')+'</p>')+'</div>');
   if(!C.pp)return '';
@@ -2630,10 +2743,10 @@ function libroBodaHTML(r,L,png,fotos){var BD=(L.info&&L.info.boda)||r.boda||{},n
   var marco='<div class="lbb-m1"></div><div class="lbb-m2"></div>',anillos='<svg width="86" height="52" viewBox="0 0 86 52"><circle cx="30" cy="26" r="20" fill="none" stroke="#c9a35a" stroke-width="4"/><circle cx="56" cy="26" r="20" fill="none" stroke="#c9a35a" stroke-width="4"/></svg>';
   var pie=function(){pg++;return '<div class="lbb-pie">'+esc(nom)+' · '+pg+'</div>'};
   var h='<div class="lb-pg lbb-pg lbb-cov">'+marco+'<div class="lbb-k">Nuestra boda</div>'+anillos+'<h1>'+esc(nom)+'</h1>'+(fecha?'<div class="lbb-f">Unieron sus vidas el '+esc(fecha)+'</div>':'')+((BD.cer||BD.rec||BD.ciu)?'<div class="lbb-lug">'+(BD.cer?'⛪ '+esc(BD.cer):'')+(BD.cer&&(BD.rec||BD.ciu)?'<br>':'')+(BD.rec?'🥂 '+esc(BD.rec):'')+(BD.rec&&BD.ciu?' · ':'')+(BD.ciu?esc(BD.ciu):'')+'</div>':'')+(BD.pad?'<div class="lbb-pad">Padrinos: '+esc(BD.pad)+'</div>':'')+(png?'<img class="lbb-esc" src="'+png+'" alt="">':'')+'<p class="lbb-sub">Libro de recuerdos<br><span>'+L.regalos.length+' '+(L.regalos.length===1?'mensaje':'mensajes')+' de quienes nos acompañaron</span></p></div>';
-  for(var k=0;k<A.length;k+=6){var tr=A.slice(k,k+6);h+='<div class="lb-pg lbb-pg lbb-int">'+marco+(k?'':'<h2>Nuestra historia</h2><p class="lbb-in">Antes del «sí, acepto»</p>')+'<div class="lbb-alb'+(k?' sin':'')+'">'+tr.map(function(u,i){return '<div class="lbb-pol" style="transform:rotate('+((i%2?1:-1)*(1.2+((k+i)%3)*.6)).toFixed(1)+'deg)"><img src="'+u+'" alt=""></div>'}).join('')+'</div>'+pie()+'</div>'}
+  for(var k=0;k<A.length;k+=6){var tr=A.slice(k,k+6);h+='<div class="lb-pg lbb-pg lbb-int">'+marco+(k?'':'<h2>Nuestra historia</h2><p class="lbb-in">Antes del «sí, acepto»</p>')+'<div class="lbb-alb'+(k?' sin':'')+'">'+tr.map(function(u,i){return '<div class="lbb-pol'+(L.marco?' fr':'')+'" style="transform:rotate('+((i%2?1:-1)*(1.2+((k+i)%3)*.6)).toFixed(1)+'deg)"><img src="'+u+'" alt=""></div>'}).join('')+'</div>'+pie()+'</div>'}
   var pag=[],act=[],peso=0;L.regalos.forEach(function(g,i){var w=fotos[i]?2:1+(g.mensaje.length>300?1:0);if(peso+w>(pag.length?6:5)&&act.length){pag.push(act);act=[];peso=0}act.push(i);peso+=w});if(act.length)pag.push(act);
   pag.forEach(function(ids,pi){h+='<div class="lb-pg lbb-pg lbb-int">'+marco+(pi?'':'<h2>Lo que nos dejaron</h2><p class="lbb-in">Mensajes y fotos de nuestros invitados</p>');
-    ids.forEach(function(i){var g=L.regalos[i],f=fotos[i];h+='<div class="lbb-msj'+(f?' con':'')+'">'+(f?'<div class="lbb-pol chica"><img src="'+f+'" alt=""></div>':'')+'<div class="lbb-tx"><div class="lbb-q">“</div><p>'+esc(g.mensaje).replace(/\n/g,'<br>')+'</p><div class="lbb-de">— '+esc(g.de||'Alguien que los quiere')+' '+esc(g.emoji||'')+'</div></div></div>'});h+=pie()+'</div>'});
+    ids.forEach(function(i){var g=L.regalos[i],f=fotos[i];h+='<div class="lbb-msj'+(f?' con':'')+'">'+(f?'<div class="lbb-pol chica'+(L.marco?' fr':'')+'"><img src="'+f+'" alt=""></div>':'')+'<div class="lbb-tx"><div class="lbb-q">“</div><p>'+esc(g.mensaje).replace(/\n/g,'<br>')+'</p><div class="lbb-de">— '+esc(g.de||'Alguien que los quiere')+' '+esc(g.emoji||'')+'</div></div></div>'});h+=pie()+'</div>'});
   var nombres=[];L.regalos.forEach(function(g){var n=(g.de||'').trim();if(n&&nombres.indexOf(n)<0)nombres.push(n)});
   h+='<div class="lb-pg lbb-pg lbb-fin">'+marco+anillos+'<h2>Gracias por ser parte<br>de nuestro día</h2><p class="lbb-nom">'+nombres.map(esc).join(' · ')+'</p><div class="lbb-firma">Con amor,<br><b>'+esc(nom)+'</b></div><div class="lbb-marca">Hecho con cariño en miarbol.ultraofertas.mx</div></div>';
   return '<div class="lb lbb">'+h+'</div>'}
@@ -2642,7 +2755,8 @@ function libro(soloImg){var r=estado;toast(soloImg?'Preparando la imagen…':'Pr
     var d=ESC[r.tema]||{},cols=d.img||['#173d2f','#0b2219'];
     return portadaPNG(escenaSVG(L.regalos,{tema:r.tema,abre:r.abre}),cols).then(function(png){
       if(soloImg){if(png)baja(png,'arbol-'+C.codigo+'.png');else toast('No se pudo crear la imagen');return}
-      return Promise.all([Promise.all(L.regalos.map(function(g){return g.mf?fotoData(g.mf):Promise.resolve('')})),Promise.all((L.album||[]).map(albData))]).then(function(xx){var fotos=xx[0];L.albumImg=xx[1].filter(Boolean);
+      return Promise.all([Promise.all(L.regalos.map(function(g){return g.mf?fotoData(g.mf):Promise.resolve('')})),Promise.all((L.album||[]).map(albData)),bodaFuentes()]).then(function(xx){var fotos=xx[0];L.albumImg=xx[1].filter(Boolean);var LI=L.info||{},bnv=LI.nivel||r.nivel||0,bmk=+(((LI.boda||r.boda||{}).mar)||1);
+        if((LI.ocasion||r.ocasion)==='boda'&&bnv>=2){L.marco=1;var bn=(LI.boda&&LI.boda.n1&&LI.boda.n2)?LI.boda.n1+' & '+LI.boda.n2:bodaNombres(r),bf=L.fecha||'';var enm=function(u){return cargaImg(u).then(function(im){return im?marcoFoto(im,bmk,bn,bf).toDataURL('image/jpeg',.88):''})};return Promise.all([Promise.all(fotos.map(enm)),Promise.all(L.albumImg.map(enm))]).then(function(yy){L.albumImg=yy[1].filter(Boolean);return yy[0]})}return fotos}).then(function(fotos){
         return cargaJS('https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js').then(function(){return cargaJS('https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js')}).then(function(){
           var box=document.createElement('div');box.style.cssText='position:fixed;left:-12000px;top:0;width:794px';box.innerHTML=libroHTML(r,L,png,fotos);document.body.appendChild(box);
           var pdf=new window.jspdf.jsPDF({unit:'px',format:[794,1123],hotfixes:['px_scaling']}),pags=[].slice.call(box.querySelectorAll('.lb-pg')),i=0;
@@ -2717,10 +2831,10 @@ function pantallaCrear(){
 /* ---------- Árbol ---------- */
 var LB=(location.hash.match(/lb=([a-f0-9]{24})/)||[])[1]||'';
 function libroPagina(){app.innerHTML='<section class="hero"><div class="wrap centro" style="padding:40px 0"><p class="lead">Cargando tu libro…</p></div></section>';
-  return api('libro',{codigo:C.codigo,lb:LB},true).then(function(L){var i=L.info||{};if(i.nombre){estado={nombre:i.nombre,ocasion:i.ocasion,tema:i.tema,tipo:i.tipo,abre:i.abre,abre_txt:i.abre_txt,regalos:L.regalos||[],premium:1}}
+  return api('libro',{codigo:C.codigo,lb:LB},true).then(function(L){var i=L.info||{};if(i.nombre){estado={nombre:i.nombre,ocasion:i.ocasion,boda:i.boda,nivel:i.nivel,musica:i.musica,abre_largo:L.fecha,tema:i.tema,tipo:i.tipo,abre:i.abre,abre_txt:i.abre_txt,regalos:L.regalos||[],premium:1}}
     var r=estado||{tema:'clasico',nombre:'',regalos:[]},esc_=ESC[r.tema],t=r.nombre?(tituloDe(r)+' '+r.nombre):'Libro de recuerdos';
     app.innerHTML='<section class="hero'+(esc_&&esc_.claro?' claro':'')+'"'+(esc_?' style="background:'+esc_.bg+'"':'')+'><div class="nieve" id="nv"></div><div class="wrap centro"><p style="margin:0 0 6px;font-weight:800;letter-spacing:.05em;opacity:.85">📖 '+(r.tipo==='recuerdo'?'LIBRO DE RECUERDOS':'TU LIBRO DE MENSAJES')+'</p><h1>'+esc(t)+'</h1>'+(r.nombre?'<div class="escena abierto" id="esc">'+escenaSVG(r.regalos,{tema:r.tema,abre:r.abre})+'</div>':'')+
-      (L.ok?'<p style="margin:12px 0 0;font-size:17px"><b>'+L.regalos.length+'</b> '+(L.regalos.length===1?'mensaje':'mensajes')+'</p><div class="acciones"><button class="btn btn-oro" data-libro>📖 Descargar libro (PDF)</button><button class="btn btn-claro" data-libro-img style="background:transparent;color:inherit;border-color:rgba(255,255,255,.45)">🖼️ Imagen del árbol</button></div><p style="font-size:13.5px;opacity:.8;margin:14px 0 0">Este enlace es solo para ti. Si llegan más mensajes, vuelve a entrar y se descarga actualizado.</p>':'<p class="lead" style="margin:16px auto 0">'+esc(L.error||'Este enlace no es válido.')+'</p>')+
+      (L.ok?'<p style="margin:12px 0 0;font-size:17px"><b>'+L.regalos.length+'</b> '+(L.regalos.length===1?'mensaje':'mensajes')+'</p><div class="acciones"><button class="btn btn-oro" data-libro>📖 Descargar libro (PDF)</button><button class="btn btn-claro" data-libro-img style="background:transparent;color:inherit;border-color:rgba(255,255,255,.45)">🖼️ Imagen del árbol</button>'+((i.nivel||0)>=2?'<button class="btn btn-oro" data-bfotos>🖼️ Fotos con marco</button>':'')+((i.nivel||0)>=3?'<button class="btn btn-oro" data-bvideo>🎬 Video recuerdo</button><button class="btn btn-claro" data-bvoces style="background:transparent;color:inherit;border-color:rgba(255,255,255,.45)">🎙️ Notas de voz</button>':'')+'</div><p style="font-size:13.5px;opacity:.8;margin:14px 0 0">Este enlace es solo para ti. Si llegan más mensajes, vuelve a entrar y se descarga actualizado.</p>':'<p class="lead" style="margin:16px auto 0">'+esc(L.error||'Este enlace no es válido.')+'</p>')+
       '<p style="margin:22px 0 0;font-size:14px"><a href="'+C.base+(r.nombre?C.codigo+'/':'')+'" style="color:inherit">Ver el árbol</a></p></div></section>';
     try{nieveCanvas($('#nv'),'estrellas')}catch(e){}})}
 function cargar(){if(LB&&!clave&&!estado)return libroPagina();var pv=window.UOPV?0:1;window.UOPV=1;return api('ver',{codigo:C.codigo,clave:clave,pv:pv,pp:/[?&]patro_prev=1/.test(location.search)?1:0}).then(function(r){if(!r.ok&&r.privado){candado();return}if(!r.ok){app.innerHTML='<section class="secc"><div class="wrap centro"><h2>Este árbol no existe</h2><p class="intro">Revisa el enlace o crea el tuyo.</p><a class="btn btn-oro" href="'+C.base+'">Crear mi árbol</a></div></section>';return}estado=r;pinta()})}
