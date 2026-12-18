@@ -1,0 +1,56 @@
+{
+    "plantilla": "duelo",
+    "color": "#3fb6ff",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precios al momento de publicar; pueden cambiar.",
+    "tts": "gemini",
+    "voz_edge": "es-MX-DaliaNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "titulo": "DUELO",
+            "detalle": "¿Cuál es mejor oferta?",
+            "voz": "Duelo de ofertas. ¿Cuál te llevas?",
+            "sub": "Duelo de ofertas. ¿Cuál te llevas?"
+        },
+        {
+            "tipo": "item",
+            "lado": 1,
+            "img": "img_0.jpg",
+            "nombre": "Samsung Smart TV AI 65\" Neo",
+            "antes": 44499,
+            "precio": 13359,
+            "pct": 70,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-VWEF",
+            "voz": "Opción 1: Samsung Smart TV AI 65\" Neo, a 13,359 pesos, con 70 por ciento de descuento.",
+            "sub": "Opción 1: Samsung Smart TV AI 65\" Neo, a $13,359 (-70%)"
+        },
+        {
+            "tipo": "item",
+            "lado": 2,
+            "img": "img_1.jpg",
+            "nombre": "Hisense Pantalla 75 Pulgadas MiniLED 4K",
+            "antes": 22999,
+            "precio": 13781.19,
+            "pct": 40,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-W1KJ",
+            "voz": "Opción 2: Hisense Pantalla 75 Pulgadas MiniLED 4K, a 13,781 pesos, con 40 por ciento de descuento.",
+            "sub": "Opción 2: Hisense Pantalla 75 Pulgadas MiniLED 4K, a $13,781 (-40%)"
+        },
+        {
+            "tipo": "voto",
+            "titulo": "¿1 o 2?",
+            "voz": "Vota en comentarios: uno o dos.",
+            "sub": "Vota en comentarios: 1 o 2"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "Comenta 1 o 2",
+            "voz": "Los enlaces están en ultraofertas punto eme equis.",
+            "sub": "Los enlaces están en ultraofertas.mx"
+        }
+    ],
+    "voz": "Kore",
+    "audio_unico": "voz_completa.wav"
+}
