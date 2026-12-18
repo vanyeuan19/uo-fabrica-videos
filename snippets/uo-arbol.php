@@ -661,14 +661,15 @@ function uoarbol_ajax() {
         if (!$post || !($dueno || $lbok)) { uoarbol_json(array('ok' => false, 'error' => 'Este enlace no es válido.')); }
         if (empty($a['premium'])) { uoarbol_json(array('ok' => false, 'error' => 'El libro de recuerdos es parte del premium.')); }
         $rec = $a['tipo'] === 'recuerdo';
-        $info = array('nombre' => $a['nombre'], 'tema' => $a['tema'] !== '' ? $a['tema'] : 'clasico', 'tipo' => $a['tipo'], 'abre' => (new DateTime($a['abre'], uoarbol_tz()))->format('c'), 'abre_txt' => wp_date('j \d\e F', (new DateTime($a['abre'], uoarbol_tz()))->getTimestamp()));
+        $info = array('nombre' => $a['nombre'], 'ocasion' => $a['ocasion'], 'tema' => $a['tema'] !== '' ? $a['tema'] : 'clasico', 'tipo' => $a['tipo'], 'abre' => (new DateTime($a['abre'], uoarbol_tz()))->format('c'), 'abre_txt' => wp_date('j \d\e F', (new DateTime($a['abre'], uoarbol_tz()))->getTimestamp()));
         if (!$rec && !$abierto) { uoarbol_json(array('ok' => false, 'info' => $info, 'error' => 'Tu libro estará listo cuando se abra el árbol, el ' . $info['abre_txt'] . '. Vuelve a entrar a este enlace ese día.')); }
         $med = array(); foreach ($wpdb->get_results($wpdb->prepare('SELECT id, item_id, uso FROM ' . uoarbol_t('m') . " WHERE arbol_id=%d AND uso IN ('mfoto','mvoz')", $a['id']), ARRAY_A) as $md) { $med[(int) $md['item_id']][$md['uso'] === 'mfoto' ? 'mf' : 'mv'] = (int) $md['id']; }
         $out = array();
         foreach ($wpdb->get_results($wpdb->prepare('SELECT id, de, mensaje, emoji, icono, creado FROM ' . uoarbol_t('i') . " WHERE arbol_id=%d AND tipo='regalo' AND oculto=0 ORDER BY id ASC", $a['id']), ARRAY_A) as $it) {
             $out[] = array('de' => $it['de'], 'mensaje' => $it['mensaje'], 'emoji' => $it['emoji'] !== '' ? $it['emoji'] : '💌', 'icono' => $it['icono'], 'cuando' => wp_date('j \d\e F \d\e Y', strtotime($it['creado'])), 'mf' => isset($med[(int) $it['id']]['mf']) ? $med[(int) $it['id']]['mf'] : 0, 'mv' => isset($med[(int) $it['id']]['mv']) ? $med[(int) $it['id']]['mv'] : 0);
         }
-        uoarbol_json(array('ok' => true, 'info' => $info, 'regalos' => $out, 'fecha' => $rec ? '' : wp_date('j \d\e F \d\e Y', (new DateTime($a['abre'], uoarbol_tz()))->getTimestamp())));
+        $albq = array(); foreach ($wpdb->get_results($wpdb->prepare('SELECT id, tk FROM ' . uoarbol_t('m') . " WHERE arbol_id=%d AND item_id=0 AND uso='album' AND reportado=0 ORDER BY id ASC", $a['id']), ARRAY_A) as $md) { $albq[] = 'm=' . (int) $md['id'] . '&t=' . $md['tk'] . '&g=' . uoarbol_albg($a) . (!empty($a['privado']) ? '&a=' . uoarbol_acc($a) : ''); } /* v24 */
+        uoarbol_json(array('ok' => true, 'info' => $info, 'album' => $albq, 'regalos' => $out, 'fecha' => $rec ? '' : wp_date('j \d\e F \d\e Y', (new DateTime($a['abre'], uoarbol_tz()))->getTimestamp())));
     }
     if ($op === 'codueno') {
         if (!$post || !uoarbol_es_principal($a, (string) $R('clave'))) { uoarbol_json(array('ok' => false, 'error' => 'Solo quien creó el árbol puede invitar o quitar co-dueños.')); }
@@ -1129,6 +1130,29 @@ h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.12;margin:0 0 10px}
 .prem{background:#fffaf0;border-color:#f0dfb4}.pp-ov{position:fixed;inset:0;background:rgba(10,20,15,.6);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px}.pp-caja{background:#fff;color:#1d2b24;border-radius:20px;max-width:420px;width:100%;padding:22px 20px 18px;position:relative;max-height:92vh;overflow:auto}.pp-caja h3{margin:0 0 8px;font-family:Fraunces,serif}.pp-caja ul{margin:0 0 10px;padding-left:20px}.pp-precio{font-weight:800;font-size:20px;margin:6px 0 12px}.pp-x{position:absolute;right:10px;top:8px;border:0;background:none;font-size:26px;cursor:pointer;color:#666}
 .lb{font-family:Nunito,sans-serif;color:#2b2620}.lb-pg{width:794px;height:1123px;box-sizing:border-box;position:relative;overflow:hidden}.lb-cov,.lb-fin{color:#fff;text-align:center;padding:70px 60px}.lb-cov .lb-k{letter-spacing:.2em;text-transform:uppercase;font-size:15px;opacity:.85}.lb-cov h1{font-family:Fraunces,serif;font-size:46px;line-height:1.1;margin:14px 0 18px}.lb-cov img{width:560px;border-radius:24px;box-shadow:0 20px 60px rgba(0,0,0,.35)}.lb-sub{font-size:20px;margin:22px 0 0;opacity:.95}.lb-marca{position:absolute;left:0;right:0;bottom:36px;font-size:14px;opacity:.8}
 .lb-int{background:#fbf7ef;padding:60px 64px 70px}.lb-msj{display:flex;gap:16px;background:#fff;border-left:8px solid #c9a46a;border-radius:16px;padding:20px 22px;margin:0 0 22px;box-shadow:0 2px 10px rgba(0,0,0,.06)}.lb-emo{font-size:36px;line-height:1}.lb-tx{flex:1}.lb-tx p{margin:0 0 10px;font-size:19px;line-height:1.5}.lb-tx img{max-width:100%;max-height:300px;border-radius:12px;display:block;margin:6px 0 10px}.lb-de{font-weight:800;color:#6b5a44;font-size:16px}.lb-voz{font-size:14px;color:#8a7a64;margin:0 0 8px}.lb-pie{position:absolute;left:0;right:0;bottom:26px;text-align:center;font-size:13px;color:#9a8c78}
+/* v24: libro de boda */
+.lbb .lbb-pg{background:linear-gradient(160deg,#fffaf2,#f5eadb);color:#3d2f2a;text-align:center;padding:84px 78px 70px}
+.lbb-m1,.lbb-m2{position:absolute;pointer-events:none}.lbb-m1{inset:26px;border:3px solid #c9a35a;border-radius:22px}.lbb-m2{inset:38px;border:1px solid #e3c991;border-radius:16px}
+.lbb-k{letter-spacing:.28em;text-transform:uppercase;font-weight:800;color:#b8893a;font-size:15px;margin:10px 0 14px}
+.lbb-cov h1{font-family:Fraunces,serif;font-style:italic;font-weight:900;font-size:62px;line-height:1.05;margin:14px 0 6px;color:#3d2f2a}
+.lbb-f{color:#b8893a;font-weight:800;font-size:18px;margin-bottom:22px}
+.lbb-esc{width:470px;border-radius:20px;border:6px solid #fff;box-shadow:0 14px 40px rgba(90,60,30,.22)}
+.lbb-sub{font-family:Fraunces,serif;font-style:italic;font-size:26px;margin:26px 0 0}.lbb-sub span{font-family:Nunito,sans-serif;font-style:normal;font-size:16px;color:#8a7560}
+.lbb h2{font-family:Fraunces,serif;font-style:italic;font-weight:900;font-size:40px;margin:6px 0 4px;color:#3d2f2a}
+.lbb-in{margin:0 0 26px;color:#b8893a;font-weight:800;font-size:15px;letter-spacing:.08em;text-transform:uppercase}
+.lbb-alb{display:grid;grid-template-columns:1fr 1fr;gap:26px 30px;padding:0 20px}.lbb-alb.sin{margin-top:40px}
+.lbb-pol{background:#fff;padding:12px 12px 30px;box-shadow:0 8px 22px rgba(90,60,30,.18);border-radius:4px}
+.lbb-pol img{display:block;width:100%;height:240px;object-fit:cover}
+.lbb-pol.chica{flex:0 0 220px;transform:rotate(-2deg)}.lbb-pol.chica img{height:200px}
+.lbb-msj{display:flex;gap:26px;align-items:center;text-align:left;background:rgba(255,255,255,.75);border:1px solid #ecdcc0;border-radius:16px;padding:22px 26px;margin:0 0 20px}
+.lbb-tx{flex:1}.lbb-q{font-family:Fraunces,serif;font-size:54px;line-height:.6;color:#d9b36a;height:22px}
+.lbb-tx p{font-family:Fraunces,serif;font-style:italic;font-size:20px;line-height:1.5;margin:0 0 10px}
+.lbb-de{font-weight:800;color:#a0705a;font-size:16px}
+.lbb-pie{position:absolute;left:0;right:0;bottom:50px;font-size:13px;color:#a8977f}
+.lbb-fin{padding-top:200px}.lbb-fin h2{font-size:44px;line-height:1.15;margin:20px 0 30px}
+.lbb-nom{font-size:20px;line-height:1.8;max-width:600px;margin:0 auto;color:#5a4a3e}
+.lbb-firma{font-family:Fraunces,serif;font-style:italic;font-size:26px;margin-top:50px;color:#3d2f2a}.lbb-firma b{font-size:40px}
+.lbb-marca{position:absolute;left:0;right:0;bottom:56px;font-size:13px;color:#a8977f}
 .lb-fin h2{font-family:Fraunces,serif;font-size:38px;margin:280px 0 24px}.lb-nom{font-size:21px;line-height:1.7;max-width:620px;margin:0 auto}
 .co-it{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-top:1px solid #f3dbe1}.co-ok{background:#fff;border:1px solid #f3c9d3;border-radius:12px;padding:12px;margin-top:10px}.dueno-co{background:#eef6ff;border:1px solid #cfe0f5;border-radius:14px;padding:12px 14px;font-weight:700}
 .c-priv-l{display:flex;gap:10px;align-items:flex-start;margin:14px 0 4px;font-size:14.5px;cursor:pointer}.c-priv-l input{margin-top:4px;width:18px;height:18px}.c-priv-l small{color:var(--gris)}
@@ -2567,7 +2591,7 @@ function fotoData(id){var f=new URLSearchParams({action:'uoarbol',op:'mediam',co
 function portadaPNG(svg,cols){return new Promise(function(ok){var W=1200,H=1320,img=new Image();img.onload=function(){var c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d'),g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,cols[0]);g.addColorStop(1,cols[1]);x.fillStyle=g;x.fillRect(0,0,W,H);x.drawImage(img,0,0,W,H);ok(c.toDataURL('image/png'))};img.onerror=function(){ok('')};
   img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg.replace(/class="adorno[^"]*"/g,'').replace(/ style="animation-delay:[^"]*"/g,''))})}
 function baja(url,nom){var a=document.createElement('a');a.href=url;a.download=nom;document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},500)}
-function libroHTML(r,L,png,fotos){var d=ESC[r.tema]||{},cols=d.img||['#173d2f','#0b2219'],tit=(tituloDe(r)+' '+r.nombre).trim(),rec=r.tipo==='recuerdo',pg=1;
+function libroHTML(r,L,png,fotos){if(r.ocasion==='boda'||(L.info&&L.info.ocasion==='boda'))return libroBodaHTML(r,L,png,fotos);var d=ESC[r.tema]||{},cols=d.img||['#173d2f','#0b2219'],tit=(tituloDe(r)+' '+r.nombre).trim(),rec=r.tipo==='recuerdo',pg=1;
   var pie=function(){pg++;return '<div class="lb-pie">'+esc(tit)+' · '+pg+'</div>'};
   var h='<div class="lb-pg lb-cov" style="background:linear-gradient('+cols[0]+','+cols[1]+')"><div class="lb-k">'+(rec?'Libro de recuerdos':'Libro de mensajes')+'</div><h1>'+esc(tit)+'</h1>'+(png?'<img src="'+png+'" alt="">':'')+'<p class="lb-sub">'+L.regalos.length+' '+(L.regalos.length===1?'mensaje':'mensajes')+(L.fecha?' · '+esc(L.fecha):'')+'</p><div class="lb-marca">miarbol.ultraofertas.mx</div></div>';
   var pag=[],act=[],peso=0;L.regalos.forEach(function(g,i){var w=fotos[i]?2:1+(g.mensaje.length>360?1:0);if(peso+w>4&&act.length){pag.push(act);act=[];peso=0}act.push(i);peso+=w});if(act.length)pag.push(act);
@@ -2575,12 +2599,25 @@ function libroHTML(r,L,png,fotos){var d=ESC[r.tema]||{},cols=d.img||['#173d2f','
   var nombres=[];L.regalos.forEach(function(g){var n=(g.de||'').trim();if(n&&nombres.indexOf(n)<0)nombres.push(n)});
   h+='<div class="lb-pg lb-fin" style="background:linear-gradient('+cols[0]+','+cols[1]+')"><h2>'+(rec?'Con amor, de quienes te recuerdan':'Con cariño, de')+'</h2><p class="lb-nom">'+nombres.map(esc).join(' · ')+'</p><div class="lb-marca">Hecho con cariño en miarbol.ultraofertas.mx</div></div>';
   return '<div class="lb">'+h+'</div>'}
+/* ---- v24: libro de recuerdos de BODA: papel marfil, marco dorado, «Nuestra historia» con el album y cada mensaje con su foto ---- */
+function albData(q){return fetch(C.ajax+'?action=uoarbol&op=media&'+q).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){return new Promise(function(ok){var fr=new FileReader();fr.onload=function(){ok(fr.result)};fr.onerror=function(){ok('')};fr.readAsDataURL(b)})}).catch(function(){return ''})}
+function libroBodaHTML(r,L,png,fotos){var nom=String(r.nombre||'').replace(/\s+y\s+/i,' & '),pg=1,A=L.albumImg||[],fecha=L.fecha||r.abre_txt||'';
+  var marco='<div class="lbb-m1"></div><div class="lbb-m2"></div>',anillos='<svg width="86" height="52" viewBox="0 0 86 52"><circle cx="30" cy="26" r="20" fill="none" stroke="#c9a35a" stroke-width="4"/><circle cx="56" cy="26" r="20" fill="none" stroke="#c9a35a" stroke-width="4"/></svg>';
+  var pie=function(){pg++;return '<div class="lbb-pie">'+esc(nom)+' · '+pg+'</div>'};
+  var h='<div class="lb-pg lbb-pg lbb-cov">'+marco+'<div class="lbb-k">Nuestra boda</div>'+anillos+'<h1>'+esc(nom)+'</h1>'+(fecha?'<div class="lbb-f">— '+esc(fecha)+' —</div>':'')+(png?'<img class="lbb-esc" src="'+png+'" alt="">':'')+'<p class="lbb-sub">Libro de recuerdos<br><span>'+L.regalos.length+' '+(L.regalos.length===1?'mensaje':'mensajes')+' de quienes nos acompañaron</span></p></div>';
+  for(var k=0;k<A.length;k+=6){var tr=A.slice(k,k+6);h+='<div class="lb-pg lbb-pg lbb-int">'+marco+(k?'':'<h2>Nuestra historia</h2><p class="lbb-in">Antes del «sí, acepto»</p>')+'<div class="lbb-alb'+(k?' sin':'')+'">'+tr.map(function(u,i){return '<div class="lbb-pol" style="transform:rotate('+((i%2?1:-1)*(1.2+((k+i)%3)*.6)).toFixed(1)+'deg)"><img src="'+u+'" alt=""></div>'}).join('')+'</div>'+pie()+'</div>'}
+  var pag=[],act=[],peso=0;L.regalos.forEach(function(g,i){var w=fotos[i]?2:1+(g.mensaje.length>300?1:0);if(peso+w>(pag.length?6:5)&&act.length){pag.push(act);act=[];peso=0}act.push(i);peso+=w});if(act.length)pag.push(act);
+  pag.forEach(function(ids,pi){h+='<div class="lb-pg lbb-pg lbb-int">'+marco+(pi?'':'<h2>Lo que nos dejaron</h2><p class="lbb-in">Mensajes y fotos de nuestros invitados</p>');
+    ids.forEach(function(i){var g=L.regalos[i],f=fotos[i];h+='<div class="lbb-msj'+(f?' con':'')+'">'+(f?'<div class="lbb-pol chica"><img src="'+f+'" alt=""></div>':'')+'<div class="lbb-tx"><div class="lbb-q">“</div><p>'+esc(g.mensaje).replace(/\n/g,'<br>')+'</p><div class="lbb-de">— '+esc(g.de||'Alguien que los quiere')+' '+esc(g.emoji||'')+'</div></div></div>'});h+=pie()+'</div>'});
+  var nombres=[];L.regalos.forEach(function(g){var n=(g.de||'').trim();if(n&&nombres.indexOf(n)<0)nombres.push(n)});
+  h+='<div class="lb-pg lbb-pg lbb-fin">'+marco+anillos+'<h2>Gracias por ser parte<br>de nuestro día</h2><p class="lbb-nom">'+nombres.map(esc).join(' · ')+'</p><div class="lbb-firma">Con amor,<br><b>'+esc(nom)+'</b></div><div class="lbb-marca">Hecho con cariño en miarbol.ultraofertas.mx</div></div>';
+  return '<div class="lb lbb">'+h+'</div>'}
 function libro(soloImg){var r=estado;toast(soloImg?'Preparando la imagen…':'Preparando tu libro… puede tardar unos segundos');
   api('libro',{codigo:C.codigo,clave:clave,lb:LB},true).then(function(L){if(!L.ok){toast(L.error||'Todavía no disponible');return}
     var d=ESC[r.tema]||{},cols=d.img||['#173d2f','#0b2219'];
     return portadaPNG(escenaSVG(L.regalos,{tema:r.tema,abre:r.abre}),cols).then(function(png){
       if(soloImg){if(png)baja(png,'arbol-'+C.codigo+'.png');else toast('No se pudo crear la imagen');return}
-      return Promise.all(L.regalos.map(function(g){return g.mf?fotoData(g.mf):Promise.resolve('')})).then(function(fotos){
+      return Promise.all([Promise.all(L.regalos.map(function(g){return g.mf?fotoData(g.mf):Promise.resolve('')})),Promise.all((L.album||[]).map(albData))]).then(function(xx){var fotos=xx[0];L.albumImg=xx[1].filter(Boolean);
         return cargaJS('https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js').then(function(){return cargaJS('https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js')}).then(function(){
           var box=document.createElement('div');box.style.cssText='position:fixed;left:-12000px;top:0;width:794px';box.innerHTML=libroHTML(r,L,png,fotos);document.body.appendChild(box);
           var pdf=new window.jspdf.jsPDF({unit:'px',format:[794,1123],hotfixes:['px_scaling']}),pags=[].slice.call(box.querySelectorAll('.lb-pg')),i=0;
@@ -2655,7 +2692,7 @@ function pantallaCrear(){
 /* ---------- Árbol ---------- */
 var LB=(location.hash.match(/lb=([a-f0-9]{24})/)||[])[1]||'';
 function libroPagina(){app.innerHTML='<section class="hero"><div class="wrap centro" style="padding:40px 0"><p class="lead">Cargando tu libro…</p></div></section>';
-  return api('libro',{codigo:C.codigo,lb:LB},true).then(function(L){var i=L.info||{};if(i.nombre){estado={nombre:i.nombre,tema:i.tema,tipo:i.tipo,abre:i.abre,abre_txt:i.abre_txt,regalos:L.regalos||[],premium:1}}
+  return api('libro',{codigo:C.codigo,lb:LB},true).then(function(L){var i=L.info||{};if(i.nombre){estado={nombre:i.nombre,ocasion:i.ocasion,tema:i.tema,tipo:i.tipo,abre:i.abre,abre_txt:i.abre_txt,regalos:L.regalos||[],premium:1}}
     var r=estado||{tema:'clasico',nombre:'',regalos:[]},esc_=ESC[r.tema],t=r.nombre?(tituloDe(r)+' '+r.nombre):'Libro de recuerdos';
     app.innerHTML='<section class="hero'+(esc_&&esc_.claro?' claro':'')+'"'+(esc_?' style="background:'+esc_.bg+'"':'')+'><div class="nieve" id="nv"></div><div class="wrap centro"><p style="margin:0 0 6px;font-weight:800;letter-spacing:.05em;opacity:.85">📖 '+(r.tipo==='recuerdo'?'LIBRO DE RECUERDOS':'TU LIBRO DE MENSAJES')+'</p><h1>'+esc(t)+'</h1>'+(r.nombre?'<div class="escena abierto" id="esc">'+escenaSVG(r.regalos,{tema:r.tema,abre:r.abre})+'</div>':'')+
       (L.ok?'<p style="margin:12px 0 0;font-size:17px"><b>'+L.regalos.length+'</b> '+(L.regalos.length===1?'mensaje':'mensajes')+'</p><div class="acciones"><button class="btn btn-oro" data-libro>📖 Descargar libro (PDF)</button><button class="btn btn-claro" data-libro-img style="background:transparent;color:inherit;border-color:rgba(255,255,255,.45)">🖼️ Imagen del árbol</button></div><p style="font-size:13.5px;opacity:.8;margin:14px 0 0">Este enlace es solo para ti. Si llegan más mensajes, vuelve a entrar y se descarga actualizado.</p>':'<p class="lead" style="margin:16px auto 0">'+esc(L.error||'Este enlace no es válido.')+'</p>')+
