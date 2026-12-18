@@ -1,0 +1,78 @@
+{
+    "id": 28642,
+    "marca": "JBL",
+    "modelo": "Tune Beam 2",
+    "antes": 2299,
+    "precio": 1099,
+    "color": "#22e584",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/31XVMMblnaL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31IX43hPdrL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/21JfaOSYN1L._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas cancelación de ruido?",
+            "voz": "¿Quieres aislarte del ruido y disfrutar tu música favorita todo el día?",
+            "sub": "¿Quieres aislarte del ruido y disfrutar tu música favorita todo el día?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Tune Beam 2",
+            "detalle": "Audífonos Inalámbricos ANC Bluetooth",
+            "voz": "Conoce los audífonos inalámbricos con cancelación adaptativa para quienes buscan sonido potente y comodidad diaria.",
+            "sub": "Conoce los audífonos inalámbricos con cancelación adaptativa para quienes buscan sonido potente y comodidad diaria."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Cancelación adaptativa",
+                    "Aísla el ruido exterior cómodamente"
+                ],
+                [
+                    "",
+                    "Batería total",
+                    "Hasta 48 h de reproducción con estuche"
+                ],
+                [
+                    "",
+                    "Bluetooth 5.3",
+                    "Multipunto para cambiar sin esfuerzo"
+                ]
+            ],
+            "voz": "Disfruta cancelación adaptativa para aislar el ruido, hasta cuarenta y ocho horas de batería total con su estuche, y Bluetooth cinco punto tres multipunto.",
+            "sub": "Disfruta cancelación adaptativa para aislar el ruido, hasta 48 h de batería total con su estuche, y Bluetooth 5.3 multipunto."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Música",
+                "Viajes",
+                "Trabajo"
+            ],
+            "voz": "Cómpralos ya en UltraOfertas punto mx para disfrutar sonido JBL Pure Bass, gran autonomía y conexión rápida todos los días.",
+            "sub": "Cómpralos ya en UltraOfertas.mx para disfrutar sonido JBL Pure Bass, gran autonomía y conexión rápida todos los días."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba dos mil doscientos noventa y nueve pesos. Hoy está en mil noventa y nueve pesos. Te ahorras mil doscientos.",
+            "sub": "Antes $2,299. Hoy $1,099. Te ahorras $1,200."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
