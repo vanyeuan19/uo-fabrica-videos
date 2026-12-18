@@ -980,7 +980,10 @@ a{color:inherit}
 button,input,select,textarea{font:inherit}
 .top{background:var(--noche);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:10px 16px;gap:10px}
 .top a{text-decoration:none;color:#fff;display:flex;align-items:center}
-.top .mini{font-size:13.5px;opacity:.85;text-decoration:underline}
+.top .mini{font-size:13.5px;font-weight:800;text-decoration:none;background:linear-gradient(135deg,var(--oro),var(--oro2));color:#3a2a00;padding:8px 14px;border-radius:999px;box-shadow:0 4px 14px rgba(242,193,78,.35)}
+.cta-crear{display:flex;width:min(100%,340px);margin:8px auto 6px;padding:17px 24px;font-size:18.5px;border-radius:999px;animation:latido 2.6s ease-in-out infinite}
+@keyframes latido{0%,100%{transform:scale(1);box-shadow:0 10px 24px rgba(242,193,78,.35)}50%{transform:scale(1.035);box-shadow:0 12px 34px rgba(242,193,78,.65)}}
+@media (prefers-reduced-motion:reduce){.cta-crear{animation:none}}
 .wrap{max-width:980px;margin:0 auto;padding:0 16px}
 h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.12;margin:0 0 10px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;padding:14px 22px;font-weight:800;font-size:16.5px;cursor:pointer;text-decoration:none;transition:transform .12s,box-shadow .12s;line-height:1.2}
@@ -2421,10 +2424,12 @@ document.addEventListener('click',function(e){var b=e.target.closest('[data-prem
 function canalesHTML(){return '<div class="canales"><h3 style="font-family:Fraunces,serif">¿Buscas ideas de regalo con descuento real?</h3><p>Todos los días publicamos ofertas verificadas. Recíbelas gratis en tu celular.</p><div class="acciones"><a class="btn tg" href="'+esc(C.tg)+'" rel="nofollow">Telegram</a><a class="btn btn-wa" href="'+esc(C.wa)+'" rel="nofollow">WhatsApp</a></div></div>'}
 
 /* ---------- Crear ---------- */
+/* v19: boton grande de crear arriba; lleva al formulario */
+document.addEventListener('click',function(e){var b=e.target.closest('[data-ir-crear],.top .mini');var f=document.getElementById('crear');if(!b||!f)return;e.preventDefault();f.scrollIntoView({behavior:'smooth',block:'start'});setTimeout(function(){var n=document.getElementById('c-nombre');if(n)try{n.focus({preventScroll:true})}catch(_){}},650)});
 function pantallaCrear(){
   document.title='Crea tu árbol de regalos y deseos | UltraOfertas';
   app.innerHTML='<section class="hero"><div class="nieve" id="nv"></div><div class="wrap grid2">'+
-  '<div><h1 class="h-crear">Tu árbol de regalos <em>y deseos</em></h1>'+'<div class="escena" id="esc">'+escenaSVG(muestra(12))+'</div>'+actividadHTML()+'<p class="lead">Crea tu árbol gratis y compártelo: tus amigos y familia te dejan mensajes secretos que solo tú lees cuando se abre en Navidad, Año Nuevo, Reyes, tu cumpleaños, el Día del Amor y la Amistad, Día de las Madres o la fecha que elijas. Elige entre más de 25 diseños con música. Y si alguien quiere regalarte algo, verá tu lista de deseos.</p></div>'+
+  '<div><h1 class="h-crear">Tu árbol de regalos <em>y deseos</em></h1>'+'<div class="escena" id="esc">'+escenaSVG(muestra(12))+'</div>'+'<a class="btn btn-oro cta-crear" href="#crear" data-ir-crear>🎄 Crear mi árbol gratis</a>'+actividadHTML()+'<p class="lead">Crea tu árbol gratis y compártelo: tus amigos y familia te dejan mensajes secretos que solo tú lees cuando se abre en Navidad, Año Nuevo, Reyes, tu cumpleaños, el Día del Amor y la Amistad, Día de las Madres o la fecha que elijas. Elige entre más de 25 diseños con música. Y si alguien quiere regalarte algo, verá tu lista de deseos.</p></div>'+
   '<div class="tarjeta" id="crear"><h2 style="font-size:26px">Crea tu árbol</h2>'+
   '<span style="font-weight:800;font-size:14.5px;display:block;margin-bottom:6px">¿Para quién es?</span>'+
   '<div class="ocs ev8 tipos">'+TIPOS.map(function(t,i){return '<input type="radio" name="tipo" id="tp-'+t[0]+'" value="'+t[0]+'"'+(i===0?' checked':'')+'><label for="tp-'+t[0]+'">'+t[1]+'<small>'+t[2]+'</small></label>'}).join('')+'</div>'+
