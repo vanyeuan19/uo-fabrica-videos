@@ -1,0 +1,88 @@
+{
+    "plantilla": "top4",
+    "color": "#ffe600",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precios al momento de publicar; pueden cambiar.",
+    "tts": "edge",
+    "voz_edge": "es-MX-JorgeNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "titulo": "TOP 5",
+            "detalle": "gastar bien el aguinaldo",
+            "voz": "Hoy muchas empresas adelantan el pago del aguinaldo. Si ya te cayó, checa estas ofertas antes de Navidad. Estas son las 5 mejores ofertas para gastar bien el aguinaldo. Quédate hasta la número uno.",
+            "sub": "Hoy muchas empresas adelantan el pago del aguinaldo. Si ya te cayó, checa estas ofertas antes de Navidad. Las 5 mejores ofertas. Quédate hasta la número 1",
+            "kicker": "HOY MUCHAS EMPRESAS PAGAN EL"
+        },
+        {
+            "tipo": "item",
+            "n": 5,
+            "img": "img_0.jpg",
+            "nombre": "Chefman Freidora de Aire Digital Multifuncio…",
+            "antes": 2029,
+            "precio": 1299,
+            "pct": 36,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-VGVA",
+            "voz": "Número 5: Chefman Freidora de Aire Digital, de 2,029 a 1,299 pesos.",
+            "sub": "Número 5: Chefman Freidora de Aire Digital Multifuncio…, de $2,029 a $1,299"
+        },
+        {
+            "tipo": "item",
+            "n": 4,
+            "img": "img_1.jpg",
+            "nombre": "Oster Horno 42L con Freidora de",
+            "antes": 4499,
+            "precio": 2803,
+            "pct": 38,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-W62V",
+            "voz": "Número 4: Oster Horno 42L con Freidora de, de 4,499 a 2,803 pesos.",
+            "sub": "Número 4: Oster Horno 42L con Freidora de, de $4,499 a $2,803"
+        },
+        {
+            "tipo": "item",
+            "n": 3,
+            "img": "img_2.jpg",
+            "nombre": "Freidora de Aire Digital Chefman 5.7",
+            "antes": 1599,
+            "precio": 960.91,
+            "pct": 40,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-VHYZ",
+            "voz": "Número 3: Freidora de Aire Digital Chefman 5.7, de 1,599 a 961 pesos.",
+            "sub": "Número 3: Freidora de Aire Digital Chefman 5.7, de $1,599 a $961"
+        },
+        {
+            "tipo": "item",
+            "n": 2,
+            "img": "img_3.jpg",
+            "nombre": "Black+Decker CM0916B Cafetera 12 Tazas Goteo",
+            "antes": 649,
+            "precio": 349,
+            "pct": 46,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-W5KJ",
+            "voz": "Número 2: Black+Decker Cafetera 12 Tazas Goteo, de 649 a 349 pesos.",
+            "sub": "Número 2: Black+Decker CM0916B Cafetera 12 Tazas Goteo, de $649 a $349"
+        },
+        {
+            "tipo": "item",
+            "n": 1,
+            "img": "img_4.jpg",
+            "nombre": "Chefman TurboFry Freidora de Aire Digital",
+            "antes": 1999,
+            "precio": 999,
+            "pct": 50,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-VGP7",
+            "voz": "Número 1: Chefman TurboFry Freidora de Aire Digital, de 1,999 a 999 pesos.",
+            "sub": "Número 1: Chefman TurboFry Freidora de Aire Digital, de $1,999 a $999"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Cuál te llevas? Del 1 al 5",
+            "voz": "Los enlaces están en ultraofertas punto eme equis. ¿Cuál te llevas? Comenta su número.",
+            "sub": "Los enlaces están en ultraofertas.mx. ¿Cuál te llevas? Comenta su número"
+        }
+    ]
+}
