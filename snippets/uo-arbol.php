@@ -274,7 +274,7 @@ function uoarbol_guarda_media($arbol_id, $item_id, $uso, $f) {
     if (empty($f['tmp_name']) || !is_uploaded_file($f['tmp_name'])) { return 'Archivo no recibido.'; }
     $tam = (int) $f['size']; $bin = file_get_contents($f['tmp_name']);
     if ($bin === false || $tam <= 0) { return 'Archivo vacío.'; }
-    if ($uso === 'foto' || $uso === 'mfoto') {
+    if ($uso === 'foto' || $uso === 'mfoto' || $uso === 'album') {
         if ($tam > 6 * 1024 * 1024) { return 'La foto es muy pesada.'; }
         $im = @imagecreatefromstring($bin); if (!$im) { return 'No se pudo leer la foto.'; }
         $w = imagesx($im); $h = imagesy($im); $max = 1080; $r = min(1, $max / max($w, $h));
@@ -290,6 +290,14 @@ function uoarbol_guarda_media($arbol_id, $item_id, $uso, $f) {
     if ($uso === 'foto' || $uso === 'voz') { $wpdb->query($wpdb->prepare('DELETE FROM ' . uoarbol_t('m') . ' WHERE arbol_id=%d AND item_id=0 AND uso=%s', $arbol_id, $uso)); }
     $wpdb->insert(uoarbol_t('m'), array('arbol_id' => $arbol_id, 'item_id' => $item_id, 'uso' => $uso, 'mime' => $mime, 'tam' => strlen($bin), 'tk' => wp_generate_password(16, false, false), 'datos' => $bin, 'creado' => current_time('mysql')));
     return $wpdb->insert_id ? '' : 'No se pudo guardar.';
+}
+/* v21: llave del album completo (la recibe quien deja su mensaje, y el dueno) */
+function uoarbol_albg($a) { return substr(hash_hmac('sha256', 'alb' . (int) $a['id'], wp_salt('auth')), 0, 16); }
+function uoarbol_mini($m) { /* miniatura cuadrada 240 px */
+    $im = @imagecreatefromstring($m['datos']); if (!$im) { return $m; }
+    $w = imagesx($im); $h = imagesy($im); $l = min($w, $h); $o = imagecreatetruecolor(240, 240);
+    imagecopyresampled($o, $im, 0, 0, (int) (($w - $l) / 2), (int) (($h - $l) / 2), 240, 240, $l, $l); imagedestroy($im);
+    ob_start(); imagejpeg($o, null, 78); $m['datos'] = ob_get_clean(); imagedestroy($o); $m['mime'] = 'image/jpeg'; return $m;
 }
 function uoarbol_sirve_media($m) {
     while (ob_get_level() > 0) { ob_end_clean(); }
@@ -579,11 +587,14 @@ function uoarbol_ajax() {
     if ($op === 'media') {
         $m = $wpdb->get_row($wpdb->prepare('SELECT * FROM ' . uoarbol_t('m') . ' WHERE id=%d', (int) $R('m')), ARRAY_A);
         $adm = current_user_can('manage_options');
-        if (!$m || !hash_equals($m['tk'], (string) $R('t')) || !in_array($m['uso'], array('foto', 'voz'), true) || ($m['reportado'] && !$adm)) { status_header(404); exit; }
+        if (!$m || !hash_equals($m['tk'], (string) $R('t')) || !in_array($m['uso'], array('foto', 'voz', 'album'), true) || ($m['reportado'] && !$adm)) { status_header(404); exit; }
         $ma = $wpdb->get_row($wpdb->prepare('SELECT id, privado, pclave FROM ' . uoarbol_t('a') . ' WHERE id=%d', (int) $m['arbol_id']), ARRAY_A);
+        $mini = $m['uso'] === 'album' && $R('s');
+        if ($m['uso'] === 'album' && !$mini && !$adm && (!$ma || !hash_equals(uoarbol_albg($ma), (string) $R('g')))) { status_header(404); exit; }
+        if ($mini) { $m = uoarbol_mini($m); }
         $priv = $ma && !empty($ma['privado']);
         if ($priv && !$adm && !hash_equals(uoarbol_acc($ma), (string) $R('a'))) { status_header(404); exit; }
-        header('Cache-Control: ' . ($m['reportado'] ? 'no-store' : ($priv ? 'private, max-age=86400' : 'public, max-age=86400'))); uoarbol_sirve_media($m);
+        header('Cache-Control: ' . ($m['reportado'] ? 'no-store' : ($priv || ($m['uso'] === 'album' && !$mini) ? 'private, max-age=86400' : 'public, max-age=86400'))); uoarbol_sirve_media($m);
     }
     if ($op === 'patro') {
         if (!current_user_can('manage_options') || !$post || !wp_verify_nonce((string) $R('n'), 'uoarbol_rev')) { uoarbol_json(array('ok' => false), 403); }
@@ -688,8 +699,9 @@ function uoarbol_ajax() {
     if ($op === 'ver') {
         if (!$dueno && uoarbol_freno('v' . $a['id'], 1, 30 * MINUTE_IN_SECONDS)) { $wpdb->query($wpdb->prepare('UPDATE ' . uoarbol_t('a') . ' SET visitas=visitas+1 WHERE id=%d', $a['id'])); }
         $items = $wpdb->get_results($wpdb->prepare('SELECT * FROM ' . uoarbol_t('i') . ' WHERE arbol_id=%d AND oculto=0 ORDER BY id ASC', $a['id']), ARRAY_A);
-        $medm = array(); $pub = array('foto' => '', 'voz' => '', 'foto_rep' => 0, 'voz_rep' => 0);
+        $medm = array(); $alb = array(); $pub = array('foto' => '', 'voz' => '', 'foto_rep' => 0, 'voz_rep' => 0);
         foreach ($wpdb->get_results($wpdb->prepare('SELECT id, item_id, uso, tk, reportado FROM ' . uoarbol_t('m') . ' WHERE arbol_id=%d', $a['id']), ARRAY_A) as $md) {
+            if ((int) $md['item_id'] === 0 && $md['uso'] === 'album') { if (!$md['reportado'] || $dueno) { $alb[] = array('id' => (int) $md['id'], 'th' => admin_url('admin-ajax.php') . '?action=uoarbol&op=media&m=' . (int) $md['id'] . '&t=' . $md['tk'] . (!empty($a['privado']) ? '&a=' . uoarbol_acc($a) : '') . '&s=1'); } continue; }
             if ((int) $md['item_id'] === 0) { if (!$md['reportado'] || $dueno) { $pub[$md['uso']] = admin_url('admin-ajax.php') . '?action=uoarbol&op=media&m=' . (int) $md['id'] . '&t=' . $md['tk'] . (!empty($a['privado']) ? '&a=' . uoarbol_acc($a) : ''); } $pub[$md['uso'] . '_rep'] = (int) $md['reportado']; }
             else { $medm[(int) $md['item_id']][$md['uso'] === 'mfoto' ? 'mf' : 'mv'] = (int) $md['id']; }
         }
@@ -710,7 +722,7 @@ function uoarbol_ajax() {
         }
         $abre = new DateTime($a['abre'], uoarbol_tz());
         uoarbol_json(array('ok' => true, 'nombre' => $a['nombre'], 'ocasion' => $a['ocasion'], 'abre' => $abre->format('c'), 'abre_txt' => wp_date('j \d\e F', $abre->getTimestamp()),
-            'abierto' => $abierto, 'tope' => (int) $a['tope'], 'max' => UOARBOL_MAX_DESEOS, 'dueno' => $dueno, 'tarjeta' => $a['correo'] !== '', 'tema' => $a['tema'] !== '' ? $a['tema'] : 'clasico', 'musica' => isset($a['musica']) && $a['musica'] !== '' ? $a['musica'] : '', 'bienvenida' => (!empty($a['bienvenida']) && ((int) $a['bien_rep'] !== 1 || $dueno)) ? $a['bienvenida'] : '', 'bien_rep' => $dueno ? (int) $a['bien_rep'] : 0, 'estilo' => !empty($a['estilo']) ? (json_decode($a['estilo'], true) ?: new stdClass()) : new stdClass(), 'medios' => $pub, 'correo' => $dueno ? $a['correo'] : '', 'deseos' => $deseos, 'regalos' => $regalos, 'url' => uoarbol_url($a['codigo'] . '/'), 'premium' => (int) $a['premium'], 'precio' => uoarbol_precio(), 'patro' => (empty($a['privado']) && empty($a['premium']) && $a['tipo'] !== 'recuerdo') ? uoarbol_patro_pub($R('pv') === '1' && !$dueno, $R('pp') === '1') : null, 'privado' => (int) $a['privado'], 'tipo' => isset($a['tipo']) && $a['tipo'] !== '' ? $a['tipo'] : 'yo', 'principal' => $dueno && uoarbol_es_principal($a, (string) $R('clave')), 'codue' => ($dueno && uoarbol_es_principal($a, (string) $R('clave'))) ? array_map(function ($c) { return array('id' => (int) $c['id'], 'n' => (string) $c['n'], 'c' => (string) $c['c']); }, uoarbol_codue($a)) : array(), 'entradas' => $dueno ? (int) $a['pentradas'] : 0));
+            'abierto' => $abierto, 'tope' => (int) $a['tope'], 'max' => UOARBOL_MAX_DESEOS, 'dueno' => $dueno, 'tarjeta' => $a['correo'] !== '', 'tema' => $a['tema'] !== '' ? $a['tema'] : 'clasico', 'musica' => isset($a['musica']) && $a['musica'] !== '' ? $a['musica'] : '', 'bienvenida' => (!empty($a['bienvenida']) && ((int) $a['bien_rep'] !== 1 || $dueno)) ? $a['bienvenida'] : '', 'bien_rep' => $dueno ? (int) $a['bien_rep'] : 0, 'estilo' => !empty($a['estilo']) ? (json_decode($a['estilo'], true) ?: new stdClass()) : new stdClass(), 'medios' => $pub, 'album' => $alb, 'albg' => $dueno ? uoarbol_albg($a) : '', 'correo' => $dueno ? $a['correo'] : '', 'deseos' => $deseos, 'regalos' => $regalos, 'url' => uoarbol_url($a['codigo'] . '/'), 'premium' => (int) $a['premium'], 'precio' => uoarbol_precio(), 'patro' => (empty($a['privado']) && empty($a['premium']) && $a['tipo'] !== 'recuerdo') ? uoarbol_patro_pub($R('pv') === '1' && !$dueno, $R('pp') === '1') : null, 'privado' => (int) $a['privado'], 'tipo' => isset($a['tipo']) && $a['tipo'] !== '' ? $a['tipo'] : 'yo', 'principal' => $dueno && uoarbol_es_principal($a, (string) $R('clave')), 'codue' => ($dueno && uoarbol_es_principal($a, (string) $R('clave'))) ? array_map(function ($c) { return array('id' => (int) $c['id'], 'n' => (string) $c['n'], 'c' => (string) $c['c']); }, uoarbol_codue($a)) : array(), 'entradas' => $dueno ? (int) $a['pentradas'] : 0));
     }
 
     if ($op === 'perfil') {
@@ -725,6 +737,13 @@ function uoarbol_ajax() {
             if (!$d || $d <= new DateTime('now', uoarbol_tz())) { uoarbol_json(array('ok' => false, 'error' => 'Elige una fecha y hora futuras (máximo en un año).')); }
             $cambio['abre'] = $d->format('Y-m-d H:i:s'); }
         if ($cambio) { $wpdb->update(uoarbol_t('a'), $cambio, array('id' => $a['id'])); }
+        if ((int) $R('quitar_album')) { $wpdb->query($wpdb->prepare('DELETE FROM ' . uoarbol_t('m') . " WHERE id=%d AND arbol_id=%d AND uso='album'", (int) $R('quitar_album'), $a['id'])); }
+        if (!empty($_FILES['album']['tmp_name'])) {
+            $na = (int) $wpdb->get_var($wpdb->prepare('SELECT COUNT(*) FROM ' . uoarbol_t('m') . " WHERE arbol_id=%d AND uso='album'", $a['id']));
+            if ($na >= 10) { $err = 'El álbum ya tiene 10 fotos. Quita una para subir otra.'; }
+            elseif (!uoarbol_freno('alb' . $a['id'], 40, HOUR_IN_SECONDS)) { $err = 'Espera un rato para volver a subir.'; }
+            else { $e = uoarbol_guarda_media($a['id'], 0, 'album', $_FILES['album']); if ($e !== '') { $err = $e; } }
+        }
         foreach (array('foto', 'voz') as $uso) {
             if ($R('quitar_' . $uso)) { $wpdb->query($wpdb->prepare('DELETE FROM ' . uoarbol_t('m') . ' WHERE arbol_id=%d AND item_id=0 AND uso=%s', $a['id'], $uso)); }
             if (!empty($_FILES[$uso]['tmp_name'])) { if (!uoarbol_freno('med' . $a['id'], 20, HOUR_IN_SECONDS)) { $err = 'Espera un rato para volver a subir.'; break; } $e = uoarbol_guarda_media($a['id'], 0, $uso, $_FILES[$uso]); if ($e !== '') { $err = $e; } }
@@ -742,6 +761,7 @@ function uoarbol_ajax() {
         if (!uoarbol_freno('rep', 6, HOUR_IN_SECONDS)) { uoarbol_json(array('ok' => true)); }
         $que = sanitize_key($R('que'));
         if ($que === 'texto') { $wpdb->query($wpdb->prepare('UPDATE ' . uoarbol_t('a') . ' SET bien_rep=1 WHERE id=%d AND bien_rep=0', $a['id'])); }
+        if ($que === 'album') { $wpdb->query($wpdb->prepare('UPDATE ' . uoarbol_t('m') . " SET reportado=1 WHERE arbol_id=%d AND item_id=0 AND uso='album' AND revisado=0", $a['id'])); }
         if (in_array($que, array('foto', 'voz'), true)) { $wpdb->query($wpdb->prepare('UPDATE ' . uoarbol_t('m') . ' SET reportado=1 WHERE arbol_id=%d AND item_id=0 AND uso=%s AND revisado=0', $a['id'], $que)); }
         uoarbol_ev('reporte');
         uoarbol_json(array('ok' => true));
@@ -760,7 +780,7 @@ function uoarbol_ajax() {
         $wpdb->insert(uoarbol_t('i'), array('arbol_id' => $a['id'], 'tipo' => 'regalo', 'url' => '', 'url_af' => '', 'img' => '', 'de' => $de !== '' ? $de : 'Alguien especial', 'mensaje' => $msg, 'icono' => $ic, 'caja' => $cj, 'emoji' => $em, 'creado' => $ahora, 'ip' => uoarbol_ip()));
         $iid = (int) $wpdb->insert_id; $aviso = '';
         if ($iid) { uoarbol_ev('mensaje'); foreach (array('foto' => 'mfoto', 'voz' => 'mvoz') as $fk => $uso) { if (!empty($_FILES[$fk]['tmp_name'])) { $e = uoarbol_guarda_media($a['id'], $iid, $uso, $_FILES[$fk]); if ($e !== '') { $aviso = $e; } } } }
-        uoarbol_json(array('ok' => (bool) $iid, 'aviso' => $aviso));
+        uoarbol_json(array('ok' => (bool) $iid, 'aviso' => $aviso, 'albg' => $iid ? uoarbol_albg($a) : ''));
     }
 
     if ($op === 'apartar') {
@@ -1224,6 +1244,27 @@ h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.12;margin:0 0 10px}
 .hero .grid2{align-items:start}
 .hero .h-crear{white-space:nowrap;font-size:clamp(16px,2.9vw,38px);margin:0 0 6px}
 @media (max-width:760px){.hero .h-crear{font-size:min(6.1vw,30px);margin:10px 0 4px;text-align:center}.hero:after{top:5px!important;right:8px!important;width:24px!important;height:24px!important}.hero .escena{max-width:min(100%,calc((100svh - 175px)*.909))}.hero .actividad{text-align:center}}
+/* v21: titulo en dos renglones y album */
+.h-arbol .h-nom{display:inline-block;white-space:nowrap;max-width:100%}
+.alb{margin:14px auto 4px;max-width:520px}
+.alb-t{margin:0 0 8px;font-weight:800;letter-spacing:.02em}
+.alb-f{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.alb-b{width:58px;height:58px;border-radius:50%;padding:0;border:3px solid var(--oro);overflow:hidden;background:#0003;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.3);animation:albE .5s cubic-bezier(.3,1.5,.5,1) both}
+.alb-b img{width:100%;height:100%;object-fit:cover;display:block}
+.alb-b.cerrado img{filter:saturate(.85)}
+@keyframes albE{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+.alb-n{margin:8px 0 0;font-size:14px;opacity:.9}
+.alb-lb{position:fixed;inset:0;z-index:300;background:rgba(6,14,11,.94);display:none;align-items:center;justify-content:center}
+.alb-lb.ver{display:flex}
+.alb-lb img{max-width:94vw;max-height:84vh;border-radius:14px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.alb-x,.alb-p,.alb-s{position:absolute;background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:50%;width:46px;height:46px;font-size:28px;line-height:46px;cursor:pointer}
+.alb-x{top:14px;right:14px}.alb-p{left:10px;top:50%;margin-top:-23px}.alb-s{right:10px;top:50%;margin-top:-23px}
+.alb-c{position:absolute;top:24px;left:0;right:0;text-align:center;color:#fff;font-weight:800;opacity:.85;pointer-events:none}
+.pz-alb{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.pz-ab{position:relative;width:62px;height:62px;border-radius:12px;overflow:hidden;background:#eee;display:flex;align-items:center;justify-content:center}
+.pz-ab img{width:100%;height:100%;object-fit:cover}
+.pz-ab button{position:absolute;top:2px;right:2px;width:22px;height:22px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:15px;line-height:22px;padding:0;cursor:pointer}
+.pz-mas{border:2px dashed #b9b1a0;font-size:26px;color:#8a7f6a;cursor:pointer}
 .av-esc{position:absolute;left:6px;top:6px;width:68px;height:68px;border-radius:50%;object-fit:cover;border:3px solid var(--oro);box-shadow:0 4px 14px rgba(0,0,0,.35);z-index:2;animation:flotaE 4s ease-in-out infinite}
 .bienv{max-width:460px;margin:12px auto 0;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:16px;padding:10px 14px}.bienv p{margin:0 0 6px;font-weight:700;font-size:15.5px}
 .hero.claro .bienv{background:rgba(255,255,255,.55);border-color:rgba(0,0,0,.08)}
@@ -2103,11 +2144,44 @@ var VOZD=null;
 function personalizaHTML(r){var e=estiloDe(r),m=r.medios||{},ab=String(r.abre||''),fe=ab.slice(0,10),ho=ab.slice(11,16);
   return '<section class="secc" style="padding-bottom:0"><div class="wrap"><div class="panel"><h3>✨ Personaliza tu árbol</h3>'+
   '<div class="pz"><div><b>Tu foto</b><p class="pz-n">Aparece en tu árbol. La revisamos automáticamente.</p><div class="pz-foto">'+(m.foto?'<img src="'+esc(m.foto)+'" class="av-p">':'<span class="av-v">👤</span>')+'<label class="btn btn-claro btn-sm">📷 '+(m.foto?'Cambiar':'Subir foto')+'<input type="file" accept="image/*" id="p-foto" hidden></label>'+(m.foto?'<button class="btn btn-claro btn-sm" data-pz="quitar_foto">Quitar</button>':'')+'</div></div>'+
+  '<div><b>📸 Álbum de fotos</b><p class="pz-n">Hasta 10 fotos. Se ven en chiquito; en grande solo después de dejar su mensaje o regalo.</p><div class="pz-alb">'+(r.album||[]).map(function(f){return '<span class="pz-ab"><img src="'+esc(f.th)+'" alt=""><button data-alb-q="'+f.id+'" aria-label="Quitar foto">×</button></span>'}).join('')+((r.album||[]).length<10?'<label class="pz-ab pz-mas">＋<input type="file" accept="image/*" multiple id="p-alb" hidden></label>':'')+'</div><p class="pz-n">'+(r.album||[]).length+' de 10</p></div>'+
   '<div><b>Mensaje de bienvenida</b><p class="pz-n">Lo ven todos los que entran a tu árbol.</p><textarea id="p-bien" maxlength="200" rows="2" placeholder="Ej. ¡Gracias por pasar! Déjame un mensajito bonito 💛">'+esc(r.bienvenida||'')+'</textarea><div class="pz-voz">'+(m.voz?'<audio controls src="'+esc(m.voz)+'" style="height:36px;max-width:200px"></audio><button class="btn btn-claro btn-sm" data-pz="quitar_voz">Quitar voz</button>':'<span id="p-voz"></span>')+'</div><button class="btn btn-pino btn-sm" data-pz="bien">Guardar bienvenida</button></div>'+
   '<div><b>Fondo</b><div class="temas">'+Object.keys(FONDO_N).map(function(k){return '<button class="chip'+((e.f||'')===k?' activo':'')+'" data-fondo-a="'+k+'"><i style="background:'+(FONDOS[k]||'linear-gradient(135deg,#ccc,#888)')+'"></i>'+FONDO_N[k]+'</button>'}).join('')+'</div>'+
   '<b style="display:block;margin-top:10px">Efecto</b><div class="temas">'+Object.keys(PARTS).map(function(k){return '<button class="chip'+((e.p||'')===k?' activo':'')+'" data-efecto="'+k+'">'+PARTS[k]+'</button>'}).join('')+'</div></div>'+
   (r.abierto?'':'<div><b>Fecha y hora de apertura</b><p class="pz-n">Cámbiala cuando quieras antes de que se abra.</p><div class="fila"><input type="date" id="p-fecha" value="'+esc(fe)+'"><input type="time" id="p-hora" value="'+esc(ho||'00:00')+'"><button class="btn btn-pino btn-sm" data-pz="fecha">Guardar</button></div></div>')+
   '</div></div></div></section>'}
+/* ---- v21: album de fotos (miniaturas a todos; en grande despues de dejar mensaje) ---- */
+function albK(){return 'uoarbol_alb_'+C.codigo}
+function albG(){if(estado&&estado.albg)return estado.albg;try{return localStorage.getItem(albK())||''}catch(e){return ''}}
+function albGuarda(g){try{localStorage.setItem(albK(),g)}catch(e){}}
+function albumHTML(r){var a=r.album||[];if(!a.length)return '';var g=albG();
+  return '<div class="alb"><p class="alb-t">📸 El álbum de '+esc(r.nombre)+'</p><div class="alb-f">'+a.map(function(f,i){return '<button class="alb-b'+(g?'':' cerrado')+'" data-alb="'+i+'" style="animation-delay:'+(i*70)+'ms" aria-label="Foto '+(i+1)+'"><img src="'+esc(f.th)+'" alt="" loading="lazy"></button>'}).join('')+'</div>'+
+  '<p class="alb-n">'+(g?'Toca una foto para ver el álbum completo':'💌 Deja un mensaje o un regalo y mira el álbum completo')+'</p></div>'}
+function albAbre(i){var a=(estado&&estado.album)||[],g=albG();if(!a.length)return;
+  if(!g){toast('💌 Deja tu mensaje o regalo y se abre el álbum completo');if(typeof modalRegalo==='function')modalRegalo();return}
+  var lb=$('#alb-lb');if(!lb){lb=document.createElement('div');lb.id='alb-lb';lb.className='alb-lb';document.body.appendChild(lb)}
+  var k=i;function url(f){return f.th.replace('&s=1','')+'&g='+encodeURIComponent(g)}
+  function pon(){lb.innerHTML='<button class="alb-x" data-albx aria-label="Cerrar">×</button><div class="alb-c">'+(k+1)+' / '+a.length+'</div>'+(a.length>1?'<button class="alb-p" data-albm="-1" aria-label="Anterior">‹</button><button class="alb-s" data-albm="1" aria-label="Siguiente">›</button>':'')+'<img src="'+esc(url(a[k]))+'" alt="Foto '+(k+1)+'">';
+    if(a[k+1]){var p=new Image();p.src=url(a[k+1])}}
+  lb._mv=function(d){k=(k+d+a.length)%a.length;pon()};pon();lb.classList.add('ver');document.body.style.overflow='hidden'}
+function albCierra(){var lb=$('#alb-lb');if(lb){lb.classList.remove('ver');lb.innerHTML=''}document.body.style.overflow=''}
+document.addEventListener('click',function(e){var t=e.target;
+  var b=t.closest('[data-alb]');if(b){e.preventDefault();albAbre(+b.getAttribute('data-alb'));return}
+  if(t.closest('[data-albx]')||t.id==='alb-lb'){albCierra();return}
+  var m=t.closest('[data-albm]');if(m){$('#alb-lb')._mv(+m.getAttribute('data-albm'));return}
+  var q=t.closest('[data-alb-q]');if(q){q.disabled=true;api('perfil',{codigo:C.codigo,clave:clave,quitar_album:q.getAttribute('data-alb-q')}).then(function(x){toast(x.ok?'Foto quitada':(x.error||'No se pudo'));cargar()});return}});
+document.addEventListener('keydown',function(e){var lb=$('#alb-lb');if(!lb||!lb.classList.contains('ver'))return;if(e.key==='Escape')albCierra();if(e.key==='ArrowRight')lb._mv(1);if(e.key==='ArrowLeft')lb._mv(-1)});
+(function(){var x0=null;document.addEventListener('touchstart',function(e){if(e.target.closest('#alb-lb'))x0=e.touches[0].clientX},{passive:true});
+  document.addEventListener('touchend',function(e){if(x0===null)return;var d=e.changedTouches[0].clientX-x0;x0=null;var lb=$('#alb-lb');if(lb&&Math.abs(d)>45)lb._mv(d<0?1:-1)},{passive:true})})();
+document.addEventListener('change',function(e){if(e.target.id!=='p-alb')return;var fs=[].slice.call(e.target.files||[]);e.target.value='';var hay=((estado&&estado.album)||[]).length,lib=10-hay;
+  if(fs.length>lib){toast('Solo caben '+lib+' fotos más');fs=fs.slice(0,lib)}if(!fs.length)return;var ok=0,i=0;
+  (function sig(){if(i>=fs.length){toast(ok?'📸 '+ok+' foto'+(ok>1?'s':'')+' en tu álbum':'No se subió ninguna foto');cargar();return}var f=fs[i++];
+    if(!/^image\//.test(f.type)){sig();return}toast('Subiendo foto '+i+' de '+fs.length+'…');
+    comprime(f).then(function(x){return revisaFoto(x.canvas).then(function(rv){if(!rv.ok){toast('🚫 Una foto no está permitida');return}
+      return apiArch('perfil',{codigo:C.codigo,clave:clave},{album:x.blob}).then(function(y){if(y.ok)ok++;else toast(y.error||'No se pudo')})})}).catch(function(){}).then(sig)})()});
+/* v21: el nombre va en una sola linea, debajo de "El árbol de" */
+function ajustaNom(){var e=$('.h-nom');if(!e)return;e.style.fontSize='';var w=e.parentNode.clientWidth,s=e.scrollWidth;if(s>w&&w>0)e.style.fontSize=Math.max(.5,w/s*.97).toFixed(3)+'em'}
+window.addEventListener('resize',function(){ajustaNom()});try{document.fonts.ready.then(function(){ajustaNom()})}catch(e){}
 var PZ={voz:null};
 function initPersonaliza(r){var v=$('#p-voz');if(v){grabadora(v,30,function(b){PZ.voz=b})}
   var pf=$('#p-foto');if(pf)pf.addEventListener('change',function(){eligeFoto(pf,function(b){if(!b)return;toast('Subiendo…');apiArch('perfil',{codigo:C.codigo,clave:clave},{foto:b}).then(function(x){toast(x.ok?'📷 ¡Listo, ya está tu foto!':(x.error||'No se pudo'));cargar()})})})}
@@ -2125,7 +2199,7 @@ function accionesPZ(t){
     apiArch('perfil',d,ar).then(function(x){t.disabled=false;if(!x.ok){toast(x.error||'No se pudo');return}PZ.voz=null;toast(a==='fecha'?'📅 Fecha guardada':'✨ Guardado');cargar()});return true}
   if(t.hasAttribute('data-voz-dueno')){var u=(estado.medios||{}).voz;if(!u)return true;if(!VOZD){VOZD=new Audio()}if(!VOZD.paused&&VOZD.src===u){VOZD.pause();t.textContent='▶ Escuchar su voz';return true}SON.para&&SON.para();VOZD.src=u;VOZD.play();t.textContent='⏸ Pausar';VOZD.onended=function(){t.textContent='▶ Escuchar su voz'};return true}
   if(t.hasAttribute('data-reportar')){if(!confirm('¿Reportar la foto, la voz o el mensaje de bienvenida de este árbol por contenido indebido? Se ocultará mientras lo revisamos.'))return true;
-    ['texto','foto','voz'].forEach(function(q){api('reportar',{codigo:C.codigo,que:q},true)});toast('🚩 Gracias, lo revisaremos');var b=t.closest('.bienv');if(b)b.remove();var av=$('.av-esc');if(av)av.remove();return true}
+    ['texto','foto','voz','album'].forEach(function(q){api('reportar',{codigo:C.codigo,que:q},true)});toast('🚩 Gracias, lo revisaremos');var b=t.closest('.bienv');if(b)b.remove();var av=$('.av-esc');if(av)av.remove();return true}
   return false}
 /* aviso para presumir el árbol en redes al llegar a 5, 10 y 20 mensajes (una vez por meta) */
 function presume(r){if(!r.dueno||r.abierto)return;var n=r.regalos.length,meta=n>=20?20:n>=10?10:n>=5?5:0;if(!meta)return;var k='uoarbol_presume_'+C.codigo,ya=0;try{ya=parseInt(localStorage.getItem(k)||'0',10)}catch(e){}if(ya>=meta)return;
@@ -2494,12 +2568,12 @@ function pinta(){
   var oc=EV.e+' '+(r.ocasion==='fecha'?'Su día':EV.n);
   var h='';
   if(r.dueno){h+='<div class="dueno-bar">👑 Estás viendo tu árbol como dueño. Guarda tu enlace secreto para poder editarlo desde otro celular.</div>'}
-  h+='<section class="hero'+(claroDe(r)?' claro':'')+'"'+(fondoDe(r)?' style="background:'+fondoDe(r)+'"':'')+' data-fx="'+fxDe(r)+'"><div class="nieve" id="nv"></div><button class="musica" data-musica>'+(SON.on?'⏸ Música':'▶ Música')+'</button><div class="wrap centro"><p style="margin:0 0 6px;font-weight:800;letter-spacing:.05em;opacity:.85">'+oc.toUpperCase()+'</p><h1>'+esc(tituloDe(r))+' <em>'+esc((r.tipo==='familia'&&/^familia\b/i.test(r.nombre)&&/ (de|para)$/.test(tituloDe(r))?'la ':'')+r.nombre)+'</em></h1>'+
+  h+='<section class="hero'+(claroDe(r)?' claro':'')+'"'+(fondoDe(r)?' style="background:'+fondoDe(r)+'"':'')+' data-fx="'+fxDe(r)+'"><div class="nieve" id="nv"></div><button class="musica" data-musica>'+(SON.on?'⏸ Música':'▶ Música')+'</button><div class="wrap centro"><p style="margin:0 0 6px;font-weight:800;letter-spacing:.05em;opacity:.85">'+oc.toUpperCase()+'</p><h1 class="h-arbol">'+esc(tituloDe(r))+'<br><em class="h-nom">'+esc((r.tipo==='familia'&&/^familia\b/i.test(r.nombre)&&/ (de|para)$/.test(tituloDe(r))?'la ':'')+r.nombre)+'</em></h1>'+
   '<div class="escena'+(r.abierto?' abierto':'')+'" id="esc">'+escenaSVG(r.regalos,{tema:r.tema,abre:r.abre,nuevos:window.UOARBOL_NUEVO?1:nuevos})+(r.medios&&r.medios.foto?'<img class="av-esc" src="'+esc(r.medios.foto)+'" alt="Foto de '+esc(r.nombre)+'">':'')+'</div>'+
   '<div class="nivel-chip">'+['','🌱','✨','💡','🌟'][nivelDe(r.regalos.length)]+' Nivel '+nivelDe(r.regalos.length)+'</div>'+bienvenidaHTML(r)+
   '<p style="margin:12px 0 0;font-size:17px"><b>'+r.regalos.length+'</b> '+(esArbol(r.tema)?(r.regalos.length===1?'regalo':'regalos')+' bajo el árbol':(r.regalos.length===1?'mensaje secreto':'mensajes secretos'))+' · '+(r.abierto?'¡ya se abrieron!':'se abren el <b>'+esc(r.abre_txt)+'</b>')+'</p>'+
   (r.abierto?'':'<div class="cuenta" id="cuenta"></div>')+
-  '<div class="acciones">'+(r.dueno?(r.abierto&&r.regalos.length?'<button class="btn btn-rojo" data-abrir>🎁 Abrir mis regalos uno por uno</button>':'')+'<a class="btn btn-oro" href="#compartir">📤 Compartir mi árbol</a><a class="btn btn-claro" href="#deseos" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.4)">✨ Mi lista de deseos</a>':'<button class="btn btn-rojo" data-regalar>🎁 Dejar un regalo con mensaje</button>'+(r.deseos.length?'<a class="btn btn-oro" href="#deseos">✨ Ver su lista de deseos</a>':'')+(r.tarjeta?'<a class="btn btn-claro" href="#tarjetas">🎟️ Regalar tarjeta</a>':''))+'</div>'+(r.dueno?'<p class="nota-op">💌 Lo más bonito de tu árbol son los mensajes secretos: solo tú los lees cuando se abra. Que te regalen algo de tu lista o una tarjeta siempre es opcional.</p>':'<p class="nota-op">💌 '+(r.tipo==='recuerdo'?'Deja unas palabras de cariño: ':r.tipo==='familia'?'Seas de la familia o un conocido, deja tus buenos deseos para toda la familia: ':'Lo principal es tu mensaje: ')+quienLee(r)+(r.tipo==='recuerdo'?'.':' cuando se abra. Regalar algo de su lista o una tarjeta es totalmente opcional.')+'</p>')+'</div></section>';
+  albumHTML(r)+'<div class="acciones">'+(r.dueno?(r.abierto&&r.regalos.length?'<button class="btn btn-rojo" data-abrir>🎁 Abrir mis regalos uno por uno</button>':'')+'<a class="btn btn-oro" href="#compartir">📤 Compartir mi árbol</a><a class="btn btn-claro" href="#deseos" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.4)">✨ Mi lista de deseos</a>':'<button class="btn btn-rojo" data-regalar>🎁 Dejar un regalo con mensaje</button>'+(r.deseos.length?'<a class="btn btn-oro" href="#deseos">✨ Ver su lista de deseos</a>':'')+(r.tarjeta?'<a class="btn btn-claro" href="#tarjetas">🎟️ Regalar tarjeta</a>':''))+'</div>'+(r.dueno?'<p class="nota-op">💌 Lo más bonito de tu árbol son los mensajes secretos: solo tú los lees cuando se abra. Que te regalen algo de tu lista o una tarjeta siempre es opcional.</p>':'<p class="nota-op">💌 '+(r.tipo==='recuerdo'?'Deja unas palabras de cariño: ':r.tipo==='familia'?'Seas de la familia o un conocido, deja tus buenos deseos para toda la familia: ':'Lo principal es tu mensaje: ')+quienLee(r)+(r.tipo==='recuerdo'?'.':' cuando se abra. Regalar algo de su lista o una tarjeta es totalmente opcional.')+'</p>')+'</div></section>';
   h+=patroHTML(r);
   if(r.dueno){
     h+='<section class="secc" style="padding-bottom:0"><div class="wrap"><div class="panel'+(nuevo?'':' oculto')+'" id="p-nuevo"><h3>🎉 ¡Tu árbol está listo!</h3><p style="margin:0 0 10px">Este es tu <b>enlace secreto de dueño</b>: con él puedes editar tu lista desde cualquier celular. Guárdalo y no lo compartas.</p><div class="fila"><input readonly id="lk-dueno" value="'+esc(link+'#k='+clave)+'"><button class="btn btn-pino btn-sm" data-copiar="#lk-dueno">Copiar</button></div><p style="margin:12px 0 6px">Y este es el enlace para <b>compartir</b> con tu familia y amigos:</p><div class="fila"><input readonly id="lk-pub" value="'+esc(link)+'"><button class="btn btn-pino btn-sm" data-copiar="#lk-pub">Copiar</button></div><div class="acciones" style="justify-content:flex-start"><a class="btn btn-wa btn-sm" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent('🎄 Déjame un regalo en mi árbol y mira mi lista de deseos: '+link)+'">Compartir por WhatsApp</a></div></div></div></section>';
@@ -2528,7 +2602,7 @@ function pinta(){
   h+='<section class="secc" style="padding-top:0"><div class="wrap">'+canalesHTML()+(r.dueno?'':'<div class="centro" style="margin-top:18px"><a class="btn btn-oro" href="'+C.base+'">🎄 Crear mi propio árbol</a></div>')+'</div></section>';
   app.innerHTML=h;nieveCanvas($('#nv'),fxDe(r));if(r.dueno){initPersonaliza(r);if(r.tipo!=='recuerdo')setTimeout(function(){presume(r)},1800)}cargaMedios(app);if(!r.abierto){cuenta($('#cuenta'),r.abre)}ajustaRecuerdo(r);
   if(window.UOARBOL_Q&&$('#d-url')){$('#d-url').value=window.UOARBOL_Q;buscarDeseos(window.UOARBOL_Q,$('#d-buscar'))}window.UOARBOL_Q='';
-  escenaJS($('#esc'),{alTocar:function(g,i){var x=r.regalos[i]||{};burbuja(g,r.abierto?(r.dueno?'💌 Ábrelos uno por uno con el botón rojo':'🎉 ¡Estos regalos ya se abrieron!'):(x.emoji||'🎁')+' Un regalo de alguien que te quiere. 🔒 Envuelto hasta el '+r.abre_txt+'.')}});a3Limpia();a3Monta($('#esc'),r,{nuevos:window.UOARBOL_NUEVO?1:0});SON.auto(r);if($('#p-dis'))dockEscena($('#esc'),function(){return [$('#p-dis')]});else dockQuita();
+  escenaJS($('#esc'),{alTocar:function(g,i){var x=r.regalos[i]||{};burbuja(g,r.abierto?(r.dueno?'💌 Ábrelos uno por uno con el botón rojo':'🎉 ¡Estos regalos ya se abrieron!'):(x.emoji||'🎁')+' Un regalo de alguien que te quiere. 🔒 Envuelto hasta el '+r.abre_txt+'.')}});a3Limpia();a3Monta($('#esc'),r,{nuevos:window.UOARBOL_NUEVO?1:0});ajustaNom();SON.auto(r);if($('#p-dis'))dockEscena($('#esc'),function(){return [$('#p-dis')]});else dockQuita();
   if(r.dueno){previewCompartir('noche');if(nuevos>0&&!window.UOARBOL_NUEVO){setTimeout(function(){toast('🎁 ¡Te llegaron '+nuevos+(nuevos===1?' regalo nuevo':' regalos nuevos')+' desde tu última visita!');confeti()},700)}}
   if(window.UOARBOL_NUEVO){window.UOARBOL_NUEVO=0;setTimeout(confeti,500);var e0=$('#esc');if(e0)e0.scrollIntoView({behavior:'smooth',block:'center'})}
   Array.prototype.forEach.call(document.querySelectorAll('.j-abre'),function(e){e.textContent=r.abre_txt});
@@ -2563,7 +2637,7 @@ document.addEventListener('click',function(e){
   else if(t.hasAttribute('data-apartar')||t.hasAttribute('data-desapartar')){var q=t.hasAttribute('data-desapartar');if(!q&&!confirm('¿Lo vas a regalar tú? Lo apartamos para que nadie más lo compre. '+estado.nombre+' no se entera.'))return;
     api('apartar',{codigo:C.codigo,id:t.getAttribute(q?'data-desapartar':'data-apartar'),quitar:q?1:''},true).then(function(r){if(r.ok){toast(q?'Listo, quedó libre otra vez':'¡Apartado! Nadie más lo va a repetir');cargar()}else{toast(r.error||'No se pudo')}})}
   else if(t.hasAttribute('data-quitar')){if(!confirm('¿Quitarlo de tu árbol?'))return;api('quitar',{codigo:C.codigo,clave:clave,id:t.getAttribute('data-quitar')},true).then(function(){cargar()})}
-  else if(t.id==='r-enviar'){t.disabled=true;var emo=$('input[name=emo]:checked');apiArch('regalo',{codigo:C.codigo,de:$('#r-de').value,mensaje:$('#r-msg').value,icono:CJ.leg[CJS.c]||'rojo',caja:cajaCodigo(),emoji:emo?emo.value:'🎁'},ADJ).then(function(r){t.disabled=false;if(!r.ok){$('#r-err').textContent=r.error||'No se pudo';return}if(r.aviso)setTimeout(function(){toast('Tu mensaje quedó, pero: '+r.aviso)},1800);$('#m-regalo').classList.remove('ver');$('#r-msg').value='';toast('🎁 ¡Tu regalo quedó bajo el árbol!');window.UOARBOL_NUEVO=1;cargar()})}
+  else if(t.id==='r-enviar'){t.disabled=true;var emo=$('input[name=emo]:checked');apiArch('regalo',{codigo:C.codigo,de:$('#r-de').value,mensaje:$('#r-msg').value,icono:CJ.leg[CJS.c]||'rojo',caja:cajaCodigo(),emoji:emo?emo.value:'🎁'},ADJ).then(function(r){t.disabled=false;if(!r.ok){$('#r-err').textContent=r.error||'No se pudo';return}if(r.aviso)setTimeout(function(){toast('Tu mensaje quedó, pero: '+r.aviso)},1800);$('#m-regalo').classList.remove('ver');$('#r-msg').value='';if(r.albg)albGuarda(r.albg);toast(r.albg&&estado&&estado.album&&estado.album.length?'🎁 ¡Tu regalo quedó bajo el árbol! Ya puedes ver el álbum 📸':'🎁 ¡Tu regalo quedó bajo el árbol!');window.UOARBOL_NUEVO=1;cargar()})}
   else if(t.id==='d-buscar'){e.preventDefault();var u=$('#d-url').value.trim();$('#d-err').textContent='';$('#d-prev').innerHTML='';
     if(!/^https?:\/\//i.test(u)){if(u.length<2){$('#d-err').textContent='Escribe qué buscas, por ejemplo: bocina, audífonos, lego.';return}buscarDeseos(u,t);return}
     t.disabled=true;t.textContent='Buscando…';$('#d-res').innerHTML='';
@@ -2673,12 +2747,12 @@ function uoarbol_admin() {
     echo '<div class="wrap uoa"><h1>🎄 Árbol de regalos · estadísticas</h1><p class="uoa-sub">ultraofertas.mx/arbol · los mensajes son secretos de cada dueño: aquí solo se cuentan, nunca se muestran. <a href="' . esc_url(uoarbol_url('')) . '" target="_blank">Abrir el árbol</a> · <a href="' . esc_url(uoarbol_url('intercambio/')) . '" target="_blank">Intercambio</a></p>';
     echo '<style>.uoa-sub{color:#646970;margin-top:-4px}.uoa-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin:16px 0}.uoa-k{background:#fff;border:1px solid #dcdcde;border-radius:12px;padding:14px 16px;box-shadow:0 1px 2px rgba(0,0,0,.04)}.uoa-k span{display:block;color:#646970;font-size:12px;text-transform:uppercase;letter-spacing:.04em;font-weight:600}.uoa-k b{display:block;font-size:28px;line-height:1.2;margin-top:4px;color:#0d2a22}.uoa-k small{color:#2f8f68;font-weight:600}.uoa-c{display:grid;grid-template-columns:2fr 1fr;gap:14px;margin-bottom:14px}.uoa-p{background:#fff;border:1px solid #dcdcde;border-radius:12px;padding:16px}.uoa-p h2{margin:0 0 10px;font-size:15px}.uoa-p canvas{max-height:300px}.uoa-t{width:100%;border-collapse:collapse}.uoa-t th,.uoa-t td{text-align:left;padding:7px 8px;border-bottom:1px solid #f0f0f1;font-size:13px}.uoa-t th{color:#646970;font-weight:600}.uoa-h{font-size:13px;color:#646970;margin:-4px 0 10px}@media(max-width:960px){.uoa-c{grid-template-columns:1fr}}</style>';
     global $wpdb;
-    $repm = $wpdb->get_results('SELECT m.id, m.uso, m.tk, a.codigo, a.nombre FROM ' . uoarbol_t('m') . ' m JOIN ' . uoarbol_t('a') . " a ON a.id=m.arbol_id WHERE m.reportado=1 AND m.uso IN ('foto','voz') ORDER BY m.id DESC LIMIT 50", ARRAY_A);
+    $repm = $wpdb->get_results('SELECT m.id, m.uso, m.tk, a.codigo, a.nombre FROM ' . uoarbol_t('m') . ' m JOIN ' . uoarbol_t('a') . " a ON a.id=m.arbol_id WHERE m.reportado=1 AND m.uso IN ('foto','voz','album') ORDER BY m.id DESC LIMIT 50", ARRAY_A);
     $rept = $wpdb->get_results('SELECT id, codigo, nombre, bienvenida FROM ' . uoarbol_t('a') . ' WHERE bien_rep=1 ORDER BY id DESC LIMIT 50', ARRAY_A);
     $nrep = count($repm) + count($rept); $nonce = wp_create_nonce('uoarbol_rev'); $aj = admin_url('admin-ajax.php');
     echo '<div class="uoa-p" style="margin:12px 0;border-color:' . ($nrep ? '#d63638' : '#dcdcde') . '"><h2>🚩 Reportes por revisar (' . $nrep . ')</h2>' . ($nrep ? '<p style="margin-top:0;color:#646970">Lo reportado está oculto al público hasta que lo apruebes. «Aprobar» lo vuelve a mostrar y ya no se puede volver a reportar; «Borrar» lo elimina.</p>' : '<p style="margin:0;color:#646970">Nada reportado. Solo aparecen aquí la foto, la nota de voz y la bienvenida públicas de cada árbol (nunca los mensajes secretos).</p>');
     foreach ($repm as $r) { $u = esc_url($aj . '?action=uoarbol&op=media&m=' . (int) $r['id'] . '&t=' . $r['tk']);
-        echo '<div class="uoa-rep">' . ($r['uso'] === 'foto' ? '<img src="' . $u . '" style="max-width:160px;max-height:160px;border-radius:8px">' : '<audio controls preload="none" src="' . $u . '"></audio>') . '<div><b>' . esc_html($r['nombre']) . '</b> · ' . esc_html($r['codigo']) . ' · ' . ($r['uso'] === 'foto' ? 'foto' : 'nota de voz') . '<br><button class="button button-primary" data-rev="media" data-id="' . (int) $r['id'] . '" data-acc="aprobar">Aprobar</button> <button class="button" data-rev="media" data-id="' . (int) $r['id'] . '" data-acc="borrar">Borrar</button></div></div>'; }
+        echo '<div class="uoa-rep">' . ($r['uso'] !== 'voz' ? '<img src="' . $u . '" style="max-width:160px;max-height:160px;border-radius:8px">' : '<audio controls preload="none" src="' . $u . '"></audio>') . '<div><b>' . esc_html($r['nombre']) . '</b> · ' . esc_html($r['codigo']) . ' · ' . ($r['uso'] === 'foto' ? 'foto' : ($r['uso'] === 'album' ? 'foto del álbum' : 'nota de voz')) . '<br><button class="button button-primary" data-rev="media" data-id="' . (int) $r['id'] . '" data-acc="aprobar">Aprobar</button> <button class="button" data-rev="media" data-id="' . (int) $r['id'] . '" data-acc="borrar">Borrar</button></div></div>'; }
     foreach ($rept as $r) { echo '<div class="uoa-rep"><div style="max-width:420px">«' . esc_html($r['bienvenida']) . '»</div><div><b>' . esc_html($r['nombre']) . '</b> · ' . esc_html($r['codigo']) . ' · bienvenida<br><button class="button button-primary" data-rev="texto" data-id="' . (int) $r['id'] . '" data-acc="aprobar">Aprobar</button> <button class="button" data-rev="texto" data-id="' . (int) $r['id'] . '" data-acc="borrar">Borrar</button></div></div>'; }
     echo '</div><style>.uoa-rep{display:flex;gap:14px;align-items:center;padding:10px 0;border-top:1px solid #f0f0f1}</style><script>document.addEventListener("click",function(e){var b=e.target.closest("[data-rev]");if(!b)return;b.disabled=true;var p=new URLSearchParams({action:"uoarbol",op:"rev",n:' . wp_json_encode($nonce) . ',que:b.dataset.rev,id:b.dataset.id,acc:b.dataset.acc});fetch(' . wp_json_encode($aj) . ',{method:"POST",body:p}).then(function(r){return r.json()}).then(function(x){if(x.ok){b.closest(".uoa-rep").remove()}else{b.disabled=false;alert("No se pudo")}})})</script>';
     $pa = get_option('uoarbol_patro', array()); if (!is_array($pa)) { $pa = array(); } $pa += array('on' => 0, 'marca' => '', 'url' => '', 'logo' => '', 'texto' => '', 'desde' => '', 'hasta' => '');
