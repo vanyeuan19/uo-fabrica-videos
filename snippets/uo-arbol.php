@@ -1129,6 +1129,8 @@ h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.12;margin:0 0 10px}
 .cj-mats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.cj-m{display:flex;flex-direction:column;align-items:center;gap:2px;border:1.5px solid var(--borde);background:#fff;border-radius:12px;padding:7px 2px 6px;cursor:pointer;color:var(--tinta)}.cj-m b{font:800 11.5px Nunito,sans-serif}.cj-m i{font:italic 10.5px Georgia,serif;color:var(--gris)}.cj-m.on{border-color:var(--tinta);box-shadow:0 0 0 2px var(--tinta)}
 .cj-sw{display:flex;flex-wrap:wrap;gap:7px}.cj-sw button{width:30px;height:30px;border-radius:50%;border:2px solid rgba(0,0,0,.12);cursor:pointer;padding:0}.cj-sw button.on{box-shadow:0 0 0 2px var(--papel),0 0 0 4px var(--tinta)}
 .escena canvas.a3{position:absolute;left:0;top:0;display:none;touch-action:none;z-index:2;cursor:grab}.escena.con3d canvas.a3{display:block}.escena.con3d>svg.escena-svg{visibility:hidden}
+/* v20: mientras se ve en 3D, los regalos del plano no animan; al pasar a plano entran de nuevo (Safari no los pintaba) */
+.escena.con3d>svg.escena-svg .regalo-in,.escena.con3d>svg.escena-svg .tapa{animation:none}
 .a3-bt{position:absolute;right:6px;bottom:6px;z-index:3;border:0;border-radius:999px;background:rgba(0,0,0,.42);color:#fff;font:800 12px Nunito,sans-serif;padding:6px 11px;cursor:pointer}
 .a3-pista{position:absolute;left:50%;top:12px;transform:translateX(-50%);z-index:3;background:rgba(0,0,0,.5);color:#fff;font:800 13px Nunito,sans-serif;padding:7px 13px;border-radius:999px;transition:opacity .6s;pointer-events:none;white-space:nowrap}.a3-pista.fuera{opacity:0}.escena:not(.con3d) .a3-pista{display:none}
 @media (max-width:380px){.cj-mats{grid-template-columns:repeat(2,1fr)}}
@@ -1722,7 +1724,7 @@ function a3Monta(cont,r,opt){
   requestAnimationFrame(cuadro);
   /* botón para cambiar a plano y volver */
   var bt=document.createElement('button');bt.type='button';bt.className='a3-bt';bt.textContent=pref==='0'?'🔄 Ver en 3D':'Ver plano';cont.appendChild(bt);
-  bt.onclick=function(){var on=cont.classList.toggle('con3d');bt.textContent=on?'Ver plano':'🔄 Ver en 3D';try{localStorage.setItem('uoarbol3d',on?'1':'0')}catch(_){}};
+  bt.onclick=function(){var on=cont.classList.toggle('con3d');if(!on){var sv=cont.querySelector('svg.escena-svg');if(sv){sv.style.display='none';void sv.getBoundingClientRect();sv.style.display=''}}bt.textContent=on?'Ver plano':'🔄 Ver en 3D';try{localStorage.setItem('uoarbol3d',on?'1':'0')}catch(_){}};
   A3.vivos.push(function(){vivo=false;if(ro)ro.disconnect();if(io)io.disconnect();rd.dispose()});
  }).catch(function(){/* sin 3D: se queda el árbol plano */});
 }
