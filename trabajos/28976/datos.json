@@ -1,0 +1,78 @@
+{
+    "id": 28976,
+    "marca": "Samsung",
+    "modelo": "Smart TV 58 Crystal UHD",
+    "antes": 11699,
+    "precio": 6889,
+    "color": "#3fb6ff",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41LkKn9TBcL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41o0fZJCswL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/21gb00wISoL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Quieres una tele de 58 pulgadas?",
+            "voz": "¿Buscas una pantalla gigante sin gastar de más?",
+            "sub": "¿Buscas una pantalla gigante sin gastar de más?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Smart TV 58 Crystal UHD",
+            "detalle": "pantalla de 58 pulgadas con escalado 4K",
+            "voz": "Es una Smart TV Samsung de cincuenta y ocho pulgadas con Crystal UHD, perfecta para tu sala y disfrutar tus series.",
+            "sub": "Es una Smart TV Samsung de 58 pulgadas con Crystal UHD, perfecta para tu sala y disfrutar tus series."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Crystal UHD",
+                    "Optimiza colores y contraste en tiempo real"
+                ],
+                [
+                    "",
+                    "Escalado 4K",
+                    "Mejora la resolución de todo tu contenido"
+                ],
+                [
+                    "",
+                    "TV Plus",
+                    "Acceso a canales gratuitos ilimitados"
+                ]
+            ],
+            "voz": "Tiene Crystal UHD que optimiza colores en tiempo real. Cuenta con escalado cuatro K para mejor resolución. E incluye TV Plus con canales gratuitos.",
+            "sub": "Tiene Crystal UHD que optimiza colores en tiempo real. Cuenta con escalado 4K para mejor resolución. E incluye TV Plus con canales gratuitos."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Sala",
+                "Streaming",
+                "Películas"
+            ],
+            "voz": "Cómprala ahora en UltraOfertas para renovar tu entretenimiento con gran tamaño, imagen superior y canales gratis sin suscripción.",
+            "sub": "Cómprala ahora en UltraOfertas para renovar tu entretenimiento con gran tamaño, imagen superior y canales gratis sin suscripción."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba once mil seiscientos noventa y nueve pesos. Hoy está en seis mil ochocientos ochenta y nueve pesos. Te ahorras cuatro mil ochocientos diez.",
+            "sub": "Antes $11,699. Hoy $6,889. Te ahorras $4,810."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
