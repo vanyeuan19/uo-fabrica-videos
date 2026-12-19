@@ -1,0 +1,78 @@
+{
+    "id": 29049,
+    "marca": "Ring",
+    "modelo": "Videotimbre Ring 2021",
+    "antes": 1799,
+    "precio": 199,
+    "color": "#ff8a1f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/31Ec6T3THqL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51+x-WnQHsL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41PUaCuW9VL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Quién toca a tu puerta?",
+            "voz": "Descubre quién toca a tu puerta desde tu teléfono.",
+            "sub": "Descubre quién toca a tu puerta desde tu teléfono."
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Videotimbre Ring 2021",
+            "detalle": "Video HD y alimentación cableada continua",
+            "voz": "Es el videotimbre cableado Ring HD mil ochenta p, ideal para vigilar tu entrada sin recargar baterías.",
+            "sub": "Es el videotimbre cableado Ring HD 1080p, ideal para vigilar tu entrada sin recargar baterías."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Video HD de 1080p",
+                    "Captura cada detalle con gran claridad."
+                ],
+                [
+                    "",
+                    "Detección avanzada",
+                    "Entérate antes de que toquen."
+                ],
+                [
+                    "",
+                    "Visión nocturna",
+                    "Visibilidad clara incluso en la oscuridad."
+                ]
+            ],
+            "voz": "Captura video en alta definición, detecta movimiento antes de que toque y ofrece visión nocturna nítida en la oscuridad.",
+            "sub": "Captura video en alta definición, detecta movimiento antes de que toque y ofrece visión nocturna nítida en la oscuridad."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Puerta",
+                "Seguridad",
+                "Hogar"
+            ],
+            "voz": "Consíguelo en UltraOfertas punto eme equis para tener energía continua sin cambiar baterías y alertas directas a tu celular.",
+            "sub": "Consíguelo en UltraOfertas.mx para tener energía continua sin cambiar baterías y alertas directas a tu celular."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba mil setecientos noventa y nueve pesos. Hoy está en ciento noventa y nueve pesos. Te ahorras mil seiscientos.",
+            "sub": "Antes $1,799. Hoy $199. Te ahorras $1,600."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
