@@ -1,0 +1,88 @@
+{
+    "plantilla": "top4",
+    "color": "#ffe600",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precios al momento de publicar; pueden cambiar.",
+    "tts": "edge",
+    "voz_edge": "es-MX-JorgeNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "titulo": "TOP 5",
+            "detalle": "Fragancias · Navidad",
+            "voz": "Las 5 mejores ofertas en fragancias de esta Navidad. Quédate hasta la número uno.",
+            "sub": "Las 5 mejores ofertas en fragancias de esta Navidad. Quédate hasta la número 1",
+            "kicker": "NAVIDAD"
+        },
+        {
+            "tipo": "item",
+            "n": 5,
+            "img": "img_0.jpg",
+            "nombre": "Dolce & Gabbana Blue Summer Vibes",
+            "antes": 1870,
+            "precio": 1008,
+            "pct": 46,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-VVKJ",
+            "voz": "Número 5: Dolce & Gabbana Blue Summer Vibes, de 1,870 a 1,008 pesos.",
+            "sub": "Número 5: Dolce & Gabbana Blue Summer Vibes, de $1,870 a $1,008"
+        },
+        {
+            "tipo": "item",
+            "n": 4,
+            "img": "img_1.jpg",
+            "nombre": "L'eau D'issey by Issey Miyake EDT",
+            "antes": 2079,
+            "precio": 849,
+            "pct": 59,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-WDC1",
+            "voz": "Número 4: L'eau D'issey by Issey Miyake EDT, de 2,079 a 849 pesos.",
+            "sub": "Número 4: L'eau D'issey by Issey Miyake EDT, de $2,079 a $849"
+        },
+        {
+            "tipo": "item",
+            "n": 3,
+            "img": "img_2.jpg",
+            "nombre": "Viktor & Rolf Bonbon Eau de",
+            "antes": 4140,
+            "precio": 2399,
+            "pct": 42,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-W2VA",
+            "voz": "Número 3: Viktor & Rolf Bonbon Eau de, de 4,140 a 2,399 pesos.",
+            "sub": "Número 3: Viktor & Rolf Bonbon Eau de, de $4,140 a $2,399"
+        },
+        {
+            "tipo": "item",
+            "n": 2,
+            "img": "img_3.jpg",
+            "nombre": "Original Penguin Iconic Blend Fragancia 3.4",
+            "antes": 907.93,
+            "precio": 514.18,
+            "pct": 43,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-WGN0",
+            "voz": "Número 2: Original Penguin Iconic Blend Fragancia 3.4, de 908 a 514 pesos.",
+            "sub": "Número 2: Original Penguin Iconic Blend Fragancia 3.4, de $908 a $514"
+        },
+        {
+            "tipo": "item",
+            "n": 1,
+            "img": "img_4.jpg",
+            "nombre": "Perry Ellis 18 For Women Eau",
+            "antes": 1300,
+            "precio": 502.01,
+            "pct": 61,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-W4N0",
+            "voz": "Número 1: Perry Ellis 18 For Women Eau, de 1,300 a 502 pesos.",
+            "sub": "Número 1: Perry Ellis 18 For Women Eau, de $1,300 a $502"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Cuál te llevas? Del 1 al 5",
+            "voz": "Los enlaces están en ultraofertas punto eme equis. ¿Cuál te llevas? Comenta su número.",
+            "sub": "Los enlaces están en ultraofertas.mx. ¿Cuál te llevas? Comenta su número"
+        }
+    ]
+}
