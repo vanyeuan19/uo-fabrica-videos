@@ -1,0 +1,78 @@
+{
+    "id": 29021,
+    "marca": "Armani Exchange",
+    "modelo": "AX2103 Plateado",
+    "antes": 3999,
+    "precio": 1789,
+    "color": "#ff8a1f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41m-aHDOUzL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/310ijLp0rFL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41baAO4JDdL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas un reloj versátil y formal?",
+            "voz": "¿Buscas un accesorio formal y casual para todos los días?",
+            "sub": "¿Buscas un accesorio formal y casual para todos los días?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "AX2103 Plateado",
+            "detalle": "Reloj para hombre de acero inoxidable",
+            "voz": "Es el reloj Armani Exchange de acero inoxidable en color plateado, ideal para hombres que buscan estilo en su rutina.",
+            "sub": "Es el reloj Armani Exchange AX2103 de acero inoxidable en color plateado, ideal para hombres que buscan estilo en su rutina."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Caja de 46 mm",
+                    "Caja de acero inoxidable con esfera negra"
+                ],
+                [
+                    "",
+                    "Movimiento de cuarzo",
+                    "Pantalla analógica con ventana de fecha"
+                ],
+                [
+                    "",
+                    "Resistente al agua",
+                    "Hasta 50 metros para natación breve"
+                ]
+            ],
+            "voz": "Tiene caja de acero de cuarenta y seis milímetros con esfera negra, movimiento de cuarzo analógico con fecha y resistencia al agua hasta cincuenta metros.",
+            "sub": "Tiene caja de acero de 46 mm con esfera negra, movimiento de cuarzo analógico con fecha y resistencia al agua hasta 50 m."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Acero inoxidable",
+                "Esfera negra",
+                "Cuarzo"
+            ],
+            "voz": "Conviene comprarlo porque su diseño plateado y duradero combina perfectamente con diferentes estilos de vestimenta en el uso cotidiano.",
+            "sub": "Conviene comprarlo porque su diseño plateado y duradero combina perfectamente con diferentes estilos de vestimenta en el uso cotidiano."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba tres mil novecientos noventa y nueve pesos. Hoy está en mil setecientos ochenta y nueve pesos. Te ahorras dos mil doscientos diez.",
+            "sub": "Antes $3,999. Hoy $1,789. Te ahorras $2,210."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
