@@ -1,0 +1,78 @@
+{
+    "id": 28981,
+    "marca": "Armani Exchange",
+    "modelo": "Reloj Armani Exchange AX2137",
+    "antes": 5149,
+    "precio": 2049,
+    "color": "#ff8a1f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41GMhjsw9pL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41izhhfwwfL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/416d2jcPcqL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas un reloj que destaque?",
+            "voz": "¿Quieres un reloj dorado que acapare todas las miradas?",
+            "sub": "¿Quieres un reloj dorado que acapare todas las miradas?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Reloj Armani Exchange AX2137",
+            "detalle": "Reloj dorado para hombre",
+            "voz": "Conoce este reloj para hombre con caja de acero de cuarenta y seis milímetros en tono dorado y esfera negra.",
+            "sub": "Conoce este reloj para hombre con caja de acero de 46 mm en tono dorado y esfera negra."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Caja de cuarenta y seis milímetros",
+                    "De acero inoxidable"
+                ],
+                [
+                    "",
+                    "Movimiento de cuarzo",
+                    "Pantalla analógica"
+                ],
+                [
+                    "",
+                    "Correa metálica",
+                    "Cierre de seguridad"
+                ]
+            ],
+            "voz": "Tiene caja de acero de cuarenta y seis milímetros. Cuenta con movimiento de cuarzo y pantalla analógica. Su correa metálica incluye cierre de seguridad.",
+            "sub": "Tiene caja de acero de 46 mm. Cuenta con movimiento de cuarzo y pantalla analógica. Su correa metálica incluye cierre de seguridad."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Casual",
+                "Oficina",
+                "Salidas"
+            ],
+            "voz": "Es ideal si buscas un accesorio llamativo y moderno para complementar tus atuendos cotidianos o formales con mucha personalidad.",
+            "sub": "Es ideal si buscas un accesorio llamativo y moderno para complementar tus atuendos cotidianos o formales con mucha personalidad."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba cinco mil ciento cuarenta y nueve pesos. Hoy está en dos mil cuarenta y nueve pesos. Te ahorras tres mil cien.",
+            "sub": "Antes $5,149. Hoy $2,049. Te ahorras $3,100."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
