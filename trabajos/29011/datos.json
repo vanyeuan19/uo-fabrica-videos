@@ -1,0 +1,78 @@
+{
+    "id": 29011,
+    "marca": "Hisense",
+    "modelo": "Hisense U6S 55 MiniLED",
+    "antes": 15899,
+    "precio": 8999,
+    "color": "#ff3d7f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41IuEx3p-WL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51HyvzSafyL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51snAwx7sfL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas calidad IMAX en tu casa?",
+            "voz": "¿Quieres una pantalla con tecnología MiniLED y ciento cuarenta y cuatro hertz nativos para jugar sin cortes?",
+            "sub": "¿Quieres una pantalla con tecnología MiniLED y 144Hz nativos para jugar sin cortes?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Hisense U6S 55 MiniLED",
+            "detalle": "Smart TV 4K con MiniLED y 144Hz",
+            "voz": "Conoce la Hisense U6S cincuenta y cinco pulgadas MiniLED, ideal para cinéfilos y gamers exigentes.",
+            "sub": "Conoce la Hisense U6S 55\" MiniLED, ideal para cinéfilos y gamers exigentes."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Tecnología MiniLED",
+                    "Brillo más intenso y contraste más preciso."
+                ],
+                [
+                    "",
+                    "144Hz nativos",
+                    "Modo juego con VRR y baja latencia."
+                ],
+                [
+                    "",
+                    "Subwoofer integrado",
+                    "Bajos profundos y potentes sin barra extra."
+                ]
+            ],
+            "voz": "Disfruta su tecnología MiniLED con contraste superior, los ciento cuarenta y cuatro hertz nativos para total fluidez y su subwoofer integrado con bajos potentes.",
+            "sub": "Disfruta su tecnología MiniLED con contraste superior, los 144Hz nativos para total fluidez y su subwoofer integrado con bajos potentes."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Gaming",
+                "Streaming",
+                "Cine"
+            ],
+            "voz": "Cómprala en UltraOfertas para elevar tus películas y juegos con calidad cuatro K y certificación IMAX Enhanced.",
+            "sub": "Cómprala en UltraOfertas para elevar tus películas y juegos con calidad 4K y certificación IMAX Enhanced."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba quince mil ochocientos noventa y nueve pesos. Hoy está en ocho mil novecientos noventa y nueve pesos. Te ahorras seis mil novecientos.",
+            "sub": "Antes $15,899. Hoy $8,999. Te ahorras $6,900."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
