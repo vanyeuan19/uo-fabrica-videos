@@ -1,0 +1,90 @@
+{
+    "plantilla": "top4",
+    "color": "#ffe600",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precios al momento de publicar; pueden cambiar.",
+    "tts": "gemini",
+    "voz_edge": "es-MX-JorgeNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "titulo": "TOP 5",
+            "detalle": "Audio · Navidad",
+            "voz": "Las 5 mejores ofertas en audífonos y bocinas de esta Navidad. Quédate hasta la número uno.",
+            "sub": "Las 5 mejores ofertas en audífonos y bocinas de esta Navidad. Quédate hasta la número 1",
+            "kicker": "NAVIDAD"
+        },
+        {
+            "tipo": "item",
+            "n": 5,
+            "img": "img_0.jpg",
+            "nombre": "JBL Wave Beam Auriculares True Wireless",
+            "antes": 1499,
+            "precio": 714.4,
+            "pct": 52,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-VSQE",
+            "voz": "Número 5: JBL Wave Beam Auriculares True Wireless, de 1,499 a 714 pesos.",
+            "sub": "Número 5: JBL Wave Beam Auriculares True Wireless, de $1,499 a $714"
+        },
+        {
+            "tipo": "item",
+            "n": 4,
+            "img": "img_1.jpg",
+            "nombre": "JBL Tune 680NC Auriculares Inalámbricos",
+            "antes": 1599,
+            "precio": 771.71,
+            "pct": 52,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-WCWH",
+            "voz": "Número 4: JBL Tune 680NC Auriculares Inalámbricos, de 1,599 a 772 pesos.",
+            "sub": "Número 4: JBL Tune 680NC Auriculares Inalámbricos, de $1,599 a $772"
+        },
+        {
+            "tipo": "item",
+            "n": 3,
+            "img": "img_2.jpg",
+            "nombre": "Bowers &amp; Wilkins Px8 Audífonos Inalámbri…",
+            "antes": 11889.76,
+            "precio": 7969.24,
+            "pct": 33,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-WBAK",
+            "voz": "Número 3: Bowers & Wilkins Px8 Audífonos, de 11,890 a 7,969 pesos.",
+            "sub": "Número 3: Bowers &amp; Wilkins Px8 Audífonos Inalámbri…, de $11,890 a $7,969"
+        },
+        {
+            "tipo": "item",
+            "n": 2,
+            "img": "img_3.jpg",
+            "nombre": "Sony WF-C510 Auriculares Bluetooth Inauditiv…",
+            "antes": 1549,
+            "precio": 639,
+            "pct": 59,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-WG6Q",
+            "voz": "Número 2: Sony Auriculares Bluetooth, de 1,549 a 639 pesos.",
+            "sub": "Número 2: Sony WF-C510 Auriculares Bluetooth Inauditiv…, de $1,549 a $639"
+        },
+        {
+            "tipo": "item",
+            "n": 1,
+            "img": "img_4.jpg",
+            "nombre": "Audífonos Gamer BOGAST Captain 700 Pro",
+            "antes": 2932,
+            "precio": 733.14,
+            "pct": 75,
+            "tienda": "Mercado Libre",
+            "codigo": "ULTRA-WE0D",
+            "voz": "Número 1: Audífonos Gamer BOGAST Captain 700 Pro, de 2,932 a 733 pesos.",
+            "sub": "Número 1: Audífonos Gamer BOGAST Captain 700 Pro, de $2,932 a $733"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Cuál te llevas? Del 1 al 5",
+            "voz": "Los enlaces están en ultraofertas punto eme equis. ¿Cuál te llevas? Comenta su número.",
+            "sub": "Los enlaces están en ultraofertas.mx. ¿Cuál te llevas? Comenta su número"
+        }
+    ],
+    "voz": "Fenrir",
+    "audio_unico": "voz_completa.wav"
+}
