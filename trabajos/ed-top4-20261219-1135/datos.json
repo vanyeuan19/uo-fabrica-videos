@@ -1,0 +1,88 @@
+{
+    "plantilla": "top4",
+    "color": "#ffe600",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precios al momento de publicar; pueden cambiar.",
+    "tts": "edge",
+    "voz_edge": "es-MX-JorgeNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "titulo": "TOP 5",
+            "detalle": "Cómputo · Navidad",
+            "voz": "Las 5 mejores ofertas en cómputo de esta Navidad. Quédate hasta la número uno.",
+            "sub": "Las 5 mejores ofertas en cómputo de esta Navidad. Quédate hasta la número 1",
+            "kicker": "NAVIDAD"
+        },
+        {
+            "tipo": "item",
+            "n": 5,
+            "img": "img_0.jpg",
+            "nombre": "EPOMAKER x Aula F75 Teclado Mecánico",
+            "antes": 1925.81,
+            "precio": 1232,
+            "pct": 36,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-VZVA",
+            "voz": "Número 5: EPOMAKER x Aula F75 Teclado Mecánico, de 1,926 a 1,232 pesos.",
+            "sub": "Número 5: EPOMAKER x Aula F75 Teclado Mecánico, de $1,926 a $1,232"
+        },
+        {
+            "tipo": "item",
+            "n": 4,
+            "img": "img_1.jpg",
+            "nombre": "Monitor Gamer Curvo Acer Nitro 27\"",
+            "antes": 4699,
+            "precio": 2999,
+            "pct": 36,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-W149",
+            "voz": "Número 4: Monitor Gamer Curvo Acer Nitro 27\", de 4,699 a 2,999 pesos.",
+            "sub": "Número 4: Monitor Gamer Curvo Acer Nitro 27\", de $4,699 a $2,999"
+        },
+        {
+            "tipo": "item",
+            "n": 3,
+            "img": "img_2.jpg",
+            "nombre": "Acer Monitor 27\" FHD IPS 120",
+            "antes": 3299,
+            "precio": 1999,
+            "pct": 39,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-W00D",
+            "voz": "Número 3: Acer Monitor 27\" FHD IPS 120, de 3,299 a 1,999 pesos.",
+            "sub": "Número 3: Acer Monitor 27\" FHD IPS 120, de $3,299 a $1,999"
+        },
+        {
+            "tipo": "item",
+            "n": 2,
+            "img": "img_3.jpg",
+            "nombre": "Logitech G515 Lightspeed TKL Blanco Teclado",
+            "antes": 2999,
+            "precio": 1799,
+            "pct": 40,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-WERN",
+            "voz": "Número 2: Logitech G515 Lightspeed TKL Blanco Teclado, de 2,999 a 1,799 pesos.",
+            "sub": "Número 2: Logitech G515 Lightspeed TKL Blanco Teclado, de $2,999 a $1,799"
+        },
+        {
+            "tipo": "item",
+            "n": 1,
+            "img": "img_4.jpg",
+            "nombre": "Control Inalámbrico DualSense Gray Camouflag…",
+            "antes": 1699,
+            "precio": 931.62,
+            "pct": 45,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-VZH4",
+            "voz": "Número 1: Control Inalámbrico DualSense Gray, de 1,699 a 932 pesos.",
+            "sub": "Número 1: Control Inalámbrico DualSense Gray Camouflag…, de $1,699 a $932"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Cuál te llevas? Del 1 al 5",
+            "voz": "Los enlaces están en ultraofertas punto eme equis. ¿Cuál te llevas? Comenta su número.",
+            "sub": "Los enlaces están en ultraofertas.mx. ¿Cuál te llevas? Comenta su número"
+        }
+    ]
+}
