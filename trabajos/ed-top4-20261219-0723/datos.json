@@ -1,0 +1,88 @@
+{
+    "plantilla": "top4",
+    "color": "#ffe600",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precios al momento de publicar; pueden cambiar.",
+    "tts": "edge",
+    "voz_edge": "es-MX-JorgeNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "titulo": "TOP 5",
+            "detalle": "Videojuegos · Navidad",
+            "voz": "Las 5 mejores ofertas en videojuegos de esta Navidad. Quédate hasta la número uno.",
+            "sub": "Las 5 mejores ofertas en videojuegos de esta Navidad. Quédate hasta la número 1",
+            "kicker": "NAVIDAD"
+        },
+        {
+            "tipo": "item",
+            "n": 5,
+            "img": "img_0.jpg",
+            "nombre": "Call of Duty",
+            "antes": 1399,
+            "precio": 825.41,
+            "pct": 41,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-W91M",
+            "voz": "Número 5: Call of Duty, de 1,399 a 825 pesos.",
+            "sub": "Número 5: Call of Duty, de $1,399 a $825"
+        },
+        {
+            "tipo": "item",
+            "n": 4,
+            "img": "img_1.jpg",
+            "nombre": "Razer BlackWidow V3 Tenkeyless Yellow Switch",
+            "antes": 2699,
+            "precio": 1499,
+            "pct": 44,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-WDH4",
+            "voz": "Número 4: Razer BlackWidow V3 Tenkeyless Yellow Switch, de 2,699 a 1,499 pesos.",
+            "sub": "Número 4: Razer BlackWidow V3 Tenkeyless Yellow Switch, de $2,699 a $1,499"
+        },
+        {
+            "tipo": "item",
+            "n": 3,
+            "img": "img_2.jpg",
+            "nombre": "Elden Ring PlayStation 5",
+            "antes": 1704,
+            "precio": 538.52,
+            "pct": 68,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-W8D8",
+            "voz": "Número 3: Elden Ring PlayStation 5, de 1,704 a 539 pesos.",
+            "sub": "Número 3: Elden Ring PlayStation 5, de $1,704 a $539"
+        },
+        {
+            "tipo": "item",
+            "n": 2,
+            "img": "img_3.jpg",
+            "nombre": "EA Sports FC 26",
+            "antes": 1799,
+            "precio": 459,
+            "pct": 74,
+            "tienda": "Mercado Libre",
+            "codigo": "ULTRA-WEN0",
+            "voz": "Número 2: EA Sports FC 26, de 1,799 a 459 pesos.",
+            "sub": "Número 2: EA Sports FC 26, de $1,799 a $459"
+        },
+        {
+            "tipo": "item",
+            "n": 1,
+            "img": "img_4.jpg",
+            "nombre": "EA Sports FC 26 PS5 Físico",
+            "antes": 1698,
+            "precio": 449,
+            "pct": 74,
+            "tienda": "Mercado Libre",
+            "codigo": "ULTRA-WEYZ",
+            "voz": "Número 1: EA Sports FC 26 PS5 Físico, de 1,698 a 449 pesos.",
+            "sub": "Número 1: EA Sports FC 26 PS5 Físico, de $1,698 a $449"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Cuál te llevas? Del 1 al 5",
+            "voz": "Los enlaces están en ultraofertas punto eme equis. ¿Cuál te llevas? Comenta su número.",
+            "sub": "Los enlaces están en ultraofertas.mx. ¿Cuál te llevas? Comenta su número"
+        }
+    ]
+}
