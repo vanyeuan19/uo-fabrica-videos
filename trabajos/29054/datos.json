@@ -1,0 +1,78 @@
+{
+    "id": 29054,
+    "marca": "Amazon México",
+    "modelo": "Ring Videotimbre Pro",
+    "antes": 5499,
+    "precio": 599,
+    "color": "#22e584",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/11vFm3c1WGL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41lNkokQ6UL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41VG6mCpDiL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Quién está en tu puerta?",
+            "voz": "Descubre quién toca con este videotimbre avanzado para tu hogar.",
+            "sub": "Descubre quién toca con este videotimbre avanzado para tu hogar."
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Ring Videotimbre Pro",
+            "detalle": "Video HD+ y detección 3D",
+            "voz": "Es el videotimbre Pro cableado de Amazon México, ideal para proteger la entrada principal de tu casa.",
+            "sub": "Es el videotimbre Pro cableado de Amazon México, ideal para proteger la entrada principal de tu casa."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Video HD+",
+                    "Vista completa de cuerpo entero"
+                ],
+                [
+                    "",
+                    "Movimiento 3D",
+                    "Alertas precisas y sin falsas alarmas"
+                ],
+                [
+                    "",
+                    "Cableado fijo",
+                    "Energía continua todo el tiempo"
+                ]
+            ],
+            "voz": "Disfruta video en alta definición de cuerpo entero. Cuenta con detección de movimiento tridimensional para alertas precisas. Y funciona con alimentación fija por cable.",
+            "sub": "Disfruta video en HD de cuerpo entero. Cuenta con detección de movimiento 3D para alertas precisas. Y funciona con alimentación fija por cable."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Entrada",
+                "Paquetes",
+                "Seguridad"
+            ],
+            "voz": "Cómpralo ya en UltraOfertas punto MX para proteger tu hogar y revisar tus entregas con total tranquilidad.",
+            "sub": "Cómpralo ya en UltraOfertas.mx para proteger tu hogar y revisar tus entregas con total tranquilidad."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba cinco mil cuatrocientos noventa y nueve pesos. Hoy está en quinientos noventa y nueve pesos. Te ahorras cuatro mil novecientos.",
+            "sub": "Antes $5,499. Hoy $599. Te ahorras $4,900."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
