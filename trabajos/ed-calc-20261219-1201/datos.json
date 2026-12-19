@@ -1,0 +1,77 @@
+{
+    "plantilla": "top4",
+    "color": "#ff7a00",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precios y promociones al momento de publicar; pueden cambiar.",
+    "tts": "gemini",
+    "voz_edge": "es-MX-DaliaNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "kicker": "NAVIDAD",
+            "titulo": "TU TARJETA",
+            "detalle": "te ahorra todavía más",
+            "voz": "Esta Navidad, tu tarjeta te puede ahorrar todavía más. Mira cuánto te queda cada oferta pagando con el banco correcto.",
+            "sub": "Esta Navidad tu tarjeta te ahorra todavía más. Mira cuánto te queda cada oferta"
+        },
+        {
+            "tipo": "item",
+            "n": 1,
+            "img": "img_0.jpg",
+            "nombre": "Bowers &amp; Wilkins Zeppelin Pro Edition",
+            "antes": 10939.69,
+            "precio": 9939.69,
+            "pct": 9,
+            "tienda": "Amazon + Banamex",
+            "codigo": "Bonificación",
+            "voz": "Bowers & Wilkins Zeppelin Pro Edition ya está en oferta en 10,940 pesos. Pagando con Banamex te bonifican 1,000 pesos, así que te sale en 9,940.",
+            "sub": "Bowers &amp; Wilkins Zeppelin Pro Edition: $10,940 → $9,940 con Banamex"
+        },
+        {
+            "tipo": "item",
+            "n": 2,
+            "img": "img_1.jpg",
+            "nombre": "Breville Barista Express BES870XL Máquina Es…",
+            "antes": 11998.98,
+            "precio": 10998.98,
+            "pct": 8,
+            "tienda": "Amazon + Banamex",
+            "codigo": "Bonificación",
+            "voz": "Breville Barista Express Máquina ya está en oferta en 11,999 pesos. Pagando con Banamex te bonifican 1,000 pesos, así que te sale en 10,999.",
+            "sub": "Breville Barista Express BES870XL Máquina Es…: $11,999 → $10,999 con Banamex"
+        },
+        {
+            "tipo": "item",
+            "n": 3,
+            "img": "img_2.jpg",
+            "nombre": "Hisense U6S 55\" MiniLED 4K Smart",
+            "antes": 8999,
+            "precio": 8099,
+            "pct": 10,
+            "tienda": "Amazon + Banamex",
+            "codigo": "Bonificación",
+            "voz": "Hisense U6S 55\" MiniLED 4K Smart ya está en oferta en 8,999 pesos. Pagando con Banamex te bonifican 900 pesos, así que te sale en 8,099.",
+            "sub": "Hisense U6S 55\" MiniLED 4K Smart: $8,999 → $8,099 con Banamex"
+        },
+        {
+            "tipo": "item",
+            "n": 4,
+            "img": "img_3.jpg",
+            "nombre": "Roborock QV 35A",
+            "antes": 8999,
+            "precio": 8099,
+            "pct": 10,
+            "tienda": "Amazon + Banamex",
+            "codigo": "Bonificación",
+            "voz": "Roborock QV 35A ya está en oferta en 8,999 pesos. Pagando con Banamex te bonifican 900 pesos, así que te sale en 8,099.",
+            "sub": "Roborock QV 35A: $8,999 → $8,099 con Banamex"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Con qué banco pagas?",
+            "voz": "Haz la cuenta con tu tarjeta en la calculadora bancaria de ultraofertas punto eme equis. Abre cualquier oferta y te dice cuánto pagas. ¿Con qué banco pagas? Coméntalo.",
+            "sub": "Calcula con tu tarjeta en ultraofertas.mx. ¿Con qué banco pagas?"
+        }
+    ],
+    "voz": "Kore",
+    "audio_unico": "voz_completa.wav"
+}
