@@ -1,0 +1,78 @@
+{
+    "id": 29215,
+    "marca": "JBL",
+    "modelo": "JBL Grip Altavoz Rojo",
+    "antes": 2199,
+    "precio": 1099,
+    "color": "#ff3d7f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/417PH7YVBGL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41zpGkOAoxL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51qRZK2UpnL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas un altavoz potente y resistente?",
+            "voz": "¿Quieres un altavoz compacto que resista todo?",
+            "sub": "¿Quieres un altavoz compacto que resista todo?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "JBL Grip Altavoz Rojo",
+            "detalle": "Altavoz compacto, resistente y con luz",
+            "voz": "Este altavoz JBL en color rojo es ideal para quienes buscan portabilidad y resistencia para el día a día.",
+            "sub": "Este altavoz JBL en color rojo es ideal para quienes buscan portabilidad y resistencia para el día a día."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Sonido y optimización",
+                    "Audio potente y menor distorsión"
+                ],
+                [
+                    "",
+                    "Batería",
+                    "Hasta 14 horas de reproducción"
+                ],
+                [
+                    "",
+                    "Resistencia",
+                    "Impermeable y contra caídas de 1 metro"
+                ]
+            ],
+            "voz": "Disfruta sonido potente. Tienes hasta catorce horas de batería. Cuenta con resistencia contra agua, polvo y caídas de un metro.",
+            "sub": "Disfruta sonido potente. Tienes hasta 14 horas de batería. Cuenta con resistencia contra agua, polvo y caídas de 1 metro."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Exteriores",
+                "Fiestas",
+                "Viajes"
+            ],
+            "voz": "Te conviene comprarlo porque combina diseño compacto, luz ambiental personalizable y conexión múltiple para tus reuniones.",
+            "sub": "Te conviene comprarlo porque combina diseño compacto, luz ambiental personalizable y conexión múltiple para tus reuniones."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba dos mil ciento noventa y nueve pesos. Hoy está en mil noventa y nueve pesos. Te ahorras mil cien.",
+            "sub": "Antes $2,199. Hoy $1,099. Te ahorras $1,100."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
