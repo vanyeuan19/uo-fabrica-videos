@@ -177,6 +177,7 @@ add_action('wp_ajax_uorep_trabajo', function () {
             if ($d['tipo'] === 'fb' && $ahora - (int) ($e['ult_fb'] ?? 0) < (int) $c['fb_entre'] * MINUTE_IN_SECONDS) { continue; }
             /* Grupos de WhatsApp: tope por grupo (3 al día), 8-14 min entre dos grupos y al menos 3 min después del canal. */
             if ($d['tipo'] === 'wag') {
+                $hh = (int) current_time('G'); if ($hh < 8 || $hh >= 23) { continue; } /* en grupos, no de noche */
                 if ((int) ($e['cuenta'][$k] ?? 0) >= (int) $d['tope']) { continue; }
                 $uw = get_option('uorap_wag', array()); $gap = (int) ($uw['gap'] ?? 0);
                 if ($ahora - (int) ($uw['t'] ?? 0) < $gap) { continue; }
