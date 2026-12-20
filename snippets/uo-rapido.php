@@ -99,9 +99,11 @@ add_action('wp_ajax_uorap', function () {
 });
 
 function uorap_url() { return home_url('/publicar-ya/'); }
-add_action('admin_menu', function () {
-    if (!uorap_puede()) { return; }
-    add_menu_page('Publicar ya', '⚡ Publicar ya', 'read', 'uo-rapido', function () { echo '<script>location.href=' . wp_json_encode(uorap_url()) . '</script>'; }, 'dashicons-megaphone', 2);
+/* 19 dic (Sergio): que quede en la misma herramienta de siempre. Herramientas → Publicar enlace (tools.php?page=uo-enlace)
+   abre esta pantalla; la lista y el registro de antes siguen en tools.php?page=uo-enlace&lista=1. */
+add_action('admin_init', function () {
+    if (!uorap_puede() || wp_doing_ajax() || ($_GET['page'] ?? '') !== 'uo-enlace' || isset($_GET['lista'])) { return; }
+    wp_safe_redirect(uorap_url()); exit;
 });
 add_action('admin_bar_menu', function ($bar) {
     if (!uorap_puede()) { return; }
@@ -176,7 +178,7 @@ textarea:focus{border-color:#dd2476;background:#fff}
   <button class="go" id="go">🚀 Publicar ahora</button>
  </div>
 </div>
-<div class="pie">Tip: en el celular usa «Agregar a pantalla de inicio» para abrirlo con un toque · <a href="<?php echo esc_url(admin_url('tools.php?page=uo-enlace')); ?>">Historial</a></div></div>
+<div class="pie">Tip: en el celular usa «Agregar a pantalla de inicio» para abrirlo con un toque · <a href="<?php echo esc_url(admin_url('tools.php?page=uo-enlace&lista=1')); ?>">Historial y varios enlaces a la vez</a></div></div>
 <div class="capa" id="capa"><div class="tarj" id="tarj"></div></div>
 <script>
 (function(){
