@@ -1,0 +1,90 @@
+{
+    "plantilla": "top4",
+    "color": "#ffe600",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precios al momento de publicar; pueden cambiar.",
+    "tts": "gemini",
+    "voz_edge": "es-MX-JorgeNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "titulo": "TOP 5",
+            "detalle": "Hogar · Navidad",
+            "voz": "Las 5 mejores ofertas en el hogar de esta Navidad. Quédate hasta la número uno.",
+            "sub": "Las 5 mejores ofertas en el hogar de esta Navidad. Quédate hasta la número 1",
+            "kicker": "NAVIDAD"
+        },
+        {
+            "tipo": "item",
+            "n": 5,
+            "img": "img_0.jpg",
+            "nombre": "HORKEY Lámpara de Techo LED Redonda",
+            "antes": 999,
+            "precio": 498,
+            "pct": 50,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-WGT3",
+            "voz": "Número 5: HORKEY Lámpara de Techo LED Redonda, de 999 a 498 pesos.",
+            "sub": "Número 5: HORKEY Lámpara de Techo LED Redonda, de $999 a $498"
+        },
+        {
+            "tipo": "item",
+            "n": 4,
+            "img": "img_1.jpg",
+            "nombre": "OSOJI D870+ Robot Aspiradora y Trapeador",
+            "antes": 4799,
+            "precio": 2366,
+            "pct": 51,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-W7YZ",
+            "voz": "Número 4: OSOJI D870+ Robot Aspiradora y Trapeador, de 4,799 a 2,366 pesos.",
+            "sub": "Número 4: OSOJI D870+ Robot Aspiradora y Trapeador, de $4,799 a $2,366"
+        },
+        {
+            "tipo": "item",
+            "n": 3,
+            "img": "img_2.jpg",
+            "nombre": "Dreame D9 Max Gen 2 Aspiradora",
+            "antes": 6499,
+            "precio": 2920,
+            "pct": 55,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-WB5G",
+            "voz": "Número 3: Dreame D9 Max Gen 2 Aspiradora, de 6,499 a 2,920 pesos.",
+            "sub": "Número 3: Dreame D9 Max Gen 2 Aspiradora, de $6,499 a $2,920"
+        },
+        {
+            "tipo": "item",
+            "n": 2,
+            "img": "img_3.jpg",
+            "nombre": "2 Fundas de Almohada Navideñas 45x45",
+            "antes": 149,
+            "precio": 49,
+            "pct": 67,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-WN49",
+            "voz": "Número 2: 2 Fundas de Almohada Navideñas 45x45, de 149 a 49 pesos.",
+            "sub": "Número 2: 2 Fundas de Almohada Navideñas 45x45, de $149 a $49"
+        },
+        {
+            "tipo": "item",
+            "n": 1,
+            "img": "img_4.jpg",
+            "nombre": "Colchón Queen Ortopédico Híbrido De Resortes",
+            "antes": 12024,
+            "precio": 3072.13,
+            "pct": 74,
+            "tienda": "Mercado Libre",
+            "codigo": "ULTRA-W2Z6",
+            "voz": "Número 1: Colchón Queen Ortopédico Híbrido De Resortes, de 12,024 a 3,072 pesos.",
+            "sub": "Número 1: Colchón Queen Ortopédico Híbrido De Resortes, de $12,024 a $3,072"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Cuál te llevas? Del 1 al 5",
+            "voz": "Los enlaces están en ultraofertas punto eme equis. ¿Cuál te llevas? Comenta su número.",
+            "sub": "Los enlaces están en ultraofertas.mx. ¿Cuál te llevas? Comenta su número"
+        }
+    ],
+    "voz": "Fenrir",
+    "audio_unico": "voz_completa.wav"
+}
