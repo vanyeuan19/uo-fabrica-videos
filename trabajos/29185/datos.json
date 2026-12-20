@@ -1,0 +1,78 @@
+{
+    "id": 29185,
+    "marca": "Kospet",
+    "modelo": "Kospet Tank M3",
+    "antes": 2999.99,
+    "precio": 1699.99,
+    "color": "#ff8a1f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/51Y4vOWBEqL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51O84N+KPBL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/5148B5FioWL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas un reloj indestructible?",
+            "voz": "Conoce el reloj inteligente militar que aguanta todo.",
+            "sub": "Conoce el reloj inteligente militar que aguanta todo."
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Kospet Tank M3",
+            "detalle": "Smartwatch militar resistente",
+            "voz": "Es el smartwatch con cuerpo metálico y pantalla de uno punto nueve seis pulgadas para trabajos rudos y deportistas.",
+            "sub": "Es el smartwatch con cuerpo metálico y pantalla de 1.96\" para trabajos rudos y deportistas."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Resistencia militar",
+                    "Certificación MIL-STD-810H y 5ATM"
+                ],
+                [
+                    "",
+                    "Batería gigante",
+                    "Hasta dos semanas con cuatrocientos ochenta mAh"
+                ],
+                [
+                    "",
+                    "Llamadas Bluetooth",
+                    "Contesta llamadas y usa asistente de voz IA"
+                ]
+            ],
+            "voz": "Tiene certificación militar y resistencia de cinco ATM. Su batería de cuatrocientos ochenta miliamperios dura hasta dos semanas. Además puedes contestar llamadas y usar asistente de voz.",
+            "sub": "Tiene certificación militar y resistencia de 5ATM. Su batería de 480 mAh dura hasta dos semanas. Además puedes contestar llamadas y usar asistente de voz."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Natación",
+                "Trabajo rudo",
+                "Deportes"
+            ],
+            "voz": "Cómpralo si necesitas máxima durabilidad, batería de larga duración y resistencia al agua para entrenar o trabajar.",
+            "sub": "Cómpralo si necesitas máxima durabilidad, batería de larga duración y resistencia al agua para entrenar o trabajar."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba tres mil pesos. Hoy está en mil setecientos pesos. Te ahorras mil trescientos.",
+            "sub": "Antes $3,000. Hoy $1,700. Te ahorras $1,300."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
