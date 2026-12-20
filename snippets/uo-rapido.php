@@ -24,11 +24,168 @@ add_action('transition_post_status', function ($nuevo, $viejo, $post) {
     update_post_meta($post->ID, '_uorap_error', 1);
     update_post_meta($post->ID, '_notice_custom', '⚡ Puede durar segundos: si lo quieres, cómpralo ya');
     $tit = $post->post_title; if (mb_stripos($tit, 'error de precio') === false) { $tit = '🚨 ERROR DE PRECIO · ' . $tit; }
-    $franja = '<p class="uorap-error" style="background:#d0021b;color:#fff;padding:12px 14px;border-radius:10px;font-weight:800;text-align:center;font-size:17px">🚨 ¡ERROR DE PRECIO! Corre, la oferta puede desaparecer en segundos ⚡</p>';
+    $franja = '<p class="uorap-error" style="background:#d0021b;color:#fff;padding:12px 14px;border-radius:10px;font-weight:800;text-align:center;font-size:17px">' . esc_html(uorap_frase($post->ID)) . '<br><span style="font-weight:600;font-size:15px">Entra al enlace ahora mismo y cómpralo antes de que lo corrijan.</span></p>';
     $slug = wp_unique_post_slug(sanitize_title('error de precio ' . preg_replace('~^.*?ERROR DE PRECIO\s*·\s*~u', '', $tit)), $post->ID, 'publish', 'post', 0);
     $wpdb->update($wpdb->posts, array('post_title' => $tit, 'post_name' => $slug, 'post_content' => $franja . "\n" . $post->post_content), array('ID' => $post->ID));
     clean_post_cache($post->ID);
 }, 5, 3);
+
+/* Frases de error de precio aprobadas por Sergio (19 dic, voz), rotando por oferta. */
+function uorap_frases() { return array('🚨 ¡Error de precio! Lo van a corregir en cualquier momento. ¡Entra ya!', '⏰ Error de precio: no dura ni minutos. ¡Corre!', '🔥 Precio por error y piezas contadas. ¡Entra antes de que se acabe!'); }
+function uorap_frase($post_id) { $f = uorap_frases(); return $f[((int) $post_id) % count($f)]; }
+
+/* Página de Facebook, Instagram, Threads y Bluesky (432): el texto lleva la frase al principio. */
+add_filter('uosoc_texto', function ($txt, $d = null, $red = '') {
+    $id = is_array($d) && !empty($d['id']) ? (int) $d['id'] : 0;
+    if (!$id || !get_post_meta($id, '_uorap_error', true)) { return $txt; }
+    $t = uorap_frase($id) . "\n👉 Entra al enlace ahora mismo y cómpralo antes de que lo corrijan.\n\n" . $txt;
+    if ($red === 'threads' && mb_strlen($t) > 495) { $t = mb_substr($t, 0, 495); }
+    if ($red === 'bluesky' && mb_strlen($t) > 295) { $t = mb_substr($t, 0, 295); }
+    return $t;
+}, 5, 3);
+
+/* Clip de la fábrica (444 llama uorap_guion después de escribir el guion): en error de precio el gancho y el cierre avisan. */
+function uorap_guion($id) {
+    if (!get_post_meta($id, '_uorap_error', true) || !function_exists('uofab_dir')) { return; }
+    $f = uofab_dir($id) . '/datos.json'; if (!file_exists($f)) { return; }
+    $d = json_decode((string) file_get_contents($f), true); if (!is_array($d) || empty($d['segs'])) { return; }
+    foreach ($d['segs'] as $k => $sg) {
+        if ($sg['tipo'] === 'gancho') { $d['segs'][$k]['titulo'] = '🚨 ¡ERROR DE PRECIO!'; $d['segs'][$k]['voz'] = '¡Alerta! Error de precio. ' . $sg['voz']; $d['segs'][$k]['sub'] = '🚨 ¡Error de precio! ' . $sg['sub']; }
+        if ($sg['tipo'] === 'cierre') { $d['segs'][$k]['voz'] = 'Es un error de precio y lo van a corregir en cualquier momento. Entra ya al enlace en ultraofertas punto eme equis o en nuestro Telegram, ¡antes de que se acabe!'; $d['segs'][$k]['sub'] = uorap_frase($id) . ' Enlace en ultraofertas.mx y en nuestro Telegram.'; }
+    }
+    file_put_contents($f, wp_json_encode($d, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT));
+}
+
+/* ---------- Difusión a todas las redes (19 dic, Sergio: «que se publique en todas las redes donde ya podemos») ----------
+   uorap_dif[post] = {t, err, soc:{red:{ok|pend|err}}, rep:{dest:1}, reel:{estado}, aviso} */
+function uorap_dif() { $d = get_option('uorap_dif', array()); return is_array($d) ? $d : array(); }
+function uorap_dif_guarda($d) { update_option('uorap_dif', $d, false); }
+function uorap_difunde($post) {
+    $D = uorap_dif(); if (isset($D[$post])) { return; }
+    $D[$post] = array('t' => time(), 'err' => (int) get_post_meta($post, '_uorap_error', true), 'soc' => array(), 'rep' => array(), 'reel' => '', 'aviso' => 0);
+    /* Redes del 432, ahora mismo (sin esperar su turno ni su tope del día). */
+    if (function_exists('uosoc_cfg') && function_exists('uosoc_datos')) {
+        $cfg = uosoc_cfg(); $sec = uosoc_sec(); $dd = uosoc_datos($post);
+        foreach (uosoc_redes() as $red => $nom) {
+            if (!uosoc_lista($red, $cfg, $sec)) { continue; }
+            if ($cfg['modo'] !== 'activo') { $D[$post]['soc'][$red] = array('err' => 'redes en modo ' . $cfg['modo']); continue; }
+            if (get_post_meta($post, '_uosoc_' . $red, true) !== '') { $D[$post]['soc'][$red] = array('ok' => 'ya'); continue; }
+            $fn = 'uosoc_pub_' . $red; $r = $dd ? $fn($dd, $cfg, $sec) : array('ok' => false, 'err' => 'sin datos');
+            if ($r['ok'] && !empty($r['pend'])) { update_post_meta($post, '_uosoc_' . $red, 'preparando'); $D[$post]['soc'][$red] = array('pend' => $r['pend'], 'ts' => time()); }
+            elseif ($r['ok']) { update_post_meta($post, '_uosoc_' . $red, $r['id']); $D[$post]['soc'][$red] = array('ok' => $r['id']); }
+            else { update_post_meta($post, '_uosoc_' . $red, 'error'); $D[$post]['soc'][$red] = array('err' => (string) $r['err']); }
+        }
+    }
+    /* Canal de WhatsApp y grupos de Facebook (666, PC de casa): con prioridad, ver el gancho de uorep_trabajo. */
+    if (function_exists('uorep_cfg')) {
+        $rc = uorep_cfg();
+        foreach ($rc['dest'] as $k => $dst) {
+            if (empty($dst['on'])) { continue; }
+            if ($dst['tipo'] === 'wa' ? trim((string) $dst['nombre']) === '' : !preg_match('~^https://(www\.|m\.|web\.)?facebook\.com/groups/~', (string) $dst['url'])) { continue; }
+            $D[$post]['rep'][$k] = 0;
+        }
+    }
+    /* Reel corto: primero en la cola de la fábrica. */
+    if (function_exists('uofab_cfg')) {
+        $fc = uofab_cfg();
+        if (empty($fc['activo'])) { $D[$post]['reel'] = 'fábrica pausada'; }
+        else {
+            $cola = get_option('uofab_cola', array()); if (!is_array($cola)) { $cola = array(); }
+            array_unshift($cola, array('id' => (int) $post, 'fase' => 'hacer', 't' => time()));
+            update_option('uofab_cola', $cola, false); update_post_meta($post, '_uofab_hecho', time());
+            $D[$post]['reel'] = 'en la fábrica';
+        }
+    }
+    uorap_dif_guarda($D);
+}
+
+/* Lo que queda pendiente: contenedores de Instagram/Threads, reel listo para publicar, aviso final. */
+function uorap_dif_paso() {
+    $D = uorap_dif(); if (!$D) { return; }
+    $cambio = false;
+    $cfg = function_exists('uosoc_cfg') ? uosoc_cfg() : null; $sec = function_exists('uosoc_sec') ? uosoc_sec() : null;
+    $er = function_exists('uorep_est') ? uorep_est() : array();
+    $pub = function_exists('uofab_pub_lista') ? uofab_pub_lista() : array();
+    foreach ($D as $post => $x) {
+        if (!empty($x['aviso'])) { if (time() - (int) $x['t'] > 3 * DAY_IN_SECONDS) { unset($D[$post]); $cambio = true; } continue; }
+        foreach ($x['soc'] as $red => $r) {
+            if (empty($r['pend']) || !$cfg) { continue; }
+            $fn = 'uosoc_fin_' . $red; $f = $fn($r['pend'], $cfg, $sec);
+            if ($f['ok']) { update_post_meta($post, '_uosoc_' . $red, $f['id']); $D[$post]['soc'][$red] = array('ok' => $f['id']); $cambio = true; }
+            elseif (time() - (int) $r['ts'] > 30 * MINUTE_IN_SECONDS) { update_post_meta($post, '_uosoc_' . $red, 'error'); $D[$post]['soc'][$red] = array('err' => (string) $f['err']); $cambio = true; }
+        }
+        foreach ($x['rep'] as $k => $v) { if (!$v && !empty($er['hist'][$k][$post])) { $D[$post]['rep'][$k] = 1; $cambio = true; } }
+        if ($x['reel'] === 'en la fábrica' && function_exists('uofab_dir') && file_exists(uofab_dir() . '/' . $post . '.mp4')) {
+            $r = function_exists('uofab_publicar') ? uofab_publicar($post) : array('error' => 'sin 444');
+            $D[$post]['reel'] = !empty($r['ok']) ? 'subido' : ('error: ' . ($r['error'] ?? '?')); $cambio = true;
+        }
+        $x = $D[$post];
+        $pend_soc = false; foreach ($x['soc'] as $r) { if (!empty($r['pend'])) { $pend_soc = true; } }
+        $pend_rep = in_array(0, $x['rep'], true);
+        $res = isset($pub[$post]['res']) ? $pub[$post]['res'] : array();
+        $pend_reel = $x['reel'] === 'en la fábrica' || ($x['reel'] === 'subido' && !empty($res['instagram']['pend']));
+        $edad = time() - (int) $x['t'];
+        if (($pend_soc || $pend_reel || $pend_rep) && $edad < 3 * HOUR_IN_SECONDS) { continue; }
+        uorap_aviso_final($post, $x, $res, $er);
+        $D[$post]['aviso'] = time(); $cambio = true;
+    }
+    if ($cambio) { uorap_dif_guarda($D); }
+}
+function uorap_aviso_final($post, $x, $res, $er) {
+    $n = array('facebook' => 'Página de Facebook', 'instagram' => 'Instagram', 'threads' => 'Threads', 'bluesky' => 'Bluesky');
+    $ok = array('Sitio', 'Telegram'); $mal = array();
+    foreach ($x['soc'] as $red => $r) { $nom = $n[$red] ?? $red; if (!empty($r['ok'])) { $ok[] = $nom; } else { $mal[] = $nom . ' (' . ($r['err'] ?? 'sin terminar') . ')'; } }
+    $rc = function_exists('uorep_cfg') ? uorep_cfg() : array('dest' => array());
+    foreach ($x['rep'] as $k => $v) { $nom = $k === 'wa' ? 'Canal de WhatsApp' : 'Grupo de Facebook «' . ($rc['dest'][$k]['nombre'] ?: $k) . '»'; if ($v) { $ok[] = $nom; } else { $mal[] = $nom . ' (no salió: ¿PC prendida y en horario?)'; } }
+    if ($x['reel'] === 'subido') {
+        foreach (array('instagram' => 'Reel en Instagram', 'facebook' => 'Reel en Facebook') as $r => $nom) { if (!empty($res[$r]['id'])) { $ok[] = $nom; } else { $mal[] = $nom . ' (' . ($res[$r]['err'] ?? 'procesando') . ')'; } }
+    } elseif ($x['reel'] !== '') { $mal[] = 'Reel (' . $x['reel'] . ')'; }
+    $tit = html_entity_decode(get_the_title($post), ENT_QUOTES, 'UTF-8');
+    $cuerpo = $tit . "\n" . get_permalink($post) . "\n\n✅ Publicada en: " . implode(', ', $ok) . ($mal ? "\n⚠️ Faltó: " . implode('; ', $mal) : "\n🎉 Salió en todas.") . "\n\nVideo largo: entra a las candidatas de mañana con prioridad.";
+    if (has_action('uopp_aviso')) { do_action('uopp_aviso', ($x['err'] ? '🚨 Error de precio publicado' : 'Oferta publicada') . ' en ' . count($ok) . ' lugares', $cuerpo, false); }
+    else { wp_mail(get_option('admin_email'), 'UltraOfertas · Publicar ya: ' . $tit, $cuerpo); }
+}
+add_filter('cron_schedules', function ($s) { if (!isset($s['uorap_5min'])) { $s['uorap_5min'] = array('interval' => 300, 'display' => 'Cada 5 min (Publicar ya)'); } return $s; });
+add_action('uorap_ev', function () {
+    /* Las que se publicaron sin la pantalla abierta: Telegram lo manda la cola normal; aquí arranca la difusión. */
+    $pe = function_exists('uoenl_lee') ? uoenl_lee('uoenl_pend') : array();
+    foreach (uorap_pend() as $id => $v) { if (!empty($pe[$id]) && $pe[$id]['estado'] === 'publicada' && !empty($pe[$id]['post'])) { uorap_difunde((int) $pe[$id]['post']); } }
+    uorap_dif_paso();
+});
+add_action('init', function () { if (!wp_next_scheduled('uorap_ev')) { wp_schedule_event(time() + 120, 'uorap_5min', 'uorap_ev'); } });
+
+/* Repartidor (666): la oferta de Publicar ya pasa primero, a cualquier hora y sin esperar su momento al azar.
+   Se respetan las pausas por bloqueo, el trabajo en curso y los 10 min entre dos grupos de Facebook. */
+add_action('wp_ajax_uorep_trabajo', function () {
+    if (!current_user_can('manage_options') || !function_exists('uorep_cfg') || !function_exists('uorep_est') || !function_exists('uocola_datos')) { return; }
+    $c = uorep_cfg();
+    if ($c['modo'] === 'apagado' || get_option('uorep_off') || get_option('uo_pausa_trabajos')) { return; }
+    $e = uorep_est(); $ahora = time();
+    if (!empty($e['res'])) { return; }
+    $D = uorap_dif();
+    foreach ($D as $post => $x) {
+        if (!empty($x['aviso']) || empty($x['rep'])) { continue; }
+        foreach ($x['rep'] as $k => $v) {
+            if ($v || !empty($e['hist'][$k][$post]) || empty($c['dest'][$k])) { continue; }
+            $d = $c['dest'][$k]; $red = uorep_red($d['tipo']);
+            if (!empty($e['pausa'][$red]['hasta']) && $ahora < (int) $e['pausa'][$red]['hasta']) { continue; }
+            if (!empty($e['pausa'][$k]['hasta']) && $ahora < (int) $e['pausa'][$k]['hasta']) { continue; }
+            if ($ahora < (int) ($e['prox'][$k] ?? 0)) { continue; }
+            if ($d['tipo'] === 'fb' && $ahora - (int) ($e['ult_fb'] ?? 0) < (int) $c['fb_entre'] * MINUTE_IN_SECONDS) { continue; }
+            $dat = uocola_datos($post);
+            $img = function_exists('uotarj_url') ? uotarj_url($post) : ''; if ($img === '') { $img = (string) get_the_post_thumbnail_url($post, 'large'); }
+            $txt = uorep_texto($dat, $k, $d['tipo']);
+            if (!empty($x['err'])) { $txt = uorap_frase($post) . "\n👉 Entra al enlace ahora mismo y cómpralo antes de que lo corrijan.\n\n" . $txt; }
+            $job = wp_generate_password(12, false);
+            $e['res'] = array('job' => $job, 'dst' => $k, 'id' => (int) $post, 'ts' => $ahora);
+            $e['latido'] = $ahora; $e['ult_motivo'] = 'Publicar ya #' . $post . ' → ' . $k;
+            uorep_guarda($e);
+            wp_send_json(array('ok' => true, 'n' => wp_create_nonce('uorep'), 'job' => array(
+                'job' => $job, 'dst' => $k, 'tipo' => $d['tipo'], 'nombre' => $d['nombre'], 'url' => $d['url'], 'modo' => $c['modo'],
+                'id' => (int) $post, 'titulo' => $dat['tit'], 'texto' => $txt, 'img' => $img)));
+        }
+    }
+}, 4);
 
 /* Si el creador del 135 no dejó foto, se pone la de Amazon de la fila (en grande). */
 function uorap_foto($id, $post) {
@@ -46,7 +203,7 @@ function uorap_foto($id, $post) {
 /* La llama el snippet 10 al armar el aviso de Telegram. */
 function uorap_ajustar($msg, $post_id) {
     if (!get_post_meta($post_id, '_uorap_error', true)) { return $msg; }
-    return "🚨🚨 ¡ERROR DE PRECIO! 🚨🚨\n⚡ Corran, amigos: esta oferta puede volar en segundos. ¡Aprovéchenla ya!\n\n" . $msg;
+    return uorap_frase($post_id) . "\n👉 Entra al enlace ahora mismo y cómpralo antes de que lo corrijan.\n\n" . $msg;
 }
 
 /* Manda el aviso a Telegram ahora mismo, una sola vez, con el mismo candado que la cola del snippet 10. */
@@ -107,6 +264,7 @@ add_action('wp_ajax_uorap', function () {
         $out = array('ok' => true, 'estado' => $e['estado'], 'motivo' => (string) $e['motivo'], 'post' => $post);
         if ($e['estado'] === 'publicada' && $post) {
             $out['tg'] = uorap_tg_ya($post);
+            uorap_difunde($post);
             $out['ver'] = get_permalink($post);
         } elseif ($post) { $out['editar'] = get_edit_post_link($post, 'raw'); }
         wp_send_json($out);
@@ -220,7 +378,7 @@ textarea:focus{border-color:#dd2476;background:#fff}
    if(!r.ok){b.disabled=false;capa('<div style="font-size:60px">😕</div><h2>No se pudo publicar</h2><p>'+(r.motivo||'')+'</p><div class="btns">'+(r.ver?'<a class="b1" href="'+r.ver+'" target="_blank">Ver la oferta</a>':'')+'<button class="b2" onclick="uorapOtra()">Volver</button></div>');return}
    var id=r.id,n=0,pasos=['Leyendo el producto en Amazon…','Armando la ficha con fotos y tu enlace…','Revisando precio y enlace de afiliado…','Casi lista…'];
    (function sondeo(){post({op:'estado',id:id}).then(function(e){n++;
-     if(e.estado==='publicada'){b.disabled=false;confeti();capa('<div class="ok"><svg viewBox="0 0 52 52"><path d="M14 27l8 8 16-17"/></svg></div><h2>¡Éxito! Tu oferta ya está publicada</h2><p>'+(err?'🚨 Salió como <b>error de precio</b>. ':'')+(e.tg&&e.tg!=='ya estaba enviada'?'Telegram: '+e.tg:'Ya se mandó a Telegram y está en la cola para compartir en grupos.')+'</p><div class="btns"><a class="b1" href="'+e.ver+'" target="_blank">Ver mi oferta</a><button class="b2" onclick="uorapOtra()">⚡ Publicar otra</button></div>');return}
+     if(e.estado==='publicada'){b.disabled=false;confeti();capa('<div class="ok"><svg viewBox="0 0 52 52"><path d="M14 27l8 8 16-17"/></svg></div><h2>¡Éxito! Tu oferta ya está publicada</h2><p>'+(err?'🚨 Salió como <b>error de precio</b>. ':'')+(e.tg&&e.tg!=='ya estaba enviada'?'Telegram: '+e.tg:'Ya salió en Telegram. Ahora se está mandando a tu página de Facebook, Instagram, Threads, canal de WhatsApp, grupos de Facebook y se arma su reel. Te aviso por Telegram en cuáles salió.')+'</p><div class="btns"><a class="b1" href="'+e.ver+'" target="_blank">Ver mi oferta</a><button class="b2" onclick="uorapOtra()">⚡ Publicar otra</button></div>');return}
      if(e.estado==='borrador'||e.estado==='error'){b.disabled=false;capa('<div style="font-size:60px">⚠️</div><h2>Se quedó en borrador</h2><p>'+(e.motivo||e.estado)+'</p><div class="btns">'+(e.editar?'<a class="b1" href="'+e.editar+'" target="_blank">Abrir el borrador</a>':'')+'<button class="b2" onclick="uorapOtra()">Volver</button></div>');return}
      var ct=$('ct'),br=$('br');if(ct){ct.textContent=pasos[Math.min(pasos.length-1,Math.floor(n/4))]+' ('+(n*2)+' s)'}if(br){br.style.width=Math.min(92,10+n*4)+'%'}
      setTimeout(sondeo,2000)}).catch(function(){setTimeout(sondeo,3000)})})();
