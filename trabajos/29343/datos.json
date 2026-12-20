@@ -1,0 +1,78 @@
+{
+    "id": 29343,
+    "marca": "Nintendo",
+    "modelo": "Assassin's Creed Shadows",
+    "antes": 1599,
+    "precio": 623.97,
+    "color": "#ff3d7f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/51YsMSOKm8L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51tCxdahTGL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41GmiPMyj1L._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Listo para explorar el Japón feudal?",
+            "voz": "Explora el Japón feudal con este nuevo juego para tu consola.",
+            "sub": "Explora el Japón feudal con este nuevo juego para tu consola."
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Assassin's Creed Shadows",
+            "detalle": "Juego para Nintendo Switch 2",
+            "voz": "Vive una gran aventura de acción con sigilo en un mundo abierto increíble.",
+            "sub": "Vive una gran aventura de acción con sigilo en un mundo abierto increíble."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Combate y sigilo",
+                    "Domina los mecanismos de sigilo y combate."
+                ],
+                [
+                    "",
+                    "Mundo abierto",
+                    "Disfruta estaciones dinámicas y clima."
+                ],
+                [
+                    "",
+                    "Voces en japonés",
+                    "Elige voces en japonés para más inmersión."
+                ]
+            ],
+            "voz": "Domina sigilo y combate en un mundo abierto con clima cambiante y voces en japonés.",
+            "sub": "Domina sigilo y combate en un mundo abierto con clima cambiante y voces en japonés."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Japón feudal",
+                "Sigilo",
+                "Aventura"
+            ],
+            "voz": "Ideal para fans de la saga y jugadores que buscan acción y mundo abierto.",
+            "sub": "Ideal para fans de la saga y jugadores que buscan acción y mundo abierto."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba mil quinientos noventa y nueve pesos. Hoy está en seiscientos veinticuatro pesos. Te ahorras novecientos setenta y cinco.",
+            "sub": "Antes $1,599. Hoy $624. Te ahorras $975."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
