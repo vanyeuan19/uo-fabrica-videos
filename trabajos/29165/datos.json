@@ -1,0 +1,78 @@
+{
+    "id": 29165,
+    "marca": "Armani Exchange",
+    "modelo": "Set Reloj y Pulsera AX7147SET",
+    "antes": 4489,
+    "precio": 2475.39,
+    "color": "#ff8a1f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41sybkrfG6L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/414LYcW7ahL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31hqNGuEbcL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas un set elegante para caballero?",
+            "voz": "¿Buscas un set elegante para caballero?",
+            "sub": "¿Buscas un set elegante para caballero?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Set Reloj y Pulsera AX7147SET",
+            "detalle": "Diseño monocromático en color negro",
+            "voz": "Este set de reloj y pulsera a juego de Armani Exchange es perfecto para complementar atuendos casuales o formales con un estilo moderno.",
+            "sub": "Este set de reloj y pulsera a juego de Armani Exchange es perfecto para complementar atuendos casuales o formales con un estilo moderno."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Caja de acero",
+                    "Caja redonda de cuarenta y cuatro milímetros."
+                ],
+                [
+                    "",
+                    "Correa de piel",
+                    "Correa de piel negra y cristal mineral."
+                ],
+                [
+                    "",
+                    "Resistencia al agua",
+                    "Resistencia al agua de hasta cincuenta metros."
+                ]
+            ],
+            "voz": "Tiene caja de acero de cuarenta y cuatro milímetros. Correa de piel negra con cristal mineral. Y resistencia al agua de hasta cincuenta metros.",
+            "sub": "Tiene caja de acero de 44 mm. Correa de piel negra con cristal mineral. Y resistencia al agua de hasta 50 m."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Casual",
+                "Formal",
+                "Nado ligero"
+            ],
+            "voz": "Cómpralo en UltraOfertas para llevar un accesorio completo con estilo moderno que combina con todo.",
+            "sub": "Cómpralo en UltraOfertas para llevar un accesorio completo con estilo moderno que combina con todo."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba cuatro mil cuatrocientos ochenta y nueve pesos. Hoy está en dos mil cuatrocientos setenta y cinco pesos. Te ahorras dos mil catorce.",
+            "sub": "Antes $4,489. Hoy $2,475. Te ahorras $2,014."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
