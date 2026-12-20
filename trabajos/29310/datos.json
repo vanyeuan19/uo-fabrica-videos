@@ -1,0 +1,78 @@
+{
+    "id": 29310,
+    "marca": "Ring",
+    "modelo": "Videotimbre Cableado 2021",
+    "antes": 1799,
+    "precio": 199,
+    "color": "#22e584",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/31Ec6T3THqL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51+x-WnQHsL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41PUaCuW9VL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "🚨 ¡ERROR DE PRECIO!",
+            "voz": "¡Alerta! Error de precio. Mira este error de precio en ultraofertas punto mx.",
+            "sub": "🚨 ¡Error de precio! Mira este error de precio en ultraofertas.mx."
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Videotimbre Cableado 2021",
+            "detalle": "Seguridad esencial y video en HD",
+            "voz": "Es el videotimbre cableado Ring de dos mil veintiuno ideal para tu puerta principal.",
+            "sub": "Es el videotimbre cableado Ring de 2021 ideal para tu puerta principal."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Video HD 1080p",
+                    "Captura clara con visión nocturna"
+                ],
+                [
+                    "",
+                    "Detección avanzada",
+                    "Alertas directo en tu teléfono"
+                ],
+                [
+                    "",
+                    "Conexión con Alexa",
+                    "Monitoreo manos libres en casa"
+                ]
+            ],
+            "voz": "Tiene video HD de mil ochenta p con visión nocturna, detección avanzada con alertas a tu teléfono y conexión con Alexa.",
+            "sub": "Tiene video HD de 1080p con visión nocturna, detección avanzada con alertas a tu teléfono y conexión con Alexa."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Puerta",
+                "Seguridad",
+                "Casa"
+            ],
+            "voz": "Cómpralo ya para proteger tu entrada principal con alimentación continua y al mejor precio.",
+            "sub": "Cómpralo ya para proteger tu entrada principal con alimentación continua y al mejor precio."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba mil setecientos noventa y nueve pesos. Hoy está en ciento noventa y nueve pesos. Te ahorras mil seiscientos.",
+            "sub": "Antes $1,799. Hoy $199. Te ahorras $1,600."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "Es un error de precio y lo van a corregir en cualquier momento. Entra ya al enlace en ultraofertas punto eme equis o en nuestro Telegram, ¡antes de que se acabe!",
+            "sub": "🚨 ¡Error de precio! Lo van a corregir en cualquier momento. ¡Entra ya! Enlace en ultraofertas.mx y en nuestro Telegram."
+        }
+    ],
+    "tts": "edge",
+    "voz_edge": "es-MX-DaliaNeural"
+}
