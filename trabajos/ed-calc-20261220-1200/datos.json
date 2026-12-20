@@ -1,0 +1,75 @@
+{
+    "plantilla": "top4",
+    "color": "#ff7a00",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precios y promociones al momento de publicar; pueden cambiar.",
+    "tts": "edge",
+    "voz_edge": "es-MX-JorgeNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "kicker": "NAVIDAD",
+            "titulo": "TU TARJETA",
+            "detalle": "te ahorra todavía más",
+            "voz": "Esta Navidad, tu tarjeta te puede ahorrar todavía más. Mira cuánto te queda cada oferta pagando con el banco correcto.",
+            "sub": "Esta Navidad tu tarjeta te ahorra todavía más. Mira cuánto te queda cada oferta"
+        },
+        {
+            "tipo": "item",
+            "n": 1,
+            "img": "img_0.jpg",
+            "nombre": "Polk MagniFi MAX AX Barra de",
+            "antes": 8090.78,
+            "precio": 7281.78,
+            "pct": 10,
+            "tienda": "Amazon + Banamex",
+            "codigo": "Bonificación",
+            "voz": "Polk MagniFi MAX AX Barra de ya está en oferta en 8,091 pesos. Pagando con Banamex te bonifican 809 pesos, así que te sale en 7,282.",
+            "sub": "Polk MagniFi MAX AX Barra de: $8,091 → $7,282 con Banamex"
+        },
+        {
+            "tipo": "item",
+            "n": 2,
+            "img": "img_1.jpg",
+            "nombre": "DJI Osmo Pocket 3 4K/120fps CMOS",
+            "antes": 6879,
+            "precio": 6191,
+            "pct": 10,
+            "tienda": "Amazon + Banamex",
+            "codigo": "Bonificación",
+            "voz": "DJI Osmo Pocket 3 4K/ CMOS ya está en oferta en 6,879 pesos. Pagando con Banamex te bonifican 688 pesos, así que te sale en 6,191.",
+            "sub": "DJI Osmo Pocket 3 4K/120fps CMOS: $6,879 → $6,191 con Banamex"
+        },
+        {
+            "tipo": "item",
+            "n": 3,
+            "img": "img_2.jpg",
+            "nombre": "Dreame D15 Plus Robot Aspirador y",
+            "antes": 6499,
+            "precio": 5849,
+            "pct": 10,
+            "tienda": "Amazon + Banamex",
+            "codigo": "Bonificación",
+            "voz": "Dreame D15 Plus Robot Aspirador y ya está en oferta en 6,499 pesos. Pagando con Banamex te bonifican 650 pesos, así que te sale en 5,849.",
+            "sub": "Dreame D15 Plus Robot Aspirador y: $6,499 → $5,849 con Banamex"
+        },
+        {
+            "tipo": "item",
+            "n": 4,
+            "img": "img_3.jpg",
+            "nombre": "Sennheiser Momentum 5 Wireless Negro",
+            "antes": 6099,
+            "precio": 5489,
+            "pct": 10,
+            "tienda": "Amazon + Banamex",
+            "codigo": "Bonificación",
+            "voz": "Sennheiser Momentum 5 Wireless Negro ya está en oferta en 6,099 pesos. Pagando con Banamex te bonifican 610 pesos, así que te sale en 5,489.",
+            "sub": "Sennheiser Momentum 5 Wireless Negro: $6,099 → $5,489 con Banamex"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Con qué banco pagas?",
+            "voz": "Haz la cuenta con tu tarjeta en la calculadora bancaria de ultraofertas punto eme equis. Abre cualquier oferta y te dice cuánto pagas. ¿Con qué banco pagas? Coméntalo.",
+            "sub": "Calcula con tu tarjeta en ultraofertas.mx. ¿Con qué banco pagas?"
+        }
+    ]
+}
