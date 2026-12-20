@@ -39,7 +39,7 @@ add_filter('uosoc_texto', function ($txt, $d = null, $red = '') {
     $id = is_array($d) && !empty($d['id']) ? (int) $d['id'] : 0;
     if (!$id || !get_post_meta($id, '_uorap_error', true)) { return $txt; }
     $t = uorap_frase($id) . "\n👉 Entra al enlace ahora mismo y cómpralo antes de que lo corrijan.\n\n" . $txt;
-    if ($red === 'threads' && mb_strlen($t) > 495) { $t = mb_substr($t, 0, 495); }
+    if ($red === 'threads' && mb_strlen($t) > 430) { $t = mb_substr($t, 0, 430); }
     if ($red === 'bluesky' && mb_strlen($t) > 295) { $t = mb_substr($t, 0, 295); }
     return $t;
 }, 5, 3);
