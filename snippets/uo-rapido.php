@@ -42,7 +42,7 @@ add_filter('uosoc_texto', function ($txt, $d = null, $red = '') {
     if ($red === 'threads' && mb_strlen($t) > 430) { $t = mb_substr($t, 0, 430); }
     if ($red === 'bluesky' && mb_strlen($t) > 295) { $t = mb_substr($t, 0, 295); }
     return $t;
-}, 5, 3);
+}, 99, 3); /* al final: la frase queda arriba de todo y el recorte de Threads/Bluesky es el último */
 
 /* Clip de la fábrica (444 llama uorap_guion después de escribir el guion): en error de precio el gancho y el cierre avisan. */
 function uorap_guion($id) {
@@ -120,7 +120,7 @@ function uorap_dif_paso() {
             $D[$post]['reel'] = !empty($r['ok']) ? 'subido' : ('error: ' . ($r['error'] ?? '?')); $cambio = true;
         }
         $x = $D[$post];
-        $pend_soc = false; foreach ($x['soc'] as $r) { if (!empty($r['pend'])) { $pend_soc = true; } }
+        $pend_soc = false; foreach ($x['soc'] as $red => $r) { if (!empty($r['pend']) || get_post_meta($post, '_uosoc_' . $red, true) === 'preparando') { $pend_soc = true; } }
         $pend_rep = in_array(0, $x['rep'], true);
         $res = isset($pub[$post]['res']) ? $pub[$post]['res'] : array();
         $pend_reel = $x['reel'] === 'en la fábrica' || ($x['reel'] === 'subido' && !empty($res['instagram']['pend']));
@@ -134,7 +134,10 @@ function uorap_dif_paso() {
 function uorap_aviso_final($post, $x, $res, $er) {
     $n = array('facebook' => 'Página de Facebook', 'instagram' => 'Instagram', 'threads' => 'Threads', 'bluesky' => 'Bluesky');
     $ok = array('Sitio', 'Telegram'); $mal = array();
-    foreach ($x['soc'] as $red => $r) { $nom = $n[$red] ?? $red; if (!empty($r['ok'])) { $ok[] = $nom; } else { $mal[] = $nom . ' (' . ($r['err'] ?? 'sin terminar') . ')'; } }
+    foreach ($x['soc'] as $red => $r) {
+        $nom = $n[$red] ?? $red; $m = (string) get_post_meta($post, '_uosoc_' . $red, true); /* el 432 también la pudo publicar por su cuenta */
+        if (!empty($r['ok']) && $r['ok'] !== 'ya' || preg_match('~^[0-9_]{5,}$~', $m)) { $ok[] = $nom; } else { $mal[] = $nom . ' (' . ($r['err'] ?? ($m !== '' ? $m : 'sin terminar')) . ')'; }
+    }
     $rc = function_exists('uorep_cfg') ? uorep_cfg() : array('dest' => array());
     foreach ($x['rep'] as $k => $v) { $nom = $k === 'wa' ? 'Canal de WhatsApp' : 'Grupo de Facebook «' . ($rc['dest'][$k]['nombre'] ?: $k) . '»'; if ($v) { $ok[] = $nom; } else { $mal[] = $nom . ' (no salió: ¿PC prendida y en horario?)'; } }
     if ($x['reel'] === 'subido') {
