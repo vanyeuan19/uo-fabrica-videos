@@ -81,7 +81,7 @@ function uorap_difunde($post) {
         $rc = uorep_cfg();
         foreach ($rc['dest'] as $k => $dst) {
             if (empty($dst['on'])) { continue; }
-            if ($dst['tipo'] === 'wa' ? trim((string) $dst['nombre']) === '' : !preg_match('~^https://(www\.|m\.|web\.)?facebook\.com/groups/~', (string) $dst['url'])) { continue; }
+            if ($dst['tipo'] !== 'fb' ? trim((string) $dst['nombre']) === '' : !preg_match('~^https://(www\.|m\.|web\.)?facebook\.com/groups/~', (string) $dst['url'])) { continue; }
             $D[$post]['rep'][$k] = 0;
         }
     }
@@ -175,9 +175,19 @@ add_action('wp_ajax_uorep_trabajo', function () {
             if (!empty($e['pausa'][$k]['hasta']) && $ahora < (int) $e['pausa'][$k]['hasta']) { continue; }
             if ($ahora < (int) ($e['prox'][$k] ?? 0)) { continue; }
             if ($d['tipo'] === 'fb' && $ahora - (int) ($e['ult_fb'] ?? 0) < (int) $c['fb_entre'] * MINUTE_IN_SECONDS) { continue; }
+            /* Grupos de WhatsApp: tope por grupo (3 al día), 8-14 min entre dos grupos y al menos 3 min después del canal. */
+            if ($d['tipo'] === 'wag') {
+                if ((int) ($e['cuenta'][$k] ?? 0) >= (int) $d['tope']) { continue; }
+                $uw = get_option('uorap_wag', array()); $gap = (int) ($uw['gap'] ?? 0);
+                if ($ahora - (int) ($uw['t'] ?? 0) < $gap) { continue; }
+                $ucan = !empty($e['hist']['wa']) ? max($e['hist']['wa']) : 0;
+                if ($ahora - (int) $ucan < 180) { continue; }
+                update_option('uorap_wag', array('t' => $ahora, 'gap' => wp_rand(8 * 60, 14 * 60)), false);
+            }
             $dat = uocola_datos($post);
             $img = function_exists('uotarj_url') ? uotarj_url($post) : ''; if ($img === '') { $img = (string) get_the_post_thumbnail_url($post, 'large'); }
-            $txt = uorep_texto($dat, $k, $d['tipo']);
+            $txt = uorep_texto($dat, $k, $d['tipo'] === 'wag' ? 'wa' : $d['tipo']);
+            if ($d['tipo'] === 'wag') { $ab = array('📢 ¡Ofertón para el grupo!', '👀 Miren lo que encontramos:', '🛒 Chéquenlo antes de que se acabe:', '🔥 Para los del grupo:', '💥 Oferta del momento:', '⚡ Recién encontrada:'); $txt = $ab[wp_rand(0, count($ab) - 1)] . "\n" . $txt; }
             if (!empty($x['err'])) { $txt = uorap_frase($post) . "\n👉 Entra al enlace ahora mismo y cómpralo antes de que lo corrijan.\n\n" . $txt; }
             $job = wp_generate_password(12, false);
             $e['res'] = array('job' => $job, 'dst' => $k, 'id' => (int) $post, 'ts' => $ahora);
