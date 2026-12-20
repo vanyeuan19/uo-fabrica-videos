@@ -1,0 +1,78 @@
+{
+    "id": 28931,
+    "marca": "",
+    "modelo": "Dreame D20 Ultra",
+    "antes": 16999,
+    "precio": 9999,
+    "color": "#ff3d7f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/311RV9cKTLL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41iA33djj0L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41-ds8y5aWL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Cansado de limpiar tu casa?",
+            "voz": "¿Quieres que tu casa se limpie sola todos los días?",
+            "sub": "¿Quieres que tu casa se limpie sola todos los días?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Dreame D20 Ultra",
+            "detalle": "Robot aspirador y friegasuelos",
+            "voz": "Conoce el robot aspirador Dreame D20 Ultra, ideal para hogares con poco tiempo para la limpieza.",
+            "sub": "Conoce el robot aspirador Dreame D20 Ultra, ideal para hogares con poco tiempo para la limpieza."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Succión de 13,000 Pa",
+                    "Potencia profunda para suelos y alfombras"
+                ],
+                [
+                    "",
+                    "Batería de 5,200 mAh",
+                    "Hasta 370 minutos de aspiración continua"
+                ],
+                [
+                    "",
+                    "Base PowerDock",
+                    "Hasta 100 días de limpieza sin vaciar"
+                ]
+            ],
+            "voz": "Tiene una poderosa succión de trece mil pascales, batería de cinco mil doscientos miliamperios con trescientos setenta minutos y base para cien días sin vaciar.",
+            "sub": "Tiene una poderosa succión de 13,000 Pa, batería de 5,200 mAh con 370 minutos y base para 100 días sin vaciar."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Suelos duros",
+                "Alfombras",
+                "Hogar"
+            ],
+            "voz": "Disfruta una limpieza autónoma, control por voz y cero complicaciones en tu hogar. Cómpralo ya en UltraOfertas.",
+            "sub": "Disfruta una limpieza autónoma, control por voz y cero complicaciones en tu hogar. Cómpralo ya en UltraOfertas."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba dieciséis mil novecientos noventa y nueve pesos. Hoy está en nueve mil novecientos noventa y nueve pesos. Te ahorras siete mil.",
+            "sub": "Antes $16,999. Hoy $9,999. Te ahorras $7,000."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
