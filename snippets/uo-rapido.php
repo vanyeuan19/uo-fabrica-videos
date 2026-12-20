@@ -194,7 +194,7 @@ add_action('wp_ajax_uorep_trabajo', function () {
             $e['latido'] = $ahora; $e['ult_motivo'] = 'Publicar ya #' . $post . ' → ' . $k;
             uorep_guarda($e);
             wp_send_json(array('ok' => true, 'n' => wp_create_nonce('uorep'), 'job' => array(
-                'job' => $job, 'dst' => $k, 'tipo' => $d['tipo'], 'nombre' => $d['nombre'], 'url' => $d['url'], 'modo' => $c['modo'],
+                'job' => $job, 'dst' => $k, 'tipo' => $d['tipo'], 'nombre' => $d['nombre'], 'url' => $d['url'], 'modo' => ($d['tipo'] === 'wag' && !get_option('uorap_wag_activo')) ? 'prueba' : $c['modo'], /* grupos de WA: en prueba hasta uorap_wag_activo=1 */
                 'id' => (int) $post, 'titulo' => $dat['tit'], 'texto' => $txt, 'img' => $img)));
         }
     }
