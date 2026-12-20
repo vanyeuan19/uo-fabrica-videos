@@ -1,0 +1,90 @@
+{
+    "plantilla": "top4",
+    "color": "#ffe600",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precios al momento de publicar; pueden cambiar.",
+    "tts": "gemini",
+    "voz_edge": "es-MX-JorgeNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "titulo": "TOP 5",
+            "detalle": "Videojuegos · Navidad",
+            "voz": "Las 5 mejores ofertas en videojuegos de esta Navidad. Quédate hasta la número uno.",
+            "sub": "Las 5 mejores ofertas en videojuegos de esta Navidad. Quédate hasta la número 1",
+            "kicker": "NAVIDAD"
+        },
+        {
+            "tipo": "item",
+            "n": 5,
+            "img": "img_0.jpg",
+            "nombre": "The Legend of Zelda",
+            "antes": 1599,
+            "precio": 999,
+            "pct": 38,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-WFJB",
+            "voz": "Número 5: The Legend of Zelda, de 1,599 a 999 pesos.",
+            "sub": "Número 5: The Legend of Zelda, de $1,599 a $999"
+        },
+        {
+            "tipo": "item",
+            "n": 4,
+            "img": "img_1.jpg",
+            "nombre": "Control Inalámbrico PlayStation DualSense St…",
+            "antes": 1499,
+            "precio": 930.77,
+            "pct": 38,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-WQSW",
+            "voz": "Número 4: Control Inalámbrico PlayStation DualSense, de 1,499 a 931 pesos.",
+            "sub": "Número 4: Control Inalámbrico PlayStation DualSense St…, de $1,499 a $931"
+        },
+        {
+            "tipo": "item",
+            "n": 3,
+            "img": "img_2.jpg",
+            "nombre": "New Super Mario Bros. U Deluxe",
+            "antes": 1399,
+            "precio": 859,
+            "pct": 39,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-W96Q",
+            "voz": "Número 3: New Super Mario Bros. U Deluxe, de 1,399 a 859 pesos.",
+            "sub": "Número 3: New Super Mario Bros. U Deluxe, de $1,399 a $859"
+        },
+        {
+            "tipo": "item",
+            "n": 2,
+            "img": "img_3.jpg",
+            "nombre": "Konami Silent Hill Townfall PS5",
+            "antes": 999,
+            "precio": 467.2,
+            "pct": 53,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-WQMS",
+            "voz": "Número 2: Konami Silent Hill Townfall PS5, de 999 a 467 pesos.",
+            "sub": "Número 2: Konami Silent Hill Townfall PS5, de $999 a $467"
+        },
+        {
+            "tipo": "item",
+            "n": 1,
+            "img": "img_4.jpg",
+            "nombre": "Assassin's Creed Shadows Nintendo Switch 2",
+            "antes": 1599,
+            "precio": 623.97,
+            "pct": 61,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-WMZ6",
+            "voz": "Número 1: Assassin's Creed Shadows Nintendo Switch 2, de 1,599 a 624 pesos.",
+            "sub": "Número 1: Assassin's Creed Shadows Nintendo Switch 2, de $1,599 a $624"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Cuál te llevas? Del 1 al 5",
+            "voz": "Los enlaces están en ultraofertas punto eme equis. ¿Cuál te llevas? Comenta su número.",
+            "sub": "Los enlaces están en ultraofertas.mx. ¿Cuál te llevas? Comenta su número"
+        }
+    ],
+    "voz": "Fenrir",
+    "audio_unico": "voz_completa.wav"
+}
