@@ -30,6 +30,20 @@ add_action('transition_post_status', function ($nuevo, $viejo, $post) {
     clean_post_cache($post->ID);
 }, 5, 3);
 
+/* 19 dic 2026, Sergio: en los eventos grandes de compras se publica también de madrugada y al triple (432 y canal del 666 lo consultan).
+   Solo con fecha confirmada y ya en curso (no en la fase de anuncio). Forzar a mano: opción uo_evento_fuerte_forzar = 1. */
+function uorap_evento_fuerte() {
+    static $v = null; if ($v !== null) { return $v; }
+    $v = false;
+    if (get_option('uo_evento_fuerte_forzar')) { return $v = true; }
+    if (!function_exists('uoev_actual')) { return $v; }
+    $e = uoev_actual(); if (!$e) { return $v; }
+    $s = (string) ($e['uoev_slug'] ?? ''); $f = (string) ($e['uoev_fase'] ?? '');
+    $v = in_array($s, array('el-buen-fin', 'black-friday', 'cyber-monday', 'hot-sale', 'hot-fashion', 'hot-travel', '11-11', 'amazon-prime-day', 'melidays', 'walmart-hot-days', 'walmart-fin-irresistible'), true)
+        && $f !== 'anuncio' && ($e['uoev_estado'] ?? '') !== 'estimada';
+    return $v;
+}
+
 /* Frases de error de precio aprobadas por Sergio (19 dic, voz), rotando por oferta. */
 function uorap_frases() { return array('🚨 ¡Error de precio! Lo van a corregir en cualquier momento. ¡Entra ya!', '⏰ Error de precio: no dura ni minutos. ¡Corre!', '🔥 Precio por error y piezas contadas. ¡Entra antes de que se acabe!'); }
 function uorap_frase($post_id) { $f = uorap_frases(); return $f[((int) $post_id) % count($f)]; }
