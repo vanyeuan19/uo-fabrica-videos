@@ -1,0 +1,78 @@
+{
+    "id": 29363,
+    "marca": "UltraOfertas.mx",
+    "modelo": "2 Luces Solares 400 LED",
+    "antes": 259,
+    "precio": 79,
+    "color": "#ff3d7f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/51SZ6OI0mSL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51e80KXvDtL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/61bg-3CmVrL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas iluminar tu jardín sin cables?",
+            "voz": "¿quieres iluminar tu jardín sin cables ni gastar en luz?",
+            "sub": "¿Quieres iluminar tu jardín sin cables ni gastar en luz?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "2 Luces Solares 400 LED",
+            "detalle": "400 LEDs, 20 metros, IP65",
+            "voz": "paquete de dos cadenas de luces solares con cuatrocientos ledes en blanco frío y veinte metros de longitud",
+            "sub": "Paquete de 2 cadenas de luces solares con 400 LEDs en blanco frío y 20 metros de longitud"
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Panel solar",
+                    "Se carga de seis a ocho horas para diez de luz"
+                ],
+                [
+                    "",
+                    "Protección IP65",
+                    "Resiste lluvia, nieve, humedad y polvo"
+                ],
+                [
+                    "",
+                    "Ocho modos",
+                    "Cambia el ambiente al instante con un botón"
+                ]
+            ],
+            "voz": "cuenta con panel solar de seis a ocho horas de carga, protección contra clima ip65 y ocho modos de iluminación ajustables",
+            "sub": "Cuenta con panel solar de 6 a 8 horas de carga, protección contra clima IP65 y 8 modos de iluminación ajustables"
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Jardín",
+                "Terrazas",
+                "Fiestas"
+            ],
+            "voz": "porque te ahorra energía, se instala fácil en cualquier superficie y decora tus espacios exteriores todo el año",
+            "sub": "Porque te ahorra energía, se instala fácil en cualquier superficie y decora tus espacios exteriores todo el año"
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba doscientos cincuenta y nueve pesos. Hoy está en setenta y nueve pesos. Te ahorras ciento ochenta.",
+            "sub": "Antes $259. Hoy $79. Te ahorras $180."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
