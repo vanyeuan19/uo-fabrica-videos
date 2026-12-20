@@ -25,9 +25,23 @@ add_action('transition_post_status', function ($nuevo, $viejo, $post) {
     update_post_meta($post->ID, '_notice_custom', '⚡ Puede durar segundos: si lo quieres, cómpralo ya');
     $tit = $post->post_title; if (mb_stripos($tit, 'error de precio') === false) { $tit = '🚨 ERROR DE PRECIO · ' . $tit; }
     $franja = '<p class="uorap-error" style="background:#d0021b;color:#fff;padding:12px 14px;border-radius:10px;font-weight:800;text-align:center;font-size:17px">🚨 ¡ERROR DE PRECIO! Corre, la oferta puede desaparecer en segundos ⚡</p>';
-    $wpdb->update($wpdb->posts, array('post_title' => $tit, 'post_content' => $franja . "\n" . $post->post_content), array('ID' => $post->ID));
+    $slug = wp_unique_post_slug(sanitize_title('error de precio ' . preg_replace('~^.*?ERROR DE PRECIO\s*·\s*~u', '', $tit)), $post->ID, 'publish', 'post', 0);
+    $wpdb->update($wpdb->posts, array('post_title' => $tit, 'post_name' => $slug, 'post_content' => $franja . "\n" . $post->post_content), array('ID' => $post->ID));
     clean_post_cache($post->ID);
 }, 5, 3);
+
+/* Si el creador del 135 no dejó foto, se pone la de Amazon de la fila (en grande). */
+function uorap_foto($id, $post) {
+    global $wpdb;
+    if (get_post_meta($post, '_uorap_foto_int', true)) { return; }
+    update_post_meta($post, '_uorap_foto_int', 1);
+    $img = (string) $wpdb->get_var($wpdb->prepare('SELECT image FROM ' . $wpdb->prefix . 'uopm_ext_deals WHERE id = %d', $id));
+    if ($img === '') { return; }
+    $img = preg_replace('~\._[A-Z0-9_,]+_\.(jpg|png)$~i', '._AC_SL1000_.$1', $img);
+    require_once ABSPATH . 'wp-admin/includes/file.php'; require_once ABSPATH . 'wp-admin/includes/media.php'; require_once ABSPATH . 'wp-admin/includes/image.php';
+    $aid = media_sideload_image($img, $post, get_the_title($post), 'id');
+    if (!is_wp_error($aid)) { set_post_thumbnail($post, $aid); }
+}
 
 /* La llama el snippet 10 al armar el aviso de Telegram. */
 function uorap_ajustar($msg, $post_id) {
@@ -85,7 +99,9 @@ add_action('wp_ajax_uorap', function () {
         if (!isset($p[$id])) { wp_send_json(array('ok' => false, 'motivo' => 'No encuentro esa oferta.')); }
         if (function_exists('uobg_despacha')) { uobg_despacha(); }
         $post = uorap_post_de($id);
-        if ($post && get_post_status($post) === 'draft' && function_exists('uoenl_revisa')) { delete_transient('uoenl_lock'); uoenl_revisa(); }
+        if ($post && get_post_status($post) === 'draft' && !has_post_thumbnail($post) && time() - (int) get_post_time('U', true, $post) > 40) { uorap_foto($id, $post); }
+        /* No revisar mientras el 135 todavía está poniendo las fotos (antes de 3 min sin foto). */
+        if ($post && get_post_status($post) === 'draft' && function_exists('uoenl_revisa') && (has_post_thumbnail($post) || time() - (int) get_post_time('U', true, $post) > 180)) { delete_transient('uoenl_lock'); uoenl_revisa(); }
         $pe = function_exists('uoenl_lee') ? uoenl_lee('uoenl_pend') : array();
         $e = isset($pe[$id]) ? $pe[$id] : array('estado' => 'preparando', 'motivo' => '');
         $out = array('ok' => true, 'estado' => $e['estado'], 'motivo' => (string) $e['motivo'], 'post' => $post);
