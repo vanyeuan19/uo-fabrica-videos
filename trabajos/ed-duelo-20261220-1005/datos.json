@@ -1,0 +1,54 @@
+{
+    "plantilla": "duelo",
+    "color": "#3fb6ff",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precios al momento de publicar; pueden cambiar.",
+    "tts": "edge",
+    "voz_edge": "es-MX-DaliaNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "titulo": "DUELO",
+            "detalle": "¿Cuál es mejor oferta?",
+            "voz": "Duelo de ofertas. ¿Cuál te llevas?",
+            "sub": "Duelo de ofertas. ¿Cuál te llevas?"
+        },
+        {
+            "tipo": "item",
+            "lado": 1,
+            "img": "img_0.jpg",
+            "nombre": "Metapen A8-V4 Lápiz iPad 2018-2026 USB-C",
+            "antes": 498.99,
+            "precio": 319.99,
+            "pct": 36,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-WHD8",
+            "voz": "Opción 1: Metapen A8-V4 Lápiz iPad 2018-2026 USB-C, a 320 pesos, con 36 por ciento de descuento.",
+            "sub": "Opción 1: Metapen A8-V4 Lápiz iPad 2018-2026 USB-C, a $320 (-36%)"
+        },
+        {
+            "tipo": "item",
+            "lado": 2,
+            "img": "img_1.jpg",
+            "nombre": "UGREEN iPad Pencil 2ª Gen Carga",
+            "antes": 498,
+            "precio": 349,
+            "pct": 30,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-WRWH",
+            "voz": "Opción 2: UGREEN iPad Pencil 2ª Gen Carga, a 349 pesos, con 30 por ciento de descuento.",
+            "sub": "Opción 2: UGREEN iPad Pencil 2ª Gen Carga, a $349 (-30%)"
+        },
+        {
+            "tipo": "voto",
+            "titulo": "¿1 o 2?",
+            "voz": "Vota en comentarios: uno o dos.",
+            "sub": "Vota en comentarios: 1 o 2"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "Comenta 1 o 2",
+            "voz": "Los enlaces están en ultraofertas punto eme equis.",
+            "sub": "Los enlaces están en ultraofertas.mx"
+        }
+    ]
+}
