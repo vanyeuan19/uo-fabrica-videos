@@ -1,0 +1,78 @@
+{
+    "id": 29190,
+    "marca": "Sony",
+    "modelo": "Sony WF-C510",
+    "antes": 1549,
+    "precio": 639,
+    "color": "#22e584",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/21CPVVyVT5L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51AP0GIF3BL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51hAzCdIeQL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas audífonos cómodos y ligeros?",
+            "voz": "¿Buscas audífonos compactos y ligeros para usar todo el día?",
+            "sub": "¿Buscas audífonos compactos y ligeros para usar todo el día?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Sony WF-C510",
+            "detalle": "Auriculares Bluetooth Inauditivos Blancos",
+            "voz": "Conoce estos audífonos in ear ideales para quienes buscan comodidad y gran calidad de audio en su día a día.",
+            "sub": "Conoce estos audífonos in ear ideales para quienes buscan comodidad y gran calidad de audio en su día a día."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Batería total",
+                    "Hasta veintidós horas con su estuche"
+                ],
+                [
+                    "",
+                    "Conectividad",
+                    "Multipunto para dos dispositivos"
+                ],
+                [
+                    "",
+                    "Modo sonido ambiente",
+                    "Para mantenerte presente en tu entorno"
+                ]
+            ],
+            "voz": "Tienen hasta veintidós horas de batería total. Cuentan con conectividad multipunto para dos dispositivos. Incluyen modo sonido ambiente.",
+            "sub": "Tienen hasta 22 horas de batería total. Cuentan con conectividad multipunto para 2 dispositivos. Incluyen modo sonido ambiente."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Caminar",
+                "Trabajar",
+                "Oficina"
+            ],
+            "voz": "Conviene comprarlos por su diseño ligero, conectividad para dos equipos y batería duradera para toda tu rutina.",
+            "sub": "Conviene comprarlos por su diseño ligero, conectividad para 2 equipos y batería duradera para toda tu rutina."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba mil quinientos cuarenta y nueve pesos. Hoy está en seiscientos treinta y nueve pesos. Te ahorras novecientos diez.",
+            "sub": "Antes $1,549. Hoy $639. Te ahorras $910."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
