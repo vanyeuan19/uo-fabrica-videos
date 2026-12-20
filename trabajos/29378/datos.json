@@ -1,0 +1,78 @@
+{
+    "id": 29378,
+    "marca": "Spectra",
+    "modelo": "Extractor Dual S",
+    "antes": 7735,
+    "precio": 3998.99,
+    "color": "#22e584",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41ClkkgTwNL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41gXvH2HUXL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/4101caOqYoL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas un extractor potente y cómodo?",
+            "voz": "¿Buscas optimizar tus tiempos de lactancia con máxima comodidad?",
+            "sub": "¿Buscas optimizar tus tiempos de lactancia con máxima comodidad?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Extractor Dual S",
+            "detalle": "Grado hospitalario con doble motor",
+            "voz": "Es el extractor de leche eléctrico dual S Spectra de grado hospitalario, ideal para mamás que buscan extracciones frecuentes y eficientes en casa o en el trabajo.",
+            "sub": "Es el extractor de leche eléctrico dual S Spectra de grado hospitalario, ideal para mamás que buscan extracciones frecuentes y eficientes en casa o en el trabajo."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Doble motor",
+                    "Ajusta ritmo e intensidad por separado para cada pecho"
+                ],
+                [
+                    "",
+                    "Grado hospitalario",
+                    "Silencioso, potente y con sistema cerrado muy higiénico"
+                ],
+                [
+                    "",
+                    "Pantalla touch",
+                    "Incluye luz de noche a 3 niveles y cronómetro seguro"
+                ]
+            ],
+            "voz": "Tiene doble motor con ajustes independientes para cada pecho. Es de grado hospitalario con sistema cerrado. Y cuenta con pantalla touch con luz de noche y cronómetro.",
+            "sub": "Tiene doble motor con ajustes independientes para cada pecho. Es de grado hospitalario con sistema cerrado. Y cuenta con pantalla touch con luz de noche y cronómetro."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "En casa",
+                "En el trabajo",
+                "De viaje"
+            ],
+            "voz": "Conviene comprarlo porque ahorra tiempo, cuida la higiene y te da control total con sus dos motores independientes.",
+            "sub": "Conviene comprarlo porque ahorra tiempo, cuida la higiene y te da control total con sus dos motores independientes."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba siete mil setecientos treinta y cinco pesos. Hoy está en tres mil novecientos noventa y nueve pesos. Te ahorras tres mil setecientos treinta y seis.",
+            "sub": "Antes $7,735. Hoy $3,999. Te ahorras $3,736."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
