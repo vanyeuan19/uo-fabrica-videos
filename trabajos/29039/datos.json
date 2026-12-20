@@ -1,0 +1,78 @@
+{
+    "id": 29039,
+    "marca": "Acer",
+    "modelo": "Smart TV 55 QLED 4K",
+    "antes": 9999,
+    "precio": 6699,
+    "color": "#ff3d7f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41Tc0ScBCRL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51DC+k9AosL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51O+-JgB0KL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Quieres cambiar tu tele por una 4K?",
+            "voz": "¿Buscas actualizar tu sala con una pantalla grande y calidad de cine?",
+            "sub": "¿Buscas actualizar tu sala con una pantalla grande y calidad de cine?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Smart TV 55 QLED 4K",
+            "detalle": "Google TV integrado y Dolby Audio",
+            "voz": "Es una Smart TV Acer de cincuenta y cinco pulgadas con tecnología QLED y resolución cuatro K, perfecta para tu sala.",
+            "sub": "Es una Smart TV Acer de 55 pulgadas con tecnología QLED y resolución 4K, perfecta para tu sala."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Pantalla QLED 4K",
+                    "Colores intensos y detalle excepcional"
+                ],
+                [
+                    "",
+                    "Google TV",
+                    "Acceso fácil a tus apps de streaming"
+                ],
+                [
+                    "",
+                    "Dolby Audio",
+                    "Sonido claro y potente para tus películas"
+                ]
+            ],
+            "voz": "Tiene pantalla QLED cuatro K con colores intensos. Incluye Google TV para tus aplicaciones. Y sonido Dolby Audio envolvente.",
+            "sub": "Tiene pantalla QLED 4K con colores intensos. Incluye Google TV para tus aplicaciones. Y sonido Dolby Audio envolvente."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Sala",
+                "Streaming",
+                "Videojuegos"
+            ],
+            "voz": "Cómprala hoy en UltraOfertas punto MX para disfrutar tus películas, series y deportes favoritos en casa con la mejor definición.",
+            "sub": "Cómprala hoy en UltraOfertas.mx para disfrutar tus películas, series y deportes favoritos en casa con la mejor definición."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba nueve mil novecientos noventa y nueve pesos. Hoy está en seis mil seiscientos noventa y nueve pesos. Te ahorras tres mil trescientos.",
+            "sub": "Antes $9,999. Hoy $6,699. Te ahorras $3,300."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
