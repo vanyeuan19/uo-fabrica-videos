@@ -1,0 +1,88 @@
+{
+    "plantilla": "top4",
+    "color": "#ffe600",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precios al momento de publicar; pueden cambiar.",
+    "tts": "edge",
+    "voz_edge": "es-MX-JorgeNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "titulo": "TOP 5",
+            "detalle": "Pantallas · Navidad",
+            "voz": "Las 5 mejores ofertas en pantallas de esta Navidad. Quédate hasta la número uno.",
+            "sub": "Las 5 mejores ofertas en pantallas de esta Navidad. Quédate hasta la número 1",
+            "kicker": "NAVIDAD"
+        },
+        {
+            "tipo": "item",
+            "n": 5,
+            "img": "img_0.jpg",
+            "nombre": "CUORY Smart TV 4K QLED 43",
+            "antes": 4899,
+            "precio": 3428.03,
+            "pct": 30,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-W5EF",
+            "voz": "Número 5: CUORY Smart TV 4K QLED 43, de 4,899 a 3,428 pesos.",
+            "sub": "Número 5: CUORY Smart TV 4K QLED 43, de $4,899 a $3,428"
+        },
+        {
+            "tipo": "item",
+            "n": 4,
+            "img": "img_1.jpg",
+            "nombre": "Acer Smart TV 55\" QLED 4K",
+            "antes": 9999,
+            "precio": 6699,
+            "pct": 33,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-WBFP",
+            "voz": "Número 4: Acer Smart TV 55\" QLED 4K, de 9,999 a 6,699 pesos.",
+            "sub": "Número 4: Acer Smart TV 55\" QLED 4K, de $9,999 a $6,699"
+        },
+        {
+            "tipo": "item",
+            "n": 3,
+            "img": "img_2.jpg",
+            "nombre": "Amazon Ember 4-Series 55\" 4K Ultra",
+            "antes": 10399,
+            "precio": 6599,
+            "pct": 37,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-WARN",
+            "voz": "Número 3: Amazon Ember 55\" 4K Ultra, de 10,399 a 6,599 pesos.",
+            "sub": "Número 3: Amazon Ember 4-Series 55\" 4K Ultra, de $10,399 a $6,599"
+        },
+        {
+            "tipo": "item",
+            "n": 2,
+            "img": "img_3.jpg",
+            "nombre": "Samsung Smart TV 58\" Crystal UHD",
+            "antes": 11699,
+            "precio": 6889,
+            "pct": 41,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-W9GX",
+            "voz": "Número 2: Samsung Smart TV 58\" Crystal UHD, de 11,699 a 6,889 pesos.",
+            "sub": "Número 2: Samsung Smart TV 58\" Crystal UHD, de $11,699 a $6,889"
+        },
+        {
+            "tipo": "item",
+            "n": 1,
+            "img": "img_4.jpg",
+            "nombre": "Hisense U6S 55\" MiniLED 4K Smart",
+            "antes": 15899,
+            "precio": 8999,
+            "pct": 43,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-WAKJ",
+            "voz": "Número 1: Hisense U6S 55\" MiniLED 4K Smart, de 15,899 a 8,999 pesos.",
+            "sub": "Número 1: Hisense U6S 55\" MiniLED 4K Smart, de $15,899 a $8,999"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Cuál te llevas? Del 1 al 5",
+            "voz": "Los enlaces están en ultraofertas punto eme equis. ¿Cuál te llevas? Comenta su número.",
+            "sub": "Los enlaces están en ultraofertas.mx. ¿Cuál te llevas? Comenta su número"
+        }
+    ]
+}
