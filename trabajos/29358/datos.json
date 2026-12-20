@@ -1,0 +1,78 @@
+{
+    "id": 29358,
+    "marca": "UltraOfertas.mx",
+    "modelo": "Reloj Tommy Hilfiger",
+    "antes": 3599,
+    "precio": 1799.5,
+    "color": "#22e584",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41eUF-3whIL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41WPDI5fLBL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/416-CU6vMBL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas un reloj deportivo y audaz?",
+            "voz": "¿Quieres un reloj deportivo con gran presencia y estilo en tu muñeca?",
+            "sub": "¿Quieres un reloj deportivo con gran presencia y estilo en tu muñeca?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Reloj Tommy Hilfiger",
+            "detalle": "Acero inoxidable y multifunción de cuarzo",
+            "voz": "Este reloj Tommy Hilfiger para hombre combina una pulsera de eslabones y caja de acero inoxidable para ti.",
+            "sub": "Este reloj Tommy Hilfiger para hombre combina una pulsera de eslabones y caja de acero inoxidable para ti."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Acero inoxidable",
+                    "Caja y pulsera de eslabones robustos"
+                ],
+                [
+                    "",
+                    "Multifunción",
+                    "Tres esferas para día, fecha y 24 horas"
+                ],
+                [
+                    "",
+                    "Resistente al agua",
+                    "Protección de hasta 50 m o 5 ATM"
+                ]
+            ],
+            "voz": "Tiene caja de acero inoxidable. Su mecanismo multifunción de cuarzo muestra día, fecha y hora. Además resiste hasta cincuenta metros de agua.",
+            "sub": "Tiene caja de acero inoxidable. Su mecanismo multifunción de cuarzo muestra día, fecha y hora. Además resiste hasta 50 m de agua."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Estilo",
+                "Deportivo",
+                "Pulsera"
+            ],
+            "voz": "Es ideal para hombres que buscan un diseño llamativo y funcional en su día a día.",
+            "sub": "Es ideal para hombres que buscan un diseño llamativo y funcional en su día a día."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba tres mil quinientos noventa y nueve pesos. Hoy está en mil ochocientos pesos. Te ahorras mil ochocientos.",
+            "sub": "Antes $3,599. Hoy $1,800. Te ahorras $1,800."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
