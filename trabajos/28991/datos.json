@@ -1,0 +1,78 @@
+{
+    "id": 28991,
+    "marca": "HONEYWHALE",
+    "modelo": "Patín Eléctrico M2 Pro",
+    "antes": 9999,
+    "precio": 4799,
+    "color": "#ff3d7f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41wGhN6jvSL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51Bn0c1BYyL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51BCaPR0EKL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Quieres evitar el tráfico diario?",
+            "voz": "Evita el tráfico y llega rápido con este patín eléctrico.",
+            "sub": "Evita el tráfico y llega rápido con este patín eléctrico."
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Patín Eléctrico M2 Pro",
+            "detalle": "Motor 500W y velocidad de 32 km\/h",
+            "voz": "Conoce este patín eléctrico ideal para tus traslados diarios en la ciudad.",
+            "sub": "Conoce este patín eléctrico ideal para tus traslados diarios en la ciudad."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Motor de 500W",
+                    "Hasta treinta y dos kilómetros por hora"
+                ],
+                [
+                    "",
+                    "Autonomía de 22 km",
+                    "Ideal para trayectos cortos diarios"
+                ],
+                [
+                    "",
+                    "Doble frenado",
+                    "Frenos de disco y electrónicos seguros"
+                ]
+            ],
+            "voz": "Tiene un motor de quinientos watts con velocidad de hasta treinta y dos kilómetros por hora. Ofrece veintidós kilómetros de autonomía y un doble sistema de frenado.",
+            "sub": "Tiene un motor de 500W con velocidad de hasta 32 km\/h. Ofrece 22 km de autonomía y un doble sistema de frenado."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Transporte",
+                "Ciudad",
+                "Movilidad"
+            ],
+            "voz": "Cómpralo hoy en UltraOfertas para mejorar tus trayectos urbanos diarios con total comodidad y seguridad.",
+            "sub": "Cómpralo hoy en UltraOfertas para mejorar tus trayectos urbanos diarios con total comodidad y seguridad."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba nueve mil novecientos noventa y nueve pesos. Hoy está en cuatro mil setecientos noventa y nueve pesos. Te ahorras cinco mil doscientos.",
+            "sub": "Antes $9,999. Hoy $4,799. Te ahorras $5,200."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
