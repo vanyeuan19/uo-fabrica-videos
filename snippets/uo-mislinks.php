@@ -107,7 +107,7 @@ function uoml_marcas() {
         'starlink' => array('Starlink', 'internet', '#111827', 'Crédito de servicio o dinero por cada amigo que contrate (según la promoción).', 'Beneficio al contratar con tu enlace (según la promoción).', 'En tu cuenta de Starlink, en «Referidos».', array('starlink.com')),
     );
     $extra = get_option('uoml_marcas_extra', array());
-    if (is_array($extra)) { foreach ($extra as $k => $v) { if (is_array($v) && count($v) >= 8) { $m[sanitize_key($k)] = $v; } } }
+    if (is_array($extra)) { foreach ($extra as $k => $v) { if (is_array($v) && count($v) >= 7) { $m[sanitize_key($k)] = $v; } } }
     return $m;
 }
 function uoml_sergio($marca) { $s = get_option('uoml_sergio', array()); return is_array($s) && !empty($s[$marca]) ? (string) $s[$marca] : ''; }
@@ -177,8 +177,8 @@ function uoml_css($c) {
         . 'details.sec>summary{list-style:none;cursor:pointer;padding:16px 18px;font-weight:800;display:flex;align-items:center;gap:10px}details.sec>summary::-webkit-details-marker{display:none}'
         . 'details.sec>summary .n{margin-left:auto;font-size:13px;color:var(--mu);font-weight:700}details.sec>summary:after{content:"▾";transition:.2s}details.sec[open]>summary:after{transform:rotate(180deg)}'
         . '.ln{display:flex;align-items:center;gap:12px;padding:12px 16px;border-top:1px solid #eeebf7}'
-        . '.logo{flex:0 0 44px;height:44px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:16px}'
-        . '.ln .tx{flex:1;min-width:0}.ln .tx b{display:block}.ln .tx small{color:var(--mu);display:block;line-height:1.3}'
+        . '.logo{flex:0 0 44px;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:16px}'
+        . '.mc .logo{align-self:flex-start}.hero .logo{margin:0 auto 8px;width:64px;height:64px;font-size:22px;border:3px solid rgba(255,255,255,.6)}.ln .tx{flex:1;min-width:0}.ln .tx b{display:block}.ln .tx small{color:var(--mu);display:block;line-height:1.3}'
         . '.bt{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:12px;padding:10px 14px;font-weight:800;cursor:pointer;text-decoration:none;background:linear-gradient(135deg,var(--a),var(--b));color:#fff;white-space:nowrap;min-height:44px}'
         . '.bt.o{background:#f1edff;color:var(--a)}.bt.full{width:100%}.acc{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}'
         . '.code{font:800 14px ui-monospace,Menlo,monospace;background:#f6f4ff;border:1px dashed #c9bff5;border-radius:10px;padding:8px 10px;word-break:break-all}'
@@ -254,7 +254,7 @@ function uoml_fila($l, $M) {
 function uoml_ir($id) {
     global $wpdb; $t = uoml_tablas(); $M = uoml_marcas();
     $l = $wpdb->get_row($wpdb->prepare("SELECT * FROM {$t['link']} WHERE id=%d AND activo=1", $id), ARRAY_A);
-    if (!$l || $l['url'] === '' || !isset($M[$l['marca']]) || !uoml_url_ok($l['url'], $M[$l['marca']][7])) { wp_safe_redirect(uoml_url(), 302); exit; }
+    if (!$l || $l['url'] === '' || !isset($M[$l['marca']]) || !uoml_url_ok($l['url'], $M[$l['marca']][6])) { wp_safe_redirect(uoml_url(), 302); exit; }
     $wpdb->query($wpdb->prepare("UPDATE {$t['link']} SET clics=clics+1 WHERE id=%d", $id)); uoml_cuenta((int) $l['pag'], (int) $id, 'clic');
     header('Location: ' . $l['url'], true, 302); exit; // el dominio ya se validó contra la lista de la marca
 }
@@ -290,12 +290,12 @@ function uoml_marca_pagina($s) {
         $h .= '<p>Compartido por <a href="' . esc_url(uoml_url($r['slug'])) . '"><b>' . esc_html($r['nombre']) . '</b></a>.</p>';
         if ($r['codigo'] !== '') { $h .= '<div class="row"><div class="code">' . esc_html($r['codigo']) . '</div><button class="bt" style="flex:0 0 auto" onclick="uomlCopia(' . esc_attr(wp_json_encode($r['codigo'])) . ')">Copiar</button></div>'; }
         if ($r['url'] !== '') { $h .= '<p><a class="bt full" rel="nofollow sponsored noopener" target="_blank" href="' . esc_url(uoml_url('ir/' . $r['id'])) . '">Abrir ' . esc_html($m[0]) . ' con esta invitación</a></p>'; }
-    } elseif ($serg !== '' && uoml_url_ok($serg, $m[7])) {
+    } elseif ($serg !== '' && uoml_url_ok($serg, $m[6])) {
         $h .= '<p><a class="bt full" rel="nofollow sponsored noopener" target="_blank" href="' . esc_url($serg) . '">Abrir ' . esc_html($m[0]) . ' con invitación</a></p>';
     } else { $h .= '<p>Aún no hay códigos compartidos para ' . esc_html($m[0]) . '. ¿Tienes uno? Compártelo y ayuda a alguien más.</p>'; }
     $h .= '<p class="aviso" style="text-align:left">El beneficio lo da ' . esc_html($m[0]) . ' y puede cambiar o requerir condiciones (verificar tu cuenta, primera compra, etc.). Confírmalo en su app.</p></div>';
     $h .= '<div class="card"><h2 style="margin-top:0">💸 ¿Ya tienes ' . esc_html($m[0]) . '? Gana tú también</h2><p><b>Tú ganas:</b> ' . esc_html($m[3]) . '</p><p><b>Cómo encontrar tu código:</b> ' . esc_html($m[5]) . '</p><a class="bt full" href="' . esc_url(uoml_url('editar') . '?marca=' . $s) . '">Agregar mi código a Mis Links</a></div>';
-    if ($serg !== '' && $r && uoml_url_ok($serg, $m[7])) { $h .= '<div class="card"><b>¿No tienes cuenta?</b> <a href="' . esc_url($serg) . '" rel="nofollow sponsored noopener" target="_blank">Ábrela aquí con invitación</a> y luego comparte tu propio código.</div>'; }
+    if ($serg !== '' && $r && uoml_url_ok($serg, $m[6])) { $h .= '<div class="card"><b>¿No tienes cuenta?</b> <a href="' . esc_url($serg) . '" rel="nofollow sponsored noopener" target="_blank">Ábrela aquí con invitación</a> y luego comparte tu propio código.</div>'; }
     $h .= '<div class="card"><h2 style="margin-top:0">Preguntas frecuentes</h2><p><b>¿Es gratis?</b> Sí. Usar un código de invitación no tiene costo.</p><p><b>¿Sirve si ya tengo cuenta?</b> Normalmente no: las invitaciones son para cuentas nuevas.</p><p><b>¿Quién gana?</b> Según el programa, quien invita, quien se registra o los dos.</p></div>';
     echo $h . '</div><div class="w">' . uoml_pie() . '</div>'; exit;
 }
@@ -339,7 +339,7 @@ function perfil(){var p=D.pag||{};var r={};try{r=JSON.parse(p.redes||"{}")||{}}c
 var c=el("div",{class:"card"});c.append(el("h2",{style:"margin-top:0"},[p.id?"Tu perfil":"1. Elige tu dirección"]));
 var sl=el("input",{type:"text",value:p.slug||"",placeholder:"tu-nombre",maxlength:"30",autocapitalize:"off"});var pv=el("small",{style:"color:var(--mu)"});function upd(){pv.textContent=D.base+(sl.value||"tu-nombre");}sl.addEventListener("input",function(){sl.value=sl.value.toLowerCase().replace(/[^a-z0-9-]/g,"");upd()});upd();
 var nm=el("input",{type:"text",value:p.nombre||"",maxlength:"60",placeholder:"Tu nombre o marca"});var bio=el("textarea",{maxlength:"280",placeholder:"Ej.: Comparto mis códigos para que ahorres en tus apps favoritas"});bio.value=p.bio||"";
-var tm=el("select");D.temas.forEach(function(t){var o=el("option",{value:t},[t]);if((p.tema||"uva")===t)o.selected=true;tm.append(o)});
+var tm=el("select");var TN={uva:"Uva (morado y rosa)",mar:"Mar (azul y turquesa)",sol:"Sol (naranja y amarillo)",noche:"Noche (oscuro)",menta:"Menta (verde)",rosa:"Rosa"};D.temas.forEach(function(t){var o=el("option",{value:t},[TN[t]||t]);if((p.tema||"uva")===t)o.selected=true;tm.append(o)});
 c.append(el("label",{},["Dirección"]),sl,pv,el("label",{},["Nombre"]),nm,el("label",{},["Descripción"]),bio,el("label",{},["Colores"]),tm);
 var rs={};Object.keys(D.redes).forEach(function(k){var i=el("input",{type:"text",value:r[k]||"",placeholder:k==="whatsapp"?"52 998 000 0000":"usuario"});rs[k]=i;c.append(el("label",{},[D.redes[k][0]]),i)});
 var b=el("button",{class:"bt full",style:"margin-top:14px"},[p.id?"Guardar perfil":"Crear mi página"]);b.onclick=function(){var rr={};for(var k in rs)rr[k]=rs[k].value.trim();b.disabled=true;post("perfil",{slug:sl.value,nombre:nm.value,bio:bio.value,tema:tm.value,redes:JSON.stringify(rr)}).then(function(j){b.disabled=false;if(!j.ok){toast(j.error||"No se pudo guardar");return}D.pag=j.pag;toast("¡Guardado!");pinta();})};c.append(b);return c;}
@@ -387,7 +387,7 @@ add_action('wp_ajax_uoml', function () {
         if (!isset($M[$marca])) { wp_send_json(array('ok' => false, 'error' => 'Elige una app del catálogo.')); }
         $cod = substr(preg_replace('~[^A-Za-z0-9_-]~', '', (string) wp_unslash($_POST['codigo'] ?? '')), 0, 50);
         $url = esc_url_raw(trim((string) wp_unslash($_POST['url'] ?? '')));
-        if ($url !== '' && !uoml_url_ok($url, $M[$marca][7])) { wp_send_json(array('ok' => false, 'error' => 'Ese enlace no es del sitio oficial de ' . $M[$marca][0] . '.')); }
+        if ($url !== '' && !uoml_url_ok($url, $M[$marca][6])) { wp_send_json(array('ok' => false, 'error' => 'Ese enlace no es del sitio oficial de ' . $M[$marca][0] . '.')); }
         if ($cod === '' && $url === '') { wp_send_json(array('ok' => false, 'error' => 'Pega tu código o tu enlace.')); }
         if ((int) $wpdb->get_var($wpdb->prepare("SELECT COUNT(*) FROM {$t['link']} WHERE pag=%d AND activo=1", $p['id'])) >= 60) { wp_send_json(array('ok' => false, 'error' => 'Llegaste al máximo de 60 enlaces.')); }
         if ($wpdb->get_var($wpdb->prepare("SELECT id FROM {$t['link']} WHERE pag=%d AND marca=%s AND activo=1", $p['id'], $marca))) { wp_send_json(array('ok' => false, 'error' => 'Ya tienes ' . $M[$marca][0] . ' en tu página. Quítalo para cambiarlo.')); }
