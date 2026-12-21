@@ -1,0 +1,78 @@
+{
+    "id": 29682,
+    "marca": "Dyson",
+    "modelo": "Supersonic r Ceramic Pink",
+    "antes": 13999,
+    "precio": 7999,
+    "color": "#22e584",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/31tgAREeMpL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41HI3Ufk+bL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41bH3FgOF6L._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas un secado rápido sin daño?",
+            "voz": "¿Buscas un secado rápido sin daño? Conoce esta secadora profesional.",
+            "sub": "¿Buscas un secado rápido sin daño? Conoce esta secadora profesional."
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Supersonic r Ceramic Pink",
+            "detalle": "Secadora de precisión ultraligera",
+            "voz": "Es la secadora Dyson Supersonic r Ceramic Pink, ideal para quienes buscan un secado rápido, diseño ligero y control térmico constante.",
+            "sub": "Es la secadora Dyson Supersonic r Ceramic Pink, ideal para quienes buscan un secado rápido, diseño ligero y control térmico constante."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Formato ergonómico",
+                    "Para alcanzar zonas difíciles con facilidad"
+                ],
+                [
+                    "",
+                    "Calor uniforme",
+                    "Flujo aerodinámico que protege tu cabello"
+                ],
+                [
+                    "",
+                    "Accesorios inteligentes",
+                    "Recuerdan tus preferencias de estilizado"
+                ]
+            ],
+            "voz": "Tiene un formato ergonómico para zonas difíciles, calor aerodinámico uniforme que protege tu cabello y accesorios inteligentes que recuerdan tus preferencias.",
+            "sub": "Tiene un formato ergonómico para zonas difíciles, calor aerodinámico uniforme que protege tu cabello y accesorios inteligentes que recuerdan tus preferencias."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Cabello",
+                "Estilizado",
+                "Belleza"
+            ],
+            "voz": "Conviene comprarla porque ofrece un diseño ultraligero, control inteligente de temperatura y resultados profesionales para cuidar tu cabello todos los días.",
+            "sub": "Conviene comprarla porque ofrece un diseño ultraligero, control inteligente de temperatura y resultados profesionales para cuidar tu cabello todos los días."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba trece mil novecientos noventa y nueve pesos. Hoy está en siete mil novecientos noventa y nueve pesos. Te ahorras seis mil.",
+            "sub": "Antes $13,999. Hoy $7,999. Te ahorras $6,000."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
