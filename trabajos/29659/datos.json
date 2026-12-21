@@ -1,0 +1,78 @@
+{
+    "id": 29659,
+    "marca": "Marshall",
+    "modelo": "Emberton II",
+    "antes": 4799,
+    "precio": 2105.19,
+    "color": "#ff3d7f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41YFrYdjXwL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41NuvaHWdAL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41xFp1VmD+L._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas bocina con gran batería?",
+            "voz": "¿Quieres una bocina portátil con más de treinta horas de música continua?",
+            "sub": "¿Quieres una bocina portátil con más de 30 horas de música continua?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Emberton II",
+            "detalle": "Bocina portátil con sonido de 360°",
+            "voz": "Conoce la bocina portátil Marshall Emberton II, ideal para llevar tu música favorita a todas partes con diseño icónico y gran resistencia.",
+            "sub": "Conoce la bocina portátil Marshall Emberton II, ideal para llevar tu música favorita a todas partes con diseño icónico y gran resistencia."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Sonido multidireccional",
+                    "Audio de 360° con True Stereophonic"
+                ],
+                [
+                    "",
+                    "Batería de larga duración",
+                    "Más de 30 horas con una sola carga"
+                ],
+                [
+                    "",
+                    "Alta resistencia",
+                    "Protección IP67 contra polvo y agua"
+                ]
+            ],
+            "voz": "Disfruta sonido de trescientos sesenta grados. Tienes más de treinta horas de reproducción. Cuenta con certificación contra agua y polvo.",
+            "sub": "Disfruta sonido de 360°. Tienes más de 30 horas de reproducción. Cuenta con certificación contra agua y polvo."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Exteriores",
+                "Viajes",
+                "Fiestas"
+            ],
+            "voz": "Cómprala ahora en UltraOfertas para disfrutar el mejor sonido inalámbrico con Bluetooth en cualquier lugar y con máxima durabilidad.",
+            "sub": "Cómprala ahora en UltraOfertas para disfrutar el mejor sonido inalámbrico con Bluetooth en cualquier lugar y con máxima durabilidad."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba cuatro mil setecientos noventa y nueve pesos. Hoy está en dos mil ciento cinco pesos. Te ahorras dos mil seiscientos noventa y cuatro.",
+            "sub": "Antes $4,799. Hoy $2,105. Te ahorras $2,694."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
