@@ -263,7 +263,7 @@ function uoml_ir($id) {
 function uoml_directorio() {
     $M = uoml_marcas(); $C = uoml_cats();
     $h = uoml_head('Códigos promocionales y de invitación en México · Mis Links', 'Códigos de invitación de Mercado Pago, Rappi, Uber, DiDi, Openbank, Starlink y más: úsalos al registrarte y gana beneficios.', uoml_url('codigos'));
-    $h .= '<div class="hero"><div class="top"><a href="' . esc_url(uoml_url()) . '">🔗 Mis Links</a><a class="chip" href="' . esc_url(uoml_url('editar')) . '">Crear mi página</a></div><h1>Códigos promocionales y de invitación</h1><p class="sub">Apps y servicios de México que te dan beneficios al registrarte con una invitación.</p></div><div class="w ww main">';
+    $h .= '<div class="hero"><div class="top"><a href="' . esc_url(uoml_url()) . '">🔗 Mis Links</a><a class="chip" href="' . esc_url(uoml_url('editar')) . '">Crear mi página</a></div><h1>Códigos promocionales y de invitación</h1><p class="sub">Apps y servicios de México que te dan beneficios al registrarte con una invitación.</p></div><div class="w ww" style="margin-top:8px">';
     foreach ($C as $k => $c) {
         $h .= '<h2>' . esc_html($c[1] . ' ' . $c[0]) . '</h2><div class="grid">';
         foreach ($M as $s => $m) { if ($m[1] !== $k) { continue; } $h .= '<a class="mc" href="' . esc_url(uoml_url('codigo/' . $s)) . '">' . uoml_logo($m[0], $m[2]) . '<b>' . esc_html($m[0]) . '</b><small style="color:var(--mu)">' . esc_html($m[4]) . '</small></a>'; }
