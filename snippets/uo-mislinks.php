@@ -467,3 +467,95 @@ add_action('wp_ajax_uomls', function () {
     global $wpdb; $t = uoml_tablas();
     wp_send_json(array('ok' => true, 'v' => UOML_V, 'paginas' => (int) $wpdb->get_var("SELECT COUNT(*) FROM {$t['pag']}"), 'enlaces' => (int) $wpdb->get_var("SELECT COUNT(*) FROM {$t['link']} WHERE activo=1"), 'marcas' => count(uoml_marcas()), 'sub' => (int) get_option('uoml_sub'), 'url' => uoml_url()));
 });
+
+/* ---------- Panel de Mis Links (Herramientas → Mis Links) ----------
+   Resumen y gráficas, moderación (reportes), páginas (ocultar, suspender, Pro, borrar), enlaces de Sergio, bitácora. */
+add_action('admin_menu', function () { add_management_page('Mis Links', 'Mis Links', 'manage_options', 'uo-mislinks', 'uoml_panel'); });
+add_action('admin_post_uoml_acc', function () {
+    if (!current_user_can('manage_options') || !check_admin_referer('uoml_acc')) { wp_die('Sin permiso', 403); }
+    global $wpdb; $t = uoml_tablas(); $a = sanitize_key($_POST['a'] ?? ''); $id = (int) ($_POST['id'] ?? 0); $yo = get_current_user_id(); $msg = '';
+    if ($a === 'ocultar' || $a === 'mostrar') { $wpdb->update($t['pag'], array('oculto' => $a === 'ocultar' ? 1 : 0), array('id' => $id)); $msg = $a === 'ocultar' ? 'Página oculta.' : 'Página visible.'; }
+    if ($a === 'suspender') { $why = mb_substr(sanitize_text_field(wp_unslash($_POST['why'] ?? '')), 0, 190); $wpdb->update($t['pag'], array('bloqueo' => $why !== '' ? $why : 'Suspendida por incumplir las reglas'), array('id' => $id)); $msg = 'Página suspendida.'; }
+    if ($a === 'reactivar') { $wpdb->update($t['pag'], array('bloqueo' => '', 'oculto' => 0), array('id' => $id)); $msg = 'Página reactivada.'; }
+    if ($a === 'pro' || $a === 'nopro') { $wpdb->update($t['pag'], array('pro' => $a === 'pro' ? 1 : 0), array('id' => $id)); $msg = $a === 'pro' ? 'Ahora es Pro.' : 'Ya no es Pro.'; }
+    if ($a === 'borrar' && ($_POST['confirma'] ?? '') === 'BORRAR') { $wpdb->delete($t['link'], array('pag' => $id)); $wpdb->delete($t['dia'], array('pag' => $id)); $wpdb->delete($wpdb->prefix . 'uoml_rep', array('pag' => $id)); $wpdb->delete($t['pag'], array('id' => $id)); $msg = 'Página y sus datos borrados.'; }
+    if ($a === 'rep_ok') { $wpdb->update($wpdb->prefix . 'uoml_rep', array('estado' => 'revisado'), array('pag' => $id, 'estado' => 'nuevo')); $msg = 'Reportes marcados como revisados.'; }
+    if ($a === 'link_off') { $wpdb->update($t['link'], array('activo' => 0), array('id' => $id)); $msg = 'Enlace quitado.'; }
+    if ($a === 'sergio') { $M = uoml_marcas(); $s = array(); foreach ((array) ($_POST['ser'] ?? array()) as $k => $u) { $k = sanitize_key($k); $u = esc_url_raw(trim(wp_unslash($u))); if (isset($M[$k]) && $u !== '' && uoml_url_ok($u, $M[$k][6])) { $s[$k] = $u; } } update_option('uoml_sergio', $s, false); $msg = 'Enlaces guardados (' . count($s) . ').'; }
+    if ($a === 'off') { update_option('uoml_off', empty($_POST['v']) ? 0 : 1, false); $msg = 'Listo.'; }
+    if ($msg !== '' && $a !== 'sergio') { uoml_marca_evento('panel_' . $a, $yo, 'página ' . $id); }
+    wp_safe_redirect(add_query_arg(array('page' => 'uo-mislinks', 'tab' => sanitize_key($_POST['tab'] ?? 'resumen'), 'm' => rawurlencode($msg)), admin_url('tools.php'))); exit;
+});
+function uoml_f($a, $id, $txt, $tab, $extra = '', $cls = 'button') {
+    return '<form method="post" action="' . esc_url(admin_url('admin-post.php')) . '" style="display:inline">' . wp_nonce_field('uoml_acc', '_wpnonce', true, false)
+        . '<input type="hidden" name="action" value="uoml_acc"><input type="hidden" name="a" value="' . esc_attr($a) . '"><input type="hidden" name="id" value="' . (int) $id . '"><input type="hidden" name="tab" value="' . esc_attr($tab) . '">' . $extra
+        . '<button class="' . esc_attr($cls) . '">' . esc_html($txt) . '</button></form> ';
+}
+function uoml_barras($serie, $col) {
+    $max = max(1, max($serie ?: array(1))); $w = 18; $h = 120; $svg = '<svg viewBox="0 0 ' . (count($serie) * $w) . ' ' . ($h + 4) . '" style="width:100%;height:140px">';
+    $i = 0; foreach ($serie as $d => $v) { $bh = (int) round($v / $max * $h); $svg .= '<rect x="' . ($i * $w + 2) . '" y="' . ($h - $bh) . '" width="' . ($w - 4) . '" height="' . max(1, $bh) . '" rx="3" fill="' . $col . '"><title>' . esc_html($d . ': ' . $v) . '</title></rect>'; $i++; }
+    return $svg . '</svg>';
+}
+function uoml_panel() {
+    if (!current_user_can('manage_options')) { return; }
+    global $wpdb; $t = uoml_tablas(); $rt = $wpdb->prefix . 'uoml_rep'; $tab = sanitize_key($_GET['tab'] ?? 'resumen'); $M = uoml_marcas();
+    $tabs = array('resumen' => 'Resumen', 'moderacion' => 'Moderación', 'paginas' => 'Páginas', 'ajustes' => 'Mis enlaces y ajustes', 'bitacora' => 'Bitácora');
+    $nrep = (int) $wpdb->get_var("SELECT COUNT(DISTINCT pag) FROM $rt WHERE estado='nuevo'");
+    echo '<div class="wrap"><h1>🔗 Mis Links <a class="page-title-action" target="_blank" href="' . esc_url(uoml_url()) . '">Ver sitio</a></h1>';
+    if (!empty($_GET['m'])) { echo '<div class="notice notice-success"><p>' . esc_html(wp_unslash($_GET['m'])) . '</p></div>'; }
+    echo '<style>.uoml-k{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:14px 0}.uoml-k div{background:#fff;border:1px solid #e2e4e7;border-radius:10px;padding:12px}.uoml-k b{display:block;font-size:26px}.uoml-c{background:#fff;border:1px solid #e2e4e7;border-radius:10px;padding:14px;margin:12px 0}.uoml-g{display:grid;grid-template-columns:1fr;gap:12px}@media(min-width:1000px){.uoml-g{grid-template-columns:1fr 1fr}}</style>';
+    echo '<h2 class="nav-tab-wrapper">'; foreach ($tabs as $k => $v) { echo '<a class="nav-tab' . ($tab === $k ? ' nav-tab-active' : '') . '" href="' . esc_url(admin_url('tools.php?page=uo-mislinks&tab=' . $k)) . '">' . esc_html($v) . ($k === 'moderacion' && $nrep ? ' <span class="awaiting-mod">' . $nrep . '</span>' : '') . '</a>'; } echo '</h2>';
+    if ($tab === 'resumen') {
+        $k = array('Páginas' => $wpdb->get_var("SELECT COUNT(*) FROM {$t['pag']}"), 'Nuevas (7 días)' => $wpdb->get_var($wpdb->prepare("SELECT COUNT(*) FROM {$t['pag']} WHERE creado >= %s", wp_date('Y-m-d', time() - 7 * DAY_IN_SECONDS))), 'Pro' => $wpdb->get_var("SELECT COUNT(*) FROM {$t['pag']} WHERE pro=1"), 'Códigos activos' => $wpdb->get_var("SELECT COUNT(*) FROM {$t['link']} WHERE activo=1"), 'Visitas (total)' => $wpdb->get_var("SELECT COALESCE(SUM(visitas),0) FROM {$t['pag']}"), 'Clics (total)' => $wpdb->get_var("SELECT COALESCE(SUM(clics),0) FROM {$t['link']}"), 'Reportes nuevos' => $wpdb->get_var("SELECT COUNT(*) FROM $rt WHERE estado='nuevo'"), 'Ocultas/suspendidas' => $wpdb->get_var("SELECT COUNT(*) FROM {$t['pag']} WHERE oculto=1 OR bloqueo<>''"));
+        echo '<div class="uoml-k">'; foreach ($k as $n => $v) { echo '<div>' . esc_html($n) . '<b>' . number_format((int) $v) . '</b></div>'; } echo '</div>';
+        $dias = array(); for ($i = 29; $i >= 0; $i--) { $dias[wp_date('Y-m-d', time() - $i * DAY_IN_SECONDS)] = array('vista' => 0, 'clic' => 0); }
+        foreach ($wpdb->get_results($wpdb->prepare("SELECT dia, tipo, SUM(n) n FROM {$t['dia']} WHERE dia >= %s GROUP BY dia, tipo", array_key_first($dias)), ARRAY_A) as $r) { if (isset($dias[$r['dia']][$r['tipo']])) { $dias[$r['dia']][$r['tipo']] = (int) $r['n']; } }
+        $alt = array(); foreach ($dias as $d => $x) { $alt[$d] = 0; } foreach ($wpdb->get_results($wpdb->prepare("SELECT DATE(creado) d, COUNT(*) n FROM {$t['pag']} WHERE creado >= %s GROUP BY d", array_key_first($dias)), ARRAY_A) as $r) { if (isset($alt[$r['d']])) { $alt[$r['d']] = (int) $r['n']; } }
+        echo '<div class="uoml-g"><div class="uoml-c"><h3>Visitas por día (30 días)</h3>' . uoml_barras(array_map(function ($x) { return $x['vista']; }, $dias), '#7c3aed') . '</div><div class="uoml-c"><h3>Clics a las apps por día</h3>' . uoml_barras(array_map(function ($x) { return $x['clic']; }, $dias), '#db2777') . '</div><div class="uoml-c"><h3>Páginas nuevas por día</h3>' . uoml_barras($alt, '#0ea5e9') . '</div>';
+        echo '<div class="uoml-c"><h3>Marcas con más códigos</h3><table class="widefat striped"><tr><th>Marca</th><th>Códigos</th><th>Clics</th></tr>';
+        foreach ($wpdb->get_results("SELECT marca, COUNT(*) n, SUM(clics) c FROM {$t['link']} WHERE activo=1 GROUP BY marca ORDER BY n DESC LIMIT 12", ARRAY_A) as $r) { echo '<tr><td>' . esc_html($M[$r['marca']][0] ?? $r['marca']) . '</td><td>' . (int) $r['n'] . '</td><td>' . (int) $r['c'] . '</td></tr>'; }
+        echo '</table></div><div class="uoml-c"><h3>Páginas con más visitas</h3><table class="widefat striped"><tr><th>Página</th><th>Visitas</th></tr>';
+        foreach ($wpdb->get_results("SELECT slug, visitas FROM {$t['pag']} ORDER BY visitas DESC LIMIT 10", ARRAY_A) as $r) { echo '<tr><td><a target="_blank" href="' . esc_url(uoml_url($r['slug'])) . '">' . esc_html($r['slug']) . '</a></td><td>' . (int) $r['visitas'] . '</td></tr>'; }
+        echo '</table></div></div>';
+    }
+    if ($tab === 'moderacion') {
+        echo '<p>Páginas reportadas por visitantes. Con 3 reportes de personas distintas la página se oculta sola hasta que la revises. Los códigos con 3 «no funcionó» salen del turno del directorio.</p><table class="widefat striped"><tr><th>Página</th><th>Reportes</th><th>Motivos</th><th>Estado</th><th>Acciones</th></tr>';
+        $rows = $wpdb->get_results("SELECT r.pag, COUNT(*) n, GROUP_CONCAT(DISTINCT r.motivo) mot, MAX(r.creado) ult, p.slug, p.nombre, p.bio, p.oculto, p.bloqueo FROM $rt r LEFT JOIN {$t['pag']} p ON p.id=r.pag WHERE r.estado='nuevo' GROUP BY r.pag ORDER BY n DESC, ult DESC LIMIT 100", ARRAY_A);
+        if (!$rows) { echo '<tr><td colspan="5">Sin reportes pendientes. 👍</td></tr>'; }
+        foreach ($rows as $r) {
+            $est = $r['bloqueo'] !== '' ? 'Suspendida' : ($r['oculto'] ? 'Oculta' : 'Visible');
+            echo '<tr><td><b>' . esc_html($r['nombre']) . '</b> · <a target="_blank" href="' . esc_url(uoml_url($r['slug'])) . '">/' . esc_html($r['slug']) . '</a><br><small>' . esc_html(mb_substr((string) $r['bio'], 0, 120)) . '</small></td><td>' . (int) $r['n'] . '</td><td>' . esc_html($r['mot']) . '</td><td>' . $est . '</td><td>'
+                . uoml_f('rep_ok', $r['pag'], 'Está bien (descartar)', 'moderacion') . uoml_f('ocultar', $r['pag'], 'Ocultar', 'moderacion')
+                . uoml_f('suspender', $r['pag'], 'Suspender', 'moderacion', '<input name="why" placeholder="Motivo" style="width:120px">', 'button button-link-delete') . '</td></tr>';
+        }
+        echo '</table>';
+    }
+    if ($tab === 'paginas') {
+        $q = sanitize_text_field(wp_unslash($_GET['q'] ?? ''));
+        echo '<form method="get"><input type="hidden" name="page" value="uo-mislinks"><input type="hidden" name="tab" value="paginas"><input name="q" value="' . esc_attr($q) . '" placeholder="Buscar dirección o nombre"> <button class="button">Buscar</button></form>';
+        $w = $q !== '' ? $wpdb->prepare(' WHERE slug LIKE %s OR nombre LIKE %s', '%' . $wpdb->esc_like($q) . '%', '%' . $wpdb->esc_like($q) . '%') : '';
+        echo '<table class="widefat striped" style="margin-top:10px"><tr><th>Página</th><th>Cuenta</th><th>Códigos</th><th>Visitas</th><th>Estado</th><th>Acciones</th></tr>';
+        foreach ($wpdb->get_results("SELECT p.*, (SELECT COUNT(*) FROM {$t['link']} l WHERE l.pag=p.id AND l.activo=1) nl FROM {$t['pag']} p$w ORDER BY p.id DESC LIMIT 200", ARRAY_A) as $r) {
+            $u = get_userdata((int) $r['usuario']); $est = $r['bloqueo'] !== '' ? 'Suspendida: ' . $r['bloqueo'] : ($r['oculto'] ? 'Oculta' : 'Visible'); $id = (int) $r['id'];
+            echo '<tr><td><b>' . esc_html($r['nombre']) . '</b><br><a target="_blank" href="' . esc_url(uoml_url($r['slug'])) . '">/' . esc_html($r['slug']) . '</a>' . ($r['pro'] ? ' <span style="background:#7c3aed;color:#fff;border-radius:6px;padding:1px 6px">PRO</span>' : '') . '<br><small>' . esc_html($r['creado']) . '</small></td><td>' . esc_html($u ? $u->user_login : '—') . '</td><td>' . (int) $r['nl'] . '</td><td>' . (int) $r['visitas'] . '</td><td>' . esc_html($est) . '</td><td>'
+                . ($r['bloqueo'] !== '' || $r['oculto'] ? uoml_f('reactivar', $id, 'Reactivar', 'paginas') : uoml_f('ocultar', $id, 'Ocultar', 'paginas') . uoml_f('suspender', $id, 'Suspender', 'paginas', '<input name="why" placeholder="Motivo" style="width:110px">'))
+                . uoml_f($r['pro'] ? 'nopro' : 'pro', $id, $r['pro'] ? 'Quitar Pro' : 'Dar Pro', 'paginas')
+                . uoml_f('borrar', $id, 'Borrar todo', 'paginas', '<input name="confirma" placeholder="Escribe BORRAR" style="width:110px">', 'button button-link-delete') . '</td></tr>';
+        }
+        echo '</table><p><small>Borrar quita la página, sus códigos, visitas y reportes para siempre. Suspender la oculta y no deja que el usuario la edite.</small></p>';
+    }
+    if ($tab === 'ajustes') {
+        $S = get_option('uoml_sergio', array()); if (!is_array($S)) { $S = array(); }
+        echo '<div class="uoml-c"><h3>Tus enlaces de referido (botón «Regístrate» y respaldo cuando nadie tiene código)</h3><form method="post" action="' . esc_url(admin_url('admin-post.php')) . '">' . wp_nonce_field('uoml_acc', '_wpnonce', true, false) . '<input type="hidden" name="action" value="uoml_acc"><input type="hidden" name="a" value="sergio"><input type="hidden" name="tab" value="ajustes"><table class="form-table">';
+        foreach ($M as $k => $m) { echo '<tr><th>' . esc_html($m[0]) . '</th><td><input type="url" name="ser[' . esc_attr($k) . ']" value="' . esc_attr($S[$k] ?? '') . '" style="width:100%;max-width:520px" placeholder="https://… (solo del sitio oficial: ' . esc_attr(implode(', ', $m[6])) . ')"></td></tr>'; }
+        echo '</table><button class="button button-primary">Guardar enlaces</button></form></div>';
+        $off = (int) get_option('uoml_off');
+        echo '<div class="uoml-c"><h3>Interruptor general</h3><p>Mis Links está <b>' . ($off ? 'APAGADO' : 'encendido') . '</b>.</p>' . uoml_f('off', 0, $off ? 'Encender' : 'Apagar Mis Links', 'ajustes', '<input type="hidden" name="v" value="' . ($off ? 0 : 1) . '">', $off ? 'button button-primary' : 'button button-link-delete') . '</div>';
+    }
+    if ($tab === 'bitacora') {
+        echo '<table class="widefat striped"><tr><th>Fecha</th><th>Qué</th><th>Quién</th><th>Detalle</th></tr>';
+        foreach (array_reverse((array) get_option('uoml_seg', array())) as $e) { $u = !empty($e['u']) ? get_userdata((int) $e['u']) : null; echo '<tr><td>' . esc_html(wp_date('d M H:i', (int) $e['t'])) . '</td><td>' . esc_html($e['tipo']) . '</td><td>' . esc_html($u ? $u->user_login : 'sistema') . '</td><td>' . esc_html($e['d']) . '</td></tr>'; }
+        echo '</table>';
+    }
+    echo '</div>';
+}
