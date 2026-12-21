@@ -1,0 +1,78 @@
+{
+    "id": 29737,
+    "marca": "Sony",
+    "modelo": "Sony WH-1000XM4C",
+    "antes": 6429,
+    "precio": 3408.84,
+    "color": "#ff8a1f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/21C3bysp60L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51Zl878DG3L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31Q0f1t3UcL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas silencio total al viajar?",
+            "voz": "¿Quieres aislarte del ruido con la mejor tecnología?",
+            "sub": "¿Quieres aislarte del ruido con la mejor tecnología?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Sony WH-1000XM4C",
+            "detalle": "Audífonos inalámbricos plateados",
+            "voz": "Son los audífonos ideales para quienes buscan reducir distracciones y disfrutar gran comodidad en la oficina o en trayectos largos.",
+            "sub": "Son los audífonos ideales para quienes buscan reducir distracciones y disfrutar gran comodidad en la oficina o en trayectos largos."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Cancelación de ruido",
+                    "Sistema avanzado con sensor dual y procesador HD QN1"
+                ],
+                [
+                    "",
+                    "Batería y peso",
+                    "Hasta veintisiete horas de uso con peso de doscientos cincuenta y tres gramos"
+                ],
+                [
+                    "",
+                    "Carga rápida",
+                    "Tres minutos de carga para una hora de reproducción musical"
+                ]
+            ],
+            "voz": "Tienen cancelación avanzada de ruido, hasta veintisiete horas de batería y conexión para dos dispositivos a la vez.",
+            "sub": "Tienen cancelación avanzada de ruido, hasta 27 horas de batería y conexión para 2 dispositivos a la vez."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Oficina",
+                "Viajes",
+                "Música"
+            ],
+            "voz": "Conéctalos a dos dispositivos a la vez y disfruta audio superior todo el día con carga rápida.",
+            "sub": "Conéctalos a 2 dispositivos a la vez y disfruta audio superior todo el día con carga rápida."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba seis mil cuatrocientos veintinueve pesos. Hoy está en tres mil cuatrocientos nueve pesos. Te ahorras tres mil veinte.",
+            "sub": "Antes $6,429. Hoy $3,409. Te ahorras $3,020."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
