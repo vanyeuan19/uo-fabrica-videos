@@ -1,0 +1,78 @@
+{
+    "id": 29483,
+    "marca": "Fossil",
+    "modelo": "Reloj Fossil FS4812",
+    "antes": 3719,
+    "precio": 1399,
+    "color": "#ff3d7f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41NNvX7Xt7L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31p1wc6LqOL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31q5JPV8cEL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas un reloj elegante y clásico?",
+            "voz": "¿Buscas un reloj clásico que combine con todo?",
+            "sub": "¿Buscas un reloj clásico que combine con todo?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Reloj Fossil FS4812",
+            "detalle": "Diseño clásico y versátil para hombre",
+            "voz": "Conoce este reloj Fossil de cuarzo analógico para hombre, ideal para quienes buscan un diseño elegante y tradicional en su día a día.",
+            "sub": "Conoce este reloj Fossil de cuarzo analógico para hombre, ideal para quienes buscan un diseño elegante y tradicional en su día a día."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Caja de 44 mm",
+                    "Caja de acero inoxidable con esfera negra"
+                ],
+                [
+                    "",
+                    "Correa de piel",
+                    "Correa de piel genuina con hebilla"
+                ],
+                [
+                    "",
+                    "Resistente al agua",
+                    "Protección hasta 50 m contra salpicaduras"
+                ]
+            ],
+            "voz": "Tiene caja de acero de cuarenta y cuatro milímetros con esfera negra. Cuenta con correa de piel genuina. Ofrece resistencia al agua hasta cincuenta metros.",
+            "sub": "Tiene caja de acero de 44 mm con esfera negra. Cuenta con correa de piel genuina. Ofrece resistencia al agua hasta 50 m."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Oficina",
+                "Casual",
+                "Formal"
+            ],
+            "voz": "Cómpralo en UltraOfertas.mx para llevar un accesorio elegante y tradicional todos los días.",
+            "sub": "Cómpralo en UltraOfertas.mx para llevar un accesorio elegante y tradicional todos los días."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba tres mil setecientos diecinueve pesos. Hoy está en mil trescientos noventa y nueve pesos. Te ahorras dos mil trescientos veinte.",
+            "sub": "Antes $3,719. Hoy $1,399. Te ahorras $2,320."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
