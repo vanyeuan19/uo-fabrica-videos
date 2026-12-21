@@ -111,6 +111,7 @@ function uorap_difunde($post) {
         }
     }
     uorap_dif_guarda($D);
+    if (function_exists('uohis_ya')) { uohis_ya($post); } /* 21 dic: también a historias de IG y página de FB */
 }
 
 /* Lo que queda pendiente: contenedores de Instagram/Threads, reel listo para publicar, aviso final. */
