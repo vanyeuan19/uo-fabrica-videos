@@ -89,7 +89,34 @@ function uocamp_plan_ene() {
     }
     return $out;
 }
-function uocamp_plan() { $ok = get_option('uocamp_ok2') === '1'; return array_filter(uocamp_plan0() + uocamp_plan_ene(), function ($p) use ($ok) { return empty($p['ap']) || $ok; }); }
+/* v1.5 (21 dic 2026, Sergio): campaña Starlink con su enlace de recomendación. El enlace de las redes lleva a la oferta
+   del sitio (post 30010), no al enlace de recomendación directo. Hasta el 26 dic (fin de la promo). */
+function uocamp_plan_starlink() {
+    $L = 'https://ultraofertas.mx/starlink-mitad-de-precio-6-meses-bono-700-navidad/';
+    $d = "\n\n(Enlace de recomendación: si contratas, UltraOfertas también recibe un bono.)";
+    $tx = array(
+        'A' => "🛰️ ¿Internet en tu casa a MITAD DE PRECIO? Starlink tiene 50% de descuento por 6 meses en su plan Residencial: desde $525 al mes (antes $1,050).\n🎁 Y contratando desde nuestro botón te llevas un bono de $700.\n⏳ Solo hasta el 26 de diciembre · clientes nuevos, zonas seleccionadas.\n\n👉 $L",
+        'B' => "📡 ¿Donde vives no llega buen internet? Starlink a mitad de precio por 6 meses y, en algunas zonas, el kit a $0 con el plan Max (en renta).\n🎁 + bono de $700 si contratas desde nuestro enlace.\n\nPon tu dirección y ve tu precio 👉 $L",
+        'C' => "🎄 Un regalo para toda la casa: internet satelital Starlink a mitad de precio 6 meses + $700 de bono contratando desde UltraOfertas.\nSolo clientes nuevos, hasta el 26 de diciembre.\n\n👉 $L",
+        'D' => "⏳ ¡Quedan 2 días! Starlink a mitad de precio por 6 meses + bono de $700 desde nuestro enlace. Después del 26 vuelve al precio normal.\n\n👉 $L",
+        'E' => "🚨 ÚLTIMO DÍA: hoy termina el 50% de descuento de Starlink por 6 meses (y el bono de $700 desde nuestro enlace). Pon tu dirección y ve tu precio antes de la medianoche.\n\n👉 $L",
+    );
+    $plan = array(
+        301 => array('2026-12-22 10:20', 'A', 1), 302 => array('2026-12-22 19:40', 'B', 0),
+        303 => array('2026-12-23 10:20', 'C', 1), 304 => array('2026-12-23 19:40', 'A', 0),
+        305 => array('2026-12-24 10:00', 'B', 1), 306 => array('2026-12-24 18:30', 'C', 0),
+        307 => array('2026-12-25 12:00', 'D', 1), 308 => array('2026-12-25 20:00', 'D', 0),
+        309 => array('2026-12-26 09:30', 'E', 1), 310 => array('2026-12-26 17:30', 'E', 0),
+    );
+    $out = array();
+    foreach ($plan as $id => $x) {
+        $t = $tx[$x[1]] . $d;
+        $out[$id] = array('t' => $x[0], 'media' => 'starlink', 'story' => 'starlinkh', 'historia' => $x[2], 'tg' => $t,
+            'ig' => str_replace('👉 ' . $L, '🔗 Está en ultraofertas.mx (enlace en nuestro perfil)', $t) . "\n#Starlink #InternetSatelital #Ofertas #Navidad");
+    }
+    return $out;
+}
+function uocamp_plan() { $ok = get_option('uocamp_ok2') === '1'; return array_filter(uocamp_plan0() + uocamp_plan_ene() + uocamp_plan_starlink(), function ($p) use ($ok) { return empty($p['ap']) || $ok; }); }
 /* Texto por red: si no hay uno propio, sale del de Telegram (Instagram sin enlace clicable, Threads ≤ 500) */
 function uocamp_texto($p, $red) {
     if (!empty($p[$red])) { return $p[$red]; }
@@ -97,6 +124,7 @@ function uocamp_texto($p, $red) {
     $m = isset($p['media']) ? $p['media'] : '';
     $hf = in_array($m, array('boda', 'bodaa'), true) ? '#boda #bodas2027 #novios #ideasparaboda' : ($m === 'xv' ? '#XVaños #quinceañera #misXV #ideasparaXV' : '#Navidad #AñoNuevo #MiÁrbol');
     $hi = in_array($m, array('boda', 'bodaa'), true) ? '#boda #bodas2027 #novios #ideasparaboda #bodamexicana #comprometidos' : ($m === 'xv' ? '#XVaños #quinceañera #misXV #ideasparaXV #fiestadeXV' : '#Navidad #AñoNuevo #MensajesSecretos');
+    if ($m === 'starlink') { $hf = '#Starlink #InternetSatelital #Ofertas'; }
     if ($red === 'fb') { return $t . "\n" . $hf; }
     if ($red === 'ig') { return preg_replace_callback('~👉 https://(miarbol\.ultraofertas\.mx[^\s]*?)/?(\s|$)~u', function ($mm) { return '✍️ Escríbelo en tu navegador: ' . $mm[1] . $mm[2]; }, str_replace('Gratis 👉', "Gratis 💛\n👉", $t)) . "\n" . $hi; }
     if ($red === 'th') { return mb_substr(preg_replace("~\n+~", ' ', $t), 0, 495); }
@@ -145,7 +173,7 @@ function uocamp_red($id, $p, $red) {
     }
     if ($red === 'ig' || $red === 'igh') {
         $b = array('access_token' => $m['tok']);
-        if ($red === 'igh') { $b['media_type'] = 'STORIES'; $b['image_url'] = uocamp_media('story'); }
+        if ($red === 'igh') { $b['media_type'] = 'STORIES'; $b['image_url'] = uocamp_media(!empty($p['story']) ? $p['story'] : 'story'); }
         elseif ($media === 'reel') { $b['media_type'] = 'REELS'; $b['video_url'] = $url; $b['caption'] = mb_substr($txt, 0, 2200); $b['share_to_feed'] = 'true'; $b['thumb_offset'] = '5000'; }
         else { $b['image_url'] = $url; $b['caption'] = mb_substr($txt, 0, 2200); }
         list($c, $j) = uocamp_http($gv . $m['ig'] . '/media', $b);
@@ -209,7 +237,7 @@ add_action('uocamp_paso', 'uocamp_paso');
 add_action('wp_ajax_uocamp', function () {
     if (!current_user_can('manage_options')) { wp_send_json(array('ok' => false), 403); }
     $op = sanitize_key($_REQUEST['op'] ?? '');
-    if ($op === 'media' && $_SERVER['REQUEST_METHOD'] === 'POST') { $m = array(); foreach (array('reel', 'story', 'post', 'anio', 'boda', 'bodaa', 'xv') as $k) { $m[$k] = esc_url_raw((string) wp_unslash($_POST[$k] ?? '')); } update_option('uocamp_media', $m, false); }
+    if ($op === 'media' && $_SERVER['REQUEST_METHOD'] === 'POST') { $m = array(); foreach (array('reel', 'story', 'post', 'anio', 'boda', 'bodaa', 'xv', 'starlink', 'starlinkh') as $k) { $m[$k] = esc_url_raw((string) wp_unslash($_POST[$k] ?? '')); } update_option('uocamp_media', $m, false); }
     if ($op === 'on' && $_SERVER['REQUEST_METHOD'] === 'POST') { update_option('uocamp_on', (int) ($_POST['v'] ?? 0), false); }
     if ($op === 'reintentar' && $_SERVER['REQUEST_METHOD'] === 'POST') { $e = uocamp_est(); $i = (int) ($_POST['id'] ?? 0); $rd = sanitize_key($_POST['red'] ?? ''); if (isset($e[$i][$rd]['err'])) { unset($e[$i][$rd]); update_option('uocamp_est', $e, false); } }
     if ($op === 'ahora' && $_SERVER['REQUEST_METHOD'] === 'POST') { delete_transient('uocamp_lock'); uocamp_paso((int) ($_POST['id'] ?? 0)); }
@@ -243,10 +271,10 @@ add_action('wp_ajax_uorep_trabajo', function () {
     if (!$id) { return; }
     $p = uocamp_plan()[$id];
     $texto = uocamp_texto($p, 'wa');
-    $img = uocamp_media($p['media'] === 'anio' ? 'anio' : 'post');
+    $img = uocamp_media($p['media']); if ($img === '' || $p['media'] === 'reel') { $img = uocamp_media('post'); }
     $job = wp_generate_password(12, false);
     $er['res'] = array('job' => $job, 'dst' => 'wa', 'id' => 0, 'ts' => $ahora, 'camp' => $id);
-    $er['latido'] = $ahora; $er['ult_motivo'] = 'campaña Mi Árbol #' . $id;
+    $er['latido'] = $ahora; $er['ult_motivo'] = 'campaña #' . $id;
     uorep_guarda($er);
     wp_send_json(array('ok' => true, 'n' => wp_create_nonce('uorep'), 'job' => array(
         'job' => $job, 'dst' => 'wa', 'tipo' => 'wa', 'nombre' => $d['nombre'], 'url' => '', 'modo' => $rc['modo'],
