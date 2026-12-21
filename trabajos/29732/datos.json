@@ -1,0 +1,78 @@
+{
+    "id": 29732,
+    "marca": "Dyson",
+    "modelo": "Dyson Airstrait",
+    "antes": 13999,
+    "precio": 7999,
+    "color": "#3fb6ff",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/31rBcc0b4yL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/415yesnpLcL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/416Peiq0m3L._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Quieres alisar tu cabello con aire?",
+            "voz": "¿Cansada de gastar tanto tiempo arreglando tu cabello todas las mañanas?",
+            "sub": "¿Cansada de gastar tanto tiempo arreglando tu cabello todas las mañanas?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Dyson Airstrait",
+            "detalle": "Alisadora húmedo a seco",
+            "voz": "Conoce la alisadora Dyson Airstrait, ideal para secar y enderezar el cabello al mismo tiempo sin placas calientes.",
+            "sub": "Conoce la alisadora Dyson Airstrait, ideal para secar y enderezar el cabello al mismo tiempo sin placas calientes."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Sin calor extremo",
+                    "Usa flujo de aire a presión"
+                ],
+                [
+                    "",
+                    "Ángulo de cuarenta y cinco",
+                    "Alinea el cabello perfectamente"
+                ],
+                [
+                    "",
+                    "Rutina simple",
+                    "Seca y alisa simultáneamente"
+                ]
+            ],
+            "voz": "Funciona con flujo de aire a presión sin calor extremo. Cuenta con un ángulo de cuarenta y cinco grados para alinear tu cabello. Simplifica tu rutina secando y enderezando simultáneamente.",
+            "sub": "Funciona con flujo de aire a presión sin calor extremo. Cuenta con un ángulo de 45° para alinear tu cabello. Simplifica tu rutina secando y enderezando simultáneamente."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Cabello húmedo",
+                "Estilo lacio",
+                "Uso diario"
+            ],
+            "voz": "Cómprala en UltraOfertas para cuidar tu cabello y simplificar tu rutina diaria con tecnología avanzada.",
+            "sub": "Cómprala en UltraOfertas para cuidar tu cabello y simplificar tu rutina diaria con tecnología avanzada."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba trece mil novecientos noventa y nueve pesos. Hoy está en siete mil novecientos noventa y nueve pesos. Te ahorras seis mil.",
+            "sub": "Antes $13,999. Hoy $7,999. Te ahorras $6,000."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
