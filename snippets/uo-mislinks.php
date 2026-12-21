@@ -161,7 +161,7 @@ function uoml_reservados() { return array('editar', 'codigos', 'codigo', 'ir', '
 
 /* ---------- Rutas ---------- */
 function uoml_en_sub() { return strtolower((string) ($_SERVER['HTTP_HOST'] ?? '')) === UOML_HOST; }
-function uoml_url($p = '') { $p = ltrim($p, '/'); return get_option('uoml_sub') ? 'https://' . UOML_HOST . '/' . $p : home_url('/mislinks/' . $p); }
+function uoml_url($p = '') { $p = ltrim($p, '/'); if (strpos($p, 'editar') === 0) { return home_url('/mislinks/' . $p); } /* la sesión de WordPress vive en ultraofertas.mx */ return get_option('uoml_sub') ? 'https://' . UOML_HOST . '/' . $p : home_url('/mislinks/' . $p); }
 add_action('template_redirect', function () {
     if (get_option('uoml_off')) { return; }
     $path = (string) parse_url((string) ($_SERVER['REQUEST_URI'] ?? '/'), PHP_URL_PATH);
@@ -171,7 +171,8 @@ add_action('template_redirect', function () {
     $seg = $r === '' ? array() : explode('/', $r);
     status_header(200); nocache_headers();
     if (!$seg) { uoml_inicio(); }
-    if ($seg[0] === 'editar') { uoml_editor(); }
+    if ($seg[0] === 'editar') { if (uoml_en_sub()) { wp_redirect(home_url('/mislinks/editar') . (isset($_GET['marca']) ? '?marca=' . sanitize_key($_GET['marca']) : ''), 302); exit; } uoml_editor(); }
+    if (!uoml_en_sub() && get_option('uoml_sub') && $seg && $seg[0] !== 'editar') { wp_redirect('https://' . UOML_HOST . '/' . $r, 301); exit; } /* una sola dirección para Google */
     if ($seg[0] === 'codigos') { uoml_directorio(); }
     if ($seg[0] === 'codigo' && !empty($seg[1])) { uoml_marca_pagina(sanitize_key($seg[1])); }
     if ($seg[0] === 'ir' && !empty($seg[1])) { uoml_ir((int) $seg[1]); }
@@ -230,7 +231,7 @@ function uoml_pie($pro = false) {
         $h .= '<h2 style="text-align:center">🔥 Ofertas de hoy en UltraOfertas</h2><div class="ofs">' . uoml_ofertas() . '</div>';
         $h .= '<div class="pie">Hecho con <a href="' . esc_url(uoml_url()) . '">Mis Links</a> de <a href="https://ultraofertas.mx/">UltraOfertas.mx</a> · Crea tu página gratis</div>';
     }
-    return $h . '<div class="toast" id="toast"></div><script>function uomlCopia(t){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).catch(function(){var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove();});var o=document.getElementById("toast");o.textContent="Código copiado: "+t;o.classList.add("v");setTimeout(function(){o.classList.remove("v")},1800);}function uomlReporta(p,l){var m=l?"no_funciona":prompt("¿Qué tiene de malo? Escribe: estafa, adultos, insultos, falso u otro");if(!m)return false;var f=new FormData();f.append("action","uoml_rep");f.append("pag",p);f.append("link",l);f.append("motivo",m);fetch(' . wp_json_encode(admin_url('admin-ajax.php')) . ',{method:"POST",body:f}).then(function(){var o=document.getElementById("toast");o.textContent="Gracias, lo vamos a revisar.";o.classList.add("v");setTimeout(function(){o.classList.remove("v")},2200)});return false;}</script></body></html>';
+    return $h . '<div class="toast" id="toast"></div><script>function uomlCopia(t){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).catch(function(){var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove();});var o=document.getElementById("toast");o.textContent="Código copiado: "+t;o.classList.add("v");setTimeout(function(){o.classList.remove("v")},1800);}function uomlReporta(p,l){var m=l?"no_funciona":prompt("¿Qué tiene de malo? Escribe: estafa, adultos, insultos, falso u otro");if(!m)return false;var f=new FormData();f.append("action","uoml_rep");f.append("pag",p);f.append("link",l);f.append("motivo",m);fetch(' . wp_json_encode(admin_url('admin-ajax.php')) . ',{method:"POST",body:f,mode:"no-cors"}).then(function(){var o=document.getElementById("toast");o.textContent="Gracias, lo vamos a revisar.";o.classList.add("v");setTimeout(function(){o.classList.remove("v")},2200)});return false;}</script></body></html>';
 }
 function uoml_ofertas() {
     $ids = get_transient('uoml_ofertas');
