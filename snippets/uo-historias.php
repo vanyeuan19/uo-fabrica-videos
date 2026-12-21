@@ -144,3 +144,100 @@ add_action('wp_ajax_uohis', function () {
     $e = uohis_est(); uohis_momentos($e); uohis_guarda($e);
     wp_send_json(array('ok' => true, 'hoy' => array_map(function ($t) { return wp_date('H:i', $t); }, $e['mom']), 'hechos' => $e['hechos'] ?? array(), 'log' => array_slice((array) get_option('uohis_log', array()), 0, 30)));
 });
+
+/* ---------- Estado del canal de WhatsApp (21 dic 2026) ----------
+   Sergio: «ármalo así, pero en lugar de 2 a 3, de 3 a 5». Lo publica el repartidor (666, extensión 1.7 en la PC de casa)
+   con el botón «Añadir al estado» del canal. 3 a 5 al día, a horas al azar entre 10:00 y 21:00, al menos 100 min entre
+   uno y otro. Solo las mejores (errores de precio de Publicar ya primero). En prueba (no se envía) hasta uohis_wah_activo=1;
+   la primera prueba buena lo activa sola y avisa. Escotilla: uohis_wah_off=1. */
+function uohis_wah_est() { $e = get_option('uohis_wah', array()); return is_array($e) ? $e : array(); }
+function uohis_wah_momentos(&$w) {
+    $hoy = wp_date('Y-m-d');
+    if (($w['dia'] ?? '') === $hoy && isset($w['mom'])) { return $w['mom']; }
+    $tz = wp_timezone(); $a = (new DateTime($hoy . ' 10:00:00', $tz))->getTimestamp(); $b = (new DateTime($hoy . ' 21:00:00', $tz))->getTimestamp();
+    $n = wp_rand(3, 5); $m = array();
+    for ($i = 0; $i < 200 && count($m) < $n; $i++) {
+        $t = wp_rand($a, $b); $ok = true;
+        foreach ($m as $x) { if (abs($x - $t) < 100 * MINUTE_IN_SECONDS) { $ok = false; break; } }
+        if ($ok) { $m[] = $t; }
+    }
+    sort($m);
+    $w['dia'] = $hoy; $w['mom'] = $m; $w['hechos'] = array();
+    return $m;
+}
+function uohis_wah_elige() {
+    $ok = function ($id) { return get_post_status($id) === 'publish' && has_post_thumbnail($id) && time() - (int) get_post_meta($id, '_uohis_wa', true) > 7 * DAY_IN_SECONDS && get_post_meta($id, 're_post_expired', true) !== '1'; };
+    if (function_exists('uorap_dif')) { foreach (array_reverse(array_keys(uorap_dif()), true) as $id) { if (time() - (int) get_post_time('U', true, $id) < DAY_IN_SECONDS && $ok($id)) { return (int) $id; } } }
+    if (function_exists('uorep_candidatas')) { foreach ((array) uorep_candidatas(25) as $c) { $id = (int) (is_array($c) ? ($c['id'] ?? 0) : $c); if ($id && $ok($id)) { return $id; } } }
+    return 0;
+}
+function uohis_wah_texto($id) {
+    $d = function_exists('uocola_datos') ? uocola_datos($id) : array('tit' => get_the_title($id), 'pr' => 0);
+    $t = '';
+    if (get_post_meta($id, '_uorap_error', true) && function_exists('uorap_frase')) { $t .= uorap_frase($id) . "\n"; }
+    $t .= '🔥 ' . $d['tit'] . "\n";
+    if (!empty($d['pr'])) { $t .= '💲 Ahora $' . number_format((float) $d['pr'], floor((float) $d['pr']) == (float) $d['pr'] ? 0 : 2) . "\n"; }
+    $t .= '👉 ' . get_permalink($id);
+    return $t;
+}
+add_action('wp_ajax_uorep_trabajo', function () {
+    if (!current_user_can('manage_options') || get_option('uohis_wah_off') || get_option('uo_pausa_trabajos')) { return; }
+    if (version_compare(isset($_GET['v']) ? (string) $_GET['v'] : '0', '1.7', '<')) { return; } /* extensiones viejas no saben hacer estados */
+    if (!function_exists('uorep_cfg') || !function_exists('uorep_est')) { return; }
+    $c = uorep_cfg(); if ($c['modo'] === 'apagado' || get_option('uorep_off') || empty($c['dest']['wa']['nombre'])) { return; }
+    $e = uorep_est(); $ahora = time();
+    if (!empty($e['res'])) { return; }
+    if (!empty($e['pausa']['wa']['hasta']) && $ahora < (int) $e['pausa']['wa']['hasta']) { return; }
+    $ucan = !empty($e['hist']['wa']) ? max($e['hist']['wa']) : 0; if ($ahora - (int) $ucan < 180) { return; }
+    $w = uohis_wah_est(); $mom = uohis_wah_momentos($w);
+    $hh = (int) current_time('G');
+    if (!get_option('uohis_wah_activo') && $hh >= 9 && $hh < 22 && $ahora - (int) ($w['prueba_t'] ?? 0) > 30 * MINUTE_IN_SECONDS) {
+        $w['prueba_t'] = $ahora; /* prueba (sin enviar) en cuanto la extensión 1.7 se conecta; se repite cada 30 min hasta que salga bien */
+    } else {
+        $toca = -1;
+        foreach ($mom as $i => $t) { if (empty($w['hechos'][$i]) && $ahora >= $t) { $toca = $i; break; } }
+        if ($toca < 0) { update_option('uohis_wah', $w, false); return; }
+        $w['hechos'][$toca] = 1;
+        if ($ahora - $mom[$toca] > 90 * MINUTE_IN_SECONDS || !get_option('uohis_wah_activo')) { update_option('uohis_wah', $w, false); return; } /* PC apagada, o aún sin prueba buena: se salta */
+    }
+    $id = uohis_wah_elige(); $img = $id ? uohis_img($id) : '';
+    if (!$id || $img === '') { update_option('uohis_wah', $w, false); uohis_log('estado WA: sin oferta o sin imagen'); return; }
+    $job = wp_generate_password(12, false);
+    $w['ult'] = array('job' => $job, 'id' => $id, 't' => $ahora);
+    update_option('uohis_wah', $w, false);
+    $e['res'] = array('job' => $job, 'dst' => 'wah', 'id' => $id, 'ts' => $ahora);
+    $e['latido'] = $ahora; $e['ult_motivo'] = 'Estado del canal #' . $id;
+    uorep_guarda($e);
+    $dat = function_exists('uocola_datos') ? uocola_datos($id) : array('tit' => get_the_title($id));
+    wp_send_json(array('ok' => true, 'n' => wp_create_nonce('uorep'), 'job' => array(
+        'job' => $job, 'dst' => 'wah', 'tipo' => 'wah', 'nombre' => $c['dest']['wa']['nombre'], 'url' => '', 'modo' => get_option('uohis_wah_activo') ? 'activo' : 'prueba',
+        'id' => $id, 'titulo' => $dat['tit'], 'texto' => uohis_wah_texto($id), 'img' => $img)));
+}, 3);
+/* El resultado de un estado no cuenta como publicación del canal: se registra aquí y no llega al 666. */
+add_action('wp_ajax_uorep_resultado', function () {
+    if (!current_user_can('manage_options') || !function_exists('uorep_est')) { return; }
+    $in = json_decode((string) file_get_contents('php://input'), true);
+    $e = uorep_est(); $r = $e['res'] ?? null;
+    if (!is_array($in) || !$r || ($r['dst'] ?? '') !== 'wah' || (string) $r['job'] !== (string) ($in['job'] ?? '')) { return; }
+    if (!wp_verify_nonce($in['n'] ?? '', 'uorep')) { return; }
+    $e['res'] = null; $ahora = time(); $id = (int) $r['id'];
+    $est = sanitize_key($in['estado'] ?? ''); $det = substr(sanitize_text_field((string) ($in['detalle'] ?? '')), 0, 300);
+    $tit = wp_trim_words(get_the_title($id), 9);
+    if ($est === 'publicado') { update_post_meta($id, '_uohis_wa', $ahora); uorep_anota($e, 'ESTADO DEL CANAL · ' . $tit . ' (#' . $id . ') · ' . $det); }
+    elseif ($est === 'listo_prueba') {
+        uorep_anota($e, 'ESTADO PRUEBA OK · ' . $tit . ' · ' . $det);
+        if (!get_option('uohis_wah_activo')) { update_option('uohis_wah_activo', 1, false); do_action('uopp_aviso', 'Estados del canal de WhatsApp listos', 'La prueba salió bien (imagen y texto puestos, sin enviar). Desde ahora se publican de 3 a 5 estados del canal al día. Para pararlo: opción uohis_wah_off.'); }
+    } elseif ($est === 'bloqueo') {
+        $e['pausa']['wa'] = array('hasta' => $ahora + 48 * HOUR_IN_SECONDS, 'motivo' => $det);
+        uorep_anota($e, 'FRENO 48 h · WhatsApp (estado del canal) · ' . $det);
+        if (function_exists('uorep_avisa')) { uorep_avisa('WhatsApp en pausa 48 h', 'Al publicar un estado del canal apareció: «' . $det . '». Detuve WhatsApp 48 horas.'); }
+    } else {
+        $w = uohis_wah_est(); $w['err'] = (int) ($w['err'] ?? 0) + 1;
+        if ($w['err'] >= 3) { update_option('uohis_wah_off', 1, false); do_action('uopp_aviso', 'Estados del canal de WhatsApp en pausa', 'Fallaron 3 veces seguidas: ' . $det . '. Los apagué; el resto del repartidor sigue normal.'); }
+        update_option('uohis_wah', $w, false);
+        uorep_anota($e, 'ESTADO ERROR · ' . $tit . ' · ' . $det);
+    }
+    if ($est === 'publicado' || $est === 'listo_prueba') { $w = uohis_wah_est(); $w['err'] = 0; update_option('uohis_wah', $w, false); }
+    uorep_guarda($e);
+    wp_send_json(array('ok' => true));
+}, 1);
