@@ -1,0 +1,407 @@
+/* UO-MISLINKS · Mis Links de UltraOfertas (fase 1, 21 dic 2026, Claude)
+   Sergio (voz, 21 dic): un sistema tipo Linktree/Beacons propio, enfocado en enlaces de referido, en subdominio
+   independiente (mislinks.ultraofertas.mx). Cada usuario crea su página con su dirección; catálogo de programas de
+   México; a quien no tiene cuenta en una app se le ofrece «Regístrate» con el enlace de referido de Sergio; gratis con
+   ofertas de UltraOfertas y la marca abajo, plan Pro para quitarlas. Todo responsivo (celular primero).
+   Fase 1: páginas de usuario, editor, catálogo, directorio por marca (páginas «código promocional <marca>»),
+   clics y visitas. Después: tienda (storefront), media kit, respuestas automáticas, pagos del plan Pro.
+   Mientras no exista el subdominio, todo vive en ultraofertas.mx/mislinks/.
+   Escotilla: opción uoml_off = 1 (apaga las páginas; los datos quedan). */
+if (!defined('ABSPATH')) { return; }
+define('UOML_V', 1);
+define('UOML_HOST', 'mislinks.ultraofertas.mx');
+
+/* ---------- Base de datos ---------- */
+function uoml_tablas() {
+    global $wpdb; $p = $wpdb->prefix;
+    return array('pag' => $p . 'uoml_pag', 'link' => $p . 'uoml_link', 'dia' => $p . 'uoml_dia');
+}
+add_action('init', function () {
+    if ((int) get_option('uoml_db') >= UOML_V) { return; }
+    global $wpdb; $t = uoml_tablas(); $c = $wpdb->get_charset_collate();
+    require_once ABSPATH . 'wp-admin/includes/upgrade.php';
+    dbDelta("CREATE TABLE {$t['pag']} (
+        id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+        usuario bigint(20) unsigned NOT NULL DEFAULT 0,
+        slug varchar(40) NOT NULL DEFAULT '',
+        nombre varchar(80) NOT NULL DEFAULT '',
+        bio varchar(300) NOT NULL DEFAULT '',
+        tema varchar(20) NOT NULL DEFAULT 'uva',
+        redes text NULL,
+        pro tinyint(1) NOT NULL DEFAULT 0,
+        visitas bigint(20) unsigned NOT NULL DEFAULT 0,
+        activo tinyint(1) NOT NULL DEFAULT 1,
+        creado datetime NOT NULL DEFAULT '0000-00-00 00:00:00',
+        PRIMARY KEY  (id),
+        UNIQUE KEY slug (slug),
+        KEY usuario (usuario)
+    ) $c;");
+    dbDelta("CREATE TABLE {$t['link']} (
+        id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+        pag bigint(20) unsigned NOT NULL DEFAULT 0,
+        marca varchar(40) NOT NULL DEFAULT '',
+        titulo varchar(80) NOT NULL DEFAULT '',
+        url varchar(500) NOT NULL DEFAULT '',
+        codigo varchar(60) NOT NULL DEFAULT '',
+        orden int(11) NOT NULL DEFAULT 0,
+        clics bigint(20) unsigned NOT NULL DEFAULT 0,
+        activo tinyint(1) NOT NULL DEFAULT 1,
+        reportes int(11) NOT NULL DEFAULT 0,
+        creado datetime NOT NULL DEFAULT '0000-00-00 00:00:00',
+        PRIMARY KEY  (id),
+        KEY pag (pag),
+        KEY marca (marca)
+    ) $c;");
+    dbDelta("CREATE TABLE {$t['dia']} (
+        pag bigint(20) unsigned NOT NULL DEFAULT 0,
+        link bigint(20) unsigned NOT NULL DEFAULT 0,
+        dia date NOT NULL DEFAULT '0000-00-00',
+        tipo varchar(8) NOT NULL DEFAULT '',
+        n int(11) NOT NULL DEFAULT 0,
+        PRIMARY KEY  (pag,link,dia,tipo)
+    ) $c;");
+    update_option('uoml_db', UOML_V, false);
+});
+function uoml_cuenta($pag, $link, $tipo) {
+    global $wpdb; $t = uoml_tablas();
+    $wpdb->query($wpdb->prepare("INSERT INTO {$t['dia']} (pag,link,dia,tipo,n) VALUES (%d,%d,%s,%s,1) ON DUPLICATE KEY UPDATE n=n+1", $pag, $link, wp_date('Y-m-d'), $tipo));
+}
+
+/* ---------- Catálogo de programas (México) ----------
+   tu = lo que gana quien comparte; amigo = lo que gana quien se registra. Montos genéricos: cambian seguido y
+   cada tarjeta pide confirmarlos en la app. dom = dominios permitidos para el enlace (evita enlaces falsos).
+   El enlace de Sergio para «Abre tu cuenta» sale de la opción uoml_sergio[marca] (él pega sus enlaces). */
+function uoml_cats() {
+    return array(
+        'finanzas' => array('Finanzas y bancos', '🏦'),
+        'cripto' => array('Cripto e inversión', '📈'),
+        'transporte' => array('Transporte', '🚗'),
+        'comida' => array('Comida y súper a domicilio', '🍔'),
+        'internet' => array('Internet y telefonía', '📡'),
+        'compras' => array('Compras y cashback', '🛍️'),
+    );
+}
+function uoml_marcas() {
+    $m = array(
+        'mercado-pago' => array('Mercado Pago', 'finanzas', '#00A6E2', 'Dinero o beneficios por cada amigo que use tu invitación (varía por producto).', 'Beneficio de bienvenida al abrir su cuenta o usar el producto.', 'En la app de Mercado Pago: Inicio → «Invita y gana». Hay invitaciones para varios productos (cuenta, tarjeta, Point).', array('mercadopago.com.mx', 'mercadopago.com', 'mpago.la', 'mpago.li')),
+        'openbank' => array('Openbank', 'finanzas', '#E2001A', 'Hasta $400 por amigo según el producto que contrate (promoción «Conecta y Gana»).', 'Hasta $400 al cumplir las condiciones de la promoción.', 'En la app de Openbank: «Conecta y Gana». Cada código es de un solo uso.', array('openbank.mx')),
+        'stori' => array('Stori', 'finanzas', '#1A1F71', 'Bono por cada amigo que active su tarjeta.', 'Beneficio de bienvenida según la promoción vigente.', 'En la app de Stori, en la sección de invitar amigos.', array('storicard.com', 'stori.mx')),
+        'klar' => array('Klar', 'finanzas', '#111111', 'Recompensa por amigos que abran su cuenta.', 'Beneficio de bienvenida según la promoción vigente.', 'En la app de Klar, en «Invita a tus amigos».', array('klar.mx')),
+        'uala' => array('Ualá', 'finanzas', '#3564FD', 'Recompensa por cada amigo invitado.', 'Beneficio de bienvenida según la promoción vigente.', 'En la app de Ualá, en «Invitar amigos».', array('uala.mx')),
+        'plata' => array('Plata', 'finanzas', '#6C2BD9', 'Recompensa por cada amigo invitado.', 'Beneficio de bienvenida según la promoción vigente.', 'En la app de Plata, en la sección para invitar.', array('plata.com.mx')),
+        'hey-banco' => array('Hey Banco', 'finanzas', '#000000', 'Recompensa por cada amigo invitado (si hay promoción).', 'Beneficio de bienvenida según la promoción vigente.', 'En la app de Hey, en «Invita y gana» cuando esté disponible.', array('heybanco.com')),
+        'bbva' => array('BBVA México', 'finanzas', '#072146', 'Recompensa por recomendar productos (si hay promoción).', 'Beneficio de bienvenida según la promoción vigente.', 'En la app BBVA México, busca «Recomienda y gana».', array('bbva.mx')),
+        'nu' => array('Nu México', 'finanzas', '#820AD1', 'Recompensa por amigos invitados (si hay promoción).', 'Beneficio de bienvenida según la promoción vigente.', 'En la app de Nu, en «Invitar amigos».', array('nu.com.mx', 'nubank.com.br')),
+        'revolut' => array('Revolut México', 'finanzas', '#191C1F', 'Recompensa por amigos que cumplan los requisitos.', 'Beneficio de bienvenida según la promoción vigente.', 'En la app de Revolut, en «Invitar amigos».', array('revolut.com')),
+        'didi-cuenta' => array('DiDi Cuenta', 'finanzas', '#FC4C02', 'Recompensa por amigos invitados (si hay promoción).', 'Beneficio de bienvenida según la promoción vigente.', 'En la app de DiDi, en la sección de la cuenta.', array('didiglobal.com', 'didi.com.mx', 'onelink.me')),
+        'bitso' => array('Bitso', 'cripto', '#1B2D3E', 'Recompensa cuando tu amigo verifica su cuenta y opera.', 'Según la promoción vigente.', 'En la app de Bitso, en «Invita amigos».', array('bitso.com')),
+        'binance' => array('Binance', 'cripto', '#F0B90B', 'Comisión o cupones por amigos referidos.', 'Cupones de bienvenida según la promoción vigente.', 'En la app de Binance, en «Referidos».', array('binance.com')),
+        'hapi' => array('Hapi', 'cripto', '#4F46E5', 'Recompensa por amigos que depositen.', 'Recompensa al registrarse y depositar.', 'En la app de Hapi, en la sección de referidos.', array('hapi.trade', 'hapitrade.com')),
+        'uber' => array('Uber', 'transporte', '#000000', 'Crédito o beneficio por amigos que hagan su primer viaje (según la ciudad).', 'Descuento en sus primeros viajes.', 'En la app de Uber: Cuenta → «Invita a tus amigos» / Promociones.', array('uber.com')),
+        'didi' => array('DiDi', 'transporte', '#FC4C02', 'Cupones por cada amigo que viaje.', 'Descuento en sus primeros viajes.', 'En la app de DiDi, en «Invita amigos».', array('didiglobal.com', 'didi.com.mx', 'onelink.me')),
+        'cabify' => array('Cabify', 'transporte', '#7145D6', 'Descuento por cada amigo que viaje.', 'Descuento en su primer viaje.', 'En la app de Cabify, en «Códigos descuento» / invitar.', array('cabify.com')),
+        'indrive' => array('inDrive', 'transporte', '#C1F11D', 'Beneficio por invitar (si hay promoción).', 'Según la promoción vigente.', 'En la app de inDrive, en el menú de invitar.', array('indrive.com')),
+        'uber-eats' => array('Uber Eats', 'comida', '#06C167', 'Crédito para tus pedidos por cada amigo que pida.', 'Descuento en su primer pedido.', 'En la app de Uber Eats: Cuenta → Promociones → «Invita a tus amigos».', array('ubereats.com', 'uber.com')),
+        'rappi' => array('Rappi', 'comida', '#FF441F', 'Créditos de Rappi por cada amigo que haga su primer pedido.', 'Descuento o envíos gratis en su primer pedido.', 'En la app de Rappi: Perfil → «Invita a tus amigos».', array('rappi.com.mx', 'rappi.com', 'rappi.app.link')),
+        'didi-food' => array('DiDi Food', 'comida', '#FC4C02', 'Cupones por cada amigo que pida.', 'Descuento en su primer pedido.', 'En la app de DiDi Food, en «Invita amigos».', array('didi-food.com', 'onelink.me', 'didiglobal.com')),
+        'starlink' => array('Starlink', 'internet', '#111827', 'Crédito de servicio o dinero por cada amigo que contrate (según la promoción).', 'Beneficio al contratar con tu enlace (según la promoción).', 'En tu cuenta de Starlink, en «Referidos».', array('starlink.com')),
+    );
+    $extra = get_option('uoml_marcas_extra', array());
+    if (is_array($extra)) { foreach ($extra as $k => $v) { if (is_array($v) && count($v) >= 8) { $m[sanitize_key($k)] = $v; } } }
+    return $m;
+}
+function uoml_sergio($marca) { $s = get_option('uoml_sergio', array()); return is_array($s) && !empty($s[$marca]) ? (string) $s[$marca] : ''; }
+function uoml_url_ok($url, $doms) {
+    $h = strtolower((string) parse_url($url, PHP_URL_HOST));
+    if ($h === '' || stripos($url, 'https://') !== 0) { return false; }
+    foreach ((array) $doms as $d) { if ($h === $d || substr($h, -strlen('.' . $d)) === '.' . $d) { return true; } }
+    return false;
+}
+/* Redes del perfil: solo estas (nada de enlaces libres en la fase 1, para que no se use para estafas). */
+function uoml_redes() {
+    return array('instagram' => array('Instagram', 'https://instagram.com/'), 'tiktok' => array('TikTok', 'https://tiktok.com/@'), 'facebook' => array('Facebook', 'https://facebook.com/'),
+        'youtube' => array('YouTube', 'https://youtube.com/@'), 'x' => array('X', 'https://x.com/'), 'threads' => array('Threads', 'https://threads.net/@'), 'whatsapp' => array('WhatsApp', 'https://wa.me/'));
+}
+function uoml_temas() {
+    return array('uva' => array('#5B21B6', '#DB2777', '#ffffff'), 'mar' => array('#0369A1', '#14B8A6', '#ffffff'), 'sol' => array('#EA580C', '#FACC15', '#1f1300'),
+        'noche' => array('#0F172A', '#334155', '#ffffff'), 'menta' => array('#047857', '#84CC16', '#ffffff'), 'rosa' => array('#BE185D', '#FB7185', '#ffffff'));
+}
+function uoml_reservados() { return array('editar', 'codigos', 'codigo', 'ir', 'api', 'admin', 'login', 'entrar', 'salir', 'pro', 'ayuda', 'terminos', 'privacidad', 'ultraofertas', 'sergio-admin', 'mislinks', 'www', 'soporte', 'precios', 'tienda', 'kit', 'blog'); }
+
+/* ---------- Rutas ---------- */
+function uoml_en_sub() { return strtolower((string) ($_SERVER['HTTP_HOST'] ?? '')) === UOML_HOST; }
+function uoml_url($p = '') { $p = ltrim($p, '/'); return get_option('uoml_sub') ? 'https://' . UOML_HOST . '/' . $p : home_url('/mislinks/' . $p); }
+add_action('template_redirect', function () {
+    if (get_option('uoml_off')) { return; }
+    $path = (string) parse_url((string) ($_SERVER['REQUEST_URI'] ?? '/'), PHP_URL_PATH);
+    if (uoml_en_sub()) { $r = trim($path, '/'); }
+    elseif (preg_match('~^/mislinks(?:/(.*))?$~', $path, $m)) { $r = trim((string) ($m[1] ?? ''), '/'); }
+    else { return; }
+    $seg = $r === '' ? array() : explode('/', $r);
+    status_header(200); nocache_headers();
+    if (!$seg) { uoml_inicio(); }
+    if ($seg[0] === 'editar') { uoml_editor(); }
+    if ($seg[0] === 'codigos') { uoml_directorio(); }
+    if ($seg[0] === 'codigo' && !empty($seg[1])) { uoml_marca_pagina(sanitize_key($seg[1])); }
+    if ($seg[0] === 'ir' && !empty($seg[1])) { uoml_ir((int) $seg[1]); }
+    uoml_publica(sanitize_title($seg[0]));
+}, 1);
+
+/* ---------- Plantilla ---------- */
+function uoml_head($titulo, $desc = '', $canon = '', $tema = 'uva') {
+    $t = uoml_temas(); $c = $t[$tema] ?? $t['uva'];
+    $h = '<!doctype html><html lang="es-MX"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'
+        . '<title>' . esc_html($titulo) . '</title>'
+        . ($desc !== '' ? '<meta name="description" content="' . esc_attr($desc) . '"><meta property="og:description" content="' . esc_attr($desc) . '">' : '')
+        . '<meta property="og:title" content="' . esc_attr($titulo) . '"><meta name="theme-color" content="' . esc_attr($c[0]) . '">'
+        . ($canon !== '' ? '<link rel="canonical" href="' . esc_url($canon) . '">' : '')
+        . '<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">'
+        . '<style>' . uoml_css($c) . '</style></head><body>';
+    return $h;
+}
+function uoml_css($c) {
+    return ':root{--a:' . $c[0] . ';--b:' . $c[1] . ';--ink:' . $c[2] . ';--card:#fff;--tx:#1d1b2e;--mu:#6b6880;--r:20px}'
+        . '*{box-sizing:border-box}html,body{margin:0}body{font:500 16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;color:var(--tx);background:#f4f2fb;-webkit-font-smoothing:antialiased}'
+        . 'a{color:inherit}img{max-width:100%}button,input,select,textarea{font:inherit}'
+        . '.hero{background:linear-gradient(135deg,var(--a),var(--b));color:var(--ink);padding:28px 18px 70px;text-align:center;position:relative;overflow:hidden}'
+        . '.hero:after{content:"";position:absolute;inset:auto -20% -60% -20%;height:120%;background:radial-gradient(closest-side,rgba(255,255,255,.18),transparent);pointer-events:none}'
+        . '.w{width:100%;max-width:640px;margin:0 auto;padding:0 16px}.ww{max-width:1080px}'
+        . '.top{display:flex;justify-content:space-between;align-items:center;gap:10px;max-width:1080px;margin:0 auto 18px;font-weight:800}'
+        . '.top a{text-decoration:none}.chip{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 12px;font-size:14px;text-decoration:none}'
+        . '.av{width:96px;height:96px;border-radius:50%;margin:0 auto 10px;display:grid;place-items:center;font:800 38px "Plus Jakarta Sans";background:rgba(255,255,255,.22);border:3px solid rgba(255,255,255,.7)}'
+        . 'h1{font-size:clamp(26px,5vw,40px);line-height:1.15;margin:4px 0 6px;font-weight:800}h2{font-size:20px;margin:26px 0 10px}.sub{opacity:.9;max-width:560px;margin:0 auto}'
+        . '.redes{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}'
+        . '.main{margin-top:-46px;position:relative;z-index:2}'
+        . '.card{background:var(--card);border-radius:var(--r);box-shadow:0 10px 30px rgba(40,20,90,.10);padding:16px;margin-bottom:14px}'
+        . 'details.sec{background:var(--card);border-radius:var(--r);box-shadow:0 10px 30px rgba(40,20,90,.10);margin-bottom:12px;overflow:hidden}'
+        . 'details.sec>summary{list-style:none;cursor:pointer;padding:16px 18px;font-weight:800;display:flex;align-items:center;gap:10px}details.sec>summary::-webkit-details-marker{display:none}'
+        . 'details.sec>summary .n{margin-left:auto;font-size:13px;color:var(--mu);font-weight:700}details.sec>summary:after{content:"▾";transition:.2s}details.sec[open]>summary:after{transform:rotate(180deg)}'
+        . '.ln{display:flex;align-items:center;gap:12px;padding:12px 16px;border-top:1px solid #eeebf7}'
+        . '.logo{flex:0 0 44px;height:44px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:16px}'
+        . '.ln .tx{flex:1;min-width:0}.ln .tx b{display:block}.ln .tx small{color:var(--mu);display:block;line-height:1.3}'
+        . '.bt{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:12px;padding:10px 14px;font-weight:800;cursor:pointer;text-decoration:none;background:linear-gradient(135deg,var(--a),var(--b));color:#fff;white-space:nowrap;min-height:44px}'
+        . '.bt.o{background:#f1edff;color:var(--a)}.bt.full{width:100%}.acc{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}'
+        . '.code{font:800 14px ui-monospace,Menlo,monospace;background:#f6f4ff;border:1px dashed #c9bff5;border-radius:10px;padding:8px 10px;word-break:break-all}'
+        . '.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}'
+        . '.mc{background:#fff;border-radius:16px;padding:14px;text-decoration:none;box-shadow:0 6px 18px rgba(40,20,90,.08);display:flex;flex-direction:column;gap:8px;min-height:120px}.mc:hover{transform:translateY(-2px)}'
+        . '.ofs{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}@media(min-width:560px){.ofs{grid-template-columns:repeat(4,1fr)}}'
+        . '.of{background:#fff;border-radius:14px;overflow:hidden;text-decoration:none;font-size:13px;box-shadow:0 6px 16px rgba(40,20,90,.08)}.of img{aspect-ratio:1;object-fit:contain;width:100%;background:#fff}.of div{padding:8px}'
+        . '.aviso{font-size:12.5px;color:var(--mu);text-align:center;margin:18px auto}.pie{text-align:center;padding:18px 16px 40px;font-size:13px;color:var(--mu)}.pie a{font-weight:800;color:var(--a)}'
+        . 'label{display:block;font-weight:700;font-size:14px;margin:12px 0 4px}input[type=text],input[type=url],textarea,select{width:100%;border:1.5px solid #ddd6f3;border-radius:12px;padding:11px 12px;background:#fff;min-height:44px}textarea{min-height:80px}'
+        . '.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.ok{color:#047857;font-weight:800}.err{color:#b91c1c;font-weight:800}'
+        . '.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#1d1b2e;color:#fff;padding:10px 16px;border-radius:999px;font-weight:700;opacity:0;transition:.3s;pointer-events:none;z-index:9}.toast.v{opacity:1}'
+        . '.feat{display:grid;grid-template-columns:1fr;gap:12px}@media(min-width:720px){.feat{grid-template-columns:repeat(3,1fr)}}'
+        . '@media(min-width:900px){.hero{padding:40px 24px 90px}}';
+}
+function uoml_pie($pro = false) {
+    $h = '';
+    if (!$pro) {
+        $h .= '<h2 style="text-align:center">🔥 Ofertas de hoy en UltraOfertas</h2><div class="ofs">' . uoml_ofertas() . '</div>';
+        $h .= '<div class="pie">Hecho con <a href="' . esc_url(uoml_url()) . '">Mis Links</a> de <a href="https://ultraofertas.mx/">UltraOfertas.mx</a> · Crea tu página gratis</div>';
+    }
+    return $h . '<div class="toast" id="toast"></div><script>function uomlCopia(t){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).catch(function(){var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove();});var o=document.getElementById("toast");o.textContent="Código copiado: "+t;o.classList.add("v");setTimeout(function(){o.classList.remove("v")},1800);}</script></body></html>';
+}
+function uoml_ofertas() {
+    $ids = get_transient('uoml_ofertas');
+    if (!is_array($ids)) {
+        $q = new WP_Query(array('post_type' => 'post', 'post_status' => 'publish', 'posts_per_page' => 12, 'no_found_rows' => true, 'fields' => 'ids', 'meta_query' => array(array('key' => '_thumbnail_id', 'compare' => 'EXISTS'))));
+        $ids = $q->posts; set_transient('uoml_ofertas', $ids, 20 * MINUTE_IN_SECONDS);
+    }
+    shuffle($ids); $h = '';
+    foreach (array_slice($ids, 0, 4) as $id) {
+        $pr = get_post_meta($id, 'rehub_offer_product_price', true);
+        $h .= '<a class="of" href="' . esc_url(add_query_arg('utm_source', 'mislinks', get_permalink($id))) . '"><img loading="lazy" src="' . esc_url((string) get_the_post_thumbnail_url($id, 'medium')) . '" alt=""><div><b>' . esc_html(wp_trim_words(get_the_title($id), 8)) . '</b>' . ($pr !== '' ? '<br>' . esc_html((string) $pr) : '') . '</div></a>';
+    }
+    return $h;
+}
+function uoml_logo($nombre, $color) { $ini = mb_strtoupper(mb_substr(preg_replace('~[^\p{L}\p{N}]~u', '', $nombre), 0, 2)); return '<span class="logo" style="background:' . esc_attr($color) . '">' . esc_html($ini) . '</span>'; }
+
+/* ---------- Página pública de un usuario ---------- */
+function uoml_pag_por_slug($slug) { global $wpdb; $t = uoml_tablas(); return $wpdb->get_row($wpdb->prepare("SELECT * FROM {$t['pag']} WHERE slug=%s AND activo=1", $slug), ARRAY_A); }
+function uoml_links($pag) { global $wpdb; $t = uoml_tablas(); return $wpdb->get_results($wpdb->prepare("SELECT * FROM {$t['link']} WHERE pag=%d AND activo=1 ORDER BY orden, id", $pag), ARRAY_A); }
+function uoml_publica($slug) {
+    $p = $slug !== '' ? uoml_pag_por_slug($slug) : null;
+    if (!$p) { status_header(404); echo uoml_head('Página no encontrada · Mis Links') . '<div class="hero"><h1>Esta página no existe</h1><p class="sub">Revisa el enlace o crea la tuya.</p><p><a class="chip" href="' . esc_url(uoml_url()) . '">Crear mi página gratis</a></p></div>' . uoml_pie(); exit; }
+    global $wpdb; $t = uoml_tablas();
+    if (!preg_match('~bot|crawl|spider|preview|facebookexternalhit|whatsapp~i', (string) ($_SERVER['HTTP_USER_AGENT'] ?? ''))) { $wpdb->query($wpdb->prepare("UPDATE {$t['pag']} SET visitas=visitas+1 WHERE id=%d", $p['id'])); uoml_cuenta((int) $p['id'], 0, 'vista'); }
+    $M = uoml_marcas(); $C = uoml_cats(); $grupos = array();
+    foreach (uoml_links((int) $p['id']) as $l) { $cat = isset($M[$l['marca']]) ? $M[$l['marca']][1] : 'otros'; $grupos[$cat][] = $l; }
+    $h = uoml_head($p['nombre'] . ' · Mis Links', $p['bio'] !== '' ? $p['bio'] : 'Códigos y enlaces de invitación de ' . $p['nombre'] . ': úsalos y gana beneficios al registrarte.', uoml_url($p['slug']), $p['tema']);
+    $h .= '<div class="hero"><div class="av">' . esc_html(mb_strtoupper(mb_substr($p['nombre'], 0, 1))) . '</div><h1>' . esc_html($p['nombre']) . '</h1>';
+    if ($p['bio'] !== '') { $h .= '<p class="sub">' . esc_html($p['bio']) . '</p>'; }
+    $R = uoml_redes(); $rd = json_decode((string) $p['redes'], true); $h .= '<div class="redes">';
+    foreach ((array) $rd as $k => $v) { if (isset($R[$k]) && $v !== '') { $h .= '<a class="chip" rel="nofollow noopener" target="_blank" href="' . esc_url($R[$k][1] . rawurlencode(ltrim($v, '@'))) . '">' . esc_html($R[$k][0]) . '</a>'; } }
+    $h .= '</div></div><div class="w main">';
+    if (!$grupos) { $h .= '<div class="card" style="text-align:center">Todavía no hay enlaces aquí.</div>'; }
+    $abierto = true;
+    foreach (array_merge(array_keys($C), array('otros')) as $cat) {
+        if (empty($grupos[$cat])) { continue; }
+        $tit = isset($C[$cat]) ? $C[$cat][1] . ' ' . $C[$cat][0] : '✨ Más';
+        $h .= '<details class="sec"' . ($abierto ? ' open' : '') . '><summary>' . esc_html($tit) . '<span class="n">' . count($grupos[$cat]) . '</span></summary>';
+        foreach ($grupos[$cat] as $l) { $h .= uoml_fila($l, $M); }
+        $h .= '</details>'; $abierto = false;
+    }
+    $h .= '<p class="aviso">Son enlaces y códigos de invitación: si te registras con ellos, ' . esc_html($p['nombre']) . ' puede recibir un beneficio y tú también. Revisa las condiciones de cada app.</p></div>';
+    echo $h . '<div class="w">' . uoml_pie((bool) $p['pro']) . '</div>'; exit;
+}
+function uoml_fila($l, $M) {
+    $m = $M[$l['marca']] ?? null; $nom = $m ? $m[0] : $l['titulo']; $col = $m ? $m[2] : '#7c3aed';
+    $h = '<div class="ln">' . uoml_logo($nom, $col) . '<div class="tx"><b>' . esc_html($l['titulo'] !== '' ? $l['titulo'] : $nom) . '</b><small>' . esc_html($m ? 'Tú ganas: ' . $m[4] : '') . '</small></div><div class="acc">';
+    if ($l['codigo'] !== '') { $h .= '<button class="bt o" onclick="uomlCopia(' . esc_attr(wp_json_encode($l['codigo'])) . ')">Copiar código</button>'; }
+    if ($l['url'] !== '') { $h .= '<a class="bt" rel="nofollow sponsored noopener" target="_blank" href="' . esc_url(uoml_url('ir/' . $l['id'])) . '">Abrir</a>'; }
+    return $h . '</div></div>';
+}
+function uoml_ir($id) {
+    global $wpdb; $t = uoml_tablas(); $M = uoml_marcas();
+    $l = $wpdb->get_row($wpdb->prepare("SELECT * FROM {$t['link']} WHERE id=%d AND activo=1", $id), ARRAY_A);
+    if (!$l || $l['url'] === '' || !isset($M[$l['marca']]) || !uoml_url_ok($l['url'], $M[$l['marca']][7])) { wp_safe_redirect(uoml_url(), 302); exit; }
+    $wpdb->query($wpdb->prepare("UPDATE {$t['link']} SET clics=clics+1 WHERE id=%d", $id)); uoml_cuenta((int) $l['pag'], (int) $id, 'clic');
+    header('Location: ' . $l['url'], true, 302); exit; // el dominio ya se validó contra la lista de la marca
+}
+
+/* ---------- Directorio y páginas por marca (las que traen tráfico de Google) ---------- */
+function uoml_directorio() {
+    $M = uoml_marcas(); $C = uoml_cats();
+    $h = uoml_head('Códigos promocionales y de invitación en México · Mis Links', 'Códigos de invitación de Mercado Pago, Rappi, Uber, DiDi, Openbank, Starlink y más: úsalos al registrarte y gana beneficios.', uoml_url('codigos'));
+    $h .= '<div class="hero"><div class="top"><a href="' . esc_url(uoml_url()) . '">🔗 Mis Links</a><a class="chip" href="' . esc_url(uoml_url('editar')) . '">Crear mi página</a></div><h1>Códigos promocionales y de invitación</h1><p class="sub">Apps y servicios de México que te dan beneficios al registrarte con una invitación.</p></div><div class="w ww main">';
+    foreach ($C as $k => $c) {
+        $h .= '<h2>' . esc_html($c[1] . ' ' . $c[0]) . '</h2><div class="grid">';
+        foreach ($M as $s => $m) { if ($m[1] !== $k) { continue; } $h .= '<a class="mc" href="' . esc_url(uoml_url('codigo/' . $s)) . '">' . uoml_logo($m[0], $m[2]) . '<b>' . esc_html($m[0]) . '</b><small style="color:var(--mu)">' . esc_html($m[4]) . '</small></a>'; }
+        $h .= '</div>';
+    }
+    echo $h . '</div><div class="w">' . uoml_pie() . '</div>'; exit;
+}
+/* Reparte por turnos los códigos de los usuarios de esa marca (los Pro pesan el doble). */
+function uoml_turno($marca) {
+    global $wpdb; $t = uoml_tablas();
+    $rows = $wpdb->get_results($wpdb->prepare("SELECT l.*, p.slug, p.nombre, p.pro FROM {$t['link']} l JOIN {$t['pag']} p ON p.id=l.pag WHERE l.marca=%s AND l.activo=1 AND p.activo=1 AND l.reportes<3", $marca), ARRAY_A);
+    if (!$rows) { return null; }
+    $bolsa = array(); foreach ($rows as $r) { $bolsa[] = $r; if ($r['pro']) { $bolsa[] = $r; } }
+    return $bolsa[wp_rand(0, count($bolsa) - 1)];
+}
+function uoml_marca_pagina($s) {
+    $M = uoml_marcas(); if (!isset($M[$s])) { uoml_publica(''); }
+    $m = $M[$s]; $mes = wp_date('F Y'); $r = uoml_turno($s); $serg = uoml_sergio($s);
+    $tit = 'Código promocional ' . $m[0] . ' México ' . $mes . ': ' . rtrim($m[4], '.');
+    $h = uoml_head($tit, 'Código de invitación de ' . $m[0] . ' en México. ' . $m[4] . ' Cómo usarlo y cómo conseguir el tuyo para ganar: ' . $m[3], uoml_url('codigo/' . $s));
+    $h .= '<div class="hero"><div class="top"><a href="' . esc_url(uoml_url('codigos')) . '">← Todos los códigos</a><a class="chip" href="' . esc_url(uoml_url('editar')) . '">Crear mi página</a></div>' . uoml_logo($m[0], $m[2]) . '<h1>Código promocional ' . esc_html($m[0]) . '</h1><p class="sub">' . esc_html($m[4]) . '</p></div><div class="w main">';
+    $h .= '<div class="card"><h2 style="margin-top:0">🎁 Usa este código al registrarte</h2>';
+    if ($r) {
+        $h .= '<p>Compartido por <a href="' . esc_url(uoml_url($r['slug'])) . '"><b>' . esc_html($r['nombre']) . '</b></a>.</p>';
+        if ($r['codigo'] !== '') { $h .= '<div class="row"><div class="code">' . esc_html($r['codigo']) . '</div><button class="bt" style="flex:0 0 auto" onclick="uomlCopia(' . esc_attr(wp_json_encode($r['codigo'])) . ')">Copiar</button></div>'; }
+        if ($r['url'] !== '') { $h .= '<p><a class="bt full" rel="nofollow sponsored noopener" target="_blank" href="' . esc_url(uoml_url('ir/' . $r['id'])) . '">Abrir ' . esc_html($m[0]) . ' con esta invitación</a></p>'; }
+    } elseif ($serg !== '' && uoml_url_ok($serg, $m[7])) {
+        $h .= '<p><a class="bt full" rel="nofollow sponsored noopener" target="_blank" href="' . esc_url($serg) . '">Abrir ' . esc_html($m[0]) . ' con invitación</a></p>';
+    } else { $h .= '<p>Aún no hay códigos compartidos para ' . esc_html($m[0]) . '. ¿Tienes uno? Compártelo y ayuda a alguien más.</p>'; }
+    $h .= '<p class="aviso" style="text-align:left">El beneficio lo da ' . esc_html($m[0]) . ' y puede cambiar o requerir condiciones (verificar tu cuenta, primera compra, etc.). Confírmalo en su app.</p></div>';
+    $h .= '<div class="card"><h2 style="margin-top:0">💸 ¿Ya tienes ' . esc_html($m[0]) . '? Gana tú también</h2><p><b>Tú ganas:</b> ' . esc_html($m[3]) . '</p><p><b>Cómo encontrar tu código:</b> ' . esc_html($m[5]) . '</p><a class="bt full" href="' . esc_url(uoml_url('editar') . '?marca=' . $s) . '">Agregar mi código a Mis Links</a></div>';
+    if ($serg !== '' && $r && uoml_url_ok($serg, $m[7])) { $h .= '<div class="card"><b>¿No tienes cuenta?</b> <a href="' . esc_url($serg) . '" rel="nofollow sponsored noopener" target="_blank">Ábrela aquí con invitación</a> y luego comparte tu propio código.</div>'; }
+    $h .= '<div class="card"><h2 style="margin-top:0">Preguntas frecuentes</h2><p><b>¿Es gratis?</b> Sí. Usar un código de invitación no tiene costo.</p><p><b>¿Sirve si ya tengo cuenta?</b> Normalmente no: las invitaciones son para cuentas nuevas.</p><p><b>¿Quién gana?</b> Según el programa, quien invita, quien se registra o los dos.</p></div>';
+    echo $h . '</div><div class="w">' . uoml_pie() . '</div>'; exit;
+}
+
+/* ---------- Inicio ---------- */
+function uoml_inicio() {
+    $h = uoml_head('Mis Links · Tu página de códigos de invitación y enlaces', 'Crea gratis tu página con tus códigos de invitación de Mercado Pago, Rappi, Uber y más. Compártela en tus redes y gana beneficios.', uoml_url());
+    $h .= '<div class="hero"><div class="top"><span>🔗 Mis Links</span><a class="chip" href="' . esc_url(uoml_url('codigos')) . '">Ver códigos</a></div><h1>Todos tus códigos de invitación en un solo enlace</h1><p class="sub">Junta tus invitaciones de Mercado Pago, Rappi, Uber, bancos y más en una página bonita. Compártela en tu bio y gana cada vez que alguien se registra.</p><p style="margin-top:18px"><a class="bt" style="background:#fff;color:var(--a)" href="' . esc_url(uoml_url('editar')) . '">Crear mi página gratis</a></p></div>';
+    $h .= '<div class="w ww main"><div class="feat"><div class="card"><h2 style="margin-top:0">🔗 Un solo enlace</h2>Tu dirección propia, para tu bio de Instagram, TikTok o WhatsApp.</div><div class="card"><h2 style="margin-top:0">💸 Catálogo de programas</h2>Te decimos qué apps pagan por invitar y cómo sacar tu código.</div><div class="card"><h2 style="margin-top:0">📊 Tus números</h2>Visitas y clics de cada enlace, todos los días.</div></div>';
+    $h .= '<h2>Programas populares</h2><div class="grid">'; $M = uoml_marcas(); $i = 0;
+    foreach ($M as $s => $m) { if (++$i > 8) { break; } $h .= '<a class="mc" href="' . esc_url(uoml_url('codigo/' . $s)) . '">' . uoml_logo($m[0], $m[2]) . '<b>' . esc_html($m[0]) . '</b></a>'; }
+    echo $h . '</div></div><div class="w">' . uoml_pie() . '</div>'; exit;
+}
+
+/* ---------- Editor (con cuenta de UltraOfertas: correo o Google, como Mi Árbol) ---------- */
+function uoml_mia() { global $wpdb; $t = uoml_tablas(); $u = get_current_user_id(); return $u ? $wpdb->get_row($wpdb->prepare("SELECT * FROM {$t['pag']} WHERE usuario=%d ORDER BY id LIMIT 1", $u), ARRAY_A) : null; }
+function uoml_editor() {
+    $yo = uoml_url('editar') . (isset($_GET['marca']) ? '?marca=' . sanitize_key($_GET['marca']) : '');
+    $h = uoml_head('Editar mi página · Mis Links', '', '', 'uva');
+    if (!is_user_logged_in()) {
+        $lg = wp_login_url($yo);
+        $h .= '<div class="hero"><div class="top"><a href="' . esc_url(uoml_url()) . '">🔗 Mis Links</a></div><h1>Crea tu página</h1><p class="sub">Entra con tu cuenta para guardar tu página y tus códigos.</p></div><div class="w main"><div class="card">'
+            . '<p><a class="bt full" href="' . esc_url(add_query_arg(array('loginSocial' => 'google', 'redirect' => rawurlencode($yo)), wp_login_url())) . '">Continuar con Google</a></p>'
+            . '<p><a class="bt o full" href="' . esc_url($lg) . '">Entrar con correo</a></p><p class="aviso">¿No tienes cuenta? <a href="' . esc_url(wp_registration_url()) . '">Regístrate</a>.</p></div></div>';
+        echo $h . uoml_pie(true); exit;
+    }
+    $p = uoml_mia(); $M = uoml_marcas(); $C = uoml_cats();
+    $cat = array(); foreach ($M as $s => $m) { $cat[] = array('s' => $s, 'n' => $m[0], 'c' => $m[1], 'col' => $m[2], 'tu' => $m[3], 'como' => $m[5]); }
+    $dat = array('ajax' => admin_url('admin-ajax.php'), 'n' => wp_create_nonce('uoml'), 'pag' => $p, 'links' => $p ? uoml_links((int) $p['id']) : array(), 'cat' => $cat, 'cats' => $C, 'redes' => uoml_redes(), 'temas' => array_keys(uoml_temas()), 'base' => uoml_url(), 'marca' => isset($_GET['marca']) ? sanitize_key($_GET['marca']) : '');
+    if ($p) { global $wpdb; $t = uoml_tablas(); $dat['stats'] = $wpdb->get_results($wpdb->prepare("SELECT dia, tipo, SUM(n) n FROM {$t['dia']} WHERE pag=%d AND dia >= %s GROUP BY dia, tipo ORDER BY dia", $p['id'], wp_date('Y-m-d', time() - 29 * DAY_IN_SECONDS)), ARRAY_A); }
+    $h .= '<div class="hero"><div class="top"><a href="' . esc_url(uoml_url()) . '">🔗 Mis Links</a>' . ($p ? '<a class="chip" target="_blank" href="' . esc_url(uoml_url($p['slug'])) . '">Ver mi página</a>' : '') . '</div><h1>' . ($p ? 'Edita tu página' : 'Crea tu página') . '</h1></div><div class="w main" id="app"></div>';
+    $h .= '<script>var D=' . wp_json_encode($dat) . ';</script><script>' . uoml_js() . '</script>';
+    echo $h . uoml_pie(true); exit;
+}
+function uoml_js() {
+    return <<<'JS'
+(function(){var A=document.getElementById("app");function el(t,a,c){var e=document.createElement(t);for(var k in(a||{})){if(k==="on")for(var ev in a.on)e.addEventListener(ev,a.on[ev]);else if(k==="html")e.innerHTML=a[k];else e.setAttribute(k,a[k]);}(c||[]).forEach(function(x){e.append(x)});return e;}
+function post(op,d){var f=new FormData();f.append("action","uoml");f.append("op",op);f.append("n",D.n);for(var k in d)f.append(k,d[k]);return fetch(D.ajax,{method:"POST",body:f,credentials:"same-origin"}).then(function(r){return r.json()});}
+function toast(t){var o=document.getElementById("toast");o.textContent=t;o.classList.add("v");setTimeout(function(){o.classList.remove("v")},2200);}
+function perfil(){var p=D.pag||{};var r={};try{r=JSON.parse(p.redes||"{}")||{}}catch(e){}
+var c=el("div",{class:"card"});c.append(el("h2",{style:"margin-top:0"},[p.id?"Tu perfil":"1. Elige tu dirección"]));
+var sl=el("input",{type:"text",value:p.slug||"",placeholder:"tu-nombre",maxlength:"30",autocapitalize:"off"});var pv=el("small",{style:"color:var(--mu)"});function upd(){pv.textContent=D.base+(sl.value||"tu-nombre");}sl.addEventListener("input",function(){sl.value=sl.value.toLowerCase().replace(/[^a-z0-9-]/g,"");upd()});upd();
+var nm=el("input",{type:"text",value:p.nombre||"",maxlength:"60",placeholder:"Tu nombre o marca"});var bio=el("textarea",{maxlength:"280",placeholder:"Ej.: Comparto mis códigos para que ahorres en tus apps favoritas"});bio.value=p.bio||"";
+var tm=el("select");D.temas.forEach(function(t){var o=el("option",{value:t},[t]);if((p.tema||"uva")===t)o.selected=true;tm.append(o)});
+c.append(el("label",{},["Dirección"]),sl,pv,el("label",{},["Nombre"]),nm,el("label",{},["Descripción"]),bio,el("label",{},["Colores"]),tm);
+var rs={};Object.keys(D.redes).forEach(function(k){var i=el("input",{type:"text",value:r[k]||"",placeholder:k==="whatsapp"?"52 998 000 0000":"usuario"});rs[k]=i;c.append(el("label",{},[D.redes[k][0]]),i)});
+var b=el("button",{class:"bt full",style:"margin-top:14px"},[p.id?"Guardar perfil":"Crear mi página"]);b.onclick=function(){var rr={};for(var k in rs)rr[k]=rs[k].value.trim();b.disabled=true;post("perfil",{slug:sl.value,nombre:nm.value,bio:bio.value,tema:tm.value,redes:JSON.stringify(rr)}).then(function(j){b.disabled=false;if(!j.ok){toast(j.error||"No se pudo guardar");return}D.pag=j.pag;toast("¡Guardado!");pinta();})};c.append(b);return c;}
+function enlaces(){var c=el("div",{class:"card"});c.append(el("h2",{style:"margin-top:0"},["Tus códigos de invitación"]));
+if(!D.links.length)c.append(el("p",{style:"color:var(--mu)"},["Aún no agregas ninguno. Elige una app abajo."]));
+D.links.forEach(function(l){var m=D.cat.find(function(x){return x.s===l.marca})||{n:l.titulo,col:"#7c3aed"};var del=el("button",{class:"bt o"},["Quitar"]);del.onclick=function(){if(!confirm("¿Quitar "+m.n+"?"))return;post("borrar",{id:l.id}).then(function(j){if(j.ok){D.links=D.links.filter(function(x){return x.id!==l.id});pinta()}})};
+c.append(el("div",{class:"ln",style:"padding-left:0;padding-right:0"},[el("span",{class:"logo",style:"background:"+m.col},[m.n.slice(0,2).toUpperCase()]),el("div",{class:"tx"},[el("b",{},[m.n]),el("small",{},[(l.codigo?"Código: "+l.codigo:"")+(l.url?" · con enlace":"")+" · "+(l.clics||0)+" clics"])]),del]))});return c;}
+function agregar(){var c=el("div",{class:"card"});c.append(el("h2",{style:"margin-top:0"},["Agregar una app"]));var s=el("select");s.append(el("option",{value:""},["Elige una app…"]));
+Object.keys(D.cats).forEach(function(k){var g=el("optgroup",{label:D.cats[k][1]+" "+D.cats[k][0]});D.cat.filter(function(m){return m.c===k}).forEach(function(m){var o=el("option",{value:m.s},[m.n]);if(D.marca===m.s)o.selected=true;g.append(o)});s.append(g)});
+var info=el("p",{style:"color:var(--mu);font-size:14px"});var cod=el("input",{type:"text",placeholder:"Tu código (ej. JUAN123)",maxlength:"50"});var url=el("input",{type:"url",placeholder:"Tu enlace de invitación (https://…)"});
+function inf(){var m=D.cat.find(function(x){return x.s===s.value});info.textContent=m?("Tú ganas: "+m.tu+" Cómo encontrarlo: "+m.como):""}s.onchange=inf;inf();
+var b=el("button",{class:"bt full",style:"margin-top:12px"},["Agregar"]);b.onclick=function(){if(!D.pag){toast("Primero crea tu página");return}if(!s.value){toast("Elige una app");return}if(!cod.value.trim()&&!url.value.trim()){toast("Pega tu código o tu enlace");return}b.disabled=true;post("agregar",{marca:s.value,codigo:cod.value.trim(),url:url.value.trim()}).then(function(j){b.disabled=false;if(!j.ok){toast(j.error||"No se pudo agregar");return}D.links.push(j.link);D.marca="";toast("¡Agregado!");pinta()})};
+c.append(s,info,el("label",{},["Código"]),cod,el("label",{},["Enlace (opcional)"]),url,b,el("p",{class:"aviso",style:"text-align:left"},["Solo se aceptan enlaces del sitio oficial de cada app. Comparte únicamente tus propios códigos."]));return c;}
+function numeros(){var c=el("div",{class:"card"});c.append(el("h2",{style:"margin-top:0"},["Tus números (30 días)"]));var v=0,k=0;(D.stats||[]).forEach(function(x){if(x.tipo==="vista")v+=+x.n;if(x.tipo==="clic")k+=+x.n});c.append(el("div",{class:"row"},[el("div",{},[el("b",{style:"font-size:28px;display:block"},[String(v)]),"visitas"]),el("div",{},[el("b",{style:"font-size:28px;display:block"},[String(k)]),"clics"])]));
+var u=D.base+D.pag.slug;var cp=el("button",{class:"bt o full",style:"margin-top:12px"},["Copiar mi enlace"]);cp.onclick=function(){uomlCopia(u)};c.append(el("p",{class:"code",style:"margin-top:12px"},[u]),cp);return c;}
+function pinta(){A.innerHTML="";if(D.pag){A.append(numeros(),enlaces(),agregar(),perfil())}else{A.append(perfil())}}pinta();})();
+JS;
+}
+
+/* ---------- AJAX del editor ---------- */
+add_action('wp_ajax_uoml', function () {
+    if (!wp_verify_nonce($_POST['n'] ?? '', 'uoml')) { wp_send_json(array('ok' => false, 'error' => 'La sesión caducó. Recarga la página.')); }
+    global $wpdb; $t = uoml_tablas(); $u = get_current_user_id(); $op = sanitize_key($_POST['op'] ?? '');
+    $k = 'uoml_rl_' . $u; $n = (int) get_transient($k); if ($n > 60) { wp_send_json(array('ok' => false, 'error' => 'Demasiados cambios seguidos. Espera unos minutos.')); } set_transient($k, $n + 1, 10 * MINUTE_IN_SECONDS);
+    $p = uoml_mia();
+    if ($op === 'perfil') {
+        $slug = substr(preg_replace('~[^a-z0-9-]~', '', strtolower((string) wp_unslash($_POST['slug'] ?? ''))), 0, 30); $slug = trim($slug, '-');
+        if (strlen($slug) < 3) { wp_send_json(array('ok' => false, 'error' => 'La dirección necesita al menos 3 letras o números.')); }
+        if (in_array($slug, uoml_reservados(), true)) { wp_send_json(array('ok' => false, 'error' => 'Esa dirección está reservada. Prueba otra.')); }
+        $otro = $wpdb->get_var($wpdb->prepare("SELECT id FROM {$t['pag']} WHERE slug=%s", $slug));
+        if ($otro && (!$p || (int) $otro !== (int) $p['id'])) { wp_send_json(array('ok' => false, 'error' => 'Esa dirección ya la tiene alguien más.')); }
+        $nombre = mb_substr(sanitize_text_field(wp_unslash($_POST['nombre'] ?? '')), 0, 60); if ($nombre === '') { $nombre = $slug; }
+        $bio = mb_substr(sanitize_textarea_field(wp_unslash($_POST['bio'] ?? '')), 0, 280);
+        $tema = sanitize_key($_POST['tema'] ?? 'uva'); if (!isset(uoml_temas()[$tema])) { $tema = 'uva'; }
+        $rin = json_decode(wp_unslash((string) ($_POST['redes'] ?? '{}')), true); $red = array();
+        foreach (uoml_redes() as $rk => $rv) { $v = isset($rin[$rk]) ? preg_replace('~[^A-Za-z0-9._@-]~', '', (string) $rin[$rk]) : ''; if ($rk === 'whatsapp') { $v = preg_replace('~\D~', '', $v); } if ($v !== '') { $red[$rk] = substr($v, 0, 40); } }
+        $row = array('slug' => $slug, 'nombre' => $nombre, 'bio' => $bio, 'tema' => $tema, 'redes' => wp_json_encode($red));
+        if ($p) { $wpdb->update($t['pag'], $row, array('id' => $p['id'])); }
+        else { $row['usuario'] = $u; $row['creado'] = current_time('mysql'); $row['pro'] = user_can($u, 'manage_options') ? 1 : 0; $wpdb->insert($t['pag'], $row); }
+        wp_send_json(array('ok' => true, 'pag' => uoml_mia()));
+    }
+    if (!$p) { wp_send_json(array('ok' => false, 'error' => 'Primero crea tu página.')); }
+    if ($op === 'agregar') {
+        $M = uoml_marcas(); $marca = sanitize_key($_POST['marca'] ?? '');
+        if (!isset($M[$marca])) { wp_send_json(array('ok' => false, 'error' => 'Elige una app del catálogo.')); }
+        $cod = substr(preg_replace('~[^A-Za-z0-9_-]~', '', (string) wp_unslash($_POST['codigo'] ?? '')), 0, 50);
+        $url = esc_url_raw(trim((string) wp_unslash($_POST['url'] ?? '')));
+        if ($url !== '' && !uoml_url_ok($url, $M[$marca][7])) { wp_send_json(array('ok' => false, 'error' => 'Ese enlace no es del sitio oficial de ' . $M[$marca][0] . '.')); }
+        if ($cod === '' && $url === '') { wp_send_json(array('ok' => false, 'error' => 'Pega tu código o tu enlace.')); }
+        if ((int) $wpdb->get_var($wpdb->prepare("SELECT COUNT(*) FROM {$t['link']} WHERE pag=%d AND activo=1", $p['id'])) >= 60) { wp_send_json(array('ok' => false, 'error' => 'Llegaste al máximo de 60 enlaces.')); }
+        if ($wpdb->get_var($wpdb->prepare("SELECT id FROM {$t['link']} WHERE pag=%d AND marca=%s AND activo=1", $p['id'], $marca))) { wp_send_json(array('ok' => false, 'error' => 'Ya tienes ' . $M[$marca][0] . ' en tu página. Quítalo para cambiarlo.')); }
+        $orden = (int) $wpdb->get_var($wpdb->prepare("SELECT COALESCE(MAX(orden),0)+1 FROM {$t['link']} WHERE pag=%d", $p['id']));
+        $wpdb->insert($t['link'], array('pag' => $p['id'], 'marca' => $marca, 'titulo' => $M[$marca][0], 'url' => $url, 'codigo' => $cod, 'orden' => $orden, 'creado' => current_time('mysql')));
+        wp_send_json(array('ok' => true, 'link' => $wpdb->get_row($wpdb->prepare("SELECT * FROM {$t['link']} WHERE id=%d", $wpdb->insert_id), ARRAY_A)));
+    }
+    if ($op === 'borrar') { $wpdb->update($t['link'], array('activo' => 0), array('id' => (int) ($_POST['id'] ?? 0), 'pag' => $p['id'])); wp_send_json(array('ok' => true)); }
+    wp_send_json(array('ok' => false, 'error' => 'Operación desconocida'));
+});
+
+/* ---------- Estado para admin ---------- */
+add_action('wp_ajax_uomls', function () {
+    if (!current_user_can('manage_options')) { wp_die('', 403); }
+    global $wpdb; $t = uoml_tablas();
+    wp_send_json(array('ok' => true, 'v' => UOML_V, 'paginas' => (int) $wpdb->get_var("SELECT COUNT(*) FROM {$t['pag']}"), 'enlaces' => (int) $wpdb->get_var("SELECT COUNT(*) FROM {$t['link']} WHERE activo=1"), 'marcas' => count(uoml_marcas()), 'sub' => (int) get_option('uoml_sub'), 'url' => uoml_url()));
+});
