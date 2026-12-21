@@ -1,0 +1,78 @@
+{
+    "id": 29608,
+    "marca": "Samsung",
+    "modelo": "Smart TV 55 Crystal",
+    "antes": 10999,
+    "precio": 5899,
+    "color": "#3fb6ff",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/413zv1KfAnL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41zCca6uOXL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/21z4e77r63L._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Quieres actualizar tu sala?",
+            "voz": "Buscas una pantalla grande y clara para tu casa",
+            "sub": "¿Buscas una pantalla grande y clara para tu casa?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Smart TV 55 Crystal",
+            "detalle": "Pantalla de 55 pulgadas Crystal",
+            "voz": "Es la Samsung Smart TV de cincuenta y cinco pulgadas con tecnología Crystal, perfecta para actualizar tu entretenimiento",
+            "sub": "Es la Samsung Smart TV de 55\" con tecnología Crystal, perfecta para actualizar tu entretenimiento."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Pantalla",
+                    "55 pulgadas de gran tamaño"
+                ],
+                [
+                    "",
+                    "Tecnología",
+                    "Crystal para mayor nitidez"
+                ],
+                [
+                    "",
+                    "Funciones",
+                    "Smart TV integradas"
+                ]
+            ],
+            "voz": "Tiene cincuenta y cinco pulgadas de tamaño, tecnología Crystal para mayor nitidez y funciones Smart TV integradas",
+            "sub": "Tiene 55 pulgadas de tamaño, tecnología Crystal para mayor nitidez y funciones Smart TV integradas."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Sala",
+                "Recámara",
+                "Streaming"
+            ],
+            "voz": "Te conviene porque ofrece excelente imagen y tamaño ideal para tus series y películas favoritas",
+            "sub": "Te conviene porque ofrece excelente imagen y tamaño ideal para tus series y películas favoritas."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba diez mil novecientos noventa y nueve pesos. Hoy está en cinco mil ochocientos noventa y nueve pesos. Te ahorras cinco mil cien.",
+            "sub": "Antes $10,999. Hoy $5,899. Te ahorras $5,100."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
