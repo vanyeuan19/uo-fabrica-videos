@@ -8,7 +8,7 @@
    Mientras no exista el subdominio, todo vive en ultraofertas.mx/mislinks/.
    Escotilla: opción uoml_off = 1 (apaga las páginas; los datos quedan). */
 if (!defined('ABSPATH')) { return; }
-define('UOML_V', 1);
+define('UOML_V', 2);
 define('UOML_HOST', 'mislinks.ultraofertas.mx');
 
 /* ---------- Base de datos ---------- */
@@ -60,6 +60,21 @@ add_action('init', function () {
         n int(11) NOT NULL DEFAULT 0,
         PRIMARY KEY  (pag,link,dia,tipo)
     ) $c;");
+    dbDelta("CREATE TABLE {$wpdb->prefix}uoml_rep (
+        id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+        pag bigint(20) unsigned NOT NULL DEFAULT 0,
+        link bigint(20) unsigned NOT NULL DEFAULT 0,
+        quien varchar(64) NOT NULL DEFAULT '',
+        motivo varchar(30) NOT NULL DEFAULT '',
+        nota varchar(300) NOT NULL DEFAULT '',
+        estado varchar(12) NOT NULL DEFAULT 'nuevo',
+        creado datetime NOT NULL DEFAULT '0000-00-00 00:00:00',
+        PRIMARY KEY  (id),
+        KEY pag (pag),
+        KEY estado (estado)
+    ) $c;");
+    $col = $wpdb->get_var("SHOW COLUMNS FROM {$t['pag']} LIKE 'oculto'");
+    if (!$col) { $wpdb->query("ALTER TABLE {$t['pag']} ADD oculto tinyint(1) NOT NULL DEFAULT 0, ADD bloqueo varchar(200) NOT NULL DEFAULT ''"); }
     update_option('uoml_db', UOML_V, false);
 });
 function uoml_cuenta($pag, $link, $tipo) {
@@ -136,6 +151,12 @@ function uoml_es_marca($slug) {
     foreach ($l as $m) { $mp = str_replace('-', '', $m); if ($plano === $mp || (strlen($mp) >= 5 && strpos($plano, $mp) !== false)) { return true; } }
     return false;
 }
+/* Filtro de texto: usa el del árbol (groserías, sexual, odio en español de México) y suma lo de estafas. */
+function uoml_texto_ok($s) {
+    $s = (string) $s; if ($s === '') { return true; }
+    if (function_exists('uoarbol_limpio') && !uoarbol_limpio(str_replace('-', ' ', $s), true)) { return false; }
+    return !preg_match('~(gana\s*dinero\s*f[aá]cil|inversi[oó]n\s*segura|duplica\s*tu\s*dinero|cripto\s*garantizad|bit\.ly|tinyurl|wa\.me/|t\.me/|https?://|www\.)~iu', $s);
+}
 function uoml_reservados() { return array('editar', 'codigos', 'codigo', 'ir', 'api', 'admin', 'login', 'entrar', 'salir', 'pro', 'ayuda', 'terminos', 'privacidad', 'ultraofertas', 'sergio-admin', 'mislinks', 'www', 'soporte', 'precios', 'tienda', 'kit', 'blog'); }
 
 /* ---------- Rutas ---------- */
@@ -209,7 +230,7 @@ function uoml_pie($pro = false) {
         $h .= '<h2 style="text-align:center">🔥 Ofertas de hoy en UltraOfertas</h2><div class="ofs">' . uoml_ofertas() . '</div>';
         $h .= '<div class="pie">Hecho con <a href="' . esc_url(uoml_url()) . '">Mis Links</a> de <a href="https://ultraofertas.mx/">UltraOfertas.mx</a> · Crea tu página gratis</div>';
     }
-    return $h . '<div class="toast" id="toast"></div><script>function uomlCopia(t){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).catch(function(){var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove();});var o=document.getElementById("toast");o.textContent="Código copiado: "+t;o.classList.add("v");setTimeout(function(){o.classList.remove("v")},1800);}</script></body></html>';
+    return $h . '<div class="toast" id="toast"></div><script>function uomlCopia(t){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).catch(function(){var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove();});var o=document.getElementById("toast");o.textContent="Código copiado: "+t;o.classList.add("v");setTimeout(function(){o.classList.remove("v")},1800);}function uomlReporta(p,l){var m=l?"no_funciona":prompt("¿Qué tiene de malo? Escribe: estafa, adultos, insultos, falso u otro");if(!m)return false;var f=new FormData();f.append("action","uoml_rep");f.append("pag",p);f.append("link",l);f.append("motivo",m);fetch(' . wp_json_encode(admin_url('admin-ajax.php')) . ',{method:"POST",body:f}).then(function(){var o=document.getElementById("toast");o.textContent="Gracias, lo vamos a revisar.";o.classList.add("v");setTimeout(function(){o.classList.remove("v")},2200)});return false;}</script></body></html>';
 }
 function uoml_ofertas() {
     $ids = get_transient('uoml_ofertas');
@@ -227,7 +248,9 @@ function uoml_ofertas() {
 function uoml_logo($nombre, $color) { $ini = mb_strtoupper(mb_substr(preg_replace('~[^\p{L}\p{N}]~u', '', $nombre), 0, 2)); return '<span class="logo" style="background:' . esc_attr($color) . '">' . esc_html($ini) . '</span>'; }
 
 /* ---------- Página pública de un usuario ---------- */
-function uoml_pag_por_slug($slug) { global $wpdb; $t = uoml_tablas(); return $wpdb->get_row($wpdb->prepare("SELECT * FROM {$t['pag']} WHERE slug=%s AND activo=1", $slug), ARRAY_A); }
+function uoml_pag_por_slug($slug) { global $wpdb; $t = uoml_tablas(); return $wpdb->get_row($wpdb->prepare("SELECT * FROM {$t['pag']} WHERE slug=%s AND activo=1 AND oculto=0 AND bloqueo=''", $slug), ARRAY_A); }
+/* Bitácora de seguridad (filtros, reportes, acciones del panel): opción uoml_seg, últimas 300. */
+function uoml_marca_evento($tipo, $quien, $det) { $l = get_option('uoml_seg', array()); if (!is_array($l)) { $l = array(); } $l[] = array('t' => time(), 'tipo' => $tipo, 'u' => (int) $quien, 'd' => mb_substr((string) $det, 0, 200)); update_option('uoml_seg', array_slice($l, -300), false); }
 function uoml_links($pag) { global $wpdb; $t = uoml_tablas(); return $wpdb->get_results($wpdb->prepare("SELECT * FROM {$t['link']} WHERE pag=%d AND activo=1 ORDER BY orden, id", $pag), ARRAY_A); }
 function uoml_publica($slug) {
     $p = $slug !== '' ? uoml_pag_por_slug($slug) : null;
@@ -251,7 +274,7 @@ function uoml_publica($slug) {
         foreach ($grupos[$cat] as $l) { $h .= uoml_fila($l, $M); }
         $h .= '</details>'; $abierto = false;
     }
-    $h .= '<p class="aviso">Son enlaces y códigos de invitación: si te registras con ellos, ' . esc_html($p['nombre']) . ' puede recibir un beneficio y tú también. Revisa las condiciones de cada app.</p></div>';
+    $h .= '<p class="aviso">Son enlaces y códigos de invitación: si te registras con ellos, ' . esc_html($p['nombre']) . ' puede recibir un beneficio y tú también. Revisa las condiciones de cada app.</p><p class="aviso"><a href="#" onclick="return uomlReporta(' . (int) $p['id'] . ',0)">Reportar esta página</a></p></div>';
     echo $h . '<div class="w">' . uoml_pie((bool) $p['pro']) . '</div>'; exit;
 }
 function uoml_fila($l, $M) {
@@ -284,7 +307,7 @@ function uoml_directorio() {
 /* Reparte por turnos los códigos de los usuarios de esa marca (los Pro pesan el doble). */
 function uoml_turno($marca) {
     global $wpdb; $t = uoml_tablas();
-    $rows = $wpdb->get_results($wpdb->prepare("SELECT l.*, p.slug, p.nombre, p.pro FROM {$t['link']} l JOIN {$t['pag']} p ON p.id=l.pag WHERE l.marca=%s AND l.activo=1 AND p.activo=1 AND l.reportes<3", $marca), ARRAY_A);
+    $rows = $wpdb->get_results($wpdb->prepare("SELECT l.*, p.slug, p.nombre, p.pro FROM {$t['link']} l JOIN {$t['pag']} p ON p.id=l.pag WHERE l.marca=%s AND l.activo=1 AND p.activo=1 AND p.oculto=0 AND p.bloqueo='' AND l.reportes<3", $marca), ARRAY_A);
     if (!$rows) { return null; }
     $bolsa = array(); foreach ($rows as $r) { $bolsa[] = $r; if ($r['pro']) { $bolsa[] = $r; } }
     return $bolsa[wp_rand(0, count($bolsa) - 1)];
@@ -300,6 +323,7 @@ function uoml_marca_pagina($s) {
         $h .= '<p>Compartido por <a href="' . esc_url(uoml_url($r['slug'])) . '"><b>' . esc_html($r['nombre']) . '</b></a>.</p>';
         if ($r['codigo'] !== '') { $h .= '<div class="row"><div class="code">' . esc_html($r['codigo']) . '</div><button class="bt" style="flex:0 0 auto" onclick="uomlCopia(' . esc_attr(wp_json_encode($r['codigo'])) . ')">Copiar</button></div>'; }
         if ($r['url'] !== '') { $h .= '<p><a class="bt full" rel="nofollow sponsored noopener" target="_blank" href="' . esc_url(uoml_url('ir/' . $r['id'])) . '">Abrir ' . esc_html($m[0]) . ' con esta invitación</a></p>'; }
+        $h .= '<p class="aviso" style="text-align:left"><a href="#" onclick="return uomlReporta(' . (int) $r['pag'] . ',' . (int) $r['id'] . ')">¿No funcionó este código? Avísanos</a></p>';
     } elseif ($serg !== '' && uoml_url_ok($serg, $m[6])) {
         $h .= '<p><a class="bt full" rel="nofollow sponsored noopener" target="_blank" href="' . esc_url($serg) . '">Abrir ' . esc_html($m[0]) . ' con invitación</a></p>';
     } else { $h .= '<p>Aún no hay códigos compartidos para ' . esc_html($m[0]) . '. ¿Tienes uno? Compártelo y ayuda a alguien más.</p>'; }
@@ -388,6 +412,8 @@ add_action('wp_ajax_uoml', function () {
         if ($otro && (!$p || (int) $otro !== (int) $p['id'])) { wp_send_json(array('ok' => false, 'error' => 'Esa dirección ya la tiene alguien más.')); }
         $nombre = mb_substr(sanitize_text_field(wp_unslash($_POST['nombre'] ?? '')), 0, 60); if ($nombre === '') { $nombre = $slug; }
         $bio = mb_substr(sanitize_textarea_field(wp_unslash($_POST['bio'] ?? '')), 0, 280);
+        if (!uoml_texto_ok($slug) || !uoml_texto_ok($nombre) || !uoml_texto_ok($bio)) { uoml_marca_evento('filtro', $u, $slug . ' | ' . $nombre . ' | ' . mb_substr($bio, 0, 80)); wp_send_json(array('ok' => false, 'error' => 'Tu dirección, nombre o descripción tiene palabras o enlaces que no se permiten. Corrígelo, por favor.')); }
+        if ($p && !empty($p['bloqueo'])) { wp_send_json(array('ok' => false, 'error' => 'Tu página está suspendida. Escríbenos si crees que es un error.')); }
         $tema = sanitize_key($_POST['tema'] ?? 'uva'); if (!isset(uoml_temas()[$tema])) { $tema = 'uva'; }
         $rin = json_decode(wp_unslash((string) ($_POST['redes'] ?? '{}')), true); $red = array();
         foreach (uoml_redes() as $rk => $rv) { $v = isset($rin[$rk]) ? preg_replace('~[^A-Za-z0-9._@-]~', '', (string) $rin[$rk]) : ''; if ($rk === 'whatsapp') { $v = preg_replace('~\D~', '', $v); } if ($v !== '') { $red[$rk] = substr($v, 0, 40); } }
@@ -413,6 +439,27 @@ add_action('wp_ajax_uoml', function () {
     if ($op === 'borrar') { $wpdb->update($t['link'], array('activo' => 0), array('id' => (int) ($_POST['id'] ?? 0), 'pag' => $p['id'])); wp_send_json(array('ok' => true)); }
     wp_send_json(array('ok' => false, 'error' => 'Operación desconocida'));
 });
+
+/* ---------- Reportes (sin cuenta) ----------
+   3 personas distintas reportan una página → se oculta sola hasta revisión. 3 «no funcionó» en un código → sale del turno. */
+function uoml_rep_ajax() {
+    global $wpdb; $t = uoml_tablas();
+    $ip = (string) ($_SERVER['HTTP_CF_CONNECTING_IP'] ?? $_SERVER['REMOTE_ADDR'] ?? ''); $quien = hash('sha256', $ip . wp_salt('nonce'));
+    $k = 'uoml_rp_' . substr($quien, 0, 16); $n = (int) get_transient($k); if ($n >= 10) { wp_send_json(array('ok' => true)); } set_transient($k, $n + 1, HOUR_IN_SECONDS);
+    $pag = (int) ($_POST['pag'] ?? 0); $link = (int) ($_POST['link'] ?? 0);
+    $mot = sanitize_key(mb_substr(remove_accents((string) wp_unslash($_POST['motivo'] ?? '')), 0, 30)); if ($mot === '') { $mot = 'otro'; }
+    if (!$pag || !$wpdb->get_var($wpdb->prepare("SELECT id FROM {$t['pag']} WHERE id=%d", $pag))) { wp_send_json(array('ok' => true)); }
+    $ya = $wpdb->get_var($wpdb->prepare("SELECT id FROM {$wpdb->prefix}uoml_rep WHERE pag=%d AND link=%d AND quien=%s", $pag, $link, $quien));
+    if ($ya) { wp_send_json(array('ok' => true)); }
+    $wpdb->insert($wpdb->prefix . 'uoml_rep', array('pag' => $pag, 'link' => $link, 'quien' => $quien, 'motivo' => $mot, 'creado' => current_time('mysql')));
+    if ($link) { $wpdb->query($wpdb->prepare("UPDATE {$t['link']} SET reportes=reportes+1 WHERE id=%d AND pag=%d", $link, $pag)); }
+    else {
+        $c = (int) $wpdb->get_var($wpdb->prepare("SELECT COUNT(DISTINCT quien) FROM {$wpdb->prefix}uoml_rep WHERE pag=%d AND link=0 AND estado='nuevo'", $pag));
+        if ($c >= 3) { $wpdb->update($t['pag'], array('oculto' => 1), array('id' => $pag)); uoml_marca_evento('auto_oculta', 0, 'pagina ' . $pag . ' oculta por ' . $c . ' reportes'); if ($c === 3) { do_action('uopp_aviso', 'Mis Links: página oculta por reportes', 'Una página de Mis Links recibió 3 reportes y se ocultó sola. Revísala en el panel de Mis Links.'); } }
+    }
+    wp_send_json(array('ok' => true));
+}
+add_action('wp_ajax_uoml_rep', 'uoml_rep_ajax'); add_action('wp_ajax_nopriv_uoml_rep', 'uoml_rep_ajax');
 
 /* ---------- Estado para admin ---------- */
 add_action('wp_ajax_uomls', function () {
