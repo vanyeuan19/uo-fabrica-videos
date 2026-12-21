@@ -44,7 +44,7 @@ function uohis_img($id) {
     $up = wp_upload_dir(null, false); $ruta = str_replace(trailingslashit($up['baseurl']), trailingslashit($up['basedir']), $card);
     if (!is_readable($ruta)) { return ''; }
     $dir = trailingslashit($up['basedir']) . 'uo-historia/'; if (!is_dir($dir)) { wp_mkdir_p($dir); }
-    $n = (int) $id . '-' . substr(md5($card), 0, 8) . '.jpg';
+    $n = (int) $id . '-' . substr(md5($card . 'v2'), 0, 8) . '.jpg';
     if (file_exists($dir . $n)) { return trailingslashit($up['baseurl']) . 'uo-historia/' . $n; }
     foreach ((array) glob($dir . (int) $id . '-*.jpg') as $v) { @unlink($v); }
     $src = @imagecreatefromjpeg($ruta); if (!$src) { return ''; }
@@ -62,6 +62,7 @@ function uohis_img($id) {
     $cod = $d && !empty($d['cod']) ? 'Código ' . $d['cod'] : '';
     $tt = function ($txt, $size, $y, $col, $font) use ($im, $W) {
         if (!$font || !function_exists('imagettfbbox')) { return; }
+        $txt = function_exists('uotarj_ent') ? uotarj_ent($txt) : $txt; /* acentos: GD necesita entidades numéricas */
         $bb = imagettfbbox($size, 0, $font, $txt); $w = $bb[2] - $bb[0];
         imagettftext($im, $size, 0, (int) (($W - $w) / 2), $y, $col, $font, $txt);
     };
@@ -70,7 +71,7 @@ function uohis_img($id) {
     $tt($arriba, 62, max(40, $top - 230) + 98, $chiptx, $f['titulo']);
     $yb = $top + $dh + 120;
     $tt($abajo, 46, min($H - 120, $yb), $ink, $f['negrita']);
-    if ($cod !== '') { $tt($cod, 40, min($H - 50, $yb + 80), $ink, $f['negrita']); }
+    $tt('o en el link de nuestro perfil', 34, min($H - 50, $yb + 75), $ink, $f['negrita']);
     imagejpeg($im, $dir . $n, 88); imagedestroy($im); imagedestroy($src);
     return trailingslashit($up['baseurl']) . 'uo-historia/' . $n;
 }
@@ -133,7 +134,7 @@ function uohis_paso() {
     uohis_guarda($e);
 }
 /* Publicar ya (786): a la historia en ese momento. */
-function uohis_ya($id) { if (get_option('uohis_off')) { return; } if (time() - (int) get_post_meta($id, '_uohis', true) > DAY_IN_SECONDS) { uohis_publica($id, 'Publicar ya'); } }
+function uohis_ya($id) { $id = is_object($id) ? (int) $id->ID : (int) $id; if (!$id) { return; } if (get_option('uohis_off')) { return; } if (time() - (int) get_post_meta($id, '_uohis', true) > DAY_IN_SECONDS) { uohis_publica($id, 'Publicar ya'); } }
 
 add_filter('cron_schedules', function ($s) { if (!isset($s['uohis_10'])) { $s['uohis_10'] = array('interval' => 600, 'display' => 'Cada 10 min (historias)'); } return $s; });
 add_action('uohis_ev', 'uohis_paso');
