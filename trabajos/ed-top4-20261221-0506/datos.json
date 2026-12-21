@@ -1,0 +1,90 @@
+{
+    "plantilla": "top4",
+    "color": "#ffe600",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precios al momento de publicar; pueden cambiar.",
+    "tts": "gemini",
+    "voz_edge": "es-MX-DaliaNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "titulo": "TOP 5",
+            "detalle": "Relojes · Navidad",
+            "voz": "Las 5 mejores ofertas en relojes de esta Navidad. Quédate hasta la número uno.",
+            "sub": "Las 5 mejores ofertas en relojes de esta Navidad. Quédate hasta la número 1",
+            "kicker": "NAVIDAD"
+        },
+        {
+            "tipo": "item",
+            "n": 5,
+            "img": "img_0.jpg",
+            "nombre": "Reloj Skechers SR9066 Gift Sets Caballero",
+            "antes": 999,
+            "precio": 545.02,
+            "pct": 45,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-X27Y",
+            "voz": "Número 5: Reloj Skechers Gift Sets Caballero, de 999 a 545 pesos.",
+            "sub": "Número 5: Reloj Skechers SR9066 Gift Sets Caballero, de $999 a $545"
+        },
+        {
+            "tipo": "item",
+            "n": 4,
+            "img": "img_1.jpg",
+            "nombre": "Reloj Deportivo Tommy Hilfiger Multifunción…",
+            "antes": 3599,
+            "precio": 1799.5,
+            "pct": 50,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-WNEF",
+            "voz": "Número 4: Reloj Deportivo Tommy Hilfiger, de 3,599 a 1,800 pesos.",
+            "sub": "Número 4: Reloj Deportivo Tommy Hilfiger Multifunción…, de $3,599 a $1,800"
+        },
+        {
+            "tipo": "item",
+            "n": 3,
+            "img": "img_2.jpg",
+            "nombre": "Reloj Timex Expedition 36mm para Hombres",
+            "antes": 1574.35,
+            "precio": 778.74,
+            "pct": 51,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-WXJB",
+            "voz": "Número 3: Reloj Timex Expedition 36mm para Hombres, de 1,574 a 779 pesos.",
+            "sub": "Número 3: Reloj Timex Expedition 36mm para Hombres, de $1,574 a $779"
+        },
+        {
+            "tipo": "item",
+            "n": 2,
+            "img": "img_3.jpg",
+            "nombre": "Reloj Armani Exchange AX2164 Negro para",
+            "antes": 5149,
+            "precio": 2514.17,
+            "pct": 51,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-X2P7",
+            "voz": "Número 2: Reloj Armani Exchange Negro para, de 5,149 a 2,514 pesos.",
+            "sub": "Número 2: Reloj Armani Exchange AX2164 Negro para, de $5,149 a $2,514"
+        },
+        {
+            "tipo": "item",
+            "n": 1,
+            "img": "img_4.jpg",
+            "nombre": "Reloj Armani Exchange AX2103 para Hombre",
+            "antes": 3999,
+            "precio": 1789,
+            "pct": 55,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-WAXR",
+            "voz": "Número 1: Reloj Armani Exchange para Hombre, de 3,999 a 1,789 pesos.",
+            "sub": "Número 1: Reloj Armani Exchange AX2103 para Hombre, de $3,999 a $1,789"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Cuál te llevas? Del 1 al 5",
+            "voz": "Los enlaces están en ultraofertas punto eme equis. ¿Cuál te llevas? Comenta su número.",
+            "sub": "Los enlaces están en ultraofertas.mx. ¿Cuál te llevas? Comenta su número"
+        }
+    ],
+    "voz": "Kore",
+    "audio_unico": "voz_completa.wav"
+}
