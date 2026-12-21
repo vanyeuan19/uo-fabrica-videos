@@ -126,6 +126,16 @@ function uoml_temas() {
     return array('uva' => array('#5B21B6', '#DB2777', '#ffffff'), 'mar' => array('#0369A1', '#14B8A6', '#ffffff'), 'sol' => array('#EA580C', '#FACC15', '#1f1300'),
         'noche' => array('#0F172A', '#334155', '#ffffff'), 'menta' => array('#047857', '#84CC16', '#ffffff'), 'rosa' => array('#BE185D', '#FB7185', '#ffffff'));
 }
+/* Marcas conocidas: nadie las usa como dirección salvo la empresa verificada (Sergio, 21 dic). Coincidencia exacta,
+   y para nombres de 5+ letras también si la dirección los contiene (facebookmx, telcel-oficial…). Ampliable con la opción uoml_marcas_bloq. */
+function uoml_es_marca($slug) {
+    $l = array('facebook','whatsapp','instagram','tiktok','youtube','google','gmail','apple','iphone','samsung','huawei','xiaomi','motorola','microsoft','windows','amazon','mercadolibre','mercado-libre','meli','mercadopago','mercado-pago','walmart','bodega-aurrera','aurrera','sams','sams-club','costco','liverpool','palacio','palacio-de-hierro','coppel','elektra','sears','sanborns','suburbia','soriana','chedraui','heb','oxxo','seven-eleven','7eleven','telcel','telmex','movistar','att','izzi','totalplay','megacable','bait','bbva','banamex','citibanamex','santander','banorte','hsbc','scotiabank','inbursa','azteca','banco-azteca','bancoppel','nu','nubank','revolut','stori','klar','uala','plata','hey','heybanco','openbank','spin','bitso','binance','paypal','visa','mastercard','amex','american-express','uber','ubereats','uber-eats','didi','didi-food','rappi','cabify','indrive','netflix','spotify','disney','hbo','max','primevideo','prime','claro','claro-video','starlink','tesla','nike','adidas','puma','shein','temu','aliexpress','alibaba','ebay','nintendo','playstation','sony','xbox','lg','hp','dell','lenovo','asus','pepsi','cocacola','coca-cola','bimbo','telcel-oficial','pemex','cfe','sat','imss','infonavit','gobierno','gob','presidencia','ultraofertas','mislinks','linktree','beacons','cinepolis','cinemex','aeromexico','volaris','vivaaerobus','viva-aerobus','ado','airbnb','booking','despegar','expedia','mcdonalds','burger-king','kfc','starbucks','dominos','little-caesars','oxxo-premia','mercado','telcelmx');
+    $x = get_option('uoml_marcas_bloq', array()); if (is_array($x)) { $l = array_merge($l, $x); }
+    $l = array_merge($l, array_keys(uoml_marcas()));
+    $plano = str_replace('-', '', $slug);
+    foreach ($l as $m) { $mp = str_replace('-', '', $m); if ($plano === $mp || (strlen($mp) >= 5 && strpos($plano, $mp) !== false)) { return true; } }
+    return false;
+}
 function uoml_reservados() { return array('editar', 'codigos', 'codigo', 'ir', 'api', 'admin', 'login', 'entrar', 'salir', 'pro', 'ayuda', 'terminos', 'privacidad', 'ultraofertas', 'sergio-admin', 'mislinks', 'www', 'soporte', 'precios', 'tienda', 'kit', 'blog'); }
 
 /* ---------- Rutas ---------- */
@@ -337,10 +347,10 @@ function post(op,d){var f=new FormData();f.append("action","uoml");f.append("op"
 function toast(t){var o=document.getElementById("toast");o.textContent=t;o.classList.add("v");setTimeout(function(){o.classList.remove("v")},2200);}
 function perfil(){var p=D.pag||{};var r={};try{r=JSON.parse(p.redes||"{}")||{}}catch(e){}
 var c=el("div",{class:"card"});c.append(el("h2",{style:"margin-top:0"},[p.id?"Tu perfil":"1. Elige tu dirección"]));
-var sl=el("input",{type:"text",value:p.slug||"",placeholder:"tu-nombre",maxlength:"30",autocapitalize:"off"});var pv=el("small",{style:"color:var(--mu)"});function upd(){pv.textContent=D.base+(sl.value||"tu-nombre");}sl.addEventListener("input",function(){sl.value=sl.value.toLowerCase().replace(/[^a-z0-9-]/g,"");upd()});upd();
+var sl=el("input",{type:"text",value:p.slug||"",placeholder:"tu-nombre",maxlength:"30",autocapitalize:"off"});if(p.id&&!+p.pro)sl.setAttribute("readonly","readonly");var pv=el("small",{style:"color:var(--mu)"});function upd(){pv.textContent=D.base+(sl.value||"tu-nombre");}sl.addEventListener("input",function(){sl.value=sl.value.toLowerCase().replace(/[^a-z0-9-]/g,"");upd()});upd();
 var nm=el("input",{type:"text",value:p.nombre||"",maxlength:"60",placeholder:"Tu nombre o marca"});var bio=el("textarea",{maxlength:"280",placeholder:"Ej.: Comparto mis códigos para que ahorres en tus apps favoritas"});bio.value=p.bio||"";
 var tm=el("select");var TN={uva:"Uva (morado y rosa)",mar:"Mar (azul y turquesa)",sol:"Sol (naranja y amarillo)",noche:"Noche (oscuro)",menta:"Menta (verde)",rosa:"Rosa"};D.temas.forEach(function(t){var o=el("option",{value:t},[TN[t]||t]);if((p.tema||"uva")===t)o.selected=true;tm.append(o)});
-c.append(el("label",{},["Dirección"]),sl,pv,el("label",{},["Nombre"]),nm,el("label",{},["Descripción"]),bio,el("label",{},["Colores"]),tm);
+c.append(el("label",{},["Dirección"]),sl,pv,el("small",{style:"display:block;color:var(--mu)"},[p.id&&!+p.pro?"Tu dirección queda fija. Cambiarla o usar una de 3-4 letras es parte del plan Pro.":"Usa tu nombre (mínimo 5 letras). Ojo: con el plan gratis ya no se puede cambiar."]),el("label",{},["Nombre"]),nm,el("label",{},["Descripción"]),bio,el("label",{},["Colores"]),tm);
 var rs={};Object.keys(D.redes).forEach(function(k){var i=el("input",{type:"text",value:r[k]||"",placeholder:k==="whatsapp"?"52 998 000 0000":"usuario"});rs[k]=i;c.append(el("label",{},[D.redes[k][0]]),i)});
 var b=el("button",{class:"bt full",style:"margin-top:14px"},[p.id?"Guardar perfil":"Crear mi página"]);b.onclick=function(){var rr={};for(var k in rs)rr[k]=rs[k].value.trim();b.disabled=true;post("perfil",{slug:sl.value,nombre:nm.value,bio:bio.value,tema:tm.value,redes:JSON.stringify(rr)}).then(function(j){b.disabled=false;if(!j.ok){toast(j.error||"No se pudo guardar");return}D.pag=j.pag;toast("¡Guardado!");pinta();})};c.append(b);return c;}
 function enlaces(){var c=el("div",{class:"card"});c.append(el("h2",{style:"margin-top:0"},["Tus códigos de invitación"]));
@@ -367,8 +377,13 @@ add_action('wp_ajax_uoml', function () {
     $p = uoml_mia();
     if ($op === 'perfil') {
         $slug = substr(preg_replace('~[^a-z0-9-]~', '', strtolower((string) wp_unslash($_POST['slug'] ?? ''))), 0, 30); $slug = trim($slug, '-');
-        if (strlen($slug) < 3) { wp_send_json(array('ok' => false, 'error' => 'La dirección necesita al menos 3 letras o números.')); }
-        if (in_array($slug, uoml_reservados(), true)) { wp_send_json(array('ok' => false, 'error' => 'Esa dirección está reservada. Prueba otra.')); }
+        $adm = current_user_can('manage_options'); $pro = $p ? (int) $p['pro'] === 1 : $adm;
+        if ($p && $slug !== $p['slug'] && !$pro) { wp_send_json(array('ok' => false, 'error' => 'Con el plan gratis tu dirección queda fija. Cambiarla es parte del plan Pro.')); }
+        if (strlen($slug) < ($pro ? 3 : 5)) { wp_send_json(array('ok' => false, 'error' => $pro ? 'La dirección necesita al menos 3 letras o números.' : 'La dirección necesita al menos 5 letras o números. Las de 3 o 4 son del plan Pro.')); }
+        if (!$adm && (in_array($slug, uoml_reservados(), true) || uoml_es_marca($slug))) {
+            $perm = get_option('uoml_permitidos', array()); /* marcas reales verificadas: uoml_permitidos[slug] = id de usuario */
+            if (!is_array($perm) || (int) ($perm[$slug] ?? 0) !== $u) { wp_send_json(array('ok' => false, 'error' => 'Esa dirección es de una marca o está reservada. Usa tu nombre. Si eres la empresa, escríbenos para verificarte.')); }
+        }
         $otro = $wpdb->get_var($wpdb->prepare("SELECT id FROM {$t['pag']} WHERE slug=%s", $slug));
         if ($otro && (!$p || (int) $otro !== (int) $p['id'])) { wp_send_json(array('ok' => false, 'error' => 'Esa dirección ya la tiene alguien más.')); }
         $nombre = mb_substr(sanitize_text_field(wp_unslash($_POST['nombre'] ?? '')), 0, 60); if ($nombre === '') { $nombre = $slug; }
