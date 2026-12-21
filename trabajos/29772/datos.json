@@ -1,0 +1,78 @@
+{
+    "id": 29772,
+    "marca": "Sony",
+    "modelo": "INZONE H9II",
+    "antes": 6559,
+    "precio": 3502,
+    "color": "#3fb6ff",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/21uDsOrQm0L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41HVa2Rs4kL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41DKiG3kjnL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Quieres ganar tus partidas de FPS?",
+            "voz": "¿Buscas mejorar tu sonido en juegos tipo FPS?",
+            "sub": "¿Buscas mejorar tu sonido en juegos tipo FPS?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "INZONE H9II",
+            "detalle": "Auriculares inalámbricos para juegos",
+            "voz": "Son los Sony INZONE H9II, ideales para gamers que necesitan audio preciso y comodidad en sesiones largas.",
+            "sub": "Son los Sony INZONE H9II, ideales para gamers que necesitan audio preciso y comodidad en sesiones largas."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Estructura de diadema",
+                    "equilibra ligereza y estabilidad"
+                ],
+                [
+                    "",
+                    "Sonido para FPS",
+                    "transmite todo el audio del juego"
+                ],
+                [
+                    "",
+                    "Micrófono rápido",
+                    "botón grande y luz LED de silencio"
+                ]
+            ],
+            "voz": "Disfruta su diadema que equilibra ligereza y estabilidad. Cuenta con sonido ajustado para FPS y un botón grande de silencio con LED.",
+            "sub": "Disfruta su diadema que equilibra ligereza y estabilidad. Cuenta con sonido ajustado para FPS y un botón grande de silencio con LED."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Gaming",
+                "FPS",
+                "Escritorio"
+            ],
+            "voz": "Conviene comprarlos para tener audio claro, gran comodidad y controles rápidos en tus juegos favoritos.",
+            "sub": "Conviene comprarlos para tener audio claro, gran comodidad y controles rápidos en tus juegos favoritos."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba seis mil quinientos cincuenta y nueve pesos. Hoy está en tres mil quinientos dos pesos. Te ahorras tres mil cincuenta y siete.",
+            "sub": "Antes $6,559. Hoy $3,502. Te ahorras $3,057."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
