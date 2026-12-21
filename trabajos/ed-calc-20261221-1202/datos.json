@@ -1,0 +1,77 @@
+{
+    "plantilla": "top4",
+    "color": "#ff7a00",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precios y promociones al momento de publicar; pueden cambiar.",
+    "tts": "gemini",
+    "voz_edge": "es-MX-DaliaNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "kicker": "NAVIDAD",
+            "titulo": "TU TARJETA",
+            "detalle": "te ahorra todavía más",
+            "voz": "Esta Navidad, tu tarjeta te puede ahorrar todavía más. Mira cuánto te queda cada oferta pagando con el banco correcto.",
+            "sub": "Esta Navidad tu tarjeta te ahorra todavía más. Mira cuánto te queda cada oferta"
+        },
+        {
+            "tipo": "item",
+            "n": 1,
+            "img": "img_0.jpg",
+            "nombre": "Dyson Airstrait Alisadora Níquel/Cobre Húmed…",
+            "antes": 7999,
+            "precio": 7199,
+            "pct": 10,
+            "tienda": "Amazon + Santander",
+            "codigo": "Cupón SANTAOD26",
+            "voz": "Dyson Airstrait Alisadora Níquel/Cobre ya está en oferta en 7,999 pesos. Con tarjeta Santander te descuentan 800 pesos más y te queda en 7,199.",
+            "sub": "Dyson Airstrait Alisadora Níquel/Cobre Húmed…: $7,999 → $7,199 con Santander"
+        },
+        {
+            "tipo": "item",
+            "n": 2,
+            "img": "img_1.jpg",
+            "nombre": "Secadora Dyson Supersonic r Ceramic Pink",
+            "antes": 7999,
+            "precio": 7199,
+            "pct": 10,
+            "tienda": "Amazon + Santander",
+            "codigo": "Cupón SANTAOD26",
+            "voz": "Secadora Dyson Supersonic r Ceramic Pink ya está en oferta en 7,999 pesos. Con tarjeta Santander te descuentan 800 pesos más y te queda en 7,199.",
+            "sub": "Secadora Dyson Supersonic r Ceramic Pink: $7,999 → $7,199 con Santander"
+        },
+        {
+            "tipo": "item",
+            "n": 3,
+            "img": "img_2.jpg",
+            "nombre": "TCL Smart TV 50\" QLED 4K",
+            "antes": 5050,
+            "precio": 4550,
+            "pct": 10,
+            "tienda": "Amazon + BBVA",
+            "codigo": "Cupón BBVAOD26",
+            "voz": "TCL Smart TV 50\" QLED 4K ya está en oferta en 5,050 pesos. Con tarjeta BBVA te descuentan 500 pesos más y te queda en 4,550.",
+            "sub": "TCL Smart TV 50\" QLED 4K: $5,050 → $4,550 con BBVA"
+        },
+        {
+            "tipo": "item",
+            "n": 4,
+            "img": "img_3.jpg",
+            "nombre": "KAMRUI AK1PLUS Mini PC Intel N5030",
+            "antes": 5499,
+            "precio": 4999,
+            "pct": 9,
+            "tienda": "Amazon + BBVA",
+            "codigo": "Cupón BBVAOD26",
+            "voz": "KAMRUI Mini PC Intel N5030 ya está en oferta en 5,499 pesos. Con tarjeta BBVA te descuentan 500 pesos más y te queda en 4,999.",
+            "sub": "KAMRUI AK1PLUS Mini PC Intel N5030: $5,499 → $4,999 con BBVA"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Con qué banco pagas?",
+            "voz": "Haz la cuenta con tu tarjeta en la calculadora bancaria de ultraofertas punto eme equis. Abre cualquier oferta y te dice cuánto pagas. ¿Con qué banco pagas? Coméntalo.",
+            "sub": "Calcula con tu tarjeta en ultraofertas.mx. ¿Con qué banco pagas?"
+        }
+    ],
+    "voz": "Kore",
+    "audio_unico": "voz_completa.wav"
+}
