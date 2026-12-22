@@ -43,7 +43,9 @@ add_action('admin_post_uoapps_2fa', function () {
         $c = (string) wp_rand(100000, 999999); update_user_meta($u, 'uoapps_2fa_c', array('h' => wp_hash_password($c), 'x' => time() + 600, 'i' => 0));
         $msg = 'Tu código para entrar al Centro de mando es ' . $c . '. Vence en 10 minutos. Si no fuiste tú, cambia tu contraseña.';
         $chat = (string) get_user_meta($u, 'uoan_tg_chat', true); /* solo a su Telegram privado: no a los avisos del navegador */
-        if ($chat !== '' && function_exists('uoan_tg_enviar')) { uoan_tg_enviar($chat, '🔐 ' . esc_html($msg)); } else { do_action('uopp_aviso', 'Código del Centro de mando', $msg, true); }
+        if ($chat !== '' && function_exists('uoan_tg_enviar')) { uoan_tg_enviar($chat, '🔐 ' . esc_html($msg)); }
+        elseif (function_exists('uoavw_wa_enviar')) { uoavw_wa_enviar('🔐 UltraOfertas: ' . $msg, 0); } /* su WhatsApp privado (455), sin pasar por los avisos del navegador */
+        else { do_action('uopp_aviso', 'Código del Centro de mando', $msg, true); }
     }
     if ($paso === 'validar') {
         $d = get_user_meta($u, 'uoapps_2fa_c', true); $c = preg_replace('~\D~', '', (string) ($_POST['c'] ?? ''));
