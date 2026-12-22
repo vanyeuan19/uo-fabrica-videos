@@ -1,0 +1,77 @@
+{
+    "plantilla": "top4",
+    "color": "#ff7a00",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precios y promociones al momento de publicar; pueden cambiar.",
+    "tts": "gemini",
+    "voz_edge": "es-MX-JorgeNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "kicker": "NAVIDAD",
+            "titulo": "TU TARJETA",
+            "detalle": "te ahorra todavía más",
+            "voz": "Esta Navidad, tu tarjeta te puede ahorrar todavía más. Mira cuánto te queda cada oferta pagando con el banco correcto.",
+            "sub": "Esta Navidad tu tarjeta te ahorra todavía más. Mira cuánto te queda cada oferta"
+        },
+        {
+            "tipo": "item",
+            "n": 1,
+            "img": "img_0.jpg",
+            "nombre": "Polk Audio Signature Elite ES55",
+            "antes": 5556.81,
+            "precio": 5056.81,
+            "pct": 9,
+            "tienda": "Amazon + BBVA",
+            "codigo": "Cupón BBVAOD26",
+            "voz": "Polk Audio Signature Elite ES55 ya está en oferta en 5,557 pesos. Con tarjeta BBVA te descuentan 500 pesos más y te queda en 5,057.",
+            "sub": "Polk Audio Signature Elite ES55: $5,557 → $5,057 con BBVA"
+        },
+        {
+            "tipo": "item",
+            "n": 2,
+            "img": "img_1.jpg",
+            "nombre": "Ultrahuman Ring Air Anillo Inteligente Talla",
+            "antes": 4799,
+            "precio": 4319,
+            "pct": 10,
+            "tienda": "Amazon + BBVA",
+            "codigo": "Cupón BBVAOD26",
+            "voz": "Ultrahuman Ring Air Anillo Inteligente Talla ya está en oferta en 4,799 pesos. Con tarjeta BBVA te descuentan 480 pesos más y te queda en 4,319.",
+            "sub": "Ultrahuman Ring Air Anillo Inteligente Talla: $4,799 → $4,319 con BBVA"
+        },
+        {
+            "tipo": "item",
+            "n": 3,
+            "img": "img_2.jpg",
+            "nombre": "Thrustmaster Sol-R 4 HOTAS",
+            "antes": 4329,
+            "precio": 3896,
+            "pct": 10,
+            "tienda": "Amazon + Nu",
+            "codigo": "Cupón NUOD26",
+            "voz": "Thrustmaster Sol-R 4 HOTAS ya está en oferta en 4,329 pesos. Con tarjeta Nu te descuentan 433 pesos más y te queda en 3,896.",
+            "sub": "Thrustmaster Sol-R 4 HOTAS: $4,329 → $3,896 con Nu"
+        },
+        {
+            "tipo": "item",
+            "n": 4,
+            "img": "img_3.jpg",
+            "nombre": "Logitech G923 TRUEFORCE",
+            "antes": 4199,
+            "precio": 3779,
+            "pct": 10,
+            "tienda": "Amazon + Nu",
+            "codigo": "Cupón NUOD26",
+            "voz": "Logitech G923 TRUEFORCE ya está en oferta en 4,199 pesos. Con tarjeta Nu te descuentan 420 pesos más y te queda en 3,779.",
+            "sub": "Logitech G923 TRUEFORCE: $4,199 → $3,779 con Nu"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Con qué banco pagas?",
+            "voz": "Haz la cuenta con tu tarjeta en la calculadora bancaria de ultraofertas punto eme equis. Abre cualquier oferta y te dice cuánto pagas. ¿Con qué banco pagas? Coméntalo.",
+            "sub": "Calcula con tu tarjeta en ultraofertas.mx. ¿Con qué banco pagas?"
+        }
+    ],
+    "voz": "Fenrir",
+    "audio_unico": "voz_completa.wav"
+}
