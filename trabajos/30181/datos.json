@@ -1,0 +1,78 @@
+{
+    "id": 30181,
+    "marca": "Carolina Herrera",
+    "modelo": "212 VIP Rose 2.7 oz",
+    "antes": 2900,
+    "precio": 1319,
+    "color": "#ff8a1f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/31ZprnSEwcL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31bSr84ppkL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31PWdZHIwoL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas tu nueva fragancia favorita?",
+            "voz": "¿Quieres un perfume ideal para todos los días?",
+            "sub": "¿Quieres un perfume ideal para todos los días?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "212 VIP Rose 2.7 oz",
+            "detalle": "Eau de Parfum en spray",
+            "voz": "Conoce este Carolina Herrera dos uno dos VIP Rose en spray, diseñado especialmente para mujeres que buscan una excelente fragancia personal.",
+            "sub": "Conoce este Carolina Herrera 212 VIP Rose en spray, diseñado especialmente para mujeres que buscan una excelente fragancia personal."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Concentración",
+                    "Eau de Parfum"
+                ],
+                [
+                    "",
+                    "Capacidad",
+                    "2.7 oz"
+                ],
+                [
+                    "",
+                    "Aplicación",
+                    "Atomizador en spray"
+                ]
+            ],
+            "voz": "Disfruta su concentración de tipo Eau de Parfum. Cuenta con dos punto siete onzas. Es muy práctico de aplicar gracias a su atomizador en spray.",
+            "sub": "Disfruta su concentración de tipo Eau de Parfum. Cuenta con 2.7 oz. Es muy práctico de aplicar gracias a su atomizador en spray."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Tocador",
+                "Regalo",
+                "Uso diario"
+            ],
+            "voz": "Cómpralo hoy en UltraOfertas para estrenar una versátil fragancia en tu rutina diaria sin complicaciones.",
+            "sub": "Cómpralo hoy en UltraOfertas para estrenar una versátil fragancia en tu rutina diaria sin complicaciones."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba dos mil novecientos pesos. Hoy está en mil trescientos diecinueve pesos. Te ahorras mil quinientos ochenta y uno.",
+            "sub": "Antes $2,900. Hoy $1,319. Te ahorras $1,581."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
