@@ -1,0 +1,78 @@
+{
+    "id": 29928,
+    "marca": "Ninja",
+    "modelo": "DoubleStack XL 8QT",
+    "antes": 5499,
+    "precio": 1990,
+    "color": "#3fb6ff",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41TvGzqDVsL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51SrdEEjCNL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41zr+pdzZgL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Cocinas para seis sin espacio?",
+            "voz": "¿Quieres cocinar para seis sin estorbar en tu cocina?",
+            "sub": "¿Quieres cocinar para 6 sin estorbar en tu cocina?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "DoubleStack XL 8QT",
+            "detalle": "Freidora de aire de 2 cestas",
+            "voz": "Conoce la freidora de aire Ninja DoubleStack XL con capacidad de ocho cuartos, ideal para familias numerosas que buscan ahorrar espacio.",
+            "sub": "Conoce la freidora de aire Ninja DoubleStack XL con capacidad de 8 qt, ideal para familias numerosas que buscan ahorrar espacio."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Diseño compacto",
+                    "Cuarenta por ciento más delgada que modelos de dos cestas"
+                ],
+                [
+                    "",
+                    "Doble cesta independiente",
+                    "Cocina cuatro alimentos distintos a la vez con seis funciones"
+                ],
+                [
+                    "",
+                    "Gran capacidad familiar",
+                    "Ocho cuartos para hasta seis personas y hasta setenta y cinco por ciento menos grasa"
+                ]
+            ],
+            "voz": "Diseño cuarenta por ciento más delgado. Dos cestas independientes para cuatro alimentos. Ocho cuartos y hasta setenta y cinco por ciento menos grasa.",
+            "sub": "Diseño 40% más delgado. 2 cestas independientes para 4 alimentos. 8 qt y hasta 75% menos grasa."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Cocina",
+                "Hogar",
+                "Familia"
+            ],
+            "voz": "Cómprala en UltraOfertas punto mx para preparar comidas familiares completas y ahorrar espacio en tu cocina hoy mismo.",
+            "sub": "Cómprala en UltraOfertas.mx para preparar comidas familiares completas y ahorrar espacio en tu cocina hoy mismo."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba cinco mil cuatrocientos noventa y nueve pesos. Hoy está en mil novecientos noventa pesos. Te ahorras tres mil quinientos nueve.",
+            "sub": "Antes $5,499. Hoy $1,990. Te ahorras $3,509."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
