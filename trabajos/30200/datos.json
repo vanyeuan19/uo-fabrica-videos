@@ -1,0 +1,78 @@
+{
+    "id": 30200,
+    "marca": "HUAWEI",
+    "modelo": "Mesh X3 Pro",
+    "antes": 3999,
+    "precio": 1883.65,
+    "color": "#3fb6ff",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41QJfZYyxWL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41-x-REiGlL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51BMb1hhfNL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Se cae el internet en tu casa?",
+            "voz": "¿Se cae el internet en tu casa?",
+            "sub": "¿Se cae el internet en tu casa?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Mesh X3 Pro",
+            "detalle": "WiFi 7 y Cobertura Total",
+            "voz": "Conoce el Huawei Mesh X3 Pro con satélite, ideal para llevar internet rápido a cada rincón de tu hogar.",
+            "sub": "Conoce el Huawei Mesh X3 Pro con satélite, ideal para llevar internet rápido a cada rincón de tu hogar."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "WiFi 7 de 3.6 Gbps",
+                    "Conexión ultrarrápida y muy suave"
+                ],
+                [
+                    "",
+                    "Roaming Fluido",
+                    "Una sola red para toda tu casa"
+                ],
+                [
+                    "",
+                    "Antena Transparente",
+                    "Señal que atraviesa paredes con facilidad"
+                ]
+            ],
+            "voz": "Disfruta WiFi siete de tres punto seis gigabits por segundo. Aprovecha roaming fluido con una sola red. Cuenta con antena transparente que atraviesa paredes.",
+            "sub": "Disfruta WiFi 7 de 3.6 Gbps. Aprovecha roaming fluido con una sola red. Cuenta con antena transparente que atraviesa paredes."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Hogar",
+                "Oficina",
+                "Streaming"
+            ],
+            "voz": "Cómpralo ya en UltraOfertas para eliminar zonas débiles y conectar todos tus dispositivos sin interrupciones.",
+            "sub": "Cómpralo ya en UltraOfertas para eliminar zonas débiles y conectar todos tus dispositivos sin interrupciones."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba tres mil novecientos noventa y nueve pesos. Hoy está en mil ochocientos ochenta y cuatro pesos. Te ahorras dos mil ciento quince.",
+            "sub": "Antes $3,999. Hoy $1,884. Te ahorras $2,115."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
