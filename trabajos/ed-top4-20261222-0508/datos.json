@@ -1,0 +1,90 @@
+{
+    "plantilla": "top4",
+    "color": "#ffe600",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precios al momento de publicar; pueden cambiar.",
+    "tts": "gemini",
+    "voz_edge": "es-MX-JorgeNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "titulo": "TOP 5",
+            "detalle": "Fragancias · Navidad",
+            "voz": "Las 5 mejores ofertas en fragancias de esta Navidad. Quédate hasta la número uno.",
+            "sub": "Las 5 mejores ofertas en fragancias de esta Navidad. Quédate hasta la número 1",
+            "kicker": "NAVIDAD"
+        },
+        {
+            "tipo": "item",
+            "n": 5,
+            "img": "img_0.jpg",
+            "nombre": "Paco Rabanne Eau De Toilette Spray",
+            "antes": 1418,
+            "precio": 726,
+            "pct": 49,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-XCGX",
+            "voz": "Número 5: Paco Rabanne Eau De Toilette Spray, de 1,418 a 726 pesos.",
+            "sub": "Número 5: Paco Rabanne Eau De Toilette Spray, de $1,418 a $726"
+        },
+        {
+            "tipo": "item",
+            "n": 4,
+            "img": "img_1.jpg",
+            "nombre": "Carolina Herrera 212 VIP Rose Eau",
+            "antes": 2900,
+            "precio": 1319,
+            "pct": 55,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-XF5G",
+            "voz": "Número 4: Carolina Herrera 212 VIP Rose Eau, de 2,900 a 1,319 pesos.",
+            "sub": "Número 4: Carolina Herrera 212 VIP Rose Eau, de $2,900 a $1,319"
+        },
+        {
+            "tipo": "item",
+            "n": 3,
+            "img": "img_2.jpg",
+            "nombre": "Halloween Man Eau de Toilette 125ml",
+            "antes": 1650,
+            "precio": 708.18,
+            "pct": 57,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-XFXR",
+            "voz": "Número 3: Halloween Man Eau de Toilette 125ml, de 1,650 a 708 pesos.",
+            "sub": "Número 3: Halloween Man Eau de Toilette 125ml, de $1,650 a $708"
+        },
+        {
+            "tipo": "item",
+            "n": 2,
+            "img": "img_3.jpg",
+            "nombre": "Hugo Boss The Scent EDT 100",
+            "antes": 3074,
+            "precio": 939,
+            "pct": 69,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-XC85",
+            "voz": "Número 2: Hugo Boss The Scent EDT 100, de 3,074 a 939 pesos.",
+            "sub": "Número 2: Hugo Boss The Scent EDT 100, de $3,074 a $939"
+        },
+        {
+            "tipo": "item",
+            "n": 1,
+            "img": "img_4.jpg",
+            "nombre": "Calvin Klein Euphoria Eau de Parfum",
+            "antes": 2850,
+            "precio": 699,
+            "pct": 75,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-XCN0",
+            "voz": "Número 1: Calvin Klein Euphoria Eau de Parfum, de 2,850 a 699 pesos.",
+            "sub": "Número 1: Calvin Klein Euphoria Eau de Parfum, de $2,850 a $699"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Cuál te llevas? Del 1 al 5",
+            "voz": "Los enlaces están en ultraofertas punto eme equis. ¿Cuál te llevas? Comenta su número.",
+            "sub": "Los enlaces están en ultraofertas.mx. ¿Cuál te llevas? Comenta su número"
+        }
+    ],
+    "voz": "Fenrir",
+    "audio_unico": "voz_completa.wav"
+}
