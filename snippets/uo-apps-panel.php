@@ -129,6 +129,7 @@ function uoadm_entrar() {
 }
 add_action('template_redirect', function () {
     if (strtolower((string) ($_SERVER['HTTP_HOST'] ?? '')) !== UOADM_HOST) { return; }
+    if (!defined('DONOTCACHEPAGE')) { define('DONOTCACHEPAGE', true); } /* WP Super Cache: nunca guardar estas páginas */
     uoadm_headers(); status_header(200);
     if (get_option('uoapps_off')) { uoadm_html('Centro de mando', '<div class="w"><div class="c">Apagado.</div></div>'); }
     $path = trim((string) parse_url((string) ($_SERVER['REQUEST_URI'] ?? '/'), PHP_URL_PATH), '/');
