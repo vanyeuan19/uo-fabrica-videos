@@ -18,7 +18,7 @@ function uoapps_rep() {
     $r = get_option('uoapps_rep', array()); if (!is_array($r)) { $r = array(); }
     $r['tarjeta'][$cod][$q] = array('t' => time(), 'm' => sanitize_key(mb_substr(remove_accents((string) wp_unslash($_POST['motivo'] ?? 'otro')), 0, 20)));
     update_option('uoapps_rep', $r, false);
-    if (count($r['tarjeta'][$cod]) >= 3) { $o = uoapps_ocultas(); if (!in_array($cod, $o, true)) { $o[] = $cod; update_option('uotj_ocultas', $o, false); do_action('uopp_aviso', 'Tarjeta oculta por reportes', 'Una tarjeta digital recibió 3 reportes y se ocultó sola. Revísala en el Centro de mando → Tarjetas.'); } }
+    if (count($r['tarjeta'][$cod]) >= 3) { $o = uoapps_ocultas(); if (!in_array($cod, $o, true)) { $o[] = $cod; update_option('uotj_ocultas', $o, false); do_action('uopp_aviso', 'Tarjeta oculta por reportes', 'Una tarjeta digital recibió 3 reportes y se ocultó sola. Revísala en el Centro de mando → Tarjetas.', false); } }
     wp_send_json(array('ok' => true));
 }
 add_action('wp_ajax_uoapps_rep', 'uoapps_rep'); add_action('wp_ajax_nopriv_uoapps_rep', 'uoapps_rep');
@@ -41,7 +41,9 @@ add_action('admin_post_uoapps_2fa', function () {
     if ($paso === 'enviar') {
         $k = 'uoapps_2fa_n_' . $u; if ((int) get_transient($k) >= 5) { wp_die('Demasiados códigos. Espera 15 minutos.'); } set_transient($k, (int) get_transient($k) + 1, 15 * MINUTE_IN_SECONDS);
         $c = (string) wp_rand(100000, 999999); update_user_meta($u, 'uoapps_2fa_c', array('h' => wp_hash_password($c), 'x' => time() + 600, 'i' => 0));
-        do_action('uopp_aviso', 'Código del Centro de mando', 'Tu código para entrar al Centro de mando es ' . $c . '. Vence en 10 minutos. Si no fuiste tú, cambia tu contraseña.');
+        $msg = 'Tu código para entrar al Centro de mando es ' . $c . '. Vence en 10 minutos. Si no fuiste tú, cambia tu contraseña.';
+        $chat = (string) get_user_meta($u, 'uoan_tg_chat', true); /* solo a su Telegram privado: no a los avisos del navegador */
+        if ($chat !== '' && function_exists('uoan_tg_enviar')) { uoan_tg_enviar($chat, '🔐 ' . esc_html($msg)); } else { do_action('uopp_aviso', 'Código del Centro de mando', $msg, true); }
     }
     if ($paso === 'validar') {
         $d = get_user_meta($u, 'uoapps_2fa_c', true); $c = preg_replace('~\D~', '', (string) ($_POST['c'] ?? ''));

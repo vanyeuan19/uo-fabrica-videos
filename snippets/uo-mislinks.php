@@ -456,7 +456,7 @@ function uoml_rep_ajax() {
     if ($link) { $wpdb->query($wpdb->prepare("UPDATE {$t['link']} SET reportes=reportes+1 WHERE id=%d AND pag=%d", $link, $pag)); }
     else {
         $c = (int) $wpdb->get_var($wpdb->prepare("SELECT COUNT(DISTINCT quien) FROM {$wpdb->prefix}uoml_rep WHERE pag=%d AND link=0 AND estado='nuevo'", $pag));
-        if ($c >= 3) { $wpdb->update($t['pag'], array('oculto' => 1), array('id' => $pag)); uoml_marca_evento('auto_oculta', 0, 'pagina ' . $pag . ' oculta por ' . $c . ' reportes'); if ($c === 3) { do_action('uopp_aviso', 'Mis Links: página oculta por reportes', 'Una página de Mis Links recibió 3 reportes y se ocultó sola. Revísala en el panel de Mis Links.'); } }
+        if ($c >= 3) { $wpdb->update($t['pag'], array('oculto' => 1), array('id' => $pag)); uoml_marca_evento('auto_oculta', 0, 'pagina ' . $pag . ' oculta por ' . $c . ' reportes'); if ($c === 3) { do_action('uopp_aviso', 'Mis Links: página oculta por reportes', 'Una página de Mis Links recibió 3 reportes y se ocultó sola. Revísala en el panel de Mis Links.', false); } }
     }
     wp_send_json(array('ok' => true));
 }

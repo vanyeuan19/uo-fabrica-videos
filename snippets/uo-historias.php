@@ -226,14 +226,14 @@ add_action('wp_ajax_uorep_resultado', function () {
     if ($est === 'publicado') { update_post_meta($id, '_uohis_wa', $ahora); uorep_anota($e, 'ESTADO DEL CANAL · ' . $tit . ' (#' . $id . ') · ' . $det); }
     elseif ($est === 'listo_prueba') {
         uorep_anota($e, 'ESTADO PRUEBA OK · ' . $tit . ' · ' . $det);
-        if (!get_option('uohis_wah_activo')) { update_option('uohis_wah_activo', 1, false); do_action('uopp_aviso', 'Estados del canal de WhatsApp listos', 'La prueba salió bien (imagen y texto puestos, sin enviar). Desde ahora se publican de 3 a 5 estados del canal al día. Para pararlo: opción uohis_wah_off.'); }
+        if (!get_option('uohis_wah_activo')) { update_option('uohis_wah_activo', 1, false); do_action('uopp_aviso', 'Estados del canal de WhatsApp listos', 'La prueba salió bien (imagen y texto puestos, sin enviar). Desde ahora se publican de 3 a 5 estados del canal al día. Para pararlo: opción uohis_wah_off.', false); }
     } elseif ($est === 'bloqueo') {
         $e['pausa']['wa'] = array('hasta' => $ahora + 48 * HOUR_IN_SECONDS, 'motivo' => $det);
         uorep_anota($e, 'FRENO 48 h · WhatsApp (estado del canal) · ' . $det);
         if (function_exists('uorep_avisa')) { uorep_avisa('WhatsApp en pausa 48 h', 'Al publicar un estado del canal apareció: «' . $det . '». Detuve WhatsApp 48 horas.'); }
     } else {
         $w = uohis_wah_est(); $w['err'] = (int) ($w['err'] ?? 0) + 1;
-        if ($w['err'] >= 3) { update_option('uohis_wah_off', 1, false); do_action('uopp_aviso', 'Estados del canal de WhatsApp en pausa', 'Fallaron 3 veces seguidas: ' . $det . '. Los apagué; el resto del repartidor sigue normal.'); }
+        if ($w['err'] >= 3) { update_option('uohis_wah_off', 1, false); do_action('uopp_aviso', 'Estados del canal de WhatsApp en pausa', 'Fallaron 3 veces seguidas: ' . $det . '. Los apagué; el resto del repartidor sigue normal.', false); }
         update_option('uohis_wah', $w, false);
         uorep_anota($e, 'ESTADO ERROR · ' . $tit . ' · ' . $det);
     }
