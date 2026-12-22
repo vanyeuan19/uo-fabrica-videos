@@ -1,0 +1,117 @@
+{
+    "plantilla": "largo",
+    "id": 29310,
+    "modelo": "Videotimbre Ring Wired HD (2021)",
+    "antes": 1799,
+    "precio": 199,
+    "color": "#FFD400",
+    "tts": "gemini",
+    "voz_edge": "es-MX-DaliaNeural",
+    "pie": "#Publicidad · Contiene enlaces de afiliado. Precio publicado el 19 Dic 2026; puede cambiar. · Imágenes: Amazon",
+    "segs": [
+        {
+            "tipo": "gancho",
+            "titulo": "¡Error de precio en Ring!",
+            "voz": "¡Alerta, error de precio! Este es el videotimbre cableado Ring HD, y hoy en Amazon aparece con un descuento que casi nunca se ve. Córrele, porque estos errores los corrigen rápido. Y quédate, porque te digo por qué vale cada peso, y algo de esta marca que casi nadie sabe.",
+            "sub": "¡Error de precio! Videotimbre cableado Ring HD con un descuento que casi nunca se ve. Córrele antes de que lo corrijan. Quédate: te digo por qué vale cada peso.",
+            "img": "img_0.jpg",
+            "pexels": "5345135 36991689"
+        },
+        {
+            "tipo": "foto",
+            "rotulo": "Ring Video Doorbell Wired",
+            "detalle": "1080p HD · cableado · modelo 2021",
+            "voz": "Es el Ring Video Doorbell Wired, el videotimbre con cable más pequeño que ha hecho Ring: mide apenas diez centímetros de alto. Lo conectas a los cables de tu timbre de siempre y ya no tienes que cargar pilas nunca. Tiene energía las veinticuatro horas.",
+            "sub": "Ring Video Doorbell Wired: el videotimbre con cable más pequeño de Ring, de apenas 10 cm. Se conecta a los cables de tu timbre: energía las 24 horas, sin pilas.",
+            "img": "img_0.jpg"
+        },
+        {
+            "tipo": "numero",
+            "detalle": "a lo ancho, con video Full HD 1080p",
+            "kicker": "CAMPO DE VISIÓN",
+            "numero": "155°",
+            "voz": "Graba en Full HD, mil ochenta pe, y ve ciento cincuenta y cinco grados a lo ancho. O sea, ve casi toda la entrada de tu casa: quién llega, el repartidor y el paquete que te dejaron. Y de noche, su visión nocturna te deja ver aunque esté oscuro.",
+            "sub": "Full HD 1080p y 155° a lo ancho: ves quién llega, al repartidor y tu paquete. Con visión nocturna para cuando está oscuro.",
+            "img": "img_0.jpg",
+            "pexels": "34960307 36906916"
+        },
+        {
+            "tipo": "sabias",
+            "numero": "1,000 M",
+            "dato": "de dólares pagó Amazon por Ring en 2018",
+            "voz": "¿Sabías que Ring nació en un garage? Su fundador, Jamie Siminoff, lo inventó porque desde su taller no escuchaba el timbre. En dos mil trece lo presentó en el programa Shark Tank y ningún inversionista le entró. Cinco años después, Amazon compró la empresa por cerca de mil millones de dólares.",
+            "sub": "¿Sabías que Ring nació en un garage? En 2013 su fundador salió de Shark Tank sin inversión. En 2018 Amazon compró Ring por cerca de 1,000 millones de dólares."
+        },
+        {
+            "tipo": "specs",
+            "voz": "Los datos clave. Video en vivo en alta definición, directo a tu celular, estés donde estés. Audio de ida y vuelta con cancelación de ruido, para hablar con quien toque como si estuvieras en la puerta. Y funciona desde veinte grados bajo cero hasta cuarenta y ocho grados, perfecto para el calor de México.",
+            "sub": "Video en vivo HD en tu celular. Audio de ida y vuelta con cancelación de ruido. Funciona de -20 a 48 °C: listo para el calor de México.",
+            "specs": [
+                [
+                    "",
+                    "1080p HD",
+                    "video en vivo en tu celular"
+                ],
+                [
+                    "",
+                    "Habla y escucha",
+                    "audio con cancelación de ruido"
+                ],
+                [
+                    "",
+                    "-20 a 48 °C",
+                    "aguanta frío y calor"
+                ]
+            ],
+            "img": "img_0.jpg"
+        },
+        {
+            "tipo": "lista",
+            "kicker": "LO QUE CASI NADIE SABE",
+            "icono": "🤫",
+            "voz": "Ahora, lo que casi nadie sabe. Uno: trae respuestas rápidas, mensajes ya grabados para contestar la puerta con un solo toque, aunque estés en una junta. Dos: puedes marcar zonas de privacidad, para que no grabe la casa del vecino ni la calle. Y tres: si tienes Alexa, te avisa en tu bocina o pantalla Echo, y ahí mismo ves quién llegó.",
+            "sub": "1: respuestas rápidas para contestar con un toque. 2: zonas de privacidad para no grabar al vecino ni la calle. 3: con Alexa te avisa en tu Echo y ves quién llegó.",
+            "items": [
+                "Respuestas rápidas: contestas la puerta con un toque",
+                "Zonas de privacidad para no grabar lo que no quieres",
+                "Con Alexa te avisa en tu bocina o pantalla Echo"
+            ],
+            "pexels": "30220797"
+        },
+        {
+            "tipo": "foto",
+            "rotulo": "Ideal para",
+            "detalle": "Tus paquetes, tu casa y tus papás",
+            "voz": "¿Para quién es ideal? Para quien compra en línea y quiere cuidar sus paquetes. Para quien pasa el día fuera y quiere ver su casa desde el trabajo. Para quien ya tiene timbre con cable y quiere hacerlo inteligente. Y como regalo de Navidad para tus papás, para que abran la puerta más tranquilos.",
+            "sub": "Para cuidar tus paquetes, ver tu casa desde el trabajo, hacer inteligente tu timbre de cable y como regalo de Navidad para tus papás.",
+            "img": "img_0.jpg",
+            "pexels": "40490539 29635453"
+        },
+        {
+            "tipo": "lista",
+            "kicker": "POR QUÉ VALE LA PENA",
+            "icono": "✓",
+            "voz": "¿Por qué vale la pena? Porque Digital Trends lo llamó el mejor valor en videotimbres, y punto. Porque Reviewed lo calificó como un videotimbre fantástico. Porque nunca se queda sin pila. Y porque es Ring, la marca de Amazon que ya está en millones de casas. Por lo que cuesta hoy, es una gran compra.",
+            "sub": "El mejor valor en videotimbres según Digital Trends, fantástico según Reviewed, nunca se queda sin pila y es Ring, de Amazon. Por lo que cuesta hoy, es una gran compra.",
+            "items": [
+                "«El mejor valor en videotimbres»: Digital Trends",
+                "«Fantástico»: Reviewed",
+                "Energía continua, sin pilas",
+                "Ring, la marca de Amazon en millones de casas"
+            ]
+        },
+        {
+            "tipo": "precio",
+            "voz": "Normalmente cuesta 1,799 pesos, y hoy lo encontramos en 199. Te ahorras 1,600 pesos.",
+            "sub": "Antes $1,799. Hoy $199. Te ahorras $1,600."
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Para tu casa o para regalar?",
+            "voz": "Recuerda: es error de precio, y puede durar muy poco. Córrele por el tuyo. El enlace está en ultraofertas punto eme equis. Y cuéntame en los comentarios: ¿lo quieres para tu casa o para regalarlo esta Navidad?",
+            "sub": "Es error de precio y puede durar muy poco: córrele. Enlace en ultraofertas.mx. ¿Lo quieres para tu casa o para regalar esta Navidad?"
+        }
+    ],
+    "voz": "Kore",
+    "audio_unico": "voz_completa.wav"
+}
