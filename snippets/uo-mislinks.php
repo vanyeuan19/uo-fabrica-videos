@@ -8,7 +8,7 @@
    Mientras no exista el subdominio, todo vive en ultraofertas.mx/mislinks/.
    Escotilla: opción uoml_off = 1 (apaga las páginas; los datos quedan). */
 if (!defined('ABSPATH')) { return; }
-define('UOML_V', 2);
+define('UOML_V', 3);
 define('UOML_HOST', 'mislinks.ultraofertas.mx');
 
 /* ---------- Base de datos ---------- */
@@ -187,20 +187,20 @@ function uoml_head($titulo, $desc = '', $canon = '', $tema = 'uva') {
         . ($desc !== '' ? '<meta name="description" content="' . esc_attr($desc) . '"><meta property="og:description" content="' . esc_attr($desc) . '">' : '')
         . '<meta property="og:title" content="' . esc_attr($titulo) . '"><meta name="theme-color" content="' . esc_attr($c[0]) . '">'
         . ($canon !== '' ? '<link rel="canonical" href="' . esc_url($canon) . '">' : '')
-        . '<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">'
+        . uoml_fuentes()
         . '<style>' . uoml_css($c) . '</style></head><body>';
     return $h;
 }
 function uoml_css($c) {
     return ':root{--a:' . $c[0] . ';--b:' . $c[1] . ';--ink:' . $c[2] . ';--card:#fff;--tx:#1d1b2e;--mu:#6b6880;--r:20px}'
-        . '*{box-sizing:border-box}html,body{margin:0}body{font:500 16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;color:var(--tx);background:#f4f2fb;-webkit-font-smoothing:antialiased}'
+        . '*{box-sizing:border-box}html,body{margin:0}body{font:500 16px/1.5 "Figtree",system-ui,sans-serif;color:var(--tx);background:#f4f2fb;-webkit-font-smoothing:antialiased}'
         . 'a{color:inherit}img{max-width:100%}button,input,select,textarea{font:inherit}'
         . '.hero{background:linear-gradient(135deg,var(--a),var(--b));color:var(--ink);padding:28px 18px 70px;text-align:center;position:relative;overflow:hidden}'
         . '.hero:after{content:"";position:absolute;inset:auto -20% -60% -20%;height:120%;background:radial-gradient(closest-side,rgba(255,255,255,.18),transparent);pointer-events:none}'
         . '.w{width:100%;max-width:640px;margin:0 auto;padding:0 16px}.ww{max-width:1080px}'
         . '.top{display:flex;justify-content:space-between;align-items:center;gap:10px;max-width:1080px;margin:0 auto 18px;font-weight:800}'
         . '.top a{text-decoration:none}.chip{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 12px;font-size:14px;text-decoration:none}'
-        . '.av{width:96px;height:96px;border-radius:50%;margin:0 auto 10px;display:grid;place-items:center;font:800 38px "Plus Jakarta Sans";background:rgba(255,255,255,.22);border:3px solid rgba(255,255,255,.7)}'
+        . '.av{width:96px;height:96px;border-radius:50%;margin:0 auto 10px;display:grid;place-items:center;font:800 38px "Bricolage Grotesque";background:rgba(255,255,255,.22);border:3px solid rgba(255,255,255,.7)}'
         . 'h1{font-size:clamp(26px,5vw,40px);line-height:1.15;margin:4px 0 6px;font-weight:800}h2{font-size:20px;margin:26px 0 10px}.sub{opacity:.9;max-width:560px;margin:0 auto}'
         . '.redes{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}'
         . '.main{margin-top:-46px;position:relative;z-index:2}'
@@ -294,18 +294,6 @@ function uoml_ir($id) {
 }
 
 /* ---------- Directorio y páginas por marca (las que traen tráfico de Google) ---------- */
-function uoml_directorio() {
-    $M = uoml_marcas(); $C = uoml_cats();
-    $h = uoml_head('Códigos promocionales y de invitación en México · Mis Links', 'Códigos de invitación de Mercado Pago, Rappi, Uber, DiDi, Openbank, Starlink y más: úsalos al registrarte y gana beneficios.', uoml_url('codigos'));
-    $h .= '<div class="hero"><div class="top"><a href="' . esc_url(uoml_url()) . '">🔗 Mis Links</a><a class="chip" href="' . esc_url(uoml_url('editar')) . '">Crear mi página</a></div><h1>Códigos promocionales y de invitación</h1><p class="sub">Apps y servicios de México que te dan beneficios al registrarte con una invitación.</p></div><div class="w ww" style="margin-top:8px">';
-    foreach ($C as $k => $c) {
-        $h .= '<h2>' . esc_html($c[1] . ' ' . $c[0]) . '</h2><div class="grid">';
-        foreach ($M as $s => $m) { if ($m[1] !== $k) { continue; } $h .= '<a class="mc" href="' . esc_url(uoml_url('codigo/' . $s)) . '">' . uoml_logo($m[0], $m[2]) . '<b>' . esc_html($m[0]) . '</b><small style="color:var(--mu)">' . esc_html($m[4]) . '</small></a>'; }
-        $h .= '</div>';
-    }
-    echo $h . '</div><div class="w">' . uoml_pie() . '</div>'; exit;
-}
-/* Reparte por turnos los códigos de los usuarios de esa marca (los Pro pesan el doble). */
 function uoml_turno($marca) {
     global $wpdb; $t = uoml_tablas();
     $rows = $wpdb->get_results($wpdb->prepare("SELECT l.*, p.slug, p.nombre, p.pro FROM {$t['link']} l JOIN {$t['pag']} p ON p.id=l.pag WHERE l.marca=%s AND l.activo=1 AND p.activo=1 AND p.oculto=0 AND p.bloqueo='' AND l.reportes<3", $marca), ARRAY_A);
@@ -313,36 +301,125 @@ function uoml_turno($marca) {
     $bolsa = array(); foreach ($rows as $r) { $bolsa[] = $r; if ($r['pro']) { $bolsa[] = $r; } }
     return $bolsa[wp_rand(0, count($bolsa) - 1)];
 }
+/* ---------- Inicio ---------- */
+/* ---------- Diseño v2 (22 dic): estilo marketplace, cupones, banners ilustrados propios ---------- */
+function uoml_css2() {
+    return '.mk{--uva:#4C1D95;--mag:#E11D74;--sol:#FFC531;--menta:#0E9F6E;--tx:#1A1530;--mu:#5E5873;--papel:#F6F4FB;font-family:"Figtree",system-ui,sans-serif;background:var(--papel);color:var(--tx)}'
+        . '.mk h1,.mk h2,.mk h3,.mk .disp{font-family:"Bricolage Grotesque","Figtree",sans-serif;letter-spacing:-.01em}'
+        . '.mk a:focus-visible,.mk button:focus-visible,.mk input:focus-visible{outline:3px solid var(--sol);outline-offset:2px}'
+        . '.barra{background:var(--uva);color:#fff;position:sticky;top:0;z-index:20}.barra .in{max-width:1180px;margin:0 auto;padding:10px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}'
+        . '.marca{display:flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font:800 20px "Bricolage Grotesque",sans-serif;white-space:nowrap}.marca i{width:32px;height:32px;border-radius:9px;background:var(--sol);display:grid;place-items:center;font-style:normal;color:var(--uva);font-size:17px}'
+        . '.busca{flex:1 1 280px;display:flex;background:#fff;border-radius:12px;overflow:hidden;min-width:0}.busca input{flex:1;border:0;padding:11px 14px;font:500 15px "Figtree",sans-serif;color:var(--tx);min-width:0;min-height:44px}.busca button{border:0;background:var(--sol);color:var(--uva);font-weight:800;padding:0 16px;cursor:pointer}'
+        . '.cta-b{background:var(--mag);color:#fff;text-decoration:none;font-weight:800;border-radius:12px;padding:11px 14px;white-space:nowrap}'
+        . '.cats{background:#3B1578}.cats .in{max-width:1180px;margin:0 auto;padding:6px 16px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.cats a{color:#E9E2FF;text-decoration:none;font-size:14px;padding:6px 10px;border-radius:999px;white-space:nowrap}.cats a:hover,.cats a.on{background:rgba(255,255,255,.14);color:#fff}'
+        . '.wrap{max-width:1180px;margin:0 auto;padding:16px}'
+        . '.carrusel{position:relative;border-radius:22px;overflow:hidden;margin-top:6px}.pistas{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.pistas::-webkit-scrollbar{display:none}'
+        . '.slide{flex:0 0 100%;scroll-snap-align:start;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;min-height:260px;padding:28px 34px;color:#fff;gap:10px}.slide h2{font-size:clamp(26px,4.2vw,46px);line-height:1.02;margin:0 0 10px;max-width:14ch}.slide p{margin:0 0 16px;max-width:38ch;opacity:.92}.slide svg{width:100%;max-height:230px}'
+        . '.slide .bt-s{display:inline-block;background:#fff;color:var(--uva);font-weight:800;text-decoration:none;border-radius:12px;padding:11px 16px}'
+        . '.puntos{position:absolute;left:34px;bottom:14px;display:flex;gap:6px}.puntos button{width:9px;height:9px;border-radius:9px;border:0;background:rgba(255,255,255,.45);padding:0;cursor:pointer}.puntos button.on{width:24px;background:#fff}'
+        . '@media(max-width:700px){.slide{grid-template-columns:1fr;padding:22px 20px 40px;min-height:0}.slide svg{max-height:150px;order:-1}.puntos{left:20px}}'
+        . '.tit{display:flex;justify-content:space-between;align-items:baseline;margin:26px 0 12px;gap:10px}.tit h2{font-size:24px;margin:0}.tit a{color:var(--uva);font-weight:700;text-decoration:none;white-space:nowrap}'
+        . '.catg{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}@media(max-width:800px){.catg{grid-template-columns:repeat(3,1fr)}}'
+        . '.catg a{background:#fff;border-radius:16px;padding:14px 8px;text-align:center;text-decoration:none;color:var(--tx);font-weight:700;font-size:14px;box-shadow:0 1px 0 #e7e2f3}.catg a span{display:grid;place-items:center;width:52px;height:52px;margin:0 auto 8px;border-radius:50%;background:#EFE9FF;font-size:24px}'
+        . '.riel{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(230px,1fr);gap:14px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}.riel>*{scroll-snap-align:start}'
+        . '.grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}'
+        /* El cupón: la pieza memorable */
+        . '.cupon{position:relative;background:#fff;border-radius:16px;text-decoration:none;color:var(--tx);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 1px 0 #e7e2f3}'
+        . '.cupon .cab{display:flex;align-items:center;gap:10px;padding:14px 14px 12px}.cupon .cab b{font-size:16px}.cupon .cab small{display:block;color:var(--mu);font-size:12.5px}'
+        . '.cupon .corte{position:relative;border-top:2px dashed #E4DDF3;margin:0 14px}.cupon .corte:before,.cupon .corte:after{content:"";position:absolute;top:-11px;width:20px;height:20px;border-radius:50%;background:var(--papel)}.cupon .corte:before{left:-25px}.cupon .corte:after{right:-25px}'
+        . '.cupon .gana{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 14px 14px;font-size:13px;line-height:1.3}.cupon .gana div{background:#F7F4FF;border-radius:10px;padding:8px}.cupon .gana em{display:block;font-style:normal;font-weight:800;color:var(--uva);font-size:12px;margin-bottom:2px}.cupon .gana div+div em{color:var(--menta)}'
+        . '.cupon .ver{margin-top:auto;background:var(--uva);color:#fff;text-align:center;font-weight:800;padding:10px}.cupon:hover .ver{background:var(--mag)}'
+        . '.logo2{flex:0 0 46px;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;color:#fff;font:800 16px "Bricolage Grotesque",sans-serif}'
+        . '.pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}@media(max-width:760px){.pasos{grid-template-columns:1fr}}.pasos div{background:#fff;border-radius:16px;padding:18px}.pasos b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--sol);color:var(--uva);font-weight:800;margin-bottom:8px}.pasos h3{margin:0 0 6px;font-size:18px}.pasos p{margin:0;color:var(--mu)}'
+        . '.franja{margin:26px 0;border-radius:22px;background:var(--mag);color:#fff;display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;padding:22px 26px}.franja h2{margin:0 0 4px;font-size:26px}.franja p{margin:0;opacity:.92}.franja a{background:#fff;color:var(--mag);font-weight:800;text-decoration:none;border-radius:12px;padding:12px 16px;white-space:nowrap}@media(max-width:640px){.franja{grid-template-columns:1fr}}'
+        . '.filtros{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:none}.filtros button{border:1.5px solid #DCD3F1;background:#fff;color:var(--tx);border-radius:999px;padding:8px 14px;font-weight:700;cursor:pointer;white-space:nowrap;min-height:40px}.filtros button.on{background:var(--uva);border-color:var(--uva);color:#fff}'
+        . '.vacio{background:#fff;border-radius:16px;padding:24px;text-align:center;color:var(--mu)}'
+        . '.ticket{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;background:#fff;border-radius:22px;padding:22px;margin-top:-56px;position:relative;z-index:2;box-shadow:0 10px 30px rgba(60,20,120,.12)}.ticket .logo2{width:72px;height:72px;flex-basis:72px;font-size:24px;border-radius:18px}.ticket h1{margin:0;font-size:clamp(24px,3.6vw,36px);line-height:1.1}.ticket p{margin:4px 0 0;color:var(--mu)}'
+        . '.cabm{background:var(--uva);color:#fff;padding:26px 16px 80px}.cabm .in{max-width:900px;margin:0 auto}.cabm a{color:#E9E2FF}'
+        . '.col2{display:grid;grid-template-columns:1.2fr .8fr;gap:16px;margin-top:16px}@media(max-width:820px){.col2{grid-template-columns:1fr}}.caja{background:#fff;border-radius:18px;padding:18px}.caja h2{margin:0 0 10px;font-size:21px}'
+        . '.codigo{display:flex;gap:8px;align-items:stretch}.codigo div{flex:1;border:2px dashed var(--uva);border-radius:12px;padding:12px;font:800 20px ui-monospace,Menlo,monospace;color:var(--uva);text-align:center;word-break:break-all}.codigo button{border:0;background:var(--uva);color:#fff;font-weight:800;border-radius:12px;padding:0 16px;cursor:pointer}'
+        . '.bt2{display:block;text-align:center;background:var(--mag);color:#fff;font-weight:800;text-decoration:none;border-radius:12px;padding:13px;margin-top:10px}.bt2.o{background:#F1EBFF;color:var(--uva)}'
+        . '.gana2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.gana2 div{border-radius:14px;padding:12px;background:#F7F4FF}.gana2 div+div{background:#E8FBF3}.gana2 em{display:block;font-style:normal;font-weight:800;font-size:13px;color:var(--uva)}.gana2 div+div em{color:var(--menta)}'
+        . 'details.faq{border-top:1px solid #EEE8F8;padding:10px 0}details.faq summary{font-weight:700;cursor:pointer}details.faq p{margin:6px 0 0;color:var(--mu)}'
+        . '.pie2{background:#1F1540;color:#CFC7EA;margin-top:30px}.pie2 .in{max-width:1180px;margin:0 auto;padding:26px 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px;font-size:14px}.pie2 b{color:#fff;display:block;margin-bottom:6px}.pie2 a{color:#CFC7EA;text-decoration:none;display:block;padding:3px 0}'
+        . '@media (prefers-reduced-motion:reduce){.pistas{scroll-behavior:auto}}';
+}
+function uoml_fuentes() { return '<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@500;600;700;800&display=swap" rel="stylesheet"><style>' . uoml_css2() . '</style>'; }
+function uoml_logo2($nombre, $color) { $ini = mb_strtoupper(mb_substr(preg_replace('~[^\p{L}\p{N}]~u', '', $nombre), 0, 2)); return '<span class="logo2" style="background:' . esc_attr($color) . '" aria-hidden="true">' . esc_html($ini) . '</span>'; }
+function uoml_barra($q = '', $cat = '') {
+    $h = '<header class="barra"><div class="in"><a class="marca" href="' . esc_url(uoml_url()) . '"><i>%</i>Mis Links</a><form class="busca" role="search" action="' . esc_url(uoml_url('codigos')) . '"><input name="q" value="' . esc_attr($q) . '" placeholder="Busca una app: Rappi, Mercado Pago, Uber…" aria-label="Buscar app"><button aria-label="Buscar">Buscar</button></form><a class="cta-b" href="' . esc_url(uoml_url('editar')) . '">Crear mi página</a></div></header>';
+    $h .= '<nav class="cats" aria-label="Categorías"><div class="in"><a href="' . esc_url(uoml_url('codigos')) . '"' . ($cat === '' && $q === '' ? ' class="on"' : '') . '>Todas</a>';
+    foreach (uoml_cats() as $k => $c) { $h .= '<a href="' . esc_url(uoml_url('codigos') . '?cat=' . $k) . '"' . ($cat === $k ? ' class="on"' : '') . '>' . esc_html($c[1] . ' ' . $c[0]) . '</a>'; }
+    return $h . '</div></nav>';
+}
+/* Ilustraciones propias (SVG), sin marcas de terceros. */
+function uoml_ilus($k) {
+    if ($k === 'monedas') { return '<svg viewBox="0 0 320 230" aria-hidden="true"><rect x="96" y="18" width="128" height="200" rx="22" fill="#fff"/><rect x="108" y="40" width="104" height="150" rx="10" fill="#EFE9FF"/><rect x="120" y="58" width="80" height="26" rx="8" fill="#4C1D95"/><text x="160" y="76" text-anchor="middle" font-family="monospace" font-weight="800" font-size="13" fill="#FFC531">TU-COD</text><rect x="120" y="94" width="80" height="12" rx="6" fill="#D9CEF5"/><rect x="120" y="112" width="56" height="12" rx="6" fill="#D9CEF5"/><rect x="120" y="140" width="80" height="30" rx="10" fill="#E11D74"/><circle cx="62" cy="150" r="34" fill="#FFC531"/><circle cx="62" cy="150" r="24" fill="#F5A90A"/><text x="62" y="159" text-anchor="middle" font-weight="800" font-size="26" fill="#fff">$</text><circle cx="262" cy="96" r="26" fill="#FFC531"/><circle cx="262" cy="96" r="18" fill="#F5A90A"/><text x="262" y="104" text-anchor="middle" font-weight="800" font-size="20" fill="#fff">$</text><circle cx="276" cy="168" r="16" fill="#FFC531"/><path d="M40 60l8-14 8 14-14-8 14 0z" fill="#FFC531" opacity=".8"/><circle cx="292" cy="40" r="5" fill="#fff" opacity=".7"/></svg>'; }
+    if ($k === 'busca') { return '<svg viewBox="0 0 320 230" aria-hidden="true"><g transform="rotate(-8 160 115)"><rect x="40" y="70" width="150" height="70" rx="12" fill="#fff"/><path d="M118 70v70" stroke="#D9CEF5" stroke-width="3" stroke-dasharray="6 6"/><rect x="54" y="86" width="50" height="38" rx="8" fill="#0E9F6E"/><rect x="130" y="88" width="46" height="10" rx="5" fill="#D9CEF5"/><rect x="130" y="106" width="32" height="10" rx="5" fill="#D9CEF5"/></g><g transform="rotate(7 200 130)"><rect x="120" y="120" width="150" height="70" rx="12" fill="#FFF4D6"/><path d="M198 120v70" stroke="#F5C97A" stroke-width="3" stroke-dasharray="6 6"/><rect x="134" y="136" width="50" height="38" rx="8" fill="#E11D74"/><rect x="210" y="138" width="46" height="10" rx="5" fill="#F5C97A"/></g><circle cx="230" cy="70" r="38" fill="none" stroke="#FFC531" stroke-width="12"/><path d="M256 98l30 30" stroke="#FFC531" stroke-width="14" stroke-linecap="round"/></svg>'; }
+    return '<svg viewBox="0 0 320 230" aria-hidden="true"><rect x="100" y="10" width="120" height="210" rx="22" fill="#fff"/><circle cx="160" cy="52" r="20" fill="#FFC531"/><rect x="118" y="84" width="84" height="22" rx="11" fill="#4C1D95"/><rect x="118" y="114" width="84" height="22" rx="11" fill="#E11D74"/><rect x="118" y="144" width="84" height="22" rx="11" fill="#0E9F6E"/><rect x="118" y="174" width="84" height="22" rx="11" fill="#D9CEF5"/><path d="M236 70c22 0 34 12 34 30" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" opacity=".7"/><path d="M54 150c-16-6-24-20-20-36" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" opacity=".7"/><circle cx="274" cy="118" r="8" fill="#FFC531"/><circle cx="40" cy="98" r="6" fill="#FFC531"/></svg>';
+}
+function uoml_cupon($s, $m) {
+    return '<a class="cupon" href="' . esc_url(uoml_url('codigo/' . $s)) . '"><div class="cab">' . uoml_logo2($m[0], $m[2]) . '<div><b>' . esc_html($m[0]) . '</b><small>' . esc_html(uoml_cats()[$m[1]][0] ?? '') . '</small></div></div><div class="corte"></div><div class="gana"><div><em>Tú recibes</em>' . esc_html(wp_trim_words($m[4], 9)) . '</div><div><em>Quien invita</em>' . esc_html(wp_trim_words($m[3], 9)) . '</div></div><span class="ver">Ver código</span></a>';
+}
+function uoml_pie2() {
+    $h = '<footer class="pie2"><div class="in"><div><b>Mis Links</b>Tu página de códigos de invitación. Parte de UltraOfertas.mx.</div><div><b>Explora</b><a href="' . esc_url(uoml_url('codigos')) . '">Todos los códigos</a>';
+    foreach (array_slice(uoml_cats(), 0, 4, true) as $k => $c) { $h .= '<a href="' . esc_url(uoml_url('codigos') . '?cat=' . $k) . '">' . esc_html($c[0]) . '</a>'; }
+    return $h . '</div><div><b>Tu página</b><a href="' . esc_url(uoml_url('editar')) . '">Crear mi página gratis</a><a href="https://ultraofertas.mx/">Ofertas de hoy</a></div><div><b>Aviso</b>Los beneficios los dan las apps y pueden cambiar. Revisa sus condiciones antes de registrarte.</div></div></footer>';
+}
+function uoml_carrusel() {
+    $s = array(
+        array('#4C1D95', 'Gana con cada amigo que invitas', 'Junta tus códigos de Mercado Pago, Rappi, Uber y más en un solo enlace para tu bio.', 'Crear mi página gratis', uoml_url('editar'), 'pagina'),
+        array('#0E7C5A', '¿Te vas a registrar? Usa un código', 'Muchas apps te dan crédito o dinero si entras con una invitación. Aquí están las de México.', 'Ver códigos', uoml_url('codigos'), 'busca'),
+        array('#B3125C', 'Tus códigos, trabajando por ti', 'Cuando alguien busca una app, el directorio le muestra códigos de la comunidad por turnos.', 'Agregar mis códigos', uoml_url('editar'), 'monedas'),
+    );
+    $h = '<section class="carrusel" aria-roledescription="carrusel" aria-label="Novedades"><div class="pistas" id="pistas">';
+    foreach ($s as $i => $x) { $h .= '<div class="slide" style="background:' . $x[0] . '" role="group" aria-label="' . ($i + 1) . ' de ' . count($s) . '"><div><h2>' . esc_html($x[1]) . '</h2><p>' . esc_html($x[2]) . '</p><a class="bt-s" href="' . esc_url($x[4]) . '">' . esc_html($x[3]) . '</a></div>' . uoml_ilus($x[5]) . '</div>'; }
+    $h .= '</div><div class="puntos">'; foreach ($s as $i => $x) { $h .= '<button aria-label="Ir al ' . ($i + 1) . '"' . ($i ? '' : ' class="on"') . '></button>'; } $h .= '</div></section>';
+    return $h . '<script>(function(){var p=document.getElementById("pistas");if(!p)return;var b=p.parentNode.querySelectorAll(".puntos button"),n=b.length,i=0,t;function ir(k){i=(k+n)%n;p.scrollTo({left:p.clientWidth*i,behavior:"smooth"});b.forEach(function(x,j){x.classList.toggle("on",j===i)})}b.forEach(function(x,j){x.onclick=function(){ir(j);para()}});p.addEventListener("scroll",function(){var k=Math.round(p.scrollLeft/p.clientWidth);if(k!==i){i=k;b.forEach(function(x,j){x.classList.toggle("on",j===i)})}},{passive:true});function para(){clearInterval(t)}if(!matchMedia("(prefers-reduced-motion: reduce)").matches){t=setInterval(function(){ir(i+1)},6000);p.addEventListener("pointerdown",para);}})();</script>';
+}
+function uoml_inicio() {
+    $h = uoml_head('Mis Links · Tus códigos de invitación en un solo enlace', 'Crea gratis tu página con tus códigos de invitación de Mercado Pago, Rappi, Uber y más. Encuentra códigos para registrarte con beneficio.', uoml_url());
+    $M = uoml_marcas(); $C = uoml_cats();
+    $h .= '<div class="mk">' . uoml_barra() . '<main class="wrap">' . uoml_carrusel();
+    $h .= '<div class="tit"><h2>Explora por categoría</h2></div><div class="catg">'; foreach ($C as $k => $c) { $h .= '<a href="' . esc_url(uoml_url('codigos') . '?cat=' . $k) . '"><span>' . $c[1] . '</span>' . esc_html($c[0]) . '</a>'; } $h .= '</div>';
+    $top = array('mercado-pago', 'rappi', 'uber', 'openbank', 'didi', 'starlink', 'uber-eats', 'amex-gold');
+    $h .= '<div class="tit"><h2>Los más buscados</h2><a href="' . esc_url(uoml_url('codigos')) . '">Ver todos</a></div><div class="riel">';
+    foreach ($top as $s) { if (isset($M[$s])) { $h .= uoml_cupon($s, $M[$s]); } } $h .= '</div>';
+    $h .= '<div class="tit"><h2>Cómo funciona tu página</h2></div><div class="pasos"><div><b>1</b><h3>Elige tu dirección</h3><p>Entra con tu cuenta y escoge el nombre de tu página.</p></div><div><b>2</b><h3>Pega tus códigos</h3><p>Elige las apps del catálogo y pega tu código o enlace de invitación.</p></div><div><b>3</b><h3>Compártela</h3><p>Ponla en tu bio de Instagram, TikTok o WhatsApp y ve tus visitas y clics.</p></div></div>';
+    $h .= '<section class="franja"><div><h2>Tu página de códigos, gratis</h2><p>Sin límite de códigos. Con el plan Pro quitas la publicidad y eliges tu foto y colores.</p></div><a href="' . esc_url(uoml_url('editar')) . '">Crear mi página</a></section>';
+    $h .= '<div class="tit"><h2>Ofertas de hoy en UltraOfertas</h2><a href="https://ultraofertas.mx/">Ver más</a></div><div class="ofs">' . uoml_ofertas() . '</div></main>' . uoml_pie2() . '</div>';
+    echo $h . uoml_pie(true); exit;
+}
+function uoml_directorio() {
+    $M = uoml_marcas(); $C = uoml_cats(); $q = mb_substr(sanitize_text_field(wp_unslash($_GET['q'] ?? '')), 0, 40); $cat = sanitize_key($_GET['cat'] ?? ''); if (!isset($C[$cat])) { $cat = ''; }
+    $norm = function ($x) { return strtolower(remove_accents($x)); };
+    $tit = $cat ? $C[$cat][0] . ': códigos de invitación en México' : ($q !== '' ? 'Códigos para «' . $q . '»' : 'Códigos promocionales y de invitación en México');
+    $h = uoml_head($tit . ' · Mis Links', 'Códigos de invitación de apps de México: ' . implode(', ', array_slice(array_map(function ($m) { return $m[0]; }, $M), 0, 10)) . ' y más.', uoml_url('codigos') . ($cat ? '?cat=' . $cat : ''));
+    $h .= '<div class="mk">' . uoml_barra($q, $cat) . '<main class="wrap"><div class="tit"><h1 style="margin:0;font-size:clamp(24px,3.4vw,34px)">' . esc_html($tit) . '</h1></div>';
+    $lista = array(); foreach ($M as $s => $m) { if ($cat && $m[1] !== $cat) { continue; } if ($q !== '' && strpos($norm($m[0] . ' ' . $C[$m[1]][0]), $norm($q)) === false) { continue; } $lista[$s] = $m; }
+    if (!$lista) { $h .= '<div class="vacio">No encontramos «' . esc_html($q) . '». Prueba con otro nombre o <a href="' . esc_url(uoml_url('codigos')) . '">mira todas las apps</a>.</div>'; }
+    else { $h .= '<div class="grid2">'; foreach ($lista as $s => $m) { $h .= uoml_cupon($s, $m); } $h .= '</div>'; }
+    $h .= '<section class="franja"><div><h2>¿Tienes alguno de estos códigos?</h2><p>Agrégalo a tu página y aparece en el directorio para que otros lo usen.</p></div><a href="' . esc_url(uoml_url('editar')) . '">Agregar mis códigos</a></section></main>' . uoml_pie2() . '</div>';
+    echo $h . uoml_pie(true); exit;
+}
 function uoml_marca_pagina($s) {
     $M = uoml_marcas(); if (!isset($M[$s])) { uoml_publica(''); }
-    $m = $M[$s]; $mes = wp_date('F Y'); $r = uoml_turno($s); $serg = uoml_sergio($s);
-    $tit = 'Código promocional ' . $m[0] . ' México ' . $mes . ': ' . rtrim($m[4], '.');
-    $h = uoml_head($tit, 'Código de invitación de ' . $m[0] . ' en México. ' . $m[4] . ' Cómo usarlo y cómo conseguir el tuyo para ganar: ' . $m[3], uoml_url('codigo/' . $s));
-    $h .= '<div class="hero"><div class="top"><a href="' . esc_url(uoml_url('codigos')) . '">← Todos los códigos</a><a class="chip" href="' . esc_url(uoml_url('editar')) . '">Crear mi página</a></div>' . uoml_logo($m[0], $m[2]) . '<h1>Código promocional ' . esc_html($m[0]) . '</h1><p class="sub">' . esc_html($m[4]) . '</p></div><div class="w main">';
-    $h .= '<div class="card"><h2 style="margin-top:0">🎁 Usa este código al registrarte</h2>';
+    $m = $M[$s]; $C = uoml_cats(); $mes = wp_date('F Y'); $r = uoml_turno($s); $serg = uoml_sergio($s); $sok = $serg !== '' && uoml_url_ok($serg, $m[6]);
+    $h = uoml_head('Código promocional ' . $m[0] . ' México ' . $mes . ' · Mis Links', 'Código de invitación de ' . $m[0] . ' en México. ' . $m[4] . ' Cómo usarlo y cómo conseguir el tuyo.', uoml_url('codigo/' . $s));
+    $h .= '<div class="mk">' . uoml_barra('', $m[1]) . '<div class="cabm"><div class="in"><a href="' . esc_url(uoml_url('codigos') . '?cat=' . $m[1]) . '">' . esc_html($C[$m[1]][1] . ' ' . $C[$m[1]][0]) . '</a></div></div><main class="wrap" style="max-width:900px"><div class="ticket">' . uoml_logo2($m[0], $m[2]) . '<div><h1>Código promocional ' . esc_html($m[0]) . '</h1><p>Actualizado en ' . esc_html($mes) . '</p></div></div>';
+    $h .= '<div class="col2"><div class="caja"><h2>Usa este código al registrarte</h2>';
     if ($r) {
-        $h .= '<p>Compartido por <a href="' . esc_url(uoml_url($r['slug'])) . '"><b>' . esc_html($r['nombre']) . '</b></a>.</p>';
-        if ($r['codigo'] !== '') { $h .= '<div class="row"><div class="code">' . esc_html($r['codigo']) . '</div><button class="bt" style="flex:0 0 auto" onclick="uomlCopia(' . esc_attr(wp_json_encode($r['codigo'])) . ')">Copiar</button></div>'; }
-        if ($r['url'] !== '') { $h .= '<p><a class="bt full" rel="nofollow sponsored noopener" target="_blank" href="' . esc_url(uoml_url('ir/' . $r['id'])) . '">Abrir ' . esc_html($m[0]) . ' con esta invitación</a></p>'; }
-        $h .= '<p class="aviso" style="text-align:left"><a href="#" onclick="return uomlReporta(' . (int) $r['pag'] . ',' . (int) $r['id'] . ')">¿No funcionó este código? Avísanos</a></p>';
-    } elseif ($serg !== '' && uoml_url_ok($serg, $m[6])) {
-        $h .= '<p><a class="bt full" rel="nofollow sponsored noopener" target="_blank" href="' . esc_url($serg) . '">Abrir ' . esc_html($m[0]) . ' con invitación</a></p>';
-    } else { $h .= '<p>Aún no hay códigos compartidos para ' . esc_html($m[0]) . '. ¿Tienes uno? Compártelo y ayuda a alguien más.</p>'; }
-    $h .= '<p class="aviso" style="text-align:left">El beneficio lo da ' . esc_html($m[0]) . ' y puede cambiar o requerir condiciones (verificar tu cuenta, primera compra, etc.). Confírmalo en su app.</p></div>';
-    $h .= '<div class="card"><h2 style="margin-top:0">💸 ¿Ya tienes ' . esc_html($m[0]) . '? Gana tú también</h2><p><b>Tú ganas:</b> ' . esc_html($m[3]) . '</p><p><b>Cómo encontrar tu código:</b> ' . esc_html($m[5]) . '</p><a class="bt full" href="' . esc_url(uoml_url('editar') . '?marca=' . $s) . '">Agregar mi código a Mis Links</a></div>';
-    if ($serg !== '' && $r && uoml_url_ok($serg, $m[6])) { $h .= '<div class="card"><b>¿No tienes cuenta?</b> <a href="' . esc_url($serg) . '" rel="nofollow sponsored noopener" target="_blank">Ábrela aquí con invitación</a> y luego comparte tu propio código.</div>'; }
-    $h .= '<div class="card"><h2 style="margin-top:0">Preguntas frecuentes</h2><p><b>¿Es gratis?</b> Sí. Usar un código de invitación no tiene costo.</p><p><b>¿Sirve si ya tengo cuenta?</b> Normalmente no: las invitaciones son para cuentas nuevas.</p><p><b>¿Quién gana?</b> Según el programa, quien invita, quien se registra o los dos.</p></div>';
-    echo $h . '</div><div class="w">' . uoml_pie() . '</div>'; exit;
-}
-
-/* ---------- Inicio ---------- */
-function uoml_inicio() {
-    $h = uoml_head('Mis Links · Tu página de códigos de invitación y enlaces', 'Crea gratis tu página con tus códigos de invitación de Mercado Pago, Rappi, Uber y más. Compártela en tus redes y gana beneficios.', uoml_url());
-    $h .= '<div class="hero"><div class="top"><span>🔗 Mis Links</span><a class="chip" href="' . esc_url(uoml_url('codigos')) . '">Ver códigos</a></div><h1>Todos tus códigos de invitación en un solo enlace</h1><p class="sub">Junta tus invitaciones de Mercado Pago, Rappi, Uber, bancos y más en una página bonita. Compártela en tu bio y gana cada vez que alguien se registra.</p><p style="margin-top:18px"><a class="bt" style="background:#fff;color:var(--a)" href="' . esc_url(uoml_url('editar')) . '">Crear mi página gratis</a></p></div>';
-    $h .= '<div class="w ww main"><div class="feat"><div class="card"><h2 style="margin-top:0">🔗 Un solo enlace</h2>Tu dirección propia, para tu bio de Instagram, TikTok o WhatsApp.</div><div class="card"><h2 style="margin-top:0">💸 Catálogo de programas</h2>Te decimos qué apps pagan por invitar y cómo sacar tu código.</div><div class="card"><h2 style="margin-top:0">📊 Tus números</h2>Visitas y clics de cada enlace, todos los días.</div></div>';
-    $h .= '<h2>Programas populares</h2><div class="grid">'; $M = uoml_marcas(); $i = 0;
-    foreach ($M as $s => $m) { if (++$i > 8) { break; } $h .= '<a class="mc" href="' . esc_url(uoml_url('codigo/' . $s)) . '">' . uoml_logo($m[0], $m[2]) . '<b>' . esc_html($m[0]) . '</b></a>'; }
-    echo $h . '</div></div><div class="w">' . uoml_pie() . '</div>'; exit;
+        if ($r['codigo'] !== '') { $h .= '<div class="codigo"><div>' . esc_html($r['codigo']) . '</div><button onclick="uomlCopia(' . esc_attr(wp_json_encode($r['codigo'])) . ')">Copiar</button></div>'; }
+        if ($r['url'] !== '') { $h .= '<a class="bt2" rel="nofollow sponsored noopener" target="_blank" href="' . esc_url(uoml_url('ir/' . $r['id'])) . '">Abrir ' . esc_html($m[0]) . ' con esta invitación</a>'; }
+        $h .= '<p class="aviso" style="text-align:left">Compartido por <a href="' . esc_url(uoml_url($r['slug'])) . '">' . esc_html($r['nombre']) . '</a> · <a href="#" onclick="return uomlReporta(' . (int) $r['pag'] . ',' . (int) $r['id'] . ')">¿No funcionó? Avísanos</a></p>';
+    } elseif ($sok) { $h .= '<a class="bt2" rel="nofollow sponsored noopener" target="_blank" href="' . esc_url($serg) . '">Abrir ' . esc_html($m[0]) . ' con invitación</a>'; }
+    else { $h .= '<div class="vacio">Aún no hay códigos de ' . esc_html($m[0]) . '. Si tienes uno, compártelo.</div>'; }
+    $h .= '<div class="gana2"><div><em>Tú recibes</em>' . esc_html($m[4]) . '</div><div><em>Quien invita recibe</em>' . esc_html($m[3]) . '</div></div><p class="aviso" style="text-align:left">El beneficio lo da ' . esc_html($m[0]) . ' y puede cambiar o pedir condiciones. Confírmalo en su app.</p></div>';
+    $h .= '<div class="caja"><h2>¿Ya tienes ' . esc_html($m[0]) . '?</h2><p><b>Cómo encontrar tu código:</b> ' . esc_html($m[5]) . '</p><a class="bt2 o" href="' . esc_url(uoml_url('editar') . '?marca=' . $s) . '">Agregar mi código a Mis Links</a>' . ($sok && $r ? '<p style="margin-top:12px"><b>¿No tienes cuenta?</b> <a rel="nofollow sponsored noopener" target="_blank" href="' . esc_url($serg) . '">Ábrela con invitación</a> y luego comparte tu código.</p>' : '') . '</div></div>';
+    $h .= '<div class="caja" style="margin-top:16px"><h2>Preguntas frecuentes</h2><details class="faq"><summary>¿Cuesta algo usar el código?</summary><p>No. Usar un código de invitación es gratis.</p></details><details class="faq"><summary>¿Sirve si ya tengo cuenta?</summary><p>Normalmente no: las invitaciones son para cuentas nuevas.</p></details><details class="faq"><summary>¿Quién gana?</summary><p>Según el programa, quien invita, quien se registra o los dos.</p></details></div>';
+    $rel = array(); foreach ($M as $k => $x) { if ($k !== $s && $x[1] === $m[1]) { $rel[$k] = $x; } }
+    if ($rel) { $h .= '<div class="tit"><h2>Más de ' . esc_html($C[$m[1]][0]) . '</h2></div><div class="riel">'; foreach (array_slice($rel, 0, 8, true) as $k => $x) { $h .= uoml_cupon($k, $x); } $h .= '</div>'; }
+    echo $h . '</main>' . uoml_pie2() . '</div>' . uoml_pie(true); exit;
 }
 
 /* ---------- Editor (con cuenta de UltraOfertas: correo o Google, como Mi Árbol) ---------- */
