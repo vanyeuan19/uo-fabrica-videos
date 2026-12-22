@@ -1,0 +1,78 @@
+{
+    "id": 30101,
+    "marca": "Calvin Klein",
+    "modelo": "Euphoria EDP 100ml",
+    "antes": 2850,
+    "precio": 699,
+    "color": "#ff8a1f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/31ZzA0rfr4L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31+M-H4PW+L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31hifeGZ8RL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas un perfume sensual y con presencia?",
+            "voz": "¿Buscas un perfume con presencia y sensualidad para destacar siempre?",
+            "sub": "¿Buscas un perfume con presencia y sensualidad para destacar siempre?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Euphoria EDP 100ml",
+            "detalle": "Perfume femenino icónico",
+            "voz": "Es el agua de perfume Calvin Klein Euphoria de 100 mililitros, ideal para mujeres que quieren un aroma sofisticado y con carácter.",
+            "sub": "Es el agua de perfume Calvin Klein Euphoria de 100 ml, ideal para mujeres que quieren un aroma sofisticado y con carácter."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Salida frutal",
+                    "Granada y caqui jugoso y fresco"
+                ],
+                [
+                    "",
+                    "Corazón floral",
+                    "Loto y orquídea de gran elegancia"
+                ],
+                [
+                    "",
+                    "Fondo duradero",
+                    "Ámbar líquido y notas de caoba"
+                ]
+            ],
+            "voz": "Tiene salida de granada y caqui, corazón de loto y orquídea, y un fondo de ámbar y caoba muy duradero.",
+            "sub": "Tiene salida de granada y caqui, corazón de loto y orquídea, y un fondo de ámbar y caoba muy duradero."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Tocador",
+                "Cena",
+                "Fiesta"
+            ],
+            "voz": "Conviene comprarlo porque combina notas frutales y un fondo amaderado profundo que deja una estela notable todo el día.",
+            "sub": "Conviene comprarlo porque combina notas frutales y un fondo amaderado profundo que deja una estela notable todo el día."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba dos mil ochocientos cincuenta pesos. Hoy está en seiscientos noventa y nueve pesos. Te ahorras dos mil ciento cincuenta y uno.",
+            "sub": "Antes $2,850. Hoy $699. Te ahorras $2,151."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
