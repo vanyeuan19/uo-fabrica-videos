@@ -1,0 +1,78 @@
+{
+    "id": 30106,
+    "marca": "KTMOUW",
+    "modelo": "Mono Navideño Talla 140",
+    "antes": 359,
+    "precio": 71.8,
+    "color": "#22e584",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/51z263K+0PL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51KegDvZMwL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51ZBUf4jTcL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas el disfraz navideño ideal?",
+            "voz": "¿Buscas el disfraz navideño ideal para los niños en casa?",
+            "sub": "¿Buscas el disfraz navideño ideal para los niños en casa?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Mono Navideño Talla 140",
+            "detalle": "Disfraz navideño de felpa",
+            "voz": "Conoce este mono navideño de felpa blanca en talla ciento cuarenta, perfecto para las fiestas de los pequeños.",
+            "sub": "Conoce este mono navideño de felpa blanca en talla 140, perfecto para las fiestas de los pequeños."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Diseño completo",
+                    "Incluye body, gorro, bufanda y guantes"
+                ],
+                [
+                    "",
+                    "Práctico y suave",
+                    "Poliéster con botones en la espalda"
+                ],
+                [
+                    "",
+                    "Uso versátil",
+                    "Ideal para fiestas o como pijama"
+                ]
+            ],
+            "voz": "Tiene un diseño completo con accesorios. Es de poliéster suave y muy práctico. Sirve para fiestas o como pijama.",
+            "sub": "Tiene un diseño completo con accesorios. Es de poliéster suave y muy práctico. Sirve para fiestas o como pijama."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Fiestas",
+                "Fotos",
+                "Pijama"
+            ],
+            "voz": "Cómpralo ya en UltraOfertas y asegura la diversión y comodidad en esta temporada navideña.",
+            "sub": "Cómpralo ya en UltraOfertas y asegura la diversión y comodidad en esta temporada navideña."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba trescientos cincuenta y nueve pesos. Hoy está en setenta y dos pesos. Te ahorras doscientos ochenta y siete.",
+            "sub": "Antes $359. Hoy $72. Te ahorras $287."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
