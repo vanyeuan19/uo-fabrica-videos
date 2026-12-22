@@ -45,7 +45,7 @@ add_action('admin_post_uoapps_2fa', function () {
         $chat = (string) get_user_meta($u, 'uoan_tg_chat', true); /* solo a su Telegram privado: no a los avisos del navegador */
         if ($chat !== '' && function_exists('uoan_tg_enviar')) { uoan_tg_enviar($chat, '🔐 ' . esc_html($msg)); }
         elseif (function_exists('uoavw_wa_enviar')) { uoavw_wa_enviar('🔐 UltraOfertas: ' . $msg, 0); } /* su WhatsApp privado (455), sin pasar por los avisos del navegador */
-        else { do_action('uopp_aviso', 'Código del Centro de mando', $msg, true); }
+        else { $yo = wp_get_current_user(); wp_mail($yo->user_email, 'Código del Centro de mando · UltraOfertas', $msg); } /* a su correo: quien robe la sesión del navegador no lo ve */
     }
     if ($paso === 'validar') {
         $d = get_user_meta($u, 'uoapps_2fa_c', true); $c = preg_replace('~\D~', '', (string) ($_POST['c'] ?? ''));
@@ -114,7 +114,7 @@ function uoapps_pagina() {
     if (!uoapps_dueno()) { wp_die('Este panel es solo para el dueño.', 403); }
     echo '<div class="wrap"><style>.uoa{color:#1d2327}.uoa-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px;margin-top:14px}.uoa-c{background:#fff;color:#1d2327;border:1px solid #e2e4e7;border-radius:14px;padding:16px}.uoa-c h2{margin:0 0 8px;font-size:18px;color:#1d2327}.uoa-k{display:flex;flex-wrap:wrap;gap:12px;margin:8px 0}.uoa-k div{min-width:90px}.uoa-k b{display:block;font-size:22px;color:#1d2327}.uoa-k span{font-size:12px;color:#50575e}.uoa-s{font-size:12px;color:#50575e}.uoa table td,.uoa table th{color:#1d2327}</style><div class="uoa">';
     if (!uoapps_verificado()) {
-        echo '<h1>🔒 Centro de mando</h1><div class="uoa-c" style="max-width:460px"><p>Para entrar, te mando un código a tus avisos privados (Telegram/WhatsApp).</p>';
+        echo '<h1>🔒 Centro de mando</h1><div class="uoa-c" style="max-width:460px"><p>Para entrar, te mando un código de un solo uso a tu Telegram privado o, si no está conectado, al correo de tu cuenta.</p>';
         if (!empty($_GET['e'])) { echo '<p style="color:#b91c1c"><b>Código incorrecto o vencido.</b></p>'; }
         echo '<form method="post" action="' . esc_url(admin_url('admin-post.php')) . '">' . wp_nonce_field('uoapps_2fa', '_wpnonce', true, false) . '<input type="hidden" name="action" value="uoapps_2fa"><input type="hidden" name="paso" value="enviar"><button class="button button-primary">Enviarme el código</button></form>';
         if (!empty($_GET['enviado']) || !empty($_GET['e'])) { echo '<form method="post" action="' . esc_url(admin_url('admin-post.php')) . '" style="margin-top:12px">' . wp_nonce_field('uoapps_2fa', '_wpnonce', true, false) . '<input type="hidden" name="action" value="uoapps_2fa"><input type="hidden" name="paso" value="validar"><input name="c" inputmode="numeric" autocomplete="one-time-code" placeholder="Código de 6 números" style="width:180px"> <button class="button button-primary">Entrar</button></form>'; }
