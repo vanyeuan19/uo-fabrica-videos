@@ -305,6 +305,7 @@ function uoarbol_cat() {
         'cumple' => array('d' => array('cu-pastel', 'cu-globos', 'cu-pinata', 'cu-cupcakes'), 'm' => array('hbd', 'cucaracha', 'minueto', 'turca'), 'e' => '🎂'),
         'boda' => array('d' => array('bo-pastel', 'bo-arco', 'bo-anillos', 'bo-palomas'), 'm' => array('nupcial', 'canon', 'elisa', 'minueto'), 'e' => '💍'),
         'xv' => array('d' => array('xv-corona', 'xv-vestido', 'xv-pastel', 'xv-mariposas'), 'm' => array('danubio', 'mananitas', 'canon', 'elisa'), 'e' => '👑'), /* v40 */
+        'bshower' => array('d' => array('bs-nubes', 'bs-osita', 'bs-biberon', 'bs-ropita'), 'm' => array('brahms', 'estrellita', 'minueto', 'canon'), 'e' => '🍼'), /* v52: baby shower */
         'amor' => array('d' => array('am-frasco', 'am-cartas', 'am-globo', 'am-arbol'), 'm' => array('alegria', 'canon', 'elisa', 'minueto'), 'e' => '💌'),
         'mama' => array('d' => array('ma-ramo', 'ma-jardin', 'ma-corazon', 'ma-mariposas'), 'm' => array('brahms', 'elisa', 'minueto', 'canon'), 'e' => '💐'),
         'grad' => array('d' => array('gr-birretes', 'gr-pizarron', 'gr-cohete', 'gr-trofeo'), 'm' => array('alegria', 'turca', 'joy', 'minueto'), 'e' => '🎓'),
@@ -354,7 +355,7 @@ function uoarbol_vid_dir() {
     return $d;
 }
 /* v40: eventos «de fiesta» con invitaciones, videos, retos, pantalla en vivo, datos y paquetes: boda y XV años */
-function uoarbol_fiesta($oc) { return in_array((string) $oc, array('boda', 'xv'), true); }
+function uoarbol_fiesta($oc) { return in_array((string) $oc, array('boda', 'xv', 'bshower'), true); }
 function uoarbol_vid_tope($a) { if (!uoarbol_fiesta($a['ocasion'] ?? '')) { return 0; } $nv = (int) ($a['nivel'] ?? 0); return (!empty($a['premium']) || $nv >= 3) ? 100 : ($nv >= 2 ? 50 : 20); }
 function uoarbol_vid_seg($a) { return (!empty($a['premium']) || (int) ($a['nivel'] ?? 0) >= 3) ? 30 : 15; }
 function uoarbol_vid_usados($aid) { global $wpdb; return (int) $wpdb->get_var($wpdb->prepare('SELECT COUNT(*) FROM ' . uoarbol_t('m') . " WHERE arbol_id=%d AND uso='mvid'", $aid)); }
@@ -587,7 +588,7 @@ function uoarbol_ideas_re($tema) {
         'mama' => 'perfume|fragancia|bolsa|cartera|reloj|joyer|aretes|collar|crema|maquillaje|secadora|plancha para (el )?cabello|cafetera|freidora|licuadora|pijama|bata|flores',
         'cumple' => 'juguete|lego|mu[ñn]eca|barbie|hot wheels|consola|nintendo|playstation|xbox|bicicleta|patines|aud[ií]fonos|bocina|reloj|perfume|tenis',
     );
-    $al = array('pareja' => 'boda', 'amor' => 'boda', 'aniversario' => 'boda');
+    $al = array('bshower' => 'bebe', 'pareja' => 'boda', 'amor' => 'boda', 'aniversario' => 'boda');
     if (isset($al[$tema])) { $tema = $al[$tema]; }
     return isset($re[$tema]) ? $re[$tema] : '';
 }
@@ -1240,11 +1241,17 @@ add_action('template_redirect', function () {
     $host = isset($_SERVER['HTTP_HOST']) ? strtolower((string) $_SERVER['HTTP_HOST']) : '';
     if ($host === uoarbol_sub_host()) {
         if (strpos($path, '/wp-') === 0) { return; }
-        if (!preg_match('~^/(ir/\d+|ir/tarjeta|ir/patro|ir/l/[a-z0-9]{6}|[a-zA-Z0-9]{6}|intercambio|bodas|xv|i/[a-z0-9]{6})?/?$~', $path)) { wp_redirect('https://' . uoarbol_sub_host() . '/', 302); exit; }
+        if (!preg_match('~^/(ir/\d+|ir/tarjeta|ir/patro|ir/l/[a-z0-9]{6}|[a-zA-Z0-9]{6}|intercambio|bodas|xv|baby-shower|i/[a-z0-9]{6})?/?$~', $path)) { wp_redirect('https://' . uoarbol_sub_host() . '/', 302); exit; }
         $path = '/arbol' . ($path === '/' ? '/' : $path);
     }
-    if (!preg_match('~^/arbol(?:/(ir/(\d+)|ir/tarjeta|ir/patro|ir/l/[a-z0-9]{6}|[a-zA-Z0-9]{6}|intercambio|bodas|xv|i/([a-z0-9]{6})))?/?$~', $path, $m)) { return; }
+    if (!preg_match('~^/arbol(?:/(ir/(\d+)|ir/tarjeta|ir/patro|ir/l/[a-z0-9]{6}|[a-zA-Z0-9]{6}|intercambio|bodas|xv|baby-shower|i/([a-z0-9]{6})))?/?$~', $path, $m)) { return; }
     global $wpdb;
+    if (isset($m[1]) && $m[1] === 'baby-shower') { /* v52: landing de baby shower */
+        status_header(200); header('Content-Type: text/html; charset=utf-8'); header('X-Frame-Options: SAMEORIGIN'); header('X-Content-Type-Options: nosniff'); header('Referrer-Policy: strict-origin-when-cross-origin');
+        $og = (string) get_option('uoarbol_og_bs', get_option('uoarbol_og', ''));
+        echo strtr(uoarbol_landing_bs(), array('%%URL%%' => esc_url('https://' . uoarbol_sub_host() . '/baby-shower/'), '%%CREAR%%' => esc_url('https://' . uoarbol_sub_host() . '/#ev=bshower'), '%%INICIO%%' => esc_url('https://' . uoarbol_sub_host() . '/'), '%%HOME%%' => esc_url(home_url('/')), '%%OG%%' => $og !== '' ? '<meta property="og:image" content="' . esc_url($og) . '">' : ''));
+        exit;
+    }
     if (isset($m[1]) && $m[1] === 'xv') { /* v40: landing de XV años */
         status_header(200); header('Content-Type: text/html; charset=utf-8'); header('X-Frame-Options: SAMEORIGIN'); header('X-Content-Type-Options: nosniff'); header('Referrer-Policy: strict-origin-when-cross-origin');
         $og = (string) get_option('uoarbol_og_xv', get_option('uoarbol_og', ''));
@@ -1679,6 +1686,183 @@ a{color:inherit}
  <h2>Que cada invitado te deje un recuerdo</h2>
  <p>Créalo hoy en 1 minuto y ten listo tu QR para tu gran noche.</p>
  <a class="btn btn-oro" href="%%CREAR%%">👑 Crear el árbol de mis XV gratis</a>
+</div></section>
+
+<footer class="pie"><div class="wrap">Hecho con cariño por <a href="%%HOME%%">UltraOfertas.mx</a> · <a href="%%INICIO%%">Mi Árbol</a></div></footer>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<script>try{var q=qrcode(0,"H");q.addData("%%URL%%");q.make();var d=document.getElementById("qrl");d.insertAdjacentHTML("afterbegin",q.createImgTag(6,0))}catch(e){}</script>
+</body>
+</html>
+HTML;
+}
+
+function uoarbol_landing_bs() {
+    return <<<'HTML'
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mi Árbol para tu baby shower: mensajes para tu bebé · Gratis</title>
+<meta name="description" content="Un QR en las mesas y cada invitado le deja a tu bebé un mensaje con foto, voz o video. Invitaciones con confirmación, mesa de regalos y álbum. Gratis.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="%%URL%%">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mi Árbol para tu baby shower · mensajes para tu bebé">
+<meta property="og:description" content="Un QR en las mesas y cada invitado te deja un mensaje con foto, voz o video. Gratis.">
+<meta property="og:url" content="%%URL%%">
+%%OG%%
+<meta name="theme-color" content="#24435c">
+<style>
+:root{--marfil:#f3f8fc;--papel:#fffdf8;--oro:#f0a7c1;--oro2:#3f7fae;--tinta:#24435c;--gris:#5f6f7c;--rosa:#ffe3ec;--verde:#2f8f6b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--tinta);background:var(--marfil);line-height:1.55;font-size:17px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:700;line-height:1.15;margin:0 0 12px}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:5;background:rgba(36,67,92,.96);color:#fff}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+.top b{font-size:17px;letter-spacing:.2px}.top b span{color:var(--oro)}
+.btn{display:inline-block;text-decoration:none;font-weight:800;border-radius:999px;padding:14px 24px;font-size:17px;border:0;cursor:pointer;text-align:center}
+.btn-oro{background:linear-gradient(180deg,#e3b5ef,#b07cc6);color:#2b1d14;box-shadow:0 8px 22px rgba(169,130,47,.35)}
+.btn-mini{padding:8px 16px;font-size:14px}
+.btn-claro{background:#fff;color:var(--tinta);border:2px solid #e6dccd}
+.hero{background:radial-gradient(1200px 500px at 80% -10%,#f1d9f5 0,transparent 60%),radial-gradient(900px 500px at -10% 110%,#efe1f7 0,transparent 60%),var(--marfil);padding:46px 0 40px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:34px;align-items:center}
+.kicker{display:inline-block;background:#fff;border:1px solid #ecdcc0;color:var(--oro2);font-weight:800;font-size:13.5px;letter-spacing:.6px;text-transform:uppercase;border-radius:999px;padding:6px 14px;margin-bottom:14px}
+.hero h1{font-size:46px}.hero h1 em{color:var(--oro2);font-style:italic}
+.hero p.lead{font-size:19px;color:#4b3d33;margin:0 0 22px}
+.gratis{display:block;margin-top:12px;color:var(--gris);font-size:14.5px}
+.tel{justify-self:center;width:290px;background:#1d140e;border-radius:38px;padding:12px;box-shadow:0 30px 60px rgba(43,29,20,.28)}
+.tel-in{background:linear-gradient(180deg,#fff9f0,#f6ebdb);border-radius:28px;padding:22px 16px;text-align:center;min-height:520px}
+.tel-in .t1{font-size:12px;letter-spacing:2px;color:var(--oro2);font-weight:800}
+.tel-in .t2{font-family:Georgia,serif;font-size:24px;margin:6px 0 2px}.tel-in .t3{font-family:Georgia,serif;font-style:italic;color:var(--oro2);font-size:22px}
+.arbolito{font-size:88px;line-height:1;margin:14px 0 6px}
+.cajitas{font-size:28px;letter-spacing:4px}
+.msj{background:#fff;border:1px solid #eadfcd;border-radius:16px;padding:10px 12px;text-align:left;font-size:13.5px;margin-top:12px;box-shadow:0 4px 12px rgba(0,0,0,.05)}
+.msj b{display:block;font-size:12.5px;color:var(--oro2)}
+.secc{padding:56px 0}.secc.blanca{background:var(--papel)}
+.secc h2{font-size:34px;text-align:center}.sub{text-align:center;color:var(--gris);max-width:640px;margin:0 auto 30px}
+.pasos{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:p}
+.paso{background:#fff;border:1px solid #ecdfcc;border-radius:20px;padding:22px 18px;position:relative}
+.paso .n{position:absolute;top:-14px;left:18px;background:var(--tinta);color:#fff;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px}
+.paso .ic{font-size:36px;margin:6px 0 8px}.paso h3{font-size:19px}.paso p{margin:0;color:#4b3d33;font-size:15.5px}
+.inc{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.it{background:#fff;border-radius:18px;padding:18px;border:1px solid #efe5d6}
+.it .ic{font-size:28px}.it h3{font-size:18px;margin:6px 0 4px}.it p{margin:0;font-size:15px;color:#4b3d33}
+.dia{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:center}
+.lista{list-style:none;padding:0;margin:0}.lista li{padding:10px 0 10px 34px;position:relative;border-bottom:1px dashed #e7dccb}
+.lista li i{position:absolute;left:0;top:9px;font-style:normal}
+.qr{background:#fffdf8;border:6px double var(--oro);border-radius:18px;padding:26px;text-align:center;max-width:340px;margin:0 auto;box-shadow:0 18px 40px rgba(0,0,0,.08)}
+.qr .cuad{width:160px;height:160px;margin:14px auto;position:relative}.qr .cuad img{width:100%;height:100%;image-rendering:pixelated}
+.qr .cuad b{position:absolute;inset:58px;box-shadow:0 0 0 4px #fff;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px}
+.qr p{margin:0;font-family:Georgia,serif;font-size:18px}.qr small{color:var(--gris)}
+.seg{background:var(--verde);color:#fff}.seg h2{color:#fff}.seg .sub{color:#d9e7e1}
+.seg .inc .it{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16)}.seg .it p{color:#e3eee9}
+.otros{text-align:center}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:18px 0 26px}
+.chips span{background:#fff;border:1px solid #ecdfcc;border-radius:999px;padding:9px 16px;font-weight:700;font-size:15.5px}
+.faq details{background:#fff;border:1px solid #ecdfcc;border-radius:16px;padding:16px 18px;margin-bottom:10px}
+.faq summary{font-weight:800;cursor:pointer}.faq p{margin:10px 0 0;color:#4b3d33}
+.final{background:linear-gradient(180deg,#3b1f4f,#5b2b6e);color:#fff;text-align:center;padding:56px 0}
+.final h2{color:#fff;font-size:34px}.final p{color:#e8dccd}
+.pie{background:#1d140e;color:#bfae9c;font-size:13.5px;text-align:center;padding:22px 0}
+.pie a{color:#e3b5ef}
+@media (max-width:860px){.hero .wrap,.dia{grid-template-columns:1fr}.hero h1{font-size:36px}.pasos{grid-template-columns:1fr 1fr}.inc{grid-template-columns:1fr 1fr}.tel{width:260px}.tel-in{min-height:460px}}
+@media (max-width:520px){.pasos,.inc{grid-template-columns:1fr}.secc h2,.final h2{font-size:28px}.hero{padding-top:30px}.btn{width:100%}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><b>Mi Árbol <span>· Baby shower</span></b><a class="btn btn-oro btn-mini" href="%%CREAR%%">Crear gratis</a></div></header>
+
+<section class="hero"><div class="wrap">
+ <div>
+  <span class="kicker">🍼 Gratis para tu baby shower</span>
+  <h1>Tu baby shower, <em>en mensajes para tu bebé</em></h1>
+  <p class="lead">Pon un QR en las mesas y cada invitado le deja a tu bebé un mensaje de cariño con una foto del baby shower, su voz o un video corto. Todo queda guardado en su árbol, para leerlo juntos ahora y cuando crezca.</p>
+  <a class="btn btn-oro" href="%%CREAR%%">🍼 Crear el árbol de mi baby shower</a>
+  <span class="gratis">Gratis · En 1 minuto · Tus invitados no tienen que descargar nada</span>
+ </div>
+ <div class="tel" aria-hidden="true"><div class="tel-in">
+  <div class="t1">EL BABY SHOWER DE</div><div class="t2">Mari y Sergio</div><div class="t3">🍼</div>
+  <div class="arbolito">🌳</div><div class="cajitas">🎁💝🎁</div>
+  <div class="msj"><b>Tía Lupe 📷</b>Bebé, te estamos esperando con muchísimo amor…</div>
+  <div class="msj"><b>Primo Beto 🎬</b>Te dejé un video del juego de los pañales 😂</div>
+ </div></div>
+</div></section>
+
+<section class="secc" id="como"><div class="wrap">
+ <h2>Así funciona</h2>
+ <p class="sub">Sin apps, sin registros complicados. Tú lo creas, tus invitados escanean y listo.</p>
+ <div class="pasos">
+  <div class="paso"><span class="n">1</span><div class="ic">🌳</div><h3>Crea tu árbol</h3><p>Pon sus nombres, la fecha y, si quieres, el lugar, la hora y si es niño, niña o sorpresa. Elige diseño y canción de cuna.</p></div>
+  <div class="paso"><span class="n">2</span><div class="ic">🖨️</div><h3>Imprime tu QR</h3><p>Te damos una tarjeta con QR de diseño elegante para las mesas, y tu enlace para mandarlo por WhatsApp.</p></div>
+  <div class="paso"><span class="n">3</span><div class="ic">💌</div><h3>Tus invitados escriben</h3><p>Escanean con la cámara del celular y te dejan su mensaje con foto, nota de voz o un video corto.</p></div>
+  <div class="paso"><span class="n">4</span><div class="ic">🎉</div><h3>Tú lo abres</h3><p>Los mensajes son secretos hasta el día que elijas. Los lees con tu pareja y los guardas para tu bebé.</p></div>
+ </div>
+</div></section>
+
+<section class="secc blanca" id="incluye"><div class="wrap">
+ <h2>Todo lo que incluye, gratis</h2>
+ <p class="sub">Pensado para antes, durante y después de tu baby shower.</p>
+ <div class="inc">
+  <div class="it"><div class="ic">📸</div><h3>Mensajes con foto</h3><p>Cada invitado sube una foto del baby shower junto a su mensaje.</p></div>
+  <div class="it"><div class="ic">🎬</div><h3>Mensajes en video</h3><p>Videos cortos de tus invitados: los juegos, la revelación y buenos deseos. Hasta 20 videos gratis.</p></div>
+  <div class="it"><div class="ic">🎙️</div><h3>Notas de voz</h3><p>Para la abuela que prefiere hablarle al bebé: hasta 30 segundos de cariño.</p></div>
+  <div class="it"><div class="ic">💌</div><h3>Invitaciones digitales</h3><p>Manda invitaciones por persona, pareja o familia, con lugares contados y confirmación de asistencia.</p></div>
+  <div class="it"><div class="ic">🎁</div><h3>Mesa de regalos</h3><p>Tu lista de lo que necesita el bebé, para que nadie repita los regalos. Con ideas de pañales, carriolas y más.</p></div>
+  <div class="it"><div class="ic">📖</div><h3>Tu álbum</h3><p>Sube hasta 10 fotos del embarazo o del ultrasonido para verlas en un carrusel con marcos de bebé.</p></div>
+  <div class="it"><div class="ic">📍</div><h3>Datos de tu fiesta</h3><p>Lugar, hora, si es niño, niña o sorpresa, ubicación en Google Maps y un mensaje para tus invitados.</p></div>
+  <div class="it"><div class="ic">👥</div><h3>Con tu familia</h3><p>Invita a tu pareja, tu mamá o quien organiza como co-dueños para ayudarte con todo.</p></div>
+  <div class="it"><div class="ic">🎵</div><h3>Diseño y música</h3><p>Móvil de nubes, osita con globos, biberón o tendedero de ropita, con canciones de cuna.</p></div>
+ </div>
+</div></section>
+
+<section class="secc" id="dia"><div class="wrap dia">
+ <div>
+  <h2 style="text-align:left">El día del baby shower</h2>
+  <ul class="lista">
+   <li><i>🪑</i>Pon la tarjeta con el QR en cada mesa o junto a la mesa de regalos.</li>
+   <li><i>📱</i>Sus invitados lo escanean con la cámara, sin descargar nada.</li>
+   <li><i>✍️</i>Escriben su nombre y su mensaje, y si quieren agregan foto, voz o video.</li>
+   <li><i>🎁</i>Su mensaje aparece como un regalo bajo tu árbol.</li>
+   <li><i>🔒</i>Nadie más lo puede leer: es solo para ustedes.</li>
+  </ul>
+ </div>
+ <div class="qr" aria-hidden="true"><small>NUESTRO BABY SHOWER</small><p>Mari y Sergio</p><div class="cuad" id="qrl"><b>❤️</b></div><p>Déjale un mensaje al bebé</p><small>Escanea con tu cámara y escríbele</small></div>
+</div></section>
+
+<section class="secc seg" id="privacidad"><div class="wrap">
+ <h2>Tus recuerdos, protegidos</h2>
+ <p class="sub">Fotos, voces y mensajes de tu familia merecen cuidado.</p>
+ <div class="inc">
+  <div class="it"><div class="ic">🔐</div><h3>Árbol privado</h3><p>Ponle contraseña y solo entra quien tú elijas.</p></div>
+  <div class="it"><div class="ic">🤫</div><h3>Mensajes secretos</h3><p>Solo tú los lees, y hasta el día que elijas.</p></div>
+  <div class="it"><div class="ic">🛡️</div><h3>Fotos cuidadas</h3><p>Filtro automático de contenido inapropiado y fotos protegidas contra descargas.</p></div>
+ </div>
+</div></section>
+
+<section class="secc blanca otros" id="otros"><div class="wrap">
+ <h2>No solo para baby shower</h2>
+ <p class="sub">Mi Árbol sirve para cualquier momento que valga la pena recordar. Los mismos mensajes secretos, con su propio diseño y música.</p>
+ <div class="chips"><span>🎂 Cumpleaños</span><span>💍 Bodas</span><span>👶 Bebés y baby shower</span><span>🎓 Graduaciones</span><span>💞 Aniversarios</span><span>🎄 Navidad</span><span>🎆 Año Nuevo</span><span>💐 Día de las Madres</span><span>💌 Amor y Amistad</span><span>🕯️ En memoria de alguien</span><span>📅 La fecha que tú elijas</span></div>
+ <a class="btn btn-claro" href="%%INICIO%%">🌳 Ver todos los eventos</a>
+</div></section>
+
+<section class="secc faq" id="preguntas"><div class="wrap" style="max-width:760px">
+ <h2>Preguntas frecuentes</h2>
+ <details><summary>¿Cuánto cuesta?</summary><p>Crear tu árbol y usarlo es gratis: invitaciones, QR, mensajes con foto, voz y video, mesa de regalos y álbum.</p></details>
+ <details><summary>¿Mis invitados tienen que descargar una app?</summary><p>No. Solo escanean el QR con la cámara del celular o abren el enlace que tú les mandes.</p></details>
+ <details><summary>¿Quién puede leer los mensajes?</summary><p>Solo tú y quien invites como co-dueño (por ejemplo tu pareja). Los mensajes quedan envueltos hasta el día que elijas.</p></details>
+ <details><summary>¿Cuánto dura un video?</summary><p>Hasta 15 segundos por invitado. El celular lo prepara antes de subirlo, así que no gasta muchos datos.</p></details>
+ <details><summary>¿Puedo usarlo si el baby shower ya pasó?</summary><p>Sí. Puedes crearlo para juntar los mensajes y fotos de quienes estuvieron.</p></details>
+ <details><summary>¿Puedo guardar todo de recuerdo?</summary><p>Sí. Dentro de tu árbol encuentras el botón «Descargar mi recuerdo» con las opciones para llevártelo.</p></details>
+</div></section>
+
+<section class="final"><div class="wrap">
+ <h2>Que cada invitado te deje un recuerdo</h2>
+ <p>Créalo hoy en 1 minuto y ten listo tu QR para el baby shower.</p>
+ <a class="btn btn-oro" href="%%CREAR%%">🍼 Crear el árbol de mi baby shower gratis</a>
 </div></section>
 
 <footer class="pie"><div class="wrap">Hecho con cariño por <a href="%%HOME%%">UltraOfertas.mx</a> · <a href="%%INICIO%%">Mi Árbol</a></div></footer>
@@ -2168,7 +2352,7 @@ function $(s,r){return (r||document).querySelector(s)}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function dinero(n){n=Number(n)||0;return '$'+n.toLocaleString('es-MX',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})}
 function toast(t){var x=$('#toast');x.textContent=t;x.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(function(){x.style.display='none'},2800)}
-function api(op,datos,post){if(op==='crear'&&datos&&(datos.ocasion==='boda'||datos.ocasion==='xv')&&typeof datosBodaC==='function')Object.assign(datos,datosBodaC());
+function api(op,datos,post){if(op==='crear'&&datos&&(datos.ocasion==='boda'||datos.ocasion==='xv'||datos.ocasion==='bshower')&&typeof datosBodaC==='function')Object.assign(datos,datosBodaC());
   var p=new URLSearchParams();p.set('action','uoarbol');p.set('op',op);
   for(var k in (datos||{})){p.set(k,datos[k])}
   if(C.codigo&&!p.has('acc')){var ta=accDe();if(ta)p.set('acc',ta)}
@@ -2347,13 +2531,14 @@ var EVENTOS={
   cumple:{n:'Cumpleaños',e:'🎂',f:'tú eliges el día',fecha:1,d:['cu-pastel','cu-globos','cu-pinata','cu-cupcakes'],m:['hbd','cucaracha','minueto','turca']},
   boda:{n:'Boda',e:'💍',f:'tú eliges el día',fecha:1,d:['bo-pastel','bo-arco','bo-anillos','bo-palomas'],m:['nupcial','canon','elisa','minueto']},
   xv:{n:'XV años',e:'👑',f:'tú eliges el día',fecha:1,d:['xv-corona','xv-vestido','xv-pastel','xv-mariposas'],m:['danubio','mananitas','canon','elisa']},
+  bshower:{n:'Baby shower',e:'🍼',f:'tú eliges el día',fecha:1,d:['bs-nubes','bs-osita','bs-biberon','bs-ropita'],m:['brahms','estrellita','minueto','canon']},
   amor:{n:'Amor y Amistad',e:'💌',f:'14 de febrero',d:['am-frasco','am-cartas','am-globo','am-arbol'],m:['alegria','canon','elisa','minueto']},
   mama:{n:'Día de las Madres',e:'💐',f:'10 de mayo',d:['ma-ramo','ma-jardin','ma-corazon','ma-mariposas'],m:['brahms','elisa','minueto','canon']},
   grad:{n:'Graduación',e:'🎓',f:'tú eliges el día',fecha:1,d:['gr-birretes','gr-pizarron','gr-cohete','gr-trofeo'],m:['alegria','turca','joy','minueto']},
   fecha:{n:'Otra fecha',e:'🎁',f:'aniversario, despedida…',fecha:1,d:['fe-estrellas','fe-caja','cu-globos','cu-pastel'],m:['hbd','alegria','canon','cucaracha']},
   memoria:{n:'En memoria',e:'🕯️',f:'siempre abierto',d:['me-velas','me-cielo','me-flores','me-arbol'],m:['canon','elisa','brahms','minueto']}
 };
-var EV_ORDEN=['navidad','anionuevo','reyes','cumple','boda','xv','amor','mama','grad','fecha'];
+var EV_ORDEN=['navidad','anionuevo','reyes','cumple','boda','xv','bshower','amor','mama','grad','fecha'];
 function evDe(r){return EVENTOS[r&&r.ocasion]||EVENTOS.navidad}
 function esArbol(t){return !!TEMAS[t]}
 /* ---- canciones: melodías de dominio público, tocadas por el propio navegador ---- */
@@ -2378,6 +2563,7 @@ var CANCIONES={
   minueto:{n:'Minueto en sol',b:.4,m:'D5 G4:.5 A4:.5 B4:.5 C5:.5 D5 G4 G4 E5 C5:.5 D5:.5 E5:.5 F#5:.5 G5 G4 G4 C5 D5:.5 C5:.5 B4:.5 A4:.5 B4 C5:.5 B4:.5 A4:.5 G4:.5 F#4 G4:.5 A4:.5 B4:.5 G4:.5 A4:3 D5 G4:.5 A4:.5 B4:.5 C5:.5 D5 G4 G4 E5 C5:.5 D5:.5 E5:.5 F#5:.5 G5 G4 G4 C5 D5:.5 C5:.5 B4:.5 A4:.5 B4 C5:.5 B4:.5 A4:.5 G4:.5 A4 B4:.5 A4:.5 G4:.5 F#4:.5 G4:3'},
   elisa:{n:'Para Elisa',b:.36,m:'E5:.5 D#5:.5 E5:.5 D#5:.5 E5:.5 B4:.5 D5:.5 C5:.5 A4:1.5 C4:.5 E4:.5 A4:.5 B4:1.5 E4:.5 G#4:.5 B4:.5 C5:1.5 E4:.5 E5:.5 D#5:.5 E5:.5 D#5:.5 E5:.5 B4:.5 D5:.5 C5:.5 A4:1.5 C4:.5 E4:.5 A4:.5 B4:1.5 E4:.5 C5:.5 B4:.5 A4:3'},
   nupcial:{n:'Marcha nupcial',b:.45,m:'G4 C5:.75 C5:.25 C5:2 G4 D5:.75 B4:.25 C5:2 G4 C5:.75 F5:.25 F5:1.5 E5:.5 D5:.75 C5:.25 B4:.75 C5:.25 D5:2 G4 C5:.75 C5:.25 C5:2 G4 D5:.75 B4:.25 C5:2 G4 C5:.75 F5:.25 E5:.75 D5:.25 C5:.75 B4:.25 A4:.75 B4:.25 C5:3'},
+  estrellita:{n:'Estrellita, ¿dónde estás?',b:.42,m:'C4 C4 G4 G4 A4 A4 G4:2 F4 F4 E4 E4 D4 D4 C4:2 G4 G4 F4 F4 E4 E4 D4:2 G4 G4 F4 F4 E4 E4 D4:2 C4 C4 G4 G4 A4 A4 G4:2 F4 F4 E4 E4 D4 D4 C4:3'},
   brahms:{n:'Canción de cuna',b:.45,m:'E4:.5 E4:.5 G4:2 E4:.5 E4:.5 G4:2 E4:.5 G4:.5 C5 B4:1.5 A4:.5 A4 G4 D4:.5 E4:.5 F4 D4 D4:.5 E4:.5 F4:2 D4:.5 F4:.5 B4:.5 A4:.5 G4 B4 C5:3 C4:.5 C4:.5 C5:2 A4:.5 F4:.5 G4:2 E4:.5 C4:.5 F4 G4 A4 G4:2 C4:.5 C4:.5 C5:2 A4:.5 F4:.5 G4:2 E4:.5 C4:.5 F4 E4 D4 C4:3'}
 };
 var NOTAS={C:0,'C#':1,Db:1,D:2,'D#':3,Eb:3,E:4,F:5,'F#':6,Gb:6,G:7,'G#':8,Ab:8,A:9,'A#':10,Bb:10,B:11};
@@ -2672,6 +2858,7 @@ function ciudad(y,col,seed){var s='',x=0,k=0;while(x<400){var w=18+rnd(k+seed)*2
 var AMIS='<text x="200" y="34" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="900" font-size="21" fill="#fff">¡Feliz día del Amor y la Amistad!</text>';
 /* v22: boda */
 var XVT='<text x="200" y="34" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="900" font-size="21" fill="#fff">¡Felices XV! 👑</text>';
+var BST='<text x="200" y="34" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="900" font-size="21" fill="#fff">¡Bienvenido, bebé! 🍼</text>';
 var BODAT='<text x="200" y="34" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="900" font-size="21" fill="#fff">¡Vivan los novios! 💍</text>';
 function rosaB(x,y,r,c){var p='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+r+'" fill="'+c+'"/>';for(var k=0;k<3;k++){var rr=r*(.78-k*.22);p+='<path d="M'+(x-rr).toFixed(1)+' '+y.toFixed(1)+' a'+rr.toFixed(1)+' '+rr.toFixed(1)+' 0 1 1 '+(rr*2).toFixed(1)+' 0" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1.3" transform="rotate('+(k*70)+' '+x.toFixed(1)+' '+y.toFixed(1)+')"/>'}return p}
 var ESC={
@@ -2994,6 +3181,52 @@ var ESC={
   s+='<path d="M-10 440 Q200 404 410 440Z" fill="#fff" opacity=".6"/>';
   var n=R.length,max=26;for(var i=0;i<Math.min(n,max);i++){var g=R[i],x=26+rnd(i+811)*348,y=80+rnd(i+812)*320;if(Math.abs(x-200)<100&&y>110&&y<310)x=x<200?x-100:x+100;x=Math.max(24,Math.min(376,x));var c=colDe(g);
    s+=adG(i,mar(x,y,.9,c,'#fff',((rnd(i+813)-.5)*40).toFixed(0))+emoT(x,y+26,8,g.emoji),'fl')}
+  return s+mas(n,max,350,425)}},
+'bs-nubes':{n:'Móvil de nubes',t:'El baby shower de',claro:1,bg:'linear-gradient(175deg,#e3f3ff,#bfdff7 55%,#f3e8ff)',img:['#bfdff7','#5b8db8'],fx:'chispas',
+ svg:function(R){var s=BST.replace('fill="#fff"','fill="#2f5d86"');
+  function nube(x,y,k,o){return '<g opacity="'+(o||1)+'" fill="#fff"><ellipse cx="'+x+'" cy="'+y+'" rx="'+(34*k)+'" ry="'+(16*k)+'"/><circle cx="'+(x-14*k)+'" cy="'+(y-8*k)+'" r="'+(15*k)+'"/><circle cx="'+(x+10*k)+'" cy="'+(y-13*k)+'" r="'+(19*k)+'"/></g>'}
+  s+=nube(60,110,1,.7)+nube(340,150,.8,.7)+nube(320,380,1.3,.9)+nube(80,400,1.5,.95)+nube(200,428,2.2,1);
+  s+='<circle cx="330" cy="70" r="20" fill="#fff3c2"/><circle cx="339" cy="63" r="17" fill="#cde6fa"/>';
+  s+='<g class="fl"><path d="M200 44 L200 66" stroke="#c9a46a" stroke-width="3"/><path d="M40 84 Q200 52 360 84" stroke="#c9a46a" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="200" cy="66" r="6" fill="#e9c98a"/></g>';
+  var n=R.length,max=24;for(var i=0;i<Math.min(n,max);i++){var g=R[i],c=i%8,f=Math.floor(i/8),x=52+c*42.3+(f%2?18:0),top=84-Math.sin(Math.PI*(x-40)/320)*30,y=136+f*78+(c%2?18:0);x=Math.min(372,x);
+   s+='<path d="M'+x.toFixed(0)+' '+top.toFixed(0)+' L'+x.toFixed(0)+' '+(y-14).toFixed(0)+'" stroke="#9fb9d1" stroke-width="1.2" stroke-dasharray="'+(f?'3 3':'0')+'"/>';
+   s+=adG(i,'<path d="'+estrellaP(x,y,15)+'" fill="'+colDe(g)+'" stroke="#fff" stroke-width="2"/>'+emoT(x,y+1,9,g.emoji),'fl')}
+  return s+mas(n,max,350,425)}},
+'bs-osita':{n:'Osita con globos',t:'El baby shower de',claro:1,bg:'linear-gradient(175deg,#fff0f5,#fbd5e3 55%,#ffe9d6)',img:['#fbd5e3','#c55a86'],fx:'petalos',
+ svg:function(R){var s=BST.replace('fill="#fff"','fill="#a3416d"');
+  for(var k=0;k<18;k++){s+='<circle cx="'+(rnd(k+931)*400).toFixed(0)+'" cy="'+(60+rnd(k+932)*330).toFixed(0)+'" r="'+(1.5+rnd(k+933)*2.5).toFixed(1)+'" fill="#fff" opacity=".8"/>'}
+  s+='<path d="M-10 440 Q200 392 410 440Z" fill="#f6c2d6"/>';
+  var H=[];for(var f=0;f<4;f++){var cnt=4+f*2,yy=86+f*52,half=50+f*36;for(var c=0;c<cnt;c++)H.push([200-half+(cnt>1?c*(2*half)/(cnt-1):0)+(f%2?0:6),yy])}
+  var n=R.length,max=H.length;
+  for(var i=0;i<Math.min(n,max);i++){var p=H[i];s+='<path d="M'+p[0].toFixed(0)+' '+(p[1]+20)+' Q'+((p[0]+222)/2).toFixed(0)+' '+(p[1]+90)+' 224 336" stroke="#d99ab5" stroke-width="1" fill="none"/>'}
+  s+='<g class="fl"><circle cx="160" cy="318" r="14" fill="#c99067"/><circle cx="240" cy="318" r="14" fill="#c99067"/><circle cx="160" cy="318" r="7" fill="#f2c9a8"/><circle cx="240" cy="318" r="7" fill="#f2c9a8"/>';
+  s+='<ellipse cx="200" cy="392" rx="52" ry="44" fill="#c99067"/><ellipse cx="200" cy="398" rx="30" ry="26" fill="#f2c9a8"/><circle cx="200" cy="340" r="40" fill="#c99067"/><ellipse cx="200" cy="352" rx="18" ry="13" fill="#f2c9a8"/>';
+  s+='<circle cx="186" cy="334" r="4.5" fill="#3a2418"/><circle cx="214" cy="334" r="4.5" fill="#3a2418"/><ellipse cx="200" cy="347" rx="5" ry="3.5" fill="#3a2418"/><path d="M193 356 Q200 362 207 356" stroke="#3a2418" stroke-width="2" fill="none"/>';
+  s+='<circle cx="178" cy="348" r="5" fill="#f59ab8" opacity=".6"/><circle cx="222" cy="348" r="5" fill="#f59ab8" opacity=".6"/><path d="M186 306 l14 8 l14 -8 l-4 14 l-20 0z" fill="#f47aa8"/><circle cx="200" cy="312" r="4" fill="#ffd1e2"/>';
+  s+='<ellipse cx="234" cy="362" rx="12" ry="10" fill="#c99067"/></g>';
+  for(var j=0;j<Math.min(n,max);j++){var g=R[j],q=H[j];s+=adG(j,'<ellipse cx="'+q[0].toFixed(0)+'" cy="'+q[1]+'" rx="15" ry="18" fill="'+colDe(g)+'"/><path d="M'+(q[0]-3).toFixed(0)+' '+(q[1]+19)+' l3 -3 l3 3z" fill="'+colDe(g)+'"/><ellipse cx="'+(q[0]-5).toFixed(0)+'" cy="'+(q[1]-7)+'" rx="4" ry="6" fill="#fff" opacity=".45"/>'+emoT(q[0],q[1]+1,9,g.emoji),'fl')}
+  for(var e=n;e<Math.min(max,n+5);e++){var r2=H[e];s+='<ellipse cx="'+r2[0].toFixed(0)+'" cy="'+r2[1]+'" rx="11" ry="13" fill="#fff" opacity=".7"/>'}
+  return s+mas(n,max,350,425)}},
+'bs-biberon':{n:'Biberón y burbujas',t:'El baby shower de',claro:1,bg:'linear-gradient(175deg,#e8fbf3,#c3eedc 55%,#fff6d8)',img:['#c3eedc','#2f8f6b'],fx:'chispas',
+ svg:function(R){var s=BST.replace('fill="#fff"','fill="#22715a"');
+  s+='<path d="M-10 440 Q200 400 410 440Z" fill="#a9e3cb"/>';
+  s+='<g class="fl"><path d="M186 74 Q200 54 214 74 L218 98 L182 98Z" fill="#f7c873"/><rect x="170" y="96" width="60" height="22" rx="8" fill="#66c7a2"/>';
+  s+='<path d="M160 118 L240 118 Q252 124 252 140 L252 360 Q252 392 220 392 L180 392 Q148 392 148 360 L148 140 Q148 124 160 118Z" fill="#fff" fill-opacity=".85" stroke="#66c7a2" stroke-width="4"/>';
+  s+='<path d="M151 250 L249 250 L249 360 Q249 389 220 389 L180 389 Q151 389 151 360Z" fill="#fff5dc"/>';
+  for(var m=0;m<5;m++){s+='<path d="M232 '+(160+m*42)+' L248 '+(160+m*42)+'" stroke="#66c7a2" stroke-width="3"/>'}
+  s+='<path d="M170 140 Q166 220 172 300" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".9"/><path d="M188 300 l12 -10 l12 10 l-12 12z" fill="#f59ab8"/></g>';
+  var n=R.length,max=26,k=0;for(var i=0;i<Math.min(n,max);i++){var g=R[i],x,y,t=0;do{x=26+rnd(i*7+k+951)*348;y=70+rnd(i*7+k+952)*330;k++;t++}while(t<20&&x>132&&x<268&&y>50&&y<408);
+   var r=13+rnd(i+953)*6;s+=adG(i,'<circle cx="'+x.toFixed(0)+'" cy="'+y.toFixed(0)+'" r="'+r.toFixed(0)+'" fill="'+colDe(g)+'" fill-opacity=".85" stroke="#fff" stroke-width="2"/><circle cx="'+(x-r*.35).toFixed(0)+'" cy="'+(y-r*.4).toFixed(0)+'" r="'+(r*.22).toFixed(1)+'" fill="#fff" opacity=".8"/>'+emoT(x,y+1,9,g.emoji),'fl')}
+  return s+mas(n,max,350,425)}},
+'bs-ropita':{n:'Tendedero de ropita',t:'El baby shower de',claro:1,bg:'linear-gradient(175deg,#fffbe6,#ffefb3 55%,#e3f3ff)',img:['#ffefb3','#b0841c'],fx:'petalos',
+ svg:function(R){var s=BST.replace('fill="#fff"','fill="#8a6514"');
+  s+='<circle cx="60" cy="80" r="26" fill="#ffd95a"/><path d="M-10 440 Q200 404 410 440Z" fill="#cfe9b8"/>';
+  s+='<rect x="18" y="96" width="8" height="330" rx="3" fill="#b98a4a"/><rect x="374" y="96" width="8" height="330" rx="3" fill="#b98a4a"/>';
+  function body(x,y,c){return '<path d="M'+(x-13)+' '+(y-14)+' L'+(x-5)+' '+(y-16)+' Q'+x+' '+(y-10)+' '+(x+5)+' '+(y-16)+' L'+(x+13)+' '+(y-14)+' L'+(x+19)+' '+(y-4)+' L'+(x+12)+' '+(y)+' L'+(x+12)+' '+(y+16)+' Q'+(x+6)+' '+(y+24)+' '+(x+3)+' '+(y+22)+' L'+(x-3)+' '+(y+22)+' Q'+(x-6)+' '+(y+24)+' '+(x-12)+' '+(y+16)+' L'+(x-12)+' '+(y)+' L'+(x-19)+' '+(y-4)+'Z" fill="'+c+'" stroke="#fff" stroke-width="1.6"/><rect x="'+(x-2)+'" y="'+(y-21)+'" width="4" height="9" rx="1" fill="#d9a25a"/>'}
+  var n=R.length,max=24;for(var f=0;f<3;f++){var y0=118+f*100;s+='<path d="M22 '+y0+' Q200 '+(y0+26)+' 378 '+y0+'" stroke="#8a7a62" stroke-width="2" fill="none"/>'}
+  for(var i=0;i<Math.min(n,max);i++){var g=R[i],f2=Math.floor(i/8),c=i%8,x=48+c*43.4,y0=118+f2*100,y=y0+26*(1-Math.pow((x-200)/178,2))+20;
+   s+=adG(i,body(x,y,colDe(g))+emoT(x,y+5,9,g.emoji),'fl')}
+  for(var j=n;j<Math.min(max,n+4);j++){var c2=j%8,f3=Math.floor(j/8),xx=48+c2*43.4,yy=118+f3*100+26*(1-Math.pow((xx-200)/178,2))+20;s+=body(xx,yy,'#fff')}
   return s+mas(n,max,350,425)}}
 };
 function escenaNueva(regalos,opt){
@@ -3408,6 +3641,7 @@ function invPinta(x){var b=x.boda||{},nom=b.n1&&b.n2?b.n1+' & '+b.n2:String(x.no
 var BODA_K=[['n1','Nombre de uno de los novios','Ej. Mari',40],['n2','Nombre del otro','Ej. Sergio',40],['cer','Iglesia o lugar de la ceremonia','Ej. Parroquia de San Miguel',90],['rec','Lugar de la recepción','Ej. Hacienda Los Laureles',90],['ciu','Ciudad','Ej. Cozumel, Quintana Roo',60],['pad','Padrinos','Ej. Ana y Luis Pérez',140],['hor','Hora de la ceremonia','Ej. 5:00 pm',30],['ves','Código de vestimenta','Ej. Formal',40],['map','Enlace de Google Maps del lugar','https://maps.app.goo.gl/…',300],['msj','Mensaje para la invitación','Ej. Queremos que seas parte de nuestro gran día',200]];
 /* ---- v40: eventos de fiesta (boda, XV años): textos, datos, retos y marcos de cada uno ---- */
 var XV_K=[['n1','Nombre de la quinceañera','Ej. Valeria',40],['n2','Chambelán de honor (opcional)','Ej. Diego',40],['cer','Iglesia de la misa','Ej. Parroquia de Guadalupe',90],['rec','Salón de la fiesta','Ej. Salón Los Arcos',90],['ciu','Ciudad','Ej. Mérida, Yucatán',60],['pad','Padrinos','Ej. Rosa y Luis Pérez',140],['hor','Hora','Ej. 7:00 pm',30],['ves','Código de vestimenta','Ej. Formal, colores pastel',40],['map','Enlace de Google Maps del lugar','https://maps.app.goo.gl/…',300],['msj','Mensaje para la invitación','Ej. Quiero que seas parte de esta noche tan especial',200]];
+var BS_K=[['n1','Nombre de la mamá','Ej. Mari',40],['n2','Nombre del papá (opcional)','Ej. Sergio',40],['cer','Nombre del bebé (si ya lo tienen)','Ej. Zazil',90],['rec','Lugar del baby shower','Ej. Casa de la abuela Rosa',90],['ciu','Ciudad','Ej. Cozumel, Quintana Roo',60],['pad','Quién lo organiza (opcional)','Ej. Tía Lupe',140],['hor','Hora','Ej. 5:00 pm',30],['ves','¿Niño, niña o sorpresa?','Ej. Niña',40],['map','Enlace de Google Maps del lugar','https://maps.app.goo.gl/…',300],['msj','Mensaje para la invitación','Ej. Acompáñanos a celebrar la llegada de nuestro bebé',200]];
 var FIES={boda:{e:'💍',et:'NUESTRA BODA',ev:'la boda',evC:'boda',quien:'los novios',dia:'¿Qué día es la boda?',datos:'💍 Datos de su boda',ya:'La boda ya fue. ¡Gracias por acompañarlos!',cab:'¡Vivan los novios! 💍',reto:'Tu reto de la boda',pl:1,
     inv:function(n){return n+' te invitan a su boda'},tit:function(n){return 'Invitación a la boda de '+n},
     retos:['','Tómate una selfie con los novios 📸','Brinda con alguien que no conocías 🥂','Baila una canción completa 💃','Foto con la persona más elegante de tu mesa 👔','Pídele a un abuelito su mejor consejo de matrimonio 👴','Foto del detalle más bonito de la decoración 🌸','Que toda tu mesa salude a la cámara 👋','Foto con quien vino de más lejos ✈️','Cuéntales cómo conociste a los novios 💌','Foto de tus zapatos en la pista 👠','Haz reír a alguien de la familia de los novios 😂','Foto del primer baile de los novios 💞'],
@@ -3415,9 +3649,13 @@ var FIES={boda:{e:'💍',et:'NUESTRA BODA',ev:'la boda',evC:'boda',quien:'los no
   xv:{e:'👑',et:'MIS XV AÑOS',ev:'los XV años',evC:'XV años',quien:'la quinceañera',dia:'¿Qué día son los XV años?',datos:'👑 Datos de los XV años',ya:'La fiesta ya fue. ¡Gracias por acompañarla!',cab:'¡Felices XV! 👑',reto:'Tu reto de la fiesta',pl:0,
     inv:function(n){return n+' te invita a sus XV años'},tit:function(n){return 'Invitación a los XV años de '+n},
     retos:['','Tómate una selfie con la quinceañera 📸','Baila el vals o la sorpresa con alguien 💃','Foto con la corte de chambelanes 🕺','Pídele a un abuelito un consejo para la quinceañera 👴','Foto del pastel antes de que lo partan 🎂','Que toda tu mesa salude a la cámara 👋','Foto con quien vino de más lejos ✈️','Cuéntale tu recuerdo favorito con ella 💌','Foto de tus zapatos en la pista 👠','Haz reír a alguien de su familia 😂','Video cantándole las mañanitas 🎶','Foto del momento de la última muñeca 🪆'],
-    qr:['Gracias por acompañarme en esta noche tan especial.','Escanea el código y déjame un mensaje bonito','y una foto de la fiesta. Los voy a leer con mucho','cariño cuando termine la celebración. 💜']}};
+    qr:['Gracias por acompañarme en esta noche tan especial.','Escanea el código y déjame un mensaje bonito','y una foto de la fiesta. Los voy a leer con mucho','cariño cuando termine la celebración. 💜']},
+  bshower:{e:'🍼',et:'NUESTRO BABY SHOWER',ev:'el baby shower',evC:'baby shower',quien:'los papás',dia:'¿Qué día es el baby shower?',datos:'🍼 Datos del baby shower',ya:'El baby shower ya fue. ¡Gracias por acompañarlos!',cab:'¡Bienvenido, bebé! 🍼',reto:'Tu reto del baby shower',pl:1,
+    inv:function(n){return n+(/ & /.test(n)?' te invitan':' te invita')+' a su baby shower'},tit:function(n){return 'Invitación al baby shower de '+n},
+    retos:['','Tómate una selfie con la futura mamá 📸','Adivina cuánto mide la pancita 📏','Escríbele al bebé tu mejor consejo 💌','Foto con el regalo más chiquito 🧦','Cántale una canción de cuna al bebé 🎶','Que toda tu mesa salude a la cámara 👋','Foto con quien vino de más lejos ✈️','Apuesta: ¿a quién se va a parecer? 👶','Foto de la mesa de postres 🧁','Haz reír a la futura mamá 😂','Video con tu deseo para el bebé 🎬','Foto con los futuros abuelos 👵'],
+    qr:['Gracias por acompañarnos a esperar a nuestro bebé.','Escanea el código y déjale un mensaje bonito','y una foto del baby shower. Los leeremos','con mucho cariño y se los guardaremos. 💙']}};
 function fiesDe(r){return r&&FIES[r.ocasion]||null}
-function camposDe(oc){return oc==='xv'?XV_K:BODA_K}
+function camposDe(oc){return oc==='xv'?XV_K:(oc==='bshower'?BS_K:BODA_K)}
 function bodaCamposHTML(){return '<div id="c-boda-w" class="oculto c-boda"><span style="font-weight:800;font-size:14.5px;display:block;margin:12px 0 2px">💍 Datos de su boda <small style="font-weight:600;color:var(--gris)">(opcionales)</small></span><p class="pz-n" style="margin:0 0 8px">Con estos datos su árbol, la tarjeta con el QR y el libro de recuerdos dirán quién se casa, cuándo y dónde. Pueden dejarlos en blanco o completarlos después.</p><div class="bd-g">'+BODA_K.map(function(k){return '<label class="campo"><span>'+k[1]+'</span><input id="c-b'+k[0]+'" maxlength="'+k[3]+'" placeholder="'+k[2]+'"></label>'}).join('')+'</div></div>'}
 function datosBodaC(){var o={};BODA_K.forEach(function(k){var x=document.getElementById('c-b'+k[0]);o['b_'+k[0]]=x?x.value.trim():''});return o}
 document.addEventListener('input',function(e){var id=e.target&&e.target.id;if(id!=='c-bn1'&&id!=='c-bn2')return;var n=$('#c-nombre'),a=$('#c-bn1').value.trim(),b=$('#c-bn2').value.trim();if(!n)return;if(n.value.trim()===''||n.getAttribute('data-auto')==='1'){n.value=(a&&b)?a+' y '+b:(a||b);n.setAttribute('data-auto','1')}});
@@ -3429,7 +3667,7 @@ document.addEventListener('contextmenu',function(e){if(e.target.closest('img,vid
 document.addEventListener('dragstart',function(e){if(e.target.tagName==='IMG')e.preventDefault()});
 /* ---- v30: álbum: ordenar, notas por foto, marco por tipo de evento y carrusel ---- */
 var MARCOS={xv:['Princesa','Mariposas','Glamour dorado','Rosas y tiara'],bebe:['Luna y nubes','Osita y globos (niña)','Osito y globos (niño)','Arcoíris y solecitos','Jirafita en las nubes','Estrellas (niño)','Estrellas (niña)'],boda:['Dorado con flores','Rosas de acuarela','Filigrana dorada','Eucalipto','Noche dorada'],gen:['Dorado clásico','Flores','Polaroid','Noche elegante']};
-function famDe(r){return r.tipo==='bebe'?'bebe':(r.ocasion==='boda'?'boda':(r.ocasion==='xv'?'xv':'gen'))}
+function famDe(r){return (r.tipo==='bebe'||r.ocasion==='bshower')?'bebe':(r.ocasion==='boda'?'boda':(r.ocasion==='xv'?'xv':'gen'))}
 function mfDe(r){var e=estiloDe(r)||{};return +(e.mf||((r.boda||{}).mar)||1)}
 function albEditorHTML(r,n0){var A=r.album||[],fam=famDe(r),mk=mfDe(r),na=(n0==null?2:n0)+1;
   return '<div class="pz-albw" data-na="'+na+'">'+pzT(na,'📸 Tu álbum de fotos','Hasta 10 fotos. Los invitados las ven en chiquito y, cuando dejan su regalo, abren el álbum completo con su marco y tus notas.')+
@@ -3521,7 +3759,7 @@ function qrTarjeta(r){return qrLib().then(function(qrcode){
   ramita(78,96,1,1.1);ramita(W-78,96,-1,1.1);ramita(78,H-96,1,-1.1);ramita(W-78,H-96,-1,-1.1);
   x.textAlign='center';
   /* encabezado */
-  if(boda&&r.ocasion==='boda'){x.save();x.strokeStyle=ORO;x.lineWidth=6;x.beginPath();x.arc(W/2-20,190,30,0,7);x.stroke();x.beginPath();x.arc(W/2+20,190,30,0,7);x.stroke();x.restore()}if(boda&&r.ocasion==='xv'){try{x.save();x.globalAlpha=.95;x.font='80px serif';x.fillText('👑',W/2,225);x.restore()}catch(_){}}
+  if(boda&&r.ocasion==='boda'){x.save();x.strokeStyle=ORO;x.lineWidth=6;x.beginPath();x.arc(W/2-20,190,30,0,7);x.stroke();x.beginPath();x.arc(W/2+20,190,30,0,7);x.stroke();x.restore()}if(boda&&r.ocasion==='xv'){try{x.save();x.globalAlpha=.95;x.font='80px serif';x.fillText('👑',W/2,225);x.restore()}catch(_){}}if(boda&&r.ocasion==='bshower'){try{x.save();x.globalAlpha=.95;x.font='80px serif';x.fillText('🍼',W/2,225);x.restore()}catch(_){}}
   else{x.font='72px serif';x.fillText(evDe(r).e,W/2,215)}
   x.fillStyle=ORO;x.font='800 34px Nunito,sans-serif';var et=(boda?FQ.et:evDe(r).n.toUpperCase());x.fillText(et.split('').join(String.fromCharCode(8202)),W/2,280);
   var nom=boda?bodaNombres(r):r.nombre,fs=118;x.font='italic 900 '+fs+'px Fraunces,Georgia,serif';while(x.measureText(nom).width>W-260&&fs>50){fs-=4;x.font='italic 900 '+fs+'px Fraunces,Georgia,serif'}
@@ -3624,6 +3862,7 @@ function pwIncluye(){try{return localStorage.getItem(pwK()+'_inc')!=='0'}catch(e
 function textoBase(r){var n=r.nombre,ab=r.abierto,f=r.abre_txt,cuando=function(pre){return ab?'':(pre||'; lo abro el ')+f},oc=r.ocasion;
   if(r.tipo==='recuerdo')return '🕯️ Hicimos un árbol en memoria de '+n+' para recordarle con todo nuestro cariño. Si quieres, déjale un mensaje, un recuerdo o una foto. Gracias por acompañarnos 🤍';
   if(r.tipo==='bebe')return '👶💛 ¡Hola! Te invitamos al árbol de '+n+', la nueva alegría de nuestra familia. Es un rinconcito donde la familia y los amigos más cercanos le dejan mensajes, buenos deseos y recuerdos para que los lea cuando crezca. Nos encantaría que le dejaras unas palabras'+cuando('; los abrimos el ')+'. ¡Con mucho cariño te lo agradecemos! 🤍';
+  if(oc==='bshower'){var bb=r.boda||{},nb=bb.n1&&bb.n2?bb.n1+' y '+bb.n2:(bb.n1||n);return '🍼 ¡Nuestro baby shower! Este es el árbol de nuestro bebé, de '+nb+'. Déjale un mensaje bonito y, si quieres, una foto o un video del baby shower: lo vamos a guardar con muchísimo cariño. 💙'}
   if(oc==='xv'){var bx=r.boda||{},nx=bx.n1||n;return '👑 ¡Mis XV años! Este es el árbol de mi fiesta, '+nx+'. Déjame un mensaje bonito y, si quieres, una foto o un video de la fiesta: los voy a leer con muchísimo cariño'+(ab?'':' al terminar la celebración')+'. 💜'}
   if(oc==='boda'){var b=r.boda||{},ns=b.n1&&b.n2?b.n1+' y '+b.n2:n;return '💍 ¡Nos casamos! Este es el árbol de nuestra boda, '+ns+'. Déjanos un mensaje bonito y, si quieres, una foto de la fiesta: los vamos a leer con muchísimo cariño'+(ab?'':' al terminar la celebración')+'. ¡Gracias por ser parte de nuestro día! 💛'}
   if(r.tipo==='familia')return '👨‍👩‍👧 Este es el árbol de '+(/^familia\b/i.test(n)?'la ':'')+n+'. Si eres de la familia o nos conoces, déjanos un mensaje o tus buenos deseos para toda la familia'+cuando('; lo abrimos todos juntos el ')+'. ¡Gracias! 💛';
@@ -3856,7 +4095,7 @@ var BPAQ=[{n:'Básico',e:'📖',it:['Libro de recuerdos en PDF con diseño de bo
 var BMAR=['Dorado con flores','Rosas de acuarela','Filigrana dorada','Eucalipto','Noche dorada'];
 function bodaSlug(t){return String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||'boda'}
 /* v40: textos de boda adaptados a XV años */
-function txv(h,r){r=r||estado;if(!r||r.ocasion!=='xv'||typeof h!=='string')return h;var R=[[/Llévense su boda de recuerdo/g,'Llévate tus XV años de recuerdo'],[/Nuestra boda/g,'Mis XV años'],[/NUESTRA BODA/g,'MIS XV AÑOS'],[/nuestra boda/g,'mis XV años'],[/de boda/g,'de XV años'],[/su boda/g,'sus XV años'],[/la boda/g,'la fiesta'],[/Gracias por ser parte de nuestro día/g,'Gracias por ser parte de mi noche'],[/Lo que nos dejaron/g,'Lo que me dejaron'],[/Nuestra historia/g,'Mi historia'],[/sus invitados/g,'tus invitados'],[/Sus invitados/g,'Tus invitados'],[/Tienen /g,'Tienes '],[/guarden/g,'guarda'],[/quieran/g,'quieras'],[/Elijan/g,'Elige'],[/ustedes/g,'tú'],[/Ya tienen/g,'Ya tienes'],[/pagan/g,'pagas'],[/prefieren/g,'prefieres'],[/sus mensajes/g,'tus mensajes'],[/su libro, sus fotos/g,'tu libro, tus fotos'],[/💍/g,'👑'],[/los novios/g,'la quinceañera']];R.forEach(function(p){h=h.replace(p[0],p[1])});return h}
+function txv(h,r){r=r||estado;if(r&&r.ocasion==='bshower'&&typeof h==='string'){[[/Llévense su boda de recuerdo/g,'Llévense su baby shower de recuerdo'],[/Nuestra boda/g,'Nuestro baby shower'],[/NUESTRA BODA/g,'NUESTRO BABY SHOWER'],[/nuestra boda/g,'nuestro baby shower'],[/de boda/g,'de baby shower'],[/su boda/g,'su baby shower'],[/la boda/g,'el baby shower'],[/💍/g,'🍼'],[/los novios/g,'los papás'],[/Vivan los novios/g,'Bienvenido, bebé']].forEach(function(p){h=h.replace(p[0],p[1])});return h}if(!r||r.ocasion!=='xv'||typeof h!=='string')return h;var R=[[/Llévense su boda de recuerdo/g,'Llévate tus XV años de recuerdo'],[/Nuestra boda/g,'Mis XV años'],[/NUESTRA BODA/g,'MIS XV AÑOS'],[/nuestra boda/g,'mis XV años'],[/de boda/g,'de XV años'],[/su boda/g,'sus XV años'],[/la boda/g,'la fiesta'],[/Gracias por ser parte de nuestro día/g,'Gracias por ser parte de mi noche'],[/Lo que nos dejaron/g,'Lo que me dejaron'],[/Nuestra historia/g,'Mi historia'],[/sus invitados/g,'tus invitados'],[/Sus invitados/g,'Tus invitados'],[/Tienen /g,'Tienes '],[/guarden/g,'guarda'],[/quieran/g,'quieras'],[/Elijan/g,'Elige'],[/ustedes/g,'tú'],[/Ya tienen/g,'Ya tienes'],[/pagan/g,'pagas'],[/prefieren/g,'prefieres'],[/sus mensajes/g,'tus mensajes'],[/su libro, sus fotos/g,'tu libro, tus fotos'],[/💍/g,'👑'],[/los novios/g,'la quinceañera']];R.forEach(function(p){h=h.replace(p[0],p[1])});return h}
 function bodaPremHTML(r){return txv(bodaPremHTML0(r),r)}
 function bodaPremHTML0(r){var P=r.bprecios||[99,149,199],nv=r.nivel||0,listo=r.regalos.length>0&&r.abierto,h='';
   function tarjeta(k,dif){var p=BPAQ[k-1];return '<div class="bp-t'+(k===2?' dest':'')+'"><div class="bp-n">'+p.e+' '+p.n+'</div><div class="bp-p">$'+dif+' <small>MXN'+(nv?' · solo la diferencia':'')+'</small></div><ul>'+p.it.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>'+(C.pp?'<button class="btn '+(k===2?'btn-oro':'btn-pino')+' btn-sm" data-bpaq="'+k+'">'+(nv?'Subir a '+p.n:'Quiero el '+p.n)+'</button>':'')+'</div>'}
