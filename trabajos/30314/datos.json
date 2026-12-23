@@ -1,0 +1,78 @@
+{
+    "id": 30314,
+    "marca": "PDP",
+    "modelo": "Mando Afterglow Wireless",
+    "antes": 1499,
+    "precio": 530,
+    "color": "#22e584",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41yy7mGoe-L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51UftZelDvL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51Js-Gd+JaL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Cansado de que tu control muera?",
+            "voz": "¿Buscas un control inalámbrico para tu consola?",
+            "sub": "¿Buscas un control inalámbrico para tu consola?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Mando Afterglow Wireless",
+            "detalle": "Licencia oficial de Nintendo Switch",
+            "voz": "Conoce este mando inalámbrico para Nintendo Switch, ideal para quienes pasan muchas horas jugando.",
+            "sub": "Conoce este mando inalámbrico para Nintendo Switch, ideal para quienes pasan muchas horas jugando."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Batería recargable",
+                    "Hasta 40 horas de juego con una carga"
+                ],
+                [
+                    "",
+                    "Iluminación RGB",
+                    "Zonas personalizables con aplicación"
+                ],
+                [
+                    "",
+                    "Botones traseros",
+                    "Dos botones programables extra"
+                ]
+            ],
+            "voz": "Disfruta cuarenta horas de juego continuo. Personaliza las luces rgb. Configura dos botones traseros programables.",
+            "sub": "Disfruta 40 horas de juego continuo. Personaliza las luces RGB. Configura 2 botones traseros programables."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Nintendo Switch",
+                "Inalámbrico",
+                "Ergonómico"
+            ],
+            "voz": "Con licencia oficial de Nintendo y máxima comodidad, es una gran opción para mejorar tus partidas.",
+            "sub": "Con licencia oficial de Nintendo y máxima comodidad, es una gran opción para mejorar tus partidas."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba mil cuatrocientos noventa y nueve pesos. Hoy está en quinientos treinta pesos. Te ahorras novecientos sesenta y nueve.",
+            "sub": "Antes $1,499. Hoy $530. Te ahorras $969."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
