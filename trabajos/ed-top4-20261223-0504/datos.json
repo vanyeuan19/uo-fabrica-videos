@@ -1,0 +1,90 @@
+{
+    "plantilla": "top4",
+    "color": "#ffe600",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precios al momento de publicar; pueden cambiar.",
+    "tts": "gemini",
+    "voz_edge": "es-MX-DaliaNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "titulo": "TOP 5",
+            "detalle": "Cómputo · Navidad",
+            "voz": "Las 5 mejores ofertas en cómputo de esta Navidad. Quédate hasta la número uno.",
+            "sub": "Las 5 mejores ofertas en cómputo de esta Navidad. Quédate hasta la número 1",
+            "kicker": "NAVIDAD"
+        },
+        {
+            "tipo": "item",
+            "n": 5,
+            "img": "img_0.jpg",
+            "nombre": "Logitech MX Keys S Teclado Inalámbrico",
+            "antes": 3299,
+            "precio": 1609,
+            "pct": 51,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-XKFP",
+            "voz": "Número 5: Logitech MX Keys S Teclado Inalámbrico, de 3,299 a 1,609 pesos.",
+            "sub": "Número 5: Logitech MX Keys S Teclado Inalámbrico, de $3,299 a $1,609"
+        },
+        {
+            "tipo": "item",
+            "n": 4,
+            "img": "img_1.jpg",
+            "nombre": "HP Laptop 15-fd1355la Intel Core Ultra",
+            "antes": 22499,
+            "precio": 10862.06,
+            "pct": 52,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-XRD8",
+            "voz": "Número 4: HP Laptop Intel Core Ultra, de 22,499 a 10,862 pesos.",
+            "sub": "Número 4: HP Laptop 15-fd1355la Intel Core Ultra, de $22,499 a $10,862"
+        },
+        {
+            "tipo": "item",
+            "n": 3,
+            "img": "img_2.jpg",
+            "nombre": "Rii K06 Mini Teclado Bluetooth Retroiluminado",
+            "antes": 973.88,
+            "precio": 421.17,
+            "pct": 57,
+            "tienda": "Aliexpress",
+            "codigo": "ULTRA-X35G",
+            "voz": "Número 3: Rii K06 Mini Teclado Bluetooth Retroiluminado, de 974 a 421 pesos.",
+            "sub": "Número 3: Rii K06 Mini Teclado Bluetooth Retroiluminado, de $974 a $421"
+        },
+        {
+            "tipo": "item",
+            "n": 2,
+            "img": "img_3.jpg",
+            "nombre": "Rii X1 Mini Teclado Inalámbrico 2.4",
+            "antes": 707.6,
+            "precio": 306.02,
+            "pct": 57,
+            "tienda": "Aliexpress",
+            "codigo": "ULTRA-XEH4",
+            "voz": "Número 2: Rii X1 Mini Teclado Inalámbrico 2.4, de 708 a 306 pesos.",
+            "sub": "Número 2: Rii X1 Mini Teclado Inalámbrico 2.4, de $708 a $306"
+        },
+        {
+            "tipo": "item",
+            "n": 1,
+            "img": "img_4.jpg",
+            "nombre": "Logitech Pebble Keys 2 K380s Teclado",
+            "antes": 1149,
+            "precio": 429,
+            "pct": 63,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-XNAK",
+            "voz": "Número 1: Logitech Pebble Keys 2 K380s Teclado, de 1,149 a 429 pesos.",
+            "sub": "Número 1: Logitech Pebble Keys 2 K380s Teclado, de $1,149 a $429"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Cuál te llevas? Del 1 al 5",
+            "voz": "Los enlaces están en ultraofertas punto eme equis. ¿Cuál te llevas? Comenta su número.",
+            "sub": "Los enlaces están en ultraofertas.mx. ¿Cuál te llevas? Comenta su número"
+        }
+    ],
+    "voz": "Kore",
+    "audio_unico": "voz_completa.wav"
+}
