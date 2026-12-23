@@ -1,0 +1,78 @@
+{
+    "id": 30418,
+    "marca": "Harman Kardon",
+    "modelo": "Onyx Studio 9",
+    "antes": 4999,
+    "precio": 2579,
+    "color": "#22e584",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/51nYXy+rgoL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31xB8t-5QTL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41JKin+ZRDL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas sonido superior en casa?",
+            "voz": "¿Quieres el mejor sonido envolvente en tu hogar con un diseño único?",
+            "sub": "¿Quieres el mejor sonido envolvente en tu hogar con un diseño único?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Onyx Studio 9",
+            "detalle": "Bocina Bluetooth de 8h",
+            "voz": "Conoce la bocina portátil Harman Kardon Onyx Studio 9 ideal para disfrutar música en tu hogar",
+            "sub": "Conoce la bocina portátil Harman Kardon Onyx Studio 9 ideal para disfrutar música en tu hogar"
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Tres canales",
+                    "Tecnología Constant Sound Field"
+                ],
+                [
+                    "",
+                    "Asa de aluminio",
+                    "Diseño icónico y portátil"
+                ],
+                [
+                    "",
+                    "Batería recargable",
+                    "Hasta 8 horas de reproducción"
+                ]
+            ],
+            "voz": "Disfruta sonido de tres canales con Constant Sound Field. Llévala fácil con su asa de aluminio y usa su batería de hasta ocho horas.",
+            "sub": "Disfruta sonido de 3 canales con Constant Sound Field. Llévala fácil con su asa de aluminio y usa su batería de hasta 8 horas."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Hogar",
+                "Música",
+                "Sala"
+            ],
+            "voz": "Cómprala ahora en UltraOfertas para disfrutar voces nítidas y conectar dos dispositivos móviles al mismo tiempo.",
+            "sub": "Cómprala ahora en UltraOfertas para disfrutar voces nítidas y conectar 2 dispositivos móviles al mismo tiempo."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba cuatro mil novecientos noventa y nueve pesos. Hoy está en dos mil quinientos setenta y nueve pesos. Te ahorras dos mil cuatrocientos veinte.",
+            "sub": "Antes $4,999. Hoy $2,579. Te ahorras $2,420."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
