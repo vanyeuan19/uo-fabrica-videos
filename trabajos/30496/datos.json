@@ -1,0 +1,78 @@
+{
+    "id": 30496,
+    "marca": "Sennheiser",
+    "modelo": "Momentum 4 Wireless Pride",
+    "antes": 9699,
+    "precio": 4241.56,
+    "color": "#3fb6ff",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/31VEBY7+ZVL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31znkDSjfwL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31Pd9OhxS5L._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas sonido superior y 60 horas?",
+            "voz": "¿Quieres audio de alta calidad y batería para días enteros?",
+            "sub": "¿Quieres audio de alta calidad y batería para días enteros?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Momentum 4 Wireless Pride",
+            "detalle": "Batería de hasta 60 horas",
+            "voz": "Conoce los Sennheiser Momentum 4 Wireless Pride, ideales para disfrutar música con la máxima comodidad y cancelación de ruido.",
+            "sub": "Conoce los Sennheiser Momentum 4 Wireless Pride, ideales para disfrutar música con la máxima comodidad y cancelación de ruido."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Transductor de 42 mm",
+                    "Brillante dinámica y gran claridad"
+                ],
+                [
+                    "",
+                    "Cancelación de ruido",
+                    "Se adapta al entorno ruidoso"
+                ],
+                [
+                    "",
+                    "Batería de 60 horas",
+                    "Carga rápida de seis horas en diez minutos"
+                ]
+            ],
+            "voz": "Tienen transductor de cuarenta y dos milímetros con gran claridad. Cancelación de ruido adaptativa de última generación. Y hasta sesenta horas de batería con carga rápida.",
+            "sub": "Tienen transductor de 42 mm con gran claridad. Cancelación de ruido adaptativa de última generación. Y hasta 60 horas de batería con carga rápida."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Música",
+                "Viajes",
+                "Trabajo"
+            ],
+            "voz": "Cómpralos ya en UltraOfertas punto MX para disfrutar tu música favorita con total comodidad, funciones inteligentes y autonomía insuperable.",
+            "sub": "Cómpralos ya en UltraOfertas.mx para disfrutar tu música favorita con total comodidad, funciones inteligentes y autonomía insuperable."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba nueve mil seiscientos noventa y nueve pesos. Hoy está en cuatro mil doscientos cuarenta y dos pesos. Te ahorras cinco mil cuatrocientos cincuenta y siete.",
+            "sub": "Antes $9,699. Hoy $4,242. Te ahorras $5,457."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
