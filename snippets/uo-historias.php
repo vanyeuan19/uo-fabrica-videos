@@ -390,3 +390,79 @@ add_action('wp_ajax_uohis_col_prueba', function () {
     $ids = uohis_elige6('_uohis'); if (!$ids) { wp_send_json(array('ok' => false, 'error' => 'no hay 6 ofertas')); }
     wp_send_json(array('ok' => true, 'ids' => $ids, 'img' => uohis_img6($ids, uohis_etq(time()))));
 });
+
+/* ===================== 23 dic 2026: carrusel del feed (ejemplos; aún no publica nada) =====================
+   Una oferta por imagen (1080x1350), estilo anuncio de tienda pero con diseño propio de UltraOfertas:
+   franja de marca, foto grande, datos clave en etiquetas, sello amarillo de descuento, precio y código ULTRA- explicado.
+   La última imagen manda a ultraofertas.mx/hoy y explica los códigos. Prueba: admin-ajax.php?action=uocar_prueba */
+function uocar_slide($id, $n, $tot) {
+    if (!function_exists('imagecreatetruecolor') || !function_exists('imagettftext')) { return ''; }
+    $f = function_exists('uotarj_fuentes') ? uotarj_fuentes() : array('titulo' => '', 'negrita' => ''); if (empty($f['titulo'])) { return ''; }
+    $up = wp_upload_dir(null, false); $dir = trailingslashit($up['basedir']) . 'uo-carrusel/'; if (!is_dir($dir)) { wp_mkdir_p($dir); }
+    $W = 1080; $H = 1350; $im = imagecreatetruecolor($W, $H); imagealphablending($im, true);
+    $c = function ($h) use ($im) { return imagecolorallocate($im, hexdec(substr($h, 0, 2)), hexdec(substr($h, 2, 2)), hexdec(substr($h, 4, 2))); };
+    $ent = function ($t) { return function_exists('uotarj_ent') ? uotarj_ent($t) : $t; };
+    $tx = function ($t, $size, $x, $y, $col, $font, $centro = false, $ancho = 0) use ($im, $ent) { $t = $ent($t); if ($centro) { $bb = imagettfbbox($size, 0, $font, $t); $x = (int) ($x + ($ancho - ($bb[2] - $bb[0])) / 2); } imagettftext($im, $size, 0, (int) $x, (int) $y, $col, $font, $t); };
+    $tw = function ($t, $size, $font) use ($ent) { $bb = imagettfbbox($size, 0, $font, $ent($t)); return $bb[2] - $bb[0]; };
+    $rr = function ($x1, $y1, $x2, $y2, $r, $col) use ($im) { imagefilledrectangle($im, $x1 + $r, $y1, $x2 - $r, $y2, $col); imagefilledrectangle($im, $x1, $y1 + $r, $x2, $y2 - $r, $col); foreach (array(array($x1 + $r, $y1 + $r), array($x2 - $r, $y1 + $r), array($x1 + $r, $y2 - $r), array($x2 - $r, $y2 - $r)) as $p) { imagefilledellipse($im, $p[0], $p[1], 2 * $r, 2 * $r, $col); } };
+    $navy = $c('10324A'); $teal = $c('19C3C3'); $blanco = $c('FFFFFF'); $amar = $c('FFD23F'); $tinta = $c('14202E'); $verde = $c('0E8A4A'); $gris = $c('6B7785'); $nar = $c('FF7A1A'); $claro = $c('EEF4F8'); $rojo = $c('E23B3B');
+    for ($y = 0; $y < $H; $y += 4) { $k = $y / $H; imagefilledrectangle($im, 0, $y, $W, $y + 4, imagecolorallocate($im, (int) (238 - 8 * $k), (int) (246 - 6 * $k), (int) (250 - 4 * $k))); }
+    imagefilledrectangle($im, 0, 0, $W, 110, $navy);
+    $tx('Ultra', 40, 40, 72, $blanco, $f['titulo']); $tx('Ofertas', 40, 40 + $tw('Ultra', 40, $f['titulo']), 72, $amar, $f['titulo']);
+    $chip = $n . ' / ' . $tot; $rr($W - 40 - $tw($chip, 26, $f['titulo']) - 40, 30, $W - 40, 82, 26, $teal); $tx($chip, 26, $W - 40 - $tw($chip, 26, $f['titulo']) - 20, 67, $navy, $f['titulo']);
+    $d = function_exists('uocola_datos') ? uocola_datos($id) : array('tit' => get_the_title($id), 'pr' => 0, 'old' => 0, 'pct' => 0, 'tienda' => '', 'pros' => array());
+    $tit = function_exists('uoarbol_corto') ? uoarbol_corto($d['tit'], 9) : wp_trim_words($d['tit'], 9, '');
+    $lin = array_slice(explode("\n", wordwrap($tit, 26, "\n", true)), 0, 2);
+    foreach ($lin as $k => $l) { $tx($l, 44, 0, 185 + $k * 58, $tinta, $f['titulo'], true, $W); }
+    $yimg = 185 + count($lin) * 58 + 10;
+    $rr(60, $yimg, $W - 60, $yimg + 560, 36, $blanco);
+    $tid = get_post_thumbnail_id($id); $ruta = $tid ? get_attached_file($tid) : '';
+    $src = ($ruta && is_readable($ruta)) ? @imagecreatefromstring((string) file_get_contents($ruta)) : false;
+    if ($src) { $sw = imagesx($src); $sh = imagesy($src); $bw = $W - 200; $bh = 500; $esc = min($bw / max(1, $sw), $bh / max(1, $sh)); $dw = (int) ($sw * $esc); $dh = (int) ($sh * $esc); imagecopyresampled($im, $src, (int) (100 + ($bw - $dw) / 2), (int) ($yimg + 30 + ($bh - $dh) / 2), 0, 0, $dw, $dh, $sw, $sh); imagedestroy($src); }
+    if (!empty($d['pct']) && $d['pct'] >= 5) { /* sello amarillo */
+        $cx = $W - 150; $cy = $yimg + 40; $pts = array(); for ($i = 0; $i < 32; $i++) { $a = $i * M_PI / 16; $r = $i % 2 ? 96 : 112; $pts[] = (int) ($cx + cos($a) * $r); $pts[] = (int) ($cy + sin($a) * $r); }
+        imagefilledpolygon($im, $pts, $amar); $tx('-' . (int) $d['pct'] . '%', 44, $cx - 100, $cy + 14, $navy, $f['titulo'], true, 200); $tx('DESCUENTO', 15, $cx - 100, $cy + 44, $navy, $f['titulo'], true, 200);
+    }
+    $y = $yimg + 600;
+    $pros = array_slice(array_filter((array) ($d['pros'] ?? array())), 0, 2);
+    foreach ($pros as $p) { $p = mb_substr(wp_strip_all_tags((string) $p), 0, 40); $w = $tw($p, 22, $f['negrita']) + 50; $rr((int) (($W - $w) / 2), $y - 34, (int) (($W + $w) / 2), $y + 12, 22, $claro); $tx($p, 22, 0, $y - 2, $navy, $f['negrita'], true, $W); $y += 56; }
+    if (!$pros) { $y += 20; }
+    $pr = (float) $d['pr']; $ptxt = '$' . number_format($pr, floor($pr) == $pr ? 0 : 2);
+    $old = (float) ($d['old'] ?? 0);
+    if ($old > $pr) { $otxt = 'Antes $' . number_format($old, floor($old) == $old ? 0 : 2); $tx($otxt, 26, 0, $y + 10, $gris, $f['negrita'], true, $W); $ow = $tw($otxt, 26, $f['negrita']); imagefilledrectangle($im, (int) (($W - $ow) / 2) + 90, $y + 1, (int) (($W + $ow) / 2), $y + 4, $gris); $y += 20; }
+    $tx($ptxt, 76, 0, $y + 85, $verde, $f['titulo'], true, $W);
+    $tienda = (string) ($d['tienda'] ?? ''); if ($tienda !== '') { $tx('en ' . $tienda, 24, 0, $y + 125, $gris, $f['negrita'], true, $W); }
+    $cod = function_exists('uocod_de') ? uocod_de($id) : '';
+    imagefilledrectangle($im, 0, $H - 150, $W, $H, $navy);
+    if ($cod !== '') { $tx('Busca el código ' . $cod, 36, 0, $H - 92, $amar, $f['titulo'], true, $W); $tx('en ultraofertas.mx o en nuestro bot de Telegram', 24, 0, $H - 45, $blanco, $f['negrita'], true, $W); }
+    else { $tx('Búscala en ultraofertas.mx/hoy', 36, 0, $H - 70, $amar, $f['titulo'], true, $W); }
+    $nombre = 'car-' . (int) $id . '-' . substr(md5($cod . $pr . 'v1'), 0, 6) . '.jpg'; imagejpeg($im, $dir . $nombre, 90); imagedestroy($im);
+    return trailingslashit($up['baseurl']) . 'uo-carrusel/' . $nombre;
+}
+function uocar_final($ids) {
+    if (!function_exists('imagecreatetruecolor')) { return ''; }
+    $f = function_exists('uotarj_fuentes') ? uotarj_fuentes() : array('titulo' => '', 'negrita' => ''); if (empty($f['titulo'])) { return ''; }
+    $up = wp_upload_dir(null, false); $dir = trailingslashit($up['basedir']) . 'uo-carrusel/';
+    $W = 1080; $H = 1350; $im = imagecreatetruecolor($W, $H);
+    $c = function ($h) use ($im) { return imagecolorallocate($im, hexdec(substr($h, 0, 2)), hexdec(substr($h, 2, 2)), hexdec(substr($h, 4, 2))); };
+    $ent = function ($t) { return function_exists('uotarj_ent') ? uotarj_ent($t) : $t; };
+    $tx = function ($t, $size, $y, $col, $font) use ($im, $ent, $W) { $t = $ent($t); $bb = imagettfbbox($size, 0, $font, $t); imagettftext($im, $size, 0, (int) (($W - ($bb[2] - $bb[0])) / 2), (int) $y, $col, $font, $t); };
+    for ($y = 0; $y < $H; $y += 4) { $k = $y / $H; imagefilledrectangle($im, 0, $y, $W, $y + 4, imagecolorallocate($im, (int) (11 + 5 * $k), (int) (26 + 24 * $k), (int) (46 + 28 * $k))); }
+    $amar = $c('FFD23F'); $blanco = $c('FFFFFF'); $teal = $c('19C3C3'); $nar = $c('FF7A1A');
+    $tx('¿Te gustó alguna?', 64, 230, $blanco, $f['titulo']);
+    $tx('Cada oferta trae su código ULTRA-', 34, 330, $amar, $f['negrita']);
+    $y = 430; foreach ($ids as $i => $id) { $cod = function_exists('uocod_de') ? uocod_de($id) : ''; if ($cod === '') { continue; } $tx(($i + 1) . '.  ' . $cod, 40, $y, $teal, $f['titulo']); $y += 64; }
+    $tx('Escríbelo en el buscador de ultraofertas.mx', 30, $y + 50, $blanco, $f['negrita']);
+    $tx('o mándalo a nuestro bot de Telegram', 30, $y + 95, $blanco, $f['negrita']);
+    $tx('y te lleva directo a la oferta', 30, $y + 140, $blanco, $f['negrita']);
+    imagefilledellipse($im, 540, $y + 250, 10, 10, $nar);
+    $tx('Todas juntas en ultraofertas.mx/hoy', 36, $y + 320, $amar, $f['titulo']);
+    $n = 'car-final-' . substr(md5(implode(',', $ids)), 0, 8) . '.jpg'; imagejpeg($im, $dir . $n, 90); imagedestroy($im);
+    return trailingslashit($up['baseurl']) . 'uo-carrusel/' . $n;
+}
+add_action('wp_ajax_uocar_prueba', function () {
+    if (!current_user_can('manage_options')) { wp_send_json(array('ok' => false), 403); }
+    $ids = uohis_elige6('_uocar'); if (!$ids) { wp_send_json(array('ok' => false, 'error' => 'no hay 6 ofertas')); }
+    $out = array(); foreach ($ids as $i => $id) { $out[] = uocar_slide($id, $i + 1, count($ids) + 1); } $out[] = uocar_final($ids);
+    wp_send_json(array('ok' => true, 'ids' => $ids, 'img' => $out));
+});
