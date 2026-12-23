@@ -1,0 +1,78 @@
+{
+    "id": 30458,
+    "marca": "Nintendo",
+    "modelo": "Switch + Super Mario Wonder",
+    "antes": 7399,
+    "precio": 4390,
+    "color": "#22e584",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41kTxHLvciL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/21A7Z2ucnJL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31M8+lXZh3L._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Quieres jugar en casa y fuera?",
+            "voz": "Buscas diversión sin parar?",
+            "sub": "Buscas diversión sin parar?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Switch + Super Mario Wonder",
+            "detalle": "Incluye 3 meses de Nintendo Switch Online",
+            "voz": "Llévate la consola Nintendo Switch con el juego Super Mario Bros Wonder y tres meses de Nintendo Switch Online, perfecta para llevar la diversión a donde quieras.",
+            "sub": "Llévate la consola Nintendo Switch con el juego Super Mario Bros Wonder y 3 meses de Nintendo Switch Online, perfecta para llevar la diversión a donde quieras."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Transformable",
+                    "Pasa de consola casera a portátil."
+                ],
+                [
+                    "",
+                    "Super Mario Bros Wonder",
+                    "Disfruta el clásico estilo de juego."
+                ],
+                [
+                    "",
+                    "Nintendo Online",
+                    "Accede a más de 100 juegos clásicos."
+                ]
+            ],
+            "voz": "Pasa de consola casera a portátil fácilmente. Disfruta el juego Super Mario Bros Wonder con estilo clásico. Accede a más de cien juegos clásicos en línea.",
+            "sub": "Pasa de consola casera a portátil fácilmente. Disfruta el juego Super Mario Bros Wonder con estilo clásico. Accede a más de 100 juegos clásicos en línea."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Casa",
+                "Viajes",
+                "Multijugador"
+            ],
+            "voz": "Es ideal para familias y jugadores que buscan flexibilidad total y diversión compartida en cualquier lugar.",
+            "sub": "Es ideal para familias y jugadores que buscan flexibilidad total y diversión compartida en cualquier lugar."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba siete mil trescientos noventa y nueve pesos. Hoy está en cuatro mil trescientos noventa pesos. Te ahorras tres mil nueve.",
+            "sub": "Antes $7,399. Hoy $4,390. Te ahorras $3,009."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
