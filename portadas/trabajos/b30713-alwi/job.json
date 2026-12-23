@@ -1,0 +1,30 @@
+{
+    "estilo": "H",
+    "col": "#9a4a17",
+    "w": [
+        "PANTA",
+        "LLAS"
+    ],
+    "wf": "PANTALLAS",
+    "sec": "Hogar y cocina",
+    "g": "Sala de cine en casa",
+    "tit": [
+        {
+            "e": "Centro de todo",
+            "t": "La pantalla es el elemento principal"
+        },
+        {
+            "e": "Sonido inmersivo",
+            "t": "El audio es lo más notable"
+        },
+        {
+            "e": "Conexión estable",
+            "t": "Evita que el internet se trabe"
+        }
+    ],
+    "imgs": [
+        "p1.jpg",
+        "p2.jpg",
+        "p3.jpg"
+    ]
+}
