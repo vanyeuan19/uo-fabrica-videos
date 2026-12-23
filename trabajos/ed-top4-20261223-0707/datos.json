@@ -1,0 +1,90 @@
+{
+    "plantilla": "top4",
+    "color": "#ffe600",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precios al momento de publicar; pueden cambiar.",
+    "tts": "gemini",
+    "voz_edge": "es-MX-DaliaNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "titulo": "TOP 5",
+            "detalle": "Audio · Navidad",
+            "voz": "Las 5 mejores ofertas en audífonos y bocinas de esta Navidad. Quédate hasta la número uno.",
+            "sub": "Las 5 mejores ofertas en audífonos y bocinas de esta Navidad. Quédate hasta la número 1",
+            "kicker": "NAVIDAD"
+        },
+        {
+            "tipo": "item",
+            "n": 5,
+            "img": "img_0.jpg",
+            "nombre": "Sony Audífonos para Estudio Profesional MDR-M1",
+            "antes": 5999,
+            "precio": 3799,
+            "pct": 37,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-XN5G",
+            "voz": "Número 5: Sony Audífonos para Estudio Profesional, de 5,999 a 3,799 pesos.",
+            "sub": "Número 5: Sony Audífonos para Estudio Profesional MDR-M1, de $5,999 a $3,799"
+        },
+        {
+            "tipo": "item",
+            "n": 4,
+            "img": "img_1.jpg",
+            "nombre": "Soundcore Space 2 Audífonos Diadema Inalámbr…",
+            "antes": 2999,
+            "precio": 1799,
+            "pct": 40,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-XS5G",
+            "voz": "Número 4: Soundcore Space 2 Audífonos Diadema, de 2,999 a 1,799 pesos.",
+            "sub": "Número 4: Soundcore Space 2 Audífonos Diadema Inalámbr…, de $2,999 a $1,799"
+        },
+        {
+            "tipo": "item",
+            "n": 3,
+            "img": "img_2.jpg",
+            "nombre": "JBL Vibe Buds 2",
+            "antes": 1299,
+            "precio": 649,
+            "pct": 50,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-XF0D",
+            "voz": "Número 3: JBL Vibe Buds 2, de 1,299 a 649 pesos.",
+            "sub": "Número 3: JBL Vibe Buds 2, de $1,299 a $649"
+        },
+        {
+            "tipo": "item",
+            "n": 2,
+            "img": "img_3.jpg",
+            "nombre": "Audífonos Inalámbricos Select Sound Bluetoot…",
+            "antes": 441,
+            "precio": 188.18,
+            "pct": 57,
+            "tienda": "Mercado Libre",
+            "codigo": "ULTRA-XR85",
+            "voz": "Número 2: Audífonos Inalámbricos Select Sound, de 441 a 188 pesos.",
+            "sub": "Número 2: Audífonos Inalámbricos Select Sound Bluetoot…, de $441 a $188"
+        },
+        {
+            "tipo": "item",
+            "n": 1,
+            "img": "img_4.jpg",
+            "nombre": "Audífonos Gamer BOGAST Commander 200 Inalámb…",
+            "antes": 2093,
+            "precio": 560.12,
+            "pct": 73,
+            "tienda": "Mercado Libre",
+            "codigo": "ULTRA-XRJB",
+            "voz": "Número 1: Audífonos Gamer BOGAST Commander 200, de 2,093 a 560 pesos.",
+            "sub": "Número 1: Audífonos Gamer BOGAST Commander 200 Inalámb…, de $2,093 a $560"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Cuál te llevas? Del 1 al 5",
+            "voz": "Los enlaces están en ultraofertas punto eme equis. ¿Cuál te llevas? Comenta su número.",
+            "sub": "Los enlaces están en ultraofertas.mx. ¿Cuál te llevas? Comenta su número"
+        }
+    ],
+    "voz": "Kore",
+    "audio_unico": "voz_completa.wav"
+}
