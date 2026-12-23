@@ -1,0 +1,78 @@
+{
+    "id": 30383,
+    "marca": "Citizen",
+    "modelo": "Blue Angels 43 mm",
+    "antes": 14208.84,
+    "precio": 8060.08,
+    "color": "#ff3d7f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/51A7rfPTnSL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51eTAUCCiLL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41YcIsuVjgL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas precisión militar en tu muñeca?",
+            "voz": "¿Buscas un reloj de aviación con precisión atómica?",
+            "sub": "¿Buscas un reloj de aviación con precisión atómica?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Blue Angels 43 mm",
+            "detalle": "Eco-Drive y cristal de zafiro",
+            "voz": "Conoce el Citizen Blue Angels de cuarenta y tres milímetros, un accesorio robusto inspirado en la aviación ideal para entusiastas de la relojería avanzada.",
+            "sub": "Conoce el Citizen Blue Angels de 43 mm, un accesorio robusto inspirado en la aviación ideal para entusiastas de la relojería avanzada."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Tecnología Eco-Drive",
+                    "Se carga con cualquier fuente de luz sin cambiar baterías"
+                ],
+                [
+                    "",
+                    "Cristal de zafiro",
+                    "Protege la esfera con alta resistencia a rayaduras"
+                ],
+                [
+                    "",
+                    "Resistencia al agua",
+                    "Soporta hasta 200 metros de profundidad"
+                ]
+            ],
+            "voz": "Tiene tecnología Eco-Drive que se carga con luz. Su cristal de zafiro evita rayaduras. Además es resistente al agua hasta doscientos metros.",
+            "sub": "Tiene tecnología Eco-Drive que se carga con luz. Su cristal de zafiro evita rayaduras. Además es resistente al agua hasta 200 m."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Aviación",
+                "Aventura",
+                "Diario"
+            ],
+            "voz": "Cómpralo en UltraOfertas punto eme equis para disfrutar máxima exactitud y un diseño azul muy llamativo sin preocuparte por baterías.",
+            "sub": "Cómpralo en UltraOfertas.mx para disfrutar máxima exactitud y un diseño azul muy llamativo sin preocuparte por baterías."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba catorce mil doscientos nueve pesos. Hoy está en ocho mil sesenta pesos. Te ahorras seis mil ciento cuarenta y nueve.",
+            "sub": "Antes $14,209. Hoy $8,060. Te ahorras $6,149."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
