@@ -1,0 +1,292 @@
+<!-- wp:html -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+#uomk{--n1:#0b1a2e;--n2:#10324a;--t:#19c3c3;--t2:#0e9aa7;--o:#ff7a1a;--tx:#14202e;--mu:#5c6b7a;--bg:#f3f6f9;font-family:Poppins,system-ui,sans-serif;color:var(--tx);width:100vw;margin-left:calc(50% - 50vw);background:var(--bg);line-height:1.55}
+#uomk *{box-sizing:border-box}#uomk a:focus-visible,#uomk button:focus-visible,#uomk select:focus-visible{outline:3px solid var(--t);outline-offset:2px}
+#uomk .in{max-width:1120px;margin:0 auto;padding:0 18px}
+#uomk h1,#uomk h2,#uomk h3{font-family:Poppins,sans-serif;letter-spacing:-.01em;margin:0}
+#uomk .hero{background:radial-gradient(1000px 500px at 85% 0%,rgba(25,195,195,.25),transparent 60%),linear-gradient(160deg,var(--n1),var(--n2));color:#fff;padding:56px 0 64px}
+#uomk .hero .in{display:grid;grid-template-columns:1.15fr .85fr;gap:34px;align-items:center}
+#uomk .pill{display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600}
+#uomk .pill i{width:8px;height:8px;border-radius:50%;background:#3ddc84;display:inline-block}
+#uomk .hero h1{font-size:clamp(30px,4.6vw,52px);line-height:1.08;font-weight:800;margin:16px 0 14px}
+#uomk .hero h1 span{color:var(--t)}
+#uomk .hero p.lead{font-size:18px;opacity:.9;max-width:56ch;margin:0 0 22px}
+#uomk .ctas{display:flex;gap:12px;flex-wrap:wrap}
+#uomk .bt{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:14px;padding:14px 20px;font-weight:700;text-decoration:none;border:0;cursor:pointer;font-size:16px}
+#uomk .bt.p{background:var(--o);color:#fff}#uomk .bt.p:hover{background:#ff8f3c}
+#uomk .bt.g{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.2)}
+#uomk .hero small{display:block;margin-top:14px;opacity:.75;font-size:13px}
+#uomk .tel{background:#0a1422;border-radius:34px;padding:12px;border:1px solid rgba(255,255,255,.12);max-width:330px;margin-left:auto;box-shadow:0 30px 60px rgba(0,0,0,.35);transform:rotate(2deg)}
+#uomk .tel .pan{background:#13263b;border-radius:24px;padding:16px}
+#uomk .tel .top{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700}
+#uomk .tel .top b{width:34px;height:34px;border-radius:50%;background:var(--o);display:grid;place-items:center;font-size:15px}
+#uomk .tel .top small{display:block;font-weight:500;opacity:.6;margin:0}
+#uomk .post{background:#fff;color:var(--tx);border-radius:16px;margin-top:12px;overflow:hidden}
+#uomk .post .img{height:150px;background:linear-gradient(135deg,#ffe7d1,#d8f6f6);display:grid;place-items:center}
+#uomk .post .img svg{width:120px;height:120px}
+#uomk .post .tx{padding:12px 14px}
+#uomk .post .tag{display:inline-block;font-size:11px;font-weight:700;color:#8a5a00;background:#fff1cc;border-radius:6px;padding:2px 8px}
+#uomk .post h3{font-size:15px;margin:6px 0 4px}
+#uomk .post .pr{display:flex;gap:8px;align-items:center;font-weight:800;color:#0e8a4a}
+#uomk .post .pr em{font-style:normal;background:#ffe0e0;color:#d12f2f;border-radius:6px;padding:1px 7px;font-size:12px}
+#uomk .post .ir{display:block;text-align:center;margin-top:10px;background:var(--t2);color:#fff;border-radius:10px;padding:8px;font-weight:700;font-size:13px}
+#uomk .redes{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px;font-size:11.5px}
+#uomk .redes span{background:rgba(255,255,255,.08);border-radius:999px;padding:4px 9px}
+#uomk .nums{margin-top:-34px;position:relative;z-index:2}
+#uomk .nums .g{display:grid;grid-template-columns:1.3fr repeat(5,1fr);gap:12px}
+#uomk .num{background:#fff;border-radius:18px;padding:18px;box-shadow:0 8px 24px rgba(16,50,74,.08);text-align:center}
+#uomk .num b{display:block;font-size:26px;font-weight:800;color:var(--t2)}
+#uomk .num.big{background:var(--o);color:#fff}#uomk .num.big b{color:#fff;font-size:34px}
+#uomk .num span{font-size:13.5px;color:var(--mu)}#uomk .num.big span{color:#fff;opacity:.9}
+#uomk sec,#uomk .sec{display:block;padding:56px 0 8px}
+#uomk .sec h2{font-size:clamp(26px,3.4vw,36px);font-weight:800;text-align:center}
+#uomk .sec p.sub{text-align:center;color:var(--mu);max-width:62ch;margin:10px auto 26px}
+#uomk .pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+#uomk .paso{background:#fff;border-radius:18px;padding:22px}
+#uomk .paso b{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--n2);color:#fff;font-weight:800;margin-bottom:10px}
+#uomk .paso h3{font-size:18px;margin-bottom:6px}#uomk .paso p{margin:0;color:var(--mu);font-size:15px}
+#uomk .aud{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+#uomk .aud div{background:#fff;border-radius:18px;padding:20px;border-left:5px solid var(--t)}
+#uomk .aud h3{font-size:16px;color:var(--mu);font-weight:600}#uomk .aud p{margin:4px 0 0;font-size:18px;font-weight:700}
+#uomk .tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:18px}
+#uomk .tabs button{border:2px solid #d5e0ea;background:#fff;border-radius:999px;padding:10px 18px;font:700 15px Poppins,sans-serif;color:var(--tx);cursor:pointer}
+#uomk .tabs button.on{background:var(--n2);border-color:var(--n2);color:#fff}
+#uomk .plan{display:none;grid-template-columns:1.1fr .9fr;gap:18px;background:#fff;border-radius:22px;padding:24px;box-shadow:0 10px 30px rgba(16,50,74,.08)}
+#uomk .plan.on{display:grid}
+#uomk .plan .badge{display:inline-block;background:var(--o);color:#fff;border-radius:999px;padding:3px 12px;font-size:12px;font-weight:700;margin-bottom:8px}
+#uomk .plan h3{font-size:24px;font-weight:800}#uomk .plan .que{color:var(--t2);font-weight:700;margin:2px 0 8px}
+#uomk .plan ul{padding-left:18px;margin:10px 0 0;color:var(--mu)}#uomk .plan li{margin:4px 0}
+#uomk .precios{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#uomk .precios label{border:2px solid #e2e9f0;border-radius:14px;padding:12px 8px;text-align:center;cursor:pointer;position:relative}
+#uomk .precios label b{display:block;font-size:22px;font-weight:800}#uomk .precios label span{font-size:13px;color:var(--mu)}
+#uomk .precios label small{display:block;font-size:11.5px;color:#0e8a4a;font-weight:700}
+#uomk .precios label.on{border-color:var(--t2);background:#eefbfb}
+#uomk .precios label .mej{position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:#0e8a4a;color:#fff;border-radius:999px;font-size:10.5px;padding:1px 8px;white-space:nowrap}
+#uomk .comprar select{width:100%;border:2px solid #e2e9f0;border-radius:12px;padding:12px;font:600 15px Poppins,sans-serif;margin:12px 0 0;min-height:48px;background:#fff}
+#uomk .uo-paypal{width:100%;margin-top:14px;min-height:50px}
+#uomk .dest{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+#uomk .dcard{background:#fff;border-radius:20px;padding:22px;display:flex;flex-direction:column}
+#uomk .dcard.top{border:2px solid var(--o)}
+#uomk .dcard h3{font-size:20px;font-weight:800}#uomk .dcard .k{color:var(--mu);font-size:14px;margin:2px 0 12px}
+#uomk .dcard table{width:100%;border-collapse:collapse;font-size:15px;margin-bottom:12px}
+#uomk .dcard td{padding:7px 0;border-bottom:1px dashed #e2e9f0}#uomk .dcard td+td{text-align:right;font-weight:800}
+#uomk .dcard .ah{display:block;font-size:11.5px;color:#0e8a4a;font-weight:700}
+#uomk .dcard .bt{margin-top:auto;background:var(--n2);color:#fff;width:100%}
+#uomk .nota{background:#fff8ec;border:1px solid #ffe1b3;border-radius:14px;padding:12px 16px;font-size:14px;color:#6b4a12;margin:14px 0 0}
+#uomk .socios{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+#uomk .soc{background:#fff;border-radius:20px;padding:22px}
+#uomk .soc h3{font-size:20px;font-weight:800}#uomk .soc .k{color:var(--mu);font-size:14px;margin-bottom:10px}
+#uomk .soc .fila{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px dashed #e2e9f0;padding:9px 0}
+#uomk .soc .fila b{font-size:20px}#uomk .soc .fila small{display:block;color:var(--mu);font-size:12.5px;text-align:right}
+#uomk .soc .bt{width:100%;margin-top:14px;background:var(--n2);color:#fff}
+#uomk .reglas{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+#uomk .reglas div{background:#e9f7f7;border-radius:14px;padding:12px;font-size:14px;font-weight:600;text-align:center}
+#uomk .cond{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#uomk .cond div{background:#fff;border-radius:18px;padding:20px}#uomk .cond h3{font-size:17px;margin-bottom:6px}#uomk .cond p,#uomk .cond li{color:var(--mu);font-size:15px}
+#uomk details{background:#fff;border-radius:14px;padding:14px 18px;margin-bottom:10px}#uomk summary{font-weight:700;cursor:pointer}#uomk details p{margin:8px 0 0;color:var(--mu)}
+#uomk .fin{background:linear-gradient(160deg,var(--n1),var(--n2));color:#fff;border-radius:26px;padding:34px;text-align:center;margin:46px 0 50px}
+#uomk .fin h2{font-size:clamp(24px,3.2vw,34px)}#uomk .fin p{opacity:.88;margin:8px auto 18px;max-width:56ch}
+@media(max-width:900px){#uomk .hero .in,#uomk .plan.on{grid-template-columns:1fr}#uomk .tel{margin:10px auto 0;transform:none}#uomk .nums .g{grid-template-columns:repeat(3,1fr)}#uomk .num.big{grid-column:1/-1}#uomk .pasos,#uomk .aud,#uomk .dest,#uomk .socios,#uomk .cond{grid-template-columns:1fr}#uomk .reglas{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){#uomk .precios{grid-template-columns:repeat(2,1fr)}#uomk .nums .g{grid-template-columns:repeat(2,1fr)}}
+</style>
+<div id="uomk">
+<header class="hero"><div class="in"><div>
+<span class="pill"><i></i>Media kit 2026 · Publicidad en UltraOfertas México</span>
+<h1>Tu oferta frente a miles de compradores <span>listos para comprar</span></h1>
+<p class="lead">Publicamos tu producto o cupón en nuestro sitio y lo enviamos a la vez a Facebook, Telegram y WhatsApp. Gente que entra a buscar ofertas, no a ver anuncios.</p>
+<div class="ctas"><a class="bt p" href="#tarifas">Ver paquetes y precios</a><a class="bt g" href="mailto:info@ultraofertas.mx?subject=Propuesta%20de%20colaboraci%C3%B3n%20-%20UltraOfertas">Escríbeme</a></div>
+<small>Pago seguro con PayPal · Publicación permanente e indexada en Google · Marcada como patrocinada</small>
+</div>
+<div class="tel" aria-hidden="true"><div class="pan">
+<div class="top"><b>%</b><div>UltraOfertas México<small>Canal de ofertas · ahora</small></div></div>
+<div class="post"><div class="img"><svg viewBox="0 0 120 120"><rect x="22" y="30" width="76" height="62" rx="12" fill="#ff7a1a"/><rect x="22" y="30" width="76" height="16" rx="8" fill="#ff9a4d"/><rect x="54" y="30" width="12" height="62" fill="#fff" opacity=".85"/><path d="M60 30c-10-16-26-10-18 0M60 30c10-16 26-10 18 0" stroke="#0e9aa7" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="96" cy="26" r="14" fill="#19c3c3"/><text x="96" y="31" text-anchor="middle" font-size="14" font-weight="800" fill="#fff" font-family="Poppins,sans-serif">%</text></svg></div>
+<div class="tx"><span class="tag">Patrocinado</span><h3>Tu producto aquí, con tu cupón</h3><div class="pr">$1,299 <em>-35%</em></div><span class="ir">Ver oferta</span></div></div>
+<div class="redes"><span>Sitio web</span><span>Facebook</span><span>Telegram</span><span>WhatsApp</span></div>
+</div></div>
+</div></header>
+
+<section class="nums"><div class="in"><div class="g">
+<div class="num big"><b>443.8k</b><span>seguidores en total</span></div>
+<div class="num"><b>197.5k</b><span>sitio web</span></div>
+<div class="num"><b>169.2k</b><span>Facebook</span></div>
+<div class="num"><b>16.3k</b><span>TikTok</span></div>
+<div class="num"><b>3.4k</b><span>Telegram</span></div>
+<div class="num"><b>2.0k</b><span>WhatsApp</span></div>
+</div></div></section>
+
+<section class="sec"><div class="in">
+<h2>Así funciona</h2><p class="sub">Sin contratos largos ni agencias de por medio. Compras tu paquete y empiezas a publicar.</p>
+<div class="pasos">
+<div class="paso"><b>1</b><h3>Eliges tu paquete</h3><p>Desde 1 publicación. Pagas en línea con PayPal y te llega tu acceso por correo.</p></div>
+<div class="paso"><b>2</b><h3>Nos mandas tus ofertas</h3><p>Desde tu panel de anunciante subes tus productos, cupones o enlaces de Amazon y Mercado Libre.</p></div>
+<div class="paso"><b>3</b><h3>Las publicamos en todos lados</h3><p>Sitio web y, según tu paquete, Facebook, Telegram y WhatsApp. Ves tu saldo y resultados en el panel.</p></div>
+</div>
+</div></section>
+
+<section class="sec"><div class="in">
+<h2>¿A quién le llegas?</h2><p class="sub">Una comunidad mexicana que entra todos los días a buscar descuentos de verdad.</p>
+<div class="aud">
+<div><h3>Ubicación</h3><p>México · 100 % tráfico nacional</p></div>
+<div><h3>Edad</h3><p>18 a 45 años, compradores digitales activos</p></div>
+<div><h3>Intención</h3><p>Llegan a comprar: buscan ofertas, cupones y precios bajos</p></div>
+</div>
+</div></section>
+
+<section class="sec" id="tarifas"><div class="in">
+<h2>Paquetes y precios</h2><p class="sub">Precios en dólares (USD). La vigencia se cuenta desde el día de la compra.</p>
+<div class="tabs" role="tablist"><button class="on" data-plan="std" role="tab">Posts Standard</button><button data-plan="lite" role="tab">Posts Lite</button><button data-plan="tt" role="tab">Videos en TikTok</button></div>
+
+<div class="plan on" id="plan-std"><div>
+<span class="badge">El más popular</span><h3>Posts Standard</h3><p class="que">Sitio web + Facebook + Telegram + WhatsApp</p>
+<p>Publicación permanente e indexada en el sitio, con envío a todos nuestros canales a la vez.</p>
+<ul><li>1 post: vigencia de 30 días</li><li>10 y 20 posts: 60 días</li><li>30 y 50 posts: 6 meses</li><li>100 posts: 12 meses</li></ul>
+</div><div class="comprar">
+<div class="precios" data-sel="os_posts">
+<label data-i="0"><b>$25</b><span>1 post</span></label>
+<label data-i="1"><b>$200</b><span>10 posts</span><small>$20 c/u</small></label>
+<label data-i="2"><b>$350</b><span>20 posts</span><small>$17.50 c/u</small></label>
+<label data-i="3"><b>$450</b><span>30 posts</span><small>$15 c/u</small></label>
+<label data-i="4"><b>$650</b><span>50 posts</span><small>$13 c/u</small></label>
+<label data-i="5"><span class="mej">Mejor precio</span><b>$1,200</b><span>100 posts</span><small>$12 c/u</small></label>
+</div>
+<select id="os_posts" aria-label="Paquete Standard">
+<option value="1 post standard" data-price="25.00">1 Publicación — $25.00 USD</option>
+<option value="10 posts standard" data-price="200.00">10 Publicaciones — $200.00 USD</option>
+<option value="20 posts standard" data-price="350.00">20 Publicaciones — $350.00 USD</option>
+<option value="30 posts standard" data-price="450.00">30 Publicaciones — $450.00 USD</option>
+<option value="50 posts standard" data-price="650.00">50 Publicaciones — $650.00 USD</option>
+<option value="100 posts standard" data-price="1200.00">100 Publicaciones — $1,200.00 USD</option>
+</select>
+<div id="paypal-posts-container" class="uo-paypal"></div>
+</div></div>
+
+<div class="plan" id="plan-lite"><div>
+<h3>Posts Lite</h3><p class="que">Solo sitio web · desde 30 posts</p>
+<p>Publicación permanente e indexada en el sitio, igual que Standard. La única diferencia: no incluye el envío a redes sociales.</p>
+<ul><li>30 y 50 posts: 6 meses</li><li>100 posts: 12 meses</li></ul>
+</div><div class="comprar">
+<div class="precios" data-sel="os_lite">
+<label data-i="0"><b>$270</b><span>30 posts</span><small>$9 c/u</small></label>
+<label data-i="1"><b>$400</b><span>50 posts</span><small>$8 c/u</small></label>
+<label data-i="2"><span class="mej">Mejor precio</span><b>$700</b><span>100 posts</span><small>$7 c/u</small></label>
+</div>
+<select id="os_lite" aria-label="Paquete Lite">
+<option value="30 posts lite" data-price="270.00">30 Publicaciones Lite — $270.00 USD</option>
+<option value="50 posts lite" data-price="400.00">50 Publicaciones Lite — $400.00 USD</option>
+<option value="100 posts lite" data-price="700.00">100 Publicaciones Lite — $700.00 USD</option>
+</select>
+<div id="paypal-lite-container" class="uo-paypal"></div>
+</div></div>
+
+<div class="plan" id="plan-tt"><div>
+<span class="badge">Premium</span><h3>Videos en TikTok</h3><p class="que">Incluye video + publicación web</p>
+<p>Grabamos, editamos y publicamos un video de tu producto con enlace directo, y además lo publicamos en el sitio.</p>
+</div><div class="comprar">
+<div class="precios" data-sel="os_tiktok">
+<label data-i="0"><b>$100</b><span>1 video</span></label>
+<label data-i="1"><b>$375</b><span>5 videos</span><small>$75 c/u</small></label>
+<label data-i="2"><span class="mej">Mejor precio</span><b>$500</b><span>10 videos</span><small>$50 c/u</small></label>
+</div>
+<select id="os_tiktok" aria-label="Paquete TikTok">
+<option value="1 video" data-price="100.00">1 Video — $100.00 USD</option>
+<option value="5 videos" data-price="375.00">5 Videos — $375.00 USD</option>
+<option value="10 videos" data-price="500.00">10 Videos — $500.00 USD</option>
+</select>
+<div id="paypal-tiktok-container" class="uo-paypal"></div>
+</div></div>
+</div></section>
+
+<section class="sec" id="destacados"><div class="in">
+<h2>Posiciones destacadas</h2><p class="sub">Un complemento que se contrata por días, aparte de cualquier paquete. Se reserva por fechas, por orden de contratación.</p>
+<div class="dest">
+<div class="dcard"><h3>Lateral</h3><p class="k">En todas las fichas del sitio · una sola posición, exclusiva</p>
+<table><tr><td>3 días</td><td>$45</td></tr><tr><td>7 días</td><td>$85</td></tr><tr><td>15 días</td><td>$150</td></tr><tr><td>30 días</td><td>$250</td></tr></table>
+<a href="#uocaja" data-uo-reservar="lateral" class="bt">Reservar lateral</a></div>
+<div class="dcard"><h3>Portada</h3><p class="k">Al principio del listado · solo 3 lugares</p>
+<table><tr><td>3 días</td><td>$35</td></tr><tr><td>7 días</td><td>$65</td></tr><tr><td>15 días</td><td>$115</td></tr><tr><td>30 días</td><td>$195</td></tr></table>
+<a href="#uocaja" data-uo-reservar="portada" class="bt">Reservar portada</a></div>
+<div class="dcard top"><h3>Las dos a la vez</h3><p class="k">Lateral + portada · máxima cobertura</p>
+<table><tr><td>7 días</td><td>$130<span class="ah">ahorras $20</span></td></tr><tr><td>30 días</td><td>$375<span class="ah">ahorras $70</span></td></tr></table>
+<a href="#uocaja" data-uo-reservar="ambas" class="bt" style="background:var(--o)">Reservar las dos</a></div>
+</div>
+<div id="uocaja-sitio"><!--uo-destacados--></div>
+</div></section>
+
+<section class="sec" id="socios"><div class="in">
+<h2>Programa de socios</h2><p class="sub">Para agencias y agentes que publican de forma continua. El precio de socio existe porque los tres meses se pagan por adelantado en un solo pago: esa certeza nos deja reservarte capacidad y cobrarte menos por publicación.</p>
+<div class="reglas"><div>Mínimo 50 posts al mes</div><div>3 meses por adelantado, en un solo pago</div><div>Lo que no uses pasa al mes siguiente, hasta un mes de volumen</div><div>El saldo se pierde al terminar el plan</div></div>
+<div class="socios">
+<div class="soc"><h3>Socio Lite</h3><p class="k">Solo sitio web</p>
+<div class="fila"><span>50 posts/mes</span><div><b>$350/mes</b><small>$1,050 en un pago · 3 meses</small></div></div>
+<div class="fila"><span>100 posts/mes</span><div><b>$600/mes</b><small>$1,800 en un pago · 3 meses</small></div></div>
+<a class="bt" href="mailto:info@ultraofertas.mx?subject=Programa%20de%20Socios%20-%20Lite">Solicitar alta</a></div>
+<div class="soc"><h3>Socio Standard</h3><p class="k">Web + Facebook + Telegram + WhatsApp</p>
+<div class="fila"><span>50 posts/mes</span><div><b>$500/mes</b><small>$1,500 en un pago · 3 meses</small></div></div>
+<div class="fila"><span>100 posts/mes</span><div><b>$900/mes</b><small>$2,700 en un pago · 3 meses</small></div></div>
+<a class="bt" href="mailto:info@ultraofertas.mx?subject=Programa%20de%20Socios%20-%20Standard">Solicitar alta</a></div>
+</div>
+<p class="nota"><b>¿Vendes a varias marcas?</b> Si gestionas campañas para más de una marca, escríbeme y armamos un plan a tu medida con facturación mensual única. <a href="mailto:info@ultraofertas.mx?subject=Plan%20a%20medida%20-%20Agencia">Hablemos</a></p>
+</div></section>
+
+<section class="sec"><div class="in">
+<h2>Condiciones</h2><p class="sub">Claras desde el principio.</p>
+<div class="cond">
+<div><h3>Vigencia de los paquetes</h3><ul><li>1 post suelto: 30 días</li><li>10 y 20 posts: 60 días</li><li>30 y 50 posts: 6 meses</li><li>100 posts: 12 meses</li><li>Plan de socios: posts por mes; lo que no uses pasa al mes siguiente, hasta un mes de volumen</li></ul><p>Los paquetes comprados antes del 30 de noviembre de 2026 conservan sus 12 meses.</p></div>
+<div><h3>Etiquetado y permanencia</h3><p>Toda publicación pagada se marca como patrocinada, según las políticas de Google y Meta.</p><p>Las publicaciones quedan en el sitio de forma indefinida e indexadas en Google.</p></div>
+</div>
+<div style="margin-top:22px">
+<details><summary>¿Qué tipo de productos puedo anunciar?</summary><p>Productos y cupones de cualquier tienda, enviados desde México, Estados Unidos o China. Revisamos cada oferta antes de publicarla.</p></details>
+<details><summary>¿Puedo mandar muestras del producto?</summary><p>Sí, aceptamos muestras para reseñas y videos.</p></details>
+<details><summary>¿Cómo subo mis ofertas después de pagar?</summary><p>Te llega por correo el acceso a tu panel de anunciante. Ahí subes tus ofertas, ves tu saldo y tus resultados.</p></details>
+</div>
+</div></section>
+
+<div class="in"><section class="fin"><h2>¿Listo para colaborar?</h2><p>Pide métricas detalladas, una propuesta a la medida de tu marca o el alta en el programa de socios.</p><div class="ctas" style="justify-content:center"><a class="bt p" href="#tarifas">Elegir paquete</a><a class="bt g" href="mailto:info@ultraofertas.mx?subject=Propuesta%20de%20colaboraci%C3%B3n%20-%20UltraOfertas">Enviar propuesta por correo</a></div></section></div>
+</div>
+<script>
+(function(){var R=document.getElementById('uomk');if(!R)return;
+R.querySelectorAll('.tabs button').forEach(function(b){b.addEventListener('click',function(){R.querySelectorAll('.tabs button').forEach(function(x){x.classList.toggle('on',x===b)});R.querySelectorAll('.plan').forEach(function(p){p.classList.toggle('on',p.id==='plan-'+b.getAttribute('data-plan'))})})});
+R.querySelectorAll('.precios').forEach(function(g){var s=document.getElementById(g.getAttribute('data-sel'));var L=g.querySelectorAll('label');function pinta(){L.forEach(function(l){l.classList.toggle('on',+l.getAttribute('data-i')===s.selectedIndex)})}L.forEach(function(l){l.setAttribute('tabindex','0');l.addEventListener('click',function(){s.selectedIndex=+l.getAttribute('data-i');s.dispatchEvent(new Event('change'));pinta()});l.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();l.click()}})});s.addEventListener('change',pinta);pinta()});
+})();
+</script>
+
+<!-- SCRIPT DE AUTOMATIZACIÓN -->
+            <script src="https://www.paypal.com/sdk/js?client-id=AdbdKomnhErPxvkOyO1Lfmkhm4cOAVw8hS4RBTZOSGyh7TUEUjLIW1p_pVrronEo9mXmeMPNOmlATn4B&amp;currency=USD"></script>
+            <script>
+                setTimeout(function() {
+                    if (typeof paypal !== 'undefined') {
+                        function setupPaypalButton(containerId, selectId, serviceName) {
+                            if (!document.getElementById(containerId) || !document.getElementById(selectId)) { return; }
+                            paypal.Buttons({
+                                style: { layout: 'vertical', color: 'blue', shape: 'rect', label: 'pay' },
+                                createOrder: function(data, actions) {
+                                    var selectElement = document.getElementById(selectId);
+                                    var selectedOption = selectElement.options[selectElement.selectedIndex];
+                                    var price = selectedOption.getAttribute("data-price");
+                                    var pack = selectedOption.value;
+                                    var vieja = function() { window._uoppP = 0; return actions.order.create({ purchase_units: [{ description: serviceName + ": " + pack, amount: { currency_code: "USD", value: price } }] }); };
+                                    var ref = 'pk|' + (selectId === 'os_tiktok' ? 'tiktok' : 'posts') + '|puntual|' + (selectId === 'os_lite' ? 'lite' : 'standard') + '|' + parseInt(pack, 10);
+                                    if (window.uoPP) { if (window.uoPP.on) { return window.uoPP.crear(ref).then(function(j) { if (j) { if (j.ok) { window._uoppP = 1; return j.id; } } return vieja(); }, vieja); } }
+                                    return vieja();
+                                },
+                                onApprove: function(data, actions) {
+                                    if (window._uoppP) {
+                                        return window.uoPP.capturar(data.orderID).then(function(j) {
+                                            alert((j ? j.ok : 0) ? '¡Muchas gracias! Tu pago quedó verificado y tu paquete ya está activo. Revisa tu correo: te enviamos tu acceso.' : '¡Gracias! Recibimos tu pago y lo estamos verificando. Te escribimos enseguida.');
+                                        });
+                                    }
+                                    return actions.order.capture().then(function(details) {
+                                        alert('¡Muchas gracias, ' + details.payer.name.given_name + '! Tu pago fue procesado con éxito. Nos comunicaremos contigo enseguida.');
+                                    });
+                                }
+                            }).render('#' + containerId);
+                        }
+
+                        setupPaypalButton('paypal-posts-container', 'os_posts', 'Posts Standard');
+                        setupPaypalButton('paypal-lite-container', 'os_lite', 'Posts Lite');
+                        setupPaypalButton('paypal-tiktok-container', 'os_tiktok', 'Videos en TikTok');
+                    }
+                }, 600);
+            </script>
+<!-- /wp:html -->
