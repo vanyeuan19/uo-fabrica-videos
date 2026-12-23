@@ -1,0 +1,78 @@
+{
+    "id": 30516,
+    "marca": "JBL",
+    "modelo": "JBL Boombox 4 White",
+    "antes": 10999,
+    "precio": 6685.31,
+    "color": "#3fb6ff",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/319i7tXzwJL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51sdimWgsHL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41fa0D9Qg-L._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas graves imponentes y potencia?",
+            "voz": "¿Quieres una bocina portátil con sonido imponente y graves profundos para tus fiestas?",
+            "sub": "¿Quieres una bocina portátil con sonido imponente y graves profundos para tus fiestas?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "JBL Boombox 4 White",
+            "detalle": "Altavoz portátil con hasta 34 h de música",
+            "voz": "Conoce la JBL Boombox 4 en elegante color blanco, ideal para reuniones al aire libre y exteriores.",
+            "sub": "Conoce la JBL Boombox 4 en elegante color blanco, ideal para reuniones al aire libre y exteriores."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Sonido JBL Pro",
+                    "AI Sound Boost y graves profundos"
+                ],
+                [
+                    "",
+                    "Autonomía",
+                    "Hasta 34 horas de reproducción"
+                ],
+                [
+                    "",
+                    "Resistencia",
+                    "Certificación IP68 contra agua y polvo"
+                ]
+            ],
+            "voz": "Disfruta sonido potente con AI Sound Boost, hasta treinta y cuatro horas de batería y certificación contra agua y polvo.",
+            "sub": "Disfruta sonido potente con AI Sound Boost, hasta 34 horas de batería y certificación IP68 contra agua y polvo."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Alberca",
+                "Exteriores",
+                "Fiestas"
+            ],
+            "voz": "Cómprala en UltraOfertas punto mx para llevar la mejor potencia y resistencia a cada salida.",
+            "sub": "Cómprala en UltraOfertas.mx para llevar la mejor potencia y resistencia a cada salida."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba diez mil novecientos noventa y nueve pesos. Hoy está en seis mil seiscientos ochenta y cinco pesos. Te ahorras cuatro mil trescientos catorce.",
+            "sub": "Antes $10,999. Hoy $6,685. Te ahorras $4,314."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
