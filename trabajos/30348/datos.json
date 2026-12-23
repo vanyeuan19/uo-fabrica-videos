@@ -1,0 +1,78 @@
+{
+    "id": 30348,
+    "marca": "UltraOfertas.mx",
+    "modelo": "Invicta I-Force 1515",
+    "antes": 2799,
+    "precio": 859.99,
+    "color": "#3fb6ff",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41DGLIN+LKL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51Dw3BRExNL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41KPXb+8GZL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas un reloj grande y llamativo?",
+            "voz": "quieres un reloj robusto y llamativo para tu día a día",
+            "sub": "¿Quieres un reloj robusto y llamativo para tu día a día?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Invicta I-Force 1515",
+            "detalle": "Reloj con caja dorada y correa de lona",
+            "voz": "conoce el invicta i-force quince quince un reloj para hombre con caja dorada de cuarenta y seis milímetros",
+            "sub": "Conoce el Invicta I-Force 1515, un reloj para hombre con caja dorada de 46 mm."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Caja dorada 46 mm",
+                    "Acero inoxidable y grosor de 12.6 mm"
+                ],
+                [
+                    "",
+                    "Mecanismo japonés",
+                    "Movimiento de cuarzo calibre VD57"
+                ],
+                [
+                    "",
+                    "Resistencia 100 m",
+                    "Ideal para natación y esnórquel"
+                ]
+            ],
+            "voz": "cuenta con caja dorada de cuarenta y seis milímetros mecanismo de cuarzo japonés y resistencia al agua de hasta cien metros",
+            "sub": "Cuenta con caja dorada de 46 mm, mecanismo de cuarzo japonés y resistencia al agua de hasta 100 m."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Uso diario",
+                "Natación",
+                "Esnórquel"
+            ],
+            "voz": "porque te ofrece un diseño funcional y resistente para tus actividades cotidianas",
+            "sub": "Porque te ofrece un diseño funcional y resistente para tus actividades cotidianas."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba dos mil setecientos noventa y nueve pesos. Hoy está en ochocientos sesenta pesos. Te ahorras mil novecientos treinta y nueve.",
+            "sub": "Antes $2,799. Hoy $860. Te ahorras $1,939."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
