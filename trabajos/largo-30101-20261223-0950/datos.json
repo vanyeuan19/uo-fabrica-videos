@@ -1,0 +1,115 @@
+{
+    "plantilla": "largo",
+    "id": 30101,
+    "modelo": "Calvin Klein Euphoria EDP 100 ml",
+    "antes": 2850,
+    "precio": 699,
+    "color": "#FFD400",
+    "tts": "edge",
+    "voz_edge": "es-MX-DaliaNeural",
+    "pie": "#Publicidad · Contiene enlaces de afiliado. Precio publicado el 21 Dic 2026; puede cambiar. · Imágenes: Amazon",
+    "segs": [
+        {
+            "tipo": "gancho",
+            "titulo": "¡El regalo perfecto de último minuto!",
+            "voz": "¿Buscas el regalo perfecto de último minuto? Este es Euphoria de Calvin Klein, el eau de parfum de cien mililitros, y hoy en Amazon tiene un descuento enorme, de los que casi nunca se ven. Quédate, porque te digo por qué vale cada peso, y algo de este perfume que casi nadie sabe.",
+            "sub": "¿Regalo de último minuto? Euphoria de Calvin Klein, eau de parfum de 100 ml, con un descuento que casi nunca se ve. Quédate: te digo por qué vale cada peso.",
+            "img": "img_0.jpg",
+            "pexels": "38502397 38465228"
+        },
+        {
+            "tipo": "foto",
+            "rotulo": "Calvin Klein Euphoria",
+            "detalle": "Eau de Parfum · 100 ml · para mujer",
+            "voz": "Euphoria es un perfume para mujer de la familia oriental floral. O sea, mezcla frutas jugosas, flores exóticas y un fondo cálido y envolvente. Es de esos aromas elegantes, sensuales y misteriosos, perfectos para una cena, una fiesta o una noche especial.",
+            "sub": "Perfume para mujer, oriental floral: frutas jugosas, flores exóticas y un fondo cálido. Elegante y sensual, perfecto para cenas, fiestas y noches especiales.",
+            "img": "img_1.jpg"
+        },
+        {
+            "tipo": "sabias",
+            "numero": "2006",
+            "dato": "ganó el premio FiFi, los «Óscar» de la perfumería",
+            "voz": "¿Sabías que Euphoria ganó un premio FiFi? En dos mil seis, la Fragrance Foundation de Estados Unidos lo nombró la fragancia femenina de lujo del año. A los FiFi les dicen los Óscar de la perfumería, y Euphoria se llevó el suyo apenas un año después de salir a la venta.",
+            "sub": "¿Sabías que en 2006 Euphoria ganó el premio FiFi a la fragancia femenina de lujo del año? Les dicen los Óscar de la perfumería."
+        },
+        {
+            "tipo": "specs",
+            "voz": "Así se siente en tu piel. Abre con granada, caqui y un toque verde, fresco y jugoso. Luego llega su corazón de flores: orquídea negra, flor de loto y champaca. Y al final queda un fondo cálido de ámbar, madera de caoba, violeta negra y almizcle, que deja una estela elegante a tu paso.",
+            "sub": "Salida: granada, caqui y notas verdes. Corazón: orquídea negra, loto y champaca. Fondo: ámbar, caoba, violeta negra y almizcle.",
+            "specs": [
+                [
+                    "",
+                    "Salida",
+                    "granada, caqui y notas verdes"
+                ],
+                [
+                    "",
+                    "Corazón",
+                    "orquídea negra, loto y champaca"
+                ],
+                [
+                    "",
+                    "Fondo",
+                    "ámbar, caoba, violeta negra y almizcle"
+                ]
+            ],
+            "img": "img_0.jpg",
+            "pexels": "8447346 7815884"
+        },
+        {
+            "tipo": "numero",
+            "detalle": "perfumistas trabajando juntos",
+            "kicker": "CREADO POR",
+            "numero": "3",
+            "voz": "Detrás de este aroma no hay un perfumista, sino tres: Dominique Ropion, Carlos Benaim y Loc Dong. Los tres trabajaron juntos con una meta muy clara: lograr un perfume intenso, con mucha presencia y adictivo, de esos que no se olvidan.",
+            "sub": "Lo crearon tres perfumistas: Dominique Ropion, Carlos Benaïm y Loc Dong. Su meta: un aroma intenso, con presencia y adictivo.",
+            "img": "img_2.jpg"
+        },
+        {
+            "tipo": "lista",
+            "kicker": "LO QUE CASI NADIE SABE",
+            "icono": "🤫",
+            "voz": "Ahora, lo que casi nadie sabe. Uno: su frasco de vidrio y metal no es solo bonito, está inspirado en una orquídea en plena floración. Dos: lo diseñó Fabien Baron, que en ese entonces era el director de arte de Calvin Klein. Y tres: en los premios FiFi compitió contra fragancias de Chanel, Dior y Gucci, y el premio se lo llevó Euphoria.",
+            "sub": "1: el frasco está inspirado en una orquídea en flor. 2: lo diseñó Fabien Baron, director de arte de Calvin Klein. 3: en los FiFi compitió contra Chanel, Dior y Gucci, y ganó.",
+            "items": [
+                "Su frasco está inspirado en una orquídea en flor",
+                "Lo diseñó Fabien Baron, director de arte de Calvin Klein",
+                "En los FiFi compitió contra Chanel, Dior y Gucci… y ganó"
+            ],
+            "pexels": "7815883"
+        },
+        {
+            "tipo": "foto",
+            "rotulo": "Ideal para",
+            "detalle": "Navidad, cumpleaños y noches especiales",
+            "voz": "¿Para quién es ideal? Para tu mamá, tu esposa, tu novia o esa amiga que ama los aromas con presencia. Para quien quiere un perfume de diseñador para las cenas y fiestas de fin de año. Y para ti, que todavía no tienes el regalo de Navidad y quieres quedar increíble.",
+            "sub": "Para tu mamá, tu esposa, tu novia o tu amiga. Para las cenas y fiestas de fin de año. Y para ti, si todavía no tienes el regalo de Navidad.",
+            "img": "img_0.jpg",
+            "pexels": "7815967 8447672"
+        },
+        {
+            "tipo": "lista",
+            "kicker": "POR QUÉ VALE LA PENA",
+            "icono": "✓",
+            "voz": "¿Por qué vale la pena? Porque es un perfume premiado, ganador del FiFi a la fragancia de lujo del año. Porque es eau de parfum, la versión más concentrada. Porque es el frasco grande de cien mililitros, para que te dure. Y porque es un clásico de Calvin Klein que sigue enamorando desde dos mil cinco. Por lo que cuesta hoy, es una gran compra.",
+            "sub": "Ganador del FiFi, eau de parfum, frasco grande de 100 ml y un clásico de Calvin Klein desde 2005. Por lo que cuesta hoy, es una gran compra.",
+            "items": [
+                "Ganador del FiFi a la fragancia de lujo del año",
+                "Eau de parfum: la versión concentrada",
+                "Frasco grande de 100 ml",
+                "Un clásico de Calvin Klein desde 2005"
+            ]
+        },
+        {
+            "tipo": "precio",
+            "voz": "Normalmente cuesta 2,850 pesos, y hoy lo encontramos en 699. Te ahorras 2,151 pesos.",
+            "sub": "Antes $2,850. Hoy $699. Te ahorras $2,151."
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Para regalar o para ti?",
+            "voz": "Estos descuentos en perfumes de diseñador vuelan, y más en estas fechas. Córrele por el tuyo antes de que se acabe. El enlace está en ultraofertas punto eme equis. Y cuéntame en los comentarios: ¿lo quieres para regalar esta Navidad o para consentirte tú?",
+            "sub": "Estos descuentos vuelan: córrele. Enlace en ultraofertas.mx. ¿Lo quieres para regalar esta Navidad o para consentirte tú?"
+        }
+    ]
+}
