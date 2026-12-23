@@ -17,7 +17,7 @@
 #uomk .bt.p{background:var(--o);color:#fff}#uomk .bt.p:hover{background:#ff8f3c}
 #uomk .bt.g{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.2)}
 #uomk .hero small{display:block;margin-top:14px;opacity:.75;font-size:13px}
-#uomk .tel{background:#0a1422;border-radius:34px;padding:12px;border:1px solid rgba(255,255,255,.12);max-width:330px;margin-left:auto;box-shadow:0 30px 60px rgba(0,0,0,.35);transform:rotate(2deg)}
+#uomk .tel{margin-left:auto !important;margin-right:auto !important;background:#0a1422;border-radius:34px;padding:12px;border:1px solid rgba(255,255,255,.12);max-width:330px;margin-left:auto;box-shadow:0 30px 60px rgba(0,0,0,.35);transform:rotate(2deg)}
 #uomk .tel .pan{background:#13263b;border-radius:24px;padding:16px}
 #uomk .tel .top{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700}
 #uomk .tel .top b{width:34px;height:34px;border-radius:50%;background:var(--o);display:grid;place-items:center;font-size:15px}
@@ -87,7 +87,20 @@
 #uomk details{background:#fff;border-radius:14px;padding:14px 18px;margin-bottom:10px}#uomk summary{font-weight:700;cursor:pointer}#uomk details p{margin:8px 0 0;color:var(--mu)}
 #uomk .fin{background:linear-gradient(160deg,var(--n1),var(--n2));color:#fff;border-radius:26px;padding:34px;text-align:center;margin:46px 0 50px}
 #uomk .fin h2{font-size:clamp(24px,3.2vw,34px)}#uomk .fin p{opacity:.88;margin:8px auto 18px;max-width:56ch}
-html,body{overflow-x:hidden}#uomk .fin h2,#uomk .hero h1{color:#fff!important}#uomk .hero{margin:0}
+html,body{overflow-x:hidden}
+#uomk{text-align:center}#uomk .hero .in{text-align:center}#uomk .hero p.lead{margin-left:auto;margin-right:auto}#uomk .ctas{justify-content:center}
+#uomk .plan ul,#uomk .cond ul{list-style:none;padding:0}#uomk .plan li::before,#uomk .cond li::before{content:"✓ ";color:var(--t2);font-weight:800}
+#uomk .soc .fila{flex-direction:column;align-items:center;gap:2px}#uomk .soc .fila small{text-align:center}
+#uomk .dcard td,#uomk .dcard td+td{text-align:center;width:50%}#uomk .paso b{margin-left:auto;margin-right:auto}#uomk .aud div{border-left:0;border-top:5px solid var(--t)}
+#uomk .num,#uomk .paso,#uomk .dcard,#uomk .soc,#uomk .cond div,#uomk details{text-align:center}#uomk summary{list-style-position:inside}
+#uomk .lnk{background:none;border:0;color:var(--t2);font:700 14px Poppins,sans-serif;text-decoration:underline;cursor:pointer;padding:0}
+#uomk button.bt{font-family:Poppins,sans-serif}
+#uomk-modal{position:fixed;inset:0;background:rgba(5,15,28,.6);display:none;align-items:center;justify-content:center;z-index:99999;padding:18px;font-family:Poppins,system-ui,sans-serif}
+#uomk-modal.on{display:flex}#uomk-modal .cj{background:#fff;border-radius:22px;max-width:380px;width:100%;padding:24px;text-align:center;color:#14202e}
+#uomk-modal h3{margin:0 0 4px;font-size:21px;font-weight:800;color:#14202e}#uomk-modal p{margin:0 0 16px;color:#5c6b7a;font-size:14.5px}
+#uomk-modal a,#uomk-modal button{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border-radius:14px;padding:14px;font:700 16px Poppins,sans-serif;text-decoration:none;border:0;cursor:pointer;margin-top:10px}
+#uomk-modal .wa{background:#25d366;color:#fff}#uomk-modal .ml{background:#10324a;color:#fff}#uomk-modal .x{background:#eef2f6;color:#14202e}
+#uomk .fin h2,#uomk .hero h1{color:#fff!important}#uomk .hero{margin:0}
 @media(max-width:900px){#uomk .hero .in,#uomk .plan.on{grid-template-columns:1fr}#uomk .tel{margin:10px auto 0;transform:none}#uomk .nums .g{grid-template-columns:repeat(3,1fr)}#uomk .num.big{grid-column:1/-1}#uomk .pasos,#uomk .aud,#uomk .dest,#uomk .socios,#uomk .cond{grid-template-columns:1fr}#uomk .reglas{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){#uomk .precios{grid-template-columns:repeat(2,1fr)}#uomk .nums .g{grid-template-columns:repeat(2,1fr)}}
 </style>
@@ -96,7 +109,7 @@ html,body{overflow-x:hidden}#uomk .fin h2,#uomk .hero h1{color:#fff!important}#u
 <span class="pill"><i></i>Media kit 2026 · Publicidad en UltraOfertas México</span>
 <h1>Tu oferta frente a miles de compradores <span>listos para comprar</span></h1>
 <p class="lead">Publicamos tu producto o cupón en nuestro sitio y lo enviamos a la vez a Facebook, Telegram y WhatsApp. Gente que entra a buscar ofertas, no a ver anuncios.</p>
-<div class="ctas"><a class="bt p" href="#tarifas">Ver paquetes y precios</a><a class="bt g" href="mailto:info@ultraofertas.mx?subject=Propuesta%20de%20colaboraci%C3%B3n%20-%20UltraOfertas">Escríbeme</a></div>
+<div class="ctas"><a class="bt p" href="#tarifas">Ver paquetes y precios</a><button type="button" class="bt g" data-contacto="Propuesta de colaboración">Escríbeme</button></div>
 <small>Pago seguro con PayPal · Publicación permanente e indexada en Google · Marcada como patrocinada</small>
 </div>
 <div class="tel" aria-hidden="true"><div class="pan">
@@ -199,17 +212,17 @@ html,body{overflow-x:hidden}#uomk .fin h2,#uomk .hero h1{color:#fff!important}#u
 </div></section>
 
 <section class="sec" id="destacados"><div class="in">
-<h2>Posiciones destacadas</h2><p class="sub">Un complemento que se contrata por días, aparte de cualquier paquete. Se reserva por fechas, por orden de contratación.</p>
+<h2>Posiciones destacadas</h2><p class="sub">Un complemento que se contrata por días, aparte de cualquier paquete. Eliges tus fechas y pagas con PayPal en el momento: la posición es tuya en cuanto se confirma el pago.</p>
 <div class="dest">
 <div class="dcard"><h3>Lateral</h3><p class="k">En todas las fichas del sitio · una sola posición, exclusiva</p>
 <table><tr><td>3 días</td><td>$45</td></tr><tr><td>7 días</td><td>$85</td></tr><tr><td>15 días</td><td>$150</td></tr><tr><td>30 días</td><td>$250</td></tr></table>
-<a href="#uocaja" data-uo-reservar="lateral" class="bt">Reservar lateral</a></div>
+<a href="#uocaja" data-uo-reservar="lateral" class="bt">Elegir fechas y pagar</a></div>
 <div class="dcard"><h3>Portada</h3><p class="k">Al principio del listado · solo 3 lugares</p>
 <table><tr><td>3 días</td><td>$35</td></tr><tr><td>7 días</td><td>$65</td></tr><tr><td>15 días</td><td>$115</td></tr><tr><td>30 días</td><td>$195</td></tr></table>
-<a href="#uocaja" data-uo-reservar="portada" class="bt">Reservar portada</a></div>
+<a href="#uocaja" data-uo-reservar="portada" class="bt">Elegir fechas y pagar</a></div>
 <div class="dcard top"><h3>Las dos a la vez</h3><p class="k">Lateral + portada · máxima cobertura</p>
 <table><tr><td>7 días</td><td>$130<span class="ah">ahorras $20</span></td></tr><tr><td>30 días</td><td>$375<span class="ah">ahorras $70</span></td></tr></table>
-<a href="#uocaja" data-uo-reservar="ambas" class="bt" style="background:var(--o)">Reservar las dos</a></div>
+<a href="#uocaja" data-uo-reservar="ambas" class="bt" style="background:var(--o)">Elegir fechas y pagar</a></div>
 </div>
 <div id="uocaja-sitio"><!--uo-destacados--></div>
 </div></section>
@@ -221,13 +234,13 @@ html,body{overflow-x:hidden}#uomk .fin h2,#uomk .hero h1{color:#fff!important}#u
 <div class="soc"><h3>Socio Lite</h3><p class="k">Solo sitio web</p>
 <div class="fila"><span>50 posts/mes</span><div><b>$350/mes</b><small>$1,050 en un pago · 3 meses</small></div></div>
 <div class="fila"><span>100 posts/mes</span><div><b>$600/mes</b><small>$1,800 en un pago · 3 meses</small></div></div>
-<a class="bt" href="mailto:info@ultraofertas.mx?subject=Programa%20de%20Socios%20-%20Lite">Solicitar alta</a></div>
+<button type="button" class="bt" data-contacto="Programa de socios - Lite">Solicitar alta</button></div>
 <div class="soc"><h3>Socio Standard</h3><p class="k">Web + Facebook + Telegram + WhatsApp</p>
 <div class="fila"><span>50 posts/mes</span><div><b>$500/mes</b><small>$1,500 en un pago · 3 meses</small></div></div>
 <div class="fila"><span>100 posts/mes</span><div><b>$900/mes</b><small>$2,700 en un pago · 3 meses</small></div></div>
-<a class="bt" href="mailto:info@ultraofertas.mx?subject=Programa%20de%20Socios%20-%20Standard">Solicitar alta</a></div>
+<button type="button" class="bt" data-contacto="Programa de socios - Standard">Solicitar alta</button></div>
 </div>
-<p class="nota"><b>¿Vendes a varias marcas?</b> Si gestionas campañas para más de una marca, escríbeme y armamos un plan a tu medida con facturación mensual única. <a href="mailto:info@ultraofertas.mx?subject=Plan%20a%20medida%20-%20Agencia">Hablemos</a></p>
+<p class="nota"><b>¿Vendes a varias marcas?</b> Si gestionas campañas para más de una marca, escríbeme y armamos un plan a tu medida con facturación mensual única. <button type="button" class="lnk" data-contacto="Plan a medida para agencia">Hablemos</button></p>
 </div></section>
 
 <section class="sec"><div class="in">
@@ -243,12 +256,19 @@ html,body{overflow-x:hidden}#uomk .fin h2,#uomk .hero h1{color:#fff!important}#u
 </div>
 </div></section>
 
-<div class="in"><section class="fin"><h2>¿Listo para colaborar?</h2><p>Pide métricas detalladas, una propuesta a la medida de tu marca o el alta en el programa de socios.</p><div class="ctas" style="justify-content:center"><a class="bt p" href="#tarifas">Elegir paquete</a><a class="bt g" href="mailto:info@ultraofertas.mx?subject=Propuesta%20de%20colaboraci%C3%B3n%20-%20UltraOfertas">Enviar propuesta por correo</a></div></section></div>
+<div class="in"><section class="fin"><h2>¿Listo para colaborar?</h2><p>Pide métricas detalladas, una propuesta a la medida de tu marca o el alta en el programa de socios.</p><div class="ctas" style="justify-content:center"><a class="bt p" href="#tarifas">Elegir paquete</a><button type="button" class="bt g" data-contacto="Propuesta de colaboración">Escríbeme</button></div></section></div>
 </div>
+<div id="uomk-modal" role="dialog" aria-modal="true" aria-labelledby="uomk-mt"><div class="cj"><h3 id="uomk-mt">¿Cómo prefieres contactarnos?</h3><p id="uomk-ms">Te respondemos lo antes posible.</p><a class="wa" id="uomk-wa" target="_blank" rel="noopener">Escribir por WhatsApp</a><a class="ml" id="uomk-ml">Enviar propuesta por correo</a><button type="button" class="x" id="uomk-x">Cancelar</button></div></div>
 <script>
 (function(){var R=document.getElementById('uomk');if(!R)return;
 R.querySelectorAll('.tabs button').forEach(function(b){b.addEventListener('click',function(){R.querySelectorAll('.tabs button').forEach(function(x){x.classList.toggle('on',x===b)});R.querySelectorAll('.plan').forEach(function(p){p.classList.toggle('on',p.id==='plan-'+b.getAttribute('data-plan'))})})});
 R.querySelectorAll('.precios').forEach(function(g){var s=document.getElementById(g.getAttribute('data-sel'));var L=g.querySelectorAll('label');function pinta(){L.forEach(function(l){l.classList.toggle('on',+l.getAttribute('data-i')===s.selectedIndex)})}L.forEach(function(l){l.setAttribute('tabindex','0');l.addEventListener('click',function(){s.selectedIndex=+l.getAttribute('data-i');s.dispatchEvent(new Event('change'));pinta()});l.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();l.click()}})});s.addEventListener('change',pinta);pinta()});
+var M=document.getElementById('uomk-modal');if(M&&M.parentNode!==document.body)document.body.appendChild(M);
+function abre(tema){var t='Hola, vi su página de publicidad en UltraOfertas y me interesa: '+tema+'.';var w=document.getElementById('uomk-wa');w.href='https'+'://'+'wa.'+'me'+'/527295168453?text='+encodeURIComponent(t);document.getElementById('uomk-ml').href='mailto:info@ultraofertas.mx?subject='+encodeURIComponent(tema+' - UltraOfertas')+'&body='+encodeURIComponent(t+'\n\n');document.getElementById('uomk-ms').textContent='Sobre: '+tema;M.classList.add('on');w.focus()}
+function cierra(){M.classList.remove('on')}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-contacto]');if(b){e.preventDefault();abre(b.getAttribute('data-contacto'))}else if(e.target===M||e.target.id==='uomk-x'){cierra()}});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')cierra()});
+var nb=0,tb=setInterval(function(){var b=document.getElementById('uocaja-reservar');if(b){b.textContent='Continuar al pago con PayPal';clearInterval(tb)}if(++nb>40)clearInterval(tb)},300);
 })();
 </script>
 
