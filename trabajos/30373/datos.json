@@ -1,0 +1,78 @@
+{
+    "id": 30373,
+    "marca": "Sony",
+    "modelo": "Audífonos Sony MDR-M1",
+    "antes": 5999,
+    "precio": 3799,
+    "color": "#ff8a1f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/21Johrl5VUL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31+xEOQNPmL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31Dk0Qemy8L._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas precisión en el estudio?",
+            "voz": "¿Buscas máxima precisión y comodidad en tus largas sesiones de estudio?",
+            "sub": "¿Buscas máxima precisión y comodidad en tus largas sesiones de estudio?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Audífonos Sony MDR-M1",
+            "detalle": "Precisión profesional para estudio",
+            "voz": "Conoce estos audífonos profesionales de Sony, ideales para productores, ingenieros de sonido y músicos.",
+            "sub": "Conoce estos audífonos profesionales de Sony, ideales para productores, ingenieros de sonido y músicos."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Controladores de 40 mm",
+                    "Sonido Hi-Res de alta resolución"
+                ],
+                [
+                    "",
+                    "Rango de frecuencias",
+                    "De 5 Hz a 80,000 Hz para mayor detalle"
+                ],
+                [
+                    "",
+                    "Cables intercambiables",
+                    "Conexiones de 3.5 mm y 6.3 mm"
+                ]
+            ],
+            "voz": "Tienen controladores de cuarenta milímetros para sonido de alta resolución. Ofrecen un rango de cinco a ochenta mil hertzios. E incluyen cables intercambiables de tres punto cinco y seis punto tres milímetros.",
+            "sub": "Tienen controladores de 40 mm para sonido de alta resolución. Ofrecen un rango de 5 Hz a 80,000 Hz. E incluyen cables intercambiables de 3.5 mm y 6.3 mm."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Estudio",
+                "Producción",
+                "Monitoreo"
+            ],
+            "voz": "Cómpralos en UltraOfertas para trabajar sin fatiga y con máxima fidelidad en tus mezclas.",
+            "sub": "Cómpralos en UltraOfertas para trabajar sin fatiga y con máxima fidelidad en tus mezclas."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba cinco mil novecientos noventa y nueve pesos. Hoy está en tres mil setecientos noventa y nueve pesos. Te ahorras dos mil doscientos.",
+            "sub": "Antes $5,999. Hoy $3,799. Te ahorras $2,200."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
