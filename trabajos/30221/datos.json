@@ -1,0 +1,78 @@
+{
+    "id": 30221,
+    "marca": "Avera",
+    "modelo": "Licuadora Avera Digital",
+    "antes": 4119,
+    "precio": 1488.99,
+    "color": "#ff8a1f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41V-xqW5z2L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41GMYxKhGZL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41MGbKPZtfL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas una licuadora 4 en 1?",
+            "voz": "¿Buscas una licuadora que además calienta y cuece?",
+            "sub": "¿Buscas una licuadora que además calienta y cuece?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Licuadora Avera Digital",
+            "detalle": "Motor de 1200W y vaso de 1.75 L",
+            "voz": "Conoce la licuadora Avera Digital con capacidad de uno punto setenta y cinco litros, ideal para preparar bebidas frías o sopas calientes en casa.",
+            "sub": "Conoce la licuadora Avera Digital con capacidad de 1.75 L, ideal para preparar bebidas frías o sopas calientes en casa."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "M",
+                    "o"
+                ],
+                [
+                    "",
+                    "V",
+                    "a"
+                ],
+                [
+                    "",
+                    "1",
+                    "2"
+                ]
+            ],
+            "voz": "Tiene un motor de mil doscientos watts, un vaso de vidrio que resiste cuatrocientos cincuenta grados y panel táctil digital con doce programas.",
+            "sub": "Tiene un motor de 1200 W, un vaso de vidrio que resiste 450°C y panel táctil digital con 12 programas."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Licuados",
+                "Sopas",
+                "Salsas"
+            ],
+            "voz": "Cómprala ahora en UltraOfertas para disfrutar su función de autolimpieza y gran versatilidad diaria.",
+            "sub": "Cómprala ahora en UltraOfertas para disfrutar su función de autolimpieza y gran versatilidad diaria."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba cuatro mil ciento diecinueve pesos. Hoy está en mil cuatrocientos ochenta y nueve pesos. Te ahorras dos mil seiscientos treinta.",
+            "sub": "Antes $4,119. Hoy $1,489. Te ahorras $2,630."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
