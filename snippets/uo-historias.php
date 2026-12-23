@@ -277,50 +277,86 @@ function uohis_collage($meta, $t) {
     update_option('uohis_col', array_slice($c, -20), false);
     return array('ids' => $ids, 'img' => $img, 'etq' => $etq, 'k' => $k);
 }
+/* ===== 23 dic 2026 (v2): tarjeta estilo anuncio de tienda, con marca UltraOfertas =====
+   Franja turquesa arriba con el logo, foto grande, sello amarillo con el % real, precio y tienda a la izquierda
+   y pestaña azul con el código ULTRA-. Solo datos reales (sin «envío gratis» ni precios inventados). */
+function uoad_col($im, $h) { return imagecolorallocate($im, hexdec(substr($h, 0, 2)), hexdec(substr($h, 2, 2)), hexdec(substr($h, 4, 2))); }
+function uoad_ent($t) { return function_exists('uotarj_ent') ? uotarj_ent($t) : $t; }
+function uoad_ancho($t, $size, $font) { $bb = imagettfbbox($size, 0, $font, uoad_ent($t)); return $bb[2] - $bb[0]; }
+function uoad_tx($im, $t, $size, $x, $y, $col, $font, $al = 'l', $ancho = 0) {
+    $t = uoad_ent($t); $w = uoad_ancho($t, $size, $font);
+    if ($al === 'c') { $x = $x + ($ancho - $w) / 2; } elseif ($al === 'r') { $x = $x - $w; }
+    imagettftext($im, $size, 0, (int) $x, (int) $y, $col, $font, $t);
+}
+function uoad_rr($im, $x1, $y1, $x2, $y2, $r, $col) {
+    $x1 = (int) $x1; $y1 = (int) $y1; $x2 = (int) $x2; $y2 = (int) $y2; $r = (int) $r;
+    imagefilledrectangle($im, $x1 + $r, $y1, $x2 - $r, $y2, $col); imagefilledrectangle($im, $x1, $y1 + $r, $x2, $y2 - $r, $col);
+    foreach (array(array($x1 + $r, $y1 + $r), array($x2 - $r, $y1 + $r), array($x1 + $r, $y2 - $r), array($x2 - $r, $y2 - $r)) as $p) { imagefilledellipse($im, $p[0], $p[1], 2 * $r, 2 * $r, $col); }
+}
+function uoad_logo() {
+    static $l = null; if ($l !== null) { return $l; }
+    $up = wp_upload_dir(null, false); $r = trailingslashit($up['basedir']) . '2026/06/UltraOfertas-logo-horizontal-black-text.png';
+    $l = is_readable($r) ? @imagecreatefrompng($r) : false; return $l;
+}
+function uoad_pon_logo($im, $x, $y, $alto) {
+    $l = uoad_logo(); if (!$l) { return 0; } $sw = imagesx($l); $sh = imagesy($l); $w = (int) ($sw * $alto / $sh);
+    imagealphablending($im, true); imagecopyresampled($im, $l, (int) $x, (int) $y, 0, 0, $w, (int) $alto, $sw, $sh); return $w;
+}
+function uoad_foto($id, $grande = false) {
+    $up = wp_upload_dir(null, false); $tid = get_post_thumbnail_id($id); $ruta = $tid ? get_attached_file($tid) : '';
+    if (!$grande) { $med = $tid ? image_get_intermediate_size($tid, 'medium_large') : false; if ($med && !empty($med['path'])) { $p2 = trailingslashit($up['basedir']) . $med['path']; if (is_readable($p2)) { $ruta = $p2; } } }
+    return ($ruta && is_readable($ruta)) ? @imagecreatefromstring((string) file_get_contents($ruta)) : false;
+}
+function uoad_tile($im, $x, $y, $w, $h, $id, $etiqueta, $f) {
+    $s = $w / 500; $blanco = uoad_col($im, 'FFFFFF'); $teal = uoad_col($im, '19C3C3'); $navy = uoad_col($im, '10324A'); $amar = uoad_col($im, 'FFD23F'); $amar2 = uoad_col($im, 'F2B705'); $claro = uoad_col($im, 'DDF7F7');
+    $r = 26 * $s; $bh = 58 * $s;
+    uoad_rr($im, $x, $y, $x + $w, $y + $h, $r, $blanco);
+    uoad_rr($im, $x, $y, $x + $w, $y + $bh, $r, $teal); imagefilledrectangle($im, (int) $x, (int) ($y + $r), (int) ($x + $w), (int) ($y + $bh), $teal);
+    uoad_pon_logo($im, $x + 14 * $s, $y + 9 * $s, 40 * $s);
+    if ($etiqueta !== '') { uoad_tx($im, $etiqueta, 15 * $s, $x + $w - 18 * $s, $y + 37 * $s, $navy, $f['titulo'], 'r'); }
+    $src = uoad_foto($id, $s > 1.4);
+    if ($src) { $sw = imagesx($src); $sh = imagesy($src); $bw = $w - 28 * $s; $bhh = $h - $bh - 20 * $s; $esc = min($bw / max(1, $sw), $bhh / max(1, $sh)); $dw = (int) ($sw * $esc); $dh = (int) ($sh * $esc); imagecopyresampled($im, $src, (int) ($x + 14 * $s + ($bw - $dw) / 2), (int) ($y + $bh + 10 * $s + ($bhh - $dh) / 2), 0, 0, $dw, $dh, $sw, $sh); imagedestroy($src); }
+    $d = function_exists('uocola_datos') ? uocola_datos($id) : array('pr' => 0, 'pct' => 0, 'tienda' => '');
+    if (!empty($d['pct']) && $d['pct'] >= 5) {
+        $cx = $x + $w - 74 * $s; $cy = $y + $h - 76 * $s;
+        foreach (array(array(68, 60, $amar2), array(64, 56, $amar)) as $k) { $pts = array(); for ($i = 0; $i < 36; $i++) { $a = $i * M_PI / 18; $rr = ($i % 2 ? $k[1] : $k[0]) * $s; $pts[] = (int) ($cx + cos($a) * $rr); $pts[] = (int) ($cy + sin($a) * $rr); } imagefilledpolygon($im, $pts, $k[2]); }
+        uoad_tx($im, 'AHORRA', 11 * $s, $cx - 60 * $s, $cy - 22 * $s, $navy, $f['negrita'], 'c', 120 * $s);
+        uoad_tx($im, (int) $d['pct'] . '%', 30 * $s, $cx - 60 * $s, $cy + 16 * $s, $navy, $f['titulo'], 'c', 120 * $s);
+        uoad_tx($im, 'MENOS', 11 * $s, $cx - 60 * $s, $cy + 36 * $s, $navy, $f['negrita'], 'c', 120 * $s);
+    }
+    $pr = (float) ($d['pr'] ?? 0);
+    if ($pr > 0) {
+        $ptxt = '$' . number_format($pr, floor($pr) == $pr ? 0 : 2); $tie = trim((string) ($d['tienda'] ?? '')); $tie = $tie !== '' ? 'en ' . mb_strtoupper($tie) : '';
+        $pw = max(uoad_ancho($ptxt, 21 * $s, $f['titulo']), $tie !== '' ? uoad_ancho($tie, 10 * $s, $f['negrita']) : 0) + 30 * $s;
+        $y1 = $y + $h - 136 * $s; uoad_rr($im, $x - 2, $y1, $x + $pw, $y1 + 54 * $s, 14 * $s, $claro); imagefilledrectangle($im, (int) $x, (int) $y1, (int) ($x + 14 * $s), (int) ($y1 + 54 * $s), $claro);
+        uoad_tx($im, $ptxt, 21 * $s, $x + 14 * $s, $y1 + ($tie !== '' ? 28 : 37) * $s, $navy, $f['titulo']);
+        if ($tie !== '') { uoad_tx($im, $tie, 10 * $s, $x + 14 * $s, $y1 + 46 * $s, $navy, $f['negrita']); }
+    }
+    $cod = function_exists('uocod_de') ? uocod_de($id) : '';
+    if ($cod !== '') {
+        $cw = max(uoad_ancho($cod, 17 * $s, $f['titulo']), uoad_ancho('BÚSCALO EN ULTRAOFERTAS.MX', 8 * $s, $f['negrita'])) + 30 * $s;
+        $y1 = $y + $h - 74 * $s; $y2 = $y1 + 50 * $s;
+        imagefilledpolygon($im, array((int) $x, (int) $y1, (int) ($x + $cw), (int) $y1, (int) ($x + $cw + 18 * $s), (int) (($y1 + $y2) / 2), (int) ($x + $cw), (int) $y2, (int) $x, (int) $y2), $navy);
+        uoad_tx($im, $cod, 17 * $s, $x + 14 * $s, $y1 + 25 * $s, $amar, $f['titulo']);
+        uoad_tx($im, 'BÚSCALO EN ULTRAOFERTAS.MX', 8 * $s, $x + 14 * $s, $y1 + 41 * $s, $blanco, $f['negrita']);
+    }
+}
+function uoad_fondo($im, $W, $H) { for ($y = 0; $y < $H; $y += 4) { $k = $y / $H; imagefilledrectangle($im, 0, $y, $W, $y + 4, imagecolorallocate($im, (int) (16 + 6 * $k), (int) (36 + 14 * $k), (int) (78 + 20 * $k))); } }
 function uohis_img6($ids, $etq) {
     if (!function_exists('imagecreatetruecolor') || !function_exists('imagettftext')) { return ''; }
     $f = function_exists('uotarj_fuentes') ? uotarj_fuentes() : array('titulo' => '', 'negrita' => '');
     if (empty($f['titulo']) || empty($f['negrita'])) { return ''; }
     $up = wp_upload_dir(null, false); $dir = trailingslashit($up['basedir']) . 'uo-historia/'; if (!is_dir($dir)) { wp_mkdir_p($dir); }
     foreach ((array) glob($dir . 'col-*.jpg') as $v) { if (time() - (int) @filemtime($v) > 3 * DAY_IN_SECONDS) { @unlink($v); } }
-    $W = 1080; $H = 1920; $im = imagecreatetruecolor($W, $H); imagealphablending($im, true);
-    $c = function ($h) use ($im) { return imagecolorallocate($im, hexdec(substr($h, 0, 2)), hexdec(substr($h, 2, 2)), hexdec(substr($h, 4, 2))); };
-    for ($y = 0; $y < $H; $y += 4) { $k = $y / $H; imagefilledrectangle($im, 0, $y, $W, $y + 4, imagecolorallocate($im, (int) (11 + 5 * $k), (int) (26 + 24 * $k), (int) (46 + 28 * $k))); }
-    $ent = function ($t) { return function_exists('uotarj_ent') ? uotarj_ent($t) : $t; };
-    $tx = function ($t, $size, $x, $y, $col, $font, $centro = false, $ancho = 0) use ($im, $ent) {
-        $t = $ent($t); if ($centro) { $bb = imagettfbbox($size, 0, $font, $t); $x = (int) ($x + ($ancho - ($bb[2] - $bb[0])) / 2); }
-        imagettftext($im, $size, 0, (int) $x, (int) $y, $col, $font, $t);
-    };
-    $rr = function ($x1, $y1, $x2, $y2, $r, $col) use ($im) { imagefilledrectangle($im, $x1 + $r, $y1, $x2 - $r, $y2, $col); imagefilledrectangle($im, $x1, $y1 + $r, $x2, $y2 - $r, $col); foreach (array(array($x1 + $r, $y1 + $r), array($x2 - $r, $y1 + $r), array($x1 + $r, $y2 - $r), array($x2 - $r, $y2 - $r)) as $p) { imagefilledellipse($im, $p[0], $p[1], 2 * $r, 2 * $r, $col); } };
-    $blanco = $c('FFFFFF'); $amar = $c('FFD23F'); $tinta = $c('14202E'); $verde = $c('0E8A4A'); $rojo = $c('E23B3B'); $nar = $c('FF7A1A'); $gris = $c('6B7785'); $teal = $c('19C3C3');
-    $rr(240, 70, 840, 190, 60, $amar); $tx('6 OFERTAS DE HOY', 50, 240, 152, $tinta, $f['titulo'], true, 600);
-    $tx($etq, 34, 0, 250, $teal, $f['negrita'], true, $W);
-    $mx = 40; $gap = 30; $tw = (int) (($W - 2 * $mx - $gap) / 2); $th = 400; $y0 = 290;
-    foreach ($ids as $i => $id) {
-        $col = $i % 2; $fil = (int) floor($i / 2); $x = $mx + $col * ($tw + $gap); $y = $y0 + $fil * ($th + 20);
-        $rr($x, $y, $x + $tw, $y + $th, 26, $blanco);
-        $tid = get_post_thumbnail_id($id); $ruta = $tid ? get_attached_file($tid) : '';
-        $med = $tid ? image_get_intermediate_size($tid, 'medium_large') : false; if ($med && !empty($med['path'])) { $p2 = trailingslashit($up['basedir']) . $med['path']; if (is_readable($p2)) { $ruta = $p2; } }
-        $src = ($ruta && is_readable($ruta)) ? @imagecreatefromstring((string) file_get_contents($ruta)) : false;
-        if ($src) { $sw = imagesx($src); $sh = imagesy($src); $bw = $tw - 40; $bh = 230; $esc = min($bw / max(1, $sw), $bh / max(1, $sh)); $dw = (int) ($sw * $esc); $dh = (int) ($sh * $esc); imagecopyresampled($im, $src, $x + 20 + (int) (($bw - $dw) / 2), $y + 20 + (int) (($bh - $dh) / 2), 0, 0, $dw, $dh, $sw, $sh); imagedestroy($src); }
-        imagefilledellipse($im, $x + 42, $y + 42, 60, 60, $nar); $tx((string) ($i + 1), 30, $x + 12, $y + 55, $blanco, $f['titulo'], true, 60);
-        $d = function_exists('uocola_datos') ? uocola_datos($id) : array('tit' => get_the_title($id), 'pr' => 0, 'pct' => 0);
-        $tit = function_exists('uoarbol_corto') ? uoarbol_corto($d['tit'], 7) : wp_trim_words($d['tit'], 7, '');
-        $lin = explode("\n", wordwrap($tit, 24, "\n", true)); $lin = array_slice($lin, 0, 2);
-        foreach ($lin as $k => $l) { $tx($l, 20, $x, $y + 282 + $k * 28, $tinta, $f['negrita'], true, $tw); }
-        $cod = function_exists('uocod_de') ? uocod_de($id) : ''; if ($cod !== '') { $tx($cod, 19, $x, $y + 340, $c('0E9AA7'), $f['titulo'], true, $tw); }
-        $pr = (float) $d['pr']; $ptxt = '$' . number_format($pr, floor($pr) == $pr ? 0 : 2);
-        if (!empty($d['pct']) && $d['pct'] >= 5) {
-            $bb = imagettfbbox(36, 0, $f['titulo'], $ptxt); $pw = $bb[2] - $bb[0]; $pc = '-' . (int) $d['pct'] . '%'; $bb2 = imagettfbbox(24, 0, $f['titulo'], $pc); $cw = $bb2[2] - $bb2[0] + 24;
-            $x0 = (int) ($x + ($tw - ($pw + 16 + $cw)) / 2);
-            $tx($ptxt, 36, $x0, $y + 388, $verde, $f['titulo']); $rr($x0 + $pw + 16, $y + 352, $x0 + $pw + 16 + $cw, $y + 396, 12, $rojo); $tx($pc, 24, $x0 + $pw + 28, $y + 385, $blanco, $f['titulo']);
-        } else { $tx($ptxt, 36, $x, $y + 388, $verde, $f['titulo'], true, $tw); }
-    }
-    $yb = $y0 + 3 * ($th + 20) + 20; /* deja libre la franja de abajo (la tapa la barra de respuesta de Instagram) */
-    $tx('Todas en el enlace de nuestro perfil', 38, 0, $yb + 16, $blanco, $f['negrita'], true, $W);
-    $rr(250, $yb + 40, 830, $yb + 120, 40, $nar); $tx('ultraofertas.mx/hoy', 38, 250, $yb + 96, $blanco, $f['titulo'], true, 580);
-    $tx('¿Viste un código ULTRA-? Escríbelo en el buscador', 25, 0, $yb + 162, $amar, $f['negrita'], true, $W);
-    $tx('de ultraofertas.mx y te lleva directo a la oferta', 25, 0, $yb + 196, $amar, $f['negrita'], true, $W);
+    $W = 1080; $H = 1920; $im = imagecreatetruecolor($W, $H); imagealphablending($im, true); uoad_fondo($im, $W, $H);
+    $blanco = uoad_col($im, 'FFFFFF'); $amar = uoad_col($im, 'FFD23F'); $teal = uoad_col($im, '19C3C3');
+    uoad_rr($im, 300, 44, 780, 136, 46, $blanco); uoad_pon_logo($im, 340, 56, 68);
+    uoad_tx($im, '6 OFERTAS DE HOY  ·  ' . str_replace('Historia de las ', '', $etq), 32, 0, 196, $amar, $f['titulo'], 'c', $W);
+    $mx = 30; $gap = 20; $tw = 500; $th = 460; $y0 = 225;
+    foreach ($ids as $i => $id) { $x = $mx + ($i % 2) * ($tw + $gap); $y = $y0 + (int) floor($i / 2) * ($th + $gap); uoad_tile($im, $x, $y, $tw, $th, $id, 'OFERTA ' . ($i + 1), $f); }
+    $yb = $y0 + 3 * ($th + $gap) + 30; /* la franja de abajo queda libre: la tapa la barra de respuesta */
+    uoad_tx($im, '¿Te gustó una? Busca su código ULTRA- en ultraofertas.mx', 26, 0, $yb + 10, $blanco, $f['negrita'], 'c', $W);
+    uoad_tx($im, 'Todas en el enlace del perfil: ultraofertas.mx/hoy', 26, 0, $yb + 56, $teal, $f['titulo'], 'c', $W);
     $n = 'col-' . time() . '-' . substr(md5(implode(',', $ids)), 0, 6) . '.jpg';
     imagejpeg($im, $dir . $n, 88); imagedestroy($im);
     return trailingslashit($up['baseurl']) . 'uo-historia/' . $n;
@@ -399,44 +435,17 @@ function uocar_slide($id, $n, $tot) {
     if (!function_exists('imagecreatetruecolor') || !function_exists('imagettftext')) { return ''; }
     $f = function_exists('uotarj_fuentes') ? uotarj_fuentes() : array('titulo' => '', 'negrita' => ''); if (empty($f['titulo'])) { return ''; }
     $up = wp_upload_dir(null, false); $dir = trailingslashit($up['basedir']) . 'uo-carrusel/'; if (!is_dir($dir)) { wp_mkdir_p($dir); }
-    $W = 1080; $H = 1350; $im = imagecreatetruecolor($W, $H); imagealphablending($im, true);
-    $c = function ($h) use ($im) { return imagecolorallocate($im, hexdec(substr($h, 0, 2)), hexdec(substr($h, 2, 2)), hexdec(substr($h, 4, 2))); };
-    $ent = function ($t) { return function_exists('uotarj_ent') ? uotarj_ent($t) : $t; };
-    $tx = function ($t, $size, $x, $y, $col, $font, $centro = false, $ancho = 0) use ($im, $ent) { $t = $ent($t); if ($centro) { $bb = imagettfbbox($size, 0, $font, $t); $x = (int) ($x + ($ancho - ($bb[2] - $bb[0])) / 2); } imagettftext($im, $size, 0, (int) $x, (int) $y, $col, $font, $t); };
-    $tw = function ($t, $size, $font) use ($ent) { $bb = imagettfbbox($size, 0, $font, $ent($t)); return $bb[2] - $bb[0]; };
-    $rr = function ($x1, $y1, $x2, $y2, $r, $col) use ($im) { imagefilledrectangle($im, $x1 + $r, $y1, $x2 - $r, $y2, $col); imagefilledrectangle($im, $x1, $y1 + $r, $x2, $y2 - $r, $col); foreach (array(array($x1 + $r, $y1 + $r), array($x2 - $r, $y1 + $r), array($x1 + $r, $y2 - $r), array($x2 - $r, $y2 - $r)) as $p) { imagefilledellipse($im, $p[0], $p[1], 2 * $r, 2 * $r, $col); } };
-    $navy = $c('10324A'); $teal = $c('19C3C3'); $blanco = $c('FFFFFF'); $amar = $c('FFD23F'); $tinta = $c('14202E'); $verde = $c('0E8A4A'); $gris = $c('6B7785'); $nar = $c('FF7A1A'); $claro = $c('EEF4F8'); $rojo = $c('E23B3B');
-    for ($y = 0; $y < $H; $y += 4) { $k = $y / $H; imagefilledrectangle($im, 0, $y, $W, $y + 4, imagecolorallocate($im, (int) (238 - 8 * $k), (int) (246 - 6 * $k), (int) (250 - 4 * $k))); }
-    imagefilledrectangle($im, 0, 0, $W, 110, $navy);
-    $tx('Ultra', 40, 40, 72, $blanco, $f['titulo']); $tx('Ofertas', 40, 40 + $tw('Ultra', 40, $f['titulo']), 72, $amar, $f['titulo']);
-    $chip = $n . ' / ' . $tot; $rr($W - 40 - $tw($chip, 26, $f['titulo']) - 40, 30, $W - 40, 82, 26, $teal); $tx($chip, 26, $W - 40 - $tw($chip, 26, $f['titulo']) - 20, 67, $navy, $f['titulo']);
-    $d = function_exists('uocola_datos') ? uocola_datos($id) : array('tit' => get_the_title($id), 'pr' => 0, 'old' => 0, 'pct' => 0, 'tienda' => '', 'pros' => array());
-    $tit = function_exists('uoarbol_corto') ? uoarbol_corto($d['tit'], 9) : wp_trim_words($d['tit'], 9, '');
-    $lin = array_slice(explode("\n", wordwrap($tit, 26, "\n", true)), 0, 2);
-    foreach ($lin as $k => $l) { $tx($l, 44, 0, 185 + $k * 58, $tinta, $f['titulo'], true, $W); }
-    $yimg = 185 + count($lin) * 58 + 10;
-    $rr(60, $yimg, $W - 60, $yimg + 560, 36, $blanco);
-    $tid = get_post_thumbnail_id($id); $ruta = $tid ? get_attached_file($tid) : '';
-    $src = ($ruta && is_readable($ruta)) ? @imagecreatefromstring((string) file_get_contents($ruta)) : false;
-    if ($src) { $sw = imagesx($src); $sh = imagesy($src); $bw = $W - 200; $bh = 500; $esc = min($bw / max(1, $sw), $bh / max(1, $sh)); $dw = (int) ($sw * $esc); $dh = (int) ($sh * $esc); imagecopyresampled($im, $src, (int) (100 + ($bw - $dw) / 2), (int) ($yimg + 30 + ($bh - $dh) / 2), 0, 0, $dw, $dh, $sw, $sh); imagedestroy($src); }
-    if (!empty($d['pct']) && $d['pct'] >= 5) { /* sello amarillo */
-        $cx = $W - 150; $cy = $yimg + 40; $pts = array(); for ($i = 0; $i < 32; $i++) { $a = $i * M_PI / 16; $r = $i % 2 ? 96 : 112; $pts[] = (int) ($cx + cos($a) * $r); $pts[] = (int) ($cy + sin($a) * $r); }
-        imagefilledpolygon($im, $pts, $amar); $tx('-' . (int) $d['pct'] . '%', 44, $cx - 100, $cy + 14, $navy, $f['titulo'], true, 200); $tx('DESCUENTO', 15, $cx - 100, $cy + 44, $navy, $f['titulo'], true, 200);
-    }
-    $y = $yimg + 600;
-    $pros = array_slice(array_filter((array) ($d['pros'] ?? array())), 0, 2);
-    foreach ($pros as $p) { $p = mb_substr(wp_strip_all_tags((string) $p), 0, 40); $w = $tw($p, 22, $f['negrita']) + 50; $rr((int) (($W - $w) / 2), $y - 34, (int) (($W + $w) / 2), $y + 12, 22, $claro); $tx($p, 22, 0, $y - 2, $navy, $f['negrita'], true, $W); $y += 56; }
-    if (!$pros) { $y += 20; }
-    $pr = (float) $d['pr']; $ptxt = '$' . number_format($pr, floor($pr) == $pr ? 0 : 2);
-    $old = (float) ($d['old'] ?? 0);
-    if ($old > $pr) { $otxt = 'Antes $' . number_format($old, floor($old) == $old ? 0 : 2); $tx($otxt, 26, 0, $y + 10, $gris, $f['negrita'], true, $W); $ow = $tw($otxt, 26, $f['negrita']); imagefilledrectangle($im, (int) (($W - $ow) / 2) + 90, $y + 1, (int) (($W + $ow) / 2), $y + 4, $gris); $y += 20; }
-    $tx($ptxt, 76, 0, $y + 85, $verde, $f['titulo'], true, $W);
-    $tienda = (string) ($d['tienda'] ?? ''); if ($tienda !== '') { $tx('en ' . $tienda, 24, 0, $y + 125, $gris, $f['negrita'], true, $W); }
+    $W = 1080; $H = 1350; $im = imagecreatetruecolor($W, $H); imagealphablending($im, true); uoad_fondo($im, $W, $H);
+    $blanco = uoad_col($im, 'FFFFFF'); $amar = uoad_col($im, 'FFD23F');
+    uoad_tile($im, 50, 50, 980, 980, $id, $n . ' / ' . $tot, $f);
+    $d = function_exists('uocola_datos') ? uocola_datos($id) : array('tit' => get_the_title($id));
+    $tit = function_exists('uoarbol_corto') ? uoarbol_corto($d['tit'], 10) : wp_trim_words($d['tit'], 10, '');
+    $lin = array_slice(explode("\n", wordwrap($tit, 34, "\n", true)), 0, 2);
+    foreach ($lin as $k => $l) { uoad_tx($im, $l, 36, 0, 1100 + $k * 52, $blanco, $f['titulo'], 'c', $W); }
     $cod = function_exists('uocod_de') ? uocod_de($id) : '';
-    imagefilledrectangle($im, 0, $H - 150, $W, $H, $navy);
-    if ($cod !== '') { $tx('Busca el código ' . $cod, 36, 0, $H - 92, $amar, $f['titulo'], true, $W); $tx('en ultraofertas.mx o en nuestro bot de Telegram', 24, 0, $H - 45, $blanco, $f['negrita'], true, $W); }
-    else { $tx('Búscala en ultraofertas.mx/hoy', 36, 0, $H - 70, $amar, $f['titulo'], true, $W); }
-    $nombre = 'car-' . (int) $id . '-' . substr(md5($cod . $pr . 'v1'), 0, 6) . '.jpg'; imagejpeg($im, $dir . $nombre, 90); imagedestroy($im);
+    $y = 1100 + count($lin) * 52 + 40;
+    if ($cod !== '') { uoad_tx($im, 'Busca ' . $cod . ' en ultraofertas.mx', 30, 0, $y, $amar, $f['titulo'], 'c', $W); uoad_tx($im, 'o mándalo a nuestro bot de Telegram y te lleva directo', 22, 0, $y + 42, $blanco, $f['negrita'], 'c', $W); }
+    $nombre = 'car-' . (int) $id . '-' . substr(md5($cod . time()), 0, 6) . '.jpg'; imagejpeg($im, $dir . $nombre, 90); imagedestroy($im);
     return trailingslashit($up['baseurl']) . 'uo-carrusel/' . $nombre;
 }
 function uocar_final($ids) {
@@ -447,7 +456,7 @@ function uocar_final($ids) {
     $c = function ($h) use ($im) { return imagecolorallocate($im, hexdec(substr($h, 0, 2)), hexdec(substr($h, 2, 2)), hexdec(substr($h, 4, 2))); };
     $ent = function ($t) { return function_exists('uotarj_ent') ? uotarj_ent($t) : $t; };
     $tx = function ($t, $size, $y, $col, $font) use ($im, $ent, $W) { $t = $ent($t); $bb = imagettfbbox($size, 0, $font, $t); imagettftext($im, $size, 0, (int) (($W - ($bb[2] - $bb[0])) / 2), (int) $y, $col, $font, $t); };
-    for ($y = 0; $y < $H; $y += 4) { $k = $y / $H; imagefilledrectangle($im, 0, $y, $W, $y + 4, imagecolorallocate($im, (int) (11 + 5 * $k), (int) (26 + 24 * $k), (int) (46 + 28 * $k))); }
+    imagealphablending($im, true); uoad_fondo($im, $W, $H); uoad_rr($im, 300, 50, 780, 142, 46, imagecolorallocate($im, 255, 255, 255)); uoad_pon_logo($im, 340, 62, 68);
     $amar = $c('FFD23F'); $blanco = $c('FFFFFF'); $teal = $c('19C3C3'); $nar = $c('FF7A1A');
     $tx('¿Te gustó alguna?', 64, 230, $blanco, $f['titulo']);
     $tx('Cada oferta trae su código ULTRA-', 34, 330, $amar, $f['negrita']);
