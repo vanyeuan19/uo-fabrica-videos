@@ -1,0 +1,30 @@
+{
+    "estilo": "H",
+    "col": "#3f7d12",
+    "w": [
+        "REGA",
+        "LOS"
+    ],
+    "wf": "REGALOS",
+    "sec": "Por menos de…",
+    "g": "Regalos para él por menos de $1,500",
+    "tit": [
+        {
+            "e": "RELOJES",
+            "t": "el regalo que se usa diario"
+        },
+        {
+            "e": "PERFUMES",
+            "t": "marcas para regalar sin fallar"
+        },
+        {
+            "e": "CONSEJOS",
+            "t": "cómo acertar con el obsequio"
+        }
+    ],
+    "imgs": [
+        "p1.jpg",
+        "p2.jpg",
+        "p3.jpg"
+    ]
+}
