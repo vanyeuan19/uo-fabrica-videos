@@ -1,0 +1,78 @@
+{
+    "id": 30428,
+    "marca": "OSOJI",
+    "modelo": "Secadora M8 Multiestilizador",
+    "antes": 5999,
+    "precio": 2697,
+    "color": "#3fb6ff",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/51w19IX50LL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/418CWtr0f2L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41v0MbJWxlL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas secar y estilizar tu cabello?",
+            "voz": "¿Quieres un cabello perfecto sin gastar de más en varias herramientas?",
+            "sub": "¿Quieres un cabello perfecto sin gastar de más en varias herramientas?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Secadora M8 Multiestilizador",
+            "detalle": "1400W con 9 accesorios",
+            "voz": "Conoce la secadora multiestilizador OSOJI con mil cuatrocientos watts de potencia ideal para tu rutina diaria",
+            "sub": "Conoce la secadora multiestilizador OSOJI con 1400W de potencia ideal para tu rutina diaria"
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "P",
+                    "o"
+                ],
+                [
+                    "",
+                    "9",
+                    ""
+                ],
+                [
+                    "",
+                    "T",
+                    "e"
+                ]
+            ],
+            "voz": "Tiene mil cuatrocientos watts de potencia, nueve accesorios intercambiables y tecnología hot and cool para proteger tu cabello.",
+            "sub": "Tiene 1400W de potencia, 9 accesorios intercambiables y tecnología hot and cool para proteger tu cabello."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Alisado",
+                "Rizos",
+                "Volumen"
+            ],
+            "voz": "Es perfecta para renovar tu look fácilmente y llevarla contigo a cualquier viaje.",
+            "sub": "Es perfecta para renovar tu look fácilmente y llevarla contigo a cualquier viaje."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba cinco mil novecientos noventa y nueve pesos. Hoy está en dos mil seiscientos noventa y siete pesos. Te ahorras tres mil trescientos dos.",
+            "sub": "Antes $5,999. Hoy $2,697. Te ahorras $3,302."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
