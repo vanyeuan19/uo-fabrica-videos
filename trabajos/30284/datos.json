@@ -1,0 +1,78 @@
+{
+    "id": 30284,
+    "marca": "KitchenAid",
+    "modelo": "Procesador 9 Tazas",
+    "antes": 4999,
+    "precio": 1999,
+    "color": "#3fb6ff",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41L+kDlmNqL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41ATw5gGJhL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/318cqMzAomL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Cansado de picar todo a mano?",
+            "voz": "¿Buscas ahorrar tiempo en la cocina?",
+            "sub": "¿Buscas ahorrar tiempo en la cocina?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Procesador 9 Tazas",
+            "detalle": "Cortar, triturar, picar, rallar y amasar",
+            "voz": "Conoce este procesador de alimentos KitchenAid de nueve tazas, ideal para amantes de la cocina casera.",
+            "sub": "Conoce este procesador de alimentos KitchenAid de 9 tazas, ideal para amantes de la cocina casera."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Sistema ExactSlice",
+                    "Tres velocidades optimizadas"
+                ],
+                [
+                    "",
+                    "Versatilidad total",
+                    "Corta, triturar, picar, rallar y amasar"
+                ],
+                [
+                    "",
+                    "Incluye accesorios",
+                    "Tazón de nueve tazas y discos de corte"
+                ]
+            ],
+            "voz": "Tiene tres velocidades con sistema ExactSlice. Puede cortar, triturar, picar, rallar y amasar. Incluye tazón de nueve tazas y discos.",
+            "sub": "Tiene 3 velocidades con sistema ExactSlice. Puede cortar, triturar, picar, rallar y amasar. Incluye tazón de 9 tazas y discos."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Verduras",
+                "Quesos",
+                "Harinas"
+            ],
+            "voz": "Es fácil de usar, limpiar y almacenar para simplificar tus tareas diarias. Consíguelo en UltraOfertas.",
+            "sub": "Es fácil de usar, limpiar y almacenar para simplificar tus tareas diarias. Consíguelo en UltraOfertas."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba cuatro mil novecientos noventa y nueve pesos. Hoy está en mil novecientos noventa y nueve pesos. Te ahorras tres mil.",
+            "sub": "Antes $4,999. Hoy $1,999. Te ahorras $3,000."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
