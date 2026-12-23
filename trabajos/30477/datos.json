@@ -1,0 +1,78 @@
+{
+    "id": 30477,
+    "marca": "HP",
+    "modelo": "Laptop 15-fd1355la",
+    "antes": 22499,
+    "precio": 10862.06,
+    "color": "#ff8a1f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41nOg+KymKL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/410ixgX9-kL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41dYRdfJ99L._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas laptop rápida para trabajar?",
+            "voz": "¿Buscas una laptop rápida y moderna para tus tareas de todos los días?",
+            "sub": "¿Buscas una laptop rápida y moderna para tus tareas de todos los días?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Laptop 15-fd1355la",
+            "detalle": "Pantalla táctil FHD y 512GB SSD",
+            "voz": "Conoce esta laptop HP con procesador Intel Core Ultra cinco, ideal para estudiantes y profesionales en México.",
+            "sub": "Conoce esta laptop HP con procesador Intel Core Ultra 5, ideal para estudiantes y profesionales en México."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Procesador",
+                    "Intel Core Ultra 5 con 14 núcleos"
+                ],
+                [
+                    "",
+                    "Almacenamiento",
+                    "512 GB en estado sólido SSD"
+                ],
+                [
+                    "",
+                    "Pantalla",
+                    "FHD táctil de 15.6 pulgadas"
+                ]
+            ],
+            "voz": "Tiene un procesador Intel Core Ultra cinco de catorce núcleos, un disco sólido de quinientos doce gigabytes y pantalla táctil de quince punto seis pulgadas.",
+            "sub": "Tiene un procesador Intel Core Ultra 5 de 14 núcleos, un disco sólido de 512 GB y pantalla táctil de 15.6 pulgadas."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Estudio",
+                "Oficina",
+                "Hogar"
+            ],
+            "voz": "Es perfecta por su gran velocidad en tareas diarias y un año de garantía en México. ¡Consíguela en UltraOfertas punto mx!",
+            "sub": "Es perfecta por su gran velocidad en tareas diarias y 1 año de garantía en México. ¡Consíguela en UltraOfertas.mx!"
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba veintidós mil cuatrocientos noventa y nueve pesos. Hoy está en diez mil ochocientos sesenta y dos pesos. Te ahorras once mil seiscientos treinta y siete.",
+            "sub": "Antes $22,499. Hoy $10,862. Te ahorras $11,637."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
