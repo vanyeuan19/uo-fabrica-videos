@@ -255,35 +255,42 @@ function uoml_marca_evento($tipo, $quien, $det) { $l = get_option('uoml_seg', ar
 function uoml_links($pag) { global $wpdb; $t = uoml_tablas(); return $wpdb->get_results($wpdb->prepare("SELECT * FROM {$t['link']} WHERE pag=%d AND activo=1 ORDER BY orden, id", $pag), ARRAY_A); }
 function uoml_publica($slug) {
     $p = $slug !== '' ? uoml_pag_por_slug($slug) : null;
-    if (!$p) { status_header(404); echo uoml_head('Página no encontrada · Mis Links') . '<div class="hero"><h1>Esta página no existe</h1><p class="sub">Revisa el enlace o crea la tuya.</p><p><a class="chip" href="' . esc_url(uoml_url()) . '">Crear mi página gratis</a></p></div>' . uoml_pie(); exit; }
+    if (!$p) { status_header(404); echo uoml_head('Página no encontrada · Mis Links') . '<div class="mk">' . uoml_barra() . '<main class="wrap"><div class="vacio" style="margin-top:30px"><h1 style="margin:0 0 6px">Esta página no existe</h1><p>Revisa el enlace o crea la tuya en un minuto.</p><p><a class="cta-b" href="' . esc_url(uoml_url('editar')) . '">Crear mi página gratis</a></p></div></main>' . uoml_pie2() . '</div>' . uoml_pie(true); exit; }
     global $wpdb; $t = uoml_tablas();
     if (!preg_match('~bot|crawl|spider|preview|facebookexternalhit|whatsapp~i', (string) ($_SERVER['HTTP_USER_AGENT'] ?? ''))) { $wpdb->query($wpdb->prepare("UPDATE {$t['pag']} SET visitas=visitas+1 WHERE id=%d", $p['id'])); uoml_cuenta((int) $p['id'], 0, 'vista'); }
-    $M = uoml_marcas(); $C = uoml_cats(); $grupos = array();
-    foreach (uoml_links((int) $p['id']) as $l) { $cat = isset($M[$l['marca']]) ? $M[$l['marca']][1] : 'otros'; $grupos[$cat][] = $l; }
+    $M = uoml_marcas(); $C = uoml_cats(); $grupos = array(); $total = 0;
+    foreach (uoml_links((int) $p['id']) as $l) { $cat = isset($M[$l['marca']]) ? $M[$l['marca']][1] : 'otros'; $grupos[$cat][] = $l; $total++; }
     $h = uoml_head($p['nombre'] . ' · Mis Links', $p['bio'] !== '' ? $p['bio'] : 'Códigos y enlaces de invitación de ' . $p['nombre'] . ': úsalos y gana beneficios al registrarte.', uoml_url($p['slug']), $p['tema']);
-    $h .= '<div class="hero"><div class="av">' . esc_html(mb_strtoupper(mb_substr($p['nombre'], 0, 1))) . '</div><h1>' . esc_html($p['nombre']) . '</h1>';
-    if ($p['bio'] !== '') { $h .= '<p class="sub">' . esc_html($p['bio']) . '</p>'; }
-    $R = uoml_redes(); $rd = json_decode((string) $p['redes'], true); $h .= '<div class="redes">';
-    foreach ((array) $rd as $k => $v) { if (isset($R[$k]) && $v !== '') { $h .= '<a class="chip" rel="nofollow noopener" target="_blank" href="' . esc_url($R[$k][1] . rawurlencode(ltrim($v, '@'))) . '">' . esc_html($R[$k][0]) . '</a>'; } }
-    $h .= '</div></div><div class="w main">';
-    if (!$grupos) { $h .= '<div class="card" style="text-align:center">Todavía no hay enlaces aquí.</div>'; }
-    $abierto = true;
-    foreach (array_merge(array_keys($C), array('otros')) as $cat) {
-        if (empty($grupos[$cat])) { continue; }
-        $tit = isset($C[$cat]) ? $C[$cat][1] . ' ' . $C[$cat][0] : '✨ Más';
-        $h .= '<details class="sec"' . ($abierto ? ' open' : '') . '><summary>' . esc_html($tit) . '<span class="n">' . count($grupos[$cat]) . '</span></summary>';
-        foreach ($grupos[$cat] as $l) { $h .= uoml_fila($l, $M); }
-        $h .= '</details>'; $abierto = false;
+    $h .= '<div class="mk perf"><div class="portada" aria-hidden="true"><svg viewBox="0 0 400 120" preserveAspectRatio="none"><circle cx="40" cy="20" r="60" fill="#fff" opacity=".08"/><circle cx="360" cy="100" r="80" fill="#fff" opacity=".08"/><circle cx="300" cy="10" r="20" fill="#fff" opacity=".12"/><path d="M0 120 Q200 70 400 120Z" fill="#fff" opacity=".06"/></svg></div>';
+    $h .= '<main class="wrap" style="max-width:720px"><section class="ficha"><div class="av2">' . esc_html(mb_strtoupper(mb_substr($p['nombre'], 0, 1))) . '</div><h1>' . esc_html($p['nombre']) . '</h1>';
+    if ($p['bio'] !== '') { $h .= '<p class="bio">' . esc_html($p['bio']) . '</p>'; }
+    $R = uoml_redes(); $rd = json_decode((string) $p['redes'], true); $rs = '';
+    foreach ((array) $rd as $k => $v) { if (isset($R[$k]) && $v !== '') { $rs .= '<a rel="nofollow noopener" target="_blank" href="' . esc_url($R[$k][1] . rawurlencode(ltrim($v, '@'))) . '">' . esc_html($R[$k][0]) . '</a>'; } }
+    if ($rs !== '') { $h .= '<nav class="redes2" aria-label="Redes">' . $rs . '</nav>'; }
+    $h .= '<p class="cuenta">' . $total . ' ' . ($total === 1 ? 'código' : 'códigos') . ' para que ganes al registrarte</p></section>';
+    if (!$grupos) { $h .= '<div class="vacio">Todavía no hay códigos aquí.</div>'; }
+    else {
+        if (count($grupos) > 1) {
+            $h .= '<div class="filtros" role="tablist" aria-label="Filtrar por categoría"><button class="on" data-f="">Todos</button>';
+            foreach (array_merge(array_keys($C), array('otros')) as $cat) { if (!empty($grupos[$cat])) { $h .= '<button data-f="' . esc_attr($cat) . '">' . esc_html(isset($C[$cat]) ? $C[$cat][1] . ' ' . $C[$cat][0] : '✨ Más') . '</button>'; } }
+            $h .= '</div>';
+        }
+        $h .= '<div class="lista2">';
+        foreach (array_merge(array_keys($C), array('otros')) as $cat) { if (empty($grupos[$cat])) { continue; } foreach ($grupos[$cat] as $l) { $h .= uoml_fila($l, $M, $cat); } }
+        $h .= '</div>';
     }
-    $h .= '<p class="aviso">Son enlaces y códigos de invitación: si te registras con ellos, ' . esc_html($p['nombre']) . ' puede recibir un beneficio y tú también. Revisa las condiciones de cada app.</p><p class="aviso"><a href="#" onclick="return uomlReporta(' . (int) $p['id'] . ',0)">Reportar esta página</a></p></div>';
-    echo $h . '<div class="w">' . uoml_pie((bool) $p['pro']) . '</div>'; exit;
+    $h .= '<p class="aviso">Son enlaces y códigos de invitación: si te registras con ellos, ' . esc_html($p['nombre']) . ' puede recibir un beneficio y tú también. Revisa las condiciones de cada app. · <a href="#" onclick="return uomlReporta(' . (int) $p['id'] . ',0)">Reportar esta página</a></p>';
+    if (!$p['pro']) { $h .= '<section class="franja"><div><h2>¿Tú también tienes códigos?</h2><p>Crea gratis tu página como esta y compártela en tu bio.</p></div><a href="' . esc_url(uoml_url('editar')) . '">Crear mi página</a></section><div class="tit"><h2>Ofertas de hoy en UltraOfertas</h2><a href="https://ultraofertas.mx/">Ver más</a></div><div class="ofs">' . uoml_ofertas() . '</div>'; }
+    $h .= '</main>' . (!$p['pro'] ? uoml_pie2() : '') . '</div>';
+    $h .= '<script>(function(){var b=document.querySelectorAll(".filtros button"),c=document.querySelectorAll(".lista2 .cod");b.forEach(function(x){x.onclick=function(){b.forEach(function(y){y.classList.toggle("on",y===x)});var f=x.getAttribute("data-f");c.forEach(function(k){k.hidden=!!f&&k.getAttribute("data-c")!==f})}})})();</script>';
+    echo $h . uoml_pie(true); exit;
 }
-function uoml_fila($l, $M) {
+function uoml_fila($l, $M, $cat = '') {
     $m = $M[$l['marca']] ?? null; $nom = $m ? $m[0] : $l['titulo']; $col = $m ? $m[2] : '#7c3aed';
-    $h = '<div class="ln">' . uoml_logo($nom, $col) . '<div class="tx"><b>' . esc_html($l['titulo'] !== '' ? $l['titulo'] : $nom) . '</b><small>' . esc_html($m ? 'Tú ganas: ' . $m[4] : '') . '</small></div><div class="acc">';
-    if ($l['codigo'] !== '') { $h .= '<button class="bt o" onclick="uomlCopia(' . esc_attr(wp_json_encode($l['codigo'])) . ')">Copiar código</button>'; }
-    if ($l['url'] !== '') { $h .= '<a class="bt" rel="nofollow sponsored noopener" target="_blank" href="' . esc_url(uoml_url('ir/' . $l['id'])) . '">Abrir</a>'; }
-    return $h . '</div></div>';
+    $h = '<article class="cod" data-c="' . esc_attr($cat) . '"><div class="cab">' . uoml_logo2($nom, $col) . '<div><b>' . esc_html($l['titulo'] !== '' ? $l['titulo'] : $nom) . '</b>' . ($m ? '<small>Tú recibes: ' . esc_html($m[4]) . '</small>' : '') . '</div></div><div class="acc2">';
+    if ($l['codigo'] !== '') { $h .= '<div class="codigo"><div>' . esc_html($l['codigo']) . '</div><button onclick="uomlCopia(' . esc_attr(wp_json_encode($l['codigo'])) . ')">Copiar</button></div>'; }
+    if ($l['url'] !== '') { $h .= '<a class="bt2" rel="nofollow sponsored noopener" target="_blank" href="' . esc_url(uoml_url('ir/' . $l['id'])) . '">Abrir ' . esc_html($nom) . ' con invitación</a>'; }
+    return $h . '</div></article>';
 }
 function uoml_ir($id) {
     global $wpdb; $t = uoml_tablas(); $M = uoml_marcas();
@@ -342,6 +349,17 @@ function uoml_css2() {
         . '.gana2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.gana2 div{border-radius:14px;padding:12px;background:#F7F4FF}.gana2 div+div{background:#E8FBF3}.gana2 em{display:block;font-style:normal;font-weight:800;font-size:13px;color:var(--uva)}.gana2 div+div em{color:var(--menta)}'
         . 'details.faq{border-top:1px solid #EEE8F8;padding:10px 0}details.faq summary{font-weight:700;cursor:pointer}details.faq p{margin:6px 0 0;color:var(--mu)}'
         . '.pie2{background:#1F1540;color:#CFC7EA;margin-top:30px}.pie2 .in{max-width:1180px;margin:0 auto;padding:26px 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px;font-size:14px}.pie2 b{color:#fff;display:block;margin-bottom:6px}.pie2 a{color:#CFC7EA;text-decoration:none;display:block;padding:3px 0}'
+        . '.perf .portada{height:150px;background:linear-gradient(120deg,var(--a),var(--b))}.perf .portada svg{width:100%;height:100%}'
+        . '.ficha{background:#fff;border-radius:22px;margin-top:-80px;position:relative;padding:58px 20px 20px;text-align:center;box-shadow:0 10px 30px rgba(40,20,90,.12)}.av2{position:absolute;left:50%;top:-46px;transform:translateX(-50%);width:92px;height:92px;border-radius:50%;background:linear-gradient(135deg,var(--a),var(--b));color:#fff;display:grid;place-items:center;font:800 40px "Bricolage Grotesque",sans-serif;border:5px solid #fff}'
+        . '.ficha h1{margin:0;font-size:clamp(24px,5vw,32px)}.ficha .bio{margin:6px auto 0;color:var(--mu);max-width:46ch}.ficha .cuenta{margin:12px 0 0;font-weight:700;color:var(--a)}'
+        . '.redes2{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}.redes2 a{border:1.5px solid #E4DDF3;border-radius:999px;padding:6px 12px;text-decoration:none;color:var(--tx);font-weight:700;font-size:14px}'
+        . '.perf .filtros{margin-top:16px}.perf .filtros button.on{background:var(--a);border-color:var(--a)}'
+        . '.lista2{display:grid;gap:12px;margin-top:8px}.cod{background:#fff;border-radius:18px;padding:14px;box-shadow:0 1px 0 #e7e2f3}.cod .cab{display:flex;gap:12px;align-items:center}.cod .cab b{font-size:17px}.cod .cab small{display:block;color:var(--mu);font-size:13.5px;margin-top:2px}'
+        . '.acc2{margin-top:12px;border-top:2px dashed #EEE8F8;padding-top:12px}.acc2 .codigo div{font-size:17px;padding:10px}.acc2 .bt2{margin-top:8px;background:var(--a)}'
+        . '.perf .franja{background:linear-gradient(120deg,var(--a),var(--b))}'
+        . '.edcab{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--uva);color:#fff;border-radius:22px;padding:22px 24px;margin:6px 0 16px}.edcab h1{margin:0;font-size:clamp(24px,4vw,32px)}.edcab p{margin:4px 0 0;opacity:.9}.edcab .cta-b{background:var(--sol);color:var(--uva)}'
+        . '.ed .card{background:#fff;border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:0 1px 0 #e7e2f3}.ed .card h2{font-size:21px}.ed input,.ed select,.ed textarea{width:100%;box-sizing:border-box;border:1.5px solid #DCD3F1;border-radius:12px;padding:11px 12px;font:500 15px Figtree,sans-serif;min-height:44px;margin:4px 0 8px}.ed input:focus,.ed select:focus,.ed textarea:focus{border-color:var(--uva);outline:3px solid #E9E2FF}.ed label{font-weight:700;font-size:14px;display:block;margin-top:6px}'
+        . '.ed .bt{background:var(--uva);color:#fff;border:0;border-radius:12px;padding:12px 16px;font-weight:800;cursor:pointer;text-decoration:none;display:inline-block;text-align:center}.ed .bt.o{background:#F1EBFF;color:var(--uva)}.ed .bt.full{display:block;width:100%}'
         . '@media (prefers-reduced-motion:reduce){.pistas{scroll-behavior:auto}}';
 }
 function uoml_fuentes() { return '<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@500;600;700;800&display=swap" rel="stylesheet"><style>' . uoml_css2() . '</style>'; }
@@ -429,16 +447,16 @@ function uoml_editor() {
     $h = uoml_head('Editar mi página · Mis Links', '', '', 'uva');
     if (!is_user_logged_in()) {
         $lg = wp_login_url($yo);
-        $h .= '<div class="hero"><div class="top"><a href="' . esc_url(uoml_url()) . '">🔗 Mis Links</a></div><h1>Crea tu página</h1><p class="sub">Entra con tu cuenta para guardar tu página y tus códigos.</p></div><div class="w main"><div class="card">'
+        $h .= '<div class="mk">' . uoml_barra() . '<main class="wrap ed" style="max-width:760px"><div class="edcab"><h1>Crea tu página de códigos</h1><p>Entra con tu cuenta de UltraOfertas para guardar tu página y tus códigos. Es gratis.</p></div><div class="card">'
             . '<p><a class="bt full" href="' . esc_url(add_query_arg(array('loginSocial' => 'google', 'redirect' => rawurlencode($yo)), wp_login_url())) . '">Continuar con Google</a></p>'
-            . '<p><a class="bt o full" href="' . esc_url($lg) . '">Entrar con correo</a></p><p class="aviso">¿No tienes cuenta? <a href="' . esc_url(wp_registration_url()) . '">Regístrate</a>.</p></div></div>';
+            . '<p><a class="bt o full" href="' . esc_url($lg) . '">Entrar con correo</a></p><p class="aviso">¿No tienes cuenta? <a href="' . esc_url(wp_registration_url()) . '">Regístrate</a>.</p></div></main>' . uoml_pie2() . '</div>';
         echo $h . uoml_pie(true); exit;
     }
     $p = uoml_mia(); $M = uoml_marcas(); $C = uoml_cats();
     $cat = array(); foreach ($M as $s => $m) { $cat[] = array('s' => $s, 'n' => $m[0], 'c' => $m[1], 'col' => $m[2], 'tu' => $m[3], 'como' => $m[5]); }
     $dat = array('ajax' => admin_url('admin-ajax.php'), 'n' => wp_create_nonce('uoml'), 'pag' => $p, 'links' => $p ? uoml_links((int) $p['id']) : array(), 'cat' => $cat, 'cats' => $C, 'redes' => uoml_redes(), 'temas' => array_keys(uoml_temas()), 'base' => uoml_url(), 'marca' => isset($_GET['marca']) ? sanitize_key($_GET['marca']) : '');
     if ($p) { global $wpdb; $t = uoml_tablas(); $dat['stats'] = $wpdb->get_results($wpdb->prepare("SELECT dia, tipo, SUM(n) n FROM {$t['dia']} WHERE pag=%d AND dia >= %s GROUP BY dia, tipo ORDER BY dia", $p['id'], wp_date('Y-m-d', time() - 29 * DAY_IN_SECONDS)), ARRAY_A); }
-    $h .= '<div class="hero"><div class="top"><a href="' . esc_url(uoml_url()) . '">🔗 Mis Links</a>' . ($p ? '<a class="chip" target="_blank" href="' . esc_url(uoml_url($p['slug'])) . '">Ver mi página</a>' : '') . '</div><h1>' . ($p ? 'Edita tu página' : 'Crea tu página') . '</h1></div><div class="w main" id="app"></div>';
+    $h .= '<div class="mk">' . uoml_barra() . '<main class="wrap ed" style="max-width:760px"><div class="edcab"><div><h1>' . ($p ? 'Edita tu página' : 'Crea tu página') . '</h1><p>' . ($p ? 'Cambia tus datos, agrega códigos y mira tus visitas.' : 'Elige tu dirección y agrega tus códigos de invitación.') . '</p></div>' . ($p ? '<a class="cta-b" target="_blank" href="' . esc_url(uoml_url($p['slug'])) . '">Ver mi página</a>' : '') . '</div><div id="app"></div></main>' . uoml_pie2() . '</div>';
     $h .= '<script>var D=' . wp_json_encode($dat) . ';</script><script>' . uoml_js() . '</script>';
     echo $h . uoml_pie(true); exit;
 }
