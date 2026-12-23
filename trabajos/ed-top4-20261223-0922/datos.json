@@ -1,0 +1,90 @@
+{
+    "plantilla": "top4",
+    "color": "#ffe600",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precios al momento de publicar; pueden cambiar.",
+    "tts": "gemini",
+    "voz_edge": "es-MX-JorgeNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "titulo": "TOP 5",
+            "detalle": "jugar Zelda",
+            "voz": "Nintendo ya estrenó el primer tráiler de la película de Zelda. Así te preparas para volver a Hyrule. Estas son las 5 mejores ofertas para jugar Zelda. Quédate hasta la número uno.",
+            "sub": "Nintendo ya estrenó el primer tráiler de la película de Zelda. Así te preparas para volver a Hyrule. Las 5 mejores ofertas. Quédate hasta la número 1",
+            "kicker": "PRIMER TRÁILER DE LA PELÍCUL"
+        },
+        {
+            "tipo": "item",
+            "n": 5,
+            "img": "img_0.jpg",
+            "nombre": "Nintendo Switch + Super Mario Bros",
+            "antes": 7399,
+            "precio": 4390,
+            "pct": 41,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-XQT3",
+            "voz": "Número 5: Nintendo Switch + Super Mario Bros, de 7,399 a 4,390 pesos.",
+            "sub": "Número 5: Nintendo Switch + Super Mario Bros, de $7,399 a $4,390"
+        },
+        {
+            "tipo": "item",
+            "n": 4,
+            "img": "img_1.jpg",
+            "nombre": "Super Smash Bros. Ultimate Nintendo Switch",
+            "antes": 1699,
+            "precio": 789,
+            "pct": 54,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-XHRN",
+            "voz": "Número 4: Super Smash Bros. Ultimate Nintendo Switch, de 1,699 a 789 pesos.",
+            "sub": "Número 4: Super Smash Bros. Ultimate Nintendo Switch, de $1,699 a $789"
+        },
+        {
+            "tipo": "item",
+            "n": 3,
+            "img": "img_2.jpg",
+            "nombre": "Hori Split Pad Pro Black para",
+            "antes": 1999,
+            "precio": 905.14,
+            "pct": 55,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-XW1M",
+            "voz": "Número 3: Hori Split Pad Pro Black para, de 1,999 a 905 pesos.",
+            "sub": "Número 3: Hori Split Pad Pro Black para, de $1,999 a $905"
+        },
+        {
+            "tipo": "item",
+            "n": 2,
+            "img": "img_3.jpg",
+            "nombre": "PDP Mando Afterglow Deluxe Wireless Nintendo",
+            "antes": 1499,
+            "precio": 530,
+            "pct": 65,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-XKAK",
+            "voz": "Número 2: PDP Mando Afterglow Deluxe Wireless Nintendo, de 1,499 a 530 pesos.",
+            "sub": "Número 2: PDP Mando Afterglow Deluxe Wireless Nintendo, de $1,499 a $530"
+        },
+        {
+            "tipo": "item",
+            "n": 1,
+            "img": "img_4.jpg",
+            "nombre": "Nintendo amiibo Bokoblin Breath of the",
+            "antes": 1991,
+            "precio": 526.37,
+            "pct": 74,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-XW6Q",
+            "voz": "Número 1: Nintendo amiibo Bokoblin Breath of the, de 1,991 a 526 pesos.",
+            "sub": "Número 1: Nintendo amiibo Bokoblin Breath of the, de $1,991 a $526"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Cuál te llevas? Del 1 al 5",
+            "voz": "Los enlaces están en ultraofertas punto eme equis. ¿Cuál te llevas? Comenta su número.",
+            "sub": "Los enlaces están en ultraofertas.mx. ¿Cuál te llevas? Comenta su número"
+        }
+    ],
+    "voz": "Fenrir",
+    "audio_unico": "voz_completa.wav"
+}
