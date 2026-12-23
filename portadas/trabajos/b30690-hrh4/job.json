@@ -1,0 +1,29 @@
+{
+    "estilo": "D",
+    "col": "#2b50aa",
+    "w": [
+        "TECLA",
+        "DOS"
+    ],
+    "wf": "TECLADOS INALÁMBRICOS",
+    "sec": "Tecnología",
+    "g": "Cómo elegir un teclado inalámbrico",
+    "tit": [
+        {
+            "e": "CONEXIÓN",
+            "t": "Bluetooth o receptor USB disponible"
+        },
+        {
+            "e": "TAMAÑO",
+            "t": "Elige según tu espacio"
+        },
+        {
+            "e": "BATERÍA",
+            "t": "Revisa autonomía y compatibilidad"
+        }
+    ],
+    "imgs": [
+        "p1.jpg",
+        "p2.jpg"
+    ]
+}
