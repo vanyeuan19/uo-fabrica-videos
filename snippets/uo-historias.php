@@ -72,6 +72,7 @@ function uohis_img($id) {
     $yb = $top + $dh + 120;
     $tt($abajo, 46, min($H - 120, $yb), $ink, $f['negrita']);
     $tt('o en el link de nuestro perfil', 34, min($H - 50, $yb + 75), $ink, $f['negrita']);
+    if ($cod !== '' && $yb + 150 < $H - 20) { $tt($cod . ' · escríbelo en el buscador del sitio', 30, $yb + 140, $ink, $f['negrita']); }
     imagejpeg($im, $dir . $n, 88); imagedestroy($im); imagedestroy($src);
     return trailingslashit($up['baseurl']) . 'uo-historia/' . $n;
 }
@@ -256,7 +257,7 @@ add_action('wp_ajax_uorep_resultado', function () {
    - La página es un cascarón; los datos van por admin-ajax (action=uohoy) sin caché, porque Cloudflare cachea el HTML.
    Escotilla del collage: opción uohis_col_off = 1 (vuelven a ser todas de una oferta). */
 function uohis_elige6($meta) {
-    $ok = function ($id) use ($meta) { return get_post_status($id) === 'publish' && has_post_thumbnail($id) && time() - (int) get_post_meta($id, $meta, true) > 7 * DAY_IN_SECONDS && get_post_meta($id, 're_post_expired', true) !== '1' && (float) get_post_meta($id, 'rehub_offer_product_price', true) > 0; };
+    $ok = function ($id) use ($meta) { return get_post_status($id) === 'publish' && has_post_thumbnail($id) && time() - (int) get_post_meta($id, $meta, true) > 7 * DAY_IN_SECONDS && get_post_meta($id, 're_post_expired', true) !== '1' && (function_exists('uocola_datos') ? (float) uocola_datos($id)['pr'] > 0 : true); };
     $r = array();
     if (function_exists('uorap_dif')) { foreach (array_reverse(array_keys(uorap_dif()), true) as $id) { if (count($r) < 6 && time() - (int) get_post_time('U', true, $id) < DAY_IN_SECONDS && $ok($id) && !in_array((int) $id, $r, true)) { $r[] = (int) $id; } } }
     if (function_exists('uorep_candidatas')) { foreach ((array) uorep_candidatas(40) as $c) { $id = (int) (is_array($c) ? ($c['id'] ?? 0) : $c); if (count($r) < 6 && $id && $ok($id) && !in_array($id, $r, true)) { $r[] = $id; } } }
@@ -306,17 +307,20 @@ function uohis_img6($ids, $etq) {
         $d = function_exists('uocola_datos') ? uocola_datos($id) : array('tit' => get_the_title($id), 'pr' => 0, 'pct' => 0);
         $tit = function_exists('uoarbol_corto') ? uoarbol_corto($d['tit'], 7) : wp_trim_words($d['tit'], 7, '');
         $lin = explode("\n", wordwrap($tit, 24, "\n", true)); $lin = array_slice($lin, 0, 2);
-        foreach ($lin as $k => $l) { $tx($l, 21, $x, $y + 312 + $k * 32, $tinta, $f['negrita'], true, $tw); }
+        foreach ($lin as $k => $l) { $tx($l, 20, $x, $y + 300 + $k * 29, $tinta, $f['negrita'], true, $tw); }
+        $cod = function_exists('uocod_de') ? uocod_de($id) : ''; if ($cod !== '') { $tx($cod, 19, $x, $y + 362, $c('0E9AA7'), $f['titulo'], true, $tw); }
         $pr = (float) $d['pr']; $ptxt = '$' . number_format($pr, floor($pr) == $pr ? 0 : 2);
         if (!empty($d['pct']) && $d['pct'] >= 5) {
             $bb = imagettfbbox(36, 0, $f['titulo'], $ptxt); $pw = $bb[2] - $bb[0]; $pc = '-' . (int) $d['pct'] . '%'; $bb2 = imagettfbbox(24, 0, $f['titulo'], $pc); $cw = $bb2[2] - $bb2[0] + 24;
             $x0 = (int) ($x + ($tw - ($pw + 16 + $cw)) / 2);
-            $tx($ptxt, 36, $x0, $y + 415, $verde, $f['titulo']); $rr($x0 + $pw + 16, $y + 378, $x0 + $pw + 16 + $cw, $y + 422, 12, $rojo); $tx($pc, 24, $x0 + $pw + 28, $y + 411, $blanco, $f['titulo']);
-        } else { $tx($ptxt, 36, $x, $y + 415, $verde, $f['titulo'], true, $tw); }
+            $tx($ptxt, 36, $x0, $y + 420, $verde, $f['titulo']); $rr($x0 + $pw + 16, $y + 384, $x0 + $pw + 16 + $cw, $y + 428, 12, $rojo); $tx($pc, 24, $x0 + $pw + 28, $y + 417, $blanco, $f['titulo']);
+        } else { $tx($ptxt, 36, $x, $y + 420, $verde, $f['titulo'], true, $tw); }
     }
-    $yb = $y0 + 3 * ($th + 28) + 40;
-    $tx('Todas en el enlace de nuestro perfil', 40, 0, $yb + 20, $blanco, $f['negrita'], true, $W);
-    $rr(250, $yb + 50, 830, $yb + 140, 45, $nar); $tx('ultraofertas.mx/hoy', 40, 250, $yb + 112, $blanco, $f['titulo'], true, 580);
+    $yb = $y0 + 3 * ($th + 28) + 22;
+    $tx('Todas en el enlace de nuestro perfil', 38, 0, $yb + 16, $blanco, $f['negrita'], true, $W);
+    $rr(250, $yb + 40, 830, $yb + 120, 40, $nar); $tx('ultraofertas.mx/hoy', 38, 250, $yb + 96, $blanco, $f['titulo'], true, 580);
+    $tx('¿Viste un código ULTRA-? Escríbelo en el buscador', 25, 0, $yb + 162, $amar, $f['negrita'], true, $W);
+    $tx('de ultraofertas.mx y te lleva directo a la oferta', 25, 0, $yb + 196, $amar, $f['negrita'], true, $W);
     $n = 'col-' . time() . '-' . substr(md5(implode(',', $ids)), 0, 6) . '.jpg';
     imagejpeg($im, $dir . $n, 88); imagedestroy($im);
     return trailingslashit($up['baseurl']) . 'uo-historia/' . $n;
@@ -330,7 +334,7 @@ function uohoy_datos() {
             if (get_post_status($id) !== 'publish') { continue; }
             $d = function_exists('uocola_datos') ? uocola_datos($id) : array('tit' => get_the_title($id), 'pr' => 0, 'old' => 0, 'pct' => 0, 'tienda' => '');
             $aff = (string) get_post_meta($id, 'rehub_offer_product_url', true);
-            $it[] = array('n' => $n + 1, 'tit' => $d['tit'], 'pr' => (float) $d['pr'], 'old' => (float) $d['old'], 'pct' => (int) $d['pct'], 'tienda' => $d['tienda'],
+            $it[] = array('n' => $n + 1, 'tit' => $d['tit'], 'pr' => (float) $d['pr'], 'old' => (float) $d['old'], 'pct' => (int) $d['pct'], 'tienda' => $d['tienda'], 'cod' => function_exists('uocod_de') ? uocod_de($id) : '',
                 'img' => (string) get_the_post_thumbnail_url($id, 'medium_large'), 'url' => $aff !== '' ? $aff : get_permalink($id),
                 'ficha' => add_query_arg(array('utm_source' => 'historia', 'utm_medium' => 'hoy'), get_permalink($id)), 'agotada' => get_post_meta($id, 're_post_expired', true) === '1');
         }
@@ -367,7 +371,7 @@ add_action('template_redirect', function () {
 .can{background:linear-gradient(160deg,#0b1a2e,#10324a);color:#fff;border-radius:22px;padding:24px;margin:20px 0}.can a{display:inline-block;margin-top:12px;background:#19c3c3;color:#05222e;font-weight:800;text-decoration:none;border-radius:12px;padding:12px 18px}
 .av{font-size:12px;color:#6b7785;margin:20px 0}
 </style></head><body>
-<div class="top"><a class="logo" href="/">Ultra<b>Ofertas</b></a><h1>Las ofertas de nuestras historias</h1><p>Busca el número que viste en la historia. Precios del momento en que se publicaron.</p></div>
+<div class="top"><a class="logo" href="/">Ultra<b>Ofertas</b></a><h1>Las ofertas de nuestras historias</h1><p>Busca el número que viste en la historia. Precios del momento en que se publicaron.</p><p style="margin-top:10px;font-size:14px;opacity:.9">Cada oferta trae su código <b>ULTRA-</b>: escríbelo en el buscador de ultraofertas.mx o mándalo a nuestro bot de Telegram y te lleva directo a ella.</p></div>
 <div class="w"><div id="lista"><div class="vacio">Cargando ofertas…</div></div>
 <div class="can"><h2 style="margin:0">¿Quieres recibirlas al momento?</h2><p style="margin:6px 0 0;opacity:.85">Únete gratis a nuestros canales de Telegram y WhatsApp.</p><a href="{$can}">Unirme gratis</a></div>
 <p class="av">#Publicidad · Como afiliados de Amazon y otras tiendas, ganamos una comisión por compras que cumplen los requisitos. Los precios pueden cambiar.</p></div>
@@ -375,7 +379,7 @@ add_action('template_redirect', function () {
 (function(){var L=document.getElementById('lista');function e(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function p(n){n=+n;return '$'+n.toLocaleString('es-MX',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})}
 fetch('{$aj}',{credentials:'omit',cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var b=(j&&j.bloques)||[];if(!b.length){L.innerHTML='<div class="vacio">Por ahora no hay historias con ofertas. Mira <a href="/">las ofertas de hoy</a>.</div>';return}
-L.innerHTML=b.map(function(x){return '<section class="bl"><h2>'+e(x.etq)+'</h2><div class="g">'+x.items.map(function(i){return '<div class="it'+(i.agotada?' ag':'')+'"><span class="n">'+i.n+'</span>'+(i.img?'<img loading="lazy" src="'+e(i.img)+'" alt="">':'')+'<h3>'+e(i.tit)+'</h3><div class="pr">'+p(i.pr)+(i.old?'<s>'+p(i.old)+'</s>':'')+(i.pct?'<em>-'+i.pct+'%</em>':'')+'</div><div class="ti">'+e(i.tienda||'')+'</div><a class="bt" rel="nofollow sponsored noopener" target="_blank" href="'+e(i.url)+'">'+(i.agotada?'Ya terminó':'Ver oferta')+'</a><a class="fi" href="'+e(i.ficha)+'">Ver detalles</a></div>'}).join('')+'</div></section>'}).join('')}).catch(function(){L.innerHTML='<div class="vacio">No se pudieron cargar las ofertas. Intenta de nuevo.</div>'})})();
+L.innerHTML=b.map(function(x){return '<section class="bl"><h2>'+e(x.etq)+'</h2><div class="g">'+x.items.map(function(i){return '<div class="it'+(i.agotada?' ag':'')+'"><span class="n">'+i.n+'</span>'+(i.img?'<img loading="lazy" src="'+e(i.img)+'" alt="">':'')+'<h3>'+e(i.tit)+'</h3><div class="pr">'+p(i.pr)+(i.old?'<s>'+p(i.old)+'</s>':'')+(i.pct?'<em>-'+i.pct+'%</em>':'')+'</div><div class="ti">'+e(i.tienda||'')+(i.cod?' · <b style="color:#0e9aa7">'+e(i.cod)+'</b>':'')+'</div><a class="bt" rel="nofollow sponsored noopener" target="_blank" href="'+e(i.url)+'">'+(i.agotada?'Ya terminó':'Ver oferta')+'</a><a class="fi" href="'+e(i.ficha)+'">Ver detalles</a></div>'}).join('')+'</div></section>'}).join('')}).catch(function(){L.innerHTML='<div class="vacio">No se pudieron cargar las ofertas. Intenta de nuevo.</div>'})})();
 </script></body></html>
 HTML;
     exit;
