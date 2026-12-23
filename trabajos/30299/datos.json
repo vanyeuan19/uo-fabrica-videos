@@ -1,0 +1,78 @@
+{
+    "id": 30299,
+    "marca": "TCL",
+    "modelo": "TCL 55A300W 55\" 4K QLED Pro",
+    "antes": 18999,
+    "precio": 7999,
+    "color": "#ff3d7f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/51VXY13Ek7L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/519k7Wm5utL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51aDcUTFy3L._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Quieres una tele que parezca cuadro?",
+            "voz": "Buscas una televisión que parezca una obra de arte en tu pared.",
+            "sub": "¿Buscas una televisión que parezca una obra de arte en tu pared?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "TCL 55A300W 55\" 4K QLED Pro",
+            "detalle": "Smart TV 4K QLED Pro con diseño de cuadro",
+            "voz": "Conoce la TCL cincuenta y cinco A trescientos W de cincuenta y cinco pulgadas, ideal para quienes buscan integrar la tecnología con la decoración del hogar.",
+            "sub": "Conoce la TCL 55A300W de 55 pulgadas, ideal para quienes buscan integrar la tecnología con la decoración del hogar."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Diseño estilo cuadro",
+                    "Perfil ultra delgado que se integra a tu decoración"
+                ],
+                [
+                    "",
+                    "Panel HVA mate",
+                    "Absorbe los reflejos de la luz y evita destellos"
+                ],
+                [
+                    "",
+                    "Procesador AiPQ",
+                    "Optimiza de forma automática la imagen 4K QLED Pro"
+                ]
+            ],
+            "voz": "Tiene un diseño estilo cuadro con perfil ultra delgado, un panel HVA mate que absorbe los reflejos y un procesador AiPQ con inteligencia artificial.",
+            "sub": "Tiene un diseño estilo cuadro con perfil ultra delgado, un panel HVA mate que absorbe los reflejos y un procesador AiPQ con inteligencia artificial."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Sala",
+                "Recámara",
+                "Galería"
+            ],
+            "voz": "Cómprala en UltraOfertas punto MX para transformar cualquier habitación en una galería moderna sin cables a la vista.",
+            "sub": "Cómprala en UltraOfertas.mx para transformar cualquier habitación en una galería moderna sin cables a la vista."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba dieciocho mil novecientos noventa y nueve pesos. Hoy está en siete mil novecientos noventa y nueve pesos. Te ahorras once mil.",
+            "sub": "Antes $18,999. Hoy $7,999. Te ahorras $11,000."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
