@@ -1,0 +1,30 @@
+{
+    "estilo": "D",
+    "col": "#3f7d12",
+    "w": [
+        "JUGUE",
+        "TES"
+    ],
+    "wf": "JUGUETES",
+    "sec": "Por menos de…",
+    "g": "Para el Día de Reyes por menos de $500",
+    "tit": [
+        {
+            "e": "Para moverte",
+            "t": "Regalos para los más activos"
+        },
+        {
+            "e": "Creatividad total",
+            "t": "Ideas para crear con manos"
+        },
+        {
+            "e": "Para coleccionar",
+            "t": "Sorpresas para fans y coleccionistas"
+        }
+    ],
+    "imgs": [
+        "p1.jpg",
+        "p2.jpg",
+        "p3.jpg"
+    ]
+}
