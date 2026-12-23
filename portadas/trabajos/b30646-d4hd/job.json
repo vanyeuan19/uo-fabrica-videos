@@ -1,0 +1,31 @@
+{
+    "estilo": "H",
+    "col": "#9a4a17",
+    "w": [
+        "LI",
+        "CUA",
+        "DORAS"
+    ],
+    "wf": "LICUADORAS",
+    "sec": "Hogar y cocina",
+    "g": "Cocina por menos de $1,500",
+    "tit": [
+        {
+            "e": "AHORRO INTELIGENTE",
+            "t": "Cocina por menos de mil quinientos"
+        },
+        {
+            "e": "MARCAS ANALIZADAS",
+            "t": "Philips KitchenAid y muchas opciones mas"
+        },
+        {
+            "e": "GUIA DE COMPRA",
+            "t": "Elige el mejor aparato para ti"
+        }
+    ],
+    "imgs": [
+        "p1.jpg",
+        "p2.jpg",
+        "p3.jpg"
+    ]
+}
