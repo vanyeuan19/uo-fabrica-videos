@@ -1,0 +1,78 @@
+{
+    "id": 30269,
+    "marca": "Logitech",
+    "modelo": "Logitech G923 TRUEFORCE",
+    "antes": 9199,
+    "precio": 4199,
+    "color": "#ff8a1f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/31eZEIVdfTL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51yckc2IynL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/510jo4euCgL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas manejo realista en tus juegos?",
+            "voz": "¿Quieres sentir cada curva como si estuvieras en la pista real?",
+            "sub": "¿Quieres sentir cada curva como si estuvieras en la pista real?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Logitech G923 TRUEFORCE",
+            "detalle": "Volante y pedales para sim racing",
+            "voz": "Este volante y pedales con tecnología avanzada es ideal para jugadores que buscan una experiencia de conducción realista.",
+            "sub": "Este volante y pedales con tecnología avanzada es ideal para jugadores que buscan una experiencia de conducción realista."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Tecnología TRUEFORCE",
+                    "Procesa respuestas a 4,000 veces por segundo."
+                ],
+                [
+                    "",
+                    "Doble clutch programable",
+                    "Permite salidas rápidas desde la línea de salida."
+                ],
+                [
+                    "",
+                    "Diseño de carreras premium",
+                    "Volante de cuero cosido a mano y pedales de metal."
+                ]
+            ],
+            "voz": "Disfruta tecnología TRUEFORCE con respuesta rápida. Cuenta con doble clutch programable para salidas veloces. Tiene diseño premium con cuero y metal.",
+            "sub": "Disfruta tecnología TRUEFORCE con respuesta rápida. Cuenta con doble clutch programable para salidas veloces. Tiene diseño premium con cuero y metal."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "PC",
+                "PlayStation",
+                "Sim Racing"
+            ],
+            "voz": "Compra este set en UltraOfertas punto MX para llevar tu experiencia de conducción al siguiente nivel profesional.",
+            "sub": "Compra este set en UltraOfertas.mx para llevar tu experiencia de conducción al siguiente nivel profesional."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba nueve mil ciento noventa y nueve pesos. Hoy está en cuatro mil ciento noventa y nueve pesos. Te ahorras cinco mil.",
+            "sub": "Antes $9,199. Hoy $4,199. Te ahorras $5,000."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
