@@ -96,6 +96,24 @@ function uocamp_plan_ene() {
         $p = $esbs ? $ts[$is++ % count($ts)] : ($esxv ? $tx[$ix++ % count($tx)] : $tb[$ib++ % count($tb)]);
         $out[100 + $d] = array('t' => sprintf('2027-01-%02d %s', $d, $d % 2 ? '12:40' : '19:40'), 'media' => $p[0], 'tg' => $p[1]);
     }
+    /* v1.7 (23 dic 2026, Sergio: «sí, campañas de todo eso»): bautizo, revelación, primera comunión y aniversario,
+       una publicación extra los días pares de enero a las 16:20, rotando. Sin precios, siempre gratis. */
+    $u = 'https://miarbol.ultraofertas.mx/';
+    $te = array(
+        array('bau', "🕊️ ¿Bautizo en puerta? Pon un QR en las mesas y cada invitado le deja al bebé una bendición con su foto, su voz o un video. Se guarda para cuando crezca 🤍\n\nGratis 👉 {$u}bautizo/"),
+        array('rev', "🎈 ¿Niño o niña? En tu revelación de género, que cada invitado deje su apuesta 💙💗 y un mensaje para el bebé con foto o video.\n\nGratis 👉 {$u}revelacion/"),
+        array('com', "⛪ Primera comunión: que nadie se quede sin dejarle un mensaje. Un QR en las mesas y cada invitado le deja un recuerdo con foto, voz o video 🤍\n\nGratis 👉 {$u}primera-comunion/"),
+        array('ani', "💞 ¿Bodas de plata, de oro o un aniversario especial? Hijos, nietos y amigos les dejan mensajes con fotos, voz y video en un árbol que se queda para siempre.\n\nGratis 👉 {$u}aniversario/"),
+        array('bau', "🤍 Las palabras de los padrinos y los abuelos el día de su bautizo, guardadas para que tu bebé las lea cuando crezca. Invitaciones y mesa de regalos incluidas.\n\nGratis 👉 {$u}bautizo/"),
+        array('rev', "💙💗 ¿Quién atina? Arma el árbol de tu revelación: invitaciones, pizarrón de votos niño/niña y mensajes para el bebé. En un minuto.\n\nGratis 👉 {$u}revelacion/"),
+        array('com', "🌾 Para su primera comunión: invitaciones con la iglesia y los padrinos, mesa de regalos y un libro de mensajes con fotos de todos los invitados.\n\nGratis 👉 {$u}primera-comunion/"),
+        array('ani', "🥂 ¿Conoces a una pareja que cumple años de casados? Regálales esto: un árbol con mensajes, fotos y videos de toda la familia.\n\nGratis 👉 {$u}aniversario/"),
+    );
+    $ie = 0;
+    for ($d = 4; $d <= 30; $d += 2) {
+        $p = $te[$ie++ % count($te)];
+        $out[200 + $d] = array('t' => sprintf('2027-01-%02d 16:20', $d), 'media' => $p[0], 'tg' => $p[1]);
+    }
     return $out;
 }
 /* v1.5 (21 dic 2026, Sergio): campaña Starlink con su enlace de recomendación. El enlace de las redes lleva a la oferta
@@ -131,8 +149,8 @@ function uocamp_texto($p, $red) {
     if (!empty($p[$red])) { return $p[$red]; }
     $t = $p['tg'];
     $m = isset($p['media']) ? $p['media'] : '';
-    $hf = in_array($m, array('boda', 'bodaa'), true) ? '#boda #bodas2027 #novios #ideasparaboda' : ($m === 'xv' ? '#XVaños #quinceañera #misXV #ideasparaXV' : ($m === 'bs' ? '#babyshower #bebé #embarazo #ideasbabyshower' : '#Navidad #AñoNuevo #MiÁrbol'));
-    $hi = in_array($m, array('boda', 'bodaa'), true) ? '#boda #bodas2027 #novios #ideasparaboda #bodamexicana #comprometidos' : ($m === 'xv' ? '#XVaños #quinceañera #misXV #ideasparaXV #fiestadeXV' : ($m === 'bs' ? '#babyshower #bebé #embarazo #ideasbabyshower #mamáprimeriza #babyshowerideas' : '#Navidad #AñoNuevo #MensajesSecretos'));
+    $hf = in_array($m, array('boda', 'bodaa'), true) ? '#boda #bodas2027 #novios #ideasparaboda' : ($m === 'xv' ? '#XVaños #quinceañera #misXV #ideasparaXV' : ($m === 'bs' ? '#babyshower #bebé #embarazo #ideasbabyshower' : (isset(array('bau' => '#bautizo #bautizobebé #ideasbautizo', 'rev' => '#revelacióndegénero #niñooniña #genderreveal #embarazo', 'com' => '#primeracomunión #comunión #ideasprimeracomunión', 'ani' => '#aniversario #bodasdeplata #bodasdeoro #amor')[$m]) ? array('bau' => '#bautizo #bautizobebé #ideasbautizo', 'rev' => '#revelacióndegénero #niñooniña #genderreveal #embarazo', 'com' => '#primeracomunión #comunión #ideasprimeracomunión', 'ani' => '#aniversario #bodasdeplata #bodasdeoro #amor')[$m] : '#Navidad #AñoNuevo #MiÁrbol')));
+    $hi = in_array($m, array('boda', 'bodaa'), true) ? '#boda #bodas2027 #novios #ideasparaboda #bodamexicana #comprometidos' : ($m === 'xv' ? '#XVaños #quinceañera #misXV #ideasparaXV #fiestadeXV' : ($m === 'bs' ? '#babyshower #bebé #embarazo #ideasbabyshower #mamáprimeriza #babyshowerideas' : (isset(array('bau' => '#bautizo #bautizobebé #ideasbautizo', 'rev' => '#revelacióndegénero #niñooniña #genderreveal #embarazo', 'com' => '#primeracomunión #comunión #ideasprimeracomunión', 'ani' => '#aniversario #bodasdeplata #bodasdeoro #amor')[$m]) ? array('bau' => '#bautizo #bautizobebé #ideasbautizo', 'rev' => '#revelacióndegénero #niñooniña #genderreveal #embarazo', 'com' => '#primeracomunión #comunión #ideasprimeracomunión', 'ani' => '#aniversario #bodasdeplata #bodasdeoro #amor')[$m] . ' #MiÁrbol' : '#Navidad #AñoNuevo #MensajesSecretos')));
     if ($m === 'starlink') { $hf = '#Starlink #InternetSatelital #Ofertas'; }
     if ($red === 'fb') { return $t . "\n" . $hf; }
     if ($red === 'ig') { return preg_replace_callback('~👉 https://(miarbol\.ultraofertas\.mx[^\s]*?)/?(\s|$)~u', function ($mm) { return '✍️ Escríbelo en tu navegador: ' . $mm[1] . $mm[2]; }, str_replace('Gratis 👉', "Gratis 💛\n👉", $t)) . "\n" . $hi; }
@@ -246,7 +264,7 @@ add_action('uocamp_paso', 'uocamp_paso');
 add_action('wp_ajax_uocamp', function () {
     if (!current_user_can('manage_options')) { wp_send_json(array('ok' => false), 403); }
     $op = sanitize_key($_REQUEST['op'] ?? '');
-    if ($op === 'media' && $_SERVER['REQUEST_METHOD'] === 'POST') { $m = array(); foreach (array('reel', 'story', 'post', 'anio', 'boda', 'bodaa', 'xv', 'bs', 'starlink', 'starlinkh') as $k) { $m[$k] = esc_url_raw((string) wp_unslash($_POST[$k] ?? '')); } update_option('uocamp_media', $m, false); }
+    if ($op === 'media' && $_SERVER['REQUEST_METHOD'] === 'POST') { $m = array(); foreach (array('reel', 'story', 'post', 'anio', 'boda', 'bodaa', 'xv', 'bs', 'bau', 'rev', 'com', 'ani', 'starlink', 'starlinkh') as $k) { $m[$k] = esc_url_raw((string) wp_unslash($_POST[$k] ?? '')); } update_option('uocamp_media', $m, false); }
     if ($op === 'on' && $_SERVER['REQUEST_METHOD'] === 'POST') { update_option('uocamp_on', (int) ($_POST['v'] ?? 0), false); }
     if ($op === 'reintentar' && $_SERVER['REQUEST_METHOD'] === 'POST') { $e = uocamp_est(); $i = (int) ($_POST['id'] ?? 0); $rd = sanitize_key($_POST['red'] ?? ''); if (isset($e[$i][$rd]['err'])) { unset($e[$i][$rd]); update_option('uocamp_est', $e, false); } }
     if ($op === 'ahora' && $_SERVER['REQUEST_METHOD'] === 'POST') { delete_transient('uocamp_lock'); uocamp_paso((int) ($_POST['id'] ?? 0)); }
