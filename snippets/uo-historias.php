@@ -77,10 +77,10 @@ function uohis_img($id) {
 }
 
 /* Publica la historia en Instagram (contenedor; se termina en la vuelta siguiente) y en la página de Facebook. */
-function uohis_publica($id, $motivo) {
+function uohis_publica($id, $motivo, $img = '', $ids = array()) {
     $m = function_exists('uoed_meta') ? uoed_meta() : null;
     if (!$m) { uohis_log('sin token de Meta'); return false; }
-    $img = uohis_img($id); if ($img === '') { uohis_log('#' . $id . ' sin imagen'); return false; }
+    if ($img === '') { $img = uohis_img($id); } if ($img === '') { uohis_log('#' . $id . ' sin imagen'); return false; }
     $gv = 'https://graph.facebook.com/' . $m['gv'] . '/';
     $e = uohis_est(); $r = array('t' => time(), 'id' => (int) $id, 'motivo' => $motivo);
     $x = wp_remote_post($gv . $m['ig'] . '/media', array('timeout' => 40, 'body' => array('media_type' => 'STORIES', 'image_url' => $img, 'access_token' => $m['tok'])));
@@ -93,7 +93,7 @@ function uohis_publica($id, $motivo) {
         $k = is_wp_error($x) ? null : json_decode(wp_remote_retrieve_body($x), true);
         $r['fb'] = !empty($k['success']) || !empty($k['post_id']) ? 'ok ' . ($k['post_id'] ?? '') : 'error ' . mb_substr(is_wp_error($x) ? $x->get_error_message() : wp_remote_retrieve_body($x), 0, 140);
     } else { $r['fb'] = 'error foto ' . mb_substr(is_wp_error($x) ? $x->get_error_message() : wp_remote_retrieve_body($x), 0, 140); }
-    update_post_meta($id, '_uohis', time());
+    foreach ($ids ? $ids : array($id) as $x) { update_post_meta((int) $x, '_uohis', time()); }
     $e['pend'][] = $r; $e['pend'] = array_slice($e['pend'], -20);
     uohis_guarda($e);
     uohis_log('#' . $id . ' (' . $motivo . ') fb: ' . $r['fb'] . ' · ig: ' . (isset($r['ig_pend']) ? 'preparando' : $r['ig']));
@@ -127,6 +127,10 @@ function uohis_paso() {
         if (!empty($e['hechos'][$i]) || $ahora < $t) { continue; }
         $e['hechos'][$i] = 1; uohis_guarda($e);
         if ($ahora - $t > 50 * MINUTE_IN_SECONDS) { uohis_log('momento ' . wp_date('H:i', $t) . ' pasado, se salta'); continue; }
+        if ($i % 2 === 1 && !get_option('uohis_col_off')) { /* 23 dic 2026 (Sergio): alternadas, una sola oferta / collage de 6 */
+            $c = uohis_collage('_uohis', $t);
+            if ($c) { uohis_publica($c['ids'][0], 'collage ' . wp_date('H:i', $t) . ' (' . implode(',', $c['ids']) . ')', $c['img'], $c['ids']); return; }
+        }
         $id = uohis_elige();
         if ($id) { uohis_publica($id, 'programada ' . wp_date('H:i', $t)); } else { uohis_log('sin oferta para la historia de las ' . wp_date('H:i', $t)); }
         return;
@@ -190,7 +194,7 @@ add_action('wp_ajax_uorep_trabajo', function () {
     if (!empty($e['pausa']['wa']['hasta']) && $ahora < (int) $e['pausa']['wa']['hasta']) { return; }
     $ucan = !empty($e['hist']['wa']) ? max($e['hist']['wa']) : 0; if ($ahora - (int) $ucan < 180) { return; }
     $w = uohis_wah_est(); $mom = uohis_wah_momentos($w);
-    $hh = (int) current_time('G');
+    $hh = (int) current_time('G'); $toca = -1;
     if (!get_option('uohis_wah_activo') && $hh >= 9 && $hh < 22 && $ahora - (int) ($w['prueba_t'] ?? 0) > 30 * MINUTE_IN_SECONDS) {
         $w['prueba_t'] = $ahora; /* prueba (sin enviar) en cuanto la extensión 1.7 se conecta; se repite cada 30 min hasta que salga bien */
     } else {
@@ -200,7 +204,9 @@ add_action('wp_ajax_uorep_trabajo', function () {
         $w['hechos'][$toca] = 1;
         if ($ahora - $mom[$toca] > 90 * MINUTE_IN_SECONDS || !get_option('uohis_wah_activo')) { update_option('uohis_wah', $w, false); return; } /* PC apagada, o aún sin prueba buena: se salta */
     }
-    $id = uohis_wah_elige(); $img = $id ? uohis_img($id) : '';
+    $col = (isset($toca) && $toca % 2 === 1 && !get_option('uohis_col_off')) ? uohis_collage('_uohis_wa', $ahora) : null;
+    if ($col) { $id = $col['ids'][0]; $img = $col['img']; foreach ($col['ids'] as $x) { update_post_meta((int) $x, '_uohis_wa', $ahora); } }
+    else { $id = uohis_wah_elige(); $img = $id ? uohis_img($id) : ''; }
     if (!$id || $img === '') { update_option('uohis_wah', $w, false); uohis_log('estado WA: sin oferta o sin imagen'); return; }
     $job = wp_generate_password(12, false);
     $w['ult'] = array('job' => $job, 'id' => $id, 't' => $ahora);
@@ -211,7 +217,7 @@ add_action('wp_ajax_uorep_trabajo', function () {
     $dat = function_exists('uocola_datos') ? uocola_datos($id) : array('tit' => get_the_title($id));
     wp_send_json(array('ok' => true, 'n' => wp_create_nonce('uorep'), 'job' => array(
         'job' => $job, 'dst' => 'wah', 'tipo' => 'wah', 'nombre' => $c['dest']['wa']['nombre'], 'url' => '', 'modo' => get_option('uohis_wah_activo') ? 'activo' : 'prueba',
-        'id' => $id, 'titulo' => $dat['tit'], 'texto' => uohis_wah_texto($id), 'img' => $img)));
+        'id' => $id, 'titulo' => $col ? '6 ofertas de hoy' : $dat['tit'], 'texto' => $col ? ("🛍️ 6 ofertas de hoy (" . $col['etq'] . ")\n👉 Míralas todas aquí: " . home_url('/hoy/')) : uohis_wah_texto($id), 'img' => $img)));
 }, 3);
 /* El resultado de un estado no cuenta como publicación del canal: se registra aquí y no llega al 666. */
 add_action('wp_ajax_uorep_resultado', function () {
@@ -241,3 +247,137 @@ add_action('wp_ajax_uorep_resultado', function () {
     uorep_guarda($e);
     wp_send_json(array('ok' => true));
 }, 1);
+
+
+/* ===================== 23 dic 2026 (Sergio): historias con collage de 6 ofertas + página /hoy/ =====================
+   - Las historias se alternan: una sola oferta / collage de 6 (IG, página de FB y estado del canal de WhatsApp).
+   - Cada collage lleva su etiqueta («Historia de las 3:10 pm») y se guarda en la opción uohis_col (26 h).
+   - ultraofertas.mx/hoy/ muestra todas las historias vivas (más nueva arriba) con las mismas ofertas y números.
+   - La página es un cascarón; los datos van por admin-ajax (action=uohoy) sin caché, porque Cloudflare cachea el HTML.
+   Escotilla del collage: opción uohis_col_off = 1 (vuelven a ser todas de una oferta). */
+function uohis_elige6($meta) {
+    $ok = function ($id) use ($meta) { return get_post_status($id) === 'publish' && has_post_thumbnail($id) && time() - (int) get_post_meta($id, $meta, true) > 7 * DAY_IN_SECONDS && get_post_meta($id, 're_post_expired', true) !== '1' && (float) get_post_meta($id, 'rehub_offer_product_price', true) > 0; };
+    $r = array();
+    if (function_exists('uorap_dif')) { foreach (array_reverse(array_keys(uorap_dif()), true) as $id) { if (count($r) < 6 && time() - (int) get_post_time('U', true, $id) < DAY_IN_SECONDS && $ok($id) && !in_array((int) $id, $r, true)) { $r[] = (int) $id; } } }
+    if (function_exists('uorep_candidatas')) { foreach ((array) uorep_candidatas(40) as $c) { $id = (int) (is_array($c) ? ($c['id'] ?? 0) : $c); if (count($r) < 6 && $id && $ok($id) && !in_array($id, $r, true)) { $r[] = $id; } } }
+    return count($r) === 6 ? $r : array();
+}
+function uohis_etq($t) { $h = (int) wp_date('G', $t); $m = wp_date('i', $t); $ap = $h < 12 ? 'am' : 'pm'; $h12 = $h % 12 ?: 12; return 'Historia de las ' . $h12 . ':' . $m . ' ' . $ap; }
+function uohis_cols() { $c = get_option('uohis_col', array()); if (!is_array($c)) { $c = array(); } return array_values(array_filter($c, function ($x) { return time() - (int) $x['t'] < 26 * HOUR_IN_SECONDS; })); }
+function uohis_collage($meta, $t) {
+    $ids = uohis_elige6($meta); if (!$ids) { uohis_log('collage: no hay 6 ofertas'); return null; }
+    $etq = uohis_etq($t); $img = uohis_img6($ids, $etq); if ($img === '') { uohis_log('collage: sin imagen'); return null; }
+    $c = uohis_cols(); $k = 'h' . $t; $c[] = array('k' => $k, 't' => $t, 'etq' => $etq, 'ids' => $ids, 'img' => $img);
+    update_option('uohis_col', array_slice($c, -20), false);
+    return array('ids' => $ids, 'img' => $img, 'etq' => $etq, 'k' => $k);
+}
+function uohis_img6($ids, $etq) {
+    if (!function_exists('imagecreatetruecolor') || !function_exists('imagettftext')) { return ''; }
+    $f = function_exists('uotarj_fuentes') ? uotarj_fuentes() : array('titulo' => '', 'negrita' => '');
+    if (empty($f['titulo']) || empty($f['negrita'])) { return ''; }
+    $up = wp_upload_dir(null, false); $dir = trailingslashit($up['basedir']) . 'uo-historia/'; if (!is_dir($dir)) { wp_mkdir_p($dir); }
+    foreach ((array) glob($dir . 'col-*.jpg') as $v) { if (time() - (int) @filemtime($v) > 3 * DAY_IN_SECONDS) { @unlink($v); } }
+    $W = 1080; $H = 1920; $im = imagecreatetruecolor($W, $H); imagealphablending($im, true);
+    $c = function ($h) use ($im) { return imagecolorallocate($im, hexdec(substr($h, 0, 2)), hexdec(substr($h, 2, 2)), hexdec(substr($h, 4, 2))); };
+    for ($y = 0; $y < $H; $y += 4) { $k = $y / $H; imagefilledrectangle($im, 0, $y, $W, $y + 4, imagecolorallocate($im, (int) (11 + 5 * $k), (int) (26 + 24 * $k), (int) (46 + 28 * $k))); }
+    $ent = function ($t) { return function_exists('uotarj_ent') ? uotarj_ent($t) : $t; };
+    $tx = function ($t, $size, $x, $y, $col, $font, $centro = false, $ancho = 0) use ($im, $ent) {
+        $t = $ent($t); if ($centro) { $bb = imagettfbbox($size, 0, $font, $t); $x = (int) ($x + ($ancho - ($bb[2] - $bb[0])) / 2); }
+        imagettftext($im, $size, 0, (int) $x, (int) $y, $col, $font, $t);
+    };
+    $rr = function ($x1, $y1, $x2, $y2, $r, $col) use ($im) { imagefilledrectangle($im, $x1 + $r, $y1, $x2 - $r, $y2, $col); imagefilledrectangle($im, $x1, $y1 + $r, $x2, $y2 - $r, $col); foreach (array(array($x1 + $r, $y1 + $r), array($x2 - $r, $y1 + $r), array($x1 + $r, $y2 - $r), array($x2 - $r, $y2 - $r)) as $p) { imagefilledellipse($im, $p[0], $p[1], 2 * $r, 2 * $r, $col); } };
+    $blanco = $c('FFFFFF'); $amar = $c('FFD23F'); $tinta = $c('14202E'); $verde = $c('0E8A4A'); $rojo = $c('E23B3B'); $nar = $c('FF7A1A'); $gris = $c('6B7785'); $teal = $c('19C3C3');
+    $rr(240, 70, 840, 190, 60, $amar); $tx('6 OFERTAS DE HOY', 50, 240, 152, $tinta, $f['titulo'], true, 600);
+    $tx($etq, 34, 0, 250, $teal, $f['negrita'], true, $W);
+    $mx = 40; $gap = 30; $tw = (int) (($W - 2 * $mx - $gap) / 2); $th = 440; $y0 = 300;
+    foreach ($ids as $i => $id) {
+        $col = $i % 2; $fil = (int) floor($i / 2); $x = $mx + $col * ($tw + $gap); $y = $y0 + $fil * ($th + 28);
+        $rr($x, $y, $x + $tw, $y + $th, 26, $blanco);
+        $tid = get_post_thumbnail_id($id); $ruta = $tid ? get_attached_file($tid) : '';
+        $med = $tid ? image_get_intermediate_size($tid, 'medium_large') : false; if ($med && !empty($med['path'])) { $p2 = trailingslashit($up['basedir']) . $med['path']; if (is_readable($p2)) { $ruta = $p2; } }
+        $src = ($ruta && is_readable($ruta)) ? @imagecreatefromstring((string) file_get_contents($ruta)) : false;
+        if ($src) { $sw = imagesx($src); $sh = imagesy($src); $bw = $tw - 40; $bh = 250; $esc = min($bw / max(1, $sw), $bh / max(1, $sh)); $dw = (int) ($sw * $esc); $dh = (int) ($sh * $esc); imagecopyresampled($im, $src, $x + 20 + (int) (($bw - $dw) / 2), $y + 20 + (int) (($bh - $dh) / 2), 0, 0, $dw, $dh, $sw, $sh); imagedestroy($src); }
+        imagefilledellipse($im, $x + 42, $y + 42, 60, 60, $nar); $tx((string) ($i + 1), 30, $x + 12, $y + 55, $blanco, $f['titulo'], true, 60);
+        $d = function_exists('uocola_datos') ? uocola_datos($id) : array('tit' => get_the_title($id), 'pr' => 0, 'pct' => 0);
+        $tit = function_exists('uoarbol_corto') ? uoarbol_corto($d['tit'], 7) : wp_trim_words($d['tit'], 7, '');
+        $lin = explode("\n", wordwrap($tit, 24, "\n", true)); $lin = array_slice($lin, 0, 2);
+        foreach ($lin as $k => $l) { $tx($l, 21, $x, $y + 312 + $k * 32, $tinta, $f['negrita'], true, $tw); }
+        $pr = (float) $d['pr']; $ptxt = '$' . number_format($pr, floor($pr) == $pr ? 0 : 2);
+        if (!empty($d['pct']) && $d['pct'] >= 5) {
+            $bb = imagettfbbox(36, 0, $f['titulo'], $ptxt); $pw = $bb[2] - $bb[0]; $pc = '-' . (int) $d['pct'] . '%'; $bb2 = imagettfbbox(24, 0, $f['titulo'], $pc); $cw = $bb2[2] - $bb2[0] + 24;
+            $x0 = (int) ($x + ($tw - ($pw + 16 + $cw)) / 2);
+            $tx($ptxt, 36, $x0, $y + 415, $verde, $f['titulo']); $rr($x0 + $pw + 16, $y + 378, $x0 + $pw + 16 + $cw, $y + 422, 12, $rojo); $tx($pc, 24, $x0 + $pw + 28, $y + 411, $blanco, $f['titulo']);
+        } else { $tx($ptxt, 36, $x, $y + 415, $verde, $f['titulo'], true, $tw); }
+    }
+    $yb = $y0 + 3 * ($th + 28) + 40;
+    $tx('Todas en el enlace de nuestro perfil', 40, 0, $yb + 20, $blanco, $f['negrita'], true, $W);
+    $rr(250, $yb + 50, 830, $yb + 140, 45, $nar); $tx('ultraofertas.mx/hoy', 40, 250, $yb + 112, $blanco, $f['titulo'], true, 580);
+    $n = 'col-' . time() . '-' . substr(md5(implode(',', $ids)), 0, 6) . '.jpg';
+    imagejpeg($im, $dir . $n, 88); imagedestroy($im);
+    return trailingslashit($up['baseurl']) . 'uo-historia/' . $n;
+}
+function uohoy_datos() {
+    $out = array();
+    foreach (array_reverse(uohis_cols()) as $c) {
+        if (time() - (int) $c['t'] > 24 * HOUR_IN_SECONDS) { continue; }
+        $it = array();
+        foreach ($c['ids'] as $n => $id) {
+            if (get_post_status($id) !== 'publish') { continue; }
+            $d = function_exists('uocola_datos') ? uocola_datos($id) : array('tit' => get_the_title($id), 'pr' => 0, 'old' => 0, 'pct' => 0, 'tienda' => '');
+            $aff = (string) get_post_meta($id, 'rehub_offer_product_url', true);
+            $it[] = array('n' => $n + 1, 'tit' => $d['tit'], 'pr' => (float) $d['pr'], 'old' => (float) $d['old'], 'pct' => (int) $d['pct'], 'tienda' => $d['tienda'],
+                'img' => (string) get_the_post_thumbnail_url($id, 'medium_large'), 'url' => $aff !== '' ? $aff : get_permalink($id),
+                'ficha' => add_query_arg(array('utm_source' => 'historia', 'utm_medium' => 'hoy'), get_permalink($id)), 'agotada' => get_post_meta($id, 're_post_expired', true) === '1');
+        }
+        if ($it) { $out[] = array('etq' => $c['etq'], 't' => (int) $c['t'], 'items' => $it); }
+    }
+    return $out;
+}
+add_action('wp_ajax_uohoy', 'uohoy_ajax'); add_action('wp_ajax_nopriv_uohoy', 'uohoy_ajax');
+function uohoy_ajax() { nocache_headers(); wp_send_json(array('ok' => true, 'bloques' => uohoy_datos())); }
+add_action('template_redirect', function () {
+    $p = trim((string) parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH), '/');
+    if ($p !== 'hoy' || is_admin()) { return; }
+    if (!defined('DONOTCACHEPAGE')) { define('DONOTCACHEPAGE', true); }
+    status_header(200); header('Content-Type: text/html; charset=utf-8'); header('X-Robots-Tag: noindex, follow');
+    $aj = esc_url(admin_url('admin-ajax.php?action=uohoy')); $can = esc_url(home_url('/canales/?r=hoy'));
+    echo <<<HTML
+<!doctype html><html lang="es-MX"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,follow">
+<title>Ofertas de nuestras historias de hoy · UltraOfertas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Poppins,system-ui,sans-serif;background:#f3f6f9;color:#14202e;text-align:center}
+.top{background:linear-gradient(160deg,#0b1a2e,#10324a);color:#fff;padding:26px 16px 30px}.top a.logo{color:#fff;text-decoration:none;font-weight:800;font-size:20px}.top a.logo b{color:#ffd23f}
+.top h1{margin:12px 0 6px;font-size:clamp(24px,5vw,34px);font-weight:800}.top p{margin:0;opacity:.85}
+.w{max-width:1000px;margin:0 auto;padding:16px}
+.bl{margin:18px 0 30px}.bl h2{display:inline-block;background:#10324a;color:#fff;border-radius:999px;padding:6px 18px;font-size:16px;margin:0 0 14px}
+.g{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}@media(max-width:700px){.g{grid-template-columns:repeat(2,1fr)}}
+.it{background:#fff;border-radius:18px;padding:12px;position:relative;display:flex;flex-direction:column;box-shadow:0 6px 18px rgba(16,50,74,.07)}
+.it .n{position:absolute;left:10px;top:10px;width:34px;height:34px;border-radius:50%;background:#ff7a1a;color:#fff;font-weight:800;display:grid;place-items:center}
+.it img{width:100%;height:150px;object-fit:contain;margin-bottom:8px}.it h3{font-size:14px;font-weight:600;margin:0 0 6px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.pr{font-weight:800;color:#0e8a4a;font-size:20px}.pr s{color:#6b7785;font-weight:500;font-size:13px;margin-left:4px}.pr em{font-style:normal;background:#ffe0e0;color:#d12f2f;border-radius:6px;padding:1px 7px;font-size:12px;margin-left:4px}
+.ti{font-size:12px;color:#6b7785;margin:2px 0 8px}.bt{margin-top:auto;display:block;background:#ff7a1a;color:#fff;text-decoration:none;font-weight:700;border-radius:12px;padding:10px}.fi{font-size:12px;color:#0e9aa7;margin-top:6px;text-decoration:none}
+.ag{opacity:.55}.ag .bt{background:#9aa5b1}
+.vacio{background:#fff;border-radius:18px;padding:26px;color:#5c6b7a}
+.can{background:linear-gradient(160deg,#0b1a2e,#10324a);color:#fff;border-radius:22px;padding:24px;margin:20px 0}.can a{display:inline-block;margin-top:12px;background:#19c3c3;color:#05222e;font-weight:800;text-decoration:none;border-radius:12px;padding:12px 18px}
+.av{font-size:12px;color:#6b7785;margin:20px 0}
+</style></head><body>
+<div class="top"><a class="logo" href="/">Ultra<b>Ofertas</b></a><h1>Las ofertas de nuestras historias</h1><p>Busca el número que viste en la historia. Precios del momento en que se publicaron.</p></div>
+<div class="w"><div id="lista"><div class="vacio">Cargando ofertas…</div></div>
+<div class="can"><h2 style="margin:0">¿Quieres recibirlas al momento?</h2><p style="margin:6px 0 0;opacity:.85">Únete gratis a nuestros canales de Telegram y WhatsApp.</p><a href="{$can}">Unirme gratis</a></div>
+<p class="av">#Publicidad · Como afiliados de Amazon y otras tiendas, ganamos una comisión por compras que cumplen los requisitos. Los precios pueden cambiar.</p></div>
+<script>
+(function(){var L=document.getElementById('lista');function e(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function p(n){n=+n;return '$'+n.toLocaleString('es-MX',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})}
+fetch('{$aj}',{credentials:'omit',cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var b=(j&&j.bloques)||[];if(!b.length){L.innerHTML='<div class="vacio">Por ahora no hay historias con ofertas. Mira <a href="/">las ofertas de hoy</a>.</div>';return}
+L.innerHTML=b.map(function(x){return '<section class="bl"><h2>'+e(x.etq)+'</h2><div class="g">'+x.items.map(function(i){return '<div class="it'+(i.agotada?' ag':'')+'"><span class="n">'+i.n+'</span>'+(i.img?'<img loading="lazy" src="'+e(i.img)+'" alt="">':'')+'<h3>'+e(i.tit)+'</h3><div class="pr">'+p(i.pr)+(i.old?'<s>'+p(i.old)+'</s>':'')+(i.pct?'<em>-'+i.pct+'%</em>':'')+'</div><div class="ti">'+e(i.tienda||'')+'</div><a class="bt" rel="nofollow sponsored noopener" target="_blank" href="'+e(i.url)+'">'+(i.agotada?'Ya terminó':'Ver oferta')+'</a><a class="fi" href="'+e(i.ficha)+'">Ver detalles</a></div>'}).join('')+'</div></section>'}).join('')}).catch(function(){L.innerHTML='<div class="vacio">No se pudieron cargar las ofertas. Intenta de nuevo.</div>'})})();
+</script></body></html>
+HTML;
+    exit;
+}, 0);
+/* Prueba (admin): admin-ajax.php?action=uohis_col_prueba  → arma un collage SIN publicarlo y devuelve la imagen. */
+add_action('wp_ajax_uohis_col_prueba', function () {
+    if (!current_user_can('manage_options')) { wp_send_json(array('ok' => false), 403); }
+    $ids = uohis_elige6('_uohis'); if (!$ids) { wp_send_json(array('ok' => false, 'error' => 'no hay 6 ofertas')); }
+    wp_send_json(array('ok' => true, 'ids' => $ids, 'img' => uohis_img6($ids, uohis_etq(time()))));
+});
