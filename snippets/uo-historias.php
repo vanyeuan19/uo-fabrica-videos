@@ -355,7 +355,7 @@ function uohis_img6($ids, $etq) {
     $mx = 30; $gap = 20; $tw = 500; $th = 460; $y0 = 225;
     foreach ($ids as $i => $id) { $x = $mx + ($i % 2) * ($tw + $gap); $y = $y0 + (int) floor($i / 2) * ($th + $gap); uoad_tile($im, $x, $y, $tw, $th, $id, 'OFERTA ' . ($i + 1), $f); }
     $yb = $y0 + 3 * ($th + $gap) + 30; /* la franja de abajo queda libre: la tapa la barra de respuesta */
-    uoad_tx($im, '¿Te gustó una? Busca su código ULTRA- en ultraofertas.mx', 26, 0, $yb + 10, $blanco, $f['negrita'], 'c', $W);
+    uoad_tx($im, '¿Te gustó una? Busca su código ULTRA- en ultraofertas.mx', 22, 0, $yb + 10, $blanco, $f['negrita'], 'c', $W);
     uoad_tx($im, 'Todas en el enlace del perfil: ultraofertas.mx/hoy', 26, 0, $yb + 56, $teal, $f['titulo'], 'c', $W);
     $n = 'col-' . time() . '-' . substr(md5(implode(',', $ids)), 0, 6) . '.jpg';
     imagejpeg($im, $dir . $n, 88); imagedestroy($im);
