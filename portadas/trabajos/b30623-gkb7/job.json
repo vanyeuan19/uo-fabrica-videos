@@ -1,0 +1,26 @@
+{
+    "estilo": "G",
+    "col": "#c0392b",
+    "w": [
+        "JITOMATE"
+    ],
+    "wf": "JITOMATE",
+    "sec": "Noticias de ahorro",
+    "g": "Jitomate a la baja y pavo o pollo",
+    "tit": [
+        {
+            "e": "Clave",
+            "t": "El jitomate empieza a ceder"
+        },
+        {
+            "e": "Clave",
+            "t": "¿En qué súper estaba más barato?"
+        },
+        {
+            "e": "Clave",
+            "t": "Pollo o pavo: cuánto cuesta el"
+        }
+    ],
+    "imgs": [],
+    "foto": "foto.jpg"
+}
