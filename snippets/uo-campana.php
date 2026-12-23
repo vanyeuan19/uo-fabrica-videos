@@ -81,10 +81,19 @@ function uocamp_plan_ene() {
         array('xv', "💜 Mamás de quinceañera: un QR en las mesas para que familia y amigos le dejen a su hija mensajes, fotos y videos de su gran día. Todo guardado en un solo lugar.\n\nGratis 👉 $x"),
         array('xv', "🎬 El vals, la sorpresa, el brindis… Tus invitados lo graban y te lo dejan en el árbol de tus XV con un mensaje bonito 👑\n\nGratis 👉 $x"),
     );
-    $out = array(); $ib = 0; $ix = 0;
+    /* v1.6 (23 dic 2026): baby shower (landing /baby-shower/) los días 5, 15, 20 y 30 */
+    $y = 'https://miarbol.ultraofertas.mx/baby-shower/';
+    $ts = array(
+        array('bs', "🍼 ¿Tienes baby shower pronto? Pon un QR en las mesas y cada invitado le deja a tu bebé un mensaje con su foto, su voz o un video 💙 Se queda guardado para cuando crezca.\n\nGratis 👉 $y"),
+        array('bs', "👶 Las palabras de la abuela, los consejos de las tías, las fotos de la fiesta… Que no se pierdan: guárdalas en el árbol de tu baby shower.\n\nGratis 👉 $y"),
+        array('bs', "💙💗 ¿Niño, niña o sorpresa? Arma el árbol de tu baby shower con invitaciones, mesa de regalos y mensajes para el bebé. En un minuto y gratis.\n\n👉 $y"),
+        array('bs', "¿Conoces a alguien que espera bebé? 🍼 Mándale esto: sus invitados le dejan mensajes y fotos al bebé escaneando un QR en el baby shower. Es gratis.\n\n👉 $y"),
+    );
+    $out = array(); $ib = 0; $ix = 0; $is = 0;
     for ($d = 3; $d <= 31; $d++) {
         $esxv = ($d % 3 === 1);
-        $p = $esxv ? $tx[$ix++ % count($tx)] : $tb[$ib++ % count($tb)];
+        $esbs = ($d % 5 === 0 && !$esxv);
+        $p = $esbs ? $ts[$is++ % count($ts)] : ($esxv ? $tx[$ix++ % count($tx)] : $tb[$ib++ % count($tb)]);
         $out[100 + $d] = array('t' => sprintf('2027-01-%02d %s', $d, $d % 2 ? '12:40' : '19:40'), 'media' => $p[0], 'tg' => $p[1]);
     }
     return $out;
@@ -122,8 +131,8 @@ function uocamp_texto($p, $red) {
     if (!empty($p[$red])) { return $p[$red]; }
     $t = $p['tg'];
     $m = isset($p['media']) ? $p['media'] : '';
-    $hf = in_array($m, array('boda', 'bodaa'), true) ? '#boda #bodas2027 #novios #ideasparaboda' : ($m === 'xv' ? '#XVaños #quinceañera #misXV #ideasparaXV' : '#Navidad #AñoNuevo #MiÁrbol');
-    $hi = in_array($m, array('boda', 'bodaa'), true) ? '#boda #bodas2027 #novios #ideasparaboda #bodamexicana #comprometidos' : ($m === 'xv' ? '#XVaños #quinceañera #misXV #ideasparaXV #fiestadeXV' : '#Navidad #AñoNuevo #MensajesSecretos');
+    $hf = in_array($m, array('boda', 'bodaa'), true) ? '#boda #bodas2027 #novios #ideasparaboda' : ($m === 'xv' ? '#XVaños #quinceañera #misXV #ideasparaXV' : ($m === 'bs' ? '#babyshower #bebé #embarazo #ideasbabyshower' : '#Navidad #AñoNuevo #MiÁrbol'));
+    $hi = in_array($m, array('boda', 'bodaa'), true) ? '#boda #bodas2027 #novios #ideasparaboda #bodamexicana #comprometidos' : ($m === 'xv' ? '#XVaños #quinceañera #misXV #ideasparaXV #fiestadeXV' : ($m === 'bs' ? '#babyshower #bebé #embarazo #ideasbabyshower #mamáprimeriza #babyshowerideas' : '#Navidad #AñoNuevo #MensajesSecretos'));
     if ($m === 'starlink') { $hf = '#Starlink #InternetSatelital #Ofertas'; }
     if ($red === 'fb') { return $t . "\n" . $hf; }
     if ($red === 'ig') { return preg_replace_callback('~👉 https://(miarbol\.ultraofertas\.mx[^\s]*?)/?(\s|$)~u', function ($mm) { return '✍️ Escríbelo en tu navegador: ' . $mm[1] . $mm[2]; }, str_replace('Gratis 👉', "Gratis 💛\n👉", $t)) . "\n" . $hi; }
@@ -237,7 +246,7 @@ add_action('uocamp_paso', 'uocamp_paso');
 add_action('wp_ajax_uocamp', function () {
     if (!current_user_can('manage_options')) { wp_send_json(array('ok' => false), 403); }
     $op = sanitize_key($_REQUEST['op'] ?? '');
-    if ($op === 'media' && $_SERVER['REQUEST_METHOD'] === 'POST') { $m = array(); foreach (array('reel', 'story', 'post', 'anio', 'boda', 'bodaa', 'xv', 'starlink', 'starlinkh') as $k) { $m[$k] = esc_url_raw((string) wp_unslash($_POST[$k] ?? '')); } update_option('uocamp_media', $m, false); }
+    if ($op === 'media' && $_SERVER['REQUEST_METHOD'] === 'POST') { $m = array(); foreach (array('reel', 'story', 'post', 'anio', 'boda', 'bodaa', 'xv', 'bs', 'starlink', 'starlinkh') as $k) { $m[$k] = esc_url_raw((string) wp_unslash($_POST[$k] ?? '')); } update_option('uocamp_media', $m, false); }
     if ($op === 'on' && $_SERVER['REQUEST_METHOD'] === 'POST') { update_option('uocamp_on', (int) ($_POST['v'] ?? 0), false); }
     if ($op === 'reintentar' && $_SERVER['REQUEST_METHOD'] === 'POST') { $e = uocamp_est(); $i = (int) ($_POST['id'] ?? 0); $rd = sanitize_key($_POST['red'] ?? ''); if (isset($e[$i][$rd]['err'])) { unset($e[$i][$rd]); update_option('uocamp_est', $e, false); } }
     if ($op === 'ahora' && $_SERVER['REQUEST_METHOD'] === 'POST') { delete_transient('uocamp_lock'); uocamp_paso((int) ($_POST['id'] ?? 0)); }
