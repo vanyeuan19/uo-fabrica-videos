@@ -9,7 +9,7 @@
 #uomk .hero .in{display:grid;grid-template-columns:1.15fr .85fr;gap:34px;align-items:center}
 #uomk .pill{display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600}
 #uomk .pill i{width:8px;height:8px;border-radius:50%;background:#3ddc84;display:inline-block}
-#uomk .hero h1{font-size:clamp(30px,4.6vw,52px);line-height:1.08;font-weight:800;margin:16px 0 14px}
+#uomk .hero h1,#uomk .fin h2{color:#fff}#uomk .tel h3,#uomk .post h3{color:var(--tx)}#uomk h2,#uomk h3{color:var(--tx)}#uomk .hero h1{font-size:clamp(30px,4.6vw,52px);line-height:1.08;font-weight:800;margin:16px 0 14px}
 #uomk .hero h1 span{color:var(--t)}
 #uomk .hero p.lead{font-size:18px;opacity:.9;max-width:56ch;margin:0 0 22px}
 #uomk .ctas{display:flex;gap:12px;flex-wrap:wrap}
@@ -87,11 +87,12 @@
 #uomk details{background:#fff;border-radius:14px;padding:14px 18px;margin-bottom:10px}#uomk summary{font-weight:700;cursor:pointer}#uomk details p{margin:8px 0 0;color:var(--mu)}
 #uomk .fin{background:linear-gradient(160deg,var(--n1),var(--n2));color:#fff;border-radius:26px;padding:34px;text-align:center;margin:46px 0 50px}
 #uomk .fin h2{font-size:clamp(24px,3.2vw,34px)}#uomk .fin p{opacity:.88;margin:8px auto 18px;max-width:56ch}
+#uomk .fin h2,#uomk .hero h1{color:#fff!important}#uomk .hero{margin:0}
 @media(max-width:900px){#uomk .hero .in,#uomk .plan.on{grid-template-columns:1fr}#uomk .tel{margin:10px auto 0;transform:none}#uomk .nums .g{grid-template-columns:repeat(3,1fr)}#uomk .num.big{grid-column:1/-1}#uomk .pasos,#uomk .aud,#uomk .dest,#uomk .socios,#uomk .cond{grid-template-columns:1fr}#uomk .reglas{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){#uomk .precios{grid-template-columns:repeat(2,1fr)}#uomk .nums .g{grid-template-columns:repeat(2,1fr)}}
 </style>
 <div id="uomk">
-<header class="hero"><div class="in"><div>
+<section class="hero"><div class="in"><div>
 <span class="pill"><i></i>Media kit 2026 · Publicidad en UltraOfertas México</span>
 <h1>Tu oferta frente a miles de compradores <span>listos para comprar</span></h1>
 <p class="lead">Publicamos tu producto o cupón en nuestro sitio y lo enviamos a la vez a Facebook, Telegram y WhatsApp. Gente que entra a buscar ofertas, no a ver anuncios.</p>
@@ -104,7 +105,7 @@
 <div class="tx"><span class="tag">Patrocinado</span><h3>Tu producto aquí, con tu cupón</h3><div class="pr">$1,299 <em>-35%</em></div><span class="ir">Ver oferta</span></div></div>
 <div class="redes"><span>Sitio web</span><span>Facebook</span><span>Telegram</span><span>WhatsApp</span></div>
 </div></div>
-</div></header>
+</div></section>
 
 <section class="nums"><div class="in"><div class="g">
 <div class="num big"><b>443.8k</b><span>seguidores en total</span></div>
