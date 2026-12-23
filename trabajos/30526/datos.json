@@ -1,0 +1,78 @@
+{
+    "id": 30526,
+    "marca": "Hisense",
+    "modelo": "Hisense QD6S 55\" Hi-QLED",
+    "antes": 10999,
+    "precio": 6499,
+    "color": "#22e584",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41i8SVqmb-L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/511eEgqDdRL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41B4GGK5naL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas calidad de cine en casa?",
+            "voz": "¿Quieres el mejor cine en casa con esta pantalla inteligente?",
+            "sub": "¿Quieres el mejor cine en casa con esta pantalla inteligente?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Hisense QD6S 55\" Hi-QLED",
+            "detalle": "Smart TV 4K con IA y Dolby",
+            "voz": "Es la Hisense QD6S de cincuenta y cinco pulgadas, perfecta para tus películas y series favoritas.",
+            "sub": "Es la Hisense QD6S de 55 pulgadas, perfecta para tus películas y series favoritas."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Hi-QLED Color",
+                    "Disfruta imágenes vibrantes y reales"
+                ],
+                [
+                    "",
+                    "AI 4K Upscaler",
+                    "Reconstruye detalles y texturas"
+                ],
+                [
+                    "",
+                    "Dolby Vision Atmos",
+                    "Sonido y video de cine en casa"
+                ]
+            ],
+            "voz": "Tiene Hi-QLED Color para imágenes reales, AI 4K Upscaler que mejora la resolución y Dolby Vision Atmos para audio de cine.",
+            "sub": "Tiene Hi-QLED Color para imágenes reales, AI 4K Upscaler que mejora la resolución y Dolby Vision Atmos para audio de cine."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Salas",
+                "Streaming",
+                "Gaming"
+            ],
+            "voz": "Cómprala ya en UltraOfertas para disfrutar el mejor entretenimiento con tecnología avanzada y ahorro increíble.",
+            "sub": "Cómprala ya en UltraOfertas para disfrutar el mejor entretenimiento con tecnología avanzada y ahorro increíble."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba diez mil novecientos noventa y nueve pesos. Hoy está en seis mil cuatrocientos noventa y nueve pesos. Te ahorras cuatro mil quinientos.",
+            "sub": "Antes $10,999. Hoy $6,499. Te ahorras $4,500."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
