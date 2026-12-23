@@ -295,28 +295,28 @@ function uohis_img6($ids, $etq) {
     $blanco = $c('FFFFFF'); $amar = $c('FFD23F'); $tinta = $c('14202E'); $verde = $c('0E8A4A'); $rojo = $c('E23B3B'); $nar = $c('FF7A1A'); $gris = $c('6B7785'); $teal = $c('19C3C3');
     $rr(240, 70, 840, 190, 60, $amar); $tx('6 OFERTAS DE HOY', 50, 240, 152, $tinta, $f['titulo'], true, 600);
     $tx($etq, 34, 0, 250, $teal, $f['negrita'], true, $W);
-    $mx = 40; $gap = 30; $tw = (int) (($W - 2 * $mx - $gap) / 2); $th = 440; $y0 = 300;
+    $mx = 40; $gap = 30; $tw = (int) (($W - 2 * $mx - $gap) / 2); $th = 400; $y0 = 290;
     foreach ($ids as $i => $id) {
-        $col = $i % 2; $fil = (int) floor($i / 2); $x = $mx + $col * ($tw + $gap); $y = $y0 + $fil * ($th + 28);
+        $col = $i % 2; $fil = (int) floor($i / 2); $x = $mx + $col * ($tw + $gap); $y = $y0 + $fil * ($th + 20);
         $rr($x, $y, $x + $tw, $y + $th, 26, $blanco);
         $tid = get_post_thumbnail_id($id); $ruta = $tid ? get_attached_file($tid) : '';
         $med = $tid ? image_get_intermediate_size($tid, 'medium_large') : false; if ($med && !empty($med['path'])) { $p2 = trailingslashit($up['basedir']) . $med['path']; if (is_readable($p2)) { $ruta = $p2; } }
         $src = ($ruta && is_readable($ruta)) ? @imagecreatefromstring((string) file_get_contents($ruta)) : false;
-        if ($src) { $sw = imagesx($src); $sh = imagesy($src); $bw = $tw - 40; $bh = 250; $esc = min($bw / max(1, $sw), $bh / max(1, $sh)); $dw = (int) ($sw * $esc); $dh = (int) ($sh * $esc); imagecopyresampled($im, $src, $x + 20 + (int) (($bw - $dw) / 2), $y + 20 + (int) (($bh - $dh) / 2), 0, 0, $dw, $dh, $sw, $sh); imagedestroy($src); }
+        if ($src) { $sw = imagesx($src); $sh = imagesy($src); $bw = $tw - 40; $bh = 230; $esc = min($bw / max(1, $sw), $bh / max(1, $sh)); $dw = (int) ($sw * $esc); $dh = (int) ($sh * $esc); imagecopyresampled($im, $src, $x + 20 + (int) (($bw - $dw) / 2), $y + 20 + (int) (($bh - $dh) / 2), 0, 0, $dw, $dh, $sw, $sh); imagedestroy($src); }
         imagefilledellipse($im, $x + 42, $y + 42, 60, 60, $nar); $tx((string) ($i + 1), 30, $x + 12, $y + 55, $blanco, $f['titulo'], true, 60);
         $d = function_exists('uocola_datos') ? uocola_datos($id) : array('tit' => get_the_title($id), 'pr' => 0, 'pct' => 0);
         $tit = function_exists('uoarbol_corto') ? uoarbol_corto($d['tit'], 7) : wp_trim_words($d['tit'], 7, '');
         $lin = explode("\n", wordwrap($tit, 24, "\n", true)); $lin = array_slice($lin, 0, 2);
-        foreach ($lin as $k => $l) { $tx($l, 20, $x, $y + 300 + $k * 29, $tinta, $f['negrita'], true, $tw); }
-        $cod = function_exists('uocod_de') ? uocod_de($id) : ''; if ($cod !== '') { $tx($cod, 19, $x, $y + 362, $c('0E9AA7'), $f['titulo'], true, $tw); }
+        foreach ($lin as $k => $l) { $tx($l, 20, $x, $y + 282 + $k * 28, $tinta, $f['negrita'], true, $tw); }
+        $cod = function_exists('uocod_de') ? uocod_de($id) : ''; if ($cod !== '') { $tx($cod, 19, $x, $y + 340, $c('0E9AA7'), $f['titulo'], true, $tw); }
         $pr = (float) $d['pr']; $ptxt = '$' . number_format($pr, floor($pr) == $pr ? 0 : 2);
         if (!empty($d['pct']) && $d['pct'] >= 5) {
             $bb = imagettfbbox(36, 0, $f['titulo'], $ptxt); $pw = $bb[2] - $bb[0]; $pc = '-' . (int) $d['pct'] . '%'; $bb2 = imagettfbbox(24, 0, $f['titulo'], $pc); $cw = $bb2[2] - $bb2[0] + 24;
             $x0 = (int) ($x + ($tw - ($pw + 16 + $cw)) / 2);
-            $tx($ptxt, 36, $x0, $y + 420, $verde, $f['titulo']); $rr($x0 + $pw + 16, $y + 384, $x0 + $pw + 16 + $cw, $y + 428, 12, $rojo); $tx($pc, 24, $x0 + $pw + 28, $y + 417, $blanco, $f['titulo']);
-        } else { $tx($ptxt, 36, $x, $y + 420, $verde, $f['titulo'], true, $tw); }
+            $tx($ptxt, 36, $x0, $y + 388, $verde, $f['titulo']); $rr($x0 + $pw + 16, $y + 352, $x0 + $pw + 16 + $cw, $y + 396, 12, $rojo); $tx($pc, 24, $x0 + $pw + 28, $y + 385, $blanco, $f['titulo']);
+        } else { $tx($ptxt, 36, $x, $y + 388, $verde, $f['titulo'], true, $tw); }
     }
-    $yb = $y0 + 3 * ($th + 28) + 22;
+    $yb = $y0 + 3 * ($th + 20) + 20; /* deja libre la franja de abajo (la tapa la barra de respuesta de Instagram) */
     $tx('Todas en el enlace de nuestro perfil', 38, 0, $yb + 16, $blanco, $f['negrita'], true, $W);
     $rr(250, $yb + 40, 830, $yb + 120, 40, $nar); $tx('ultraofertas.mx/hoy', 38, 250, $yb + 96, $blanco, $f['titulo'], true, 580);
     $tx('¿Viste un código ULTRA-? Escríbelo en el buscador', 25, 0, $yb + 162, $amar, $f['negrita'], true, $W);
