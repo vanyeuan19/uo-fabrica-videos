@@ -1,0 +1,27 @@
+{
+    "estilo": "G",
+    "col": "#c0392b",
+    "w": [
+        "AUTO",
+        "MOVIL"
+    ],
+    "wf": "OPERATIVO INVIERNO",
+    "sec": "Noticias de ahorro",
+    "g": "Operativo Invierno de Capufe",
+    "tit": [
+        {
+            "e": "SALIR A CARRETERA",
+            "t": "Revisa tu auto antes de salir"
+        },
+        {
+            "e": "PAGO EN CASETAS",
+            "t": "Usa TAG o efectivo"
+        },
+        {
+            "e": "EN EL CAMINO",
+            "t": "Atiende las recomendaciones de Capufe"
+        }
+    ],
+    "imgs": [],
+    "foto": "foto.jpg"
+}
