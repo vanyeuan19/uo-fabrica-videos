@@ -260,6 +260,11 @@ function uohis_elige6($meta) {
     $r = array();
     if (function_exists('uorap_dif')) { foreach (array_reverse(array_keys(uorap_dif()), true) as $id) { if (count($r) < 6 && time() - (int) get_post_time('U', true, $id) < DAY_IN_SECONDS && $ok($id) && !in_array((int) $id, $r, true)) { $r[] = (int) $id; } } }
     if (function_exists('uorep_candidatas')) { foreach ((array) uorep_candidatas(40) as $c) { $id = (int) (is_array($c) ? ($c['id'] ?? 0) : $c); if (count($r) < 6 && $id && $ok($id) && !in_array($id, $r, true)) { $r[] = $id; } } }
+    if (count($r) < 6) { /* respaldo: ofertas publicadas en los últimos 3 días, las de mayor descuento primero */
+        $q = get_posts(array('post_type' => 'post', 'post_status' => 'publish', 'posts_per_page' => 80, 'fields' => 'ids', 'date_query' => array(array('after' => '3 days ago')), 'meta_query' => array(array('key' => '_thumbnail_id', 'compare' => 'EXISTS'))));
+        $pc = array(); foreach ($q as $id) { $d = function_exists('uocola_datos') ? uocola_datos($id) : array('pct' => 0); $pc[$id] = (int) $d['pct']; }
+        arsort($pc); foreach (array_keys($pc) as $id) { if (count($r) < 6 && $ok($id) && !in_array((int) $id, $r, true)) { $r[] = (int) $id; } }
+    }
     return count($r) === 6 ? $r : array();
 }
 function uohis_etq($t) { $h = (int) wp_date('G', $t); $m = wp_date('i', $t); $ap = $h < 12 ? 'am' : 'pm'; $h12 = $h % 12 ?: 12; return 'Historia de las ' . $h12 . ':' . $m . ' ' . $ap; }
