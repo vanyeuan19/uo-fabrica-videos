@@ -10,10 +10,9 @@ if (!defined('ABSPATH')) { return; }
 function uoanx_es_admin($uid = 0) { $uid = $uid ? $uid : get_current_user_id(); return $uid && (user_can($uid, 'manage_options') || (function_exists('uoan_puede_aprobar') && uoan_puede_aprobar($uid))); }
 function uoanx_ver_como() {
     static $v = null; if ($v !== null) { return $v; }
+    if (!did_action('set_current_user')) { return 0; }
     $uid = get_current_user_id(); if (!$uid || !uoanx_es_admin($uid)) { return $v = 0; }
-    remove_filter('get_user_metadata', 'uoanx_meta_filtro', 10);
     $d = get_user_meta($uid, 'uoan_ver_como', true);
-    add_filter('get_user_metadata', 'uoanx_meta_filtro', 10, 4);
     if (!is_array($d) || empty($d['c']) || time() - (int) $d['t'] > 12 * HOUR_IN_SECONDS) { return $v = 0; }
     return $v = (int) $d['c'];
 }
