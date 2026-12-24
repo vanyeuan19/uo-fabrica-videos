@@ -35,7 +35,7 @@ add_action('template_redirect', function () {
     if (!wp_verify_nonce(isset($_GET['_uoanx']) ? (string) $_GET['_uoanx'] : '', 'uoanx')) { return; }
     $c = (int) $_GET['uoan_ver']; $uid = get_current_user_id();
     if ($c > 0) { update_user_meta($uid, 'uoan_ver_como', array('c' => $c, 't' => time())); } else { delete_user_meta($uid, 'uoan_ver_como'); }
-    wp_safe_redirect(remove_query_arg(array('uoan_ver', '_uoanx'))); exit;
+    wp_safe_redirect(add_query_arg('m', time(), remove_query_arg(array('uoan_ver', '_uoanx', 'm')))); exit;
 }, 2);
 function uoanx_url($c) { return wp_nonce_url(add_query_arg('uoan_ver', (int) $c, function_exists('uoan_panel_url') ? uoan_panel_url() : home_url('/anunciantes/')), 'uoanx', '_uoanx'); }
 function uoanx_resumen() {
