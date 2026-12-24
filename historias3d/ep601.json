@@ -1,178 +1,178 @@
 {
- "D": 107.99,
- "poster": 38.06,
+ "D": 107.46,
+ "poster": 36.96,
  "lineas": [
   [
    "01",
    "narradora",
    "Noche del cinco de enero. A los Reyes les quedaba un solo regalo… y la estrella se estaba apagando.",
    1.2,
-   6.79
+   7.9
   ],
   [
    "02",
    "gaspar",
    "¿Y si le cambiamos las pilas?",
-   8.69,
-   1.59
+   9.8,
+   1.7
   ],
   [
    "03",
    "melchor",
    "Es una estrella, Gaspar.",
-   10.78,
-   2.31
+   12.0,
+   1.47
   ],
   [
    "04",
    "baltasar",
    "Está vacía.",
-   16.29,
-   0.91
+   16.67,
+   0.94
   ],
   [
    "05",
    "melchor",
    "«Queridos Reyes: este año no quiero juguetes. Lo único que quiero es…»",
-   20.0,
-   5.96
+   20.41,
+   4.44
   ],
   [
    "06",
    "gaspar",
    "¡Ya casi la tenía!",
-   30.86,
-   1.25
+   29.75,
+   1.31
   ],
   [
    "07",
    "melchor",
    "Tenías un tamal.",
-   32.61,
-   1.15
+   31.56,
+   1.1
   ],
   [
    "08",
    "narradora",
    "En la ciudad había tantas luces, que nadie se acordó de mirar la suya.",
-   36.26,
-   4.93
+   35.16,
+   5.41
   ],
   [
    "09",
    "baltasar",
    "Ya sé para qué era la caja.",
-   48.49,
-   1.53
+   47.87,
+   1.61
   ],
   [
    "10",
    "chema",
    "¿Ustedes saben cómo llegar a San Miguelito? Con esta neblina no veo nada. Llevo tres años prometiéndole a mi nieta que voy.",
-   53.22,
-   7.18
+   52.68,
+   7.46
   ],
   [
    "11",
    "melchor",
    "«Lo único que quiero es… que mi abuelo encuentre el camino.»",
-   63.6,
-   4.21
+   63.34,
+   3.33
   ],
   [
    "12",
    "chema",
    "¡Agárrense, naranjas!",
-   78.21,
-   1.67
+   77.07,
+   1.99
   ],
   [
    "13",
    "luz",
    "¡Abuelo!",
-   89.98,
-   1.14
+   89.16,
+   1.05
   ],
   [
    "14",
    "narradora",
    "El último regalo no cabía en una caja.",
-   94.32,
-   2.65
+   93.41,
+   3.09
   ],
   [
    "15",
    "narradora",
    "Y tú, ¿a quién vas a visitar este año?",
-   100.17,
-   3.22
+   99.7,
+   3.16
   ]
  ],
  "esc": [
   [
    "des",
    0,
-   13.99
+   14.37
   ],
   [
    "caja",
-   13.99,
-   18.7
+   14.37,
+   19.11
   ],
   [
    "sel",
-   18.7,
-   26.26
+   19.11,
+   25.15
   ],
   [
    "viento",
-   26.26,
-   35.06
+   25.15,
+   33.96
   ],
   [
    "ciu",
-   35.06,
-   42.09
+   33.96,
+   41.47
   ],
   [
    "caida",
-   42.09,
-   51.62
+   41.47,
+   51.08
   ],
   [
    "car",
-   51.62,
-   61.0
+   51.08,
+   60.74
   ],
   [
    "junta",
-   61.0,
-   70.01
+   60.74,
+   68.87
   ],
   [
    "abre",
-   70.01,
-   75.01
+   68.87,
+   73.87
   ],
   [
    "luz",
-   75.01,
-   83.88
+   73.87,
+   83.06
   ],
   [
    "ventana",
-   83.88,
-   89.08
+   83.06,
+   88.26
   ],
   [
    "abrazo",
-   89.08,
-   98.57
+   88.26,
+   98.1
   ],
   [
    "cielo",
-   98.57,
-   107.99
+   98.1,
+   107.46
   ]
  ],
  "fx": []

@@ -1,12 +1,20 @@
 {
+ "_ref": [
+  3.669,
+  5.66
+ ],
  "04": {
-  "nota": 1.0,
+  "mos": 4.11,
+  "viva": 4.78,
+  "texto": 1.0,
   "oye": " Está vacía.",
-  "dur": 0.91
+  "dur": 0.94
  },
  "09": {
-  "nota": 1.0,
+  "mos": 3.794,
+  "viva": 5.48,
+  "texto": 1.0,
   "oye": " Ya sé para qué era la caja.",
-  "dur": 1.53
+  "dur": 1.61
  }
 }
