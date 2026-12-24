@@ -1,1 +1,2 @@
-reparto601 base chatter vox qwen
+reparto601 vox qwen chatter
+vuelta 2
