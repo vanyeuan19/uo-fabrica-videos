@@ -14,7 +14,9 @@ async def main():
         await pg.goto(f'http://127.0.0.1:{srv.server_address[1]}/ep.html?e={e}');await pg.wait_for_function('window.listo===true',timeout=120000)
         async def c(t):
             u=await pg.evaluate(f"(cuadro({t}),document.querySelector('canvas').toDataURL('image/jpeg',.92))");return base64.b64decode(u.split(',')[1])
-        if modo=='still':
+        if modo=='poster':
+            await pg.evaluate(f'poster({float(sys.argv[3])})');u=await pg.evaluate("document.querySelector('canvas').toDataURL('image/jpeg',.9)");open(sys.argv[4],'wb').write(base64.b64decode(u.split(',')[1]))
+        elif modo=='still':
             os.makedirs('fotos',exist_ok=True)
             for t in map(float,sys.argv[3:]):
                 t0=time.time();open(f'fotos/{e}-{t}.jpg','wb').write(await c(t));print(t,round(time.time()-t0,2),flush=True)

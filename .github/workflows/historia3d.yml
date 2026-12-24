@@ -42,10 +42,11 @@ jobs:
           pip install -q playwright
           cd historias3d && npm install --silent --no-save --no-package-lock --prefix . three@0.170.0
           python3 cap.py ${{ matrix.e }} video ${{ matrix.a }} ${{ matrix.z }} p${{ matrix.e }}-${{ matrix.p }}.mp4
+          if [ "${{ matrix.p }}" = "00" ]; then python3 cap.py ${{ matrix.e }} poster $(python3 -c "import json;print(json.load(open('ep${{ matrix.e }}.json')).get('poster',2))") p${{ matrix.e }}-historia.jpg; fi
       - uses: actions/upload-artifact@v4
         with:
           name: p${{ matrix.e }}-${{ matrix.p }}
-          path: historias3d/p*-*.mp4
+          path: historias3d/p${{ matrix.e }}-*
           retention-days: 2
           if-no-files-found: error
   unir:
@@ -67,9 +68,10 @@ jobs:
       - env:
           E: ${{ matrix.e }}
         run: |
+          set -e
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
           pip install -q numpy
-          cd historias3d && python3 sonido.py $E && python3 armar.py $E && mkdir -p ../salida-3d && cp $E.mp4 ../salida-3d/
+          cd historias3d && python3 sonido.py $E && python3 armar.py $E && mkdir -p ../salida-3d && cp $E.mp4 ../salida-3d/ && cp p$E-historia.jpg ../salida-3d/$E-historia.jpg
           ffmpeg -y -loglevel error -i $E.mp4 -vf "fps=1/2,scale=300:-1,tile=6x4" -frames:v 1 -q:v 3 ../salida-3d/$E-hoja.jpg
           (python3 -m venv /tmp/w && /tmp/w/bin/pip install -q faster-whisper && /tmp/w/bin/python oir.py $E) || echo "sin transcripcion"
           cd .. && git config user.name Claude && git config user.email claude@ultraofertas.mx
