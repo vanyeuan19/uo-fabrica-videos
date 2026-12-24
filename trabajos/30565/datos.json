@@ -1,0 +1,78 @@
+{
+    "id": 30565,
+    "marca": "TCL",
+    "modelo": "Smart TV 65 QLED 4K",
+    "antes": 11399,
+    "precio": 6990,
+    "color": "#ff8a1f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/51larrQi7pL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51enjOXouhL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51MYR1I5ZTL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Pantalla gigante sin gastar de más?",
+            "voz": "¿Quieres una pantalla gigante en tu casa sin gastar de más?",
+            "sub": "¿Quieres una pantalla gigante en tu casa sin gastar de más?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Smart TV 65 QLED 4K",
+            "detalle": "Google TV y diseño Ultra Slim",
+            "voz": "Conoce esta Smart TV TCL de sesenta y cinco pulgadas con tecnología QLED y resolución cuatro K, ideal para tu sala.",
+            "sub": "Conoce esta Smart TV TCL de 65 pulgadas con tecnología QLED y resolución 4K, ideal para tu sala."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Imagen QLED",
+                    "Colores vibrantes y gran contraste"
+                ],
+                [
+                    "",
+                    "Sonido Atmosférico",
+                    "Audio envolvente para tus películas"
+                ],
+                [
+                    "",
+                    "Gaming Avanzado",
+                    "Experiencia fluida para tus juegos"
+                ]
+            ],
+            "voz": "Disfruta imagen QLED con gran contraste. Vive un sonido atmosférico envolvente. Y aprovecha su experiencia gaming avanzada para tus juegos.",
+            "sub": "Disfruta imagen QLED con gran contraste. Vive un sonido atmosférico envolvente. Y aprovecha su experiencia gaming avanzada para tus juegos."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Salas",
+                "Streaming",
+                "Gamers"
+            ],
+            "voz": "Cómprala ahora en Ultra Ofertas punto eme equ equis para renovar tu entretenimiento con diseño moderno y calidad.",
+            "sub": "Cómprala ahora en UltraOfertas.mx para renovar tu entretenimiento con diseño moderno y calidad."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba once mil trescientos noventa y nueve pesos. Hoy está en seis mil novecientos noventa pesos. Te ahorras cuatro mil cuatrocientos nueve.",
+            "sub": "Antes $11,399. Hoy $6,990. Te ahorras $4,409."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
