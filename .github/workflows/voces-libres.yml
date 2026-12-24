@@ -23,7 +23,7 @@ jobs:
   voz:
     needs: plan
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 120
     strategy:
       fail-fast: false
       matrix:
@@ -42,8 +42,8 @@ jobs:
       - run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq sox libsox-dev ffmpeg >/dev/null
           pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
-          pip install -q qwen-tts faster-whisper soundfile
-          cd historias3d && python3 voz_libre.py ${{ needs.plan.outputs.r }}.json ${{ matrix.q }}
+          pip install -q qwen-tts faster-whisper soundfile librosa praat-parselmouth
+          cd historias3d && python3 casting.py qwen ${{ needs.plan.outputs.r }} ${{ matrix.q }} final
           cd .. && git config user.name Claude && git config user.email claude@ultraofertas.mx
           git add --sparse historias3d/voces && git commit -qm "Voces de ${{ matrix.q }}"
-          for i in 1 2 3 4 5 6 7 8; do git pull -q --rebase && git push -q && break; sleep $((RANDOM%8+3)); done
+          for i in 1 2 3 4 5 6 7 8; do git pull -q --rebase -X theirs && git push -q && break; sleep $((RANDOM%8+3)); done

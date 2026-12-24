@@ -6,7 +6,7 @@
 import sys,json,re,os,glob,unicodedata,difflib,time,numpy as np,torch,soundfile as sf,librosa
 torch.set_num_threads(os.cpu_count());M=sys.argv[1]
 from faster_whisper import WhisperModel
-W=WhisperModel('small',device='cpu',compute_type='int8');U=torch.hub.load('tarepan/SpeechMOS:v1.2.0','utmos22_strong',trust_repo=True)
+W=WhisperModel('small',device='cpu',compute_type='int8');U=torch.hub.load('tarepan/SpeechMOS:v1.2.0','utmos22_strong',trust_repo=True,skip_validation=True)
 nz=lambda s:re.sub(r'[^a-z0-9 ]','',unicodedata.normalize('NFD',s.lower()).encode('ascii','ignore').decode()).split()
 def mos(w,sr):
     x=librosa.resample(w.astype(np.float32),orig_sr=sr,target_sr=16000);x=x/max(1e-6,np.abs(x).max())*.8
@@ -30,6 +30,9 @@ R=json.load(open(sys.argv[2]+'.json'));q=sys.argv[3];P=R['personajes'][q];out=f"
 mejor=lambda c:max(c,key=lambda z:min(z[4],META)*.8+min(z[0],3.6)*.5-(8*max(0,.95-z[1])))
 META=P.get('viveza',5.0)
 def diseno(gen,n):
+    B=P.get('banco') and f"voces/_banco/{P['banco']}.wav"
+    if B and os.path.exists(B):
+        import shutil;shutil.copy(B,ref);P['muestra']=json.load(open('voces/_banco/banco.json'))[P['banco']]['muestra'];return ['banco',P['banco']]
     c=[]
     for s in range(n):
         torch.manual_seed(100+s);t=time.time();w,sr=gen(s);w=limpia(w,sr);a=nota(P['muestra'],oye(w,sr));m=mos(w,sr);v=viva(w,sr);print('ref',q,s,'mos',m,'viva',v,round(a,3),round(len(w)/sr,1),'s en',round(time.time()-t),flush=True);c.append((m,a,w,sr,v))
@@ -65,3 +68,7 @@ for k,t in P['frases'].items():
         x=limpia(x,sr);h=oye(x,sr);n=nota(t,h);d=len(x)/sr;v=len(nz(t))/max(d,.1);n-=.3 if v>4.8 or v<.6 else 0;z=mos(x,sr);y=viva(x,sr);print(k,s,'mos',z,'viva',y,round(n,3),round(d,2),h,flush=True);c.append((z,n,x,h,y,d))
     b=mejor(c);sf.write(f'{out}/{k}.wav',b[2],sr,subtype='PCM_16');inf[k]={'mos':b[0],'viva':b[4],'texto':round(b[1],3),'oye':b[3],'dur':round(b[5],2)}
 json.dump(inf,open(f'{out}/_{q}.json','w'),ensure_ascii=False,indent=1)
+if len(sys.argv)>4 and sys.argv[4]=='final':  # deja las voces donde las busca el video
+    import shutil;d=f"voces/{R['id']}";os.makedirs(d,exist_ok=True)
+    for k in P['frases']:shutil.copy(f'{out}/{k}.wav',f'{d}/{k}.wav')
+    shutil.copy(ref,f'{d}/_ref-{q}.wav');shutil.copy(f'{out}/_{q}.json',f'{d}/_{q}.json')
