@@ -52,7 +52,7 @@ function uoryd_txt($ini, $fin, $dia = false) {
 
 function uoryd_cuando($e, $f) {
     $n = $e['n'] . ' ' . $f['anio'];
-    if ($e['k'] === 'hot-sale' && $f['est']) { return 'Todavía no hay fecha oficial para el ' . $n . '. La organiza la AMVO y suele ser a finales de mayo.' . ($f['anio'] === 2027 ? ' La edición de 2026 fue del 25 de mayo al 2 de junio.' : ''); }
+    if ($e['k'] === 'hot-sale' && $f['est']) { return 'Todavía no hay fecha oficial para el ' . $n . '. Lo organiza la AMVO y suele ser a finales de mayo.' . ($f['anio'] === 2027 ? ' La edición de 2026 fue del 25 de mayo al 2 de junio.' : ''); }
     $t = uoryd_txt($f['ini'], $f['fin'], true);
     if ($f['est']) { return $n . ' todavía no tiene fecha oficial. Si se repite el patrón de los últimos años, sería ' . $t . '. Es una estimación nuestra: la cambiamos en cuanto se confirme.'; }
     return $n . ($f['ini'] === $f['fin'] ? ' es el ' : ' es ') . $t . '.';
@@ -76,8 +76,8 @@ add_filter('do_shortcode_tag', function ($h, $tag) {
         $u('~<li><strong>Cuándo:</strong>.*?</li>~su', '<li><strong>Cuándo:</strong> ' . esc_html($f['est'] ? 'por confirmar (estimado: ' . $t . ')' : $t) . '</li>');
         $u('~<section class="uo-full uo-secc">\s*<div class="uo-wrap">\s*<div class="uo-fiesta">.*?</section>~s', '');
         $u('~(<section class="uo-full uo-final">\s*<div class="uo-wrap">\s*)<h2>.*?</h2>\s*<p>.*?</p>~s', function ($m) use ($e, $f) { return $m[1] . '<h2>Prepárate para ' . esc_html($e['art'] . ' ' . $f['anio']) . '</h2><p>Anota desde hoy el precio de lo que quieres comprar. Es la única forma de saber si el descuento es real.</p>'; });
-        $h = str_replace(array('llega después, el <strong>27 de noviembre de 2026</strong>', 'del 13 al 17 de noviembre)', '—del <strong>13 al 17 de noviembre de 2026</strong>—'),
-            array('llega después (en 2026 fue el 27 de noviembre)', 'a mediados de noviembre)', '—en 2026 fue del 13 al 17 de noviembre—'), $h);
+        $h = str_replace(array('llega después, el <strong>27 de noviembre de 2026</strong>', 'del 13 al 17 de noviembre)', '—del <strong>13 al 17 de noviembre de 2026</strong>—', 'llega el <strong>lunes 30 de noviembre de 2026</strong> y es'),
+            array('llega después (en 2026 fue el 27 de noviembre)', 'a mediados de noviembre)', '—en 2026 fue del 13 al 17 de noviembre—', 'en 2026 fue el lunes 30 de noviembre y es'), $h);
     }
     $d = uoryd_estudio();
     if ($e['k'] === 'el-buen-fin') { $x = 'En 2026, ' . $d['bf']['baja'] . ' % de los productos de Amazon México que seguimos bajó al menos 5 % en algún momento del Buen Fin. Un ' . $d['bf']['igual'] . ' % casi no cambió de precio.'; }
@@ -91,12 +91,14 @@ add_filter('do_shortcode_tag', function ($h, $tag) {
 
 function uoryd_meta_evento() {
     if (uoryd_off() || !is_page()) { return null; }
+    if (is_page(2184)) { return array('t' => 'Qué es un error de precio y cómo aprovecharlo', 'd' => 'Un error de precio es un producto que una tienda publica por equivocación mucho más barato. Cómo reconocerlo, si puedes comprarlo y qué hacer al verlo.'); }
+    if (is_page(2153)) { return array('t' => 'Quiénes somos y cómo revisamos las ofertas', 'd' => 'Quién escribe en UltraOfertas México, cómo revisamos ofertas, cupones y errores de precio, y cómo se mantiene el sitio.'); }
     $s = get_post_field('post_name', get_queried_object_id());
     foreach (uoryd_eventos() as $e) {
         if ($e['k'] !== $s) { continue; }
         $f = uoryd_fecha($e['k']);
         if (!$f) { return null; }
-        return array('t' => $e['n'] . ' ' . $f['anio'] . ' en México: cuándo es y si bajan los precios', 'd' => uoryd_cuando($e, $f) . ' Mira qué tanto bajaron de verdad los precios en 2026, según nuestras mediciones.');
+        return array('t' => $e['n'] . ' ' . $f['anio'] . ' en México: cuándo es y si bajan los precios', 'd' => $f['est'] ? preg_replace('~ Es una estimación nuestra.*$~u', '', uoryd_cuando($e, $f)) : uoryd_cuando($e, $f) . ' Mira qué tanto bajaron de verdad los precios en 2026, según nuestras mediciones.');
     }
     return null;
 }
@@ -176,9 +178,9 @@ function uoryd_estudio() {
 
 function uoryd_calcula() {
     global $wpdb; $p = $wpdb->prefix;
-    $f = $wpdb->get_results("SELECT s, COUNT(*) n, SUM(mx > mn * 1.01) c, SUM(mx > mn * 1.10) c10, MAX(ult) ult FROM (SELECT t.store s, MIN(l.price) mn, MAX(l.price) mx, COUNT(DISTINCT DATE(l.checked_at)) dd, MAX(l.checked_at) ult
+    $f = $wpdb->get_results("SELECT s, COUNT(*) n, SUM(mx > mn * 1.01) c, SUM(mx > mn * 1.10) c10 FROM (SELECT t.store s, MIN(l.price) mn, MAX(l.price) mx, COUNT(DISTINCT DATE(l.checked_at)) dd, MAX(l.checked_at) ult
         FROM {$p}uopm_price_log l JOIN {$p}uopm_tracked_asins t ON t.asin = l.asin WHERE l.checked_at >= NOW() - INTERVAL 30 DAY AND l.price > 0 GROUP BY l.asin, t.store HAVING dd >= 5) x
-        GROUP BY s HAVING n >= 100 AND ult >= NOW() - INTERVAL 3 DAY ORDER BY n DESC", ARRAY_A);
+        GROUP BY s HAVING n >= 100 AND SUM(ult >= NOW() - INTERVAL 5 DAY) >= n / 2 ORDER BY n DESC", ARRAY_A);
     if (!$f) { return false; }
     $tot = (int) $wpdb->get_var("SELECT COUNT(*) FROM {$p}uopm_tracked_asins WHERE last_price > 0");
     update_option('uoryd_datos', array('f' => $f, 'tot' => $tot, 't' => current_time('Y-m-d')), false);
@@ -204,7 +206,7 @@ add_shortcode('uoryd_datos', function () {
         $fs = array();
         foreach ($v['f'] as $x) { $s = isset($tienda[$x['s']]) ? $tienda[$x['s']] : $x['s']; $fs[] = array($s, number_format((int) $x['n']), round(100 * $x['c'] / $x['n']) . ' %', round(100 * $x['c10'] / $x['n']) . ' %'); }
         $o .= '<h2>¿Cuánto se mueven los precios en cada tienda?</h2><p>Productos con al menos 5 días de lectura en los últimos 30 días. Actualizado el ' . esc_html(uoryd_txt($v['t'], $v['t'])) . '.</p>'
-            . $tab(array('Tienda', 'Productos', 'Cambiaron de precio', 'Se movieron más de 10 %'), $fs) . '<p style="color:#667">Hoy guardamos el precio de ' . number_format((int) $v['tot']) . ' productos en total.</p>';
+            . $tab(array('Tienda', 'Productos', 'Cambiaron de precio', 'Se movieron más de 10 %'), $fs) . '<p style="color:#667">Hoy guardamos el precio de ' . number_format((int) $v['tot']) . ' productos en total. En AliExpress, parte del movimiento puede venir del tipo de cambio.</p>';
     }
     $o .= '<h2>¿Cómo lo medimos?</h2><ul><li><strong>Precio normal:</strong> la mediana del precio diario entre el 14 de octubre y el 12 de noviembre de 2026. La mayoría de esas lecturas empieza el 27 de octubre.</li><li><strong>Precio del evento:</strong> el más bajo que leímos en esas fechas.</li><li><strong>Productos:</strong> los que tenían 10 días o más de lectura antes del Buen Fin y 3 o más en cada evento.</li></ul>'
         . '<h2>¿Qué no dicen estos datos?</h2><ul><li>El estudio es solo de Amazon México y de los productos que seguimos. No representa a toda la tienda ni a otras tiendas.</li><li>Usar el precio más bajo del evento favorece a las rebajas. Con el precio típico de esos días, bajó 5 % o más el ' . $d['bf']['tip'] . ' % en el Buen Fin y el ' . $d['bk']['tip'] . ' % en Black Friday.</li><li>No incluye cupones, promociones bancarias ni costo de envío.</li><li>En las otras tiendas empezamos a guardar precios en diciembre de 2026, sobre todo de productos que aparecen en sus páginas de ofertas.</li></ul>'
