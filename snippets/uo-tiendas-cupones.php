@@ -7,7 +7,7 @@ function uotda_datos() {
         'elektra' => array('n' => 'Elektra', 'shop' => 'elektra', 'busca' => 'elektra', 'rev' => '2026-12-24', 'cash' => 1,
             'promos' => array(
                 array('d' => '10 %', 't' => 'En tu primera compra con Préstamo Elektra', 'c' => 'En la app o en elektra.mx. No participan algunos vendedores. Es una compra a crédito: revisa el costo total antes de aceptarla.', 'v' => '2026-12-31', 'f' => 'https://www.elektra.mx/terminos-de-promociones'),
-                array('d' => '5 %', 't' => 'En tu primera compra en la app o en elektra.mx', 'c' => 'Pagando de contado, con un tope de $500.', 'v' => '2026-12-31', 'f' => 'https://www.elektra.mx/terminos-de-promociones'),
+                array('d' => '5 %', 't' => 'En tu primera compra en la app o en elektra.mx', 'c' => 'Pagando de contado, con un tope de $500.', 'v' => '2026-12-31', 'f' => 'https://www.eluniversal.com.mx/descubre-y-compra/cupon-elektra-y-ofertas-hasta-45-en-linea-blanca-y-tecnologia/'),
             ),
             'nota' => 'En Elektra casi todos los descuentos se activan por la forma de pago o por ser tu primera compra. Los códigos para escribir son pocos.',
             'pasos' => array('Entra a tu cuenta de Elektra o crea una. El descuento de primera compra sólo cuenta una vez.', 'Agrega el producto y fíjate quién lo vende: los de otros vendedores pueden quedar fuera de la promoción.', 'Si tienes un código, escríbelo en el resumen de la compra, antes de pagar.', 'Comprueba que el total bajó. Si no bajó, revisa la forma de pago y las condiciones.'),
