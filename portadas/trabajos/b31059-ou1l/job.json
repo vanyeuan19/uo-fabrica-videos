@@ -1,0 +1,31 @@
+{
+    "estilo": "D",
+    "col": "#b0164f",
+    "w": [
+        "RE",
+        "LO",
+        "JES"
+    ],
+    "wf": "RELOJES",
+    "sec": "Moda y belleza",
+    "g": "Cómo elegir un reloj",
+    "tit": [
+        {
+            "e": "Tipo de mecanismo",
+            "t": "Análogo digital o cronógrafo"
+        },
+        {
+            "e": "Dimensiones",
+            "t": "El tamaño de la caja"
+        },
+        {
+            "e": "Materiales",
+            "t": "La correa de acero piel o plástico"
+        }
+    ],
+    "imgs": [
+        "p1.jpg",
+        "p2.jpg",
+        "p3.jpg"
+    ]
+}
