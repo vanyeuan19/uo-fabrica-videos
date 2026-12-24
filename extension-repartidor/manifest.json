@@ -1,0 +1,24 @@
+{
+    "manifest_version": 3,
+    "name": "UltraOfertas · Repartidor",
+    "version": "1.7.2",
+    "description": "Comparte en el canal de WhatsApp y en los grupos de Facebook las ofertas que ultraofertas.mx le indica, con topes y pausas.",
+    "permissions": [
+        "alarms",
+        "scripting",
+        "tabs"
+    ],
+    "host_permissions": [
+        "https://ultraofertas.mx/*",
+        "https://web.whatsapp.com/*",
+        "https://www.facebook.com/*",
+        "https://*.facebook.com/*",
+        "https://*.aliexpress.com/*"
+    ],
+    "background": {
+        "service_worker": "background.js"
+    },
+    "action": {
+        "default_title": "UltraOfertas Repartidor: revisar ahora"
+    }
+}
