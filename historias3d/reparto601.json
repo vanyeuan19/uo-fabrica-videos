@@ -2,8 +2,8 @@
  "id": "601",
  "personajes": {
   "narradora": {
-   "voz": "Mexican woman, around 38, native Mexico City accent, warm natural speaking voice, telling a story to someone sitting next to her. Real human conversational delivery with small breaths, gentle smile, varied intonation, unhurried. Not an announcer, not robotic.",
-   "muestra": "Había una vez, en un pueblito de México, una noche tan callada que hasta las estrellas parecían escuchar. Y entonces, muy despacito, empezó la historia.",
+   "voz": "Mexican woman around 38, native Mexico City accent. Extremely expressive storyteller reading a magical tale to a child: big rises and falls in pitch, whispers, wonder, pauses, smiles, breaths. Warm, human, spontaneous, very animated intonation. Never flat, never an announcer.",
+   "muestra": "¿Sabes qué pasó esa noche? ¡Nadie lo podía creer! El viejito abrió la puerta, muy despacito... ¡y ahí estaba! ¿Te imaginas? Después de tantos años... por fin había llegado.",
    "frases": {
     "01": "Noche del cinco de enero. A los Reyes les quedaba un solo regalo... y la estrella se estaba apagando.",
     "08": "En la ciudad había tantas luces, que nadie se acordó de mirar la suya.",
@@ -15,11 +15,12 @@
     "08": "soft, slightly sad",
     "14": "tender, moved, almost whispering",
     "15": "warm, smiling, asking a friend"
-   }
+   },
+   "viveza": 4.5
   },
   "gaspar": {
    "voz": "Mexican man around 45, native Mexican accent, natural human voice, playful and funny, light tenor, talks like a joking uncle at a family dinner, lively intonation. Not a cartoon, not robotic.",
-   "muestra": "¡Ay, compadres! Yo nomás digo que con hambre no se puede seguir ninguna estrella. ¿A poco no traen aunque sea un pan dulce?",
+   "muestra": "¡Ay, compadres! Yo nomás digo... ¿a poco no traen aunque sea un pan dulce? ¡Uno chiquito! ¡Con hambre no se puede seguir ninguna estrella!",
    "frases": {
     "02": "¿Y si le cambiamos las pilas?",
     "06": "¡Ya casi la tenía!"
@@ -27,11 +28,12 @@
    "tono": {
     "02": "playful, curious, joking",
     "06": "excited, annoyed, out of breath"
-   }
+   },
+   "viveza": 5.5
   },
   "melchor": {
-   "voz": "Mexican man around 68, native Mexican accent, natural deep slightly raspy grandfather voice, calm, dry humor, real human conversational delivery with small breaths.",
-   "muestra": "He seguido este mapa durante muchos, muchos años. Y les aseguro, amigos míos, que ningún camino es largo cuando se camina acompañado.",
+   "voz": "Mexican grandfather around 68, native Mexican accent, deep warm slightly raspy voice, very expressive, dry humor, tender, natural spontaneous conversation with pauses and lively intonation.",
+   "muestra": "¿Otra vez con hambre? Ay, muchacho... ¡si acabas de comer! Mira, te voy a contar algo: cuando yo era niño, mi abuelo me decía... que el camino más largo, ¡siempre vale la pena!",
    "frases": {
     "03": "Es una estrella, Gaspar.",
     "05": "Queridos Reyes: este año no quiero juguetes. Lo único que quiero es...",
@@ -43,11 +45,12 @@
     "05": "reading a child's letter slowly, tender, trailing off",
     "07": "dry, deadpan humor",
     "11": "reading slowly, moved, realizing something"
-   }
+   },
+   "viveza": 4.5
   },
   "baltasar": {
-   "voz": "Mexican man around 32, native Mexican accent, natural warm baritone, thoughtful, close to the microphone, real human conversational delivery.",
-   "muestra": "Escuchen un momento. A veces, lo que buscamos no está lejos: está justo aquí, en nuestras manos, esperando a que lo veamos.",
+   "voz": "Mexican man around 32, native Mexican accent, warm baritone, expressive actor in an animated film, thoughtful, surprised, hopeful, lively natural intonation.",
+   "muestra": "¿Escucharon eso? No... esperen. ¡Ahí está! ¡Yo sabía que no nos habíamos equivocado! ¿Ven? A veces lo que buscamos está justo aquí.",
    "frases": {
     "04": "Está vacía.",
     "09": "Ya sé para qué era la caja."
@@ -55,11 +58,12 @@
    "tono": {
     "04": "surprised, quiet",
     "09": "sudden realization, smiling"
-   }
+   },
+   "viveza": 4.5
   },
   "chema": {
    "voz": "Mexican farmer around 66 from a small town, native rural Mexican accent, natural husky warm voice, talks like a real grandfather, a bit worried, friendly.",
-   "muestra": "Buenas noches, muchachos. Ando manejando desde bien temprano, con mis naranjas, y ya mero no veo ni la carretera.",
+   "muestra": "¡Buenas noches, muchachos! ¡Qué bueno que los encuentro! Ando manejando desde bien temprano, con mis naranjas... ¿y ustedes qué hacen aquí, con este frío?",
    "frases": {
     "10": "¿Ustedes saben cómo llegar a San Miguelito? Con esta neblina no veo nada. Llevo tres años prometiéndole a mi nieta que voy.",
     "12": "¡Agárrense, naranjas!"
@@ -67,7 +71,8 @@
    "tono": {
     "10": "worried, tired, asking for help, then tender about his granddaughter",
     "12": "joyful, shouting while driving"
-   }
+   },
+   "viveza": 5.5
   },
   "luz": {
    "voz": "A cute cheerful high-pitched cartoon character voice for a little girl in an animated family film, native Mexican accent, bright, joyful, excited.",
@@ -77,7 +82,8 @@
    },
    "tono": {
     "13": "overjoyed, shouting"
-   }
+   },
+   "viveza": 5.5
   }
  }
 }

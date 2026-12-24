@@ -44,10 +44,10 @@ jobs:
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc
           case $E in
             chatter) pip install -q --extra-index-url https://download.pytorch.org/whl/cpu "torch==2.6.0+cpu" "torchaudio==2.6.0+cpu"; pip install -q setuptools wheel "numpy<2"; pip install -q "git+https://github.com/resemble-ai/chatterbox";;
-            vox) pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu; pip install -q voxcpm;;
+            vox) pip install -q --extra-index-url https://download.pytorch.org/whl/cpu "torch==2.8.0+cpu" "torchaudio==2.8.0+cpu" voxcpm;;
             *) pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu; pip install -q qwen-tts;;
           esac
-          pip install -q faster-whisper soundfile librosa
+          pip install -q faster-whisper soundfile librosa praat-parselmouth
           cd historias3d && python3 casting.py $E ${{ needs.plan.outputs.r }} ${{ matrix.q }}
           cd .. && git config user.name Claude && git config user.email claude@ultraofertas.mx
           git add --sparse historias3d/voces && git commit -qm "Casting $E ${{ matrix.q }}"
