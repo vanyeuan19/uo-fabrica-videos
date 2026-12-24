@@ -1,0 +1,31 @@
+{
+ "_ref": null,
+ "01": {
+  "mos": 3.652,
+  "viva": 3.21,
+  "texto": 0.961,
+  "oye": " noche del 5 de enero, a los reyes les quedaba un solo regalo y la estrella se estaba apagando.",
+  "dur": 7.46
+ },
+ "08": {
+  "mos": 3.728,
+  "viva": 3.12,
+  "texto": 1.0,
+  "oye": " En la ciudad había tantas luces que nadie se acordó de mirar la suya.",
+  "dur": 5.37
+ },
+ "14": {
+  "mos": 3.902,
+  "viva": 3.81,
+  "texto": 1.0,
+  "oye": " El último regalo, no cabía en una caja.",
+  "dur": 2.92
+ },
+ "15": {
+  "mos": 3.49,
+  "viva": 3.9,
+  "texto": 1.0,
+  "oye": " y tú, a quién vas a visitar este año.",
+  "dur": 2.91
+ }
+}
