@@ -39,10 +39,11 @@ Dos al día: 14:30 y 17:30 (hora de Cancún). Si ya hay algo de la serie a esa h
 ## Redes
 A la hora el sitio publica en Telegram, Facebook (reel), Instagram (reel e historia), Threads, WhatsApp (con la PC), y por Buffer en TikTok y los dos canales de YouTube. Resultado por red en `estado.json` → `redes`.
 
-## Voces sin cupo (24 dic 2026)
-Sergio: «no quisiera depender de un cupo de una plataforma… que no sea ningún plan de pago… que no haya empezado con una voz y termine con otra».
-- `voz_libre.py` usa Qwen3-TTS (modelo abierto, licencia Apache 2.0) en GitHub Actions: sin clave, sin cupo y sin pago. Unos 6 a 10 minutos por reparto.
-- Se escribe `reparto<id>.json` (personajes con `voz` en inglés, `muestra` y `frases`), se pone su nombre sin .json en `pedido-voces.txt` y se sube. Corre `voces-libres.yml`, un trabajo por personaje.
-- Cada personaje tiene una voz de referencia, `voces/<id>/_ref-<personaje>.wav`; todas sus frases salen de ella. Para reutilizar un personaje en otro episodio, copiar su `_ref-` a la carpeta nueva con la misma `muestra`: no se vuelve a diseñar.
-- Cada frase se transcribe con Whisper y se repite hasta 4 veces si no coincide. Las notas quedan en `voces/<id>/_<personaje>.json`.
-- NUNCA mezclar voces de Gemini y libres en un mismo video.
+## Voces sin cupo (24 dic 2026, segunda receta)
+Sergio: sin depender de cupos ni planes de pago, una misma voz por personaje en todo el video, y que suene natural como las de Gemini.
+- Motor: Qwen3-TTS (modelo abierto, Apache 2.0) en GitHub Actions. Unos 20 a 50 min por reparto, un trabajo por personaje.
+- **Qué la hace natural:** que suba y baje. Se mide en semitonos: las de Gemini que le gustan andan en 5.6 a 7.0; la primera narradora, que sonó robótica, en 1.7. La toma copia a su voz de referencia, así que la `muestra` debe ser expresiva: preguntas, exclamaciones, pausas. `casting.py` diseña 8 referencias, saca 4 a 6 tomas por frase y se queda con la más viva que se entienda bien. La nota UTMOS sola NO sirve para elegir.
+- **Uso:** `reparto<id>.json` con personajes (`voz` en inglés, `muestra`, `viveza` 4.5 a 5.5, `frases`), su nombre sin .json en `pedido-voces.txt` y push. Quedan en `voces/<id>/<nn>.wav`.
+- **Banco de voces** en `voces/_banco/`: narradora, melchor, gaspar, baltasar, chema y luz. Con `"banco":"narradora"` en el personaje se usa esa voz sin diseñar otra (y tarda menos).
+- **Si Gemini no tiene cupo** (estado.json dice err en la voz), no esperes: haz el episodio completo con el banco. NUNCA mezcles voces de Gemini y libres en un mismo video.
+- Revisa siempre: transcripción completa, y tono parecido entre las frases de un mismo personaje.
