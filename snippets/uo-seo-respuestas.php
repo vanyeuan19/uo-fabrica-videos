@@ -1,23 +1,23 @@
 /**
- * UO-SEO · Respuestas, datos propios y enlaces internos (prefijo uoresp_)
+ * UO-SEO · Respuestas, datos propios y enlaces internos (prefijo uoryd_)
  * 24 dic 2026, Sergio por voz: «súmalo al plan del SEO y ármalo de una vez» (rueda SEO / AEO / GEO).
  *  1. Landings de Black Friday, Buen Fin, Cyber Monday y Hot Sale: al pasar el evento, fechas, titulo y cuenta atras se
  *     cambian solos a la siguiente edicion (regla o confirmacion del calendario 513) y arriba va la respuesta corta.
  *  2. Guia de error de precio: respuesta al inicio, subtitulos sin «[+]», enlaces internos y textos fieles a lo que hacemos.
  *  3. Nosotros: quien escribe y como se revisan las ofertas (solo hechos).
- *  4. [uoresp_datos]: pagina de datos propios. El estudio es una medicion fija del 24 dic 2026; la tabla por tienda se
+ *  4. [uoryd_datos]: pagina de datos propios. El estudio es una medicion fija del 24 dic 2026; la tabla por tienda se
  *     recalcula cada madrugada. Nunca se escriben cifras a mano fuera de lo medido.
  *  5. Regla automatica: cada ficha enlaza a su tienda, su categoria y las guias; cada articulo del blog sin «En resumen»
  *     lo recibe de su extracto. Vigia diario: op=estado.
- * Escotilla: opcion uoresp_off = 1.
+ * Escotilla: opcion uoryd_off = 1.
  */
 if (!defined('ABSPATH')) { return; }
 
-function uoresp_off() { return (bool) get_option('uoresp_off'); }
-function uoresp_url_datos() { return home_url('/datos-de-precios/'); }
+function uoryd_off() { return (bool) get_option('uoryd_off'); }
+function uoryd_url_datos() { return home_url('/datos-de-precios/'); }
 
 /* ---------- 1. Eventos ---------- */
-function uoresp_eventos() {
+function uoryd_eventos() {
     return array(
         'uopm_landing_blackfriday' => array('k' => 'black-friday', 'n' => 'Black Friday', 'art' => 'el Black Friday', 'pre' => 'uobfr'),
         'uopm_landing_buenfin' => array('k' => 'el-buen-fin', 'n' => 'El Buen Fin', 'art' => 'El Buen Fin', 'pre' => 'uobf'),
@@ -27,7 +27,7 @@ function uoresp_eventos() {
 }
 
 /* Siguiente edicion: confirmada si el calendario la tiene; si no, por su regla (exacta o estimada). */
-function uoresp_fecha($k) {
+function uoryd_fecha($k) {
     if (!function_exists('uoev_catalogo')) { return null; }
     $cat = uoev_catalogo();
     if (empty($cat[$k]) || empty($cat[$k]['r'])) { return null; }
@@ -41,7 +41,7 @@ function uoresp_fecha($k) {
     return null;
 }
 
-function uoresp_txt($ini, $fin, $dia = false) {
+function uoryd_txt($ini, $fin, $dia = false) {
     $m = array('', 'enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre');
     $s = array('domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado');
     $a = strtotime($ini . ' 12:00:00 UTC'); $b = strtotime($fin . ' 12:00:00 UTC');
@@ -50,21 +50,21 @@ function uoresp_txt($ini, $fin, $dia = false) {
     return 'del ' . (gmdate('n', $a) === gmdate('n', $b) ? gmdate('j', $a) : $f($a)) . ' al ' . $f($b) . ' de ' . gmdate('Y', $b);
 }
 
-function uoresp_cuando($e, $f) {
+function uoryd_cuando($e, $f) {
     $n = $e['n'] . ' ' . $f['anio'];
     if ($e['k'] === 'hot-sale' && $f['est']) { return 'Todavía no hay fecha oficial para el ' . $n . '. La organiza la AMVO y suele ser a finales de mayo.' . ($f['anio'] === 2027 ? ' La edición de 2026 fue del 25 de mayo al 2 de junio.' : ''); }
-    $t = uoresp_txt($f['ini'], $f['fin'], true);
+    $t = uoryd_txt($f['ini'], $f['fin'], true);
     if ($f['est']) { return $n . ' todavía no tiene fecha oficial. Si se repite el patrón de los últimos años, sería ' . $t . '. Es una estimación nuestra: la cambiamos en cuanto se confirme.'; }
     return $n . ($f['ini'] === $f['fin'] ? ' es el ' : ' es ') . $t . '.';
 }
 
 add_filter('do_shortcode_tag', function ($h, $tag) {
-    $ev = uoresp_eventos();
-    if (!isset($ev[$tag]) || uoresp_off()) { return $h; }
-    $e = $ev[$tag]; $f = uoresp_fecha($e['k']);
+    $ev = uoryd_eventos();
+    if (!isset($ev[$tag]) || uoryd_off()) { return $h; }
+    $e = $ev[$tag]; $f = uoryd_fecha($e['k']);
     if (!$f) { return $h; }
     $u = function ($re, $por) use (&$h) { $r = preg_replace_callback($re, function ($m) use ($por) { return is_callable($por) ? $por($m) : $por; }, $h, 1); if (is_string($r)) { $h = $r; } };
-    $cu = uoresp_cuando($e, $f); $t = uoresp_txt($f['ini'], $f['fin'], true);
+    $cu = uoryd_cuando($e, $f); $t = uoryd_txt($f['ini'], $f['fin'], true);
     if ($f['anio'] > 2026 && $e['k'] !== 'hot-sale') {
         $corta = $f['est'] ? 'Fecha por confirmar' : ucfirst($t);
         $u('~<h1>.*?</h1>~s', '<h1>' . esc_html($e['n']) . ' <em>' . $f['anio'] . '</em>' . ($f['ya'] ? ' ya empezó' : '') . '</h1>');
@@ -79,38 +79,38 @@ add_filter('do_shortcode_tag', function ($h, $tag) {
         $h = str_replace(array('llega después, el <strong>27 de noviembre de 2026</strong>', 'del 13 al 17 de noviembre)', '—del <strong>13 al 17 de noviembre de 2026</strong>—'),
             array('llega después (en 2026 fue el 27 de noviembre)', 'a mediados de noviembre)', '—en 2026 fue del 13 al 17 de noviembre—'), $h);
     }
-    $d = uoresp_estudio();
+    $d = uoryd_estudio();
     if ($e['k'] === 'el-buen-fin') { $x = 'En 2026, ' . $d['bf']['baja'] . ' % de los productos de Amazon México que seguimos bajó al menos 5 % en algún momento del Buen Fin. Un ' . $d['bf']['igual'] . ' % casi no cambió de precio.'; }
     elseif ($e['k'] === 'black-friday' || $e['k'] === 'cyber-monday') { $x = 'En 2026, ' . $d['bk']['baja'] . ' % de los productos de Amazon México que seguimos bajó al menos 5 % en algún momento entre el Black Friday y el Cyber Monday. Un ' . $d['bk']['sube'] . ' % estaba más caro que antes.'; }
     else { $x = 'No tenemos medición propia del Hot Sale todavía. Sí medimos el Buen Fin y el Black Friday de 2026: cerca de 4 de cada 10 productos casi no cambiaron de precio.'; }
-    $caja = '<section class="uo-full uo-secc uoresp-ev"><div class="uo-wrap"><h2>¿Cuándo es ' . esc_html($e['art'] . ' ' . $f['anio']) . '?</h2><p>' . esc_html($cu) . '</p>'
-        . '<h2>¿De verdad bajan los precios?</h2><p>' . esc_html($x) . ' <a href="' . esc_url(uoresp_url_datos()) . '">Ver los datos y cómo los medimos</a>.</p></div></section>';
+    $caja = '<section class="uo-full uo-secc uoryd-ev"><div class="uo-wrap"><h2>¿Cuándo es ' . esc_html($e['art'] . ' ' . $f['anio']) . '?</h2><p>' . esc_html($cu) . '</p>'
+        . '<h2>¿De verdad bajan los precios?</h2><p>' . esc_html($x) . ' <a href="' . esc_url(uoryd_url_datos()) . '">Ver los datos y cómo los medimos</a>.</p></div></section>';
     $u('~<section class="uo-full uo-secc~', function ($m) use ($caja) { return $caja . $m[0]; });
     return $h;
 }, 20, 2);
 
-function uoresp_meta_evento() {
-    if (uoresp_off() || !is_page()) { return null; }
+function uoryd_meta_evento() {
+    if (uoryd_off() || !is_page()) { return null; }
     $s = get_post_field('post_name', get_queried_object_id());
-    foreach (uoresp_eventos() as $e) {
+    foreach (uoryd_eventos() as $e) {
         if ($e['k'] !== $s) { continue; }
-        $f = uoresp_fecha($e['k']);
+        $f = uoryd_fecha($e['k']);
         if (!$f) { return null; }
-        return array('t' => $e['n'] . ' ' . $f['anio'] . ' en México: cuándo es y si bajan los precios', 'd' => uoresp_cuando($e, $f) . ' Mira qué tanto bajaron de verdad los precios en 2026, según nuestras mediciones.');
+        return array('t' => $e['n'] . ' ' . $f['anio'] . ' en México: cuándo es y si bajan los precios', 'd' => uoryd_cuando($e, $f) . ' Mira qué tanto bajaron de verdad los precios en 2026, según nuestras mediciones.');
     }
     return null;
 }
-foreach (array('wpseo_title', 'wpseo_opengraph_title', 'wpseo_twitter_title') as $x) { add_filter($x, function ($v) { $m = uoresp_meta_evento(); return $m ? $m['t'] : $v; }, 99); }
-foreach (array('wpseo_metadesc', 'wpseo_opengraph_desc', 'wpseo_twitter_description') as $x) { add_filter($x, function ($v) { $m = uoresp_meta_evento(); return $m ? $m['d'] : $v; }, 99); }
+foreach (array('wpseo_title', 'wpseo_opengraph_title', 'wpseo_twitter_title') as $x) { add_filter($x, function ($v) { $m = uoryd_meta_evento(); return $m ? $m['t'] : $v; }, 99); }
+foreach (array('wpseo_metadesc', 'wpseo_opengraph_desc', 'wpseo_twitter_description') as $x) { add_filter($x, function ($v) { $m = uoryd_meta_evento(); return $m ? $m['d'] : $v; }, 99); }
 
 /* ---------- 2, 3 y 5. Contenido ---------- */
 add_filter('the_content', function ($h) {
-    if (uoresp_off() || is_admin() || is_feed() || doing_action('wp_head')) { return $h; }
+    if (uoryd_off() || is_admin() || is_feed() || doing_action('wp_head')) { return $h; }
     $id = get_queried_object_id();
     if (!$id || (int) get_the_ID() !== (int) $id) { return $h; }
-    if (is_page(2184)) { return uoresp_faq($h); }
-    if (is_page(2153)) { return uoresp_nosotros($h); }
-    if (is_singular('post') && strpos($h, 'uoresp-mas') === false) { return $h . uoresp_enlaces($id); }
+    if (is_page(2184)) { return uoryd_faq($h); }
+    if (is_page(2153)) { return uoryd_nosotros($h); }
+    if (is_singular('post') && strpos($h, 'uoryd-mas') === false) { return $h . uoryd_enlaces($id); }
     if (is_singular('blog') && stripos($h, 'En resumen') === false && stripos($h, 'En corto') === false && has_excerpt($id)) {
         $x = trim(wp_strip_all_tags(get_post_field('post_excerpt', $id)));
         if (mb_strlen($x) >= 60) { return '<div class="uob-resumen"><strong>En resumen</strong><p>' . esc_html($x) . '</p></div>' . $h; }
@@ -118,20 +118,20 @@ add_filter('the_content', function ($h) {
     return $h;
 }, 40);
 
-function uoresp_enlaces($id) {
+function uoryd_enlaces($id) {
     $l = array();
     $t = get_the_terms($id, 'dealstore');
     if ($t && !is_wp_error($t)) { $u = get_term_link($t[0]); if (!is_wp_error($u)) { $l[] = array($u, 'Ofertas y cupones de ' . $t[0]->name); } }
     $c = get_the_category($id);
     if ($c) { $u = get_category_link($c[0]); if ($u) { $l[] = array($u, 'Más ofertas de ' . $c[0]->name); } }
     $l[] = array(home_url('/faq-error-de-precio/'), '¿Qué es un error de precio?');
-    $l[] = array(uoresp_url_datos(), '¿De verdad bajan los precios? Lo que medimos');
-    $o = '<nav class="uoresp-mas" aria-label="También te puede servir" style="margin:22px 0 8px;padding:14px 16px;border:1px solid #e3e8e3;border-radius:12px"><strong style="display:block;margin-bottom:6px">También te puede servir</strong><ul style="margin:0;padding-left:18px">';
+    $l[] = array(uoryd_url_datos(), '¿De verdad bajan los precios? Lo que medimos');
+    $o = '<nav class="uoryd-mas" aria-label="También te puede servir" style="margin:22px 0 8px;padding:14px 16px;border:1px solid #e3e8e3;border-radius:12px"><strong style="display:block;margin-bottom:6px">También te puede servir</strong><ul style="margin:0;padding-left:18px">';
     foreach ($l as $x) { $o .= '<li style="margin:4px 0"><a href="' . esc_url($x[0]) . '">' . esc_html($x[1]) . '</a></li>'; }
     return $o . '</ul></nav>';
 }
 
-function uoresp_faq($h) {
+function uoryd_faq($h) {
     $r = array(
         '[+] Errores de Precio' => '¿Cómo aprovechar un error de precio?',
         '[+] ' => '',
@@ -142,11 +142,11 @@ function uoresp_faq($h) {
     $h = str_replace(array_keys($r), array_values($r), $h);
     $caja = '<div class="faq-intro"><h2 style="font-size:22px;margin:0 0 10px;color:#1a1c1e">¿Qué es un error de precio?</h2><p><strong>Un error de precio es un producto que una tienda publica por equivocación mucho más barato de lo que cuesta.</strong> Pasa por un descuento mal aplicado, una conversión de moneda o un número mal escrito.</p>';
     $h = preg_replace('~<div class="faq-intro">~', $caja, $h, 1);
-    $links = '<p>Sigue por aquí: <a href="' . esc_url(home_url('/ofertas/')) . '">ofertas de hoy</a> · <a href="' . esc_url(home_url('/cupones/')) . '">cupones por tienda</a> · <a href="' . esc_url(uoresp_url_datos()) . '">qué tanto bajan los precios de verdad</a> · <a href="' . esc_url(home_url('/nosotros/')) . '">cómo revisamos las ofertas</a>.</p>';
+    $links = '<p>Sigue por aquí: <a href="' . esc_url(home_url('/ofertas/')) . '">ofertas de hoy</a> · <a href="' . esc_url(home_url('/cupones/')) . '">cupones por tienda</a> · <a href="' . esc_url(uoryd_url_datos()) . '">qué tanto bajan los precios de verdad</a> · <a href="' . esc_url(home_url('/nosotros/')) . '">cómo revisamos las ofertas</a>.</p>';
     return preg_replace('~(</div>\s*<!-- Categoría destacada)~u', $links . '$1', $h, 1);
 }
 
-function uoresp_nosotros($h) {
+function uoryd_nosotros($h) {
     $r = array(
         'No publicamos una oferta sin antes verificar que el descuento sea real y que el historial de precio respalde el ahorro que anunciamos.' => 'Cuando tenemos historial de precio del producto, lo usamos para comparar. Cuando no lo tenemos, el descuento que ves es el que marca la tienda.',
         'en UltraOfertas México verificamos manualmente cada error de precio y cada cupón de descuento antes de publicarlo.' => 'en UltraOfertas México explicamos de dónde sale cada oferta y qué revisamos. Lo tienes más abajo, sin letra chica.',
@@ -159,7 +159,7 @@ function uoresp_nosotros($h) {
         . '<h2 style="' . $t . '">¿Quién escribe en UltraOfertas?</h2><p style="' . $p . '">Publican el equipo de UltraOfertas México y los miembros registrados de la comunidad. Cada oferta muestra quién la publicó.</p>'
         . '<p style="' . $p . '">Parte del trabajo es automático. Hay programas que leen precios de las tiendas y crean ofertas. Los artículos del blog se preparan con ayuda de inteligencia artificial, y otro control automático revisa precios, fechas y fuentes antes de publicarlos.</p>'
         . '<h2 style="' . $t . '">¿Cómo revisamos las ofertas?</h2><ul style="' . $p . ';padding-left:20px"><li>Guardamos el precio de miles de productos varias veces por semana. Con ese historial vemos si una rebaja es real.</li><li>Si no tenemos historial, el precio «antes» es el que publica la tienda.</li><li>La comunidad vota y comenta. Así se nota rápido una oferta mala o vencida.</li><li>No revisamos cada oferta a mano y los precios cambian. Confirma siempre el precio en la tienda antes de pagar.</li></ul>'
-        . '<h2 style="' . $t . '">¿Y si encuentras un error?</h2><p style="' . $p . '">Escríbenos desde <a href="' . esc_url(home_url('/contacto/')) . '">contacto</a> y lo corregimos. También puedes ver <a href="' . esc_url(uoresp_url_datos()) . '">nuestros datos de precios y cómo los medimos</a>.</p></div></section>';
+        . '<h2 style="' . $t . '">¿Y si encuentras un error?</h2><p style="' . $p . '">Escríbenos desde <a href="' . esc_url(home_url('/contacto/')) . '">contacto</a> y lo corregimos. También puedes ver <a href="' . esc_url(uoryd_url_datos()) . '">nuestros datos de precios y cómo los medimos</a>.</p></div></section>';
     $n = 0; $q = preg_replace('~<(section|div) class="about-philosophy~', $s . '$0', $h, 1, $n);
     return $n ? $q : $h . $s;
 }
@@ -167,31 +167,31 @@ function uoresp_nosotros($h) {
 /* ---------- 4. Datos propios ---------- */
 /* Medido el 24 dic 2026 sobre uopm_price_log (Amazon Mexico): 1,082 productos con 10+ dias de lectura antes del Buen Fin y 3+ dias
    en cada evento. Base = mediana del precio medio diario del 14 oct al 12 nov; evento = precio mas bajo leido en sus fechas. */
-function uoresp_estudio() {
+function uoryd_estudio() {
     return array('n' => 1082,
         'bf' => array('baja' => 58, 'baja10' => 44, 'baja20' => 23, 'igual' => 39, 'sube' => 3, 'tip' => 49),
         'bk' => array('baja' => 52, 'baja10' => 38, 'baja20' => 19, 'igual' => 39, 'sube' => 10, 'tip' => 46),
         'cmp' => array('bf' => 37, 'bk' => 21, 'eq' => 42), 'infl' => 92, 'dic' => array(573, 1052, 54));
 }
 
-function uoresp_calcula() {
+function uoryd_calcula() {
     global $wpdb; $p = $wpdb->prefix;
     $f = $wpdb->get_results("SELECT s, COUNT(*) n, SUM(mx > mn * 1.01) c, SUM(mx > mn * 1.10) c10, MAX(ult) ult FROM (SELECT t.store s, MIN(l.price) mn, MAX(l.price) mx, COUNT(DISTINCT DATE(l.checked_at)) dd, MAX(l.checked_at) ult
         FROM {$p}uopm_price_log l JOIN {$p}uopm_tracked_asins t ON t.asin = l.asin WHERE l.checked_at >= NOW() - INTERVAL 30 DAY AND l.price > 0 GROUP BY l.asin, t.store HAVING dd >= 5) x
         GROUP BY s HAVING n >= 100 AND ult >= NOW() - INTERVAL 3 DAY ORDER BY n DESC", ARRAY_A);
     if (!$f) { return false; }
     $tot = (int) $wpdb->get_var("SELECT COUNT(*) FROM {$p}uopm_tracked_asins WHERE last_price > 0");
-    update_option('uoresp_datos', array('f' => $f, 'tot' => $tot, 't' => current_time('Y-m-d')), false);
+    update_option('uoryd_datos', array('f' => $f, 'tot' => $tot, 't' => current_time('Y-m-d')), false);
     return true;
 }
 
-add_shortcode('uoresp_datos', function () {
-    $d = uoresp_estudio(); $v = get_option('uoresp_datos', array());
+add_shortcode('uoryd_datos', function () {
+    $d = uoryd_estudio(); $v = get_option('uoryd_datos', array());
     $td = 'padding:10px 8px;border-bottom:1px solid #e3e8e3;text-align:left';
     $fila = function ($c, $th = 'td') use ($td) { $o = '<tr>'; foreach ($c as $x) { $o .= "<$th style=\"$td\">" . esc_html($x) . "</$th>"; } return $o . '</tr>'; };
     $tab = function ($cab, $fs) use ($fila) { return '<div style="overflow-x:auto;margin:14px 0"><table style="width:100%;border-collapse:collapse;font-size:15px"><thead>' . $fila($cab, 'th') . '</thead><tbody>' . implode('', array_map($fila, $fs)) . '</tbody></table></div>'; };
     $tienda = array('aliexpress' => 'AliExpress', 'amazon' => 'Amazon México');
-    $o = '<div class="uoresp-datos" style="max-width:820px;margin:0 auto;padding:10px 16px 40px;line-height:1.65">'
+    $o = '<div class="uoryd-datos" style="max-width:820px;margin:0 auto;padding:10px 16px 40px;line-height:1.65">'
         . '<p style="font-size:18px"><strong>Sí bajaron, pero no todos.</strong> En el Buen Fin 2026, ' . $d['bf']['baja'] . ' % de los productos que seguimos en Amazon México bajó al menos 5 %. En Black Friday fue ' . $d['bk']['baja'] . ' %. En los dos, ' . $d['bf']['igual'] . ' % casi no cambió.</p>'
         . '<p style="color:#667">Medido por UltraOfertas México con su propio historial de precios. Medición del 24 de diciembre de 2026 sobre ' . number_format($d['n']) . ' productos.</p>'
         . '<h2>¿En cuál bajaron más, Buen Fin o Black Friday?</h2><p>En el Buen Fin. ' . $d['cmp']['bf'] . ' % de los productos estuvo más barato en el Buen Fin, ' . $d['cmp']['bk'] . ' % en Black Friday y ' . $d['cmp']['eq'] . ' % llegó al mismo precio en ambos.</p>'
@@ -203,7 +203,7 @@ add_shortcode('uoresp_datos', function () {
     if (!empty($v['f'])) {
         $fs = array();
         foreach ($v['f'] as $x) { $s = isset($tienda[$x['s']]) ? $tienda[$x['s']] : $x['s']; $fs[] = array($s, number_format((int) $x['n']), round(100 * $x['c'] / $x['n']) . ' %', round(100 * $x['c10'] / $x['n']) . ' %'); }
-        $o .= '<h2>¿Cuánto se mueven los precios en cada tienda?</h2><p>Productos con al menos 5 días de lectura en los últimos 30 días. Actualizado el ' . esc_html(uoresp_txt($v['t'], $v['t'])) . '.</p>'
+        $o .= '<h2>¿Cuánto se mueven los precios en cada tienda?</h2><p>Productos con al menos 5 días de lectura en los últimos 30 días. Actualizado el ' . esc_html(uoryd_txt($v['t'], $v['t'])) . '.</p>'
             . $tab(array('Tienda', 'Productos', 'Cambiaron de precio', 'Se movieron más de 10 %'), $fs) . '<p style="color:#667">Hoy guardamos el precio de ' . number_format((int) $v['tot']) . ' productos en total.</p>';
     }
     $o .= '<h2>¿Cómo lo medimos?</h2><ul><li><strong>Precio normal:</strong> la mediana del precio diario entre el 14 de octubre y el 12 de noviembre de 2026. La mayoría de esas lecturas empieza el 27 de octubre.</li><li><strong>Precio del evento:</strong> el más bajo que leímos en esas fechas.</li><li><strong>Productos:</strong> los que tenían 10 días o más de lectura antes del Buen Fin y 3 o más en cada evento.</li></ul>'
@@ -215,11 +215,11 @@ add_shortcode('uoresp_datos', function () {
 
 /* ---------- Vigia diario ---------- */
 add_action('init', function () {
-    if (!wp_next_scheduled('uoresp_dia')) { wp_schedule_event(strtotime('tomorrow 09:25 UTC'), 'daily', 'uoresp_dia'); } /* 04:25 de Cancun */
+    if (!wp_next_scheduled('uoryd_dia')) { wp_schedule_event(strtotime('tomorrow 09:25 UTC'), 'daily', 'uoryd_dia'); } /* 04:25 de Cancun */
 });
-add_action('uoresp_dia', function () { if (!uoresp_off()) { uoresp_calcula(); uoresp_vigia(); } });
+add_action('uoryd_dia', function () { if (!uoryd_off()) { uoryd_calcula(); uoryd_vigia(); } });
 
-function uoresp_vigia() {
+function uoryd_vigia() {
     $q = get_posts(array('post_type' => 'blog', 'post_status' => 'publish', 'numberposts' => 40, 'date_query' => array(array('after' => '2 days ago'))));
     $m = array();
     foreach ($q as $p) {
@@ -230,11 +230,11 @@ function uoresp_vigia() {
         if ($f) { $m[$p->ID] = implode(', ', $f); }
     }
     $r = array('t' => current_time('mysql'), 'revisados' => count($q), 'fallan' => $m);
-    update_option('uoresp_vigia', $r, false);
+    update_option('uoryd_vigia', $r, false);
     return $r;
 }
 
-add_action('wp_ajax_uoresp', function () {
+add_action('wp_ajax_uoryd', function () {
     if (!current_user_can('manage_options')) { wp_send_json(array('ok' => false), 403); }
-    wp_send_json(array('ok' => true, 'off' => uoresp_off(), 'vigia' => get_option('uoresp_vigia'), 'datos' => get_option('uoresp_datos'), 'prox' => wp_next_scheduled('uoresp_dia')));
+    wp_send_json(array('ok' => true, 'off' => uoryd_off(), 'vigia' => get_option('uoryd_vigia'), 'datos' => get_option('uoryd_datos'), 'prox' => wp_next_scheduled('uoryd_dia')));
 });
