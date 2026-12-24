@@ -44,8 +44,8 @@ if M=='qwen':
         x,sr=m.generate_voice_clone(text=t,language='Spanish',voice_clone_prompt=pr);return np.asarray(x[0],np.float32),sr
 elif M=='vox':
     from voxcpm import VoxCPM;m=VoxCPM.from_pretrained('openbmb/VoxCPM2',load_denoiser=False);SR=m.tts_model.sample_rate
-    rm=diseno(lambda s:(np.asarray(m.generate(text=f"({P['voz']})"+P['muestra'],cfg_value=2.0,inference_timesteps=10,seed=100+s),np.float32),SR),8)
-    def di(t,tono,s):return np.asarray(m.generate(text=(f'({tono})' if tono and s%2==0 else '')+t,reference_wav_path=ref,cfg_value=2.0,inference_timesteps=10,seed=20+s),np.float32),SR
+    rm=diseno(lambda s:(np.asarray(m.generate(text=f"({P['voz']})"+P['muestra'],cfg_value=2.0,inference_timesteps=10),np.float32),SR),8)
+    def di(t,tono,s):return np.asarray(m.generate(text=(f'({tono})' if tono and s%2==0 else '')+t,reference_wav_path=ref,cfg_value=2.0,inference_timesteps=10),np.float32),SR
 else:
     from huggingface_hub import hf_hub_download as H;import shutil;D='/tmp/cb';os.makedirs(D,exist_ok=True)
     for r,f,g in [('ResembleAI/chatterbox','ve.pt','ve.pt'),('ResembleAI/chatterbox','Cangjie5_TC.json','Cangjie5_TC.json'),('ResembleAI/Chatterbox-Multilingual-es-mx-latam','t3_es_mx_latam.safetensors','t3_es_mx_latam.safetensors'),('ResembleAI/Chatterbox-Multilingual-es-mx-latam','s3gen_v3.pt','s3gen.pt'),('ResembleAI/Chatterbox-Multilingual-es-mx-latam','grapheme_mtl_merged_expanded_v1.json','grapheme_mtl_merged_expanded_v1.json')]:shutil.copy(H(r,f),f'{D}/{g}')

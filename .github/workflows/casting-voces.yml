@@ -20,8 +20,11 @@ jobs:
         run: |
           cd historias3d; python3 - >> "$GITHUB_OUTPUT" <<'P'
           import json,re
-          r,*m=re.findall(r'[a-z0-9]+',open('pedido-casting.txt').readline());q=list(json.load(open(r+'.json'))['personajes'])
-          print('r='+r);print('m='+json.dumps({'include':([{'e':'base','q':'x'}] if 'base' in m else [])+[{'e':e,'q':x} for e in m if e!='base' for x in q]}))
+          r,*m=open('pedido-casting.txt').readline().split();q=list(json.load(open(r+'.json'))['personajes']);L=[]
+          for e in m:
+              e,_,w=e.partition(':');L+=[{'e':e,'q':x} for x in (['x'] if e=='base' else w.split(',') if w else q)]
+          assert all(re.fullmatch('[a-z0-9]+',i['e']+i['q']) for i in L)
+          print('r='+r);print('m='+json.dumps({'include':L}))
           P
   voz:
     needs: plan
@@ -47,8 +50,8 @@ jobs:
             vox) pip install -q --extra-index-url https://download.pytorch.org/whl/cpu "torch==2.8.0+cpu" "torchaudio==2.8.0+cpu" voxcpm;;
             *) pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu; pip install -q qwen-tts;;
           esac
-          pip install -q faster-whisper soundfile librosa praat-parselmouth
-          cd historias3d && python3 casting.py $E ${{ needs.plan.outputs.r }} ${{ matrix.q }}
+          for n in 1 2 3; do pip install -q faster-whisper soundfile librosa praat-parselmouth && break; sleep 10; done
+          cd historias3d; python3 casting.py $E ${{ needs.plan.outputs.r }} ${{ matrix.q }} || (sleep 25; python3 casting.py $E ${{ needs.plan.outputs.r }} ${{ matrix.q }})
           cd .. && git config user.name Claude && git config user.email claude@ultraofertas.mx
           git add --sparse historias3d/voces && git commit -qm "Casting $E ${{ matrix.q }}"
-          for i in $(seq 1 12); do git pull -q --rebase && git push -q && break; sleep $((RANDOM%9+3)); done
+          for i in $(seq 1 12); do git pull -q --rebase -X theirs && git push -q && break; git rebase --abort 2>/dev/null; sleep $((RANDOM%9+3)); done
