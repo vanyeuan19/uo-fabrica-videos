@@ -13,6 +13,13 @@ Antes de empezar lee también `ESTILO.md`: lo que Sergio quiere que tomemos de l
 - No repetir tema: ver los `ep*.js` y `estado.json`. No tocar otros archivos del repositorio.
 - Un video que no pase la revisión NO se publica. Mejor uno bueno que dos regulares.
 
+## El producto va DENTRO de la historia (Sergio, 24 dic 2026, 14:12)
+«De alguna forma metas productos que se metan en el video de forma natural… no forzado como publicidad».
+- Un personaje lo USA porque le hace falta en la escena (se le acaba la pila, está oscuro, tiene frío, cocina), en un momento que ya importaba. Si al quitarlo la historia queda igual, está pegado con calzador: cambia la escena.
+- Se ve de 2 a 4 segundos, ya en uso. Nadie lo nombra como anuncio, nadie dice «compra», no hay cierre de venta ni marca dibujada.
+- La voz no habla del producto más de una frase corta. En los textos, el enlace va al final, en una línea sencilla.
+- Se conserva la palabra «Publicidad», chica y discreta, porque el enlace da comisión.
+
 ## Pasos
 1. `git pull`. Elige tema, busca las fuentes y elige la oferta en `ofertas.json`. El id es el siguiente libre (501–899).
 2. Voz: agrega `"voces":{"<id>":{"voz":"Fenrir|Kore","texto":"…"}}` a `cola.json` (alterna las voces; 75–100 palabras; los números van con letra; termina con una pregunta y «Uno: … Dos: …»). Haz push. En unos 5–10 min el sitio deja `voces/<id>.wav` y lo apunta en `estado.json`.
