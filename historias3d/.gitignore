@@ -1,0 +1,7 @@
+node_modules
+fotos
+p5*.mp4
+tmp-*
+*.m4a
+l.txt
+__pycache__

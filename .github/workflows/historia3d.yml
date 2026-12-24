@@ -1,0 +1,77 @@
+name: Historias 3D
+# 24 dic 2026: arma los videos con historia (historias3d/ep<id>.js) en 8 partes a la vez y deja salida-3d/<id>.mp4 + hoja de revision.
+# Se lanza al cambiar historias3d/pedido.txt (una linea con los ids). NO publica nada: se revisa y se programa aparte.
+on:
+  workflow_dispatch:
+    inputs:
+      ids:
+        description: 'Episodios, separados por espacio'
+        required: true
+  push:
+    branches: [main]
+    paths: ['historias3d/pedido.txt']
+permissions:
+  contents: write
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      m: ${{ steps.p.outputs.m }}
+      ids: ${{ steps.p.outputs.ids }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: historias3d
+      - id: p
+        env:
+          IDS: ${{ github.event.inputs.ids }}
+        run: cd historias3d && python3 plan.py >> "$GITHUB_OUTPUT"
+  partes:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.m) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: historias3d
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          pip install -q playwright
+          cd historias3d && npm install --silent --no-save --no-package-lock --prefix . three@0.170.0
+          python3 cap.py ${{ matrix.e }} video ${{ matrix.a }} ${{ matrix.z }} p${{ matrix.e }}-${{ matrix.p }}.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p${{ matrix.e }}-${{ matrix.p }}
+          path: historias3d/p*-*.mp4
+          retention-days: 2
+          if-no-files-found: error
+  unir:
+    needs: [plan, partes]
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        e: ${{ fromJSON(needs.plan.outputs.ids) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: historias3d
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: p${{ matrix.e }}-*
+          merge-multiple: true
+          path: historias3d
+      - env:
+          E: ${{ matrix.e }}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          pip install -q numpy
+          cd historias3d && python3 sonido.py $E && python3 armar.py $E && mkdir -p ../salida-3d && cp $E.mp4 ../salida-3d/
+          ffmpeg -y -loglevel error -i $E.mp4 -vf "fps=1/2,scale=300:-1,tile=6x4" -frames:v 1 -q:v 3 ../salida-3d/$E-hoja.jpg
+          (python3 -m venv /tmp/w && /tmp/w/bin/pip install -q faster-whisper && /tmp/w/bin/python oir.py $E) || echo "sin transcripcion"
+          cd .. && git config user.name Claude && git config user.email claude@ultraofertas.mx
+          git add --sparse salida-3d && git commit -qm "Historia 3D $E lista"
+          for i in 1 2 3 4 5 6; do git pull -q --rebase && git push -q && break; sleep $((RANDOM%8+3)); done
