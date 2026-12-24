@@ -1,0 +1,49 @@
+name: Voces libres
+# 24 dic 2026: genera las voces de una historia con un modelo abierto (Qwen3-TTS), sin cupos ni claves. Se lanza al cambiar historias3d/pedido-voces.txt (nombre del reparto).
+on:
+  push:
+    branches: [main]
+    paths: ['historias3d/pedido-voces.txt']
+permissions:
+  contents: write
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      r: ${{ steps.p.outputs.r }}
+      q: ${{ steps.p.outputs.q }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: historias3d
+      - id: p
+        run: |
+          cd historias3d; R=$(tr -cd 'a-z0-9' < pedido-voces.txt); echo "r=$R" >> "$GITHUB_OUTPUT"
+          echo "q=$(python3 -c "import json;print(json.dumps(list(json.load(open('$R.json'))['personajes'])))")" >> "$GITHUB_OUTPUT"
+  voz:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        q: ${{ fromJSON(needs.plan.outputs.q) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: historias3d
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: qwen3-tts-1
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq sox libsox-dev ffmpeg >/dev/null
+          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install -q qwen-tts faster-whisper soundfile
+          cd historias3d && python3 voz_libre.py ${{ needs.plan.outputs.r }}.json ${{ matrix.q }}
+          cd .. && git config user.name Claude && git config user.email claude@ultraofertas.mx
+          git add --sparse historias3d/voces && git commit -qm "Voces de ${{ matrix.q }}"
+          for i in 1 2 3 4 5 6 7 8; do git pull -q --rebase && git push -q && break; sleep $((RANDOM%8+3)); done

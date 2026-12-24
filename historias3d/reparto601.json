@@ -1,0 +1,56 @@
+{
+ "id": "601",
+ "personajes": {
+  "narradora": {
+   "voz": "A warm Mexican woman around 40 years old, native Mexico City accent, telling a bedtime Christmas story. Soft, tender, unhurried, slightly mysterious, clear diction, natural storyteller, not a commercial.",
+   "muestra": "Había una vez, en un pueblito de México, una noche tan callada que hasta las estrellas parecían escuchar. Y entonces, muy despacito, empezó la historia.",
+   "frases": {
+    "01": "Noche del cinco de enero. A los Reyes les quedaba un solo regalo... y la estrella se estaba apagando.",
+    "08": "En la ciudad había tantas luces, que nadie se acordó de mirar la suya.",
+    "14": "El último regalo no cabía en una caja.",
+    "15": "Y tú, ¿a quién vas a visitar este año?"
+   }
+  },
+  "gaspar": {
+   "voz": "A chubby, funny, good-natured Mexican man around 45, native Mexican accent, animated-film comic sidekick. Bright, playful, slightly nasal, energetic, always hungry.",
+   "muestra": "¡Ay, compadres! Yo nomás digo que con hambre no se puede seguir ninguna estrella. ¿A poco no traen aunque sea un pan dulce?",
+   "frases": {
+    "02": "¿Y si le cambiamos las pilas?",
+    "06": "¡Ya casi la tenía!"
+   }
+  },
+  "melchor": {
+   "voz": "An elderly wise Mexican man around 70, native Mexican accent, deep, calm, slightly raspy grandfatherly voice, serious but kind, animated-film king.",
+   "muestra": "He seguido este mapa durante muchos, muchos años. Y les aseguro, amigos míos, que ningún camino es largo cuando se camina acompañado.",
+   "frases": {
+    "03": "Es una estrella, Gaspar.",
+    "05": "Queridos Reyes: este año no quiero juguetes. Lo único que quiero es...",
+    "07": "Tenías un tamal.",
+    "11": "Lo único que quiero es... que mi abuelo encuentre el camino."
+   }
+  },
+  "baltasar": {
+   "voz": "A noble, gentle Mexican man around 32, native Mexican accent, warm baritone, serene, thoughtful, soft-spoken, animated-film king.",
+   "muestra": "Escuchen un momento. A veces, lo que buscamos no está lejos: está justo aquí, en nuestras manos, esperando a que lo veamos.",
+   "frases": {
+    "04": "Está vacía.",
+    "09": "Ya sé para qué era la caja."
+   }
+  },
+  "chema": {
+   "voz": "A cheerful old farmer from a small Mexican town, around 68, native rural Mexican accent, husky, loving, folksy voice with a smile.",
+   "muestra": "Buenas noches, muchachos. Ando manejando desde bien temprano, con mis naranjas, y ya mero no veo ni la carretera.",
+   "frases": {
+    "10": "¿Ustedes saben cómo llegar a San Miguelito? Con esta neblina no veo nada. Llevo tres años prometiéndole a mi nieta que voy.",
+    "12": "¡Agárrense, naranjas!"
+   }
+  },
+  "luz": {
+   "voz": "A cute cheerful high-pitched cartoon character voice for a little girl in an animated family film, native Mexican accent, bright, joyful, excited.",
+   "muestra": "¡Miren, miren! ¡La estrella está brillando otra vez, y viene directo a mi casa!",
+   "frases": {
+    "13": "¡Abuelo!"
+   }
+  }
+ }
+}
