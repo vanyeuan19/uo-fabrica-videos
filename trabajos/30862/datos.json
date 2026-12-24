@@ -1,0 +1,78 @@
+{
+    "id": 30862,
+    "marca": "SMALLRT",
+    "modelo": "Torre Multicontacto 16 en 1",
+    "antes": 1599,
+    "precio": 343.96,
+    "color": "#22e584",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41lmggylfJL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51domM+rxmL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51cFwuyQMPL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Cansado del desorden de cables?",
+            "voz": "¿Cansado del desorden de cables en tu escritorio?",
+            "sub": "¿Cansado del desorden de cables en tu escritorio?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Torre Multicontacto 16 en 1",
+            "detalle": "12 salidas CA y 4 puertos USB con USB C",
+            "voz": "Conoce esta torre multicontacto dieciséis en uno con cable de uno punto noventa y ocho metros, ideal para organizar y conectar todos tus aparatos en casa u oficina.",
+            "sub": "Conoce esta torre multicontacto 16 en 1 con cable de 1.98 m, ideal para organizar y conectar todos tus aparatos en casa u oficina."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "16 en 1",
+                    "12 salidas de CA y 4 puertos USB"
+                ],
+                [
+                    "",
+                    "Carga USB C",
+                    "Hasta un 30 por ciento más rápida"
+                ],
+                [
+                    "",
+                    "Seguridad total",
+                    "Protección contra sobrecargas y fuego"
+                ]
+            ],
+            "voz": "Dieciséis en uno con doce salidas y cuatro puertos usb. Carga usb sé hasta un treinta por ciento más rápida. Y protección contra sobrecargas y fuego.",
+            "sub": "16 en 1 con 12 salidas y 4 puertos USB. Carga USB C hasta un 30% más rápida. Y protección contra sobrecargas y fuego."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Oficina",
+                "Escritorio",
+                "Recámara"
+            ],
+            "voz": "Ideal para quienes tienen muchos dispositivos electrónicos y buscan centralizar la conexión en un solo lugar ahorrando espacio.",
+            "sub": "Ideal para quienes tienen muchos dispositivos electrónicos y buscan centralizar la conexión en un solo lugar ahorrando espacio."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba mil quinientos noventa y nueve pesos. Hoy está en trescientos cuarenta y cuatro pesos. Te ahorras mil doscientos cincuenta y cinco.",
+            "sub": "Antes $1,599. Hoy $344. Te ahorras $1,255."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
