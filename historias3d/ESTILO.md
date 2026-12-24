@@ -17,3 +17,9 @@ Sergio manda enlaces como referencia (24 dic 2026: «tomes lo mejor de cada vide
 
 ## Cortos largos (en preparación)
 Sergio quiere también historias de 2, 3, 5 minutos o más. Límites al 24 dic 2026 publicando de forma automática: Facebook reels 90 s (más largo hay que subirlo como video normal de la página), YouTube Shorts 3 min, Threads 5 min, TikTok 10 min, Instagram 15 min y 300 MB. Instagram no recomienda a gente nueva los de más de 3 min. Medida de trabajo: 2 a 3 minutos. La tarea diaria NO hace largos: solo los cortos.
+
+## Referencias del 24 dic por la tarde
+| Video | Qué nos sirve |
+|---|---|
+| facebook.com/reel/1604617161531277 (pulpo con cubo: dibujo sencillo arriba, escena realista abajo, 15 s) | Subir el realismo: luz de una sola fuente, agua turbia, reflejos en el vidrio, piel con textura, movimiento con peso, fondo oscuro. Es la meta de acabado para episodios «de cine» |
+| facebook.com/reel/1146556154982051 (Curiovulgo, anuncio pagado de una herramienta, 48 s) | Formato «mira cómo se hace»: arriba la pantalla con el pedido escribiéndose, abajo quien habla; gancho de 3 palabras; resultado grande cada 6 a 8 s. NO usar personas inventadas que digan haber probado un producto |
