@@ -1,0 +1,31 @@
+{
+    "estilo": "G",
+    "col": "#b0164f",
+    "w": [
+        "RE",
+        "GA",
+        "LOS"
+    ],
+    "wf": "REGALOS",
+    "sec": "Moda y belleza",
+    "g": "Regalos para ella por menos de $1,500",
+    "tit": [
+        {
+            "e": "PERFUMES",
+            "t": "Perfumes de marca para regalar"
+        },
+        {
+            "e": "RELOJES",
+            "t": "Relojes con estilo"
+        },
+        {
+            "e": "CUIDADO",
+            "t": "Un kit de cuidado personal"
+        }
+    ],
+    "imgs": [
+        "p1.jpg",
+        "p2.jpg",
+        "p3.jpg"
+    ]
+}
