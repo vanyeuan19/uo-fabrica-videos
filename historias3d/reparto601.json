@@ -2,47 +2,71 @@
  "id": "601",
  "personajes": {
   "narradora": {
-   "voz": "A warm Mexican woman around 40 years old, native Mexico City accent, telling a bedtime Christmas story. Soft, tender, unhurried, slightly mysterious, clear diction, natural storyteller, not a commercial.",
+   "voz": "Mexican woman, around 38, native Mexico City accent, warm natural speaking voice, telling a story to someone sitting next to her. Real human conversational delivery with small breaths, gentle smile, varied intonation, unhurried. Not an announcer, not robotic.",
    "muestra": "Había una vez, en un pueblito de México, una noche tan callada que hasta las estrellas parecían escuchar. Y entonces, muy despacito, empezó la historia.",
    "frases": {
     "01": "Noche del cinco de enero. A los Reyes les quedaba un solo regalo... y la estrella se estaba apagando.",
     "08": "En la ciudad había tantas luces, que nadie se acordó de mirar la suya.",
     "14": "El último regalo no cabía en una caja.",
     "15": "Y tú, ¿a quién vas a visitar este año?"
+   },
+   "tono": {
+    "01": "soft, intimate, a little mysterious",
+    "08": "soft, slightly sad",
+    "14": "tender, moved, almost whispering",
+    "15": "warm, smiling, asking a friend"
    }
   },
   "gaspar": {
-   "voz": "A chubby, funny, good-natured Mexican man around 45, native Mexican accent, animated-film comic sidekick. Bright, playful, slightly nasal, energetic, always hungry.",
+   "voz": "Mexican man around 45, native Mexican accent, natural human voice, playful and funny, light tenor, talks like a joking uncle at a family dinner, lively intonation. Not a cartoon, not robotic.",
    "muestra": "¡Ay, compadres! Yo nomás digo que con hambre no se puede seguir ninguna estrella. ¿A poco no traen aunque sea un pan dulce?",
    "frases": {
     "02": "¿Y si le cambiamos las pilas?",
     "06": "¡Ya casi la tenía!"
+   },
+   "tono": {
+    "02": "playful, curious, joking",
+    "06": "excited, annoyed, out of breath"
    }
   },
   "melchor": {
-   "voz": "An elderly wise Mexican man around 70, native Mexican accent, deep, calm, slightly raspy grandfatherly voice, serious but kind, animated-film king.",
+   "voz": "Mexican man around 68, native Mexican accent, natural deep slightly raspy grandfather voice, calm, dry humor, real human conversational delivery with small breaths.",
    "muestra": "He seguido este mapa durante muchos, muchos años. Y les aseguro, amigos míos, que ningún camino es largo cuando se camina acompañado.",
    "frases": {
     "03": "Es una estrella, Gaspar.",
     "05": "Queridos Reyes: este año no quiero juguetes. Lo único que quiero es...",
     "07": "Tenías un tamal.",
     "11": "Lo único que quiero es... que mi abuelo encuentre el camino."
+   },
+   "tono": {
+    "03": "dry, patient, deadpan",
+    "05": "reading a child's letter slowly, tender, trailing off",
+    "07": "dry, deadpan humor",
+    "11": "reading slowly, moved, realizing something"
    }
   },
   "baltasar": {
-   "voz": "A noble, gentle Mexican man around 32, native Mexican accent, warm baritone, serene, thoughtful, soft-spoken, animated-film king.",
+   "voz": "Mexican man around 32, native Mexican accent, natural warm baritone, thoughtful, close to the microphone, real human conversational delivery.",
    "muestra": "Escuchen un momento. A veces, lo que buscamos no está lejos: está justo aquí, en nuestras manos, esperando a que lo veamos.",
    "frases": {
     "04": "Está vacía.",
     "09": "Ya sé para qué era la caja."
+   },
+   "tono": {
+    "04": "surprised, quiet",
+    "09": "sudden realization, smiling"
    }
   },
   "chema": {
-   "voz": "A cheerful old farmer from a small Mexican town, around 68, native rural Mexican accent, husky, loving, folksy voice with a smile.",
+   "voz": "Mexican farmer around 66 from a small town, native rural Mexican accent, natural husky warm voice, talks like a real grandfather, a bit worried, friendly.",
    "muestra": "Buenas noches, muchachos. Ando manejando desde bien temprano, con mis naranjas, y ya mero no veo ni la carretera.",
    "frases": {
     "10": "¿Ustedes saben cómo llegar a San Miguelito? Con esta neblina no veo nada. Llevo tres años prometiéndole a mi nieta que voy.",
     "12": "¡Agárrense, naranjas!"
+   },
+   "tono": {
+    "10": "worried, tired, asking for help, then tender about his granddaughter",
+    "12": "joyful, shouting while driving"
    }
   },
   "luz": {
@@ -50,6 +74,9 @@
    "muestra": "¡Miren, miren! ¡La estrella está brillando otra vez, y viene directo a mi casa!",
    "frases": {
     "13": "¡Abuelo!"
+   },
+   "tono": {
+    "13": "overjoyed, shouting"
    }
   }
  }
