@@ -1,0 +1,90 @@
+{
+    "plantilla": "top4",
+    "color": "#ffe600",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precios al momento de publicar; pueden cambiar.",
+    "tts": "gemini",
+    "voz_edge": "es-MX-JorgeNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "titulo": "TOP 5",
+            "detalle": "Relojes · Navidad",
+            "voz": "Las 5 mejores ofertas en relojes de esta Navidad. Quédate hasta la número uno.",
+            "sub": "Las 5 mejores ofertas en relojes de esta Navidad. Quédate hasta la número 1",
+            "kicker": "NAVIDAD"
+        },
+        {
+            "tipo": "item",
+            "n": 5,
+            "img": "img_0.jpg",
+            "nombre": "Casio Reloj Deportivo de Cuarzo LW-204-4ACF",
+            "antes": 799,
+            "precio": 472.4,
+            "pct": 41,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-XQ6Q",
+            "voz": "Número 5: Casio Reloj Deportivo de Cuarzo, de 799 a 472 pesos.",
+            "sub": "Número 5: Casio Reloj Deportivo de Cuarzo LW-204-4ACF, de $799 a $472"
+        },
+        {
+            "tipo": "item",
+            "n": 4,
+            "img": "img_1.jpg",
+            "nombre": "Reloj Citizen Blue Angels 43 mm",
+            "antes": 14208.84,
+            "precio": 8060.08,
+            "pct": 43,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-XNFP",
+            "voz": "Número 4: Reloj Citizen Blue Angels 43 mm, de 14,209 a 8,060 pesos.",
+            "sub": "Número 4: Reloj Citizen Blue Angels 43 mm, de $14,209 a $8,060"
+        },
+        {
+            "tipo": "item",
+            "n": 3,
+            "img": "img_2.jpg",
+            "nombre": "Anne Klein Reloj Analógico AK/3212LPRG Resina",
+            "antes": 2299,
+            "precio": 1147.3,
+            "pct": 50,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-XTD8",
+            "voz": "Número 3: Anne Klein Reloj Analógico AK/ Resina, de 2,299 a 1,147 pesos.",
+            "sub": "Número 3: Anne Klein Reloj Analógico AK/3212LPRG Resina, de $2,299 a $1,147"
+        },
+        {
+            "tipo": "item",
+            "n": 2,
+            "img": "img_3.jpg",
+            "nombre": "Lacoste Boston Reloj Cronógrafo Hombre 42mm",
+            "antes": 4699,
+            "precio": 2349.5,
+            "pct": 50,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-Y1P7",
+            "voz": "Número 2: Lacoste Boston Reloj Cronógrafo Hombre 42mm, de 4,699 a 2,350 pesos.",
+            "sub": "Número 2: Lacoste Boston Reloj Cronógrafo Hombre 42mm, de $4,699 a $2,350"
+        },
+        {
+            "tipo": "item",
+            "n": 1,
+            "img": "img_4.jpg",
+            "nombre": "Timex Expedition Scout 40",
+            "antes": 2150,
+            "precio": 878.98,
+            "pct": 59,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-XT85",
+            "voz": "Número 1: Timex Expedition Scout 40, de 2,150 a 879 pesos.",
+            "sub": "Número 1: Timex Expedition Scout 40, de $2,150 a $879"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Cuál te llevas? Del 1 al 5",
+            "voz": "Los enlaces están en ultraofertas punto eme equis. ¿Cuál te llevas? Comenta su número.",
+            "sub": "Los enlaces están en ultraofertas.mx. ¿Cuál te llevas? Comenta su número"
+        }
+    ],
+    "voz": "Fenrir",
+    "audio_unico": "voz_completa.wav"
+}
