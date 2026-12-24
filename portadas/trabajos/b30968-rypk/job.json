@@ -1,0 +1,30 @@
+{
+    "estilo": "D",
+    "col": "#9b1c6c",
+    "w": [
+        "VIDEO",
+        "JUEGOS"
+    ],
+    "wf": "VIDEOJUEGOS",
+    "sec": "Gaming",
+    "g": "Gaming por menos de $1,000",
+    "tit": [
+        {
+            "e": "Juegos económicos",
+            "t": "Encuentra Smash Bros y Mario Wonder"
+        },
+        {
+            "e": "Mayor comodidad",
+            "t": "Elige controles para jugar mejor"
+        },
+        {
+            "e": "Juega en línea",
+            "t": "Usa audífonos con buena comunicación"
+        }
+    ],
+    "imgs": [
+        "p1.jpg",
+        "p2.jpg",
+        "p3.jpg"
+    ]
+}
