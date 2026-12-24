@@ -1,0 +1,30 @@
+{
+    "estilo": "H",
+    "col": "#4a5468",
+    "w": [
+        "BOCINAS",
+        "AUDÍFONOS"
+    ],
+    "wf": "BOCINAS Y AUDÍFONOS",
+    "sec": "Reseñas",
+    "g": "Marshall, JBL y Sony",
+    "tit": [
+        {
+            "e": "MARCA DESTACADA",
+            "t": "Marshall y Sony con descuento"
+        },
+        {
+            "e": "AHORRO REAL",
+            "t": "Más de cuarenta y cinco menos"
+        },
+        {
+            "e": "GUÍA DE COMPRA",
+            "t": "Bocinas para la reunión familiar"
+        }
+    ],
+    "imgs": [
+        "p1.jpg",
+        "p2.jpg",
+        "p3.jpg"
+    ]
+}
