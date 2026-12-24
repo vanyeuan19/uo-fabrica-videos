@@ -1,10 +1,11 @@
 /**
- * UO-HISTORIAS3D v1 (24 dic 2026) · El sitio atiende la cola de los videos con historia sin depender de la PC de Sergio.
+ * UO-HISTORIAS3D v1.1 (24 dic 2026) · El sitio atiende la cola de los videos con historia sin depender de la PC de Sergio.
  * Lee historias3d/cola.json del repositorio (cada 5 min) y hace dos cosas:
  *   voces:    {"505":{"voz":"Fenrir","texto":"..."}}  -> genera la voz y la deja en historias3d/voces/505.wav
  *   publicar: {"505":{"mp4":"<sha1>","img":"<sha1>","txt":"<sha1>"}} -> baja video, imagen y textos (assets/campana/s505.json), comprueba las huellas
  *             y los programa en uocamp_serie. No toca un episodio que ya salió. No publica nada por su cuenta: publica UO-CAMPAÑA a su hora.
  * Antes de cada salida revisa que la oferta del video siga viva ("oferta": id); si caducó, lo detiene y lo apunta.
+ * Cada 6 h deja historias3d/ofertas.json con las ofertas vivas (id, título, código ULTRA, enlace) para elegir el producto del siguiente video.
  * Deja el resultado en historias3d/estado.json. Apagar: opción uoh3_off=1.
  */
 if (!function_exists('uoh3_paso')) {
@@ -34,6 +35,13 @@ function uoh3_paso() {
         if (get_post_status($p['oferta']) !== 'publish' || get_post_meta($p['oferta'], 're_post_expired', true) === '1') { $s[$id]['off'] = 1; $cam = 1; $e['pub'][$id] = array('err' => 'la oferta caducó: detenido antes de salir'); uoh3_log("#$id detenido: la oferta caducó"); }
     }
     if ($cam) { update_option('uocamp_serie', $s, false); }
+    if (time() - (int) get_option('uoh3_of', 0) > 6 * HOUR_IN_SECONDS && function_exists('uocod_de')) {
+        update_option('uoh3_of', time(), false); $o = array();
+        foreach (get_posts(array('post_type' => 'post', 'post_status' => 'publish', 'posts_per_page' => 350, 'fields' => 'ids', 'date_query' => array(array('after' => '14 days ago')), 'no_found_rows' => true,
+            'meta_query' => array('relation' => 'OR', array('key' => 're_post_expired', 'value' => '1', 'compare' => '!='), array('key' => 're_post_expired', 'compare' => 'NOT EXISTS')))) as $i) {
+            $o[] = array('id' => $i, 'titulo' => html_entity_decode(get_the_title($i), ENT_QUOTES), 'codigo' => uocod_de($i), 'enlace' => get_permalink($i), 'tienda' => implode(', ', (array) wp_get_post_terms($i, 'dealstore', array('fields' => 'names'))), 'fecha' => get_the_date('Y-m-d', $i)); }
+        if ($o) { uofab_commit(array('historias3d/ofertas.json' => "[\n" . implode(",\n", array_map(function ($x) { return wp_json_encode($x, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES); }, $o)) . "\n]"), 'Ofertas vivas para las historias'); }
+    }
     $c = json_decode(uoh3_bajar('historias3d/cola.json'), true);
     foreach ((array) ($c['voces'] ?? array()) as $id => $q) {
         $id = (int) $id; $k = md5(wp_json_encode($q)); $y = $e['voz'][$id] ?? array();
