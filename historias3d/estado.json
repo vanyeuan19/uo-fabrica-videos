@@ -22,6 +22,11 @@
             "youtube UltraOfertasMX": "sent ",
             "youtube ProductosTop by UltraOfertas": "sent ",
             "tiktok ultraofertas.mx": "sent https://tiktok.com/@ultraofertas.mx/video/7722905720835984648"
+        },
+        "502": {
+            "youtube UltraOfertasMX": "ERROR You have already scheduled the maximum number of posts YouTube allows in a day (1). Please consider scheduling this post",
+            "youtube ProductosTop by UltraOfertas": "ERROR You have already scheduled the maximum number of posts YouTube allows in a day (1). Please consider scheduling this post",
+            "tiktok ultraofertas.mx": "sending "
         }
     },
     "pub": {
