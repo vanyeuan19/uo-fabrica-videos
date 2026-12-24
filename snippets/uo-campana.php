@@ -144,14 +144,23 @@ function uocamp_plan_starlink() {
     return $out;
 }
 /* v1.8 (23 dic, pedido de Sergio): felicitación de Navidad en todas las redes. Sale solo con uocamp_ok_nav=1 (su visto bueno). */
-function uocamp_esvideo($m) { return in_array($m, array('reel', 'nav'), true); }
+function uocamp_esvideo($m) { return in_array($m, array('reel', 'nav', 'an27', 'rey27'), true); }
 function uocamp_plan_nav() {
     $t = "🎄✨ ¡Feliz Navidad!\n\nGracias por estar con nosotros en cada oferta de este 2026. Que hoy tu casa se llene de paz, amor y momentos que no tienen precio. 💛\n\nCon cariño, la familia UltraOfertas 🎁";
     $h = "\n\n#FelizNavidad #Navidad2026 #UltraOfertas";
     return array(300 => array('t' => '2026-12-25 10:20', 'media' => 'nav', 'historia' => 1, 'story' => 'navh', 'apn' => 1,
         'tg' => $t, 'wa' => $t, 'fb' => $t . $h, 'ig' => $t . $h . ' #Navidad #Mexico', 'th' => $t));
 }
-function uocamp_plan() { $ok = get_option('uocamp_ok2') === '1'; $okn = get_option('uocamp_ok_nav') === '1'; return array_filter(uocamp_plan0() + uocamp_plan_ene() + uocamp_plan_starlink() + uocamp_plan_nav(), function ($p) use ($ok, $okn) { return (empty($p['ap']) || $ok) && (empty($p['apn']) || $okn); }); }
+/* v1.9 (24 dic): Año Nuevo y Reyes en video 3D, aprobados y programados por Sergio («si prográmalos»). */
+function uocamp_plan_fiestas() {
+    $a = "🎆🎁 ¡Feliz Año Nuevo!\n\nRegalo por regalo, así armamos este 2026 contigo. Que tu 2027 esté lleno de salud, regalos y buenas ofertas. 🥂\n\nGracias por ser parte de la familia UltraOfertas 💛";
+    $r = "👑🐪 ¡Felices Reyes!\n\nYa vienen Melchor, Gaspar y Baltasar, puntada por puntada. ¿Ya pusiste tu zapato? 👟✨\n\nCuéntanos: ¿qué les pediste este año?\n\nCon cariño, la familia UltraOfertas 💛";
+    $ha = "\n\n#FelizAñoNuevo #AñoNuevo2027 #UltraOfertas"; $hr = "\n\n#DiaDeReyes #ReyesMagos #UltraOfertas";
+    return array(
+        301 => array('t' => '2026-12-31 20:30', 'media' => 'an27', 'historia' => 1, 'story' => 'an27h', 'tg' => $a, 'wa' => $a, 'fb' => $a . $ha, 'ig' => $a . $ha . ' #Mexico', 'th' => $a),
+        302 => array('t' => '2027-01-05 17:30', 'media' => 'rey27', 'historia' => 1, 'story' => 'rey27h', 'tg' => $r, 'wa' => $r, 'fb' => $r . $hr, 'ig' => $r . $hr . ' #Mexico', 'th' => $r));
+}
+function uocamp_plan() { $ok = get_option('uocamp_ok2') === '1'; $okn = get_option('uocamp_ok_nav') === '1'; return array_filter(uocamp_plan0() + uocamp_plan_ene() + uocamp_plan_starlink() + uocamp_plan_nav() + uocamp_plan_fiestas(), function ($p) use ($ok, $okn) { return (empty($p['ap']) || $ok) && (empty($p['apn']) || $okn); }); }
 /* Texto por red: si no hay uno propio, sale del de Telegram (Instagram sin enlace clicable, Threads ≤ 500) */
 function uocamp_texto($p, $red) {
     if (!empty($p[$red])) { return $p[$red]; }
@@ -272,7 +281,7 @@ add_action('uocamp_paso', 'uocamp_paso');
 add_action('wp_ajax_uocamp', function () {
     if (!current_user_can('manage_options')) { wp_send_json(array('ok' => false), 403); }
     $op = sanitize_key($_REQUEST['op'] ?? '');
-    if ($op === 'media' && $_SERVER['REQUEST_METHOD'] === 'POST') { $m = array(); foreach (array('reel', 'story', 'post', 'anio', 'boda', 'bodaa', 'xv', 'bs', 'bau', 'rev', 'com', 'ani', 'starlink', 'starlinkh', 'nav', 'navh') as $k) { $m[$k] = esc_url_raw((string) wp_unslash($_POST[$k] ?? '')); } update_option('uocamp_media', $m, false); }
+    if ($op === 'media' && $_SERVER['REQUEST_METHOD'] === 'POST') { $m = array(); foreach (array('reel', 'story', 'post', 'anio', 'boda', 'bodaa', 'xv', 'bs', 'bau', 'rev', 'com', 'ani', 'starlink', 'starlinkh', 'nav', 'navh', 'an27', 'an27h', 'rey27', 'rey27h') as $k) { $m[$k] = esc_url_raw((string) wp_unslash($_POST[$k] ?? '')); } update_option('uocamp_media', $m, false); }
     if ($op === 'on' && $_SERVER['REQUEST_METHOD'] === 'POST') { update_option('uocamp_on', (int) ($_POST['v'] ?? 0), false); }
     if ($op === 'reintentar' && $_SERVER['REQUEST_METHOD'] === 'POST') { $e = uocamp_est(); $i = (int) ($_POST['id'] ?? 0); $rd = sanitize_key($_POST['red'] ?? ''); if (isset($e[$i][$rd]['err'])) { unset($e[$i][$rd]); update_option('uocamp_est', $e, false); } }
     if ($op === 'ahora' && $_SERVER['REQUEST_METHOD'] === 'POST') { delete_transient('uocamp_lock'); uocamp_paso((int) ($_POST['id'] ?? 0)); }
