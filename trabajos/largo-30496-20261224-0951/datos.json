@@ -1,0 +1,117 @@
+{
+    "plantilla": "largo",
+    "id": 30496,
+    "modelo": "Sennheiser Momentum 4 Wireless Pride",
+    "antes": 9699,
+    "precio": 4241.56,
+    "color": "#FFD400",
+    "tts": "gemini",
+    "voz_edge": "es-MX-DaliaNeural",
+    "pie": "#Publicidad · Contiene enlaces de afiliado. Precio publicado el 23 Dic 2026; puede cambiar. · Imágenes: Amazon",
+    "segs": [
+        {
+            "tipo": "gancho",
+            "titulo": "¡Audífonos alemanes a más de la mitad!",
+            "voz": "¿Todavía no tienes el regalo de Navidad? Estos son los Sennheiser Momentum 4 Wireless, audífonos alemanes con cancelación de ruido, y hoy en Amazon tienen más de la mitad de descuento. Quédate, porque te digo por qué valen cada peso, y algo que casi nadie sabe.",
+            "sub": "¿Sin regalo de Navidad? Sennheiser Momentum 4 Wireless, con cancelación de ruido y más de la mitad de descuento. Quédate: te digo por qué valen cada peso.",
+            "img": "img_0.jpg",
+            "pexels": "16453329 7606360"
+        },
+        {
+            "tipo": "foto",
+            "rotulo": "Edición especial Pride",
+            "detalle": "Detalles arcoíris · estuche a juego",
+            "voz": "Esta es la edición especial Pride. Por dentro son los mismos Momentum 4, con todo su sonido y su tecnología. Lo que cambia es el estilo: detalles en colores arcoíris en los audífonos y en su estuche de viaje. Se ven únicos.",
+            "sub": "Edición especial Pride: los mismos Momentum 4 por dentro, con detalles arcoíris en los audífonos y en su estuche de viaje.",
+            "img": "img_1.jpg"
+        },
+        {
+            "tipo": "numero",
+            "detalle": "con la cancelación de ruido encendida",
+            "kicker": "BATERÍA",
+            "numero": "60 h",
+            "voz": "Y el dato que los hizo famosos: hasta sesenta horas de batería, con la cancelación de ruido encendida. Es más de tres veces lo que duraba la generación anterior. Y con solo diez minutos de carga tienes hasta seis horas de música.",
+            "sub": "Hasta 60 horas de batería con cancelación de ruido. Más del triple que la generación anterior. 10 minutos de carga = hasta 6 horas.",
+            "img": "img_0.jpg",
+            "pexels": "36620147 36546412"
+        },
+        {
+            "tipo": "sabias",
+            "numero": "1945",
+            "dato": "Sennheiser nació en una casa de campo cerca de Hannover, Alemania",
+            "voz": "¿Sabías que Sennheiser nació en mil novecientos cuarenta y cinco, en una casa de campo cerca de Hannover, en Alemania? Empezó como un pequeño laboratorio del ingeniero Fritz Sennheiser. Hoy sus micrófonos y audífonos se usan en estudios, conciertos y televisión de todo el mundo.",
+            "sub": "¿Sabías que Sennheiser nació en 1945 en una casa de campo cerca de Hannover, Alemania? Hoy su audio se usa en estudios, conciertos y televisión."
+        },
+        {
+            "tipo": "specs",
+            "voz": "Lo técnico, en sencillo. Bocinas de cuarenta y dos milímetros, con el sonido característico de Sennheiser. Bluetooth de alta resolución con aptX Adaptive. Y cuatro micrófonos que se enfocan en tu voz y filtran el viento, para que tus llamadas se escuchen claritas.",
+            "sub": "Bocinas de 42 mm, Bluetooth de alta resolución aptX Adaptive y 4 micrófonos que filtran el viento en tus llamadas.",
+            "specs": [
+                [
+                    "",
+                    "42 mm",
+                    "bocinas de alta fidelidad"
+                ],
+                [
+                    "",
+                    "aptX Adaptive",
+                    "Bluetooth de alta resolución"
+                ],
+                [
+                    "",
+                    "4 micrófonos",
+                    "llamadas claras, sin viento"
+                ]
+            ],
+            "img": "img_0.jpg",
+            "pexels": "10916496 34253032"
+        },
+        {
+            "tipo": "lista",
+            "kicker": "LO QUE CASI NADIE SABE",
+            "icono": "🤫",
+            "voz": "Ahora, lo que casi nadie sabe. Uno: se pausan solos cuando te los quitas, y la música sigue al ponértelos. Dos: en su app haces una prueba sencilla y el sonido se ajusta a tu oído. Y tres: traen cable para usarlos conectados, y hasta adaptador para el avión.",
+            "sub": "1: se pausan solos al quitártelos. 2: su app ajusta el sonido a tu oído. 3: traen cable y adaptador para avión.",
+            "items": [
+                "Se pausan solos al quitártelos",
+                "Su app ajusta el sonido a tu oído",
+                "Traen cable y adaptador para avión"
+            ]
+        },
+        {
+            "tipo": "foto",
+            "rotulo": "Ideales para",
+            "detalle": "Viajes, trabajo y amantes de la música",
+            "voz": "¿Para quién son ideales? Para quien viaja y quiere silencio en el avión o en el camión. Para quien trabaja o estudia y necesita concentrarse. Y para ese amante de la música que merece un gran regalo. Forbes los eligió como la mejor opción para viajar.",
+            "sub": "Para viajar con silencio, para concentrarte en el trabajo o la escuela, y para regalar. Forbes los eligió como la mejor opción para viajar.",
+            "img": "img_1.jpg",
+            "pexels": "34467289 38043523"
+        },
+        {
+            "tipo": "lista",
+            "kicker": "POR QUÉ VALE LA PENA",
+            "icono": "✓",
+            "voz": "¿Por qué valen la pena? Por el sonido de una marca con más de ochenta años de experiencia. Por sus sesenta horas de batería. Por su cancelación de ruido adaptativa, que se ajusta sola, y su modo transparencia. Y por esta edición especial con estilo único. Por lo que cuestan hoy, son una gran compra.",
+            "sub": "Sonido Sennheiser, 60 horas de batería, cancelación de ruido adaptativa y una edición especial con estilo único. Por lo que cuestan hoy, son una gran compra.",
+            "items": [
+                "Sonido Sennheiser de alta fidelidad",
+                "Hasta 60 horas de batería",
+                "Cancelación de ruido adaptativa",
+                "Edición especial con estilo único"
+            ]
+        },
+        {
+            "tipo": "precio",
+            "voz": "Normalmente cuesta 9,699 pesos, y hoy lo encontramos en 4,242. Te ahorras 5,457 pesos.",
+            "sub": "Antes $9,699. Hoy $4,242. Te ahorras $5,457."
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Para viajar o para tu casa?",
+            "voz": "Estos descuentos vuelan, y más en Nochebuena. Córrele por los tuyos antes de que se acaben. El enlace está en ultraofertas punto eme equis. Y cuéntame en los comentarios: ¿los usarías más para viajar o para escuchar música en casa?",
+            "sub": "Estos descuentos vuelan: córrele. Enlace en ultraofertas.mx. ¿Los usarías más para viajar o en casa?"
+        }
+    ],
+    "voz": "Kore",
+    "audio_unico": "voz_completa.wav"
+}
