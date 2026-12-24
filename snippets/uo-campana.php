@@ -157,8 +157,8 @@ function uocamp_plan_fiestas() {
     $r = "👑🐪 ¡Felices Reyes!\n\nYa vienen Melchor, Gaspar y Baltasar, puntada por puntada. ¿Ya pusiste tu zapato? 👟✨\n\nCuéntanos: ¿qué les pediste este año?\n\nCon cariño, la familia UltraOfertas 💛";
     $ha = "\n\n#FelizAñoNuevo #AñoNuevo2027 #UltraOfertas"; $hr = "\n\n#DiaDeReyes #ReyesMagos #UltraOfertas";
     return array(
-        301 => array('t' => '2026-12-31 20:30', 'media' => 'an27', 'historia' => 1, 'story' => 'an27h', 'tg' => $a, 'wa' => $a, 'fb' => $a . $ha, 'ig' => $a . $ha . ' #Mexico', 'th' => $a),
-        302 => array('t' => '2027-01-05 17:30', 'media' => 'rey27', 'historia' => 1, 'story' => 'rey27h', 'tg' => $r, 'wa' => $r, 'fb' => $r . $hr, 'ig' => $r . $hr . ' #Mexico', 'th' => $r));
+        401 => array('t' => '2026-12-31 20:30', 'media' => 'an27', 'historia' => 1, 'story' => 'an27h', 'tg' => $a, 'wa' => $a, 'fb' => $a . $ha, 'ig' => $a . $ha . ' #Mexico', 'th' => $a),
+        402 => array('t' => '2027-01-05 17:30', 'media' => 'rey27', 'historia' => 1, 'story' => 'rey27h', 'tg' => $r, 'wa' => $r, 'fb' => $r . $hr, 'ig' => $r . $hr . ' #Mexico', 'th' => $r));
 }
 function uocamp_plan() { $ok = get_option('uocamp_ok2') === '1'; $okn = get_option('uocamp_ok_nav') === '1'; return array_filter(uocamp_plan0() + uocamp_plan_ene() + uocamp_plan_starlink() + uocamp_plan_nav() + uocamp_plan_fiestas(), function ($p) use ($ok, $okn) { return (empty($p['ap']) || $ok) && (empty($p['apn']) || $okn); }); }
 /* Texto por red: si no hay uno propio, sale del de Telegram (Instagram sin enlace clicable, Threads ≤ 500) */
