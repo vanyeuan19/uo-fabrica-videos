@@ -20,7 +20,10 @@ def fin(m,d,out,fade):
     subprocess.run(['ffmpeg','-y','-loglevel','error','-f','f32le','-ar',str(SR),'-ac','2','-i','-','-c:a','aac','-b:a','160k',out],input=m.astype(np.float32).tobytes(),check=True)
 # uso: sonido.py <id>  (lee ep<id>.json, voces/<id>.wav y los cortes de ep<id>.js; escribe <id>.m4a)
 import json,re
-e=sys.argv[1];J=json.load(open(f'ep{e}.json'));D=J['D'];N=int(D*SR)
+e=sys.argv[1]
+import os
+if os.path.exists(f'sonido{e}.py'):sys.exit(subprocess.run([sys.executable,f'sonido{e}.py']).returncode)
+J=json.load(open(f'ep{e}.json'));D=J['D'];N=int(D*SR)
 raw=subprocess.run(['ffmpeg','-loglevel','error','-i',f'voces/{e}.wav','-af','highpass=f=80,acompressor=threshold=-20dB:ratio=3:attack=8:release=120,loudnorm=I=-15:TP=-1.5','-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True).stdout
 v=np.frombuffer(raw,np.float32)[:N];voz=np.zeros(N);voz[:len(v)]=v
 # música propia (hecha por código, sin derechos de nadie): tres estilos que se alternan

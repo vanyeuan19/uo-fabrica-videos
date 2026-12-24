@@ -1,0 +1,179 @@
+{
+ "D": 117.2,
+ "poster": 42.4,
+ "lineas": [
+  [
+   "01",
+   "narradora",
+   "Noche del cinco de enero. A los Reyes les quedaba un solo regalo… y la estrella se estaba apagando.",
+   1.2,
+   9.5
+  ],
+  [
+   "02",
+   "gaspar",
+   "¿Y si le cambiamos las pilas?",
+   11.4,
+   2.0
+  ],
+  [
+   "03",
+   "melchor",
+   "Es una estrella, Gaspar.",
+   13.9,
+   2.2
+  ],
+  [
+   "04",
+   "baltasar",
+   "Está vacía.",
+   19.3,
+   1.2
+  ],
+  [
+   "05",
+   "melchor",
+   "«Queridos Reyes: este año no quiero juguetes. Lo único que quiero es…»",
+   23.3,
+   6.2
+  ],
+  [
+   "06",
+   "gaspar",
+   "¡Ya casi la tenía!",
+   34.4,
+   1.6
+  ],
+  [
+   "07",
+   "melchor",
+   "Tenías un tamal.",
+   36.5,
+   1.6
+  ],
+  [
+   "08",
+   "narradora",
+   "En la ciudad había tantas luces, que nadie se acordó de mirar la suya.",
+   40.6,
+   5.6
+  ],
+  [
+   "09",
+   "baltasar",
+   "Ya sé para qué era la caja.",
+   53.5,
+   2.3
+  ],
+  [
+   "10",
+   "chema",
+   "¿Ustedes saben cómo llegar a San Miguelito? Con esta neblina no veo nada. Llevo tres años prometiéndole a mi nieta que voy.",
+   59.0,
+   8.6
+  ],
+  [
+   "11",
+   "melchor",
+   "«Lo único que quiero es… que mi abuelo encuentre el camino.»",
+   70.8,
+   5.2
+  ],
+  [
+   "12",
+   "chema",
+   "¡Agárrense, naranjas!",
+   86.4,
+   1.8
+  ],
+  [
+   "13",
+   "luz",
+   "¡Abuelo!",
+   98.3,
+   1.1
+  ],
+  [
+   "14",
+   "narradora",
+   "El último regalo no cabía en una caja.",
+   102.6,
+   3.4
+  ],
+  [
+   "15",
+   "narradora",
+   "Y tú, ¿a quién vas a visitar este año?",
+   109.2,
+   3.4
+  ]
+ ],
+ "esc": [
+  [
+   "des",
+   0,
+   17.0
+  ],
+  [
+   "caja",
+   17.0,
+   22.0
+  ],
+  [
+   "sel",
+   22.0,
+   29.8
+  ],
+  [
+   "viento",
+   29.8,
+   39.4
+  ],
+  [
+   "ciu",
+   39.4,
+   47.1
+  ],
+  [
+   "caida",
+   47.1,
+   57.4
+  ],
+  [
+   "car",
+   57.4,
+   68.2
+  ],
+  [
+   "junta",
+   68.2,
+   78.2
+  ],
+  [
+   "abre",
+   78.2,
+   83.2
+  ],
+  [
+   "luz",
+   83.2,
+   92.2
+  ],
+  [
+   "ventana",
+   92.2,
+   97.4
+  ],
+  [
+   "abrazo",
+   97.4,
+   107.6
+  ],
+  [
+   "cielo",
+   107.6,
+   117.2
+  ]
+ ],
+ "fx": []
+}
