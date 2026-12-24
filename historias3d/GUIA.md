@@ -1,0 +1,31 @@
+# Historias 3D: cómo hacer un episodio nuevo
+
+Videos verticales 1080×1920, 30–50 s, muñequitos 3D (three.js), una historia REAL y curiosa ligada a un producto que hoy está en oferta. Sergio aprobó este estilo el 24 dic 2026 y pidió varios al día en todas las redes.
+
+## Reglas que no se rompen
+- Datos reales, comprobados en al menos 2 fuentes serias. Si las fuentes difieren, usa «casi», «unos», «una de las primeras».
+- Siempre dice «Publicidad» en pantalla y en los textos. Nada de precios, descuentos, «vendidos», «envío gratis» ni meses sin intereses.
+- Nada de personajes, logos, marcas dibujadas, música ni imágenes de otros. Todo se dibuja desde cero. La marca del producto no se dibuja.
+- Personas históricas: caricatura genérica, sin inventarles frases dañinas. Nada de política, guerra, tragedias, religión, alcohol, tabaco, armas ni salud.
+- Producto: de `ofertas.json` (ofertas vivas), que sirva en México y pegue con la historia. Nada de /tienda/, Mi Árbol, colaboraciones ni sorteos.
+- No repetir tema: ver los `ep*.js` y `estado.json`. No tocar otros archivos del repositorio.
+- Un video que no pase la revisión NO se publica. Mejor uno bueno que dos regulares.
+
+## Pasos
+1. `git pull`. Elige tema, busca las fuentes y elige la oferta en `ofertas.json`. El id es el siguiente libre (501–899).
+2. Voz: agrega `"voces":{"<id>":{"voz":"Fenrir|Kore","texto":"…"}}` a `cola.json` (alterna las voces; 75–100 palabras; los números van con letra; termina con una pregunta y «Uno: … Dos: …»). Haz push. En unos 5–10 min el sitio deja `voces/<id>.wav` y lo apunta en `estado.json`.
+3. Tiempos: `ffmpeg -i voces/<id>.wav -af silencedetect=noise=-34dB:d=0.13 -f null -` y reparte las frases entre los silencios.
+4. Escribe `ep<id>.js` con las piezas de `motor.js` (modelos: `ep503.js`, `ep504.js`; más piezas en `../videos3d/`) y `ep<id>.json` = `{"D":segundos,"poster":t,"fx":[…]}` (efectos en `sonido.py`). D = fin de la voz + unos 3.5 s para la tarjeta final.
+   - Primeros 2 s: algo grande, raro y en movimiento, con título. Un plano nuevo cada 3–5 s. Título arriba (y≈290–330), subtítulos en y≈1395, tarjeta final con `cierre()`. Nada importante debajo de y=1620.
+   - Cámara: con fov 42 se ve de ancho ±0,216 × distancia. Que nadie quede cortado.
+5. Fotos: `npm i --no-save --prefix . three@0.170.0`, `pip install playwright numpy pillow`, y `python3 hoja.py <id> t1 t2 …` (una por toma). MÍRALAS: nada cortado, encimado, atravesado ni ilegible. Corrige y repite.
+6. Render: escribe los ids en `pedido.txt` y haz push. En unos 6–10 min GitHub deja `../salida-3d/<id>.mp4`, `<id>-hoja.jpg`, `<id>-historia.jpg` y `<id>-voz.json`.
+7. Revisión: mira la hoja y la imagen de historia; compara `<id>-voz.json` con el guion (que no falten ni sobren frases); dura lo que dice D y pesa menos de 19.8 MB.
+8. Textos: `../assets/campana/s<id>.json` (modelo: `s503.json`) con t (hora de Cancún), tg, wa, fb, ig, th (≤495), tt, yt_titulo (≤95), oferta (id del post). Enlace solo en tg, wa y fb; en ig, th y tt va el código ULTRA.
+9. `python3 publicar.py <id>` y push. El sitio lo programa solo y lo apunta en `estado.json` (`pub.<id>.ok`). Si dice err, corrige.
+
+## Horarios
+Dos al día: 14:30 y 17:30 (hora de Cancún). Si ya hay algo de la serie a esa hora, pasa al día siguiente libre.
+
+## Redes
+A la hora el sitio publica en Telegram, Facebook (reel), Instagram (reel e historia), Threads, WhatsApp (con la PC), y por Buffer en TikTok y los dos canales de YouTube. Resultado por red en `estado.json` → `redes`.
