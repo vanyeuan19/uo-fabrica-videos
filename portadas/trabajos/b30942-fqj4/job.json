@@ -1,0 +1,28 @@
+{
+    "estilo": "F",
+    "col": "#c0392b",
+    "w": [
+        "KUESKI",
+        "CHEDRAUI",
+        "HSBC"
+    ],
+    "wf": "DESCUENTOS EN SUPERMERCADO Y BANCOS",
+    "sec": "Noticias de ahorro",
+    "g": "APROVECHA ANTES DE REYES",
+    "tit": [
+        {
+            "e": "Kueski Pay",
+            "t": "Treinta por ciento en super"
+        },
+        {
+            "e": "Promocion Mac Store",
+            "t": "Veinticinco por ciento de descuento"
+        },
+        {
+            "e": "Beneficio HSBC",
+            "t": "Diez por ciento de vuelta"
+        }
+    ],
+    "imgs": [],
+    "foto": "foto.jpg"
+}
