@@ -1,0 +1,78 @@
+{
+    "id": 30732,
+    "marca": "JBL",
+    "modelo": "Tune Buds 2",
+    "antes": 2299,
+    "precio": 853.85,
+    "color": "#3fb6ff",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/318+C+3qwKL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31cB-hXkzRL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51hz8ftiTmL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas cancelación de ruido?",
+            "voz": "¿Buscas unos audífonos inalámbricos con cancelación de ruido y gran autonomía?",
+            "sub": "¿Buscas unos audífonos inalámbricos con cancelación de ruido y gran autonomía?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Tune Buds 2",
+            "detalle": "audífonos inalámbricos con ANC",
+            "voz": "Conoce los JBL Tune Buds dos en color negro, ideales para quienes buscan cancelación de ruido adaptativa y gran batería para uso diario.",
+            "sub": "Conoce los JBL Tune Buds 2 en color negro, ideales para quienes buscan cancelación de ruido adaptativa y gran batería para uso diario."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Hasta 48 horas",
+                    "de reproducción total"
+                ],
+                [
+                    "",
+                    "Bluetooth 5.3",
+                    "conexión multipunto"
+                ],
+                [
+                    "",
+                    "Certificación IP54",
+                    "contra agua y polvo"
+                ]
+            ],
+            "voz": "Ofrecen hasta cuarenta y ocho horas de reproducción total, conexión Bluetooth cinco punto tres multipunto y certificación I P cincuenta y cuatro contra agua y polvo.",
+            "sub": "Ofrecen hasta 48 horas de reproducción total, conexión Bluetooth 5.3 multipunto y certificación IP54 contra agua y polvo."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Exteriores",
+                "Oficina",
+                "Ejercicio"
+            ],
+            "voz": "Conviene comprarlos por su diseño ergonómico, sonido JBL Pure Bass con drivers de diez milímetros y práctica resistencia para el día a día.",
+            "sub": "Conviene comprarlos por su diseño ergonómico, sonido JBL Pure Bass con drivers de 10 mm y práctica resistencia para el día a día."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba dos mil doscientos noventa y nueve pesos. Hoy está en ochocientos cincuenta y cuatro pesos. Te ahorras mil cuatrocientos cuarenta y cinco.",
+            "sub": "Antes $2,299. Hoy $854. Te ahorras $1,445."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
