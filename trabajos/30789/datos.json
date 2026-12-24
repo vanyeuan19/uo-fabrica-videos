@@ -1,0 +1,78 @@
+{
+    "id": 30789,
+    "marca": "Samsung",
+    "modelo": "Pantalla Smart TV 75\" Mini LED",
+    "antes": 20999,
+    "precio": 11799,
+    "color": "#ff8a1f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41dVd1izA4L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41GxwWntm9L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41bocASgFyL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Quieres una pantalla gigante en casa?",
+            "voz": "¿Buscas una pantalla gigante para transformar tu sala en cine?",
+            "sub": "¿Buscas una pantalla gigante para transformar tu sala en cine?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Pantalla Smart TV 75\" Mini LED",
+            "detalle": "Mini LED 4K UHD y Tizen",
+            "voz": "Es la Samsung Smart TV de setenta y cinco pulgadas con Mini LED cuatro K, ideal para quienes buscan gran formato y máxima nitidez.",
+            "sub": "Es la Samsung Smart TV de 75 pulgadas con Mini LED 4K, ideal para quienes buscan gran formato y máxima nitidez."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Tecnología Mini LED 4K",
+                    "Brillo superior y contraste preciso"
+                ],
+                [
+                    "",
+                    "Escalado 4K",
+                    "Optimiza contenidos de menor resolución"
+                ],
+                [
+                    "",
+                    "Sistema Tizen",
+                    "Acceso rápido a tus aplicaciones"
+                ]
+            ],
+            "voz": "Disfruta tecnología Mini LED cuatro K con brillo superior. Usa escalado cuatro K para mejorar la imagen. Navega fácil con Tizen y tus apps favoritas.",
+            "sub": "Disfruta tecnología Mini LED 4K con brillo superior. Usa escalado 4K para mejorar la imagen. Navega fácil con Tizen y tus apps favoritas."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Sala",
+                "Entretenimiento",
+                "Hogar"
+            ],
+            "voz": "Cómprala en UltraOfertas punto mx para disfrutar películas y series con una experiencia totalmente inmersiva en casa.",
+            "sub": "Cómprala en UltraOfertas.mx para disfrutar películas y series con una experiencia totalmente inmersiva en casa."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba veinte mil novecientos noventa y nueve pesos. Hoy está en once mil setecientos noventa y nueve pesos. Te ahorras nueve mil doscientos.",
+            "sub": "Antes $20,999. Hoy $11,799. Te ahorras $9,200."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
