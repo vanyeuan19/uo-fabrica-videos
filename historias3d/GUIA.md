@@ -2,6 +2,8 @@
 
 Videos verticales 1080×1920, 30–50 s, muñequitos 3D (three.js), una historia REAL y curiosa ligada a un producto que hoy está en oferta. Sergio aprobó este estilo el 24 dic 2026 y pidió varios al día en todas las redes.
 
+Antes de empezar lee también `ESTILO.md`: lo que Sergio quiere que tomemos de los videos que le gustan.
+
 ## Reglas que no se rompen
 - Datos reales, comprobados en al menos 2 fuentes serias. Si las fuentes difieren, usa «casi», «unos», «una de las primeras».
 - Siempre dice «Publicidad» en pantalla y en los textos. Nada de precios, descuentos, «vendidos», «envío gratis» ni meses sin intereses.

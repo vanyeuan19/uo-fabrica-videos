@@ -1,0 +1,19 @@
+# Qué tomamos de los videos que le gustan a Sergio
+Sergio manda enlaces como referencia (24 dic 2026: «tomes lo mejor de cada video y puedas mejorar los nuestros»). Son ideas de forma: nunca se copian escenas, personajes, textos ni música.
+
+## Ya aplicado o por aplicar en los cortos diarios
+- **Imagen fuerte en el primer segundo**, en movimiento y grande en pantalla. Nada de entrada lenta ni logo.
+- **Viaje sin cortes** cuando se pueda: la cámara entra en un objeto y sale en el siguiente lugar (ventana, taza, pantalla, manguera). Al menos una transición así por episodio, en vez de solo el destello.
+- **El final conecta con el inicio** (misma forma, mismo objeto o mismo encuadre), para que se repita solo.
+- **Menos texto a la vez:** título de 2 a 4 palabras; que la imagen cuente.
+- **Una sorpresa a la mitad:** algo se congela, se da la vuelta o cambia de tamaño.
+- **Variar la luz y el lugar** en cada toma (noche, amanecer, interior cálido, exterior frío).
+
+## Referencias
+| Fecha | Video | Qué nos sirve |
+|---|---|---|
+| 23 dic | Torres a través de las épocas; elefante de estambre; coche que cruza videojuegos | Transformaciones continuas, materiales que se antojan tocar, un hilo que cruza mundos |
+| 24 dic | facebook.com/reel/1219639357298332 (ojo → agujero negro → Tierra → huracán → mar → código → ojo, 50 s) | Viaje sin cortes por formas parecidas (círculo con círculo), tono de cine, tiempo congelado, círculo cerrado |
+
+## Cortos largos (en preparación)
+Sergio quiere también historias de 2, 3, 5 minutos o más. Límites al 24 dic 2026 publicando de forma automática: Facebook reels 90 s (más largo hay que subirlo como video normal de la página), YouTube Shorts 3 min, Threads 5 min, TikTok 10 min, Instagram 15 min y 300 MB. Instagram no recomienda a gente nueva los de más de 3 min. Medida de trabajo: 2 a 3 minutos. La tarea diaria NO hace largos: solo los cortos.
