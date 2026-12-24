@@ -1,0 +1,34 @@
+{
+ "_ref": [
+  3.738,
+  5.84
+ ],
+ "03": {
+  "mos": 4.257,
+  "viva": 7.05,
+  "texto": 1.0,
+  "oye": " Es una estrella, Gaspar.",
+  "dur": 1.47
+ },
+ "05": {
+  "mos": 3.912,
+  "viva": 4.65,
+  "texto": 1.0,
+  "oye": " Queridos reyes, este año no quiero juguetes.  Lo único que quiero es.",
+  "dur": 4.44
+ },
+ "07": {
+  "mos": 3.927,
+  "viva": 4.68,
+  "texto": 1.0,
+  "oye": " tenías un tamal.",
+  "dur": 1.1
+ },
+ "11": {
+  "mos": 3.65,
+  "viva": 6.17,
+  "texto": 1.0,
+  "oye": " Lo único que quiero es que mi abuelo encuentre el camino.",
+  "dur": 3.33
+ }
+}
