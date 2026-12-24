@@ -1,7 +1,10 @@
 // UltraOfertas · Repartidor (v1, 12 dic 2026). Publica en el canal de WhatsApp y en los grupos de Facebook
 // lo que el sitio le pide, cuando el sitio lo permite (topes, horario, pausas). El sitio decide; esto solo ejecuta.
 const A = "https://ultraofertas.mx/wp-admin/admin-ajax.php";
-const VERSION = "1.7.2";
+const VERSION = "1.8";
+// 1.8 (24 dic 2026, Sergio: «usa mi PC para hacerlo»): videos en el canal y en el estado del canal. Y se actualiza sola:
+// si el manifest.json de la carpeta trae otra versión, se recarga (ya no hay que entrar a chrome://extensions).
+async function nueva() { try { const m = await (await fetch(chrome.runtime.getURL("manifest.json"), { cache: "no-store" })).json(); if (m && m.version && m.version !== VERSION && m.version !== chrome.runtime.getManifest().version) { chrome.runtime.reload(); return true; } } catch (e) {} return false; }
 function arma() { chrome.alarms.create("uorep", { periodInMinutes: 1 }); }
 chrome.runtime.onInstalled.addListener(() => { arma(); setTimeout(vuelta, 20000); });
 chrome.runtime.onStartup.addListener(arma);
@@ -14,6 +17,7 @@ async function marca(t, c) { try { await chrome.action.setBadgeText({ text: t })
 async function vuelta() {
   if (ocupado) return; ocupado = true;
   try {
+    if (await nueva()) return;
     const r = await fetch(A + "?action=uorep_trabajo&v=" + VERSION, { credentials: "include", cache: "no-store" });
     const j = await r.json().catch(() => ({}));
     if (!j.ok) { await marca("!", "#c00"); return; }
@@ -77,7 +81,8 @@ async function imagen(url) {
     const r = await fetch(url, { cache: "no-store" });
     if (!r.ok) return "";
     const b = await r.blob();
-    if (b.type.indexOf("image") !== 0) return "";
+    if (b.type.indexOf("image") !== 0 && b.type !== "video/mp4") return "";
+    if (b.size > 40 * 1048576) return "";
     return await new Promise((ok) => { const fr = new FileReader(); fr.onload = () => ok(String(fr.result)); fr.onerror = () => ok(""); fr.readAsDataURL(b); });
   } catch (e) { return ""; }
 }
@@ -129,6 +134,7 @@ async function waPublicar(job, img) {
   const BLOQ = /(n[uú]mero de tel[eé]fono (est[aá] )?(suspendido|bloqueado)|cuenta (est[aá] )?(suspendida|baneada|bloqueada)|is banned|has been banned|not allowed to use WhatsApp|no (tiene permitido|puede) usar WhatsApp|account is restricted|cuenta est[aá] restringida)/i;
   const bloqueo = () => { const d = [...document.querySelectorAll("[role='dialog'],[data-animate-modal-popup]")].map((x) => x.innerText).join(" ") + " " + (document.body ? document.body.innerText.slice(0, 3000) : ""); const m = d.match(BLOQ); return m ? m[0] : ""; };
   const pegaTexto = (el, t) => { el.focus(); const d = new DataTransfer(); d.setData("text/plain", t); el.dispatchEvent(new ClipboardEvent("paste", { clipboardData: d, bubbles: true, cancelable: true })); };
+  const esVideo = String(img || "").indexOf("data:video/mp4") === 0;
   const llave = norm(job.titulo).slice(0, 18);
   const tiene = (el) => el && norm(el.innerText).indexOf(llave) >= 0;
   // Vaciar una caja de WhatsApp (execCommand no le sirve; el editor si atiende beforeinput).
@@ -204,23 +210,23 @@ async function waPublicar(job, img) {
     if (!inp) { const r = resumen(); await cierra(); return { estado: "error", detalle: "abrí «Añadir al estado» pero no encontré dónde poner la imagen. Veo: " + r }; }
     if (!img) { await cierra(); return { estado: "error", detalle: "sin imagen para el estado" }; }
     const bin = atob(img.split(",")[1]); const u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
-    const dt = new DataTransfer(); dt.items.add(new File([u8], "estado.jpg", { type: "image/jpeg" }));
+    const dt = new DataTransfer(); dt.items.add(esVideo ? new File([u8], "estado.mp4", { type: "video/mp4" }) : new File([u8], "estado.jpg", { type: "image/jpeg" }));
     inp.files = dt.files; inp.dispatchEvent(new Event("change", { bubbles: true }));
-    const cap2 = await espera(() => [...document.querySelectorAll("div[contenteditable='true'],textarea")].find((e) => visible(e) && !e.closest("#main footer") && !e.closest("#side")), 20000);
+    const cap2 = await espera(() => [...document.querySelectorAll("div[contenteditable='true'],textarea")].find((e) => visible(e) && !e.closest("#main footer") && !e.closest("#side")), esVideo ? 60000 : 20000);
     if (!cap2) { const r = resumen(); await cierra(); return { estado: "error", detalle: "puse la imagen pero no apareció el editor del estado. Veo: " + r }; }
     await azar(1000, 2000);
     pegaTexto(cap2, job.texto); await azar(1000, 1800);
     if (!tiene(cap2)) { cap2.focus(); document.execCommand("insertText", false, job.texto); await azar(800, 1400); }
-    const env2 = await espera(() => [...document.querySelectorAll("[role='button'][aria-label^='Enviar'],button[aria-label^='Enviar'],[role='button'][aria-label^='Send'],button[aria-label^='Send'],span[data-icon='send'],span[data-icon^='wds-ic-send']")].filter(visible).find((e) => !e.closest("#main footer")), 10000);
+    const env2 = await espera(() => [...document.querySelectorAll("[role='button'][aria-label^='Enviar'],button[aria-label^='Enviar'],[role='button'][aria-label^='Send'],button[aria-label^='Send'],span[data-icon='send'],span[data-icon^='wds-ic-send']")].filter(visible).find((e) => !e.closest("#main footer")), esVideo ? 60000 : 10000);
     const vista = resumen();
     if (job.modo !== "activo") { await cierra(); return { estado: env2 ? "listo_prueba" : "error", detalle: (env2 ? "estado listo con imagen y texto, botón Enviar encontrado; en prueba no se envió. " : "en prueba: no encontré Enviar. ") + "Veo: " + vista }; }
     if (!env2) { await cierra(); return { estado: "error", detalle: "no encontré Enviar en el estado. Veo: " + vista }; }
     await azar(800, 1600);
     clic(env2.closest("button,[role='button']") || env2);
-    await espera(() => !visible(cap2), 30000);
-    await azar(2500, 4000);
+    await espera(() => !visible(cap2), esVideo ? 90000 : 30000);
+    if (esVideo) await azar(45000, 60000); else await azar(2500, 4000);
     b = bloqueo(); if (b) return { estado: "bloqueo", detalle: "WhatsApp muestra: " + b };
-    return { estado: visible(cap2) ? "error" : "publicado", detalle: visible(cap2) ? "el editor del estado no se cerró tras Enviar" : "estado del canal publicado" };
+    return { estado: visible(cap2) ? "error" : "publicado", detalle: visible(cap2) ? "el editor del estado no se cerró tras Enviar" : (esVideo ? "estado del canal publicado con video" : "estado del canal publicado") };
   }
 
   // Si quedo un borrador en la caja, WhatsApp lo pegaria al pie de la foto: se vacia antes.
@@ -231,13 +237,14 @@ async function waPublicar(job, img) {
   if (img) {
     try {
       const bin = atob(img.split(",")[1]); const u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
-      const f = new File([u8], "oferta.jpg", { type: "image/jpeg" });
+      const f = esVideo ? new File([u8], "video.mp4", { type: "video/mp4" }) : new File([u8], "oferta.jpg", { type: "image/jpeg" });
       caja.focus(); const dt = new DataTransfer(); dt.items.add(f);
       caja.dispatchEvent(new ClipboardEvent("paste", { clipboardData: dt, bubbles: true, cancelable: true }));
-      cap = await espera(() => [...document.querySelectorAll("div[contenteditable='true']")].find((e) => visible(e) && !e.closest("#main footer")), 15000);
+      cap = await espera(() => [...document.querySelectorAll("div[contenteditable='true']")].find((e) => visible(e) && !e.closest("#main footer")), esVideo ? 60000 : 15000);
       conFoto = !!cap;
     } catch (e) { cap = null; }
   }
+  if (esVideo && !conFoto) return { estado: "error", detalle: "el video no entró en el canal" };
   const destino = cap || caja;
   await azar(1200, 2500);
   pegaTexto(destino, job.texto);
@@ -263,16 +270,16 @@ async function waPublicar(job, img) {
     return { estado: "listo_prueba", detalle: "canal abierto, " + (conFoto ? "tarjeta y texto puestos" : "texto puesto (sin foto)") + ", botón Enviar listo; en modo prueba no se envió" };
   }
 
-  const env = await espera(buscaEnv, 10000);
+  const env = await espera(buscaEnv, esVideo ? 60000 : 10000);
   if (!env) return { estado: "error", detalle: "no encontré el botón Enviar" };
   await azar(800, 1800);
   clic(env);
   if (conFoto) await espera(() => !visible(cap), 30000);
-  await azar(3000, 5000);
+  if (esVideo) await azar(45000, 60000); else await azar(3000, 5000);
   b = bloqueo(); if (b) return { estado: "bloqueo", detalle: "WhatsApp muestra: " + b };
   const main = document.querySelector("#main");
   const ok = main && [...main.querySelectorAll("[role='row'],div.message-out,div[data-id]")].slice(-6).some((r) => tiene(r));
-  return { estado: "publicado", detalle: (conFoto ? "con tarjeta" : "solo texto") + (ok ? "" : " · no pude confirmarlo en el chat") };
+  return { estado: "publicado", detalle: (conFoto ? (esVideo ? "con video" : "con tarjeta") : "solo texto") + (ok ? "" : " · no pude confirmarlo en el chat") };
 }
 
 async function fbPublicar(job, img) {

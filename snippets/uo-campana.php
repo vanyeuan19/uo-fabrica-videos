@@ -303,6 +303,20 @@ add_action('wp_ajax_uocamp', function () {
 /* ---------- v1.2 (17 dic 14:30, pedido de Sergio): canal de WhatsApp por el repartidor (666) del Chrome de casa ----------
    Como las dinamicas (702): el sitio decide y la extension de la PC publica. Publicaciones 2-6, 5 min despues de la hora
    del plan; validas hasta 6 h despues (si la PC estuvo apagada, despues ya no). Estado en uocamp_est[id]['wa']. */
+/* v1.11 (24 dic, Sergio: «usa mi PC para hacerlo»): los videos van completos al canal y también al estado del canal
+   (extensión 1.8). Si el video falla una vez, el canal lleva la imagen. */
+function uocamp_ext18() { return version_compare(isset($_GET['v']) ? (string) $_GET['v'] : '0', '1.8', '>='); }
+function uocamp_wah_toca() {
+    if (get_option('uocamp_wah_off') || !uocamp_ext18()) { return 0; }
+    $e = uocamp_est(); $ahora = time(); $h = (int) wp_date('G'); if ($h < 9 || $h >= 22) { return 0; }
+    $w = get_option('uohis_wah', array()); if ($ahora - (int) ($w['ult']['t'] ?? 0) < 20 * MINUTE_IN_SECONDS) { return 0; }
+    foreach (uocamp_plan() as $id => $p) {
+        if ($id < 300 || !uocamp_esvideo($p['media']) || !empty($e[$id]['wah']['ok']) || (int) ($e[$id]['wah']['n'] ?? 0) >= 2) { continue; }
+        $t = uocamp_ts($p['t']) + 12 * MINUTE_IN_SECONDS;
+        if ($t <= $ahora && $ahora - $t < 10 * HOUR_IN_SECONDS && !empty($e[$id]['wa']['ok'])) { return $id; }
+    }
+    return 0;
+}
 function uocamp_wa_toca() {
     $e = uocamp_est(); $ahora = time();
     foreach (uocamp_plan() as $id => $p) {
@@ -322,17 +336,18 @@ add_action('wp_ajax_uorep_trabajo', function () {
     $er = uorep_est(); $ahora = time();
     if (!empty($er['res'])) { return; }
     foreach (array('wa') as $r) { if (!empty($er['pausa'][$r]['hasta']) && $ahora < (int) $er['pausa'][$r]['hasta']) { return; } }
-    $id = uocamp_wa_toca();
+    $id = uocamp_wa_toca(); $est_ = 0;
+    if (!$id) { $id = uocamp_wah_toca(); $est_ = $id ? 1 : 0; }
     if (!$id) { return; }
     $p = uocamp_plan()[$id];
     $texto = uocamp_texto($p, 'wa');
-    $img = uocamp_media($p['media']); if ($img === '' || uocamp_esvideo($p['media'])) { $img = uocamp_media(!empty($p['story']) ? $p['story'] : 'post'); }
+    $img = uocamp_media($p['media']); $en = uocamp_est(); $vid = $img !== '' && uocamp_esvideo($p['media']) && uocamp_ext18() && ($est_ || empty($en[$id]['wa']['n'])); if (!$vid) if ($img === '' || uocamp_esvideo($p['media'])) { $img = uocamp_media(!empty($p['story']) ? $p['story'] : 'post'); }
     $job = wp_generate_password(12, false);
-    $er['res'] = array('job' => $job, 'dst' => 'wa', 'id' => 0, 'ts' => $ahora, 'camp' => $id);
+    $er['res'] = array('job' => $job, 'dst' => 'wa', 'id' => 0, 'ts' => $ahora, 'camp' => $id, 'estado' => $est_);
     $er['latido'] = $ahora; $er['ult_motivo'] = 'campaña #' . $id;
     uorep_guarda($er);
     wp_send_json(array('ok' => true, 'n' => wp_create_nonce('uorep'), 'job' => array(
-        'job' => $job, 'dst' => 'wa', 'tipo' => 'wa', 'nombre' => $d['nombre'], 'url' => '', 'modo' => $rc['modo'],
+        'job' => $job, 'dst' => 'wa', 'tipo' => $est_ ? 'wah' : 'wa', 'nombre' => $d['nombre'], 'url' => '', 'modo' => $rc['modo'],
         'id' => 0, 'titulo' => (string) strtok($texto, "\n"), 'texto' => $texto, 'img' => $img)));
 }, 3);
 add_action('wp_ajax_uorep_resultado', function () {
@@ -344,6 +359,14 @@ add_action('wp_ajax_uorep_resultado', function () {
     $id = (int) $r['camp']; $er['res'] = null;
     $estado = sanitize_key(isset($in['estado']) ? $in['estado'] : '');
     $det = substr(sanitize_text_field(isset($in['detalle']) ? (string) $in['detalle'] : ''), 0, 300);
+    if (!empty($r['estado'])) {
+        $e = uocamp_est(); $n = (int) ($e[$id]['wah']['n'] ?? 0) + 1; $bien = $estado === 'publicado';
+        $e[$id]['wah'] = array($bien ? 'ok' : 'err' => ($bien ? '' : $estado . ' ') . $det, 'n' => $n);
+        if ($estado === 'bloqueo') { $er['pausa']['wa'] = array('hasta' => time() + 48 * HOUR_IN_SECONDS, 'motivo' => $det); }
+        uorep_anota($er, ($bien ? 'ESTADO DEL CANAL · video #' : 'ESTADO ERROR · video #') . $id . ' · ' . $det);
+        update_option('uocamp_est', $e, false); uocamp_log('#' . $id . ' estado WhatsApp: ' . ($bien ? 'publicado' : 'ERROR ' . $estado . ' ' . $det));
+        uorep_guarda($er); wp_send_json(array('ok' => true));
+    }
     $e = uocamp_est(); $n = (int) (isset($e[$id]['wa']['n']) ? $e[$id]['wa']['n'] : 0) + 1;
     if ($estado === 'publicado') { $e[$id]['wa'] = array('ok' => 'canal WhatsApp ' . $det, 'n' => $n); uorep_anota($er, 'PUBLICADA · wa · campaña Mi Árbol #' . $id); }
     else {
