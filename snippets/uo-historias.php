@@ -475,3 +475,94 @@ add_action('wp_ajax_uocar_prueba', function () {
     $out = array(); foreach ($ids as $i => $id) { $out[] = uocar_slide($id, $i + 1, count($ids) + 1); } $out[] = uocar_final($ids);
     wp_send_json(array('ok' => true, 'ids' => $ids, 'img' => $out));
 });
+
+/* ===================== 23 dic 2026 (Sergio: «enciéndelos ya»): carrusel automático en el feed =====================
+   2 al día, a hora al azar (13:00-15:00 y 19:30-21:30). 6 ofertas (una por imagen) + imagen final con los códigos.
+   Instagram (carrusel), Facebook (publicación con varias fotos) y Telegram (álbum). Apagar: opción uocar_off=1.
+   Cada carrusel se agrega también a /hoy. Estado y bitácora en uocar_est / uohis_log. */
+function uocar_est() { $e = get_option('uocar_est', array()); return is_array($e) ? $e : array(); }
+function uocar_momentos(&$e) {
+    $hoy = wp_date('Y-m-d'); if (($e['dia'] ?? '') === $hoy && !empty($e['mom'])) { return $e['mom']; }
+    $tz = wp_timezone(); $m = array();
+    foreach (array(array('13:00', '15:00'), array('19:30', '21:30')) as $w) { $a = (new DateTime($hoy . ' ' . $w[0], $tz))->getTimestamp(); $b = (new DateTime($hoy . ' ' . $w[1], $tz))->getTimestamp(); $m[] = wp_rand($a, $b); }
+    $e = array('dia' => $hoy, 'mom' => $m, 'hechos' => array(), 'pend' => $e['pend'] ?? null); return $m;
+}
+function uocar_texto($ids, $red) {
+    $t = "🛍️ 6 ofertas de hoy, una en cada imagen 👉 desliza\n\n";
+    foreach ($ids as $i => $id) {
+        $d = function_exists('uocola_datos') ? uocola_datos($id) : array('tit' => get_the_title($id), 'pr' => 0, 'pct' => 0);
+        $tit = function_exists('uoarbol_corto') ? uoarbol_corto($d['tit'], 7) : wp_trim_words($d['tit'], 7, ''); $pr = (float) $d['pr'];
+        $cod = function_exists('uocod_de') ? uocod_de($id) : '';
+        $t .= ($i + 1) . '. ' . $tit . ' — $' . number_format($pr, floor($pr) == $pr ? 0 : 2) . (!empty($d['pct']) && $d['pct'] >= 5 ? ' (-' . (int) $d['pct'] . '%)' : '') . ($cod !== '' ? ' · ' . $cod : '') . "\n";
+    }
+    $t .= "\n🔎 Escribe el código ULTRA- en el buscador de ultraofertas.mx o mándalo a nuestro bot de Telegram y te lleva directo a la oferta.\n";
+    $t .= $red === 'ig' ? "👉 Todas en el enlace de nuestro perfil: ultraofertas.mx/hoy\n" : "👉 Todas aquí: https://ultraofertas.mx/hoy/?r=carrusel-" . $red . "\n";
+    $t .= "\nPrecios del momento en que se publicaron; pueden cambiar. #Publicidad #ofertas #descuentos #UltraOfertas";
+    return $t;
+}
+function uocar_post($url, $body) {
+    $r = wp_remote_post($url, array('timeout' => 60, 'body' => $body));
+    if (is_wp_error($r)) { return array(0, array('error' => array('message' => $r->get_error_message()))); }
+    return array((int) wp_remote_retrieve_response_code($r), json_decode(wp_remote_retrieve_body($r), true));
+}
+function uocar_err($c, $j) { return 'HTTP ' . $c . ' ' . mb_substr(is_array($j) ? (string) ($j['error']['message'] ?? ($j['description'] ?? wp_json_encode($j))) : '', 0, 160); }
+function uocar_publica($ids, $imgs) {
+    $res = array(); $m = function_exists('uoed_meta') ? uoed_meta() : null;
+    /* Telegram: álbum */
+    if (function_exists('uocod_tg')) {
+        $chat = '@' . (function_exists('uocre_canal') ? uocre_canal() : 'UltraOfertasMXCanal'); $med = array();
+        foreach ($imgs as $i => $u) { $x = array('type' => 'photo', 'media' => $u); if ($i === 0) { $x['caption'] = mb_substr(uocar_texto($ids, 'tg'), 0, 1000); } $med[] = $x; }
+        $r = uocod_tg('sendMediaGroup', array('chat_id' => $chat, 'media' => wp_json_encode($med))); $j = is_array($r) && isset($r[1]) ? $r[1] : $r;
+        $res['tg'] = (is_array($j) && !empty($j['ok'])) ? 'ok' : 'error ' . mb_substr(wp_json_encode($j), 0, 160);
+    }
+    if (!$m) { $res['meta'] = 'sin token de Meta'; return array('res' => $res, 'pend' => null); }
+    $gv = 'https://graph.facebook.com/' . $m['gv'] . '/';
+    /* Facebook: fotos sin publicar + una publicación que las junta */
+    $fb = array(); $err = '';
+    foreach ($imgs as $u) { list($c, $j) = uocar_post($gv . $m['page'] . '/photos', array('url' => $u, 'published' => 'false', 'access_token' => $m['tok'])); if ($c === 200 && !empty($j['id'])) { $fb[] = $j['id']; } else { $err = uocar_err($c, $j); break; } }
+    if ($err === '' && $fb) {
+        $b = array('message' => uocar_texto($ids, 'fb'), 'access_token' => $m['tok']); foreach ($fb as $k => $fid) { $b['attached_media[' . $k . ']'] = wp_json_encode(array('media_fbid' => $fid)); }
+        list($c, $j) = uocar_post($gv . $m['page'] . '/feed', $b); $res['fb'] = ($c === 200 && !empty($j['id'])) ? 'ok ' . $j['id'] : 'error ' . uocar_err($c, $j);
+    } else { $res['fb'] = 'error foto ' . $err; }
+    /* Instagram: hijos + contenedor de carrusel; se publica en el siguiente paso cuando esté listo */
+    $hijos = array(); $err = '';
+    foreach ($imgs as $u) { list($c, $j) = uocar_post($gv . $m['ig'] . '/media', array('image_url' => $u, 'is_carousel_item' => 'true', 'access_token' => $m['tok'])); if ($c === 200 && !empty($j['id'])) { $hijos[] = $j['id']; } else { $err = uocar_err($c, $j); break; } }
+    $pend = null;
+    if ($err === '' && count($hijos) >= 2) {
+        list($c, $j) = uocar_post($gv . $m['ig'] . '/media', array('media_type' => 'CAROUSEL', 'children' => implode(',', $hijos), 'caption' => mb_substr(uocar_texto($ids, 'ig'), 0, 2200), 'access_token' => $m['tok']));
+        if ($c === 200 && !empty($j['id'])) { $pend = array('id' => $j['id'], 't' => time()); $res['ig'] = 'contenedor ' . $j['id']; } else { $res['ig'] = 'error carrusel ' . uocar_err($c, $j); }
+    } else { $res['ig'] = 'error hijo ' . $err; }
+    return array('res' => $res, 'pend' => $pend);
+}
+function uocar_fin_ig(&$e) {
+    $p = $e['pend'] ?? null; if (!$p || !function_exists('uoed_meta') || !($m = uoed_meta())) { return; }
+    $gv = 'https://graph.facebook.com/' . $m['gv'] . '/';
+    $r = wp_remote_get(add_query_arg(array('fields' => 'status_code', 'access_token' => $m['tok']), $gv . $p['id']), array('timeout' => 30));
+    $st = is_wp_error($r) ? '' : (string) (json_decode(wp_remote_retrieve_body($r), true)['status_code'] ?? '');
+    if ($st === 'FINISHED') { list($c, $j) = uocar_post($gv . $m['ig'] . '/media_publish', array('creation_id' => $p['id'], 'access_token' => $m['tok'])); uohis_log('carrusel ig: ' . (($c === 200 && !empty($j['id'])) ? 'publicado ' . $j['id'] : 'ERROR ' . uocar_err($c, $j))); $e['pend'] = null; }
+    elseif ($st === 'ERROR' || $st === 'EXPIRED' || time() - (int) $p['t'] > 2 * HOUR_IN_SECONDS) { uohis_log('carrusel ig: ERROR contenedor ' . ($st ?: 'sin respuesta')); $e['pend'] = null; }
+}
+function uocar_paso($forzar = false) {
+    if ((get_option('uocar_off') || get_option('uo_pausa_trabajos')) && !$forzar) { return; }
+    if (get_transient('uocar_lock')) { return; } set_transient('uocar_lock', 1, 600);
+    $e = uocar_est(); $mom = uocar_momentos($e); uocar_fin_ig($e); $ahora = time();
+    foreach ($mom as $i => $t) {
+        if (!$forzar && (!empty($e['hechos'][$i]) || $ahora < $t)) { continue; }
+        $e['hechos'][$i] = 1; update_option('uocar_est', $e, false);
+        if (!$forzar && $ahora - $t > HOUR_IN_SECONDS) { uohis_log('carrusel ' . wp_date('H:i', $t) . ' pasado, se salta'); continue; }
+        $ids = uohis_elige6('_uocar'); if (!$ids) { uohis_log('carrusel: no hay 6 ofertas'); break; }
+        $imgs = array(); foreach ($ids as $k => $id) { $u = uocar_slide($id, $k + 1, 7); if ($u === '') { $imgs = array(); break; } $imgs[] = $u; }
+        $fin = $imgs ? uocar_final($ids) : ''; if ($fin === '') { uohis_log('carrusel: sin imágenes'); break; } $imgs[] = $fin;
+        foreach ($ids as $id) { update_post_meta($id, '_uocar', time()); }
+        $c = uohis_cols(); $etq = str_replace('Historia', 'Carrusel', uohis_etq($ahora)); $c[] = array('k' => 'c' . $ahora, 't' => $ahora, 'etq' => $etq, 'ids' => $ids, 'img' => $imgs[0]); update_option('uohis_col', array_slice($c, -20), false);
+        $r = uocar_publica($ids, $imgs); $e['pend'] = $r['pend'];
+        uohis_log('carrusel ' . wp_date('H:i', $ahora) . ' (' . implode(',', $ids) . '): ' . wp_json_encode($r['res'], JSON_UNESCAPED_UNICODE));
+        break;
+    }
+    update_option('uocar_est', $e, false); delete_transient('uocar_lock');
+}
+add_action('uohis_ev', 'uocar_paso', 20);
+add_action('wp_ajax_uocar', function () {
+    if (!current_user_can('manage_options')) { wp_send_json(array('ok' => false), 403); }
+    $e = uocar_est(); wp_send_json(array('ok' => true, 'off' => (int) get_option('uocar_off'), 'momentos' => array_map(function ($t) { return wp_date('d M H:i', $t); }, $e['mom'] ?? array()), 'hechos' => $e['hechos'] ?? array(), 'pend' => $e['pend'] ?? null));
+});
