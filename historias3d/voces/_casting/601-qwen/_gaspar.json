@@ -1,15 +1,20 @@
 {
- "_ref": 3.828,
+ "_ref": [
+  3.25,
+  4.78
+ ],
  "02": {
-  "mos": 4.37,
+  "mos": 3.665,
+  "viva": 7.33,
   "texto": 1.0,
-  "oye": " y si le cambiamos las pilas.",
-  "dur": 1.64
+  "oye": " ¡Y si le cambiamos las pilas!",
+  "dur": 1.7
  },
  "06": {
-  "mos": 4.415,
+  "mos": 3.892,
+  "viva": 3.94,
   "texto": 1.0,
-  "oye": " ya casi la tenía.",
-  "dur": 1.36
+  "oye": " Ya casi la tenia.",
+  "dur": 1.31
  }
 }
