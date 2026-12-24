@@ -143,7 +143,15 @@ function uocamp_plan_starlink() {
     }
     return $out;
 }
-function uocamp_plan() { $ok = get_option('uocamp_ok2') === '1'; return array_filter(uocamp_plan0() + uocamp_plan_ene() + uocamp_plan_starlink(), function ($p) use ($ok) { return empty($p['ap']) || $ok; }); }
+/* v1.8 (23 dic, pedido de Sergio): felicitación de Navidad en todas las redes. Sale solo con uocamp_ok_nav=1 (su visto bueno). */
+function uocamp_esvideo($m) { return in_array($m, array('reel', 'nav'), true); }
+function uocamp_plan_nav() {
+    $t = "🎄✨ ¡Feliz Navidad!\n\nGracias por estar con nosotros en cada oferta de este 2026. Que hoy tu casa se llene de paz, amor y momentos que no tienen precio. 💛\n\nCon cariño, la familia UltraOfertas 🎁";
+    $h = "\n\n#FelizNavidad #Navidad2026 #UltraOfertas";
+    return array(300 => array('t' => '2026-12-25 10:20', 'media' => 'nav', 'historia' => 1, 'story' => 'navh', 'apn' => 1,
+        'tg' => $t, 'wa' => $t, 'fb' => $t . $h, 'ig' => $t . $h . ' #Navidad #Mexico', 'th' => $t));
+}
+function uocamp_plan() { $ok = get_option('uocamp_ok2') === '1'; $okn = get_option('uocamp_ok_nav') === '1'; return array_filter(uocamp_plan0() + uocamp_plan_ene() + uocamp_plan_starlink() + uocamp_plan_nav(), function ($p) use ($ok, $okn) { return (empty($p['ap']) || $ok) && (empty($p['apn']) || $okn); }); }
 /* Texto por red: si no hay uno propio, sale del de Telegram (Instagram sin enlace clicable, Threads ≤ 500) */
 function uocamp_texto($p, $red) {
     if (!empty($p[$red])) { return $p[$red]; }
@@ -174,7 +182,7 @@ function uocamp_red($id, $p, $red) {
     if ($red === 'tg') {
         if (!function_exists('uocod_tg')) { return array('err' => 'sin bot'); }
         $chat = '@' . (function_exists('uocre_canal') ? uocre_canal() : 'UltraOfertasMXCanal');
-        $r = $media === 'reel' ? uocod_tg('sendVideo', array('chat_id' => $chat, 'video' => $url, 'caption' => mb_substr($txt, 0, 1000), 'supports_streaming' => 'true'))
+        $r = uocamp_esvideo($media) ? uocod_tg('sendVideo', array('chat_id' => $chat, 'video' => $url, 'caption' => mb_substr($txt, 0, 1000), 'supports_streaming' => 'true'))
                                : uocod_tg('sendPhoto', array('chat_id' => $chat, 'photo' => $url, 'caption' => mb_substr($txt, 0, 1000)));
         $j = is_array($r) && isset($r[1]) ? $r[1] : $r;
         return (is_array($j) && !empty($j['ok'])) ? array('ok' => 'msg ' . ($j['result']['message_id'] ?? '')) : array('err' => 'telegram ' . mb_substr(wp_json_encode($j), 0, 180));
@@ -183,7 +191,7 @@ function uocamp_red($id, $p, $red) {
     if (in_array($red, array('fb', 'ig', 'igh'), true) && !$m) { return array('err' => 'sin token de Meta'); }
     $gv = 'https://graph.facebook.com/' . $m['gv'] . '/';
     if ($red === 'fb') {
-        if ($media === 'reel') {
+        if (uocamp_esvideo($media)) {
             list($c, $j) = uocamp_http($gv . $m['page'] . '/video_reels', array('upload_phase' => 'start', 'access_token' => $m['tok']));
             if ($c !== 200 || empty($j['video_id'])) { return array('err' => 'fb start ' . uocamp_err($c, $j)); }
             $vid = $j['video_id'];
@@ -201,7 +209,7 @@ function uocamp_red($id, $p, $red) {
     if ($red === 'ig' || $red === 'igh') {
         $b = array('access_token' => $m['tok']);
         if ($red === 'igh') { $b['media_type'] = 'STORIES'; $b['image_url'] = uocamp_media(!empty($p['story']) ? $p['story'] : 'story'); }
-        elseif ($media === 'reel') { $b['media_type'] = 'REELS'; $b['video_url'] = $url; $b['caption'] = mb_substr($txt, 0, 2200); $b['share_to_feed'] = 'true'; $b['thumb_offset'] = '5000'; }
+        elseif (uocamp_esvideo($media)) { $b['media_type'] = 'REELS'; $b['video_url'] = $url; $b['caption'] = mb_substr($txt, 0, 2200); $b['share_to_feed'] = 'true'; $b['thumb_offset'] = '5000'; }
         else { $b['image_url'] = $url; $b['caption'] = mb_substr($txt, 0, 2200); }
         list($c, $j) = uocamp_http($gv . $m['ig'] . '/media', $b);
         return ($c === 200 && !empty($j['id'])) ? array('pend' => $j['id'], 'pt' => time()) : array('err' => 'ig ' . uocamp_err($c, $j));
@@ -211,7 +219,7 @@ function uocamp_red($id, $p, $red) {
         if (empty($sec['th_token'])) { return array('err' => 'sin token de Threads'); }
         $u = 'https://graph.threads.net/v1.0/' . rawurlencode(!empty($cfg['th_user']) ? $cfg['th_user'] : 'me');
         $b = array('text' => $txt, 'access_token' => $sec['th_token']);
-        if ($media === 'reel') { $b['media_type'] = 'VIDEO'; $b['video_url'] = $url; } else { $b['media_type'] = 'IMAGE'; $b['image_url'] = $url; }
+        if (uocamp_esvideo($media)) { $b['media_type'] = 'VIDEO'; $b['video_url'] = $url; } else { $b['media_type'] = 'IMAGE'; $b['image_url'] = $url; }
         list($c, $j) = uocamp_http($u . '/threads', $b);
         return ($c === 200 && !empty($j['id'])) ? array('pend' => $j['id'], 'pt' => time()) : array('err' => 'threads ' . uocamp_err($c, $j));
     }
@@ -264,7 +272,7 @@ add_action('uocamp_paso', 'uocamp_paso');
 add_action('wp_ajax_uocamp', function () {
     if (!current_user_can('manage_options')) { wp_send_json(array('ok' => false), 403); }
     $op = sanitize_key($_REQUEST['op'] ?? '');
-    if ($op === 'media' && $_SERVER['REQUEST_METHOD'] === 'POST') { $m = array(); foreach (array('reel', 'story', 'post', 'anio', 'boda', 'bodaa', 'xv', 'bs', 'bau', 'rev', 'com', 'ani', 'starlink', 'starlinkh') as $k) { $m[$k] = esc_url_raw((string) wp_unslash($_POST[$k] ?? '')); } update_option('uocamp_media', $m, false); }
+    if ($op === 'media' && $_SERVER['REQUEST_METHOD'] === 'POST') { $m = array(); foreach (array('reel', 'story', 'post', 'anio', 'boda', 'bodaa', 'xv', 'bs', 'bau', 'rev', 'com', 'ani', 'starlink', 'starlinkh', 'nav', 'navh') as $k) { $m[$k] = esc_url_raw((string) wp_unslash($_POST[$k] ?? '')); } update_option('uocamp_media', $m, false); }
     if ($op === 'on' && $_SERVER['REQUEST_METHOD'] === 'POST') { update_option('uocamp_on', (int) ($_POST['v'] ?? 0), false); }
     if ($op === 'reintentar' && $_SERVER['REQUEST_METHOD'] === 'POST') { $e = uocamp_est(); $i = (int) ($_POST['id'] ?? 0); $rd = sanitize_key($_POST['red'] ?? ''); if (isset($e[$i][$rd]['err'])) { unset($e[$i][$rd]); update_option('uocamp_est', $e, false); } }
     if ($op === 'ahora' && $_SERVER['REQUEST_METHOD'] === 'POST') { delete_transient('uocamp_lock'); uocamp_paso((int) ($_POST['id'] ?? 0)); }
@@ -298,7 +306,7 @@ add_action('wp_ajax_uorep_trabajo', function () {
     if (!$id) { return; }
     $p = uocamp_plan()[$id];
     $texto = uocamp_texto($p, 'wa');
-    $img = uocamp_media($p['media']); if ($img === '' || $p['media'] === 'reel') { $img = uocamp_media('post'); }
+    $img = uocamp_media($p['media']); if ($img === '' || uocamp_esvideo($p['media'])) { $img = uocamp_media(!empty($p['story']) ? $p['story'] : 'post'); }
     $job = wp_generate_password(12, false);
     $er['res'] = array('job' => $job, 'dst' => 'wa', 'id' => 0, 'ts' => $ahora, 'camp' => $id);
     $er['latido'] = $ahora; $er['ult_motivo'] = 'campaña #' . $id;
