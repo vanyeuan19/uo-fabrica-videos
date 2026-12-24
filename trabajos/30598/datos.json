@@ -1,0 +1,78 @@
+{
+    "id": 30598,
+    "marca": "Nintendo",
+    "modelo": "amiibo Bokoblin",
+    "antes": 1991,
+    "precio": 526.37,
+    "color": "#22e584",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41w9P8R-6WL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51C3Nkuj8jL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41efAis19bL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas este amiibo coleccionable?",
+            "voz": "Consigue este amiibo de importación japonesa para tu colección.",
+            "sub": "Consigue este amiibo de importación japonesa para tu colección."
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "amiibo Bokoblin",
+            "detalle": "Versión japonesa original",
+            "voz": "Es una figura interactiva de Nintendo inspirada en The Legend of Zelda, perfecta para fanáticos y coleccionistas.",
+            "sub": "Es una figura interactiva de Nintendo inspirada en The Legend of Zelda, perfecta para fanáticos y coleccionistas."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Versión japonesa",
+                    "Importación original"
+                ],
+                [
+                    "",
+                    "Sin regiones",
+                    "Compatible con tu consola"
+                ],
+                [
+                    "",
+                    "Diseño detallado",
+                    "Ideal para exhibición"
+                ]
+            ],
+            "voz": "Es una versión japonesa de importación. Funciona sin restricciones de región. Tiene un diseño muy detallado.",
+            "sub": "Es una versión japonesa de importación. Funciona sin restricciones de región. Tiene un diseño muy detallado."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Zelda",
+                "Colección",
+                "Gamer"
+            ],
+            "voz": "Cómpralo hoy en UltraOfertas para mejorar tus juegos y completar tu repisa con este gran personaje.",
+            "sub": "Cómpralo hoy en UltraOfertas para mejorar tus juegos y completar tu repisa con este gran personaje."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba mil novecientos noventa y uno pesos. Hoy está en quinientos veintiséis pesos. Te ahorras mil cuatrocientos sesenta y cinco.",
+            "sub": "Antes $1,991. Hoy $526. Te ahorras $1,465."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
