@@ -1,0 +1,26 @@
+{
+    "estilo": "G",
+    "col": "#c0392b",
+    "w": [
+        "YOGUR"
+    ],
+    "wf": "YOGUR",
+    "sec": "Noticias de ahorro",
+    "g": "¿Qué yogur conviene? Tres no cumplen la norma, según la Profeco",
+    "tit": [
+        {
+            "e": "Estudio Profeco",
+            "t": "Analizan marcas de yogur comercial"
+        },
+        {
+            "e": "Incumplimiento",
+            "t": "Tres marcas no cumplen la norma"
+        },
+        {
+            "e": "Salud",
+            "t": "Cuidado con los edulcorantes añadidos"
+        }
+    ],
+    "imgs": [],
+    "foto": "foto.jpg"
+}
