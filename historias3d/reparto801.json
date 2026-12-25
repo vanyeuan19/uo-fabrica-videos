@@ -1,0 +1,72 @@
+{
+ "id": "801",
+ "personajes": {
+  "chema1": {
+   "banco": "chema",
+   "voz": "",
+   "muestra": "",
+   "viveza": 5.0,
+   "frases": {
+    "01": "Dicen que el microondas nació porque a un hombre se le derritió un dulce en la bolsa.",
+    "06": "Nadie le enseñó electricidad. ¡La aprendió solo! Leyendo, y metiendo mano.",
+    "11": "Cuentan que un día metió la mano a la bolsa, ¡y su dulce era puro batidillo!",
+    "16": "En octubre de mil novecientos cuarenta y cinco, su empresa pidió la patente para cocinar con microondas.",
+    "21": "Hasta que en mil novecientos sesenta y siete, por fin, salió uno que cabía en la barra de la cocina.",
+    "26": "Y todo porque un niño que dejó la escuela, nunca dejó de preguntar por qué."
+   }
+  },
+  "chema2": {
+   "banco": "chema",
+   "voz": "",
+   "muestra": "",
+   "viveza": 5.0,
+   "frases": {
+    "02": "¿Será cierto? Porque la verdadera historia... es todavía mejor.",
+    "07": "Luego entró a la marina, como operador de radio. ¿Y en sus guardias? Se ponía a estudiar.",
+    "12": "Unos dicen que era de chocolate. Otros, que de cacahuate. Pero todos cuentan que se derritió solo.",
+    "17": "Pero el primer aparato no cabía en tu cocina. Medía casi un metro ochenta, ¡y pesaba unos trescientos cuarenta kilos!",
+    "22": "Entonces, ¿fue por el dulce? Un investigador de la misma empresa dijo que eso es más bien leyenda.",
+    "27": "¿Y tú? ¿Qué fue lo último que calentaste?"
+   }
+  },
+  "chema3": {
+   "banco": "chema",
+   "voz": "",
+   "muestra": "",
+   "viveza": 5.0,
+   "frases": {
+    "03": "Se llamaba Percy Spencer, y nació en un pueblito de Maine, en Estados Unidos.",
+    "08": "En los años cuarenta, los radares necesitaban una pieza rarísima: el magnetrón.",
+    "13": "Otro se habría enojado por el pantalón. Él se preguntó: ¿por qué?",
+    "18": "Necesitaba agua para no calentarse de más, y costaba miles de dólares.",
+    "23": "Que en realidad fue poco a poco, con muchas pruebas y mucha gente. Pero que Percy fue quien empujó la idea."
+   }
+  },
+  "chema4": {
+   "banco": "chema",
+   "voz": "",
+   "muestra": "",
+   "viveza": 5.0,
+   "frases": {
+    "04": "Se quedó sin papá siendo un bebé, y lo criaron sus tíos.",
+    "09": "Un tubo que lanza microondas. Hacerlo era lentísimo... hasta que Percy encontró cómo fabricar miles.",
+    "14": "Entonces acercó unos granos de maíz... ¡y empezaron a brincar palomitas por todo el laboratorio!",
+    "19": "Lo compraban para restaurantes y hospitales. ¿Para la casa? Ni pensarlo.",
+    "24": "¿Y sabes cuánto le daba la empresa por cada patente? Unos dos dólares."
+   }
+  },
+  "chema5": {
+   "banco": "chema",
+   "voz": "",
+   "muestra": "",
+   "viveza": 5.0,
+   "frases": {
+    "05": "A los doce años, dejó la escuela para irse a trabajar a una fábrica.",
+    "10": "Y ahí, entre esos tubos encendidos, pasó algo muy raro.",
+    "15": "Después probó con un huevo. Mala idea. ¡Le explotó en la cara a un compañero!",
+    "20": "El primero para el hogar llegó diez años después. Y seguía carísimo.",
+    "25": "Hoy aprietas un botón, esperas un minuto, y listo."
+   }
+  }
+ }
+}
