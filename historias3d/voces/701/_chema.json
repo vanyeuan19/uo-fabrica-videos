@@ -1,0 +1,48 @@
+{
+ "_ref": [
+  "banco",
+  "chema"
+ ],
+ "03": {
+  "mos": 4.455,
+  "viva": 4.96,
+  "texto": 1.0,
+  "oye": " A mí me llegó el aviso a tiempo, mi niña.  ¡Mira!",
+  "dur": 3.26
+ },
+ "05": {
+  "mos": 4.177,
+  "viva": 4.68,
+  "texto": 0.857,
+  "oye": " Bien fácil, entra a ultraoferta.mx diagonal canales.",
+  "dur": 6.13
+ },
+ "06": {
+  "mos": 4.392,
+  "viva": 5.29,
+  "texto": 1.0,
+  "oye": " y toca WhatsApp o Telegram, el que más uses, y ya.",
+  "dur": 4.65
+ },
+ "12": {
+  "mos": 4.391,
+  "viva": 5.6,
+  "texto": 0.97,
+  "oye": " Ah, sí? A ver si le gana a mi aholote de fuego.",
+  "dur": 3.88
+ },
+ "15": {
+  "mos": 4.254,
+  "viva": 5.41,
+  "texto": 1.0,
+  "oye": " Tranquila, mi niña. Aquí siempre hay una pila cargada. Toma.",
+  "dur": 4.88
+ },
+ "17": {
+  "mos": 4.284,
+  "viva": 5.93,
+  "texto": 1.0,
+  "oye": " ¡Ay, caray! Otra vez me ganaste, revancha.",
+  "dur": 3.97
+ }
+}
