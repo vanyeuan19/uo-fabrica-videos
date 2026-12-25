@@ -111,3 +111,8 @@ Al final, o al resolverse la escena, 2 a 4 s con el producto dibujado sin marca,
 
 ## Último paso de todos los videos (24 dic 2026)
 Si el video no trae ya la invitación hablada: `python3 ../v4/final.py ../salida-3d/<id>.mp4` ANTES de `publicar.py`. Sube el volumen a -12 LUFS y agrega 3 s de tarjeta con ultraofertas.mx/canales. Si ya la trae, agrega la palabra `sintarjeta` como tercer argumento (entrada, salida, sintarjeta). Los reels diarios de ofertas lo hacen solos en `clip-v4.yml`.
+
+## Videos que no son historias 3D (píxeles, plano, fieltro): cómo se programan (25 dic 2026)
+- Id entre 501 y 899: `salida-3d/<id>.mp4` (≤19.8 MB), `<id>-historia.jpg` (`portada.py <video> <segundo> <salida> [pastilla] [solida] [publicidad] ["título|título"]`), `assets/campana/s<id>.json` y luego `publicar.py <id>`. `oferta: 0` = video propio sin producto (sin «Publicidad»).
+- Facebook no acepta reels de más de 90 s: los largos van en partes. 801 es la historia completa (todas las redes menos Facebook); 802 y 803 son sus dos partes y solo salen en Facebook (las demás redes quedan marcadas «no aplica» en el estado de la campaña).
+- YouTube (Buffer) solo admite 1 video al día por canal: ese día se lo lleva el que sale primero. Ya apartados: 701 (26 dic 12:00), 702 (27 dic 10:30), 801 (30 dic 12:30), 602 (2 ene 11:00). No programes una historia antes de esas horas esos días.

@@ -3,9 +3,10 @@ import sys,json,hashlib,re,datetime,subprocess
 c=json.load(open('cola.json'));h=lambda p:hashlib.sha1(open(p,'rb').read()).hexdigest()
 for e in sys.argv[1:]:
     assert re.fullmatch(r'[5-8]\d\d',e);t=json.load(open(f'../assets/campana/s{e}.json'))
-    for k in('t','tg','wa','fb','ig','th','tt','yt_titulo','oferta'):assert t.get(k),(e,'falta',k)
-    assert len(t['th'])<=495 and len(t['tg'])<=1000 and len(t['yt_titulo'])<=95 and 'ublicidad' in t['tg']+t['ig']
-    assert 'ublicidad' in t['fb'] and 'ublicidad' in t['th'] and 'ublicidad' in t['tt']
+    for k in('t','tg','wa','fb','ig','th','tt','yt_titulo'):assert t.get(k),(e,'falta',k)
+    assert 'oferta' in t,(e,'falta oferta; 0 = video propio sin producto')
+    assert len(t['th'])<=495 and len(t['tg'])<=1000 and len(t['yt_titulo'])<=95 
+    if t['oferta']:assert 'ublicidad' in t['tg']+t['ig'] and 'ublicidad' in t['fb'] and 'ublicidad' in t['th'] and 'ublicidad' in t['tt']
     datetime.datetime.strptime(t['t'],'%Y-%m-%d %H:%M')
     # copia ligera para WhatsApp, que no acepta más de 10 MB
     v=f'../salida-3d/{e}.mp4';d=float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',v]));b=int(min(2600,8.2*8000/d-110))
