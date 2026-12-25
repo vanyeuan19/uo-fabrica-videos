@@ -1,0 +1,76 @@
+{
+    "id": 29757,
+    "marca": "UltraOfertas",
+    "modelo": "Inflable Muñeco Nieve",
+    "antes": 1500,
+    "precio": 386.06,
+    "color": "#ff8a1f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/ultraofertas.mx\/wp-content\/uploads\/2026\/12\/D_NQ_NP_628914-MLM121336499813_112026-O.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas decoración navideña rápida?",
+            "voz": "¿Quieres una decoración navideña que llame la atención de inmediato?",
+            "sub": "¿Quieres una decoración navideña que llame la atención de inmediato?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_0.jpg",
+            "rotulo": "Inflable Muñeco Nieve",
+            "detalle": "1.8 metros con luces LED giratorias",
+            "voz": "Conoce este inflable navideño de uno punto ocho metros, ideal para iluminar y ambientar la entrada de tu casa esta temporada.",
+            "sub": "Conoce este inflable navideño de 1.8 metros, ideal para iluminar y ambientar la entrada de tu casa esta temporada."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_0.jpg",
+            "specs": [
+                [
+                    "",
+                    "Altura ideal",
+                    "1.8 metros para destacar"
+                ],
+                [
+                    "",
+                    "Iluminación",
+                    "Luces LED giratorias"
+                ],
+                [
+                    "",
+                    "Uso sencillo",
+                    "Fácil de inflar y colocar"
+                ]
+            ],
+            "voz": "Mide uno punto ocho metros de altura, incluye luces LED giratorias y es muy fácil de inflar y colocar.",
+            "sub": "Mide 1.8 metros de altura, incluye luces LED giratorias y es muy fácil de inflar y colocar."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Patio",
+                "Jardín",
+                "Entrada"
+            ],
+            "voz": "Conviene comprarlo porque transforma tus espacios en minutos con una decoración práctica y llamativa.",
+            "sub": "Conviene comprarlo porque transforma tus espacios en minutos con una decoración práctica y llamativa."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba mil quinientos pesos. Hoy está en trescientos ochenta y seis pesos. Te ahorras mil ciento catorce.",
+            "sub": "Antes $1,500. Hoy $386. Te ahorras $1,114."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
