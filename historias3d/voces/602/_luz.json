@@ -1,0 +1,27 @@
+{
+ "_ref": [
+  "banco",
+  "luz"
+ ],
+ "01": {
+  "mos": 3.867,
+  "viva": 4.02,
+  "texto": 1.0,
+  "oye": " Abuelo, y si los reyes no encuentran mi casa, está bien oscuro.",
+  "dur": 4.98
+ },
+ "03": {
+  "mos": 3.595,
+  "viva": 4.89,
+  "texto": 1.0,
+  "oye": " ¿Y eso qué es?",
+  "dur": 1.04
+ },
+ "05": {
+  "mos": 1.745,
+  "viva": 4.91,
+  "texto": 1.0,
+  "oye": " ¡Guau! Ahora sí la van a ver.",
+  "dur": 2.61
+ }
+}
