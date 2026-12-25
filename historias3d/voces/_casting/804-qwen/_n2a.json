@@ -1,0 +1,41 @@
+{
+ "_ref": [
+  "banco",
+  "narradora"
+ ],
+ "201": {
+  "mos": 4.156,
+  "viva": 3.95,
+  "texto": 1.0,
+  "oye": " Un resorte se cayó de una repisa y en vez de quedarse tirado, se fue caminando.",
+  "dur": 5.64
+ },
+ "202": {
+  "mos": 4.225,
+  "viva": 3.53,
+  "texto": 0.849,
+  "oye": " era 1943. El ingeniero Richard James buscaba cómo sostener los aparatos de los barcos  cuando había mar picado.",
+  "dur": 7.87
+ },
+ "203": {
+  "mos": 4.192,
+  "viva": 4.17,
+  "texto": 1.0,
+  "oye": " vio aquel resorte dando pasitos y pensó que ahí había un juguete.",
+  "dur": 4.35
+ },
+ "204": {
+  "mos": 4.298,
+  "viva": 3.87,
+  "texto": 0.879,
+  "oye": " Su esposa Betty le encontró nombre en el diccionario y mandaron hacer 400.",
+  "dur": 4.9
+ },
+ "205": {
+  "mos": 4.337,
+  "viva": 3.47,
+  "texto": 1.0,
+  "oye": " Los pusieron en una tienda grande en Filadelfia y nadie los pelaba.",
+  "dur": 4.53
+ }
+}
