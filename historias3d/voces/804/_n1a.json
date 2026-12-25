@@ -1,0 +1,41 @@
+{
+ "_ref": [
+  "banco",
+  "narradora"
+ ],
+ "101": {
+  "mos": 4.0,
+  "viva": 4.16,
+  "texto": 1.0,
+  "oye": " Este invento lo rechazaron por una razón absurda. Pegaba demasiado.",
+  "dur": 4.11
+ },
+ "102": {
+  "mos": 4.355,
+  "viva": 3.94,
+  "texto": 0.758,
+  "oye": " En 1942, el químico Harry Cooper buscaba un plástico transparente.",
+  "dur": 5.35
+ },
+ "103": {
+  "mos": 4.462,
+  "viva": 4.39,
+  "texto": 1.0,
+  "oye": " probó una sustancia nueva y fue un desastre.  Todo lo que tocaba se quedaba pegado.",
+  "dur": 5.22
+ },
+ "104": {
+  "mos": 4.359,
+  "viva": 4.07,
+  "texto": 1.0,
+  "oye": " Así que la descartaron y siguieron con otra cosa.",
+  "dur": 3.12
+ },
+ "105": {
+  "mos": 4.444,
+  "viva": 3.49,
+  "texto": 0.966,
+  "oye": " 9 años después su equipo la volvió a probar y un ayudante pegó, sin querer, dos piezas  de un aparato carísimo.",
+  "dur": 8.02
+ }
+}
