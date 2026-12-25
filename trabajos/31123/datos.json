@@ -1,0 +1,78 @@
+{
+    "id": 31123,
+    "marca": "ASUS",
+    "modelo": "Chromebook CM14 14 FHD",
+    "antes": 9699,
+    "precio": 5399,
+    "color": "#ff3d7f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41T0QbbM8DL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31XkOnsMmxL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/21KDHyoaaRL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas laptop resistente y rápida?",
+            "voz": "Buscas una laptop práctica para la escuela o la oficina.",
+            "sub": "Buscas una laptop práctica para la escuela o la oficina."
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Chromebook CM14 14 FHD",
+            "detalle": "RAM moderna y pantalla FHD de 300 nits",
+            "voz": "Es la ASUS Chromebook CM14 con pantalla de catorce pulgadas y memoria RAM moderna.",
+            "sub": "Es la ASUS Chromebook CM14 con pantalla de 14 pulgadas y memoria RAM moderna."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Pantalla FHD",
+                    "Brillo de 300 nits para leer mejor"
+                ],
+                [
+                    "",
+                    "Resistencia MIL-STD 810H",
+                    "Certificada para entornos escolares"
+                ],
+                [
+                    "",
+                    "Puertos USB-C",
+                    "Carga y conecta con alta velocidad"
+                ]
+            ],
+            "voz": "Tiene pantalla de trescientos nits, certificación militar de resistencia y dos puertos USB-C de alta velocidad.",
+            "sub": "Tiene pantalla de 300 nits, certificación militar de resistencia y 2 puertos USB-C de alta velocidad."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Estudio",
+                "Oficina",
+                "Multimedia"
+            ],
+            "voz": "Te conviene comprarla por su gran durabilidad y rendimiento ágil para tareas diarias.",
+            "sub": "Te conviene comprarla por su gran durabilidad y rendimiento ágil para tareas diarias."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba nueve mil seiscientos noventa y nueve pesos. Hoy está en cinco mil trescientos noventa y nueve pesos. Te ahorras cuatro mil trescientos.",
+            "sub": "Antes $9,699. Hoy $5,399. Te ahorras $4,300."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
