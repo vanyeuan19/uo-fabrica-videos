@@ -1,0 +1,27 @@
+{
+    "estilo": "G",
+    "col": "#c0392b",
+    "w": [
+        "VUE",
+        "LOS"
+    ],
+    "wf": "VUELOS",
+    "sec": "Noticias de ahorro",
+    "g": "Vuelos después de Navidad",
+    "tit": [
+        {
+            "e": "OFERTAS VIGENTES",
+            "t": "¿Hasta cuándo hay vuelos baratos?"
+        },
+        {
+            "e": "AEROLÍNEAS",
+            "t": "Qué ofrece cada aerolínea disponible"
+        },
+        {
+            "e": "ECONOMÍA",
+            "t": "Cómo pagar menos en tu vuelo"
+        }
+    ],
+    "imgs": [],
+    "foto": "foto.jpg"
+}
