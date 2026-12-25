@@ -355,12 +355,10 @@ async function fbReel(job, vid) {
   const espera = async (fn, ms) => { const t0 = Date.now(); while (Date.now() - t0 < ms) { try { const v = fn(); if (v) return v; } catch (e) {} await dormir(500); } return null; };
   const visible = (e) => e && e.getClientRects().length > 0;
   const rot = (e) => ((e.getAttribute("aria-label") || e.innerText) || "").trim().replace(/\s+/g, " ");
-  const boton = (re, raiz) => [...(raiz || document).querySelectorAll("[role='button']")].find((e) => visible(e) && (re.test(rot(e)) || re.test((e.innerText || "").trim())));
   const activo = (e) => e && e.getAttribute("aria-disabled") !== "true";
+  const boton = (re) => { const l = [...document.querySelectorAll("[role='button']")].filter((e) => visible(e) && (re.test(rot(e)) || re.test((e.innerText || "").trim()))); return l.find(activo) || l[0]; }; // hay copias desactivadas del mismo botón
   const norm = (t) => String(t || "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^\p{L}\p{N}]+/gu, " ").trim().toLowerCase();
   const BLOQ = /(est[aá]s bloquead[oa] temporalmente|bloqueo temporal|temporarily blocked|cuenta (est[aá] )?restringida|no puedes publicar|you can'?t post|limitamos la frecuencia|we limit how often|infringe|va en contra de nuestras normas|confirma tu identidad|confirm your identity)/i;
-  const dialogos = () => [...document.querySelectorAll("[role='dialog']")].filter(visible);
-  const conTexto = (re) => dialogos().reverse().find((d) => re.test(d.innerText));
   const bloqueo = () => { const m = [...document.querySelectorAll("[role='alertdialog'],[role='alert']")].map((x) => x.innerText).join(" ").match(BLOQ); return m ? m[0] : ""; };
   const mal = (d) => ({ estado: "error", detalle: d });
   if (/\/checkpoint/.test(location.href)) return { estado: "bloqueo", detalle: "Facebook pide verificar la cuenta (checkpoint)" };
@@ -391,33 +389,40 @@ async function fbReel(job, vid) {
   // 4. configuración
   (await espera(() => { const b = boton(/^(siguiente|next)$/i); return activo(b) ? b : null; }, 20000) || sig).click();
   const FILA = /^(añadir|agregar|add) producto?/i;
-  let fila = await espera(() => boton(FILA), 40000);
+  const fila = await espera(() => boton(FILA), 40000);
   if (!fila) return mal("no apareció «Añadir producto»");
+  // 4b. Facebook deja en role=dialog solo el título: el contenido se busca en toda la página
+  const cajas = () => [...document.querySelectorAll("input[type='checkbox']")].filter(visible);
+  const sube = (e, re) => { let p = e; for (let i = 0; i < 14 && p; i++) { p = p.parentElement; if (p && re.test(p.innerText || "")) return p; } return null; };
   await azar(1500, 2500);
-  if (!activo(fila)) { // no se combina con compartir en el canal de la página: se quita solo en este reel
-    const can = boton(/^(compartir en el canal|share to channel)/i); if (!can) return mal("«Añadir producto» está desactivado");
+  if (!activo(boton(FILA))) { // no se combina con compartir en el canal de la página: se quita solo en este reel
+    const antes = cajas(); const can = boton(/^(compartir en el canal|share to channel)/i); if (!can) return mal("«Añadir producto» está desactivado");
     can.click();
-    const dc = await espera(() => conTexto(/compartir en canales|share to channels/i), 10000); if (!dc) return mal("no se abrió la ventana de canales");
-    const marcas = [...dc.querySelectorAll("input[type='checkbox'],[role='checkbox']")]; const ult = marcas[marcas.length - 1];
-    for (const m of marcas) { if (m !== ult && (m.checked || m.getAttribute("aria-checked") === "true")) { m.click(); await azar(500, 900); } }
-    const ce = boton(/^(cerrar|listo|hecho|close|done)$/i, dc); const cs = [...dc.querySelectorAll("[role='button']")].filter((e) => /^(cerrar|listo|hecho|close|done)$/i.test((e.innerText || "").trim())).pop() || ce; if (cs) cs.click();
-    fila = await espera(() => { const b = boton(FILA); return activo(b) ? b : null; }, 12000);
-    if (!fila) return mal("«Añadir producto» siguió desactivado");
+    const nuevas = await espera(() => { const n = cajas().filter((x) => antes.indexOf(x) < 0); return n.length ? n : null; }, 12000); if (!nuevas) return mal("no se abrió la ventana de canales");
+    await azar(800, 1400);
+    for (const m of cajas().filter((x) => antes.indexOf(x) < 0)) {
+      let p = m.parentElement; for (let i = 0; i < 8 && p && (p.innerText || "").trim().length < 6; i++) p = p.parentElement;
+      if (m.checked && !/predeterminad|by default/i.test((p && p.innerText) || "")) { m.click(); await azar(600, 1000); }
+    }
+    const ce = [...document.querySelectorAll("[role='button']")].filter((e) => visible(e) && /^(cerrar|listo|hecho|guardar|close|done|save)$/i.test((e.innerText || "").trim())).pop();
+    if (!ce) return mal("no pude cerrar la ventana de canales"); ce.click();
+    if (!(await espera(() => activo(boton(FILA)), 12000))) return mal("«Añadir producto» siguió desactivado");
   }
   // 5. producto de afiliado
-  await azar(800, 1500); fila.click();
-  const op = await espera(() => boton(/^(añadir|agregar|add) (producto de afiliaci|affiliate product|producto afiliad)/i), 15000);
+  await azar(1000, 1800); boton(FILA).click();
+  const op = await espera(() => boton(/^(añadir|agregar|add) (un )?(producto de afiliaci|affiliate product|producto afiliad)/i), 15000);
   if (!op) return mal("no apareció «Añadir producto de afiliación»");
-  op.click();
   const RD = /añade un enlace a un producto|agrega un enlace|agregar un enlace|add a link to a product/i;
-  const dp = await espera(() => conTexto(RD), 15000); if (!dp) return mal("no se abrió la ventana del enlace de afiliado");
-  const url = await espera(() => [...dp.querySelectorAll("input")].find((e) => visible(e) && /^(text|url|)$/.test(e.type)), 8000); if (!url) return mal("no encontré el campo del enlace");
+  const textos = () => [...document.querySelectorAll("input")].filter((e) => visible(e) && /^(text|url)$/.test(e.type));
+  const antesT = textos(); op.click();
+  const url = await espera(() => textos().find((e) => antesT.indexOf(e) < 0 && sube(e, RD)), 15000); if (!url) return mal("no se abrió la ventana del enlace de afiliado");
+  await azar(800, 1400);
   url.focus(); Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(url, job.enlace); url.dispatchEvent(new Event("input", { bubbles: true })); url.dispatchEvent(new Event("change", { bubbles: true }));
-  const nombre = () => { const d = conTexto(RD); const t = d ? d.innerText.split(RD)[0].split("\n").map((x) => x.trim()).filter((x) => x && !/^(añadir|agregar|editar|add|edit) /i.test(x) && !/^(comprar|shop|buy)/i.test(x)) : []; return t.join(" ").slice(0, 90); };
-  const gu = await espera(() => { const d = conTexto(RD); const b = d && boton(/^(guardar|save)$/i, d); return activo(b) && nombre().length > 4 ? b : null; }, 30000);
+  const nombre = () => { let p = url; for (let i = 0; i < 16 && p; i++) { p = p.parentElement; const a = ((p && p.innerText) || "").split(RD); if (a.length > 1) { const t = a[0].split("\n").map((x) => x.trim()).filter((x) => x && !/^(añadir|agregar|editar|add|edit)\b/i.test(x) && !/^(comprar|shop|buy)/i.test(x)); if (t.length) return t.join(" ").slice(0, 90); } } return ""; };
+  const gu = await espera(() => { const b = boton(/^(guardar|save)$/i); return activo(b) && nombre().length > 4 ? b : null; }, 30000);
   if (!gu) return mal("Facebook no reconoció el enlace de Mercado Libre");
   const prod = nombre(); await azar(800, 1600); gu.click();
-  const quedo = await espera(() => !conTexto(RD) && /se ha añadido el producto|se agreg[oó] el producto|producto de afiliaci[oó]n (añadido|agregado)|affiliate product (has been )?added/i.test(document.body.innerText), 15000);
+  const quedo = await espera(() => !document.contains(url) && /se ha añadido el producto|se agreg[oó] el producto|producto de afiliaci[oó]n (añadido|agregado)|affiliate product (has been )?added/i.test(document.body.innerText), 15000);
   if (!quedo) return mal("el producto no quedó puesto");
   let b = bloqueo(); if (b) return { estado: "bloqueo", detalle: "Facebook muestra: " + b };
   if (job.modo !== "activo") return { estado: "listo_prueba", detalle: "video, texto y banner puestos (" + prod + "); en modo prueba no se publicó" };
