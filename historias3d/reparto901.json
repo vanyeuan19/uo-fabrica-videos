@@ -1,0 +1,59 @@
+{
+ "id": "901",
+ "personajes": {
+  "narradora": {
+   "banco": "narradora",
+   "voz": "",
+   "muestra": "",
+   "viveza": 5.0,
+   "frases": {
+    "01": "Este anime empezó siendo puros bloques. ¡Mira en qué se convierte!",
+    "02": "Primero, la azotea… y todo un pueblo atrás.",
+    "03": "Luego llegan Luz y su abuelo Chema.",
+    "04": "Ahora sí: ¡color!",
+    "05": "Bugambilias, un nopal, ¡y hasta un gato dormido!",
+    "06": "Con el sol del atardecer, todo cambia.",
+    "07": "Y con tantito viento… cobra vida.",
+    "08": "Ojo con ese papel picado…",
+    "12": "¿Cuál paso te gustó más? ¡Cuéntame!"
+   },
+   "tono": {
+    "01": "excited, curious, inviting",
+    "02": "light, brisk",
+    "03": "warm, smiling",
+    "04": "very excited",
+    "05": "playful, amused",
+    "06": "soft, amazed",
+    "07": "tender, full of wonder",
+    "08": "whispering, mischievous",
+    "12": "warm, smiling, asking a friend"
+   }
+  },
+  "luz": {
+   "banco": "luz",
+   "voz": "",
+   "muestra": "",
+   "viveza": 5.0,
+   "frases": {
+    "09": "¡Abuelo, mira! ¡Se volvió colibrí!",
+    "11": "¡Más alto! ¡Más alto!"
+   },
+   "tono": {
+    "09": "amazed little girl, very excited",
+    "11": "laughing, shouting with joy"
+   }
+  },
+  "chema": {
+   "banco": "chema",
+   "voz": "",
+   "muestra": "",
+   "viveza": 5.0,
+   "frases": {
+    "10": "¡Suéltale hilo, mija! ¡Que toque el cielo!"
+   },
+   "tono": {
+    "10": "warm grandfather, laughing, proud"
+   }
+  }
+ }
+}
