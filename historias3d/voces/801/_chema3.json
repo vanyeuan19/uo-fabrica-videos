@@ -1,0 +1,41 @@
+{
+ "_ref": [
+  "banco",
+  "chema"
+ ],
+ "03": {
+  "mos": 4.356,
+  "viva": 4.34,
+  "texto": 1.0,
+  "oye": " Se llamaba Percy Spencer y nació en un pueblito de Maine en Estados Unidos.",
+  "dur": 4.89
+ },
+ "08": {
+  "mos": 4.245,
+  "viva": 4.67,
+  "texto": 1.0,
+  "oye": " En los años cuarenta, los radares necesitaban una pieza rarísima, el magnetrón.",
+  "dur": 5.71
+ },
+ "13": {
+  "mos": 4.279,
+  "viva": 5.65,
+  "texto": 1.0,
+  "oye": " Otro se habría enojado por el pantalón.  Él se preguntó, ¿por qué?",
+  "dur": 4.53
+ },
+ "18": {
+  "mos": 4.336,
+  "viva": 4.5,
+  "texto": 1.0,
+  "oye": " necesitaba agua para no calentarse de más y costaba miles de dólares.",
+  "dur": 4.91
+ },
+ "23": {
+  "mos": 4.015,
+  "viva": 4.63,
+  "texto": 1.0,
+  "oye": " que en realidad fue poco a poco, con muchas pruebas y mucha gente,  pero que Percy fue quien empujó la idea.",
+  "dur": 6.7
+ }
+}
