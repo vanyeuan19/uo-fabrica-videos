@@ -1,0 +1,21 @@
+name: Oir video
+# 24 dic 2026: transcribe salida-3d/<id>.mp4 para comparar la voz con el guion. Se lanza al cambiar historias3d/pedido-oir.txt (ids separados por espacio).
+on:
+  push:
+    branches: [main]
+    paths: ['historias3d/pedido-oir.txt']
+permissions:
+  contents: write
+jobs:
+  oir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            historias3d
+            salida-3d
+      - run: |
+          pip install -q faster-whisper; sudo apt-get install -y -qq ffmpeg >/dev/null; cd historias3d
+          for E in $(cat pedido-oir.txt); do cp ../salida-3d/$E.mp4 . && python3 oir.py $E; rm -f $E.mp4; done
+          cd ..; git config user.name Claude; git config user.email claude@ultraofertas.mx; git add --sparse salida-3d/*-voz.json; git commit -qm "Transcripción" && for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && break; sleep 4; done

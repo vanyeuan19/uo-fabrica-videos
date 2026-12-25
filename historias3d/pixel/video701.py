@@ -5,16 +5,18 @@ from escenario import *
 import sonido8 as Z
 CUAL, SAL = sys.argv[1], sys.argv[2]; VO = AQ+'/../voces/701'; R7 = json.load(open(AQ+'/../reparto701.json'))['personajes']
 TXT = {k: v for p in R7.values() for k, v in p['frases'].items()}; QUIEN = {k: p for p, d in R7.items() for k in d['frases']}
-TXT.update({'05': 'Bien fácil: entra a ultraofertas.mx /canales'})
-LIN = {'a': (('01', .45), ('02', 1.15), ('03', .95), ('04', .25), ('05', .6), ('06', .75), ('07', 1.75), ('08', 1.5)), 'b': (('11', 1.35), ('12', .8), ('13', 1.15), ('14', 1.25), ('15', .55), ('16', 1.45), ('17', 1.75), ('18', .6))}[CUAL]
+TXT.update({'05': 'Bien fácil: entra a ultraofertas.mx /canales', '06': 'Y toca WhatsApp, o Telegram. El que más uses.', '12': '¡A ver si le gana a mi ajolote de fuego!', '15': 'Aquí siempre hay una pila cargada. ¡Toma!', '17': '¡Otra vez me ganaste! ¿Revancha?'})
+REC = {'06': (0, 3.7), '12': (1.42, 9), '15': (1.8, 9), '17': (1.38, 9)}   # pedazo de la toma que se usa (para que dure menos)
+LIN = {'a': (('01', .45), ('02', 1.0), ('03', .8), ('04', .25), ('05', .5), ('06', .6), ('07', 1.5), ('08', 1.75)), 'b': (('11', 1.3), ('12', .65), ('13', 1.0), ('14', 1.1), ('15', .4), ('16', 1.2), ('17', 1.6), ('18', .6))}[CUAL]
 I, U, ENV = {}, {}, {}; t = 0
 for k, g in LIN:
-    p = f'{VO}/{k}.wav'
-    if os.path.exists(p):
+    p0 = f'{VO}/{k}.wav'; p = f'/tmp/v701-{k}.wav'
+    if os.path.exists(p0):       # sin silencios en las orillas y un pelín más ágil
+        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', p0, '-af', f'atrim={REC.get(k, (0, 9))[0]}:{REC.get(k, (0, 9))[1]},asetpts=N/SR/TB,'+'silenceremove=stop_periods=-1:stop_duration=0.2:stop_threshold=-38dB,silenceremove=start_periods=1:start_threshold=-42dB:start_silence=0.03,areverse,silenceremove=start_periods=1:start_threshold=-42dB:start_silence=0.06,areverse,atempo=1.08', '-c:a', 'pcm_s16le', p], check=True)
         w = wave.open(p); sr = w.getframerate(); a = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(float).reshape(-1, w.getnchannels())[:, 0]; U[k] = len(a)/sr; h = sr//FPS; e = np.array([np.sqrt(np.mean(a[i:i+h]**2)) for i in range(0, len(a)-h, h)]); ENV[k] = np.clip(e/np.percentile(e, 92), 0, 1)
     else: U[k] = .5+len(TXT[k])*.062; ENV[k] = abs(np.sin(np.arange(int(U[k]*FPS))*.7))
     t += g; I[k] = t; t += U[k]
-D = round(t+1.7, 2); F = {k: I[k]+U[k] for k in I}
+D = round(t+1.5, 2); F = {k: I[k]+U[k] for k in I}
 def hab(q, t):
     for k in I:
         i = int((t-I[k])*FPS)
@@ -150,8 +152,8 @@ else:
             T = pelea(MUE, carga=1.2).crop((0, 60, W, 193)); im = sala(t, T); e = s(CAS, CAS+.5, t); da = s(I['15']+U['15']*.72, I['15']+U['15']*.95, t); l = luz(t, hab('luz', t), 'bien', bi=60, bd=60+40*da, ci=60, cd=60-40*da, mira=1); ch = chema(t, hab('chema', t), bi=20+75*da, bd=70, ci=0, cd=30, mira=-1); pega(im, ch, 156, 260); pega(im, l, 56, 262)
             d = ImageDraw.Draw(im); caja(d, 170, 224, 214, 262, (172, 104, 66)); pega(im, cargador(t, 2 if da < .1 else 1).resize((46, 22), Image.NEAREST), 191, 226); pega(im, control(t, .08 if t < METE else 1).resize((46, 31), Image.NEAREST), 56, 238)
             if .05 < da < 1: px = 180+(66-180)*da; pega(im, pila(True, t), px, 190-math.sin(da*math.pi)*50+da*36)
-            if t < I['15']+U['15']*.66 and t > I['15']+.6:   # acercamiento al cargador
-                q = capa(116, 84); d = lapiz(q); d.rounded_rectangle((2, 2, 113, 81), 6, fill=CRE); d.rounded_rectangle((5, 5, 110, 78), 4, fill=(40, 150, 154)); pega(q, cargador(t, 2), 58, 66); k = rebote(I['15']+.6, I['15']+.9, t); pega(im, contorno(q), 100, 152+(1-k)*-150); texto(im, 'PILAS LISTAS', 100, 82+(1-k)*-150, F8, AMA)
+            if t < I['15']+U['15']*.72 and t > I['15']-.05:   # acercamiento al cargador
+                q = capa(116, 84); d = lapiz(q); d.rounded_rectangle((2, 2, 113, 81), 6, fill=CRE); d.rounded_rectangle((5, 5, 110, 78), 4, fill=(40, 150, 154)); pega(q, cargador(t, 2), 58, 66); k = rebote(I['15']-.05, I['15']+.2, t); pega(im, contorno(q), 100, 152+(1-k)*-150); texto(im, 'PILAS LISTAS', 100, 82+(1-k)*-150, F8, AMA)
             if t >= METE:                                   # clic: entra la pila
                 im = Image.new('RGBA', (W, H)); rayos(im, W/2, 160, t, (22, 96, 112), (30, 126, 136)); k = s(METE, METE+.2, t); c = control(t, 1 if k == 1 else .08); c = c.resize((c.width*2, c.height*2), Image.NEAREST); pega(im, c, W/2, 230+(3 if .2 < t-METE < .3 else 0)); 
                 if k < 1: p = pila(); pega(im, p.resize((p.width*2, p.height*2), Image.NEAREST), W/2, 40+110*k)
@@ -183,11 +185,11 @@ else:
         C = [(62, 66, 69), (59, 62, 66), (67, 71, 74), (69, 73, 76)]; A_ = [78, None, 81, 86, 85, None, 81, None, 74, 78, None, 81, 78, None, 74, None, 79, None, 83, 86, 91, None, 86, None, 81, 85, 88, None, 85, 81, None, 73]; B_ = [69, 69, 76, 69, 74, 69, 72, 71, 69, 69, 76, 69, 79, 76, 74, 71]; P = [(57, 60, 64), (57, 60, 64), (53, 57, 60), (55, 59, 62)]
         M.musica(0, ABR, C, [None], .1, .7, False); M.musica(SALE, AJO, C, A_, .17); M.musica(AJO, VS, P, [None, 69, None, 72, None, 71, None, 67], .2, .8); M.musica(VS, MUE, P, B_, .135, 1.1); M.musica(CAS, METE, C, [None, 74, None, 78, None, 76, None, 73], .2, .7); M.musica(I['16']-.35, GOL, P, B_, .125, 1.15); M.musica(GANA, D-.35, C, A_, .155, 1.05)
         [M.fx(Z.paso(), i*.09, .5) for i in range(8)]; M.fx(Z.rasga(), ABR-.05, .5); M.fx(Z.carga_(), ABR+.05, .16) if SALE-ABR > .5 else None; M.fx(Z.fanfarria(), SALE, .32); M.fx(Z.salto(), AJO+.2, .3); M.fx(Z.golpe(), AJO+.45, .4); M.fx(Z.golpe(), VS+.18, .7); M.fx(Z.carga_(), max(I['13'], F['13']-.9), .2); M.fx(Z.apaga(), MUE, .6); [M.fx(Z.cuad(1500, .07, .5, 5), MUE+.35+i*.5, .3) for i in range(3)]
-        M.fx(Z.moneda(), I['15']+.65, .25); M.fx(Z.salto(), I['15']+U['15']*.75, .35); M.fx(Z.golpe()[:9000], METE+.2, .5); M.fx(Z.ding(), METE+.25, .5); M.fx(Z.carga_(), GOL-.92, .28); M.fx(Z.rayo(), GOL, .7); M.fx(Z.explota(), GOL+.08, .6); M.fx(Z.fanfarria(), GOL+.6, .4); M.fx(Z.tono(), ELI+.3, .4); M.fx(Z.tono(), ELI+.45, .4); M.fx(Z.tono(), I['18']+U['18']*.62, .5); M.fx(Z.moneda(), F['18']+.25, .4)
+        M.fx(Z.moneda(), I['15'], .25); M.fx(Z.salto(), I['15']+U['15']*.75, .35); M.fx(Z.golpe()[:9000], METE+.2, .5); M.fx(Z.ding(), METE+.25, .5); M.fx(Z.carga_(), GOL-.92, .28); M.fx(Z.rayo(), GOL, .7); M.fx(Z.explota(), GOL+.08, .6); M.fx(Z.fanfarria(), GOL+.6, .4); M.fx(Z.tono(), ELI+.3, .4); M.fx(Z.tono(), ELI+.45, .4); M.fx(Z.tono(), I['18']+U['18']*.62, .5); M.fx(Z.moneda(), F['18']+.25, .4)
 print(CUAL, 'D', D, {k: round(v, 2) for k, v in I.items()})
 if len(sys.argv) > 3:
     ts = [float(x) for x in sys.argv[3].split(',')]; n = min(8, len(ts)); h = Image.new('RGB', (n*(W+4), (len(ts)+n-1)//n*(H+4)), (255, 255, 255)); [h.paste(cuadro(x).convert('RGB'), (i % n*(W+4), i//n*(H+4))) for i, x in enumerate(ts)]; h.save(SAL); sys.exit()
-M = Z.Mezcla(D); suena(M); [M.voz(f'{VO}/{k}.wav', I[k]) for k in I if os.path.exists(f'{VO}/{k}.wav')]; au = f'/tmp/701{CUAL}.m4a'; M.guarda(au)
+M = Z.Mezcla(D); suena(M); [M.voz(f'/tmp/v701-{k}.wav', I[k]) for k in I]; au = f'/tmp/701{CUAL}.m4a'; M.guarda(au)
 p = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W*E}x{H*E}', '-r', str(FPS), '-i', '-', '-i', au, '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-maxrate', '5500k', '-bufsize', '8M', '-pix_fmt', 'yuv420p', '-c:a', 'copy', '-movflags', '+faststart', '-shortest', SAL], stdin=subprocess.PIPE)
 for i in range(int(D*FPS)): p.stdin.write(grande(cuadro(i/FPS)).tobytes())
 p.stdin.close(); sys.exit(p.wait())
