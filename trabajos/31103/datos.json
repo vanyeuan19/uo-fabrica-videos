@@ -1,0 +1,78 @@
+{
+    "id": 31103,
+    "marca": "Hisense",
+    "modelo": "Pantalla 50 Pulgadas QLED",
+    "antes": 9749,
+    "precio": 5833,
+    "color": "#ff3d7f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41l8n+tcFmL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41yG-I6pzrL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51lhDuV+TNL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas renovar tu pantalla hoy?",
+            "voz": "¿Quieres el mejor entretenimiento en casa con colores más vivos?",
+            "sub": "¿Quieres el mejor entretenimiento en casa con colores más vivos?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Pantalla 50 Pulgadas QLED",
+            "detalle": "Resolución UHD 4K y Dolby Atmos",
+            "voz": "Conoce la pantalla Hisense de cincuenta pulgadas con tecnología QLED y resolución cuatro K para tu sala o recámara.",
+            "sub": "Conoce la pantalla Hisense de 50 pulgadas con tecnología QLED y resolución 4K para tu sala o recámara."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Color QLED",
+                    "Disfruta colores vivos y realistas"
+                ],
+                [
+                    "",
+                    "Dolby Vision y Atmos",
+                    "Imagen HDR y sonido envolvente"
+                ],
+                [
+                    "",
+                    "Escalado AI a 4K",
+                    "Claridad superior en contenido"
+                ]
+            ],
+            "voz": "Tiene color QLED para imágenes llenas de vida, Dolby Vision con Atmos para sonido envolvente y escalado inteligente a cuatro K.",
+            "sub": "Tiene color QLED para imágenes llenas de vida, Dolby Vision con Atmos para sonido envolvente y escalado inteligente a 4K."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Sala",
+                "Recámara",
+                "Entretenimiento"
+            ],
+            "voz": "Es ideal para mejorar tu experiencia visual con tecnología avanzada, control con Alexa y gran calidad de sonido.",
+            "sub": "Es ideal para mejorar tu experiencia visual con tecnología avanzada, control con Alexa y gran calidad de sonido."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba nueve mil setecientos cuarenta y nueve pesos. Hoy está en cinco mil ochocientos treinta y tres pesos. Te ahorras tres mil novecientos dieciséis.",
+            "sub": "Antes $9,749. Hoy $5,833. Te ahorras $3,916."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
