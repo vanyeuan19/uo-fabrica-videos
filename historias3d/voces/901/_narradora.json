@@ -1,0 +1,69 @@
+{
+ "_ref": [
+  "banco",
+  "narradora"
+ ],
+ "01": {
+  "mos": 4.435,
+  "viva": 4.53,
+  "texto": 1.0,
+  "oye": " Este anime empezó siendo puros bloques.  Mira en qué se convierte.",
+  "dur": 4.12
+ },
+ "02": {
+  "mos": 4.184,
+  "viva": 4.11,
+  "texto": 0.954,
+  "oye": " Primero, la Sotea y todo un pueblo atrás.",
+  "dur": 3.69
+ },
+ "03": {
+  "mos": 4.362,
+  "viva": 4.58,
+  "texto": 1.0,
+  "oye": " Luego llegan Luz y su abuelo Chema.",
+  "dur": 2.17
+ },
+ "04": {
+  "mos": 4.286,
+  "viva": 3.92,
+  "texto": 1.0,
+  "oye": " Ahora sí, color.",
+  "dur": 1.6
+ },
+ "05": {
+  "mos": 4.371,
+  "viva": 3.96,
+  "texto": 1.0,
+  "oye": " bugambilias, un nopal y hasta un gato dormido.",
+  "dur": 3.72
+ },
+ "06": {
+  "mos": 4.25,
+  "viva": 3.61,
+  "texto": 1.0,
+  "oye": " Con el sol del atardecer todo cambia.",
+  "dur": 2.32
+ },
+ "07": {
+  "mos": 4.36,
+  "viva": 4.0,
+  "texto": 1.0,
+  "oye": " y con tantito viento, cobra vida.",
+  "dur": 2.9
+ },
+ "08": {
+  "mos": 3.668,
+  "viva": 5.2,
+  "texto": 1.0,
+  "oye": " Ojo con ese papel picado.",
+  "dur": 1.59
+ },
+ "12": {
+  "mos": 4.409,
+  "viva": 5.19,
+  "texto": 1.0,
+  "oye": " ¿Cuál paso te gustó más? Cuéntame.",
+  "dur": 2.32
+ }
+}
