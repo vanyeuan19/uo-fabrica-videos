@@ -1,0 +1,69 @@
+{
+ "id": "cierre",
+ "personajes": {
+  "luz": {
+   "banco": "luz",
+   "voz": "A cute cheerful high-pitched cartoon character voice for a little girl in an animated family film, native Mexican accent, bright, joyful, excited.",
+   "muestra": "¡Miren, miren! ¡La estrella está brillando otra vez, y viene directo a mi casa!",
+   "viveza": 5.0,
+   "frases": {
+    "l11": "Somos UltraOfertas: buscamos ofertas y te avisamos gratis.",
+    "l12": "Somos UltraOfertas, la comunidad que comparte ofertas y cupones.",
+    "l13": "En UltraOfertas buscamos ofertas todos los días, y las compartimos gratis.",
+    "l21": "¡Únete gratis a nuestros canales!",
+    "l22": "Únete en ultraofertas punto eme equis, diagonal, canales.",
+    "l31": "¿Y esa pila, de dónde salió, abuelo?"
+   },
+   "tono": {
+    "l11": "friendly, natural, smiling",
+    "l12": "warm, proud, natural",
+    "l13": "casual, natural, like telling a friend",
+    "l21": "joyful, inviting",
+    "l22": "clear, friendly, not rushed",
+    "l31": "curious"
+   }
+  },
+  "chema": {
+   "banco": "chema",
+   "voz": "Mexican farmer around 66 from a small town, native rural Mexican accent, natural husky warm voice, talks like a real grandfather, a bit worried, friendly.",
+   "muestra": "¡Buenas noches, muchachos! ¡Qué bueno que los encuentro! Ando manejando desde bien temprano, con mis naranjas... ¿y ustedes qué hacen aquí, con este frío?",
+   "viveza": 4.8,
+   "frases": {
+    "c11": "Somos UltraOfertas: buscamos ofertas y te avisamos gratis.",
+    "c12": "Somos UltraOfertas, la comunidad que comparte ofertas y cupones.",
+    "c13": "En UltraOfertas buscamos ofertas todos los días, y las compartimos gratis.",
+    "c21": "¡Únete gratis a nuestros canales!",
+    "c22": "Únete en ultraofertas punto eme equis, diagonal, canales.",
+    "c32": "De mi cargador doble, para control de Xbox. ¡Siempre tengo una lista!"
+   },
+   "tono": {
+    "c11": "friendly, natural, smiling",
+    "c12": "warm, proud, natural",
+    "c13": "casual, natural, like telling a friend",
+    "c21": "joyful, inviting",
+    "c22": "clear, friendly, not rushed",
+    "c32": "proud, playful"
+   }
+  },
+  "narradora": {
+   "banco": "narradora",
+   "voz": "Mexican woman around 30, native Mexico City accent, relaxed natural human voice, chatting with a close friend at home, easy smile, normal conversational pace. Not a narrator, not an announcer.",
+   "muestra": "Oye, ¿te acuerdas de la casa de mi abuelita? Pues fíjate que ayer pasé por ahí, ¡y seguía igualita! Hasta la puerta azul... me dio mucho gusto, la verdad.",
+   "viveza": 4.5,
+   "frases": {
+    "n11": "Somos UltraOfertas: buscamos ofertas y te avisamos gratis.",
+    "n12": "Somos UltraOfertas, la comunidad que comparte ofertas y cupones.",
+    "n13": "En UltraOfertas buscamos ofertas todos los días, y las compartimos gratis.",
+    "n21": "¡Únete gratis a nuestros canales!",
+    "n22": "Únete en ultraofertas punto eme equis, diagonal, canales."
+   },
+   "tono": {
+    "n11": "friendly, natural, smiling",
+    "n12": "warm, proud, natural",
+    "n13": "casual, natural, like telling a friend",
+    "n21": "joyful, inviting",
+    "n22": "clear, friendly, not rushed"
+   }
+  }
+ }
+}
