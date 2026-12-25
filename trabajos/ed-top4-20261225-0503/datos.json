@@ -1,0 +1,90 @@
+{
+    "plantilla": "top4",
+    "color": "#ffe600",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precios al momento de publicar; pueden cambiar.",
+    "tts": "gemini",
+    "voz_edge": "es-MX-DaliaNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "titulo": "TOP 5",
+            "detalle": "Videojuegos · Navidad",
+            "voz": "Las 5 mejores ofertas en videojuegos de esta Navidad. Quédate hasta la número uno.",
+            "sub": "Las 5 mejores ofertas en videojuegos de esta Navidad. Quédate hasta la número 1",
+            "kicker": "NAVIDAD"
+        },
+        {
+            "tipo": "item",
+            "n": 5,
+            "img": "img_0.jpg",
+            "nombre": "Just Dance Decades of Hits Nintendo",
+            "antes": 899,
+            "precio": 548.49,
+            "pct": 39,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-XXAK",
+            "voz": "Número 5: Just Dance Decades of Hits Nintendo, de 899 a 548 pesos.",
+            "sub": "Número 5: Just Dance Decades of Hits Nintendo, de $899 a $548"
+        },
+        {
+            "tipo": "item",
+            "n": 4,
+            "img": "img_1.jpg",
+            "nombre": "Turtle Beach Afterglow Wave Control Inalámbr…",
+            "antes": 1499,
+            "precio": 896.58,
+            "pct": 40,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-XWKJ",
+            "voz": "Número 4: Turtle Beach Afterglow Wave Control, de 1,499 a 897 pesos.",
+            "sub": "Número 4: Turtle Beach Afterglow Wave Control Inalámbr…, de $1,499 a $897"
+        },
+        {
+            "tipo": "item",
+            "n": 3,
+            "img": "img_2.jpg",
+            "nombre": "Assassin's Creed III Remastered Nintendo Swi…",
+            "antes": 699,
+            "precio": 395.12,
+            "pct": 43,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-Y4RN",
+            "voz": "Número 3: Assassin's Creed III Remastered Nintendo, de 699 a 395 pesos.",
+            "sub": "Número 3: Assassin's Creed III Remastered Nintendo Swi…, de $699 a $395"
+        },
+        {
+            "tipo": "item",
+            "n": 2,
+            "img": "img_3.jpg",
+            "nombre": "Turtle Beach Rematch Wireless Super Mario",
+            "antes": 1499,
+            "precio": 805.81,
+            "pct": 46,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-XWBT",
+            "voz": "Número 2: Turtle Beach Rematch Wireless Super Mario, de 1,499 a 806 pesos.",
+            "sub": "Número 2: Turtle Beach Rematch Wireless Super Mario, de $1,499 a $806"
+        },
+        {
+            "tipo": "item",
+            "n": 1,
+            "img": "img_4.jpg",
+            "nombre": "NBA 2K26 Nintendo Switch 2",
+            "antes": 949,
+            "precio": 469,
+            "pct": 51,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-YFD8",
+            "voz": "Número 1: NBA 2K26 Nintendo Switch 2, de 949 a 469 pesos.",
+            "sub": "Número 1: NBA 2K26 Nintendo Switch 2, de $949 a $469"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Cuál te llevas? Del 1 al 5",
+            "voz": "Los enlaces están en ultraofertas punto eme equis. ¿Cuál te llevas? Comenta su número.",
+            "sub": "Los enlaces están en ultraofertas.mx. ¿Cuál te llevas? Comenta su número"
+        }
+    ],
+    "voz": "Kore",
+    "audio_unico": "voz_completa.wav"
+}
