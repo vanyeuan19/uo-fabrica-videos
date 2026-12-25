@@ -1,0 +1,419 @@
+{
+ "id": "804",
+ "personajes": {
+  "n0a": {
+   "banco": "narradora",
+   "voz": "",
+   "muestra": "",
+   "viveza": 5.0,
+   "frases": {
+    "001": "¿Qué tienen en común los nachos, el velcro, y el pegamento más terco del mundo?",
+    "002": "Que nadie los estaba buscando. Nacieron de un error, de un descuido, ¡o de pura hambre!",
+    "003": "Te voy a contar diez historias. Una resultó ser mentira, y dos nacieron en México.",
+    "004": "Y quédate, porque la número uno se inventó con lo que quedaba en la cocina.",
+    "011": "Diez inventos, y casi ninguno salió como lo planearon."
+   },
+   "tono": {
+    "001": "chatting with a friend, amused, lively, natural",
+    "002": "chatting with a friend, amused, lively, natural",
+    "003": "chatting with a friend, amused, lively, natural",
+    "004": "chatting with a friend, amused, lively, natural",
+    "011": "chatting with a friend, amused, lively, natural"
+   }
+  },
+  "n0b": {
+   "banco": "narradora",
+   "voz": "",
+   "muestra": "",
+   "viveza": 5.0,
+   "frases": {
+    "012": "Así que la próxima vez que algo te salga mal, ¡míralo dos veces!",
+    "013": "¿Cuál no te sabías? Escríbeme el número."
+   },
+   "tono": {
+    "012": "chatting with a friend, amused, lively, natural",
+    "013": "chatting with a friend, amused, lively, natural"
+   }
+  },
+  "n1a": {
+   "banco": "narradora",
+   "voz": "",
+   "muestra": "",
+   "viveza": 5.0,
+   "frases": {
+    "101": "Este invento lo rechazaron por una razón absurda: ¡pegaba demasiado!",
+    "102": "En mil novecientos cuarenta y dos, el químico Harry Coover buscaba un plástico transparente.",
+    "103": "Probó una sustancia nueva, y fue un desastre. Todo lo que tocaba, se quedaba pegado.",
+    "104": "Así que la descartaron, y siguieron con otra cosa.",
+    "105": "Nueve años después, su equipo la volvió a probar. Y un ayudante pegó, sin querer, dos piezas de un aparato carísimo."
+   },
+   "tono": {
+    "101": "chatting with a friend, amused, lively, natural",
+    "102": "chatting with a friend, amused, lively, natural",
+    "103": "chatting with a friend, amused, lively, natural",
+    "104": "chatting with a friend, amused, lively, natural",
+    "105": "chatting with a friend, amused, lively, natural"
+   }
+  },
+  "n1b": {
+   "banco": "narradora",
+   "voz": "",
+   "muestra": "",
+   "viveza": 5.0,
+   "frases": {
+    "106": "¡No había forma de separarlas! El ayudante, angustiado. Pero a Coover se le prendió el foco.",
+    "107": "Pegaba sin calor, y sin prensar. ¡Eso no era un defecto, era un superpoder!",
+    "108": "Salió a la venta en mil novecientos cincuenta y ocho. Hoy lo conoces como pegamento instantáneo.",
+    "109": "¿Y tú? ¿Ya te pegaste los dedos alguna vez?"
+   },
+   "tono": {
+    "106": "chatting with a friend, amused, lively, natural",
+    "107": "chatting with a friend, amused, lively, natural",
+    "108": "chatting with a friend, amused, lively, natural",
+    "109": "chatting with a friend, amused, lively, natural"
+   }
+  },
+  "n2a": {
+   "banco": "narradora",
+   "voz": "",
+   "muestra": "",
+   "viveza": 5.0,
+   "frases": {
+    "201": "Un resorte se cayó de una repisa, y en vez de quedarse tirado, ¡se fue caminando!",
+    "202": "Era mil novecientos cuarenta y tres. El ingeniero Richard James buscaba cómo sostener los aparatos de los barcos cuando había mar picado.",
+    "203": "Vio aquel resorte dando pasitos, y pensó que ahí había un juguete.",
+    "204": "Su esposa Betty le encontró nombre en el diccionario. Y mandaron hacer cuatrocientos.",
+    "205": "Los pusieron en una tienda grande, en Filadelfia. ¡Y nadie los pelaba!"
+   },
+   "tono": {
+    "201": "chatting with a friend, amused, lively, natural",
+    "202": "chatting with a friend, amused, lively, natural",
+    "203": "chatting with a friend, amused, lively, natural",
+    "204": "chatting with a friend, amused, lively, natural",
+    "205": "chatting with a friend, amused, lively, natural"
+   }
+  },
+  "n2b": {
+   "banco": "narradora",
+   "voz": "",
+   "muestra": "",
+   "viveza": 5.0,
+   "frases": {
+    "206": "Entonces Richard armó una rampa, y soltó uno frente a la gente.",
+    "207": "¡Se vendieron los cuatrocientos en noventa minutos!",
+    "208": "Con los años, se vendieron cientos de millones.",
+    "209": "¿Tú tuviste uno? ¿Cuánto te duró sin enredarse?"
+   },
+   "tono": {
+    "206": "chatting with a friend, amused, lively, natural",
+    "207": "chatting with a friend, amused, lively, natural",
+    "208": "chatting with a friend, amused, lively, natural",
+    "209": "chatting with a friend, amused, lively, natural"
+   }
+  },
+  "n3a": {
+   "banco": "narradora",
+   "voz": "",
+   "muestra": "",
+   "viveza": 5.0,
+   "frases": {
+    "301": "La masita de colores de tu infancia nació para limpiar paredes.",
+    "302": "Antes, muchas casas se calentaban con carbón, y el tapiz se llenaba de hollín.",
+    "303": "Una empresa de Cincinnati vendía una masa suave. La rodabas por la pared, ¡y se llevaba la mugre!",
+    "304": "Pero la gente dejó el carbón. Ya no había hollín, y la empresa se iba a pique.",
+    "305": "Entonces Kay Zufall, maestra de preescolar, leyó que con esa masa se podían hacer adornos."
+   },
+   "tono": {
+    "301": "chatting with a friend, amused, lively, natural",
+    "302": "chatting with a friend, amused, lively, natural",
+    "303": "chatting with a friend, amused, lively, natural",
+    "304": "chatting with a friend, amused, lively, natural",
+    "305": "chatting with a friend, amused, lively, natural"
+   }
+  },
+  "n3b": {
+   "banco": "narradora",
+   "voz": "",
+   "muestra": "",
+   "viveza": 5.0,
+   "frases": {
+    "306": "Se la dio a sus alumnos, ¡y no la querían soltar!",
+    "307": "Kay le avisó a su cuñado, que era de la empresa. Le pusieron color, y ella ayudó a ponerle nombre.",
+    "308": "En mil novecientos cincuenta y seis salió como juguete. Desde entonces, se han vendido miles de millones de botes.",
+    "309": "¿De qué color era la que siempre se te secaba?"
+   },
+   "tono": {
+    "306": "chatting with a friend, amused, lively, natural",
+    "307": "chatting with a friend, amused, lively, natural",
+    "308": "chatting with a friend, amused, lively, natural",
+    "309": "chatting with a friend, amused, lively, natural"
+   }
+  },
+  "n4a": {
+   "banco": "narradora",
+   "voz": "",
+   "muestra": "",
+   "viveza": 5.0,
+   "frases": {
+    "401": "Un tanque lleno de gas, del que no salía nada.",
+    "402": "Seis de abril de mil novecientos treinta y ocho. El equipo del químico Roy Plunkett abrió la llave, ¡y ni un soplido!",
+    "403": "Lo raro es que el tanque pesaba como si siguiera lleno.",
+    "404": "Otro lo habría tirado. ¡Ellos lo cortaron con una segueta!",
+    "405": "Adentro había un polvo blanco, resbaloso, al que casi nada se le pegaba. Eso es el teflón."
+   },
+   "tono": {
+    "401": "chatting with a friend, amused, lively, natural",
+    "402": "chatting with a friend, amused, lively, natural",
+    "403": "chatting with a friend, amused, lively, natural",
+    "404": "chatting with a friend, amused, lively, natural",
+    "405": "chatting with a friend, amused, lively, natural"
+   }
+  },
+  "n4b": {
+   "banco": "narradora",
+   "voz": "",
+   "muestra": "",
+   "viveza": 5.0,
+   "frases": {
+    "406": "Durante años, casi nadie pensó en la cocina.",
+    "407": "Hasta que en Francia, el ingeniero Marc Grégoire lo usó en su equipo de pesca. Y fue su esposa, Colette, la que pensó en los sartenes.",
+    "408": "En los años cincuenta empezaron a venderlos. ¡Y el huevo, por fin, dejó de pegarse!",
+    "409": "¿En tu casa quién talla el sartén? ¿Tú, o nadie?"
+   },
+   "tono": {
+    "406": "chatting with a friend, amused, lively, natural",
+    "407": "chatting with a friend, amused, lively, natural",
+    "408": "chatting with a friend, amused, lively, natural",
+    "409": "chatting with a friend, amused, lively, natural"
+   }
+  },
+  "n5a": {
+   "banco": "narradora",
+   "voz": "",
+   "muestra": "",
+   "viveza": 5.0,
+   "frases": {
+    "501": "La paleta helada la inventó un niño de once años, porque se le olvidó recoger su vaso.",
+    "502": "Fue en mil novecientos cinco, en California. Frank Epperson preparó un refresco en polvo, y lo revolvió con un palito.",
+    "503": "Lo dejó en el porche. ¡Y esa noche hizo un frío tremendo!",
+    "504": "En la mañana, el vaso estaba congelado, ¡con el palito adentro!",
+    "505": "Lo sacó, lo probó, y se lo presumió a sus amigos."
+   },
+   "tono": {
+    "501": "chatting with a friend, amused, lively, natural",
+    "502": "chatting with a friend, amused, lively, natural",
+    "503": "chatting with a friend, amused, lively, natural",
+    "504": "chatting with a friend, amused, lively, natural",
+    "505": "chatting with a friend, amused, lively, natural"
+   }
+  },
+  "n5b": {
+   "banco": "narradora",
+   "voz": "",
+   "muestra": "",
+   "viveza": 5.0,
+   "frases": {
+    "506": "Pasaron dieciocho años. Frank ya era papá cuando por fin pidió la patente.",
+    "507": "Él quería ponerle un pedacito de su apellido. Pero sus hijos le decían de otra forma, ¡y ganaron ellos!",
+    "508": "Su nombre en inglés viene de ahí. Es algo así como el hielito de papá.",
+    "509": "¿Y la tuya? ¿De agua, o de leche?"
+   },
+   "tono": {
+    "506": "chatting with a friend, amused, lively, natural",
+    "507": "chatting with a friend, amused, lively, natural",
+    "508": "chatting with a friend, amused, lively, natural",
+    "509": "chatting with a friend, amused, lively, natural"
+   }
+  },
+  "n6a": {
+   "banco": "narradora",
+   "voz": "",
+   "muestra": "",
+   "viveza": 5.0,
+   "frases": {
+    "601": "La ensalada César no es romana, ni tiene que ver con Julio César. ¡Es de Tijuana!",
+    "602": "Cuatro de julio de mil novecientos veinticuatro. El restaurante del italiano César Cardini estaba a reventar.",
+    "603": "Era día de fiesta en Estados Unidos, y muchísima gente había cruzado la frontera.",
+    "604": "Y en la cocina, cuentan, ya casi no quedaba nada.",
+    "605": "Lechuga, pan tostado, queso, huevo, limón, y aceite con ajo."
+   },
+   "tono": {
+    "601": "chatting with a friend, amused, lively, natural",
+    "602": "chatting with a friend, amused, lively, natural",
+    "603": "chatting with a friend, amused, lively, natural",
+    "604": "chatting with a friend, amused, lively, natural",
+    "605": "chatting with a friend, amused, lively, natural"
+   }
+  },
+  "n6b": {
+   "banco": "narradora",
+   "voz": "",
+   "muestra": "",
+   "viveza": 5.0,
+   "frases": {
+    "606": "César llevó todo al comedor, y lo revolvió enfrente de la gente, ¡como si fuera un show!",
+    "607": "Les encantó. Aunque ojo: hay quien dice que la receta era de la mamá de uno de sus cocineros.",
+    "608": "Lo que casi nadie discute es el lugar. Más de cien años después, se sigue sirviendo en Tijuana.",
+    "609": "¿Tú sabías que era mexicana?"
+   },
+   "tono": {
+    "606": "chatting with a friend, amused, lively, natural",
+    "607": "chatting with a friend, amused, lively, natural",
+    "608": "chatting with a friend, amused, lively, natural",
+    "609": "chatting with a friend, amused, lively, natural"
+   }
+  },
+  "n7a": {
+   "banco": "narradora",
+   "voz": "",
+   "muestra": "",
+   "viveza": 5.0,
+   "frases": {
+    "701": "A todos nos contaron mal la historia de las papas fritas.",
+    "702": "Dicen que en mil ochocientos cincuenta y tres, un millonario regresó sus papas, por gruesas.",
+    "703": "Y que el cocinero, George Crum, bien enojado, las cortó delgaditas, las frió de más, ¡y les echó un montón de sal!",
+    "704": "Para su sorpresa, al millonario le fascinaron. Y así nacieron las papas de bolsa.",
+    "705": "Qué buena historia. ¡Lástima que no cuadra!"
+   },
+   "tono": {
+    "701": "chatting with a friend, amused, lively, natural",
+    "702": "chatting with a friend, amused, lively, natural",
+    "703": "chatting with a friend, amused, lively, natural",
+    "704": "chatting with a friend, amused, lively, natural",
+    "705": "chatting with a friend, amused, lively, natural"
+   }
+  },
+  "n7b": {
+   "banco": "narradora",
+   "voz": "",
+   "muestra": "",
+   "viveza": 5.0,
+   "frases": {
+    "706": "Porque en mil ochocientos diecisiete, treinta y seis años antes, un libro inglés ya traía la receta.",
+    "707": "George Crum sí existió, y era un gran cocinero. En su restaurante había una canasta de papas en cada mesa.",
+    "708": "No las inventó. Pero ayudó a volverlas famosas.",
+    "709": "¿Las tuyas? ¿Con limón, con chile, o con todo?"
+   },
+   "tono": {
+    "706": "chatting with a friend, amused, lively, natural",
+    "707": "chatting with a friend, amused, lively, natural",
+    "708": "chatting with a friend, amused, lively, natural",
+    "709": "chatting with a friend, amused, lively, natural"
+   }
+  },
+  "n8a": {
+   "banco": "narradora",
+   "voz": "",
+   "muestra": "",
+   "viveza": 5.0,
+   "frases": {
+    "801": "Un perro lleno de bolitas espinosas nos dio el cierre de tus tenis.",
+    "802": "En mil novecientos cuarenta y uno, el suizo George de Mestral salió al monte con su perro.",
+    "803": "Regresaron cubiertos de abrojos, de esos que se pegan al pantalón y no se quitan.",
+    "804": "Cualquiera habría renegado. ¡Él puso uno en el microscopio!",
+    "805": "Y vio cientos de ganchitos, bien agarrados de la tela."
+   },
+   "tono": {
+    "801": "chatting with a friend, amused, lively, natural",
+    "802": "chatting with a friend, amused, lively, natural",
+    "803": "chatting with a friend, amused, lively, natural",
+    "804": "chatting with a friend, amused, lively, natural",
+    "805": "chatting with a friend, amused, lively, natural"
+   }
+  },
+  "n8b": {
+   "banco": "narradora",
+   "voz": "",
+   "muestra": "",
+   "viveza": 5.0,
+   "frases": {
+    "806": "Entonces lo imaginó: ganchos de un lado, y rizos del otro.",
+    "807": "Muchos se rieron de él. Tardó años en lograrlo, y el nylon fue la clave.",
+    "808": "Lo patentó en mil novecientos cincuenta y cinco. Velcro junta dos palabras en francés: terciopelo, y gancho.",
+    "809": "¿A poco no lo abres y lo cierras nomás por el ruidito?"
+   },
+   "tono": {
+    "806": "chatting with a friend, amused, lively, natural",
+    "807": "chatting with a friend, amused, lively, natural",
+    "808": "chatting with a friend, amused, lively, natural",
+    "809": "chatting with a friend, amused, lively, natural"
+   }
+  },
+  "n9a": {
+   "banco": "narradora",
+   "voz": "",
+   "muestra": "",
+   "viveza": 5.0,
+   "frases": {
+    "901": "¿Para qué sirve un pegamento que no pega bien? ¡Para hacer historia!",
+    "902": "En mil novecientos sesenta y ocho, Spencer Silver buscaba uno muy fuerte. Le salió uno tan débil, que se despegaba con un dedo.",
+    "903": "Durante años lo presumió en su empresa, y nadie supo para qué usarlo.",
+    "904": "Pero su compañero Art Fry cantaba en un coro.",
+    "905": "Y cada vez que abría su libro, ¡se le caían los papelitos con los que marcaba las canciones!"
+   },
+   "tono": {
+    "901": "chatting with a friend, amused, lively, natural",
+    "902": "chatting with a friend, amused, lively, natural",
+    "903": "chatting with a friend, amused, lively, natural",
+    "904": "chatting with a friend, amused, lively, natural",
+    "905": "chatting with a friend, amused, lively, natural"
+   }
+  },
+  "n9b": {
+   "banco": "narradora",
+   "voz": "",
+   "muestra": "",
+   "viveza": 5.0,
+   "frases": {
+    "906": "Hasta que se acordó del pegamento flojito. Se pegaba, se quitaba, ¡y no rompía la hoja!",
+    "907": "¿Y por qué amarillas? Porque en el laboratorio de al lado, solo había papel amarillo.",
+    "908": "Salieron a la venta en mil novecientos ochenta. Hoy hay notitas en todas las oficinas.",
+    "909": "¿Tú qué tienes apuntado en la tuya?"
+   },
+   "tono": {
+    "906": "chatting with a friend, amused, lively, natural",
+    "907": "chatting with a friend, amused, lively, natural",
+    "908": "chatting with a friend, amused, lively, natural",
+    "909": "chatting with a friend, amused, lively, natural"
+   }
+  },
+  "n10a": {
+   "banco": "narradora",
+   "voz": "",
+   "muestra": "",
+   "viveza": 5.0,
+   "frases": {
+    "1001": "Los nachos se llaman así por un señor que se llamaba Ignacio. ¡Nacho!",
+    "1002": "Piedras Negras, Coahuila, mil novecientos cuarenta y tres. Ignacio Anaya recibía a los clientes en el Club Victoria.",
+    "1003": "Llegó un grupo de señoras del otro lado de la frontera, con mucha hambre. ¡Y el cocinero no aparecía!",
+    "1004": "Nacho no las iba a dejar ir así. Se metió él mismo a la cocina.",
+    "1005": "Encontró tortillas fritas, queso, y chiles jalapeños. Todo junto, ¡y al horno!"
+   },
+   "tono": {
+    "1001": "chatting with a friend, amused, lively, natural",
+    "1002": "chatting with a friend, amused, lively, natural",
+    "1003": "chatting with a friend, amused, lively, natural",
+    "1004": "chatting with a friend, amused, lively, natural",
+    "1005": "chatting with a friend, amused, lively, natural"
+   }
+  },
+  "n10b": {
+   "banco": "narradora",
+   "voz": "",
+   "muestra": "",
+   "viveza": 5.0,
+   "frases": {
+    "1006": "Les fascinó. Y cuando hubo que ponerle nombre, quedó: nachos especiales.",
+    "1007": "Nunca los patentó. Decía que era solo un bocadillo, para tener contentos a sus clientes.",
+    "1008": "Hoy se comen en todo el mundo. Y Piedras Negras les hace su propio festival.",
+    "1009": "¿Los tuyos con jalapeño, o sin jalapeño?"
+   },
+   "tono": {
+    "1006": "chatting with a friend, amused, lively, natural",
+    "1007": "chatting with a friend, amused, lively, natural",
+    "1008": "chatting with a friend, amused, lively, natural",
+    "1009": "chatting with a friend, amused, lively, natural"
+   }
+  }
+ }
+}
