@@ -59,11 +59,15 @@ import importlib; sys.path.insert(0, '.'); SRC = getattr(importlib.import_module
 for k, (a, b) in F_.items():
     r = SRC.get(k, f'../voces/{I}/{k}.wav')
     if not os.path.exists(r): falta.append(k); continue
-    raw = subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', r, '-af', 'highpass=f=75,acompressor=threshold=-20dB:ratio=2.5:attack=8:release=140,loudnorm=I=-15:TP=-1.5', '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True).stdout; x = np.frombuffer(raw, np.float32); i = int(a*SR); x = x[:N-i]; voz[i:i+len(x)] += x
+    raw = subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', r, '-af', 'highpass=f=120,equalizer=f=280:t=q:w=1:g=-3,equalizer=f=2600:t=q:w=0.8:g=5,acompressor=threshold=-24dB:ratio=3:attack=6:release=110:knee=6', '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True).stdout; x = np.frombuffer(raw, np.float32); ee = np.sqrt(np.convolve(x**2, np.ones(2205)/2205, 'same')); x = x*(.20/np.sqrt(np.mean(ee[ee > ee.max()*.18]**2))); i = int(a*SR); x = x[:N-i]; voz[i:i+len(x)] += x
 ev = np.sqrt(np.convolve(voz**2, np.ones(8820)/8820, 'same')); dk = 1-.60*np.clip(ev/.05, 0, 1); bed /= np.abs(bed).max(); fx /= max(1, np.abs(fx).max()/1.1)
 for i in range(3): put(fx, caja(84+4*i), E['cierre'][0]+1.0+i*.55, .16)
 put(fx, pop(220), p('29'), .4)
-fin(bed*dk[:, None]*.34+fx*(1-.40*np.clip(ev/.05, 0, 1))[:, None]*.62+voz[:, None]*.95, D, f'{I}.m4a', 1.0); 
-# volumen para teléfono: -13 LUFS, pico -1.5 dBTP (Sergio, 24 dic: los de píxeles se oían bajo)
-m = json.loads(subprocess.run(['ffmpeg', '-hide_banner', '-i', f'{I}.m4a', '-af', 'loudnorm=I=-13:TP=-1.5:LRA=7:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr.split('Parsed_loudnorm')[-1].split(']', 1)[1].split('[')[0]); L = 'loudnorm=I=-13:TP=-1.8:LRA=7:measured_I=%s:measured_TP=%s:measured_LRA=%s:measured_thresh=%s:offset=%s' % (m['input_i'], m['input_tp'], m['input_lra'], m['input_thresh'], m['target_offset'])
-subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', f'{I}.m4a', '-af', L, '-ar', '44100', '-c:a', 'aac', '-b:a', '192k', f'{I}b.m4a'], check=True); os.replace(f'{I}b.m4a', f'{I}.m4a'); print(I, 'sonido', D, 'faltan voces:', falta)
+Fq = np.fft.rfftfreq(N, 1/SR); bed = np.stack([np.fft.irfft(np.fft.rfft(bed[:, c])/np.sqrt(1+(110/np.maximum(Fq, 1))**4), N) for c in (0, 1)], 1); bed /= np.abs(bed).max()
+m = (bed*(1-.66*np.clip(ev/.05, 0, 1))[:, None]*.27+fx*(1-.45*np.clip(ev/.05, 0, 1))[:, None]*.36+voz[:, None]); n = int(.5*SR); m[-n:] *= np.linspace(1, 0, n)[:, None]; m = m.astype(np.float32); g = 0
+# volumen para teléfono: -12 LUFS, pico -1.5 dBTP (GUIA.md, Sergio 24 dic)
+for _ in range(5):
+    F2 = f'volume={g:.2f}dB,aresample=176400,alimiter=limit={10**(-2.0/20):.4f}:attack=5:release=70:level=0,aresample={SR}'
+    q = subprocess.run(['ffmpeg', '-hide_banner', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', '-af', F2+',ebur128', '-f', 'null', '-'], input=m.tobytes(), capture_output=True).stderr.decode(); lu = float(q[q.rindex('I:')+2:].split()[0]); g += -12-lu
+    if abs(-12-lu) < .15: break
+subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', '-af', F2, '-ar', str(SR), '-c:a', 'aac', '-b:a', '192k', f'{I}.m4a'], input=m.tobytes(), check=True); print(I, 'sonido', D, 'LUFS', lu, 'faltan voces:', falta)

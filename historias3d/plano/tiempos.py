@@ -1,6 +1,8 @@
 """tiempos.py <id> [sin]: une las voces voces/<id>/<nn>.wav, saca el tiempo de cada palabra (Whisper) y arma tiempos<id>.json. «sin» = tiempos inventados para probar el dibujo."""
 import sys, json, os, re, wave, difflib, unicodedata, importlib
 I = sys.argv[1]; F = importlib.import_module('guion'+I).F; E = importlib.import_module('escenas'+I); sin = len(sys.argv) > 2; V = f'../voces/{I}'
+import subprocess, numpy as np
+oido = lambda r: np.frombuffer(subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', r, '-ac', '1', '-ar', '16000', '-f', 's16le', '-'], capture_output=True, check=True).stdout, np.int16).astype(np.float32)/32768
 nz = lambda x: re.sub(r'[^a-z0-9]', '', unicodedata.normalize('NFD', x.lower()).encode('ascii', 'ignore').decode())
 PA = getattr(importlib.import_module('guion'+I), 'PAUSA', {}); t = .15; fr = {}; pal = []; es = []; dic = dict(F); wm = None
 if not sin: from faster_whisper import WhisperModel; wm = WhisperModel('small', device='cpu', compute_type='int8')
@@ -10,7 +12,7 @@ for f, ks, _ in E.SC:
         W = dic[k].split()
         if sin: d = len(dic[k])*.062+.3; pos = [(0, d)]; tot = sum(len(w)+2 for w in W); x = 0; seg = []; [seg.append((d*x/tot, d*(x := x+len(w)+2)/tot)) for w in W]
         else:
-            r_ = getattr(importlib.import_module('guion'+I), 'SRC', {}).get(k, f'{V}/{k}.wav'); w_ = wave.open(r_); d = w_.getnframes()/w_.getframerate(); O = [(nz(q.word), q.start, q.end) for s_ in wm.transcribe(r_, language='es', word_timestamps=True, beam_size=5, initial_prompt=dic[k])[0] for q in s_.words]; O = [o for o in O if o[0]]; N = [nz(w) for w in W]; seg = [None]*len(W)
+            r_ = getattr(importlib.import_module('guion'+I), 'SRC', {}).get(k, f'{V}/{k}.wav'); w_ = wave.open(r_); d = w_.getnframes()/w_.getframerate(); O = [(nz(q.word), q.start, q.end) for s_ in wm.transcribe(oido(r_), language='es', word_timestamps=True, beam_size=5, initial_prompt=dic[k])[0] for q in s_.words]; O = [o for o in O if o[0]]; N = [nz(w) for w in W]; seg = [None]*len(W)
             for m in difflib.SequenceMatcher(None, N, [o[0] for o in O], autojunk=False).get_matching_blocks():
                 for j in range(m.size): seg[m.a+j] = O[m.b+j][1:]
             j = 0; falt = sum(x is None for x in seg)

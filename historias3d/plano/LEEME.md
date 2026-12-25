@@ -22,4 +22,4 @@ Pedido de Sergio: historias reales de 2 a 3 minutos, tipo documental, con dibujo
 
 ## Cierre y volumen (Sergio, 24 dic 22:19)
 - Todo video termina con la escena `cierre`: qué somos, qué hacemos y «Únete gratis en ultraofertas.mx/canales», hablado (voces fijas en `../voces/cierre/`) y en pantalla. Las dos partes de Facebook también lo llevan.
-- Volumen para teléfono: -13 LUFS y pico de -1.5 dBTP, voz por encima de la música (`sonido.py` lo deja así).
+- Volumen para teléfono: -12 LUFS y pico de -1.5 dBTP, voz por encima de la música (`sonido.py` lo deja así).

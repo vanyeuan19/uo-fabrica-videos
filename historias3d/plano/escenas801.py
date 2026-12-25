@@ -207,6 +207,8 @@ def final(z, t, d, m):
     pared(z, '#4f5f80', '#333f62', '#54464a', 1640); z.rect(0, 1390, W, 60, '#d9cdb8'); z.rect(0, 1450, W, 600, '#5a6f86'); micro(z, 540, 1390, 2.05, 1, t, taza=t < 1.6 or t > 4.2)
     if 1.6 <= t <= 4.2: [palomita(z, 340+44*i+3*onda(t, 20, i), 1240-36*(i % 3)-40*abs(onda(t, 7, i)), 32, i) for i in range(6)]
     z.sombra([(430, 1150, 900, '#ffd294', 1)], '#1a1f44'); z.halo(425, 1140, 480, '#ffb84d', .35)
+    v = s(.5, .9, t); z.rect(110, 1500, 860, 150, '#0c0e22', 34, .6*v); z.c.select_font_face('Poppins', 0, 1)
+    for c, n, y, col in (('Microondas compacto para tu cocina', 42, 1560, '#ffffff'), ('Código ULTRA-WCJB en ultraofertas.mx', 38, 1618, '#ffd166')): z.c.set_font_size(n); w = z.c.text_extents(c).x_advance; z.c.move_to(540-w/2, y); z.col(col, v); z.c.show_text(c)
 _logo = None
 def cierre(z, t, d, m):
     global _logo
