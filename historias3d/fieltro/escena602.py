@@ -96,14 +96,14 @@ def pose(f):
     for pv in Lz['coletas']: pv.rotation_euler = (0, .03*math.sin(t*3.1), 0)
     Lz['raiz'].rotation_euler = (0, 0, .18); Ch['raiz'].rotation_euler = (0, 0, -.30)
     brazo(Lz, 'D', (-.15, .35, 0), -.4); brazo(Lz, 'I', (-.15, -.35, 0), -.4); brazo(Ch, 'D', (-.2, .38, 0), -.45); brazo(Ch, 'I', (-.2, -.38, 0), -.45)
-    ROLLO.location = (.30, -.42, .88); ROLLO.rotation_euler = (.1, 0, .2); vis = k in (2, 3); [setattr(o, 'hide_render', not vis) for o in ROLLO.children]; [setattr(o, 'hide_render', k < 4) for o in colgada.children]
+    ROLLO.location = (.30, -.42, .88); ROLLO.rotation_euler = (.1, 0, .2); ROLLO.scale = (1, 1, 1); vis = k in (2, 3); [setattr(o, 'hide_render', not vis) for o in ROLLO.children]; [setattr(o, 'hide_render', k < 4) for o in colgada.children]
     if k == 1:   # Luz mira al cielo, preocupada
         Lz['raiz'].rotation_euler.z = .05; Lz['cabeza'].rotation_euler.x += -.10+.16*s(.45, .75, u); Lz['cabeza'].rotation_euler.z += .28*s(.0, .2, u)-.28*s(.4, .6, u); brazo(Lz, 'D', (-.95, .30, .35), -1.35); brazo(Lz, 'I', (-.95, -.30, -.35), -1.35)
         for p, sg in Lz['cejas']: p.rotation_euler.y = sg*.38; p.location.z += .010
         mira((-.55+.10*u, -1.72+.22*u, .92+.02*u), (-.40, 0, .80), 1.35)
     elif k == 2:  # el abuelo saca el rollo de focos
         Ch['cabeza'].rotation_euler.z += -.30; Ch['cabeza'].rotation_euler.x += .20; Lz['raiz'].rotation_euler.z = .75; Lz['cabeza'].rotation_euler.x += -.18; Lz['cabeza'].rotation_euler.z += .2
-        g = s(.30, .55, u); brazo(Ch, 'D', (-.2-.75*g, .38-.12*g, .30*g), -.45-.75*g); brazo(Ch, 'I', (-.2-.75*g+.10*Ch['h'], -.38+.12*g, -.30*g), -.45-.75*g); ROLLO.location = (.33, -.42, .55+.36*g)
+        g = s(.30, .55, u); brazo(Ch, 'D', (-.2-.75*g, .38-.12*g, .30*g), -.45-.75*g); brazo(Ch, 'I', (-.2-.75*g+.10*Ch['h'], -.38+.12*g, -.30*g), -.45-.75*g); ROLLO.location = (.33, -.42, .72+.19*g); q = s(.45, .75, g); ROLLO.scale = (max(q, .01),)*3; [setattr(o, 'hide_render', q < .05) for o in ROLLO.children]
         mira((.10-.05*u, -4.45+.30*u, 1.16), (.10, 0, 1.0), 4.1)
     elif k == 3:  # el rollo cerca, pregunta de Luz y respuesta
         brazo(Ch, 'D', (-1.0, .26, .30), -1.2); brazo(Ch, 'I', (-1.0, -.26, -.30), -1.2); ROLLO.location = (.30, -.44, .90+.008*math.sin(t*5)); Lz['raiz'].rotation_euler.z = .85; Lz['cabeza'].rotation_euler.z += .25; Lz['cabeza'].rotation_euler.x += -.06

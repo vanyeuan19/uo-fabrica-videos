@@ -1,12 +1,13 @@
 name: Fieltro (Blender)
 # 24 dic 2026: dibuja los cortos de muñecos de fieltro con Blender, sin tarjeta gráfica, en 20 partes a la vez.
-# Se lanza al cambiar historias3d/fieltro/pedido.txt: "<id> <escala%> <muestras>". NO publica nada.
+# Se lanza al cambiar historias3d/fieltro/pedido.txt: "<id> <escala%> <muestras>", y para corregir solo unos cuadros "<cuadro_a> <cuadro_b> <numero de la corrida anterior>" detras. NO publica nada.
 on:
   push:
     branches: [main]
     paths: ['historias3d/fieltro/pedido.txt']
 permissions:
   contents: write
+  actions: read
 jobs:
   cuadros:
     runs-on: ubuntu-latest
@@ -25,12 +26,13 @@ jobs:
       - run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libxkbcommon0 libsm6 libice6 >/dev/null
           pip install -q "bpy==5.3.1" numpy
-          cd historias3d/fieltro; read E ESC MU < pedido.txt
-          python3 - "$E" ${{ matrix.p }} > rangos.txt <<'P'
+          cd historias3d/fieltro; read E ESC MU CA CB RID < pedido.txt
+          python3 - "$E" ${{ matrix.p }} ${CA:-0} ${CB:-0} > rangos.txt <<'P'
           import json,sys
-          T=json.load(open(f'tiempos{sys.argv[1]}.json'));n=int(T['D']*12);k=int(sys.argv[2]);a,b=n*k//20,n*(k+1)//20
+          T=json.load(open(f'tiempos{sys.argv[1]}.json'));n=int(T['D']*12);k=int(sys.argv[2]);i,z=int(sys.argv[3]),int(sys.argv[4]) or n;a,b=i+(z-i)*k//20,i+(z-i)*(k+1)//20
           c=[a]+[x for x in sorted({-(-int(s*12000)//1000) for s in T['tomas']}) if a<x<b]+[b]
-          for i in range(len(c)-1):print(c[i],c[i+1])
+          for i in range(len(c)-1):
+            if c[i]<c[i+1]:print(c[i],c[i+1])
           P
           mkdir -p sal; while read A B; do python3 escena$E.py sal $A $B 1 $ESC $MU </dev/null | grep -E "CUADRO|Error" ; done < rangos.txt; ls sal | wc -l
       - uses: actions/upload-artifact@v4
@@ -46,6 +48,16 @@ jobs:
       - uses: actions/checkout@v4
         with:
           sparse-checkout: historias3d
+      - id: q
+        run: read E ESC MU CA CB RID < historias3d/fieltro/pedido.txt; echo "rid=$RID" >> "$GITHUB_OUTPUT"
+      - if: steps.q.outputs.rid != ''
+        uses: actions/download-artifact@v4
+        with:
+          pattern: f*
+          merge-multiple: true
+          path: cuadros
+          run-id: ${{ steps.q.outputs.rid }}
+          github-token: ${{ github.token }}
       - uses: actions/download-artifact@v4
         with:
           pattern: f*
@@ -53,7 +65,7 @@ jobs:
           path: cuadros
       - run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; pip install -q numpy pillow opencv-python-headless
-          read E ESC MU < historias3d/fieltro/pedido.txt; mkdir -p salida-3d
+          read E ESC MU CA CB RID < historias3d/fieltro/pedido.txt; mkdir -p salida-3d
           python3 historias3d/fieltro/acabado$E.py "$PWD/cuadros" "$PWD/salida-3d/$E.mp4"
           git config user.name Claude && git config user.email claude@ultraofertas.mx
           git add --sparse salida-3d/$E.mp4 && git commit -qm "Fieltro $E" && for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && break; sleep 5; done
