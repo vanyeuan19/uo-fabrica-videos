@@ -1,0 +1,20 @@
+{
+ "_ref": [
+  "banco",
+  "narradora"
+ ],
+ "012": {
+  "mos": 4.379,
+  "viva": 4.33,
+  "texto": 1.0,
+  "oye": " Así que la próxima vez que algo te salga mal, míralo dos veces.",
+  "dur": 3.96
+ },
+ "013": {
+  "mos": 4.414,
+  "viva": 5.1,
+  "texto": 1.0,
+  "oye": " ¿Cuál no te sabías? Escríbeme el número.",
+  "dur": 2.48
+ }
+}
