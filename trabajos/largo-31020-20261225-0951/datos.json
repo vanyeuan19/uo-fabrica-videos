@@ -1,0 +1,117 @@
+{
+    "plantilla": "largo",
+    "id": 31020,
+    "modelo": "Bulova Lunar Pilot 96B251",
+    "antes": 14406.04,
+    "precio": 7481,
+    "color": "#FFD400",
+    "tts": "gemini",
+    "voz_edge": "es-MX-JorgeNeural",
+    "pie": "#Publicidad · Contiene enlaces de afiliado. Precio publicado el 24 Dic 2026; puede cambiar. · Imágenes: Amazon",
+    "segs": [
+        {
+            "tipo": "gancho",
+            "titulo": "¡El reloj que estuvo en la Luna!",
+            "voz": "¿Te imaginas regalar un reloj con historia en la Luna? Este es el Bulova Lunar Pilot, la versión moderna del cronógrafo que estuvo en la Luna en mil novecientos setenta y uno, y hoy en Amazon está casi a mitad de precio. Quédate, porque te digo por qué vale cada peso, y algo que casi nadie sabe.",
+            "sub": "Bulova Lunar Pilot: la versión moderna del cronógrafo que estuvo en la Luna en 1971, hoy casi a mitad de precio. Quédate: te digo por qué vale cada peso.",
+            "img": "img_0.jpg",
+            "pexels": "20360283 39582953"
+        },
+        {
+            "tipo": "foto",
+            "rotulo": "Lunar Pilot 96B251",
+            "detalle": "Acero inoxidable · 45 mm · carátula negra",
+            "voz": "Míralo bien. Caja de acero inoxidable de cuarenta y cinco milímetros, carátula negra con manecillas y marcadores luminosos, y correa de piel. Es grande, se ve imponente y combina igual con unos jeans que con un traje.",
+            "sub": "Caja de acero inoxidable de 45 mm, carátula negra con manecillas luminosas y correa de piel. Combina con jeans o con traje.",
+            "img": "img_1.jpg"
+        },
+        {
+            "tipo": "sabias",
+            "numero": "1971",
+            "dato": "Un cronógrafo Bulova acompañó al comandante del Apolo 15 en su tercera caminata lunar",
+            "voz": "¿Sabías que el dos de agosto de mil novecientos setenta y uno, en la misión Apolo quince, el comandante David Scott salió a su tercera caminata lunar con un cronógrafo Bulova en la muñeca? Ese reloj original se subastó años después por más de un millón de dólares.",
+            "sub": "¿Sabías que el 2 de agosto de 1971, en el Apolo 15, el comandante David Scott caminó en la Luna con un cronógrafo Bulova? El original se subastó por más de un millón de dólares.",
+            "pexels": "32873862 36964023"
+        },
+        {
+            "tipo": "numero",
+            "detalle": "262 kHz: ocho veces la frecuencia de un cuarzo normal",
+            "kicker": "PRECISIÓN",
+            "numero": "8×",
+            "voz": "Y aquí está su secreto. Por dentro lleva el cuarzo de alto rendimiento de Bulova, que vibra doscientas sesenta y dos mil veces por segundo. Eso es ocho veces más que un reloj de cuarzo normal. ¿El resultado? Una precisión de apenas segundos al año.",
+            "sub": "Cuarzo de alto rendimiento a 262 kHz: ocho veces más que un cuarzo normal. Precisión de segundos al año.",
+            "img": "img_0.jpg"
+        },
+        {
+            "tipo": "specs",
+            "voz": "Lo técnico, en sencillo. Cristal de zafiro antirreflejante, que resiste los rayones mucho mejor que el vidrio común. Resistencia al agua de cincuenta metros, para la lluvia y el día a día. Y cronógrafo con taquímetro y calendario, para medir tiempos y velocidades como todo un piloto.",
+            "sub": "Cristal de zafiro antirreflejante, resistencia al agua de 50 m y cronógrafo con taquímetro y calendario.",
+            "specs": [
+                [
+                    "",
+                    "Zafiro",
+                    "cristal antirreflejante y muy resistente a rayones"
+                ],
+                [
+                    "",
+                    "50 m",
+                    "resistente al agua"
+                ],
+                [
+                    "",
+                    "Cronógrafo",
+                    "con taquímetro y calendario"
+                ]
+            ],
+            "img": "img_0.jpg",
+            "pexels": "20349219 20349276"
+        },
+        {
+            "tipo": "lista",
+            "kicker": "LO QUE CASI NADIE SABE",
+            "icono": "🤫",
+            "voz": "Ahora, lo que casi nadie sabe. Uno: su segundero no brinca como en otros relojes de cuarzo, se desliza suavecito, como en un reloj mecánico de lujo. Dos: su cronógrafo mide fracciones de segundo. Y tres: Bulova ha participado en cuarenta y seis misiones espaciales.",
+            "sub": "1: su segundero se desliza suave, no brinca. 2: su cronógrafo mide fracciones de segundo. 3: Bulova ha participado en 46 misiones espaciales.",
+            "items": [
+                "Su segundero se desliza, no brinca",
+                "Su cronógrafo mide fracciones de segundo",
+                "Bulova ha estado en 46 misiones espaciales"
+            ]
+        },
+        {
+            "tipo": "foto",
+            "rotulo": "Ideal para",
+            "detalle": "Fans del espacio · coleccionistas · regalo",
+            "voz": "¿Para quién es ideal? Para el fan del espacio y de la historia. Para quien quiere empezar su colección de relojes. Y para ese regalo de Navidad o de Reyes que de verdad sorprende, porque trae una historia que contar cada vez que alguien lo vea.",
+            "sub": "Para fans del espacio, para empezar tu colección y para un regalo de Navidad o de Reyes con historia.",
+            "img": "img_2.jpg",
+            "pexels": "30056318 35461866 14209304"
+        },
+        {
+            "tipo": "lista",
+            "kicker": "POR QUÉ VALE LA PENA",
+            "icono": "✓",
+            "voz": "¿Por qué vale la pena? Por su historia real en la Luna. Por su precisión de segundos al año. Por su cristal de zafiro y su caja de acero inoxidable. Y por el respaldo de una marca que nació en Nueva York en mil ochocientos setenta y cinco. Por lo que cuesta hoy, es una gran compra.",
+            "sub": "Historia en la Luna, precisión de segundos al año, zafiro y acero, y una marca nacida en Nueva York en 1875. Por lo que cuesta hoy, es una gran compra.",
+            "items": [
+                "Historia real en la Luna",
+                "Precisión de segundos al año",
+                "Cristal de zafiro y caja de acero",
+                "Marca con más de 150 años"
+            ]
+        },
+        {
+            "tipo": "precio",
+            "voz": "Normalmente cuesta 14,406 pesos, y hoy lo encontramos en 7,481. Te ahorras 6,925 pesos.",
+            "sub": "Antes $14,406. Hoy $7,481. Te ahorras $6,925."
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Te lo quedas o lo regalas?",
+            "voz": "Estos descuentos vuelan, y más en Navidad. Córrele por el tuyo antes de que se acabe. El enlace está en ultraofertas punto eme equis. Y cuéntame en los comentarios: ¿te lo quedarías tú o lo regalarías?",
+            "sub": "Estos descuentos vuelan: córrele. Enlace en ultraofertas.mx. ¿Te lo quedas o lo regalas?"
+        }
+    ],
+    "voz": "Fenrir",
+    "audio_unico": "voz_completa.wav"
+}
