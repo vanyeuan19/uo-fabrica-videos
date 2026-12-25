@@ -1,0 +1,34 @@
+{
+ "_ref": [
+  "banco",
+  "narradora"
+ ],
+ "906": {
+  "mos": 4.054,
+  "viva": 3.68,
+  "texto": 1.0,
+  "oye": " hasta que se acordó del pegamento flojito.  Se pegaba, se quitaba y no rompía la hoja.",
+  "dur": 5.65
+ },
+ "907": {
+  "mos": 4.348,
+  "viva": 4.24,
+  "texto": 1.0,
+  "oye": " ¿Y por qué amarillas?  Porque en el laboratorio de al lado solo había papel amarillo.",
+  "dur": 5.04
+ },
+ "908": {
+  "mos": 4.418,
+  "viva": 4.28,
+  "texto": 0.797,
+  "oye": " Salieron a la venta en 1980.  Hoy hay notitas en todas las oficinas.",
+  "dur": 5.49
+ },
+ "909": {
+  "mos": 4.287,
+  "viva": 5.11,
+  "texto": 1.0,
+  "oye": " ¿Tú qué tienes apuntado en la tuya?",
+  "dur": 1.84
+ }
+}
