@@ -186,6 +186,13 @@ function uocamp_texto($p, $red) {
     return $t;
 }
 function uocamp_media($k) { $m = get_option('uocamp_media', array()); return is_array($m) && !empty($m[$k]) ? $m[$k] : ''; }
+/* 24 dic 2026: WhatsApp Web rechaza videos de más de 10 MB. Se usa la copia ligera <video>-wa.mp4; sin ella y con un video pesado, '' (va la imagen). */
+function uocamp_media_wa($k) {
+    $u = uocamp_media($k); if (!uocamp_esvideo($k) || $u === '') { return $u; }
+    $up = wp_upload_dir(); $w = preg_replace('/\.mp4$/', '-wa.mp4', $u); $r = str_replace($up['baseurl'], $up['basedir'], $w);
+    if (is_file($r) && filesize($r) < 9.5e6) { return $w; }
+    $r = str_replace($up['baseurl'], $up['basedir'], $u); return is_file($r) && filesize($r) < 9.5e6 ? $u : '';
+}
 function uocamp_est() { $e = get_option('uocamp_est', array()); return is_array($e) ? $e : array(); }
 function uocamp_log($t) { $l = get_option('uocamp_log', array()); if (!is_array($l)) { $l = array(); } array_unshift($l, current_time('mysql') . ' · ' . $t); update_option('uocamp_log', array_slice($l, 0, 120), false); }
 function uocamp_http($url, $body, $timeout = 60) {
@@ -313,7 +320,7 @@ function uocamp_wah_toca() {
     $e = uocamp_est(); $ahora = time(); $h = (int) wp_date('G'); if ($h < 9 || $h >= 22) { return 0; }
     $w = get_option('uohis_wah', array()); if ($ahora - (int) ($w['ult']['t'] ?? 0) < 20 * MINUTE_IN_SECONDS) { return 0; }
     foreach (uocamp_plan() as $id => $p) {
-        if ($id < 300 || !uocamp_esvideo($p['media']) || !empty($e[$id]['wah']['ok']) || (int) ($e[$id]['wah']['n'] ?? 0) >= 2) { continue; }
+        if ($id < 300 || !uocamp_esvideo($p['media']) || uocamp_media_wa($p['media']) === '' || !empty($e[$id]['wah']['ok']) || (int) ($e[$id]['wah']['n'] ?? 0) >= 2) { continue; }
         $t = uocamp_ts($p['t']) + 12 * MINUTE_IN_SECONDS;
         if ($t <= $ahora && $ahora - $t < 10 * HOUR_IN_SECONDS && !empty($e[$id]['wa']['ok'])) { return $id; }
     }
@@ -328,6 +335,24 @@ function uocamp_wa_toca() {
     }
     return 0;
 }
+/* 24 dic 2026 (Sergio: «a mis seguidores en todos mis canales, en todas las redes, lo de Feliz Navidad»): la felicitación (#300) va también,
+   una sola vez, a cada grupo de WhatsApp y de Facebook del repartidor, con la imagen, de 9 a 22 h y con 10 min o más entre dos grupos de la misma red. */
+function uocamp_grupos_toca($rc, $er) {
+    $id = 300; $pl = uocamp_plan(); if (empty($pl[$id]) || get_option('uocamp_grupos_off')) { return; }
+    $p = $pl[$id]; $ahora = time(); $t = uocamp_ts($p['t']); $h = (int) wp_date('G'); $e = uocamp_est();
+    if ($ahora < $t || $ahora - $t > 11 * HOUR_IN_SECONDS || $h < 9 || $h >= 22) { return; }
+    foreach ($rc['dest'] as $k => $d) {
+        if (empty($d['on']) || !in_array($d['tipo'], array('wag', 'fb'), true) || trim((string) $d['nombre']) === '' || ($d['tipo'] === 'wag' && !get_option('uorap_wag_activo'))) { continue; }
+        $x = $e[$id]['g_' . $k] ?? array(); if (!empty($x['ok']) || (int) ($x['n'] ?? 0) >= 2) { continue; }
+        $red = $d['tipo'] === 'fb' ? 'fb' : 'wa'; $ult = (int) ($er[$d['tipo'] === 'fb' ? 'ult_fb' : 'ult_wag'] ?? 0);
+        if ($ahora - $ult < 10 * MINUTE_IN_SECONDS || $ahora < (int) ($er['pausa'][$red]['hasta'] ?? 0) || $ahora < (int) ($er['pausa'][$k]['hasta'] ?? 0)) { continue; }
+        $tx = uocamp_texto($p, $red); $job = wp_generate_password(12, false);
+        $e[$id]['g_' . $k] = array('n' => (int) ($x['n'] ?? 0) + 1, 'err' => 'enviado a la PC, sin respuesta'); update_option('uocamp_est', $e, false);
+        $er['res'] = array('job' => $job, 'dst' => $k, 'id' => 0, 'ts' => $ahora, 'camp' => $id, 'grupo' => $k); $er['latido'] = $ahora; $er['ult_motivo'] = 'felicitación ' . $k; uorep_guarda($er);
+        wp_send_json(array('ok' => true, 'n' => wp_create_nonce('uorep'), 'job' => array('job' => $job, 'dst' => $k, 'tipo' => $d['tipo'], 'nombre' => $d['nombre'], 'url' => $d['url'], 'modo' => $rc['modo'],
+            'id' => 0, 'titulo' => (string) strtok($tx, "\n"), 'texto' => $tx, 'img' => uocamp_media($p['story']))));
+    }
+}
 add_action('wp_ajax_uorep_trabajo', function () {
     if (!current_user_can('manage_options') || !function_exists('uorep_cfg') || !function_exists('uorep_est') || !function_exists('uorep_guarda')) { return; }
     if (!get_option('uocamp_on')) { return; }
@@ -340,10 +365,10 @@ add_action('wp_ajax_uorep_trabajo', function () {
     foreach (array('wa') as $r) { if (!empty($er['pausa'][$r]['hasta']) && $ahora < (int) $er['pausa'][$r]['hasta']) { return; } }
     $id = uocamp_wa_toca(); $est_ = 0;
     if (!$id) { $id = uocamp_wah_toca(); $est_ = $id ? 1 : 0; }
-    if (!$id) { return; }
+    if (!$id) { uocamp_grupos_toca($rc, $er); return; }
     $p = uocamp_plan()[$id];
     $texto = uocamp_texto($p, 'wa');
-    $img = uocamp_media($p['media']); $en = uocamp_est(); $vid = $img !== '' && uocamp_esvideo($p['media']) && uocamp_ext18() && ($est_ || empty($en[$id]['wa']['n'])); if (!$vid) if ($img === '' || uocamp_esvideo($p['media'])) { $img = uocamp_media(!empty($p['story']) ? $p['story'] : 'post'); }
+    $img = uocamp_media_wa($p['media']); $en = uocamp_est(); $vid = $img !== '' && uocamp_esvideo($p['media']) && uocamp_ext18() && ($est_ || empty($en[$id]['wa']['n'])); if (!$vid) if ($img === '' || uocamp_esvideo($p['media'])) { $img = uocamp_media(!empty($p['story']) ? $p['story'] : 'post'); }
     $job = wp_generate_password(12, false);
     $er['res'] = array('job' => $job, 'dst' => 'wa', 'id' => 0, 'ts' => $ahora, 'camp' => $id, 'estado' => $est_);
     $er['latido'] = $ahora; $er['ult_motivo'] = 'campaña #' . $id;
@@ -361,6 +386,13 @@ add_action('wp_ajax_uorep_resultado', function () {
     $id = (int) $r['camp']; $er['res'] = null;
     $estado = sanitize_key(isset($in['estado']) ? $in['estado'] : '');
     $det = substr(sanitize_text_field(isset($in['detalle']) ? (string) $in['detalle'] : ''), 0, 300);
+    if (!empty($r['grupo'])) {
+        $e = uocamp_est(); $k = 'g_' . $r['grupo']; $bien = $estado === 'publicado'; $n = (int) ($e[$id][$k]['n'] ?? 1); $esfb = strpos((string) $r['grupo'], 'fb') === 0;
+        $e[$id][$k] = array($bien ? 'ok' : 'err' => ($bien ? '' : $estado . ' ') . $det, 'n' => $n); $er[$esfb ? 'ult_fb' : 'ult_wag'] = time();
+        if ($estado === 'bloqueo') { $er['pausa'][$esfb ? 'fb' : 'wa'] = array('hasta' => time() + 48 * HOUR_IN_SECONDS, 'motivo' => $det); }
+        uorep_anota($er, ($bien ? 'PUBLICADA · ' : 'ERROR · ') . $r['grupo'] . ' · felicitación #' . $id . ' · ' . $det);
+        update_option('uocamp_est', $e, false); uocamp_log('#' . $id . ' ' . $r['grupo'] . ': ' . ($bien ? 'publicado' : 'ERROR ' . $estado . ' ' . $det)); uorep_guarda($er); wp_send_json(array('ok' => true));
+    }
     if (!empty($r['estado'])) {
         $e = uocamp_est(); $n = (int) ($e[$id]['wah']['n'] ?? 0) + 1; $bien = $estado === 'publicado';
         $e[$id]['wah'] = array($bien ? 'ok' : 'err' => ($bien ? '' : $estado . ' ') . $det, 'n' => $n);

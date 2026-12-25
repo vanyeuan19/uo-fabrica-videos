@@ -36,7 +36,7 @@ function uobuf_canales_leer() {
 }
 function uobuf_plan() {
     $o = array(); if (!function_exists('uocamp_plan')) { return $o; }
-    foreach (uocamp_plan() as $id => $p) { if ((($id >= 501 && $id <= 899) || in_array($id, array(401, 402), true)) && uocamp_esvideo($p['media'])) { $o[$id] = $p; } }
+    foreach (uocamp_plan() as $id => $p) { if ((($id >= 501 && $id <= 899) || in_array($id, array(300, 401, 402), true)) && uocamp_esvideo($p['media'])) { $o[$id] = $p; } }
     return $o;
 }
 function uobuf_est() { $e = get_option('uobuf_est', array()); return is_array($e) ? $e : array(); }

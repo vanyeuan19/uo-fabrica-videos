@@ -55,7 +55,7 @@ Si la oferta es de Mercado Libre con enlace de afiliado (meli.la), la PC de Serg
 6. Render: escribe los ids en `pedido.txt` y haz push. En unos 6–10 min GitHub deja `../salida-3d/<id>.mp4`, `<id>-hoja.jpg`, `<id>-historia.jpg` y `<id>-voz.json`.
 7. Revisión: mira la hoja y la imagen de historia; compara `<id>-voz.json` con el guion (que no falten ni sobren frases); dura lo que dice D y pesa menos de 19.8 MB.
 8. Textos: `../assets/campana/s<id>.json` (modelo: `s503.json`) con t (hora de Cancún), tg, wa, fb, ig, th (≤495), tt, yt_titulo (≤95), oferta (id del post). Enlace solo en tg, wa y fb; en ig, th y tt va el código ULTRA.
-9. `python3 publicar.py <id>` y push. El sitio lo programa solo y lo apunta en `estado.json` (`pub.<id>.ok`). Si dice err, corrige.
+9. `python3 publicar.py <id>` y push (también crea `<id>-wa.mp4`, la copia de menos de 10 MB que necesita WhatsApp; súbela). El sitio lo programa solo y lo apunta en `estado.json` (`pub.<id>.ok`). Si dice err, corrige.
 
 ## Horarios
 Dos al día: 14:30 y 17:30 (hora de Cancún). Si ya hay algo de la serie a esa hora, pasa al día siguiente libre.

@@ -23,7 +23,9 @@ function uoh3_instalar($id, $q) {
     $up = wp_upload_dir(); $d = $up['basedir'] . '/uo-campana'; wp_mkdir_p($d); $v = substr($q['mp4'], 0, 6);
     if (!file_put_contents("$d/s$id-$v.mp4", $b['mp4']) || !file_put_contents("$d/s$id-$v.jpg", $b['img'])) { return 'no pude guardar en el servidor'; }
     $m = get_option('uocamp_media', array()); $m = is_array($m) ? $m : array(); $m['s' . $id] = $up['baseurl'] . "/uo-campana/s$id-$v.mp4"; $m['s' . $id . 'h'] = $up['baseurl'] . "/uo-campana/s$id-$v.jpg"; update_option('uocamp_media', $m, false);
-    $s = get_option('uocamp_serie', array()); $s = is_array($s) ? $s : array(); $s[$id] = $p; update_option('uocamp_serie', $s, false); return '';
+    $s = get_option('uocamp_serie', array()); $s = is_array($s) ? $s : array(); $s[$id] = $p; update_option('uocamp_serie', $s, false);
+    $l = uoh3_bajar('salida-3d/' . $id . '-wa.mp4'); if (substr($l, 4, 4) === 'ftyp' && strlen($l) < 9.5e6) { file_put_contents("$d/s$id-$v-wa.mp4", $l); } /* copia ligera para WhatsApp (límite 10 MB) */
+    return '';
 }
 function uoh3_paso() {
     if (get_option('uoh3_off') === '1' || !function_exists('uofab_gh') || !function_exists('uocamp_ts') || get_transient('uoh3_lock')) { return; }
