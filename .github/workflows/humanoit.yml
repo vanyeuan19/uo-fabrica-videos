@@ -22,5 +22,5 @@ jobs:
           H=$PWD; git clone -q --depth 1 https://github.com/azakhary/humanoit.git /tmp/hu; cd /tmp/hu; npm ci --no-audit --no-fund | tail -2; npm i --no-save --no-audit --no-fund playwright-core | tail -1
           mkdir -p /tmp/hh; node scripts/local-setup.mjs --home /tmp/hh --yes --accept-terms | tail -5
           (npm run dev > /tmp/dev.log 2>&1 &); for i in $(seq 1 60); do curl -sf -o /dev/null http://127.0.0.1:5848/editor && break; sleep 3; done; tail -5 /tmp/dev.log
-          cp $H/historias3d/humanoit/*.mjs /tmp/hu/scripts/; set -o pipefail; timeout 1500 node scripts/foto.mjs $H/historias3d/humanoit/fotos 2>&1 | tee $H/historias3d/humanoit/registro.txt || true
-          cd $H; git config user.name Claude; git config user.email claude@ultraofertas.mx; git add --sparse historias3d/humanoit/fotos/*.jpg historias3d/humanoit/registro.txt; git commit -qm "Humanoit: fotos de prueba"; for i in 1 2 3 4; do git pull -q --rebase && git push -q && break; sleep 5; done
+          cp $H/historias3d/humanoit/*.mjs /tmp/hu/scripts/; set -o pipefail; timeout 1500 node scripts/foto.mjs $H/historias3d/humanoit/img 2>&1 | tee $H/historias3d/humanoit/registro.txt || true
+          cd $H; git config user.name Claude; git config user.email claude@ultraofertas.mx; git add -f --sparse historias3d/humanoit/img/*.jpg historias3d/humanoit/registro.txt; git commit -qm "Humanoit: fotos de prueba"; for i in 1 2 3 4; do git pull -q --rebase && git push -q && break; sleep 5; done

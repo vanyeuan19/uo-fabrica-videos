@@ -3,10 +3,10 @@ import {chromium} from 'playwright-core'
 import {mkdirSync} from 'node:fs'
 const out=process.argv[2];mkdirSync(out,{recursive:true})
 const b=await chromium.launch({channel:'chrome',args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']})
-const p=await b.newPage({viewport:{width:1000,height:1000}});p.setDefaultTimeout(420000)
+const p=await b.newPage({viewport:{width:1400,height:1000}});p.setDefaultTimeout(420000)
 p.on('pageerror',e=>console.log('error',e.message.slice(0,300)));p.on('console',m=>['error','warning'].includes(m.type())&&console.log(m.type(),m.text().slice(0,200)))
 const O='http://127.0.0.1:5848'
-for(const [n,q] of [['petite','preset=asian&motion=off'],['cara','preset=asian&motion=off&tab=Face&focus=head']]){
+for(const [n,q] of [['petite','preset=asian&motion=off'],['cara','preset=asian&motion=off&tab=Face&focus=head'],['evan','preset=evan&motion=off'],['anime','preset=anime&motion=off'],['movimiento','preset=asian']]){
   const t=Date.now()
   try{
     await p.goto(O+'/editor?'+q,{waitUntil:'domcontentloaded'})
