@@ -20,6 +20,27 @@ Antes de empezar lee también `ESTILO.md`: lo que Sergio quiere que tomemos de l
 - La voz no habla del producto más de una frase corta. En los textos, el enlace va al final, en una línea sencilla.
 - Se conserva la palabra «Publicidad», chica y discreta, porque el enlace da comisión.
 
+## Fórmula «récord extremo» (del video del frío, 24 dic 2026)
+A Sergio le gustó cómo jaló el 501 en TikTok: 1,295 vistas y 54 me gusta en 10 h, contra 108 y 4 del 502 (cafetera) en sus primeras 4 h. **Ojo, son dos videos y de distinta edad:** el 501 llevaba unas 76 vistas en sus primeras 3 h y despegó en la cuarta. En Facebook e Instagram el 502 va igual o mejor. Es una pista, no una prueba.
+De cada dos episodios diarios, **uno** sigue esta fórmula y el otro sigue siendo invento o historia, para poder comparar:
+1. **Segundo 0: el lugar, enorme y en movimiento** (planeta, volcán, fosa, cueva). Título en forma de pregunta: «¿EL LUGAR MÁS FRÍO?». El 502 abría con cuadros grises que tardan 5 s en entenderse: no repetir eso.
+2. **Antes del segundo 4, una sorpresa que corrige lo que todos creen:** «no es el Polo Sur».
+3. **Un número que crece en pantalla** (termómetro, profundímetro, decibeles).
+4. **Comparación que cualquiera imagina:** «más frío que Marte».
+5. **Un segundo secreto a la mitad:** el lago escondido bajo el hielo.
+6. **Del extremo a la casa:** alguien normal, con humor, usa el producto porque le hace falta ahí.
+7. **Pregunta de reto:** «¿Aguantarías una noche?» con 1 y 2.
+La mayoría se va en el primer segundo y solo 4 % termina: gasta el mayor cuidado en el arranque y prefiere 30 a 38 s sobre 45.
+
+### Temas listos (revisar la segunda fuente al hacerlos)
+| Tema y título | Dato comprobado | Fuente | Producto natural |
+|---|---|---|---|
+| ¿LA CUEVA MÁS BRUTAL? Naica, Chihuahua | Hasta 58 °C y 90 a 99 % de humedad; cristales de 11.4 m; sin equipo se aguantan unos 10 min; inundada desde 2015 | en.wikipedia.org/wiki/Cave_of_the_Crystals; buscar segunda en nationalgeographic.com | Ventilador o termo |
+| ¿EL RAYO MÁS LARGO? | 829 km (±8), 22 oct 2017, de Texas a cerca de Kansas City; otro duró 17.1 s | wmo.int (récord certificado) | Batería portátil o lámpara recargable |
+| ¿EL LUGAR MÁS SILENCIOSO? | −24.9 dB, cámara de Orfield, Minneapolis, 2021 (el de Microsoft ya no es el récord) | guinnessworldrecords.com «Quietest place» | Audífonos con cancelación de ruido |
+| ¿EL RUIDO QUE CRUZÓ EL MAR? Krakatoa, 1883 | Se oyó a 4,653 km, como cañones lejanos. Hubo tsunami y muertos: contar solo el sonido, con respeto, o dejarlo fuera | guinnessworldrecords.com (74129) | Bocina |
+| ¿EL FONDO DEL MAR? Abismo Challenger | Unos 10,935 m; presión de más de 1,000 veces la de la superficie; el Everest cabría y le sobraría más de 1.6 km de agua; llegaron en 1960 | rmg.co.uk (Challenger Deep) | Linterna o reloj resistente al agua |
+
 ## Pasos
 1. `git pull`. Elige tema, busca las fuentes y elige la oferta en `ofertas.json`. El id es el siguiente libre (501–899).
 2. Voz: agrega `"voces":{"<id>":{"voz":"Fenrir|Kore","texto":"…"}}` a `cola.json` (alterna las voces; 75–100 palabras; los números van con letra; termina con una pregunta y «Uno: … Dos: …»). Haz push. En unos 5–10 min el sitio deja `voces/<id>.wav` y lo apunta en `estado.json`.
