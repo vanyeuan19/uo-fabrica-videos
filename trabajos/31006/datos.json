@@ -1,0 +1,78 @@
+{
+    "id": 31006,
+    "marca": "Bulova",
+    "modelo": "Reloj Marine Star 98B278",
+    "antes": 10990,
+    "precio": 6106,
+    "color": "#22e584",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41p3S2ra52L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31OdiaOlv9L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31kG+7TRtjL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas un reloj deportivo y robusto?",
+            "voz": "¿Quieres un reloj llamativo para todos los días?",
+            "sub": "¿Quieres un reloj llamativo para todos los días?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Reloj Marine Star 98B278",
+            "detalle": "Cronógrafo con caja de 44 mm",
+            "voz": "Conoce este reloj de cuarzo con caja de cuarenta y cuatro milímetros y correa de silicón para uso diario.",
+            "sub": "Conoce este reloj de cuarzo con caja de 44 mm y correa de silicón para uso diario."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "C",
+                    "a"
+                ],
+                [
+                    "",
+                    "R",
+                    "e"
+                ],
+                [
+                    "",
+                    "C",
+                    "o"
+                ]
+            ],
+            "voz": "Tiene caja de acero de cuarenta y cuatro milímetros. Resiste cien metros bajo el agua. Su correa de silicón es muy cómoda.",
+            "sub": "Tiene caja de acero de 44 mm. Resiste 100 m bajo el agua. Su correa de silicón es muy cómoda."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Uso diario",
+                "Natación",
+                "Deporte"
+            ],
+            "voz": "Cómpralo ya en UltraOfertas punto equis equis para estrenar este gran diseño en negro y dorado.",
+            "sub": "Cómpralo ya en UltraOfertas.mx para estrenar este gran diseño en negro y dorado."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba diez mil novecientos noventa pesos. Hoy está en seis mil ciento seis pesos. Te ahorras cuatro mil ochocientos ochenta y cuatro.",
+            "sub": "Antes $10,990. Hoy $6,106. Te ahorras $4,884."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
