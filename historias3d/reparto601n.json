@@ -1,0 +1,23 @@
+{
+ "id": "601n",
+ "personajes": {
+  "narradora": {
+   "banco": "narradora",
+   "voz": "",
+   "muestra": "",
+   "viveza": 5.0,
+   "frases": {
+    "01": "Noche del cinco de enero. A los Reyes les quedaba un solo regalo, ¡y la estrella se estaba apagando!",
+    "08": "En la ciudad había tantas luces, que nadie se acordó de mirar la suya.",
+    "14": "El último regalo no cabía en una caja.",
+    "15": "Y tú, ¿a quién vas a visitar este año?"
+   },
+   "tono": {
+    "01": "soft, intimate, a little mysterious",
+    "08": "soft, slightly sad",
+    "14": "tender, moved, almost whispering",
+    "15": "warm, smiling, asking a friend"
+   }
+  }
+ }
+}
