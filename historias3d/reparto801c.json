@@ -1,0 +1,23 @@
+{
+ "id": "801c",
+ "personajes": {
+  "narrador1": {
+   "voz": "Mexican man around 40, native Mexico City accent, warm natural human voice, telling a friend an amazing true story over coffee, curious, amused, easy conversational rhythm. Not a narrator, not an announcer.",
+   "muestra": "Oye, ¿te conté lo que me pasó ayer? Iba caminando tan tranquilo, ¡y que me encuentro a mi maestro de la primaria! ¿Tú crees que se acordaba de mí? ¡Hasta de mi apodo!",
+   "viveza": 5.0,
+   "frases": {
+    "02": "¿Será cierto? Porque la verdadera historia... es todavía mejor.",
+    "11": "Cuentan que un día metió la mano a la bolsa, ¡y su dulce era puro batidillo!"
+   }
+  },
+  "narrador2": {
+   "voz": "Mexican man around 50, native Mexican accent, slightly deep friendly natural voice, a father telling his kids a story at the dinner table, smiling, playful, spontaneous pauses, lively everyday intonation.",
+   "muestra": "A ver, adivinen qué encontré en el cajón. ¡El reloj de su abuelo! Yo pensé que estaba perdido... y ahí estaba, todavía caminando. ¿Pueden creerlo?",
+   "viveza": 5.0,
+   "frases": {
+    "02": "¿Será cierto? Porque la verdadera historia... es todavía mejor.",
+    "11": "Cuentan que un día metió la mano a la bolsa, ¡y su dulce era puro batidillo!"
+   }
+  }
+ }
+}
