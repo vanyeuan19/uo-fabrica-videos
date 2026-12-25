@@ -10,7 +10,7 @@ try:
     v = [s for s in p['streams'] if s['codec_type'] == 'video'][0]; d = float(p['format']['duration']); W, H = v['width'], v['height']; n, m = map(int, v['avg_frame_rate'].split('/')); fps = n/m; assert [s for s in p['streams'] if s['codec_type'] == 'audio'], 'sin audio'
     pre = 'highpass=f=75,equalizer=f=2600:t=q:w=1.1:g=3,acompressor=threshold=-20dB:ratio=3:attack=6:release=140:makeup=2,'
     q = medir(a, pre); nor = pre + f"loudnorm=I=-12:TP=-1.5:LRA=8:measured_I={q['input_i']}:measured_TP={q['input_tp']}:measured_LRA={q['input_lra']}:measured_thresh={q['input_thresh']}:offset={q['target_offset']},alimiter=limit=0.82:level=0,aresample=44100"
-    k = zlib.crc32(os.path.basename(a).encode()) % 3 + 1; C = 3.2 if d < 85 and "sintarjeta" not in sys.argv else 0; fmt = 'aformat=sample_fmts=fltp:sample_rates=44100:channel_layouts=stereo'
+    k = zlib.crc32(os.path.basename(a).encode()) % 3 + 1; C = 3.2 if d < (85 if 'top4' in a or '3d' in os.path.abspath(a) else 66) and "sintarjeta" not in sys.argv else 0; fmt = 'aformat=sample_fmts=fltp:sample_rates=44100:channel_layouts=stereo'
     vc = lambda crf: ['-c:v', 'libx264', '-preset', 'veryfast', '-crf', crf, '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', '-ar', '44100', '-movflags', '+faststart']
     if C:
       for crf in ('20', '23', '26'):   # Telegram y la cola aceptan menos de 20 MB
