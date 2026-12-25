@@ -1,0 +1,76 @@
+{
+    "id": 31178,
+    "marca": "UltraOfertas.mx",
+    "modelo": "Arrancador con Compresor",
+    "antes": 2199,
+    "precio": 593.73,
+    "color": "#22e584",
+    "voz": "Kore",
+    "pie": "#Publicidad · Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/ultraofertas.mx\/wp-content\/uploads\/2026\/12\/D_NQ_NP_906155-MLM122470137283_112026-O.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Batería muerta o llanta baja?",
+            "voz": "¿Te quedaste sin batería o con llanta baja en pleno camino?",
+            "sub": "¿Te quedaste sin batería o con llanta baja en pleno camino?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_0.jpg",
+            "rotulo": "Arrancador con Compresor",
+            "detalle": "Función dual de 8000mAh para auto",
+            "voz": "Este arrancador con compresor de ocho mil miliamperios es ideal para conductores que buscan una herramienta de emergencia compacta en la cajuela.",
+            "sub": "Este arrancador con compresor de 8000mAh es ideal para conductores que buscan una herramienta de emergencia compacta en la cajuela."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_0.jpg",
+            "specs": [
+                [
+                    "",
+                    "Función dual",
+                    "Arrancador y compresor en uno"
+                ],
+                [
+                    "",
+                    "Capacidad",
+                    "Ocho mil miliamperios de apoyo"
+                ],
+                [
+                    "",
+                    "Diseño",
+                    "Portátil y fácil de guardar"
+                ]
+            ],
+            "voz": "Tiene función dual de arrancador y compresor. Ofrece una capacidad de ocho mil miliamperios y un diseño portátil para guardar fácil.",
+            "sub": "Tiene función dual de arrancador y compresor. Ofrece una capacidad de 8000mAh y un diseño portátil para guardar fácil."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Cajuela",
+                "Carretera",
+                "Emergencias"
+            ],
+            "voz": "Conviene tenerlo para salir de cualquier apuro imprevisto en carretera o durante tus trayectos diarios de forma sencilla.",
+            "sub": "Conviene tenerlo para salir de cualquier apuro imprevisto en carretera o durante tus trayectos diarios de forma sencilla."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba dos mil ciento noventa y nueve pesos. Hoy está en quinientos noventa y cuatro pesos. Te ahorras mil seiscientos cinco.",
+            "sub": "Antes $2,199. Hoy $594. Te ahorras $1,605."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
