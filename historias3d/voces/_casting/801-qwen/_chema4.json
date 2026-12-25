@@ -1,0 +1,41 @@
+{
+ "_ref": [
+  "banco",
+  "chema"
+ ],
+ "04": {
+  "mos": 4.416,
+  "viva": 5.44,
+  "texto": 1.0,
+  "oye": " Se quedó sin papá siendo un bebé y lo criaron sus tíos.",
+  "dur": 3.78
+ },
+ "09": {
+  "mos": 4.315,
+  "viva": 5.77,
+  "texto": 1.0,
+  "oye": " Un tubo que lanza microondas. Hacerlo era lentísimo, hasta que Percy encontró cómo fabricar miles.",
+  "dur": 6.41
+ },
+ "14": {
+  "mos": 4.229,
+  "viva": 4.56,
+  "texto": 1.0,
+  "oye": " Entonces acercó unos granos de maíz y empezaron a brincar palomitas por todo el laboratorio.",
+  "dur": 6.11
+ },
+ "19": {
+  "mos": 4.137,
+  "viva": 5.49,
+  "texto": 1.0,
+  "oye": " lo compraban para restaurantes y hospitales, para la casa, ni pensarlo.",
+  "dur": 5.39
+ },
+ "24": {
+  "mos": 4.22,
+  "viva": 4.46,
+  "texto": 1.0,
+  "oye": " ¿Y sabes cuánto le daba la empresa por cada patente?  ¿Unos dos dólares?",
+  "dur": 4.56
+ }
+}
