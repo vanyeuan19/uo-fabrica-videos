@@ -29,3 +29,4 @@ Sergio quiere también historias de 2, 3, 5 minutos o más. Límites al 24 dic 2
 
 ## Píxeles estilo consola (24 dic 2026)
 Carpeta `pixel/`. Para canales, videojuegos, cartas y retos. Reglas: problema en los primeros 3 s, un mismo muñeco de principio a fin, caja de diálogo con retrato, golpe visual cada 3 a 4 s y final que pide comentar o unirse.
+| tiktok.com/@wil_lab_official/video/7714494835230575885 (24 dic, documental de ciencia, 1 min 50 s, 14.4 mil me gusta y 2,134 guardados) | Fondo casi negro con UN objeto iluminado en azul o dorado (cerebro, chispas, agua); detalle muy cerca y cámara lenta; una frase corta en cursiva al centro; pregunta grande de ciencia; termina en algo cálido. Aplicar en Blender a temas de ciencia y objetos (cómo duerme el cerebro, qué hay dentro de una bocina). NO tocar muerte ni salud (regla de la guía) |
