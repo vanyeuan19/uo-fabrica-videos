@@ -1,0 +1,78 @@
+{
+    "id": 31020,
+    "marca": "Bulova",
+    "modelo": "Reloj Lunar Pilot 96B251",
+    "antes": 14406.04,
+    "precio": 7481,
+    "color": "#3fb6ff",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41zxMRKPnRL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/4131lP4qEgL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31g5h+32oCL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas un reloj con historia espacial?",
+            "voz": "¿Quieres un reloj con historia espacial?",
+            "sub": "¿Quieres un reloj con historia espacial?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Reloj Lunar Pilot 96B251",
+            "detalle": "Cronógrafo de alta precisión",
+            "voz": "Es el Bulova Lunar Pilot, una réplica exacta para aficionados a la historia espacial y coleccionistas que buscan presencia imponente.",
+            "sub": "Es el Bulova Lunar Pilot, una réplica exacta para aficionados a la historia espacial y coleccionistas que buscan presencia imponente."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Caja de acero",
+                    "Caja de 45 mm con cristal de zafiro"
+                ],
+                [
+                    "",
+                    "Precisión total",
+                    "Cuarzo de alta precisión con calibre NP20"
+                ],
+                [
+                    "",
+                    "Diseño clásico",
+                    "Carátula negra y correa de piel de 20 mm"
+                ]
+            ],
+            "voz": "Tiene una caja de acero de cuarenta y cinco milímetros con cristal de zafiro, un movimiento de cuarzo de alta precisión con calibre NP20 y una elegante correa de piel.",
+            "sub": "Tiene una caja de acero de 45 mm con cristal de zafiro, un movimiento de cuarzo de alta precisión con calibre NP20 y una elegante correa de piel."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Colección",
+                "Estilo",
+                "Historia"
+            ],
+            "voz": "Te conviene comprarlo porque combina diseño histórico y tecnología moderna para destacar todos los días.",
+            "sub": "Te conviene comprarlo porque combina diseño histórico y tecnología moderna para destacar todos los días."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba catorce mil cuatrocientos seis pesos. Hoy está en siete mil cuatrocientos ochenta y uno pesos. Te ahorras seis mil novecientos veinticinco.",
+            "sub": "Antes $14,406. Hoy $7,481. Te ahorras $6,925."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
