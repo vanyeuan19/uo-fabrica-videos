@@ -1,7 +1,8 @@
 // UltraOfertas · Repartidor (v1, 12 dic 2026). Publica en el canal de WhatsApp y en los grupos de Facebook
 // lo que el sitio le pide, cuando el sitio lo permite (topes, horario, pausas). El sitio decide; esto solo ejecuta.
 const A = "https://ultraofertas.mx/wp-admin/admin-ajax.php";
-const VERSION = "1.8";
+const VERSION = "1.9";
+// 1.9 (24 dic 2026, Sergio: «automatízalo desde mi PC»): reel en la página de Facebook con el producto de afiliado (banner de Mercado Libre).
 // 1.8 (24 dic 2026, Sergio: «usa mi PC para hacerlo»): videos en el canal y en el estado del canal. Y se actualiza sola:
 // si el manifest.json de la carpeta trae otra versión, se recarga (ya no hay que entrar a chrome://extensions).
 async function nueva() { try { const m = await (await fetch(chrome.runtime.getURL("manifest.json"), { cache: "no-store" })).json(); if (m && m.version && m.version !== VERSION && m.version !== chrome.runtime.getManifest().version) { chrome.runtime.reload(); return true; } } catch (e) {} return false; }
@@ -111,7 +112,7 @@ async function ejecuta(job) {
       await esperaCarga(tabId, 60000);
       await dormir(4000 + Math.random() * 3000);
     }
-    const out = await chrome.scripting.executeScript({ target: { tabId: tabId }, func: (job.tipo === "wa" || job.tipo === "wag" || job.tipo === "wah") ? waPublicar : fbPublicar, args: [job, img] });
+    const out = await chrome.scripting.executeScript({ target: { tabId: tabId }, func: (job.tipo === "wa" || job.tipo === "wag" || job.tipo === "wah") ? waPublicar : (job.tipo === "fbreel" ? fbReel : fbPublicar), args: [job, img] });
     const v = out && out[0] && out[0].result;
     if (!v || !v.estado) return { estado: "error", detalle: "la página no respondió" };
     if (v.estado === "publicado") await dormir(5000);
@@ -344,4 +345,88 @@ async function fbPublicar(job, img) {
   if (!cerro) return { estado: "error", detalle: "pulsé Publicar pero la ventana no se cerró" };
   const rev = /(pendiente|revisi[oó]n|pending|review)/i.test([...document.querySelectorAll("[role='alert'],[role='status']")].map((x) => x.innerText).join(" "));
   return { estado: "publicado", detalle: (conFoto ? "con tarjeta" : "sin foto, con vista previa del enlace") + (rev ? " · queda en revisión del grupo" : "") };
+}
+
+// Reel de la página con producto de afiliado. Si algo falla ANTES de pulsar Publicar devuelve "error" (el sitio lo publica sin banner);
+// si falla DESPUÉS devuelve "dudoso" (el sitio no lo repite, para no duplicarlo).
+async function fbReel(job, vid) {
+  const dormir = (ms) => new Promise((r) => setTimeout(r, ms));
+  const azar = (a, b) => dormir(a + Math.random() * (b - a));
+  const espera = async (fn, ms) => { const t0 = Date.now(); while (Date.now() - t0 < ms) { try { const v = fn(); if (v) return v; } catch (e) {} await dormir(500); } return null; };
+  const visible = (e) => e && e.getClientRects().length > 0;
+  const rot = (e) => ((e.getAttribute("aria-label") || e.innerText) || "").trim().replace(/\s+/g, " ");
+  const boton = (re, raiz) => [...(raiz || document).querySelectorAll("[role='button']")].find((e) => visible(e) && (re.test(rot(e)) || re.test((e.innerText || "").trim())));
+  const activo = (e) => e && e.getAttribute("aria-disabled") !== "true";
+  const norm = (t) => String(t || "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^\p{L}\p{N}]+/gu, " ").trim().toLowerCase();
+  const BLOQ = /(est[aá]s bloquead[oa] temporalmente|bloqueo temporal|temporarily blocked|cuenta (est[aá] )?restringida|no puedes publicar|you can'?t post|limitamos la frecuencia|we limit how often|infringe|va en contra de nuestras normas|confirma tu identidad|confirm your identity)/i;
+  const dialogos = () => [...document.querySelectorAll("[role='dialog']")].filter(visible);
+  const conTexto = (re) => dialogos().reverse().find((d) => re.test(d.innerText));
+  const bloqueo = () => { const m = [...document.querySelectorAll("[role='alertdialog'],[role='alert']")].map((x) => x.innerText).join(" ").match(BLOQ); return m ? m[0] : ""; };
+  const mal = (d) => ({ estado: "error", detalle: d });
+  if (/\/checkpoint/.test(location.href)) return { estado: "bloqueo", detalle: "Facebook pide verificar la cuenta (checkpoint)" };
+  if (/\/login/.test(location.href) || document.querySelector("input[name='pass']")) return { estado: "sin_sesion", detalle: "Facebook no tiene la sesión iniciada en este Chrome" };
+  if (!vid || !job.enlace) return mal("faltó el video o el enlace de afiliado");
+
+  // 1. que sea la página correcta, nunca el perfil personal
+  const caja0 = await espera(() => [...document.querySelectorAll("[contenteditable='true']")].find(visible), 40000);
+  if (!caja0) return mal("no cargó la pantalla de crear reel");
+  if (norm(document.body.innerText).indexOf(norm(job.pagina)) < 0) return mal("Facebook no está como la página " + job.pagina);
+  // 2. video
+  const bin = atob(vid.split(",")[1]); const u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+  const inp = await espera(() => document.querySelector("input[type='file'][accept*='video']") || document.querySelector("input[type='file']"), 15000);
+  if (!inp) return mal("no encontré dónde subir el video");
+  const dt = new DataTransfer(); dt.items.add(new File([u8], "reel.mp4", { type: "video/mp4" }));
+  inp.files = dt.files; inp.dispatchEvent(new Event("change", { bubbles: true }));
+  const sig = await espera(() => { const b = boton(/^(siguiente|next)$/i); return activo(b) ? b : null; }, 90000);
+  if (!sig) return mal("Facebook no aceptó el video");
+  await azar(1500, 3000);
+  // 3. texto
+  const caja = await espera(() => [...document.querySelectorAll("[contenteditable='true']")].find(visible), 10000);
+  const llave = norm(job.texto).slice(0, 25); const puesto = () => norm(caja.innerText).indexOf(llave) >= 0;
+  caja.focus(); const d1 = new DataTransfer(); d1.setData("text/plain", job.texto);
+  caja.dispatchEvent(new ClipboardEvent("paste", { clipboardData: d1, bubbles: true, cancelable: true }));
+  await azar(1500, 2500);
+  if (!puesto()) { caja.focus(); document.execCommand("insertText", false, job.texto); await azar(1000, 1800); }
+  if (!puesto()) return mal("no pude escribir el texto");
+  // 4. configuración
+  (await espera(() => { const b = boton(/^(siguiente|next)$/i); return activo(b) ? b : null; }, 20000) || sig).click();
+  const FILA = /^(añadir|agregar|add) producto?/i;
+  let fila = await espera(() => boton(FILA), 40000);
+  if (!fila) return mal("no apareció «Añadir producto»");
+  await azar(1500, 2500);
+  if (!activo(fila)) { // no se combina con compartir en el canal de la página: se quita solo en este reel
+    const can = boton(/^(compartir en el canal|share to channel)/i); if (!can) return mal("«Añadir producto» está desactivado");
+    can.click();
+    const dc = await espera(() => conTexto(/compartir en canales|share to channels/i), 10000); if (!dc) return mal("no se abrió la ventana de canales");
+    const marcas = [...dc.querySelectorAll("input[type='checkbox'],[role='checkbox']")]; const ult = marcas[marcas.length - 1];
+    for (const m of marcas) { if (m !== ult && (m.checked || m.getAttribute("aria-checked") === "true")) { m.click(); await azar(500, 900); } }
+    const ce = boton(/^(cerrar|listo|hecho|close|done)$/i, dc); const cs = [...dc.querySelectorAll("[role='button']")].filter((e) => /^(cerrar|listo|hecho|close|done)$/i.test((e.innerText || "").trim())).pop() || ce; if (cs) cs.click();
+    fila = await espera(() => { const b = boton(FILA); return activo(b) ? b : null; }, 12000);
+    if (!fila) return mal("«Añadir producto» siguió desactivado");
+  }
+  // 5. producto de afiliado
+  await azar(800, 1500); fila.click();
+  const op = await espera(() => boton(/^(añadir|agregar|add) (producto de afiliaci|affiliate product|producto afiliad)/i), 15000);
+  if (!op) return mal("no apareció «Añadir producto de afiliación»");
+  op.click();
+  const RD = /añade un enlace a un producto|agrega un enlace|agregar un enlace|add a link to a product/i;
+  const dp = await espera(() => conTexto(RD), 15000); if (!dp) return mal("no se abrió la ventana del enlace de afiliado");
+  const url = await espera(() => [...dp.querySelectorAll("input")].find((e) => visible(e) && /^(text|url|)$/.test(e.type)), 8000); if (!url) return mal("no encontré el campo del enlace");
+  url.focus(); Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(url, job.enlace); url.dispatchEvent(new Event("input", { bubbles: true })); url.dispatchEvent(new Event("change", { bubbles: true }));
+  const nombre = () => { const d = conTexto(RD); const t = d ? d.innerText.split(RD)[0].split("\n").map((x) => x.trim()).filter((x) => x && !/^(añadir|agregar|editar|add|edit) /i.test(x) && !/^(comprar|shop|buy)/i.test(x)) : []; return t.join(" ").slice(0, 90); };
+  const gu = await espera(() => { const d = conTexto(RD); const b = d && boton(/^(guardar|save)$/i, d); return activo(b) && nombre().length > 4 ? b : null; }, 30000);
+  if (!gu) return mal("Facebook no reconoció el enlace de Mercado Libre");
+  const prod = nombre(); await azar(800, 1600); gu.click();
+  const quedo = await espera(() => !conTexto(RD) && /se ha añadido el producto|se agreg[oó] el producto|producto de afiliaci[oó]n (añadido|agregado)|affiliate product (has been )?added/i.test(document.body.innerText), 15000);
+  if (!quedo) return mal("el producto no quedó puesto");
+  let b = bloqueo(); if (b) return { estado: "bloqueo", detalle: "Facebook muestra: " + b };
+  if (job.modo !== "activo") return { estado: "listo_prueba", detalle: "video, texto y banner puestos (" + prod + "); en modo prueba no se publicó" };
+  // 6. publicar
+  const pub = await espera(() => { const x = boton(/^(publicar|post|share|compartir)$/i); return activo(x) ? x : null; }, 120000);
+  if (!pub) return mal("el botón Publicar no se activó");
+  await azar(1500, 3000); pub.click();
+  const salio = await espera(() => !/\/reels\/create/.test(location.pathname) || !boton(/^(publicar|post)$/i), 120000);
+  await azar(6000, 9000);
+  b = bloqueo(); if (b) return { estado: "bloqueo", detalle: "Facebook muestra: " + b };
+  return salio ? { estado: "publicado", detalle: "con banner: " + prod } : { estado: "dudoso", detalle: "pulsé Publicar y la pantalla no cambió" };
 }

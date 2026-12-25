@@ -212,6 +212,7 @@ function uocamp_red($id, $p, $red) {
     $gv = 'https://graph.facebook.com/' . $m['gv'] . '/';
     if ($red === 'fb') {
         if (uocamp_esvideo($media)) {
+            if (function_exists('uorfb_campana') && ($pc = uorfb_campana($id, $p, $url, $txt))) { return $pc; } /* 24 dic 2026: con banner de afiliado, desde la PC (UO-REELFB) */
             list($c, $j) = uocamp_http($gv . $m['page'] . '/video_reels', array('upload_phase' => 'start', 'access_token' => $m['tok']));
             if ($c !== 200 || empty($j['video_id'])) { return array('err' => 'fb start ' . uocamp_err($c, $j)); }
             $vid = $j['video_id'];
@@ -276,7 +277,8 @@ function uocamp_paso($forzar = 0) {
         foreach ($redes as $red) {
             $x = isset($e[$id][$red]) ? $e[$id][$red] : null;
             if ($x && (isset($x['ok']) || isset($x['err']))) { continue; }
-            if ($x && isset($x['pend'])) { $e[$id][$red] = uocamp_fin($red === 'igh' ? 'ig' : $red, $x); }
+            if ($red === 'fb' && $x && ($x['pend'] ?? '') === 'pc') { $pc = function_exists('uorfb_fin') ? uorfb_fin($id, $x) : null; $e[$id][$red] = $pc ?: uocamp_red($id, $p, $red); }
+            elseif ($x && isset($x['pend'])) { $e[$id][$red] = uocamp_fin($red === 'igh' ? 'ig' : $red, $x); }
             else { $e[$id][$red] = uocamp_red($id, $p, $red); }
             $y = $e[$id][$red];
             if (isset($y['ok']) || isset($y['err'])) { uocamp_log('#' . $id . ' ' . $red . ': ' . (isset($y['ok']) ? 'publicado ' . $y['ok'] : 'ERROR ' . $y['err'])); }

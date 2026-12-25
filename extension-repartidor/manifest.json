@@ -1,7 +1,7 @@
 {
     "manifest_version": 3,
     "name": "UltraOfertas · Repartidor",
-    "version": "1.8",
+    "version": "1.9",
     "description": "Comparte en el canal de WhatsApp y en los grupos de Facebook las ofertas que ultraofertas.mx le indica, con topes y pausas.",
     "permissions": [
         "alarms",
