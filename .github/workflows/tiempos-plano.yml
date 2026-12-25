@@ -1,0 +1,20 @@
+name: Tiempos plano
+# Saca el tiempo de cada palabra de una historia en dibujo plano. Se lanza al cambiar historias3d/plano/pedido-tiempos.txt (el id), cuando ya están las voces y el cierre.
+on:
+  push:
+    branches: [main]
+    paths: ['historias3d/plano/pedido-tiempos.txt']
+permissions:
+  contents: write
+jobs:
+  tiempos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: historias3d
+          ref: main
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libcairo2-dev pkg-config >/dev/null; pip install -q faster-whisper pycairo numpy
+          cd historias3d/plano; R=$(tr -cd '0-9' < pedido-tiempos.txt); [ -f guion$R.py ] || exit 0; python3 tiempos.py $R
+          cd ../..; git config user.name Claude && git config user.email claude@ultraofertas.mx; git add --sparse historias3d/plano/tiempos$R.json; git commit -qm "Tiempos de $R"; for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && break; sleep 5; done

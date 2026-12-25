@@ -9,7 +9,7 @@ Pedido de Sergio: historias reales de 2 a 3 minutos, tipo documental, con dibujo
 ## Pasos
 1. Datos comprobados en 2 fuentes serias. Lo que sea leyenda se cuenta como leyenda («cuentan que…»). Sin frases inventadas entre comillas de personas reales; siempre el aviso «Recreación». Nada de famosos vivos.
 2. Pregunta al principio que se responde al final. Cambio de lugar cada 5 a 12 s. El producto aparece solo cuando la historia llega a él; desde ahí dice «Publicidad».
-3. `reparto<id>.json` con la voz repartida en varios trabajos (`chema1`, `chema2`… con `"banco":"chema"`), `plano/pedido-voz.txt` = `reparto<id> qwen` y push: deja las voces y `tiempos<id>.json`.
+3. `reparto<id>.json` con la voz repartida en varios trabajos (`chema1`, `chema2`… con `"banco":"chema"`), `plano/pedido-voz.txt` = `reparto<id> qwen` y push: deja las voces. Después, el id en `plano/pedido-tiempos.txt` y push: deja `tiempos<id>.json`.
 4. Revisar cuadros, escribir el id en `plano/pedido.txt` y push: deja `salida-3d/<id>.mp4`, `-1`, `-2` y `-voz.json`. No publica nada.
 5. Comparar `-voz.json` con el guion y mirar una hoja del video terminado.
 

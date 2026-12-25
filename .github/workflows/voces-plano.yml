@@ -60,15 +60,3 @@ jobs:
           cd .. && git config user.name Claude && git config user.email claude@ultraofertas.mx
           git checkout -q -- historias3d/voces/_banco; git clean -fdq historias3d/voces/_banco; git add --sparse historias3d/voces/_casting $(ls -d historias3d/voces/[89]0[0-9] 2>/dev/null) && git commit -qm "Casting $E ${{ matrix.q }}"
           for i in $(seq 1 12); do git pull -q --rebase -X theirs && git push -q && break; git rebase --abort 2>/dev/null; sleep $((RANDOM%9+3)); done
-  tiempos:
-    needs: voz
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          sparse-checkout: historias3d
-          ref: main
-      - run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq libcairo2-dev pkg-config >/dev/null; pip install -q faster-whisper pycairo numpy
-          cd historias3d/plano; R=$(cut -d' ' -f1 pedido-voz.txt | tr -cd '0-9'); [ -f guion$R.py ] || exit 0; python3 tiempos.py $R
-          cd ../..; git config user.name Claude && git config user.email claude@ultraofertas.mx; git add --sparse historias3d/plano/tiempos$R.json; git commit -qm "Tiempos de $R"; for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && break; sleep 5; done
