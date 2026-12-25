@@ -24,8 +24,12 @@ def nz(s):
 
 
 def parecido(a, b):
-    # los numeros los oye en cifras: se compara el resto de las letras
-    f = lambda t: ''.join(w for w in nz(t) if not w.isdigit())
+    # Whisper escribe los numeros en cifras: se pasan a letra para comparar tambien los precios
+    from num2words import num2words
+    def f(t):
+        t = re.sub(r'(?<=\d)[.,](?=\d{3}(?!\d))', '', t)
+        t = re.sub(r'\d+', lambda m: ' ' + num2words(int(m.group()), lang='es') + ' ', t)
+        return ''.join(nz(t))
     return difflib.SequenceMatcher(None, f(a), f(b)).ratio()
 
 
@@ -72,8 +76,8 @@ class Voz:
             a = parecido(texto, h); r = n / max(d, .1); v = viva(x, sr); ok = a >= .86 and 1.2 <= r <= 4.4
             print('  toma %d: parecido %.2f, %.1f palabras/s, viva %.1f, %.1f s%s | %s' % (s, a, r, v, d, '' if ok else ' NO', h.strip()[:120]), flush=True)
             if ok:
-                buenas.append((v, x, sr))
-                if v >= 3.6 or len(buenas) >= 2:
+                buenas.append((min(v, 5) + 25 * (a - 1), x, sr))
+                if (v >= 3.6 and a >= .97) or len(buenas) >= 2:
                     break
         return max(buenas, key=lambda z: z[0])[1:] if buenas else None
 

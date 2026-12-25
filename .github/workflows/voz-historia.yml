@@ -61,7 +61,7 @@ jobs:
       - run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq sox libsox-dev ffmpeg >/dev/null
           pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
-          pip install -q qwen-tts faster-whisper soundfile librosa praat-parselmouth
+          pip install -q qwen-tts faster-whisper soundfile librosa praat-parselmouth num2words
           python v4/voz_libre.py historia "$I"
           git config user.name fabrica-uo && git config user.email fabrica@ultraofertas.mx
           git add --sparse "historias3d/voces/$I.wav" && git commit -qm "Voz de la historia $I (voz propia)"
