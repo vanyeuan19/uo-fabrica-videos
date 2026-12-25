@@ -1,0 +1,48 @@
+{
+ "_ref": [
+  "banco",
+  "chema"
+ ],
+ "02": {
+  "mos": 3.952,
+  "viva": 5.58,
+  "texto": 1.0,
+  "oye": " será cierto? Porque la verdadera historia es todavía mejor.",
+  "dur": 4.58
+ },
+ "07": {
+  "mos": 4.316,
+  "viva": 4.74,
+  "texto": 1.0,
+  "oye": " Luego entró a la marina como operador de radio y en sus guardias se ponía a estudiar.",
+  "dur": 6.43
+ },
+ "12": {
+  "mos": 4.333,
+  "viva": 5.49,
+  "texto": 1.0,
+  "oye": " unos dicen que era de chocolate, otros que de cacahuate,  pero todos cuentan que se derritió solo.",
+  "dur": 7.57
+ },
+ "17": {
+  "mos": 4.213,
+  "viva": 4.88,
+  "texto": 1.0,
+  "oye": " Pero el primer aparato no cabía en tu cocina.  Medía casi un metro ochenta y pesaba unos trescientos cuarenta  kilos.",
+  "dur": 6.89
+ },
+ "22": {
+  "mos": 4.214,
+  "viva": 5.11,
+  "texto": 1.0,
+  "oye": " Entonces, ¿fue por el dulce?  Un investigador de la misma empresa dijo que eso es más bien leyenda.",
+  "dur": 6.15
+ },
+ "27": {
+  "mos": 4.214,
+  "viva": 6.93,
+  "texto": 1.0,
+  "oye": " ¿Y tú? ¿Qué fue lo último que calentaste?",
+  "dur": 2.87
+ }
+}
