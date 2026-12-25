@@ -1,0 +1,76 @@
+{
+    "id": 30472,
+    "marca": "Select Sound",
+    "modelo": "Audífonos Inalámbricos",
+    "antes": 441,
+    "precio": 188.18,
+    "color": "#3fb6ff",
+    "voz": "Kore",
+    "pie": "#Publicidad · Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/ultraofertas.mx\/wp-content\/uploads\/2026\/12\/D_NQ_NP_691847-MLA99939994311_112025-F.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas audífonos económicos?",
+            "voz": "¿Quieres escuchar música sin cables y gastar poco?",
+            "sub": "¿Quieres escuchar música sin cables y gastar poco?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_0.jpg",
+            "rotulo": "Audífonos Inalámbricos",
+            "detalle": "Conectividad Bluetooth, FM y USB",
+            "voz": "Son unos audífonos de diadema en color negro, ideales para quienes buscan algo práctico y económico para el día a día.",
+            "sub": "Son unos audífonos de diadema en color negro, ideales para quienes buscan algo práctico y económico para el día a día."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_0.jpg",
+            "specs": [
+                [
+                    "",
+                    "Bluetooth inalámbrico",
+                    "Enlaza tus dispositivos sin cables."
+                ],
+                [
+                    "",
+                    "Radio FM",
+                    "Sintoniza tus estaciones favoritas."
+                ],
+                [
+                    "",
+                    "Puerto USB",
+                    "Reproduce contenido directamente."
+                ]
+            ],
+            "voz": "Tienen conexión Bluetooth para tus dispositivos, radio FM integrado y un puerto USB para reproducir contenido directo.",
+            "sub": "Tienen conexión Bluetooth para tus dispositivos, radio FM integrado y un puerto USB para reproducir contenido directo."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Casa",
+                "Trayectos",
+                "Música"
+            ],
+            "voz": "Te conviene comprarlos si buscas una opción práctica y versátil para tu entretenimiento cotidiano sin complicaciones.",
+            "sub": "Te conviene comprarlos si buscas una opción práctica y versátil para tu entretenimiento cotidiano sin complicaciones."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba cuatrocientos cuarenta y uno pesos. Hoy está en ciento ochenta y ocho pesos. Te ahorras doscientos cincuenta y tres.",
+            "sub": "Antes $441. Hoy $188. Te ahorras $253."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
