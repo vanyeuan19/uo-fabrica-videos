@@ -1,0 +1,30 @@
+{
+    "estilo": "H",
+    "col": "#3f7d12",
+    "w": [
+        "GAD",
+        "GETS"
+    ],
+    "wf": "GADGETS",
+    "sec": "Por menos de…",
+    "g": "Gadgets de tecnología por menos de $1,000",
+    "tit": [
+        {
+            "e": "BUENO Y BARATO",
+            "t": "Gadgets por menos de mil pesos"
+        },
+        {
+            "e": "PARA JUGAR",
+            "t": "Mouse gamer para empezar a jugar"
+        },
+        {
+            "e": "AUDIO",
+            "t": "Audífonos para cada presupuesto disponible"
+        }
+    ],
+    "imgs": [
+        "p1.jpg",
+        "p2.jpg",
+        "p3.jpg"
+    ]
+}
