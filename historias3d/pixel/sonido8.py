@@ -29,12 +29,13 @@ class Mezcla:
             t += neg; i += 1
     def voz(s, ruta, t):
         """voz pareja y clara para bocina de teléfono: menos graves, presencia en 2-4 kHz, compresión suave y todas al mismo nivel"""
-        fl = 'highpass=f=110,equalizer=f=260:t=q:w=1:g=-2.5,equalizer=f=2700:t=q:w=0.9:g=4.5,equalizer=f=7200:t=q:w=2:g=-1.5,acompressor=threshold=-24dB:ratio=3:attack=6:release=110:knee=6'
+        fl = 'highpass=f=140,equalizer=f=280:t=q:w=1:g=-4,equalizer=f=2600:t=q:w=0.8:g=6.5,equalizer=f=7200:t=q:w=2:g=-1.5,acompressor=threshold=-24dB:ratio=3:attack=6:release=110:knee=6'
         q = np.frombuffer(subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', ruta, '-af', fl, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True).stdout, np.float32)
         e = np.sqrt(np.convolve(q**2, np.ones(2205)/2205, 'same')); q = q*(.20/np.sqrt(np.mean(e[e > e.max()*.18]**2))); a = int(t*SR); q = q[:s.N-a]; s.v[a:a+len(q)] += q
-    def guarda(s, out, meta=-12.0, pico=-1.5):
+    def guarda(s, out, meta=-11.5, pico=-1.5):
         """la voz manda: música y efectos bajan cuando alguien habla; volumen final medido, con limitador de pico real"""
         ev = np.sqrt(np.convolve(s.v**2, np.ones(6615)/6615, 'same')); k = np.clip(ev/.05, 0, 1); k = np.convolve(k, np.ones(6615)/6615, 'same')
+        F = np.fft.rfftfreq(s.N, 1/SR); s.m = np.stack([np.fft.irfft(np.fft.rfft(s.m[:, c])/np.sqrt(1+(150/np.maximum(F, 1))**4), s.N) for c in (0, 1)], 1)   # los graves no suenan en un teléfono y quitan volumen
         m = s.m/max(1e-6, abs(s.m).max())*.24*(1-.68*k)[:, None]+s.x*.34*(1-.45*k)[:, None]+s.v[:, None]; n = int(.5*SR); m[-n:] *= np.linspace(1, 0, n)[:, None]; m = m.astype(np.float32); g = 0
         for _ in range(4):
             f_ = f'volume={g:.2f}dB,aresample=176400,alimiter=limit={10**((pico-.5)/20):.4f}:attack=5:release=70:level=0,aresample={SR}'

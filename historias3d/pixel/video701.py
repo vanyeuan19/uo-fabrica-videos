@@ -211,6 +211,7 @@ print(CUAL, 'D', D, {k: round(v, 2) for k, v in I.items()})
 if len(sys.argv) > 3:
     ts = [float(x) for x in sys.argv[3].split(',')]; n = min(8, len(ts)); h = Image.new('RGB', (n*(W+4), (len(ts)+n-1)//n*(H+4)), (255, 255, 255)); [h.paste(cuadro(x).convert('RGB'), (i % n*(W+4), i//n*(H+4))) for i, x in enumerate(ts)]; h.save(SAL); sys.exit()
 M = Z.Mezcla(D); suena(M); [M.voz(f'/tmp/v701-{k}.wav', I[k]) for k in I]; au = f'/tmp/701{CUAL}.m4a'; M.guarda(au)
+if os.environ.get('SOLOAUDIO'): sys.exit()
 p = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W*E}x{H*E}', '-r', str(FPS), '-i', '-', '-i', au, '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-maxrate', '5500k', '-bufsize', '8M', '-pix_fmt', 'yuv420p', '-c:a', 'copy', '-movflags', '+faststart', '-shortest', SAL], stdin=subprocess.PIPE)
 for i in range(int(D*FPS)): p.stdin.write(grande(cuadro(i/FPS)).tobytes())
 p.stdin.close(); sys.exit(p.wait())

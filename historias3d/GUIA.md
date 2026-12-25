@@ -102,8 +102,8 @@ Sergio: sin depender de cupos ni planes de pago, una misma voz por personaje en 
 - La dirección en pantalla va escrita «ultraofertas.mx/canales», por encima de y=1620.
 
 ## Volumen (Sergio, 24 dic 2026: «está muy bajo» con el teléfono al máximo)
-- Meta: -12 LUFS integrado y pico real de -1.5 dBTP como máximo. La voz manda: la música baja cuando alguien habla.
-- No basta el número total: mide también con filtro de bocina de teléfono, en mono (`highpass=f=450:p=2,highpass=f=450,lowpass=f=7000`). La voz necesita presencia entre 2 y 4 kHz y pocos graves.
+- Meta: -11.5 LUFS integrado y pico real de -1.5 dBTP como máximo. La voz manda: la música baja cuando alguien habla.
+- No basta el número total: mide también con filtro de bocina de teléfono, en mono (`highpass=f=450:p=2,highpass=f=450,lowpass=f=7000`). La voz necesita presencia entre 2 y 4 kHz y pocos graves; ahí debe quedar cerca de -17 LUFS (los que Sergio oyó bajos estaban en -19.5).
 - `pixel/sonido8.py` (`voz` y `guarda`) ya lo hace y sirve de modelo.
 
 ## Si hay producto, que se entienda
