@@ -1,5 +1,5 @@
 /**
- * UO-MASVIDEOS v1.0 (25 dic 2026) · Más videos al día: ofertas en TikTok, Mercado Libre con botón en Facebook y SHEIN.
+ * UO-MASVIDEOS v1.1 (25 dic 2026) · Más videos al día: ofertas en TikTok, Mercado Libre con botón en Facebook y SHEIN.
  * Sergio (25 dic, 17:50 a 18:05): «hay que subir más videos en todas las redes», «lo de SHEIN prográmalo para que sea constante y diario», «junto con ML directo en fb».
  * 1) TikTok: cada video de ofertas que ya salió en Instagram (444 y 476) sale también en TikTok por Buffer. Uno cada 30 min, 7:00 a 23:59, tope 12 al día.
  * 2) Mercado Libre: cada madrugada pide a la fábrica (444) hasta 3 clips de ofertas con enlace meli.la. A su hora los sube la PC (827, Repartidor 1.9) con el producto puesto;
@@ -101,6 +101,15 @@ function uomas_paso() {
     foreach (array('uofab_publicar', 'uofab_datos', 'uorfb_cola', 'uofv_aprobado', 'uoreel_publicado_ok', 'uosoc_datos', 'uoed_vigente') as $f) { if (!function_exists($f)) { uomas_log('falta ' . $f); return; } }
     set_transient('uomas_lock', 1, 900); uomas_elegir(); uomas_salir(); uomas_tiktok(); delete_transient('uomas_lock');
 }
+/* v1.1: el servidor no puede leer sus propias fotos por https (certificado interno, error 60), y los clips que no son de Amazon se quedaban sin foto.
+   Las fotos de nuestra carpeta uploads se leen del disco. Solo GET, solo imágenes, solo dentro de uploads. */
+add_filter('pre_http_request', function ($pre, $a, $u) {
+    if ($pre !== false || strtoupper($a['method'] ?? 'GET') !== 'GET') { return $pre; }
+    $up = wp_upload_dir(); $u = strtok($u, '?'); if (strpos($u, $up['baseurl'] . '/') !== 0 || !preg_match('/\.(jpe?g|png|webp)$/i', $u, $m)) { return $pre; }
+    $f = realpath($up['basedir'] . rawurldecode(substr($u, strlen($up['baseurl'])))); $b = realpath($up['basedir']); if (!$f || strpos($f, $b . '/') !== 0 || !is_readable($f)) { return $pre; }
+    $d = file_get_contents($f); if (!empty($a['stream']) && !empty($a['filename'])) { file_put_contents($a['filename'], $d); $d = ''; }
+    return array('headers' => array('content-type' => strtolower($m[1]) === 'png' ? 'image/png' : (strtolower($m[1]) === 'webp' ? 'image/webp' : 'image/jpeg')), 'body' => $d, 'response' => array('code' => 200, 'message' => 'OK'), 'cookies' => array(), 'filename' => $a['filename'] ?? null);
+}, 5, 3);
 add_action('uomas_ev', 'uomas_paso');
 add_filter('cron_schedules', function ($s) { $s['uomas10'] = array('interval' => 600, 'display' => 'Cada 10 min (más videos)'); return $s; });
 add_action('init', function () { if (!get_option('uomas_ini')) { update_option('uomas_ini', time() - 8 * HOUR_IN_SECONDS, false); } if (!wp_next_scheduled('uomas_ev')) { wp_schedule_event(time() + 120, 'uomas10', 'uomas_ev'); } });
