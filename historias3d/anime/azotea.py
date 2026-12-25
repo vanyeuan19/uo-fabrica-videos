@@ -192,7 +192,7 @@ def colibri(pos, esc=1.0, grupo='colibri'):
                 return A(t, np.array(o))
             din('cal', ala, mat(cw), [(2*i, 2*i+1, 2*i+3, 2*i+2) for i in range(7)], 34, grupo)
         for i in range(3): din('cca', lambda t, q=q, i=i: A(t, (lambda d: np.array([V(0, .066, -.048), V(q*.004, .066, -.048)+d*.07+V(q*.007, 0, 0), V(0, .066, -.048)+d*(.085+.01*i), V(0, .066, -.048)+d*.07-V(q*.007, 0, 0)]))(V(q*(.10+.22*i), .75, -.62+.05*sin(5*t))/1.0)), mat('#1550c8' if i % 2 else '#7b3ff2'), [(0, 1, 2, 3)], 35, grupo, suave=False)
-def petalos(n=70, caja_=((-1.8, 2.2), (-2.2, 1.6), (0, 3.2))):
+def petalos(n=70, caja_=((-1.8, 2.2), (-1.25, 1.6), (0, 3.2))):
     s = N_.random((n, 6)); fl = ['#ff2f92', '#ff86c8', '#ff5cae', '#ffb52e']
     def fn(t):
         o = []

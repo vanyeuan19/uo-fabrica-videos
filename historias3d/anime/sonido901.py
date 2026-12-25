@@ -39,10 +39,10 @@ for x0, d in ((B['fin']+1.3, CI-1.5),): put(bed, pad([59, 62, 67, 71], d), x0, .
 # efectos
 w = lambda a, d, k, g, p=0: put(fx, whoosh(d, k), a, g, p)
 for a in (.05, 1.4, 2.5): w(a, .8, 2600, .16)
-a = B['azotea']; put(fx, boom()[:int(.8*SR)], a, .16); [put(fx, pop(float(rng.uniform(130, 420))), a+.05+.06*j, .30, float(rng.uniform(-.7, .7))) for j in range(16)]; w(a+.3, 1.2, 700, .4); [put(fx, pop(q), a+d, .6) for q, d in ((90, .78), (110, .92), (85, 1.12))]
+a = B['azotea']; put(fx, boom()[:int(.8*SR)], a, .16); [put(fx, pop(float(rng.uniform(130, 420))), a+.05+.085*j, .30, float(rng.uniform(-.7, .7))) for j in range(16)]; w(a+1.0, 1.6, 700, .4); [put(fx, pop(q), a+d, .6) for q, d in ((90, 1.55), (110, 2.35), (85, 2.9))]
 a = B['personajes']; [(put(fx, pop(q), a+d, .8), put(fx, caj(m), a+d, .10)) for q, d, m in ((95, .46, 74), (130, .66, 81))]
 for n, d in (('color', .0), ('sol', .1)): a = B[n]+d; w(a, 1.1, 4200, .45); [put(fx, caj(m), a+.1+j*.075, .055, -.5+.1*j) for j, m in enumerate((74, 78, 81, 83, 86, 90, 93, 95, 98))]
-a = B['plantas']; [put(fx, pop(float(rng.uniform(280, 900))), a+.08+.045*j, .26, float(rng.uniform(-.8, .8))) for j in range(24)]; x = tt(.42); put(fx, np.sin(2*np.pi*(620*x+160*np.sin(np.pi*x/.42)))*np.hanning(len(x))*(1+.4*np.sin(2*np.pi*3*620*x)), a+1.35, .05, .3)
+a = B['plantas']; [put(fx, pop(float(rng.uniform(280, 900))), a+.08+.075*j, .26, float(rng.uniform(-.8, .8))) for j in range(24)]; x = tt(.42); put(fx, np.sin(2*np.pi*(620*x+160*np.sin(np.pi*x/.42)))*np.hanning(len(x))*(1+.4*np.sin(2*np.pi*3*620*x)), a+2.15, .06, .3)
 a = B['viento']; w(a, 2.0, 900, .55); w(a+.9, 1.6, 1300, .28, .5)
 a = B['papel']; w(a+.35, .7, 2600, .30); [put(fx, lp(rng.normal(size=int(.05*SR)), 5000)*np.exp(-tt(.05)*50), a+.5+.075*j, .16, .3*(-1)**j) for j in range(10)]; m_ = a+1.45; [put(fx, caj(m), m_+j*.045, .085, -.6+.12*j) for j, m in enumerate((79, 83, 86, 90, 91, 95, 98, 102, 103))]; put(fx, boom()[:int(.9*SR)], m_-.05, .12); w(m_-.5, .8, 5200, .35)
 def zumba(d, g, a, p=0): x = tt(d); put(fx, (.6*np.sin(2*np.pi*88*x+1.5*np.sin(2*np.pi*6*x))+lp(rng.normal(size=len(x)), 700))*(.6+.4*np.sin(2*np.pi*29*x))*np.minimum(1, x*4)*np.minimum(1, (d-x)*4), a, g, p)
@@ -56,5 +56,5 @@ for k, a, d in J['voz']: x = norma(lee(k)); i = int(a*SR); voz[i:i+len(x)] += x*
 for q, a in (('n12', B['fin']-4.35), ('n22', B['fin']+.25)):
     x = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', A+f'/../voces/cierre/{q}.wav', '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True).stdout, np.float32); i = int(a*SR); x = norma(x)[:N-i]; voz[i:i+len(x)] += x
 du = np.convolve(np.abs(voz), np.ones(int(.16*SR))/int(.16*SR), 'same'); du = 1/(1+np.minimum(du/.035, 1.0)*1.15)
-m = bed*.62*du[:, None]+fx*.62*(.5+.5*du[:, None])+voz[:, None]*1.25; m = np.tanh(m*1.02); n = int(.5*SR); m[-n:] *= np.linspace(1, 0, n)[:, None]
+m = bed*1.05*du[:, None]+fx*.62*(.5+.5*du[:, None])+voz[:, None]*1.25; m = np.tanh(m*1.02); n = int(.5*SR); m[-n:] *= np.linspace(1, 0, n)[:, None]
 subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', sys.argv[1]], input=m.astype(np.float32).tobytes(), check=True)

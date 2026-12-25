@@ -94,13 +94,13 @@ def pasos(t, bloques=False):
         for n in ('luz', 'chema', 'plantas', 'papel', 'vuelo', 'colibri', 'magia'): v(n, 0)
         for n in ('estructura', 'ciudad', 'bloques', 'bloquesp'): v(n, 1)
         return
-    n = len(GR['estructura']); v('estructura', lambda i: e('azotea', .02+.75*i/n)); a = 1 if intro else sm(.25, 1.25, t-B['azotea'])
+    n = len(GR['estructura']); v('estructura', lambda i: e('azotea', .02+1.3*i/n)); a = 1 if intro else sm(1.0, 2.5, t-B['azotea'])
     for i, o in enumerate(GR['ciudad']): pone(o, 1, -14*(1-a) if a < 1 else 0)
-    v('bloquesp', 0 if intro else e('azotea', .55)*(1-sm(0, .15, t-B['plantas']))); q = B['personajes']; v('bloques', 0 if intro else e('azotea', .75)*(1-sm(.42, .55, t-q)))
+    v('bloquesp', 0 if intro else e('azotea', 1.5)*(1-sm(0, .15, t-B['plantas']))); q = B['personajes']; v('bloques', lambda i: 0 if intro else e('azotea', 2.3+.09*i)*(1-sm(.42, .55, t-q)))
     for n_, d, pv in (('chema', .42, (-.42, .15, 0)), ('luz', .62, (.42, -.15, 0))): [pone(o, e(n_ and 'personajes', d, .5), 0, pv) for o in GR[n_]]
     if not intro and t-q < .62: [pone(o, 1) for o in GR['bloques'][:6]] if t-q < .62 else 0
     if not intro and .42 <= t-q: [pone(o, 0) for o in GR['bloques'][6:]]
-    m = len(GR['plantas']); v('plantas', lambda i: e('plantas', .05+.9*((i*7) % m)/m, .5)); v('papel', e('plantas', .5, .5) if not intro else 1); v('magia', 1 if intro or t > B['viento'] else 0); v('vuelo', 1 if intro or t > B['viento']+.1 else 0); u = t-U0
+    m = len(GR['plantas']); v('plantas', lambda i: e('plantas', 2.05 if GR['plantas'][i].name.startswith('g') and GR['plantas'][i].pass_index > 30 else .05+1.7*((i*7) % m)/m, .5)); v('papel', e('plantas', .5, .5) if not intro else 1); v('magia', 1 if intro or t > B['viento'] else 0); v('vuelo', 1 if intro or t > B['viento']+.1 else 0); u = t-U0
     k = 1.0 if intro else (sm(1.40, 1.62, u-bt('papel'))); v('colibri', 0)
     if k > 0: c = bird(reloj(t))[0]; [pone(o, k, 0, c) for o in GR['colibri']]
     s = None if intro else suelta(u)
