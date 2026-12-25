@@ -1,0 +1,20 @@
+{
+ "_ref": [
+  "banco",
+  "luz"
+ ],
+ "09": {
+  "mos": 3.88,
+  "viva": 5.49,
+  "texto": 1.0,
+  "oye": " Abuelo, mira, se volvió colibrí.",
+  "dur": 3.0
+ },
+ "11": {
+  "mos": 2.515,
+  "viva": 4.78,
+  "texto": 1.0,
+  "oye": " ¡Más alto! ¡Más alto!",
+  "dur": 2.47
+ }
+}
