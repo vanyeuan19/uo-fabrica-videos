@@ -1,0 +1,78 @@
+{
+    "id": 31001,
+    "marca": "Citizen",
+    "modelo": "Reloj Citizen 60489 Dorado",
+    "antes": 5842.92,
+    "precio": 3073,
+    "color": "#ff8a1f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/31OXW9usBkL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31YQX1oeadL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/418HSQjf9yL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Cansado de cambiar pilas a tu reloj?",
+            "voz": "¿Cansado de cambiar pilas a tu reloj?",
+            "sub": "¿Cansado de cambiar pilas a tu reloj?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Reloj Citizen 60489 Dorado",
+            "detalle": "Tecnología Eco-Drive con luz",
+            "voz": "Conoce este reloj para hombre Citizen dorado de cuarenta milímetros, ideal para un estilo formal y clásico en la muñeca.",
+            "sub": "Conoce este reloj para hombre Citizen dorado de 40 mm, ideal para un estilo formal y clásico en la muñeca."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Caja",
+                    "40 mm"
+                ],
+                [
+                    "",
+                    "Cristal",
+                    "Mineral"
+                ],
+                [
+                    "",
+                    "Alimentación",
+                    "Tecnología Eco-Drive"
+                ]
+            ],
+            "voz": "Caja de cuarenta milímetros. Cristal mineral protector. Tecnología Eco-Drive que se alimenta con cualquier luz.",
+            "sub": "Caja de 40 mm. Cristal mineral protector. Tecnología Eco-Drive que se alimenta con cualquier luz."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Formal",
+                "Diario",
+                "Elegante"
+            ],
+            "voz": "Conviene comprarlo porque funciona con luz sin cambiar pilas y aporta una presencia clásica y distinguida todos los días.",
+            "sub": "Conviene comprarlo porque funciona con luz sin cambiar pilas y aporta una presencia clásica y distinguida todos los días."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba cinco mil ochocientos cuarenta y tres pesos. Hoy está en tres mil setenta y tres pesos. Te ahorras dos mil setecientos setenta.",
+            "sub": "Antes $5,843. Hoy $3,073. Te ahorras $2,770."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
