@@ -1,0 +1,41 @@
+{
+ "_ref": [
+  "banco",
+  "narradora"
+ ],
+ "801": {
+  "mos": 3.97,
+  "viva": 3.26,
+  "texto": 1.0,
+  "oye": " Un perro lleno de bolitas espinosas nos dio el cierre de tus tenis.",
+  "dur": 3.88
+ },
+ "802": {
+  "mos": 4.386,
+  "viva": 4.02,
+  "texto": 0.754,
+  "oye": " En 1941, el suizo George de Mestral salió al monte con su perro.",
+  "dur": 4.87
+ },
+ "803": {
+  "mos": 4.219,
+  "viva": 3.58,
+  "texto": 1.0,
+  "oye": " Regresaron cubiertos de abrojos, de esos que se pegan al pantalón y no se quitan.",
+  "dur": 4.82
+ },
+ "804": {
+  "mos": 3.997,
+  "viva": 3.48,
+  "texto": 1.0,
+  "oye": " Cualquiera habría renegado. Él puso uno en el microscopio.",
+  "dur": 3.84
+ },
+ "805": {
+  "mos": 4.142,
+  "viva": 3.3,
+  "texto": 1.0,
+  "oye": " y vio cientos de ganchitos bien agarrados de la tela.",
+  "dur": 3.47
+ }
+}
