@@ -1,0 +1,34 @@
+{
+ "_ref": [
+  "banco",
+  "narradora"
+ ],
+ "406": {
+  "mos": 4.42,
+  "viva": 3.59,
+  "texto": 1.0,
+  "oye": " Durante años, casi nadie pensó en la cocina.",
+  "dur": 2.89
+ },
+ "407": {
+  "mos": 4.452,
+  "viva": 3.47,
+  "texto": 1.0,
+  "oye": " Hasta que en Francia, el ingeniero Marc Gregoire lo usó en su equipo de pesca.  Y fue su esposa, Colette, la que pensó en los sartenes.",
+  "dur": 9.04
+ },
+ "408": {
+  "mos": 4.445,
+  "viva": 4.08,
+  "texto": 0.909,
+  "oye": " En los años 50 empezaron a venderlos y el huevo por fin dejó de pegarse.",
+  "dur": 5.52
+ },
+ "409": {
+  "mos": 4.263,
+  "viva": 5.1,
+  "texto": 1.0,
+  "oye": " ¿En tu casa quién talla el sartén? ¿Tú o nadie?",
+  "dur": 3.22
+ }
+}
