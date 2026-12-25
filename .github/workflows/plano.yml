@@ -1,0 +1,53 @@
+name: Historia larga (dibujo plano)
+# 24 dic 2026: historias de 2 a 3 min en dibujo plano, en 8 partes a la vez. Se lanza al cambiar historias3d/plano/pedido.txt (el id). NO publica nada.
+# Deja salida-3d/<id>.mp4, <id>-1.mp4 y <id>-2.mp4 (dos partes de menos de 90 s) y <id>-voz.json (lo que se oye).
+on:
+  push:
+    branches: [main]
+    paths: ['historias3d/plano/pedido.txt']
+permissions:
+  contents: write
+jobs:
+  partes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        p: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: historias3d
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libcairo2-dev pkg-config fonts-dejavu-core >/dev/null; pip install -q pycairo numpy
+          cd historias3d/plano; E=$(tr -cd '0-9' < pedido.txt); mkdir -p ~/.fonts; cp ../pop.ttf ~/.fonts/; fc-cache -f; mkdir -p sal
+          read A B <<< $(python3 -c "import json;n=int(json.load(open('tiempos$E.json'))['D']*24);print(n*${{ matrix.p }}//8,n*(${{ matrix.p }}+1)//8)")
+          python3 video.py $E parte $A $B sal/p${{ matrix.p }}.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p${{ matrix.p }}
+          path: historias3d/plano/sal
+          retention-days: 3
+          if-no-files-found: error
+  unir:
+    needs: partes
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: historias3d
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: p*
+          merge-multiple: true
+          path: historias3d/plano/sal
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libcairo2-dev pkg-config fonts-dejavu-core >/dev/null; pip install -q pycairo numpy faster-whisper
+          cd historias3d/plano; E=$(tr -cd '0-9' < pedido.txt); mkdir -p ~/.fonts ../../salida-3d; cp ../pop.ttf ~/.fonts/; fc-cache -f
+          python3 sonido.py $E; for i in 0 1 2 3 4 5 6 7; do echo "file 'sal/p$i.mp4'"; done > l.txt
+          ffmpeg -y -loglevel error -f concat -safe 0 -i l.txt -i $E.m4a -map 0:v -map 1:a -c copy -movflags +faststart ../../salida-3d/$E.mp4
+          python3 dospartes.py $E
+          cp ../../salida-3d/$E.mp4 ../$E.mp4; cd ..; python3 oir.py $E; cd ..
+          git config user.name Claude && git config user.email claude@ultraofertas.mx
+          git add --sparse salida-3d/$E.mp4 salida-3d/$E-1.mp4 salida-3d/$E-2.mp4 salida-3d/$E-voz.json && git commit -qm "Historia larga $E" && for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && break; sleep 5; done
