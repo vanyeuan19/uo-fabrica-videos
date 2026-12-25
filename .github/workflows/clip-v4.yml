@@ -129,6 +129,7 @@ jobs:
           git config user.email "fabrica@ultraofertas.mx"
           for f in "salida/$T.mp4" "salida/$T.json" "salida/$T.voz.json"; do [ -f "$f" ] && git add --sparse -f "$f"; done
           git commit -q -m "clip $T" || { echo "sin cambios"; exit 0; }
+          git checkout -q -- . 2>/dev/null || true   # la voz propia cambia datos.json: sin esto, el pull de abajo no deja subir el clip
           for i in 1 2 3 4 5 6; do
             git pull --rebase -q && git push -q && exit 0
             git rebase --abort 2>/dev/null || true
