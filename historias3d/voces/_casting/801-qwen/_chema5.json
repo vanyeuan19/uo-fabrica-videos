@@ -1,0 +1,41 @@
+{
+ "_ref": [
+  "banco",
+  "chema"
+ ],
+ "05": {
+  "mos": 4.279,
+  "viva": 4.46,
+  "texto": 0.942,
+  "oye": " A los 12 años, dejó la escuela para irse a trabajar a una fábrica.",
+  "dur": 3.95
+ },
+ "10": {
+  "mos": 4.347,
+  "viva": 5.04,
+  "texto": 1.0,
+  "oye": " Y ahí, entre esos tubos encendidos, pasó algo muy raro.",
+  "dur": 4.61
+ },
+ "15": {
+  "mos": 4.362,
+  "viva": 5.35,
+  "texto": 1.0,
+  "oye": " Después probó con un huevo. Mala idea. Le explotó en la cara a un compañero.",
+  "dur": 5.29
+ },
+ "20": {
+  "mos": 4.386,
+  "viva": 4.6,
+  "texto": 0.944,
+  "oye": " El primero para el hogar llegó 10 años después y seguía carísimo.",
+  "dur": 4.38
+ },
+ "25": {
+  "mos": 4.177,
+  "viva": 5.05,
+  "texto": 1.0,
+  "oye": " Hoy aprietas un botón, esperas un minuto y listo.",
+  "dur": 3.73
+ }
+}
