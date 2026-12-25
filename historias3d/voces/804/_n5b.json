@@ -1,0 +1,34 @@
+{
+ "_ref": [
+  "banco",
+  "narradora"
+ ],
+ "506": {
+  "mos": 4.423,
+  "viva": 3.51,
+  "texto": 0.903,
+  "oye": " Pasaron 18 años. Frank ya era papá cuando por fin pidió la patente.",
+  "dur": 4.97
+ },
+ "507": {
+  "mos": 4.213,
+  "viva": 3.53,
+  "texto": 1.0,
+  "oye": " Él quería ponerle un pedacito de su apellido, pero sus hijos le decían de otra forma, y  ganaron ellos.",
+  "dur": 6.4
+ },
+ "508": {
+  "mos": 4.369,
+  "viva": 4.63,
+  "texto": 0.972,
+  "oye": " Su nombre en inglés viene de ahí, es algo así como el Yelito de Papá.",
+  "dur": 3.7
+ },
+ "509": {
+  "mos": 4.315,
+  "viva": 5.04,
+  "texto": 1.0,
+  "oye": " y la tuya de agua o de leche.",
+  "dur": 2.8
+ }
+}
