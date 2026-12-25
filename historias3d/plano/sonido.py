@@ -26,7 +26,7 @@ tramo('dulce_', MIS, .56, 1, B, .8, .7); tramo('bebe', DUL, .72, 1.1, A); tramo(
 tramo('bolsa', MIS, .60, 1.1, None, .7, .6); tramo('duda', MIS, .54, .8, None, 1, .8, .6); tramo('maiz', ALE, .40, .8, A, 1, 1, .9, 1); tramo('huevo', LAB, .46, .5, None, 1.1, .9, .7, .4); tramo('patente', LAB, .5, 1, B, .8, .9, .6, .6)
 tramo('gigan', MIS, .52, .9, None, .9, 1.2, .8); tramo('rest', LAB, .44, .8, B, .9, 1, .8, .8); tramo('hogar', ALE, .42, .9, A, .9, 1, 1, 1); tramo('leyenda', MIS, .60, 1.1, B, .6, .6); tramo('monedas', MIS, .60, .8, None, .7, .5)
 tramo('hoy', DUL, .60, 1, B, .4, .5); tramo('nino', DUL, .62, 1.3, A, .4, .8); tramo('final', DUL, .56, 1.1, A, .6, .8); tramo('cierre', ALE, .44, .9, A, 1, 1, .9, .8); [put(bed, caja(m), D-1.7+j*.07, .10) for j, m in enumerate((60, 64, 67, 72, 76))]
-e = lambda n, k=0: E[n][0]+k; p = lambda k: F_[k][0]
+e = lambda n, k=0: E[n][0]+k; p = lambda k: F_[k][0]; XE = next((w['a'] for w in T['palabras'] if w['k'] == '15' and 'explot' in w['p']), F_['15'][0]+2)+.1 if '15' in F_ else 0
 def gota(): t = tt(.12); return np.sin(2*np.pi*(500+900*t/.12)*t)*np.exp(-t*30)
 def viento(d): return lp(rng.normal(size=int(d*SR)), 380)*np.sin(np.pi*tt(d)[:int(d*SR)]/d)
 def chispa(d=.5): x = lp(rng.normal(size=int(d*SR)), 9000)*(rng.random(int(d*SR)) > .985)*6; return lp(x, 7000)
@@ -46,7 +46,7 @@ for i, g in enumerate('.-. .- -.. .. ---'.replace(' ', '  ')):
 for n in ('bolsa', 'maiz', 'huevo'): put(fx, zum(E[n][1]-E[n][0]), E[n][0], .030)
 put(fx, whoosh(.5, 2500), p('11')+1.0, .25); [put(fx, gota(), p('11')+1.7+i*.33, .2) for i in range(5)]; put(fx, whoosh(.4, 3500), e('duda')+1.75, .25); [put(fx, gota(), e('duda')+.5+i*.7, .16) for i in range(6)]; put(fx, pop(600), p('13')+1.9, .4)
 a, b = E['maiz']; q = np.random.default_rng(5); k = a+.40*(b-a); [put(fx, pop(float(q.uniform(260, 620))), k+float(q.random())**.7*(b-k-.1), .34, float(q.uniform(-.8, .8))) for _ in range(70)]
-put(fx, np.sin(2*np.pi*(300*tt(1.3)+240*tt(1.3)**2))*np.linspace(0, 1, int(1.3*SR))**2, p('15')+.95, .05); x = p('15')+2.25; put(fx, boom()[:int(.6*SR)], x, .30); put(fx, lp(rng.normal(size=int(.3*SR)), 2600)*np.exp(-tt(.3)*14), x, .8); [put(fx, gota(), x+.3+i*.17, .2, .3) for i in range(4)]
+put(fx, np.sin(2*np.pi*(300*tt(1.3)+240*tt(1.3)**2))*np.linspace(0, 1, int(1.3*SR))**2, XE-1.3, .05); x = XE; put(fx, boom()[:int(.6*SR)], x, .30); put(fx, lp(rng.normal(size=int(.3*SR)), 2600)*np.exp(-tt(.3)*14), x, .8); [put(fx, gota(), x+.3+i*.17, .2, .3) for i in range(4)]
 [put(fx, lp(rng.normal(size=int(.22*SR)), 3800)*np.hanning(int(.22*SR)), e('patente')+.4+i*.38, .16) for i in range(6)]; put(fx, pop(90), e('patente')+2.95, 1.0); put(fx, pop(240), e('patente')+2.96, .4)
 put(fx, whoosh(.5, 1200), e('gigan')+.45, .4); put(fx, boom()[:int(.9*SR)], e('gigan')+.93, .40); put(fx, zum(E['gigan'][1]-p('18')), p('18'), .045); put(fx, viento(E['gigan'][1]-p('18')), p('18'), .15); [put(fx, caja(88+[0, 3, 7, 10][i % 4]), p('18')+2.6+i*.09, .05, float(q.uniform(-.7, .7))) for i in range(20)]
 put(fx, zum(E['rest'][1]-e('rest')), e('rest'), .025); put(fx, ding(), e('rest')+1.3, .07); [put(fx, pop(130), e('rest')+1.9+i*.26, .12) for i in range(6)]; put(fx, pop(110), E['rest'][1]-1.25, .8); put(fx, np.sign(np.sin(2*np.pi*150*tt(.35)))*np.exp(-tt(.35)*5), E['rest'][1]-1.2, .06)

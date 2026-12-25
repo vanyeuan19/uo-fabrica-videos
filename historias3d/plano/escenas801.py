@@ -63,7 +63,7 @@ def fabrica(z, t, d, m):
         z.polvo(t, 20)
 
 def barco(z, t, d, m):
-    z.en(540, 1100, 1, .018*onda(t, .9)); z.c.translate(-540, -1100); acerca(z, t, d, 560, 1150, .08); z.rect(-60, 300, 1200, 1700, '#5a7486'); [z.rect(-60, 420+i*170, 1200, 6, '#46606f') for i in range(6)]; [z.circ(x, 440+j*170, 6, '#7d97a6') for x in range(0, 1100, 90) for j in range(6)]; z.rect(-60, 1500, 1200, 500, '#4c4a4a')
+    z.en(540, 1100, 1, .018*onda(t, .9)); z.c.translate(-540, -1100); acerca(z, t, d, 560, 1150, .08); z.rect(-120, -120, 1340, 2120, '#5a7486'); [z.rect(-60, 420+i*170, 1200, 6, '#46606f') for i in range(6)]; [z.circ(x, 440+j*170, 6, '#7d97a6') for x in range(0, 1100, 90) for j in range(6)]; z.rect(-60, 1500, 1200, 500, '#4c4a4a')
     z.circ(270, 800, 160, '#a58a4c'); z.circ(270, 800, 128, '#22365f'); z.c.save(); z.c.new_path(); z.c.arc(270, 800, 128, 0, 6.3); z.c.clip(); z.circ(310, 740, 30, '#f4ecd0'); [z.curva([(60, 860+i*36+10*onda(t, 1.6, i)), (200, 838+i*36-12*onda(t, 1.6, i)), (340, 862+i*36+12*onda(t, 1.6, i)), (480, 846+i*36), (480, 1100), (60, 1100)], c) for i, c in enumerate(('#2f5580', '#27486f', '#1f3b5e'))]; z.c.restore(); [z.circ(270+144*math.cos(i*.785), 800+144*math.sin(i*.785), 9, '#7d6532') for i in range(8)]
     z.rect(560, 1250, 560, 36, '#6b4630', 6); z.rect(600, 1286, 30, 220, '#573826'); z.rect(700, 980, 350, 270, '#33403c', 14); z.circ(790, 1080, 52, '#e8dcb8'); z.lin([(790, 1080), (790+38*math.cos(-1.6+.7*onda(t, 2.6)), 1080+38*math.sin(-1.6+.7*onda(t, 2.6)))], 5, '#b03a2e'); [z.circ(900+70*(i % 2), 1060+80*(i//2), 24, '#b08a4c') for i in range(4)]; [z.circ(740+36*i, 1200, 9, '#ff9a4a' if (t*3+i) % 3 < 1.4 else '#5a3a24') for i in range(5)]
     z.rect(330, 1360, 170, 30, '#6b4630', 8); [z.rect(x, 1390, 20, 130, '#573826') for x in (345, 465)]
@@ -116,7 +116,7 @@ def maiz(z, t, d, m):
             if v > .4 and y > pis: y = pis; x = 645+vx*((-vy+math.sqrt(vy*vy+4*1150*(pis-1180)))/2300)
             palomita(z, x, y, r, v*q.uniform(-6, 6) if y < pis else i)
 def huevo(z, t, d, m):
-    k = m('15')+2.25; u = t-k; _lab(z, t); acerca(z, t, d, 560, 1100, .10); q = s(0, .2, u); sac = 16*math.exp(-max(0, u)*4)*(u > 0); z.c.translate(sac*onda(t, 70), sac*onda(t, 60))
+    k = m('15:explotó')+.1; u = t-k; _lab(z, t); acerca(z, t, d, 560, 1100, .10); q = s(0, .2, u); sac = 16*math.exp(-max(0, u)*4)*(u > 0); z.c.translate(sac*onda(t, 70), sac*onda(t, 60))
     gente(z, 230, 1600, PER, t, esc=1.32, brb=(1.3, .15) if u < 0 else (.6, 1.6), bra=(-.1, .3), cab=.05-.1*q, boca='son' if u < 0 else 'oh', ceja=12*q)
     z.en(640, 1190); z.curva([(-90, 40), (-104, -40), (-60, -96), (60, -96), (104, -40), (90, 40)], '#9aa6b0'); z.arco(0, -96, 74, math.pi, 6.28, 12, '#5d6874'); z.lin([(96, -30), (150, -80)], 22, '#9aa6b0'); z.circ(0, -30, 44, '#2b3038'); 
     if u < 0: z.en(4*onda(t, 40)*s(-1.2, 0, u), -26, 1); z.curva([(-26, 12), (-18, -26), (0, -38), (18, -26), (26, 12), (0, 30)], '#f6ead2'); z.fin()

@@ -38,8 +38,11 @@ def letras(z, t):
                 y += 90
             return
 def chip(z, c, x, y, n=30): fuente(z, n); w = z.c.text_extents(c).x_advance; z.rect(x, y-n*1.05, w+36, n*1.5, '#0c0e22', 20, .45); z.c.move_to(x+18, y); z.col('#ffffff', .85); z.c.show_text(c)
+def cuando(q):
+    """'15' = inicio de la frase; '15:explotó' = inicio de esa palabra"""
+    k, _, w = q.partition(':'); return next((x['a'] for x in PAL if w and x['k'] == k and nz(x['p']) == nz(w)), T['frases'][k][0])
 def cuadro(t):
-    z = Lz(); k = max(i for i, e in enumerate(ES) if t >= e['a']-1e-6); e = ES[k]; f, fr, (lx, ly) = E.SC[k]; lt = t-e['a']; d = e['b']-e['a']; z.c.save(); f(z, lt, d, lambda q: T['frases'][q][0]-e['a']); z.c.restore(); z.c.identity_matrix()
+    z = Lz(); k = max(i for i, e in enumerate(ES) if t >= e['a']-1e-6); e = ES[k]; f, fr, (lx, ly) = E.SC[k]; lt = t-e['a']; d = e['b']-e['a']; z.c.save(); f(z, lt, d, lambda q: cuando(q)-e['a']); z.c.restore(); z.c.identity_matrix()
     # la luz se cierra y se abre entre escenas
     o = min(s(0, .28, lt) if k else 1, 1-s(d-.22, d, lt) if k+1 < len(ES) else 1)
     if o < 1: g = cairo.RadialGradient(lx, ly, 1500*o*.82, lx, ly, 1500*o+60); g.add_color_stop_rgba(0, .04, .045, .11, 0); g.add_color_stop_rgba(1, .04, .045, .11, 1); z.c.set_source(g); z.c.paint()
