@@ -59,7 +59,7 @@ class Lz:
         if borde: c.save(); m = p.get_matrix(); m2 = cairo.Matrix(*m); m2.translate(-dx, -dy); p.set_matrix(m2); c.set_source_rgba(*rgb(borde, a)); c.mask(p); p.set_matrix(m); c.restore()
         c.set_source(p); c.paint_with_alpha(a)
     def en(z, x, y, esc=1, rot=0):
-        z.c.save(); z.c.translate(x, y); z.c.rotate(rot); z.c.scale(esc, esc) if not isinstance(esc, tuple) else z.c.scale(*esc)
+        z.c.save(); z.c.translate(x, y); z.c.rotate(rot); z.c.scale(*[(v if abs(v) > 1e-3 else 1e-3) for v in (esc if isinstance(esc, tuple) else (esc, esc))])
     def fin(z): z.c.restore()
 # ---------- personaje articulado ----------
 def _hueso(z, x, y, a, l, g0, g1, col):
