@@ -26,7 +26,7 @@ def dulce_(z, t, d, m):
     for i in range(5): v = ((t*.55+i*.37) % 1.3)/1.3; z.circ(330+i*78, by+260+v*v*800, 15*(1-v*.3), '#6a3a22') if t > 1.2 else None
     z.sombra([(560, 960, 980, '#ffd9a0', 1)], '#1d1b3c'); z.halo(540, 900, 520, '#ff9a4a', .22); z.polvo(z and t, 22)
     if t > k:
-        for i, (x, y, e, a) in enumerate(((230, 640, .8, -.2), (540, 610, .95, .06), (850, 660, .7, .2))): u = reb(k+.12*i, k+.5+.12*i, t); z.en(x, y+10*onda(t, 2, i), e*u+.001, a); z.arco(0, -60, 70, -2.7, 1.1, 34, '#ffd166'); z.lin([(32, 0), (4, 36), (4, 66)], 34, '#ffd166'); z.circ(4, 128, 22, '#ffd166'); z.fin()
+        for i, (x, y, e, a) in enumerate(((210, 660, .7, -.2), (520, 700, .75, .06), (870, 650, .62, .2))): u = reb(k+.12*i, k+.5+.12*i, t); z.en(x, y+10*onda(t, 2, i), e*u+.001, a); z.arco(0, -60, 70, -2.7, 1.1, 34, '#ffd166'); z.lin([(32, 0), (4, 36), (4, 66)], 34, '#ffd166'); z.circ(4, 128, 22, '#ffd166'); z.fin()
 
 def bebe(z, t, d, m):
     z.grad(0, 0, 0, 1500, [(0, '#28386e', 1), (.7, '#4a5f94', 1), (1, '#7a86aa', 1)]); q = random.Random(5); acerca(z, t, d, 760, 1250, .12); [z.circ(q.uniform(0, W), q.uniform(330, 1000), q.uniform(1.5, 4), '#fff4d6', .9) for _ in range(60)]; z.circ(230, 720, 74, '#f6edcf')
