@@ -1,0 +1,41 @@
+{
+ "_ref": [
+  "banco",
+  "narradora"
+ ],
+ "1001": {
+  "mos": 4.475,
+  "viva": 2.89,
+  "texto": 1.0,
+  "oye": " Los nachos se llaman así por un señor que se llamaba Ignacio. Nacho.",
+  "dur": 4.53
+ },
+ "1002": {
+  "mos": 4.345,
+  "viva": 3.28,
+  "texto": 0.814,
+  "oye": " Piedras Negras, Coahuila, 1943.  Ignacio Anaya recibía a los clientes en el club Victoria.",
+  "dur": 6.68
+ },
+ "1003": {
+  "mos": 4.301,
+  "viva": 3.58,
+  "texto": 1.0,
+  "oye": " Llegó un grupo de señoras del otro lado de la frontera, con mucha hambre, y el cocinero  no aparecía.",
+  "dur": 6.54
+ },
+ "1004": {
+  "mos": 4.497,
+  "viva": 4.64,
+  "texto": 1.0,
+  "oye": " Nacho no las iba a dejar ir así. Se metió él mismo a la cocina.",
+  "dur": 4.07
+ },
+ "1005": {
+  "mos": 4.322,
+  "viva": 3.56,
+  "texto": 1.0,
+  "oye": " Encontró tortillas fritas, queso y chiles jalapeños, todo junto y al horno.",
+  "dur": 5.44
+ }
+}
