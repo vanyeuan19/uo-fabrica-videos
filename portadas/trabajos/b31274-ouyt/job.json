@@ -1,0 +1,30 @@
+{
+    "estilo": "D",
+    "col": "#3f7d12",
+    "w": [
+        "REGALOS",
+        "DE REYES"
+    ],
+    "wf": "REGALOS DE REYES",
+    "sec": "Por menos de…",
+    "g": "Regalos de Reyes por menos de $1,500",
+    "tit": [
+        {
+            "e": "GUÍA DE COMPRA",
+            "t": "Bicis Barbie y juegos de mesa"
+        },
+        {
+            "e": "EN FAMILIA",
+            "t": "Juegos de mesa para compartir"
+        },
+        {
+            "e": "CONSEJOS ÚTILES",
+            "t": "Que los Reyes no se compliquen"
+        }
+    ],
+    "imgs": [
+        "p1.jpg",
+        "p2.jpg",
+        "p3.jpg"
+    ]
+}
