@@ -1,0 +1,30 @@
+{
+    "estilo": "D",
+    "col": "#9b1c6c",
+    "w": [
+        "VOLAN",
+        "TES"
+    ],
+    "wf": "VOLANTES",
+    "sec": "Gaming",
+    "g": "Volantes Logitech, Sennheiser y laptop HP con más de 40% menos",
+    "tit": [
+        {
+            "e": "SIM RACING",
+            "t": "¿Qué volante conviene para empezar?"
+        },
+        {
+            "e": "OFERTAS",
+            "t": "Laptop HP con descuento importante"
+        },
+        {
+            "e": "GUÍA RÁPIDA",
+            "t": "Antes de comprar revisa esto"
+        }
+    ],
+    "imgs": [
+        "p1.jpg",
+        "p2.jpg",
+        "p3.jpg"
+    ]
+}
