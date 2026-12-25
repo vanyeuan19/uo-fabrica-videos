@@ -1,0 +1,57 @@
+{
+ "id": "701",
+ "personajes": {
+  "luz": {
+   "banco": "luz",
+   "voz": "A cute cheerful high-pitched cartoon character voice for a little girl in an animated family film, native Mexican accent, bright, joyful, excited.",
+   "muestra": "¡Miren, miren! ¡La estrella está brillando otra vez, y viene directo a mi casa!",
+   "viveza": 5.0,
+   "frases": {
+    "01": "¡La encontré! ¡La oferta que quería!",
+    "02": "¿Agotado? ¡No puede ser! ¡Siempre llego tarde!",
+    "04": "¿Y cómo le hiciste, abuelo?",
+    "07": "¡Ya me llegó! ¡Esta sí la alcanzo!",
+    "08": "¡Únete gratis! ¡Nos vemos en el canal!",
+    "11": "¡Me salió la dorada! ¡La más rara de todas!",
+    "13": "¡Ataca, colibrí! ¡Rayo total!",
+    "14": "¡No, no, no! ¡Se murió el control!",
+    "16": "¡Ahora sí! ¡Rayo total!",
+    "18": "¿Y tú, con cuál te quedas? ¿Colibrí, o ajolote?"
+   },
+   "tono": {
+    "01": "very excited, happy",
+    "02": "shocked, sad, complaining",
+    "04": "curious",
+    "07": "very excited",
+    "08": "joyful, inviting",
+    "11": "amazed, very excited",
+    "13": "heroic, shouting",
+    "14": "panicking",
+    "16": "heroic, triumphant",
+    "18": "playful, asking a friend"
+   }
+  },
+  "chema": {
+   "banco": "chema",
+   "voz": "Mexican farmer around 66 from a small town, native rural Mexican accent, natural husky warm voice, talks like a real grandfather, friendly.",
+   "muestra": "¡Buenas noches, muchachos! ¡Qué bueno que los encuentro! Ando manejando desde bien temprano, con mis naranjas... ¿y ustedes qué hacen aquí, con este frío?",
+   "viveza": 4.8,
+   "frases": {
+    "03": "A mí me llegó el aviso a tiempo, mi niña. ¡Mira!",
+    "05": "Bien fácil. Entra a ultraofertas punto eme equis, diagonal, canales.",
+    "06": "Y toca WhatsApp, o Telegram. El que más uses. ¡Y ya!",
+    "12": "¿Ah, sí? ¡A ver si le gana a mi ajolote de fuego!",
+    "15": "Tranquila, mi niña. Aquí siempre hay una pila cargada. ¡Toma!",
+    "17": "¡Ay, caray! ¡Otra vez me ganaste! ¿Revancha?"
+   },
+   "tono": {
+    "03": "proud, playful",
+    "05": "friendly, explaining clearly",
+    "06": "easygoing, smiling",
+    "12": "challenging, playful",
+    "15": "calm, reassuring",
+    "17": "laughing, defeated"
+   }
+  }
+ }
+}
