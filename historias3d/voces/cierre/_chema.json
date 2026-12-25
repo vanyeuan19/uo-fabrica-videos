@@ -1,0 +1,48 @@
+{
+ "_ref": [
+  "banco",
+  "chema"
+ ],
+ "c11": {
+  "mos": 4.269,
+  "viva": 5.34,
+  "texto": 1.0,
+  "oye": " Somos Ultra ofertas. Buscamos ofertas y te avisamos gratis.",
+  "dur": 4.07
+ },
+ "c12": {
+  "mos": 4.135,
+  "viva": 4.47,
+  "texto": 1.0,
+  "oye": " Somos Ultra ofertas, la comunidad que comparte ofertas y cupones.",
+  "dur": 4.24
+ },
+ "c13": {
+  "mos": 4.114,
+  "viva": 5.09,
+  "texto": 1.0,
+  "oye": " En Ultra ofertas buscamos ofertas todos los días y las compartimos gratis.",
+  "dur": 5.22
+ },
+ "c21": {
+  "mos": 4.122,
+  "viva": 6.54,
+  "texto": 1.0,
+  "oye": " Únete gratis a nuestros canales.",
+  "dur": 1.77
+ },
+ "c22": {
+  "mos": 4.263,
+  "viva": 5.02,
+  "texto": 0.829,
+  "oye": " Únete en ultraoferta.mx, diagonal, canales.",
+  "dur": 4.8
+ },
+ "c32": {
+  "mos": 4.13,
+  "viva": 5.22,
+  "texto": 1.0,
+  "oye": " de mi cargador doble para control de Xbox, siempre tengo una lista.",
+  "dur": 4.64
+ }
+}
