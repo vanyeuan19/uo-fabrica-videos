@@ -28,10 +28,19 @@ class Mezcla:
                 s.pon(s.m, rui(.03, 90), t, .05*g, .3)
             t += neg; i += 1
     def voz(s, ruta, t):
-        raw = subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', ruta, '-af', 'highpass=f=80,acompressor=threshold=-20dB:ratio=3:attack=8:release=120,loudnorm=I=-15:TP=-1.5', '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True).stdout; q = np.frombuffer(raw, np.float32); a = int(t*SR); q = q[:s.N-a]; s.v[a:a+len(q)] += q
-    def guarda(s, out):
-        ev = np.sqrt(np.convolve(s.v**2, np.ones(8820)/8820, 'same')); k = np.clip(ev/.05, 0, 1); m = s.m/max(1e-6, abs(s.m).max())*.40*(1-.62*k)[:, None]+s.x*.55*(1-.35*k)[:, None]+s.v[:, None]; m = np.tanh(m*1.02); n = int(.5*SR); m[-n:] *= np.linspace(1, 0, n)[:, None]
-        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', '-c:a', 'aac', '-b:a', '160k', out], input=m.astype(np.float32).tobytes(), check=True)
+        """voz pareja y clara para bocina de teléfono: menos graves, presencia en 2-4 kHz, compresión suave y todas al mismo nivel"""
+        fl = 'highpass=f=110,equalizer=f=260:t=q:w=1:g=-2.5,equalizer=f=2700:t=q:w=0.9:g=4.5,equalizer=f=7200:t=q:w=2:g=-1.5,acompressor=threshold=-24dB:ratio=3:attack=6:release=110:knee=6'
+        q = np.frombuffer(subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', ruta, '-af', fl, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True).stdout, np.float32)
+        e = np.sqrt(np.convolve(q**2, np.ones(2205)/2205, 'same')); q = q*(.20/np.sqrt(np.mean(e[e > e.max()*.18]**2))); a = int(t*SR); q = q[:s.N-a]; s.v[a:a+len(q)] += q
+    def guarda(s, out, meta=-12.0, pico=-1.5):
+        """la voz manda: música y efectos bajan cuando alguien habla; volumen final medido, con limitador de pico real"""
+        ev = np.sqrt(np.convolve(s.v**2, np.ones(6615)/6615, 'same')); k = np.clip(ev/.05, 0, 1); k = np.convolve(k, np.ones(6615)/6615, 'same')
+        m = s.m/max(1e-6, abs(s.m).max())*.24*(1-.68*k)[:, None]+s.x*.34*(1-.45*k)[:, None]+s.v[:, None]; n = int(.5*SR); m[-n:] *= np.linspace(1, 0, n)[:, None]; m = m.astype(np.float32); g = 0
+        for _ in range(4):
+            f_ = f'volume={g:.2f}dB,aresample=176400,alimiter=limit={10**((pico-.5)/20):.4f}:attack=5:release=70:level=0,aresample={SR}'
+            t = subprocess.run(['ffmpeg', '-hide_banner', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', '-af', f_+',ebur128', '-f', 'null', '-'], input=m.tobytes(), capture_output=True).stderr.decode(); I = float(t[t.rindex('I:')+2:].split()[0]); g += meta-I
+            if abs(meta-I) < .15: break
+        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', '-af', f_, '-ar', str(SR), '-c:a', 'aac', '-b:a', '192k', out], input=m.tobytes(), check=True)
 # efectos con nombre
 def ding(): return np.concatenate([cuad(f(88), .07, .25, 6), cuad(f(93), .35, .25, 8)])
 def moneda(): return np.concatenate([cuad(f(83), .06, .5, 2), cuad(f(88), .4, .5, 7)])

@@ -8,3 +8,4 @@ Pedido de Sergio (24 dic 2026, voz): videos «estilo Pixelania» para promociona
 - Voces: `banco` luz y chema (a Sergio le parecieron perfectas).
 - Nada importante debajo de y=324 del lienzo (1620 del video). Con producto de afiliado va «Publicidad»; para canales propios no.
 - Fuentes: Press Start 2P (`consola.ttf`) y Pixelify Sans (`dialogo.ttf`), licencia SIL OFL 1.1.
+- `cierre(t, t0, a, b, abuelo)` en `video701.py`: final reutilizable (qué somos + únete), lo dice Luz o el abuelo. `producto()` es la tarjeta del producto con su código.

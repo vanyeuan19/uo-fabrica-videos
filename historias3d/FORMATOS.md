@@ -9,3 +9,4 @@ Propuesta (por confirmar el calendario):
 
 ## Historia larga en dibujo plano (24 dic 2026, noche)
 Formato nuevo de 2 a 3 minutos, tipo documental: carpeta `plano/` y su `LEEME.md`. Primera: 801 «El microondas». Pregunta al inicio que se responde al final, una sola luz por escena, palabra iluminada al ritmo de la voz. Sale también en dos partes de menos de 90 s para reels de Facebook. No se publica sin el sí de Sergio.
+- **Todos los formatos** cierran con qué somos y la invitación a ultraofertas.mx/canales (sección «Cierre obligatorio» de `GUIA.md`). En historias e imágenes fijas, la misma idea en una línea.

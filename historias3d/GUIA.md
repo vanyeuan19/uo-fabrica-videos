@@ -79,3 +79,32 @@ Sergio: sin depender de cupos ni planes de pago, una misma voz por personaje en 
 - **Dentro de un reparto**, los personajes comparten el nombre de archivo `<nn>.wav`: usar números distintos por personaje.
 - **Historias 3D:** si Gemini falla 4 veces (unos 20 min), el flujo `voz-historia.yml` hace la voz con la narradora y deja `voces/<id>.wav` solo, en unos 25 a 40 min. No hay que hacer nada: esperar el archivo.
 - **Reels de ofertas, duelo, top, calculadora y largos cortos:** si Gemini no da voz, `clip-v4.yml` usa `v4/voz_libre.py` antes que Microsoft. Todo o nada: nunca dos voces en un video.
+
+## Cierre obligatorio: qué somos y la invitación (Sergio, 24 dic 2026, 22:19)
+«Siempre, en todos los videos, hay que invitar a que se unan a nuestros canales… decirles qué somos, qué hacemos en nuestra comunidad» y mandar a **ultraofertas.mx/canales**. Vale para historias 3D, fieltro, píxeles y largos.
+- Va al final, después de la pregunta o la sorpresa. Dura de 5 a 8 s: una frase A (qué somos) y una B (invitación), habladas, con la dirección en pantalla todo ese rato.
+- Lo dice un personaje de la historia o la misma voz que narró. Nunca otra voz pegada.
+- Alterna: no repitas la misma frase A en dos videos seguidos. Se puede adaptar a la historia, sin perder qué somos + gratis + la dirección.
+
+| Clave | Frase A: qué somos |
+|---|---|
+| 11 | Somos UltraOfertas: buscamos ofertas y te avisamos gratis. |
+| 12 | Somos UltraOfertas, la comunidad que comparte ofertas y cupones. |
+| 13 | En UltraOfertas buscamos ofertas todos los días, y las compartimos gratis. |
+
+| Clave | Frase B: invitación |
+|---|---|
+| 21 | ¡Únete gratis a nuestros canales! (con la dirección en pantalla) |
+| 22 | Únete en ultraofertas punto eme equis, diagonal, canales. |
+
+- Audio ya hecho en `voces/cierre/`: `l` = Luz, `c` = Chema, `n` = narradora, más la clave (ejemplo: `c12.wav` y `c22.wav`). Textos en `repartocierre.json`. Si la voz del episodio es de Gemini, escribe el cierre al final de su guion.
+- **No decir nada falso:** ni «revisamos cada oferta a mano», ni «las mejores ofertas de México», ni cuántos somos, ni «antes que nadie».
+- La dirección en pantalla va escrita «ultraofertas.mx/canales», por encima de y=1620.
+
+## Volumen (Sergio, 24 dic 2026: «está muy bajo» con el teléfono al máximo)
+- Meta: -12 LUFS integrado y pico real de -1.5 dBTP como máximo. La voz manda: la música baja cuando alguien habla.
+- No basta el número total: mide también con filtro de bocina de teléfono, en mono (`highpass=f=450:p=2,highpass=f=450,lowpass=f=7000`). La voz necesita presencia entre 2 y 4 kHz y pocos graves.
+- `pixel/sonido8.py` (`voz` y `guarda`) ya lo hace y sirve de modelo.
+
+## Si hay producto, que se entienda
+Al final, o al resolverse la escena, 2 a 4 s con el producto dibujado sin marca, qué es, para qué sirve y «Código ULTRA-… en ultraofertas.mx». Sin precio ni urgencia. Con «Publicidad».
