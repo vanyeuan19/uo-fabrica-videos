@@ -1,7 +1,7 @@
 {
  "narradora": {
-  "que": "Mexican woman around 38, native Mexico City accent. Extremely expressive storyteller reading a magical tale to a child: big rises and falls in pitch, whispers, ",
-  "muestra": "¿Sabes qué pasó esa noche? ¡Nadie lo podía creer! El viejito abrió la puerta, muy despacito... ¡y ahí estaba! ¿Te imaginas? Después de tantos años... por fin había llegado."
+  "que": "Mexican woman around 30, native Mexico City accent, relaxed natural human voice, chatting with a close friend at home, easy smile, normal conversational pace. Not a narrator, not an announcer.",
+  "muestra": "Oye, ¿te acuerdas de la casa de mi abuelita? Pues fíjate que ayer pasé por ahí, ¡y seguía igualita! Hasta la puerta azul... me dio mucho gusto, la verdad."
  },
  "gaspar": {
   "que": "Mexican man around 45, native Mexican accent, natural human voice, playful and funny, light tenor, talks like a joking uncle at a family dinner, lively intonati",
@@ -22,5 +22,9 @@
  "luz": {
   "que": "A cute cheerful high-pitched cartoon character voice for a little girl in an animated family film, native Mexican accent, bright, joyful, excited.",
   "muestra": "¡Miren, miren! ¡La estrella está brillando otra vez, y viene directo a mi casa!"
+ },
+ "narradora_vieja": {
+  "que": "Mexican woman around 38, native Mexico City accent. Extremely expressive storyteller reading a magical tale to a child: big rises and falls in pitch, whispers, ",
+  "muestra": "¿Sabes qué pasó esa noche? ¡Nadie lo podía creer! El viejito abrió la puerta, muy despacito... ¡y ahí estaba! ¿Te imaginas? Después de tantos años... por fin había llegado."
  }
 }

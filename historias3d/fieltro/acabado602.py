@@ -8,6 +8,8 @@ CAP = []
 for k, fr in SUB.items():
     n = sum(len(x)+4 for x in fr); a = I[k]
     for x in fr: d = U[k]*(len(x)+4)/n; CAP.append((a, a+d, x)); a += d
+if T.get('cap06'):   # subtitulos de la narradora en sus pausas reales
+    c6 = T['cap06']; CAP = [x for x in CAP if x[0] < I['06']-.01] + [(I['06']+c6[i], I['06']+c6[i+1], x) for i, x in enumerate(['Esa noche,', 'los Reyes ya sabían\na dónde ir.', '¿Y tu casa?', '¿Ya está lista?'])]
 def capa(txt, fuente, y, col=(255, 255, 255), borde=9, bcol=(24, 16, 40)):
     im = Image.new('RGBA', (W, H)); d = ImageDraw.Draw(im)
     for i, l in enumerate(txt.split('\n')): d.text((W/2, y+i*fuente.size*1.08), l, font=fuente, fill=col+(255,), anchor='mm', stroke_width=borde, stroke_fill=bcol+(235,))

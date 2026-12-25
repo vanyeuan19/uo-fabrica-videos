@@ -1,0 +1,68 @@
+name: Voz de historia (respaldo propio)
+# 24 dic 2026: si el sitio ya intento 4 veces la voz de una historia 3D con Gemini y no salio, la hace la voz natural propia
+# (v4/voz_libre.py) y deja historias3d/voces/<id>.wav. Se revisa cada vez que el sitio sube estado.json.
+on:
+  push:
+    branches: [main]
+    paths: ['historias3d/estado.json']
+  workflow_dispatch:
+    inputs:
+      id:
+        description: 'Forzar una historia de cola.json'
+        required: true
+permissions:
+  contents: write
+concurrency:
+  group: voz-historia
+  cancel-in-progress: false
+jobs:
+  mira:
+    runs-on: ubuntu-latest
+    outputs:
+      id: ${{ steps.m.outputs.id }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: historias3d
+      - id: m
+        env:
+          ID: ${{ github.event.inputs.id }}
+        run: |
+          python3 - >> "$GITHUB_OUTPUT" <<'P'
+          import json,os
+          i=os.environ.get('ID','')
+          if not i.isdigit():
+              i='';v=json.load(open('historias3d/estado.json')).get('voz') or {};c=json.load(open('historias3d/cola.json')).get('voces') or {}
+              for k,x in (v.items() if isinstance(v,dict) else []):
+                  if k in c and x.get('err') and x.get('n',0)>=4 and not os.path.exists(f'historias3d/voces/{k}.wav'):i=k;break
+          print('id='+i)
+          P
+  voz:
+    needs: mira
+    if: needs.mira.outputs.id != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    env:
+      I: ${{ needs.mira.outputs.id }}
+      VOZ_LIMITE_S: 4800
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            historias3d
+            v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: qwen3-tts-1
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq sox libsox-dev ffmpeg >/dev/null
+          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install -q qwen-tts faster-whisper soundfile librosa praat-parselmouth
+          python v4/voz_libre.py historia "$I"
+          git config user.name fabrica-uo && git config user.email fabrica@ultraofertas.mx
+          git add --sparse "historias3d/voces/$I.wav" && git commit -qm "Voz de la historia $I (voz propia)"
+          for i in 1 2 3 4 5 6; do git pull -q --rebase && git push -q && break; sleep $((i*5)); done

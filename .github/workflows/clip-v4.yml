@@ -2,7 +2,7 @@ name: Clip v4 (lo manda el sitio)
 # El sitio (snippet UO-FABRICA) sube trabajos/<id>/ y lanza este flujo con workflow_dispatch.
 # Solo arma el MP4 y lo guarda en salida/<id>.mp4; NO publica en redes (Sergio lo aprueba antes).
 # Voz: un solo audio de Gemini (Fenrir/Kore) que render.py corta en los silencios, o, si se acabo
-# la cuota de Google, voces de Microsoft (edge-tts es-MX Jorge/Dalia) generadas aqui mismo.
+# la cuota de Google, la voz natural propia (v4/voz_libre.py, sin cupos). Microsoft (edge-tts) solo si esa falla.
 on:
   workflow_dispatch:
     inputs:
@@ -19,7 +19,7 @@ permissions:
 jobs:
   clip:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 110
     env:
       T: ${{ github.event.inputs.trabajo }}
     steps:
@@ -29,6 +29,7 @@ jobs:
         with:
           sparse-checkout: |
             v4/
+            historias3d/voces/_banco/
             trabajos/${{ github.event.inputs.trabajo }}/
           sparse-checkout-cone-mode: false
       - name: Esperar a que llegue la carpeta del trabajo
@@ -58,6 +59,26 @@ jobs:
           cd v4 && npm install --silent && cd ..
           pip install -q playwright numpy edge-tts
           python -m playwright install --with-deps chromium >/dev/null
+      - name: Hace falta la voz propia
+        id: voz
+        run: python3 -c "import json;c=json.load(open('trabajos/$T/datos.json'));print('libre='+('1' if c.get('tts')=='edge' and not c.get('audio_unico') else '0'))" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4
+        if: steps.voz.outputs.libre == '1'
+        continue-on-error: true
+        with:
+          path: ~/.cache/huggingface
+          key: qwen3-tts-1
+      - name: Voz natural propia (cuando Gemini no dio voz)
+        # 24 dic 2026: todo o nada; si no pasa la revision o tarda mas de una hora, sigue Microsoft y el video sale igual.
+        if: steps.voz.outputs.libre == '1'
+        continue-on-error: true
+        timeout-minutes: 75
+        run: |
+          sudo apt-get install -y -qq sox libsox-dev >/dev/null
+          python -m venv /tmp/voz
+          /tmp/voz/bin/pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          /tmp/voz/bin/pip install -q qwen-tts faster-whisper soundfile librosa praat-parselmouth
+          /tmp/voz/bin/python v4/voz_libre.py reel "$T"
       - name: Armar el clip
         run: |
           # 30 nov 2026: reels con HyperFrames (mismo estilo que los videos largos). Se activa con el archivo v4/hf_on

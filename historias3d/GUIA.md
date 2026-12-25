@@ -71,3 +71,11 @@ Sergio: sin depender de cupos ni planes de pago, una misma voz por personaje en 
 - **Banco de voces** en `voces/_banco/`: narradora, melchor, gaspar, baltasar, chema y luz. Con `"banco":"narradora"` en el personaje se usa esa voz sin diseñar otra (y tarda menos).
 - **Si Gemini no tiene cupo** (estado.json dice err en la voz), no esperes: haz el episodio completo con el banco. NUNCA mezcles voces de Gemini y libres en un mismo video.
 - Revisa siempre: transcripción completa, y tono parecido entre las frases de un mismo personaje.
+
+## Narradora nueva y voz propia en todas las fábricas (24 dic 2026, noche)
+- Sergio, del reel 602: la voz de la niña (`luz`) y la del abuelo (`chema`) están «muy perfectas»: no tocarlas. La narradora no le sonó natural. Quiere que TODAS las voces de todo lo que publicamos suenen naturales.
+- **Narradora nueva** en `_banco/narradora.wav`: una mujer de unos 30 años que platica con una amiga. La anterior quedó en `narradora_vieja`, no usarla. Falta que Sergio la oiga.
+- **Lección:** a la voz se le describe una persona concreta en una plática normal, no una locutora ni una cuentacuentos («susurros, asombro» sonaba actuado). La muestra es algo que diría en su cocina. Preguntas con signos completos en vez de puntos suspensivos.
+- **Dentro de un reparto**, los personajes comparten el nombre de archivo `<nn>.wav`: usar números distintos por personaje.
+- **Historias 3D:** si Gemini falla 4 veces (unos 20 min), el flujo `voz-historia.yml` hace la voz con la narradora y deja `voces/<id>.wav` solo, en unos 25 a 40 min. No hay que hacer nada: esperar el archivo.
+- **Reels de ofertas, duelo, top, calculadora y largos cortos:** si Gemini no da voz, `clip-v4.yml` usa `v4/voz_libre.py` antes que Microsoft. Todo o nada: nunca dos voces en un video.
