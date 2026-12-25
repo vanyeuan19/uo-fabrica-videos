@@ -1,0 +1,10 @@
+{"id":"602","personajes":{
+ "luz":{"banco":"luz","voz":"A cute cheerful high-pitched cartoon character voice for a little girl in an animated family film, native Mexican accent, bright, joyful, excited.","muestra":"¡Miren, miren! ¡La estrella está brillando otra vez, y viene directo a mi casa!","viveza":5.0,
+  "frases":{"01":"Abuelo... ¿y si los Reyes no encuentran mi casa? ¡Está bien oscuro!","03":"¿Y eso qué es?","05":"¡Guau! ¡Ahora sí la van a ver!"},
+  "tono":{"01":"worried little girl, a bit sad","03":"curious","05":"amazed, very happy"}},
+ "chema":{"banco":"chema","voz":"Mexican farmer around 66 from a small town, native rural Mexican accent, natural husky warm voice, talks like a real grandfather, friendly.","muestra":"¡Buenas noches, muchachos! ¡Qué bueno que los encuentro! Ando manejando desde bien temprano, con mis naranjas... ¿y ustedes qué hacen aquí, con este frío?","viveza":4.8,
+  "frases":{"02":"Ay, mi niña... eso tiene arreglo. Detenme aquí.","04":"Tú nomás dile: ¡préndete!"},
+  "tono":{"02":"tender, smiling, reassuring","04":"playful, conspiring"}},
+ "narradora":{"banco":"narradora","voz":"Mexican woman around 38, native Mexico City accent. Expressive storyteller, warm, human.","muestra":"¿Sabes qué pasó esa noche? ¡Nadie lo podía creer! El viejito abrió la puerta, muy despacito... ¡y ahí estaba! ¿Te imaginas? Después de tantos años... por fin había llegado.","viveza":4.5,
+  "frases":{"06":"Esa noche, los Reyes ya sabían a dónde ir. ¿Y tu casa... ya está lista?"},
+  "tono":{"06":"tender, smiling, almost whispering, then asking a friend"}}}}
