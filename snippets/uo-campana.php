@@ -148,7 +148,7 @@ function uocamp_esvideo($m) { return in_array($m, array('reel', 'nav', 'an27', '
 function uocamp_plan_nav() {
     $t = "🎄✨ ¡Feliz Navidad!\n\nGracias por estar con nosotros en cada oferta de este 2026. Que hoy tu casa se llene de paz, amor y momentos que no tienen precio. 💛\n\nCon cariño, la familia UltraOfertas 🎁";
     $h = "\n\n#FelizNavidad #Navidad2026 #UltraOfertas";
-    return array(300 => array('t' => '2026-12-25 10:20', 'media' => 'nav', 'historia' => 1, 'story' => 'navh', 'apn' => 1,
+    return array(300 => array('t' => '2026-12-24 22:20', 'media' => 'nav', 'historia' => 1, 'story' => 'navh', 'apn' => 1,
         'tg' => $t, 'wa' => $t, 'fb' => $t . $h, 'ig' => $t . $h . ' #Navidad #Mexico', 'th' => $t));
 }
 /* v1.9 (24 dic): Año Nuevo y Reyes en video 3D, aprobados y programados por Sergio («si prográmalos»). */
@@ -317,7 +317,7 @@ add_action('wp_ajax_uocamp', function () {
 function uocamp_ext18() { return version_compare(isset($_GET['v']) ? (string) $_GET['v'] : '0', '1.8', '>='); }
 function uocamp_wah_toca() {
     if (get_option('uocamp_wah_off') || !uocamp_ext18()) { return 0; }
-    $e = uocamp_est(); $ahora = time(); $h = (int) wp_date('G'); if ($h < 9 || $h >= 22) { return 0; }
+    $e = uocamp_est(); $ahora = time(); $h = (int) wp_date('G'); if (($h < 9 || $h >= 22) && wp_date('Y-m-d') !== '2026-12-24') { return 0; } /* 24 dic, Sergio: la felicitación sale esta noche */
     $w = get_option('uohis_wah', array()); if ($ahora - (int) ($w['ult']['t'] ?? 0) < 20 * MINUTE_IN_SECONDS) { return 0; }
     foreach (uocamp_plan() as $id => $p) {
         if ($id < 300 || !uocamp_esvideo($p['media']) || uocamp_media_wa($p['media']) === '' || !empty($e[$id]['wah']['ok']) || (int) ($e[$id]['wah']['n'] ?? 0) >= 2) { continue; }
@@ -340,7 +340,7 @@ function uocamp_wa_toca() {
 function uocamp_grupos_toca($rc, $er) {
     $id = 300; $pl = uocamp_plan(); if (empty($pl[$id]) || get_option('uocamp_grupos_off')) { return; }
     $p = $pl[$id]; $ahora = time(); $t = uocamp_ts($p['t']); $h = (int) wp_date('G'); $e = uocamp_est();
-    if ($ahora < $t || $ahora - $t > 11 * HOUR_IN_SECONDS || $h < 9 || $h >= 22) { return; }
+    if ($ahora < $t || $ahora - $t > 14 * HOUR_IN_SECONDS || (($h < 9 || $h >= 22) && wp_date('Y-m-d') !== '2026-12-24')) { return; }
     foreach ($rc['dest'] as $k => $d) {
         if (empty($d['on']) || !in_array($d['tipo'], array('wag', 'fb'), true) || trim((string) $d['nombre']) === '' || ($d['tipo'] === 'wag' && !get_option('uorap_wag_activo'))) { continue; }
         $x = $e[$id]['g_' . $k] ?? array(); if (!empty($x['ok']) || (int) ($x['n'] ?? 0) >= 2) { continue; }
