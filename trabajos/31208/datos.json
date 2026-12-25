@@ -1,0 +1,78 @@
+{
+    "id": 31208,
+    "marca": "Nivada Swiss",
+    "modelo": "Reloj Millionaire Bicolor",
+    "antes": 7079.99,
+    "precio": 3799,
+    "color": "#3fb6ff",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41gsbVNk3nL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41HBVWG4zmL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31lEIPx3WGL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas un reloj formal y elegante?",
+            "voz": "¿Buscas un reloj formal y elegante? Conócelo ahora.",
+            "sub": "¿Buscas un reloj formal y elegante? Conócelo ahora."
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Reloj Millionaire Bicolor",
+            "detalle": "Acero inoxidable bicolor con caja cuadrada",
+            "voz": "Es el reloj Nivada Swiss Millionaire en acero bicolor, diseñado para hombres que buscan elegancia clásica y distinción.",
+            "sub": "Es el reloj Nivada Swiss Millionaire en acero bicolor, diseñado para hombres que buscan elegancia clásica y distinción."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Caja cuadrada",
+                    "Bisel PVD dorado y números romanos"
+                ],
+                [
+                    "",
+                    "Carátula blanca",
+                    "Dos esferas funcionales y fechador doble"
+                ],
+                [
+                    "",
+                    "Cristal mineral",
+                    "Resistente a rayones para uso cotidiano"
+                ]
+            ],
+            "voz": "Tiene caja cuadrada con números romanos grabados. Incluye carátula blanca con fechador doble y esferas funcionales. Cuenta con cristal mineral resistente a rayones.",
+            "sub": "Tiene caja cuadrada con números romanos grabados. Incluye carátula blanca con fechador doble y esferas funcionales. Cuenta con cristal mineral resistente a rayones."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Oficina",
+                "Reuniones",
+                "Uso diario"
+            ],
+            "voz": "Vale la pena comprarlo por su estética formal, su versatilidad para el día a día y su movimiento de cuarzo preciso.",
+            "sub": "Vale la pena comprarlo por su estética formal, su versatilidad para el día a día y su movimiento de cuarzo preciso."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba siete mil ochenta pesos. Hoy está en tres mil setecientos noventa y nueve pesos. Te ahorras tres mil doscientos ochenta y uno.",
+            "sub": "Antes $7,080. Hoy $3,799. Te ahorras $3,281."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
