@@ -1,0 +1,76 @@
+{
+    "id": 31183,
+    "marca": "UltraOfertas",
+    "modelo": "Muñeca Realista Reborn",
+    "antes": 1500,
+    "precio": 398,
+    "color": "#ff3d7f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/ultraofertas.mx\/wp-content\/uploads\/2026\/12\/D_957076-MLM122575896411_112026-F.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas una muñeca de colección?",
+            "voz": "¿Quieres una pieza de colección increíble para tu hogar?",
+            "sub": "¿Quieres una pieza de colección increíble para tu hogar?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_0.jpg",
+            "rotulo": "Muñeca Realista Reborn",
+            "detalle": "Material de silicona con textura realista",
+            "voz": "Es una muñeca realista de silicona de cuarenta y cinco centímetros, ideal para coleccionistas y entusiastas del arte.",
+            "sub": "Es una muñeca realista de silicona de 45 cm, ideal para coleccionistas y entusiastas del arte."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_0.jpg",
+            "specs": [
+                [
+                    "",
+                    "Tamaño",
+                    "45 cm de longitud"
+                ],
+                [
+                    "",
+                    "Material",
+                    "Silicona con textura realista"
+                ],
+                [
+                    "",
+                    "Enfoque",
+                    "Diseñada para coleccionismo estético"
+                ]
+            ],
+            "voz": "Tiene un tamaño manejable de cuarenta y cinco centímetros, material de silicona con textura realista y un diseño detallado ideal para coleccionistas.",
+            "sub": "Tiene un tamaño manejable de 45 cm, material de silicona con textura realista y un diseño detallado ideal para coleccionistas."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Repisas",
+                "Fotografía",
+                "Colección"
+            ],
+            "voz": "Te conviene comprarla porque ofrece una representación detallada y un gran aspecto realista para exhibición.",
+            "sub": "Te conviene comprarla porque ofrece una representación detallada y un gran aspecto realista para exhibición."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba mil quinientos pesos. Hoy está en trescientos noventa y ocho pesos. Te ahorras mil ciento dos.",
+            "sub": "Antes $1,500. Hoy $398. Te ahorras $1,102."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
