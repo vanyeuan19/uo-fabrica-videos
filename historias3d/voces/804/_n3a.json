@@ -1,0 +1,41 @@
+{
+ "_ref": [
+  "banco",
+  "narradora"
+ ],
+ "301": {
+  "mos": 4.265,
+  "viva": 3.69,
+  "texto": 1.0,
+  "oye": " La masita de colores de tu infancia nació para limpiar paredes.",
+  "dur": 3.43
+ },
+ "302": {
+  "mos": 4.431,
+  "viva": 3.67,
+  "texto": 0.976,
+  "oye": " Antes, muchas casas se calentaban con carbón y el tapiz se llenaba de hoyin.",
+  "dur": 4.88
+ },
+ "303": {
+  "mos": 3.959,
+  "viva": 3.18,
+  "texto": 1.0,
+  "oye": " Una empresa de Cincinnati vendía una masa suave.  La rodabas por la pared y se llevaba la mugre.",
+  "dur": 6.22
+ },
+ "304": {
+  "mos": 4.353,
+  "viva": 4.06,
+  "texto": 0.966,
+  "oye": " Pero la gente dejó el carbón. Ya no había ojín y la empresa se iba a pique.",
+  "dur": 4.77
+ },
+ "305": {
+  "mos": 4.351,
+  "viva": 3.31,
+  "texto": 0.952,
+  "oye": " Entonces Kei Sufal, maestra de preescolar, leyó que con esa masa se podían hacer adornos.",
+  "dur": 5.08
+ }
+}
