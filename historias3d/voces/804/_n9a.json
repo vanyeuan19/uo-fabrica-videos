@@ -1,0 +1,41 @@
+{
+ "_ref": [
+  "banco",
+  "narradora"
+ ],
+ "901": {
+  "mos": 4.363,
+  "viva": 4.23,
+  "texto": 1.0,
+  "oye": " ¿Para qué sirve un pegamento que no pega bien?  Para hacer historia.",
+  "dur": 4.12
+ },
+ "902": {
+  "mos": 4.409,
+  "viva": 3.74,
+  "texto": 0.833,
+  "oye": " En 1968, Spencer Silver buscaba uno muy fuerte.  Le salió uno tan débil que se despegaba con un dedo.",
+  "dur": 8.01
+ },
+ "903": {
+  "mos": 4.249,
+  "viva": 3.12,
+  "texto": 1.0,
+  "oye": " Durante años lo presumió en su empresa y nadie supo para qué usarlo.",
+  "dur": 4.09
+ },
+ "904": {
+  "mos": 4.359,
+  "viva": 3.72,
+  "texto": 1.0,
+  "oye": " Pero su compañero Art Fry cantaba en un coro.",
+  "dur": 2.74
+ },
+ "905": {
+  "mos": 4.37,
+  "viva": 4.72,
+  "texto": 1.0,
+  "oye": " y cada vez que abría su libro, se le caían los papelitos con los que marcaba las canciones.",
+  "dur": 5.19
+ }
+}
