@@ -1,0 +1,41 @@
+{
+ "_ref": [
+  "banco",
+  "narradora"
+ ],
+ "n11": {
+  "mos": 4.235,
+  "viva": 3.81,
+  "texto": 1.0,
+  "oye": " Somos ultra ofertas.  Buscamos ofertas y te avisamos gratis.",
+  "dur": 4.26
+ },
+ "n12": {
+  "mos": 4.349,
+  "viva": 4.1,
+  "texto": 1.0,
+  "oye": " Somos Ultra ofertas, la comunidad que comparte ofertas y cupones.",
+  "dur": 4.16
+ },
+ "n13": {
+  "mos": 4.213,
+  "viva": 3.72,
+  "texto": 1.0,
+  "oye": " En ultra ofertas buscamos ofertas todos los días y las compartimos gratis.",
+  "dur": 4.39
+ },
+ "n21": {
+  "mos": 4.115,
+  "viva": 4.59,
+  "texto": 1.0,
+  "oye": " Únete gratis a nuestros canales.",
+  "dur": 1.96
+ },
+ "n22": {
+  "mos": 4.283,
+  "viva": 3.76,
+  "texto": 0.829,
+  "oye": " Únete en ultraoferta.mx diagonal canales.",
+  "dur": 4.04
+ }
+}
