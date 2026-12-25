@@ -1,0 +1,12 @@
+petite listo en 13 s
+{"h":"undefined","c":[["",550,856]]}
+cara listo en 10 s
+error Failed to load resource: the server responded with a status of 502 (Bad Gateway)
+{"h":"undefined","c":[["",550,856]]}
+evan listo en 10 s
+{"h":"undefined","c":[["",550,856]]}
+error Failed to load resource: the server responded with a status of 502 (Bad Gateway)
+anime listo en 12 s
+{"h":"undefined","c":[["",550,856]]}
+movimiento listo en 15 s
+{"h":"undefined","c":[["",550,856]]}
