@@ -1,0 +1,41 @@
+{
+ "_ref": [
+  "banco",
+  "narradora"
+ ],
+ "601": {
+  "mos": 4.462,
+  "viva": 4.25,
+  "texto": 1.0,
+  "oye": " La ensalada César no es romana, ni tiene que ver con Julio César, es de Tijuana.",
+  "dur": 5.73
+ },
+ "602": {
+  "mos": 4.094,
+  "viva": 3.71,
+  "texto": 0.764,
+  "oye": " 4 de julio de 1924. El restaurante del italiano Cesar Cardini estaba a reventar.",
+  "dur": 6.18
+ },
+ "603": {
+  "mos": 4.301,
+  "viva": 4.49,
+  "texto": 1.0,
+  "oye": " Era día de fiesta en Estados Unidos y muchísima gente había cruzado la frontera.",
+  "dur": 4.53
+ },
+ "604": {
+  "mos": 4.503,
+  "viva": 4.19,
+  "texto": 1.0,
+  "oye": " y en la cocina cuentan, ya casi no quedaba nada.",
+  "dur": 3.38
+ },
+ "605": {
+  "mos": 4.453,
+  "viva": 3.26,
+  "texto": 1.0,
+  "oye": " lechuga, pantostado, queso, huevo, limón y aceite con ajo.",
+  "dur": 4.48
+ }
+}
