@@ -41,6 +41,9 @@ La mayoría se va en el primer segundo y solo 4 % termina: gasta el mayor cuidad
 | ¿EL RUIDO QUE CRUZÓ EL MAR? Krakatoa, 1883 | Se oyó a 4,653 km, como cañones lejanos. Hubo tsunami y muertos: contar solo el sonido, con respeto, o dejarlo fuera | guinnessworldrecords.com (74129) | Bocina |
 | ¿EL FONDO DEL MAR? Abismo Challenger | Unos 10,935 m; presión de más de 1,000 veces la de la superficie; el Everest cabría y le sobraría más de 1.6 km de agua; llegaron en 1960 | rmg.co.uk (Challenger Deep) | Linterna o reloj resistente al agua |
 
+## Banner de Mercado Libre en Facebook (24 dic 2026)
+Si la oferta es de Mercado Libre con enlace de afiliado (meli.la), la PC de Sergio sube el reel a Facebook con el banner del producto (snippet UO-REELFB, repartidor 1.9). Si la PC está apagada, sale como siempre, sin banner. A igualdad de historia, prefiere un producto de Mercado Libre; nunca fuerces la historia por el banner. El producto debe verse en el video y el reel durar más de 10 s (reglas de Facebook).
+
 ## Pasos
 1. `git pull`. Elige tema, busca las fuentes y elige la oferta en `ofertas.json`. El id es el siguiente libre (501–899).
 2. Voz: agrega `"voces":{"<id>":{"voz":"Fenrir|Kore","texto":"…"}}` a `cola.json` (alterna las voces; 75–100 palabras; los números van con letra; termina con una pregunta y «Uno: … Dos: …»). Haz push. En unos 5–10 min el sitio deja `voces/<id>.wav` y lo apunta en `estado.json`.
