@@ -1,0 +1,48 @@
+{
+ "_ref": [
+  "banco",
+  "chema"
+ ],
+ "01": {
+  "mos": 4.212,
+  "viva": 4.03,
+  "texto": 1.0,
+  "oye": " Dicen que el microondas nació porque a un hombre se le derritió un dulce en la bolsa.",
+  "dur": 4.34
+ },
+ "06": {
+  "mos": 4.424,
+  "viva": 5.05,
+  "texto": 1.0,
+  "oye": " Nadie le enseñó electricidad, la aprendió solo, leyendo y metiendo mano.",
+  "dur": 6.2
+ },
+ "11": {
+  "mos": 4.387,
+  "viva": 4.57,
+  "texto": 1.0,
+  "oye": " Cuentan que un día metió la mano a la bolsa y su dulce era puro batidillo.",
+  "dur": 4.59
+ },
+ "16": {
+  "mos": 4.259,
+  "viva": 5.36,
+  "texto": 0.784,
+  "oye": " En octubre de 1945, su empresa pidió la patente para cocinar con microondas.",
+  "dur": 5.89
+ },
+ "21": {
+  "mos": 4.316,
+  "viva": 4.92,
+  "texto": 0.767,
+  "oye": " hasta que en 1967, por fin, salió uno que cabía en la barra de la cocina.",
+  "dur": 6.05
+ },
+ "26": {
+  "mos": 4.28,
+  "viva": 5.42,
+  "texto": 1.0,
+  "oye": " Y todo porque un niño que dejó la escuela nunca dejó de preguntar por qué.",
+  "dur": 4.2
+ }
+}
