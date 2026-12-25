@@ -1,0 +1,41 @@
+{
+ "_ref": [
+  "banco",
+  "narradora"
+ ],
+ "401": {
+  "mos": 4.395,
+  "viva": 3.83,
+  "texto": 1.0,
+  "oye": " un tanque lleno de gas del que no salía nada.",
+  "dur": 3.24
+ },
+ "402": {
+  "mos": 4.472,
+  "viva": 3.65,
+  "texto": 0.767,
+  "oye": " 6 de abril de 1938, el equipo del químico Roy Plankett abrió la llave y ni un soplido.",
+  "dur": 8.08
+ },
+ "403": {
+  "mos": 3.699,
+  "viva": 2.98,
+  "texto": 1.0,
+  "oye": " Lo raro es que el tanque pesaba como si siguiera lleno.",
+  "dur": 2.89
+ },
+ "404": {
+  "mos": 4.334,
+  "viva": 4.63,
+  "texto": 0.978,
+  "oye": " Otro lo habría tirado. Ellos lo cortaron con una cegueta.",
+  "dur": 3.8
+ },
+ "405": {
+  "mos": 4.284,
+  "viva": 3.75,
+  "texto": 1.0,
+  "oye": " Adentro había un polvo blanco, resbaloso, al que casi nada se le pegaba.  Eso es el teflón.",
+  "dur": 5.92
+ }
+}
