@@ -98,12 +98,13 @@
         "503": {
             "tg": "ok",
             "fb": "ok",
-            "ig": "en proceso",
-            "th": "en proceso",
-            "igh": "en proceso",
+            "ig": "ok",
+            "th": "ok",
+            "igh": "ok",
+            "wa": "ok",
             "youtube UltraOfertasMX": "ERROR You have already scheduled the maximum number of posts YouTube allows in a day (1). Please consider scheduling this post",
             "youtube ProductosTop by UltraOfertas": "ERROR You have already scheduled the maximum number of posts YouTube allows in a day (1). Please consider scheduling this post",
-            "tiktok ultraofertas.mx": "sending "
+            "tiktok ultraofertas.mx": "sent https://tiktok.com/@ultraofertas.mx/video/7723326411183901972"
         },
         "300": {
             "youtube UltraOfertasMX": "ERROR You have already scheduled the maximum number of posts YouTube allows in a day (1). Please consider scheduling this post",
