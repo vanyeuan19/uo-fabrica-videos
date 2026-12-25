@@ -1,0 +1,20 @@
+{
+ "_ref": [
+  "banco",
+  "chema"
+ ],
+ "02": {
+  "mos": 4.101,
+  "viva": 6.16,
+  "texto": 1.0,
+  "oye": " Ay, mi niña. Eso tiene arreglo. Deténme aquí.",
+  "dur": 4.07
+ },
+ "04": {
+  "mos": 4.293,
+  "viva": 6.85,
+  "texto": 1.0,
+  "oye": " Tú no más dile.  ¡Prendete!",
+  "dur": 2.19
+ }
+}
