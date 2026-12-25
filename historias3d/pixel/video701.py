@@ -57,8 +57,8 @@ if CUAL == 'a':
     def cuadro(t):
         if t < I['05']-.35:                                  # calle: la ve, se agota, llega el abuelo
             x = 40*(1-s(0, .75, t)); im = calle(x, t); c = s(CIE, CIE+.16, t); vitrina(im, 152-x*.0+x*1.4, t, c, True, 'OFERTA' if t < CIE else 'CERRADO')
-            if t >= CIE+.16:
-                q = capa(116, 60); k = 1+.5*(1-s(CIE+.16, CIE+.3, t)); d = ImageDraw.Draw(q); d.rectangle((8, 18, 107, 40), fill=ROJ); d.rectangle((8, 18, 107, 40), outline=CRE); texto(q, 'AGOTADO', 58, 30, F8 if False else F8, CRE, osc(ROJ, .5)); q = q.resize((116, 60), Image.NEAREST); pega(im, q, 152, 128+20, k*1.0 if k > 1.02 else 1)
+            if t >= CIE+.14:
+                q = capa(140, 60); k = 1-s(CIE+.12, CIE+.24, t); d = ImageDraw.Draw(q); d.rectangle((6, 14, 133, 44), fill=ROJ); d.rectangle((8, 16, 131, 42), outline=CRE); texto(q, 'AGOTADO', 70, 30, F16, CRE, osc(ROJ, .5)); pega(im, q, 146, 172-k*150)
             lx = -20+88*s(0, .75, t); tr = t >= CIE+.2 and t < I['03']+.9
             if t < .75: l = luz(t, 0, 'bien', bi=60, bd=60, anda=t*17); lx = lx
             elif t < CIE: j = abs(math.sin(t*8)); l = luz(t, hab('luz', t), 'bien', bi=135, bd=120, brillo=True)
@@ -124,13 +124,13 @@ else:
                 gi = min(1, max(0, (t-SALE+.35)/.35)); an = abs(math.cos(gi*math.pi)); c = dorso(66, 92) if gi < .5 else carta('c', t, dorada=True); c = c.resize((max(2, round(c.width*1.0*an)), c.height), Image.NEAREST); c = c.resize((c.width*2, c.height*2), Image.NEAREST); pega(im, c, W/2, 262-(1-sube)*-60-round(math.sin(t*3)*3)) 
             if baj < 149: pega(im, sobre(t, rebote(ABR, ABR+.3, t) if t > ABR else 0).resize((240, 255), Image.NEAREST), W/2+(math.sin(t*50)*z), 292+baj*1.6)
             chispas(im, W/2, 90, ABR, t, 40, v=140, dura=1.0, tam=4); chispas(im, W/2, 160, SALE, t, 50, (AMA, CRE), 170, 9, 1.0, 5)
-            if t < ABR+.35: titulo(im, '¿QUÉ TE\nVA A SALIR?', 38, t, .05)
-            elif t > SALE: titulo(im, '¡DORADA!', 38, t, SALE+.05, F24)
+            if t < ABR+.35: titulo(im, '¿QUÉ TE\nVA A SALIR?', 48, t, .05)
+            elif t > SALE: titulo(im, '¡DORADA!', 48, t, SALE+.05, F24)
             dice(im, t, 276)
         elif t < VS:                                        # el abuelo saca la suya
             im = Image.new('RGBA', (W, H)); rayos(im, W/2, 150, t, (128, 34, 60), (156, 48, 66), 12, -.5); k = rebote(AJO+.15, AJO+.5, t); c = carta('a', t); c = c.resize((c.width*2, c.height*2), Image.NEAREST); im2 = im; pega(im, c, W/2+(1-k)*200, 262-round(math.sin(t*3)*3), ang=(1-k)*-40)
             for i in range(26): q = random.Random(i); x = q.uniform(0, W); yy = H-(t*q.uniform(50, 110)+q.uniform(0, H)) % H; r = q.choice((2, 3, 4)); ImageDraw.Draw(im).rectangle((x, yy, x+r, yy+r), fill=q.choice((AMA, NAR, ROJ)))
-            titulo(im, '¡DE FUEGO!', 38, t, I['12']+.2, F16, AMA); dice(im, t, 276)
+            titulo(im, '¡DE FUEGO!', 48, t, I['12']+.2, F16, AMA); dice(im, t, 276)
         elif t < CAS-.0 and t < MUE:                         # duelo
             im = pelea(t, carga=s(I['13'], F['13'], t)*1.5 if t > I['13'] else 0); k = t-VS
             if k < .9:                                      # presentación diagonal

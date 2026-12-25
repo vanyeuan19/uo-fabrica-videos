@@ -1,0 +1,10 @@
+# Videos de píxeles (motor propio)
+Pedido de Sergio (24 dic 2026, voz): videos «estilo Pixelania» para promocionar las redes y canales, y la misma plantilla para videojuegos y cartas. De la referencia solo se toma la idea (píxeles, animado, pasos en un teléfono). Nada de su personaje, textos, logo ni escenas; nada de Pokémon, consolas, marcas ni portadas: criaturas y objetos inventados.
+- `motor.py`: lienzo de 216×384 ampliado ×5 (1080×1920, 30 fps). Luz y el abuelo Chema (caminan, parpadean, hablan, lloran, brincan), Colibrí de rayo y Ajolote de fuego, cartas, sobre, teléfono, control, cargador, robot, caja de diálogo con retrato, transiciones, confeti, rayos.
+- `escenario.py`: calle de tianguis de noche, aparador con cortina, sala con tele, arena de duelo y marcadores.
+- `sonido8.py`: música y efectos de 8 bits hechos por código, y la mezcla con las voces.
+- `video701.py a|b salida.mp4` arma el video; `video701.py a|b hoja.png 1,2,3` da una hoja de revisión en esos segundos. Los tiempos salen solos de la duración de `../voces/701/*.wav`.
+- Para otro video: copiar `video701.py`, cambiar `LIN` (orden y pausas), textos en un `reparto<id>.json` y las escenas de `cuadro(t)`. Se arma en unos minutos, sin GitHub.
+- Voces: `banco` luz y chema (a Sergio le parecieron perfectas).
+- Nada importante debajo de y=324 del lienzo (1620 del video). Con producto de afiliado va «Publicidad»; para canales propios no.
+- Fuentes: Press Start 2P (`consola.ttf`) y Pixelify Sans (`dialogo.ttf`), licencia SIL OFL 1.1.

@@ -85,6 +85,6 @@ def arena(t, tinte=None):
     for cx, y in ((50, 222), (164, 222)): d.ellipse((cx-44, y-9, cx+44, y+10), fill=(150, 88, 82)); d.ellipse((cx-42, y-10, cx+42, y+6), fill=(255, 214, 140)); d.ellipse((cx-34, y-7, cx+34, y+3), fill=(236, 170, 104))
     return r
 def marcador(im, x, y, nom, vida, col, der=False):
-    c = capa(); d = lapiz(c); caja(d, x, y, x+92, y+25, (38, 30, 78)); d.text((x+6, y+9), nom, font=F8, fill=(255, 255, 255), anchor='lm')
+    c = capa(); d = lapiz(c); caja(d, x, y, x+92, y+25, (38, 30, 78)); escribe(d, x+6, y+9, nom, F8, (255, 255, 255), 'lm')
     for i in range(8): q = x+6+i*10; d.rectangle((q, y+15, q+7, y+20), fill=col if i < vida else (80, 70, 120)); 
     im.alpha_composite(c)

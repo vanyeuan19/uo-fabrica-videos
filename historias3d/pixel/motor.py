@@ -33,8 +33,15 @@ def pega(dst, im, x, y, esc=1, voltea=False, ang=0, cen=True):
     x, y = round(x-(im.width/2 if cen else 0)), round(y-(im.height if cen else 0))
     if x >= dst.width or y >= dst.height or x+im.width <= 0 or y+im.height <= 0: return
     sx, sy = max(0, -x), max(0, -y); dst.alpha_composite(im, (max(0, x), max(0, y)), (sx, sy))
+def escribe(d, x, y, t, f, col, ancla='mm'):
+    """texto de consola con mayúsculas acentuadas del mismo alto (la fuente las trae chicas)"""
+    ls = t.split('\n'); z = f.size; u = z//8; alto = z+4+(2*u if any(c in 'ÁÉÍÓÚ' for c in t) else 0); y0 = y-(len(ls)-1)*alto/2
+    for i, l in enumerate(ls):
+        n = len(l)*z; x0 = round({'m': x-n/2, 'l': x, 'r': x-n}[ancla[0]]); yy = round(y0+i*alto-z/2); d.text((x0, yy), l.translate(str.maketrans('ÁÉÍÓÚ', 'AEIOU')), font=f, fill=col, anchor='lt' if False else 'la')
+        for j, c in enumerate(l):
+            if c in 'ÁÉÍÓÚ': a = x0+j*z; d.rectangle((a+4*u, yy-3*u, a+6*u-1, yy-2*u-1), fill=col); d.rectangle((a+3*u, yy-2*u, a+5*u-1, yy-u-1), fill=col)
 def texto(dst, t, x, y, f=F8, col=(255, 255, 255), orilla=TIN, g=1, ancla='mm', sombra=None):
-    c = capa(dst.width, dst.height); d = lapiz(c); d.multiline_text((x, y), t, font=f, fill=col+(255,), anchor=ancla, align='center', spacing=4)
+    c = capa(dst.width, dst.height); d = lapiz(c); escribe(d, x, y, t, f, col+(255,), ancla)
     if orilla: c = contorno(c, orilla, g)
     if sombra:
         z = np.asarray(c).copy(); z[..., :3] = sombra; z = Image.fromarray(z); dst.alpha_composite(z, (0, g+1))
@@ -172,7 +179,7 @@ def robot(t, feliz=True):
     d.line((X, Y-44, X, Y-41), fill=(150, 164, 200)); el(d, X, Y-45, 2, 2, ROJ); return contorno(im)
 def carta(cual, t, w=66, h=92, dorada=False):
     im = capa(w, h); d = lapiz(im); f = AMA if dorada else (214, 220, 236); d.rounded_rectangle((0, 0, w-1, h-1), 5, fill=f); d.rounded_rectangle((3, 3, w-4, h-4), 3, fill=(24, 92, 108) if cual == 'c' else (116, 34, 58))
-    c = cielo([(120, 220, 214), (30, 110, 140)] if cual == 'c' else [(255, 190, 90), (190, 50, 70)], w-12, 48); im.alpha_composite(c, (6, 17)); d.rectangle((5, 16, w-6, 65), outline=f); d.text((w/2+1, 10), 'COLIBRÍ' if cual == 'c' else 'AJOLOTE', font=F8, fill=(255, 255, 255), anchor='mm')
+    c = cielo([(120, 220, 214), (30, 110, 140)] if cual == 'c' else [(255, 190, 90), (190, 50, 70)], w-12, 48); im.alpha_composite(c, (6, 17)); d.rectangle((5, 16, w-6, 65), outline=f); escribe(d, w/2, 11, 'COLIBRÍ' if cual == 'c' else 'AJOLOTE', F8, (255, 255, 255))
     m = colibri(t) if cual == 'c' else ajolote(t); m = m.resize((m.width*5//8, m.height*5//8), Image.NEAREST); im.alpha_composite(m, ((w-m.width)//2+1, 14))
     for i in range(5): _estr(d, w/2-20+i*10, 73, 3, AMA if i < (5 if dorada else 4) else osc(f, .5))
     d.rectangle((9, 79, w-10, 80), fill=cla((24, 92, 108) if cual == 'c' else (116, 34, 58), .4)); d.rectangle((9, 83, w-20, 84), fill=cla((24, 92, 108) if cual == 'c' else (116, 34, 58), .4))
