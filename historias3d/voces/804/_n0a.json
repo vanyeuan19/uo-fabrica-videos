@@ -1,0 +1,41 @@
+{
+ "_ref": [
+  "banco",
+  "narradora"
+ ],
+ "001": {
+  "mos": 4.305,
+  "viva": 4.64,
+  "texto": 1.0,
+  "oye": " ¿Qué tienen en común los nachos, el velcro y el pegamento más terco del mundo?",
+  "dur": 4.92
+ },
+ "002": {
+  "mos": 4.147,
+  "viva": 3.15,
+  "texto": 1.0,
+  "oye": " que nadie los estaba buscando. Nacieron de un error, de un descuido, o de pura hambre.",
+  "dur": 6.08
+ },
+ "003": {
+  "mos": 4.248,
+  "viva": 3.96,
+  "texto": 0.953,
+  "oye": " Te voy a contar 10 historias, una resultó ser mentira y dos nacieron en México.",
+  "dur": 5.78
+ },
+ "004": {
+  "mos": 4.348,
+  "viva": 5.21,
+  "texto": 1.0,
+  "oye": " y quédate, porque la número uno se inventó con lo que quedaba en la cocina.",
+  "dur": 4.25
+ },
+ "011": {
+  "mos": 4.421,
+  "viva": 4.83,
+  "texto": 0.93,
+  "oye": " 10 inventos y casi ninguno salió como lo planearon.",
+  "dur": 3.08
+ }
+}
