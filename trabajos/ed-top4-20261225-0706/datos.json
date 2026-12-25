@@ -1,0 +1,90 @@
+{
+    "plantilla": "top4",
+    "color": "#ffe600",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precios al momento de publicar; pueden cambiar.",
+    "tts": "gemini",
+    "voz_edge": "es-MX-DaliaNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "titulo": "TOP 5",
+            "detalle": "Audio · Navidad",
+            "voz": "Las 5 mejores ofertas en audífonos y bocinas de esta Navidad. Quédate hasta la número uno.",
+            "sub": "Las 5 mejores ofertas en audífonos y bocinas de esta Navidad. Quédate hasta la número 1",
+            "kicker": "NAVIDAD"
+        },
+        {
+            "tipo": "item",
+            "n": 5,
+            "img": "img_0.jpg",
+            "nombre": "Logitech G Astro A20 X Audífonos",
+            "antes": 3899,
+            "precio": 2549,
+            "pct": 35,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-XXMS",
+            "voz": "Número 5: Logitech G Astro A20 X Audífonos, de 3,899 a 2,549 pesos.",
+            "sub": "Número 5: Logitech G Astro A20 X Audífonos, de $3,899 a $2,549"
+        },
+        {
+            "tipo": "item",
+            "n": 4,
+            "img": "img_1.jpg",
+            "nombre": "JBL Vibe Beam Audífonos Bluetooth 32h",
+            "antes": 1244,
+            "precio": 797.59,
+            "pct": 36,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-Y6H4",
+            "voz": "Número 4: JBL Vibe Beam Audífonos Bluetooth 32h, de 1,244 a 798 pesos.",
+            "sub": "Número 4: JBL Vibe Beam Audífonos Bluetooth 32h, de $1,244 a $798"
+        },
+        {
+            "tipo": "item",
+            "n": 3,
+            "img": "img_2.jpg",
+            "nombre": "Soundcore Q20i",
+            "antes": 999,
+            "precio": 599,
+            "pct": 40,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-XZ0D",
+            "voz": "Número 3: Soundcore Q20i, de 999 a 599 pesos.",
+            "sub": "Número 3: Soundcore Q20i, de $999 a $599"
+        },
+        {
+            "tipo": "item",
+            "n": 2,
+            "img": "img_3.jpg",
+            "nombre": "Sony Audífonos Inalámbricos WH-CH720N Noise…",
+            "antes": 2199,
+            "precio": 1329,
+            "pct": 40,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-YD2V",
+            "voz": "Número 2: Sony Audífonos Inalámbricos, de 2,199 a 1,329 pesos.",
+            "sub": "Número 2: Sony Audífonos Inalámbricos WH-CH720N Noise…, de $2,199 a $1,329"
+        },
+        {
+            "tipo": "item",
+            "n": 1,
+            "img": "img_4.jpg",
+            "nombre": "Audífonos Gamer Alámbricos Con Micrófono Y",
+            "antes": 872.8,
+            "precio": 221.6,
+            "pct": 75,
+            "tienda": "Mercado Libre",
+            "codigo": "ULTRA-YE1M",
+            "voz": "Número 1: Audífonos Gamer Alámbricos Con Micrófono Y, de 873 a 222 pesos.",
+            "sub": "Número 1: Audífonos Gamer Alámbricos Con Micrófono Y, de $873 a $222"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Cuál te llevas? Del 1 al 5",
+            "voz": "Los enlaces están en ultraofertas punto eme equis. ¿Cuál te llevas? Comenta su número.",
+            "sub": "Los enlaces están en ultraofertas.mx. ¿Cuál te llevas? Comenta su número"
+        }
+    ],
+    "voz": "Kore",
+    "audio_unico": "voz_completa.wav"
+}
