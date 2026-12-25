@@ -1,0 +1,76 @@
+{
+ "_ref": [
+  "banco",
+  "luz"
+ ],
+ "01": {
+  "mos": 2.463,
+  "viva": 4.39,
+  "texto": 1.0,
+  "oye": " La encontré, la oferta que quería.",
+  "dur": 2.56
+ },
+ "02": {
+  "mos": 3.833,
+  "viva": 5.28,
+  "texto": 0.986,
+  "oye": " ¿Ha gotado? No puede ser, siempre llegó tarde.",
+  "dur": 3.23
+ },
+ "04": {
+  "mos": 4.045,
+  "viva": 4.97,
+  "texto": 0.95,
+  "oye": " ¿Y cómo la hiciste abuelo?",
+  "dur": 1.42
+ },
+ "07": {
+  "mos": 3.683,
+  "viva": 3.76,
+  "texto": 1.0,
+  "oye": " Ya me llegó, esta sí la alcanzó.",
+  "dur": 2.76
+ },
+ "08": {
+  "mos": 2.065,
+  "viva": 4.51,
+  "texto": 1.0,
+  "oye": " ¡Únete gratis! ¡Nos vemos en el canal!",
+  "dur": 2.75
+ },
+ "11": {
+  "mos": 3.39,
+  "viva": 4.12,
+  "texto": 1.0,
+  "oye": " Me salió la dorada, la más rara de todas.",
+  "dur": 3.4
+ },
+ "13": {
+  "mos": 1.366,
+  "viva": 4.48,
+  "texto": 1.0,
+  "oye": " ¡Ataca! ¡Colibrí! ¡Rayo total!",
+  "dur": 3.04
+ },
+ "14": {
+  "mos": 3.996,
+  "viva": 3.61,
+  "texto": 1.0,
+  "oye": " No, no, no. Se murió el control.",
+  "dur": 2.76
+ },
+ "16": {
+  "mos": 3.085,
+  "viva": 5.37,
+  "texto": 1.0,
+  "oye": " Ahora sí, rayo total.",
+  "dur": 2.75
+ },
+ "18": {
+  "mos": 3.358,
+  "viva": 4.57,
+  "texto": 1.0,
+  "oye": " ¿Y tú, con cuál te quedas, colibrí o ajolote?",
+  "dur": 3.83
+ }
+}
