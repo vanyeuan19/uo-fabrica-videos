@@ -48,6 +48,7 @@ def cuadro(t):
     if o < 1: g = cairo.RadialGradient(lx, ly, 1500*o*.82, lx, ly, 1500*o+60); g.add_color_stop_rgba(0, .04, .045, .11, 0); g.add_color_stop_rgba(1, .04, .045, .11, 1); z.c.set_source(g); z.c.paint()
     z.grad(0, 150, 0, 560, [(0, '#080a1c', .55), (1, '#080a1c', 0)], (0, 0, W, 560)) if f.__name__ != 'cierre' else None; letras(z, t) if f.__name__ != 'cierre' else None
     if f.__name__ in E.HIST: chip(z, 'Recreación', 60, 240, 28)
+    if f.__name__ in getattr(E, 'TAGS', {}): fuente(z, 34); c_ = E.TAGS[f.__name__]; w_ = z.c.text_extents(c_).x_advance; z.rect(1020-w_-44, 200, w_+44, 58, '#ffd166', 26); z.c.move_to(1020-w_-22, 241); z.col('#1a1838'); z.c.show_text(c_)
     if T.get('publi') and T['publi'][0] <= t < T['publi'][1]: chip(z, 'Publicidad', 60, 240, 28)
     if t > D-.6: z.rect(0, 0, W, H, '#080a1c', 0, s(D-.6, D-.05, t))
     z.sf.flush(); return z.sf

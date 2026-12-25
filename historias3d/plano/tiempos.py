@@ -32,4 +32,4 @@ for viejo, nuevo in getattr(importlib.import_module('guion'+I), 'LETRA', []):   
     while i <= len(pal)-len(v):
         if [nz(x['p']) for x in pal[i:i+len(v)]] == [nz(x) for x in v]: cola = re.search(r'[^\w]*$', pal[i+len(v)-1]['p']).group(); cab = re.match(r'[^\w]*', pal[i]['p']).group(); pal[i:i+len(v)] = [dict(pal[i], p=cab+nuevo+cola, b=pal[i+len(v)-1]['b'])]
         i += 1
-D = round(t+.5, 2); es[-1]['b'] = D; pub = next(e for e in es if e['n'] == 'hoy'); json.dump({'D': D, 'frases': fr, 'escenas': es, 'palabras': pal, 'publi': [pub['a'], next((e['a'] for e in es if e['n'] == 'cierre'), D)]}, open(f'tiempos{I}.json', 'w'), ensure_ascii=False, indent=0); print('duración', D)
+D = round(t+.5, 2); es[-1]['b'] = D; pub = next((e for e in es if e['n'] == 'hoy'), None); json.dump({'D': D, 'frases': fr, 'escenas': es, 'palabras': pal, 'publi': [pub['a'], next((e['a'] for e in es if e['n'] == 'cierre'), D)] if pub else None}, open(f'tiempos{I}.json', 'w'), ensure_ascii=False, indent=0); print('duración', D)

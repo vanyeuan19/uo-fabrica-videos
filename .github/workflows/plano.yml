@@ -45,9 +45,11 @@ jobs:
       - run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libcairo2-dev pkg-config fonts-dejavu-core >/dev/null; pip install -q pycairo numpy faster-whisper
           cd historias3d/plano; E=$(tr -cd '0-9' < pedido.txt); mkdir -p ~/.fonts ../../salida-3d; cp ../pop.ttf ~/.fonts/; fc-cache -f
-          python3 sonido.py $E; for i in 0 1 2 3 4 5 6 7; do echo "file 'sal/p$i.mp4'"; done > l.txt
+          if [ -f sonido$E.py ]; then python3 sonido$E.py $E; else python3 sonido.py $E; fi; for i in 0 1 2 3 4 5 6 7; do echo "file 'sal/p$i.mp4'"; done > l.txt
           ffmpeg -y -loglevel error -f concat -safe 0 -i l.txt -i $E.m4a -map 0:v -map 1:a -c copy -movflags +faststart ../../salida-3d/$E.mp4
-          python3 dospartes.py $E
+          if [ $(stat -c %s ../../salida-3d/$E.mp4) -gt 90000000 ]; then ffmpeg -y -loglevel error -i ../../salida-3d/$E.mp4 -c:v libx264 -preset medium -b:v 1100k -maxrate 2500k -bufsize 5000k -pix_fmt yuv420p -c:a copy -movflags +faststart /tmp/x.mp4; cp ../../salida-3d/$E.mp4 /tmp/grande.mp4; fi
+          if [ -f partes$E.py ]; then python3 partes$E.py; else python3 dospartes.py $E; fi
+          [ -f /tmp/x.mp4 ] && mv /tmp/x.mp4 ../../salida-3d/$E.mp4
           cp ../../salida-3d/$E.mp4 ../$E.mp4; cd ..; python3 oir.py $E; cd ..
           git config user.name Claude && git config user.email claude@ultraofertas.mx
-          git add --sparse salida-3d/$E.mp4 salida-3d/$E-1.mp4 salida-3d/$E-2.mp4 salida-3d/$E-voz.json && git commit -qm "Historia larga $E" && for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && break; sleep 5; done
+          git add --sparse $(git status --porcelain -uall salida-3d | awk '{print $2}') && git commit -qm "Historia larga $E" && for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && break; sleep 5; done
