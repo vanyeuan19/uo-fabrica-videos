@@ -27,9 +27,12 @@ F=[
 ('25','Hoy aprietas un botón, esperas un minuto, y listo.'),
 ('26','Y todo porque un niño que dejó la escuela, nunca dejó de preguntar por qué.'),
 ('27','¿Y tú? ¿Qué fue lo último que calentaste?'),
+('28','Somos UltraOfertas: buscamos ofertas y te avisamos gratis.'),
+('29','Únete en ultraofertas punto eme equis, diagonal, canales.'),
 ]
+SRC={'28':'../voces/cierre/c11.wav','29':'../voces/cierre/c22.wav'}  # cierre fijo de todos los videos, con la voz de Chema
 LETRA=[('mil novecientos cuarenta y cinco','1945'),('mil novecientos sesenta y siete','1967'),('un metro ochenta','1.80 metros'),('trescientos cuarenta kilos','340 kilos')]
-PAUSA={'01':.45,'02':.5,'04':.4,'06':.4,'07':.45,'10':.5,'11':.5,'12':.4,'13':.6,'14':.9,'15':.9,'19':.5,'21':.7,'22':.6,'24':.6,'25':1.2,'26':.7}
+PAUSA={'01':.45,'02':.5,'04':.4,'06':.4,'07':.45,'10':.5,'11':.5,'12':.4,'13':.6,'14':.9,'15':.9,'19':.5,'21':.7,'22':.6,'24':.6,'25':1.2,'26':.7,'27':.9,'28':.25,'29':1.0}
 if __name__=='__main__':
     import json
     V={'narrador1':("Mexican man around 40, native Mexico City accent, warm natural human voice, telling a friend an amazing true story over coffee, curious, amused, easy conversational rhythm. Not a narrator, not an announcer.","Oye, ¿te conté lo que me pasó ayer? Iba caminando tan tranquilo, ¡y que me encuentro a mi maestro de la primaria! ¿Tú crees que se acordaba de mí? ¡Hasta de mi apodo!"),

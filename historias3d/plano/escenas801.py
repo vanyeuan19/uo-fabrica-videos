@@ -207,5 +207,20 @@ def final(z, t, d, m):
     pared(z, '#4f5f80', '#333f62', '#54464a', 1640); z.rect(0, 1390, W, 60, '#d9cdb8'); z.rect(0, 1450, W, 600, '#5a6f86'); micro(z, 540, 1390, 2.05, 1, t, taza=t < 1.6 or t > 4.2)
     if 1.6 <= t <= 4.2: [palomita(z, 340+44*i+3*onda(t, 20, i), 1240-36*(i % 3)-40*abs(onda(t, 7, i)), 32, i) for i in range(6)]
     z.sombra([(430, 1150, 900, '#ffd294', 1)], '#1a1f44'); z.halo(425, 1140, 480, '#ffb84d', .35)
-SC = [(dulce_, ['01', '02'], (690, 980)), (bebe, ['03', '04'], (770, 1240)), (fabrica, ['05', '06'], (480, 1150)), (barco, ['07'], (600, 1120)), (tubos, ['08', '09'], (540, 1000)), (bolsa, ['10', '11'], (540, 1100)), (duda, ['12', '13'], (540, 960)), (maiz, ['14'], (650, 1150)), (huevo, ['15'], (640, 1150)), (patente, ['16'], (540, 1080)), (gigan, ['17', '18'], (660, 1100)), (rest, ['19'], (560, 1100)), (hogar, ['20', '21'], (640, 1080)), (leyenda, ['22', '23'], (540, 1050)), (monedas, ['24'], (540, 1200)), (hoy, ['25'], (720, 1150)), (nino, ['26'], (440, 1200)), (final, ['27'], (430, 1140))]
+_logo = None
+def cierre(z, t, d, m):
+    global _logo
+    import os; _logo = _logo or cairo.ImageSurface.create_from_png(os.path.dirname(os.path.abspath(__file__))+'/../logo.png'); k = m('29')
+    def txt(c, y, n, col, a=1.0): z.c.select_font_face('Poppins', 0, 1); z.c.set_font_size(n); w = z.c.text_extents(c); z.c.move_to(540-w.x_advance/2, y); z.col(col, a); z.c.show_text(c)
+    z.grad(0, 0, 0, H, [(0, '#1d2350', 1), (.6, '#33306a', 1), (1, '#1a1838', 1)]); z.halo(540, 1000, 900, '#ff9a3c', .30); z.polvo(t, 30)
+    u = reb(0, .5, t); z.en(540, 400, .4+.6*u); z.rect(-400, -115, 800, 230, '#ffffff', 40); z.c.save(); z.c.scale(740/2200, 740/2200); z.c.set_source_surface(_logo, -1100, -275); z.c.paint(); z.c.restore(); z.fin()
+    a = s(.5, .9, t); txt('Ofertas y cupones', 640, 64, '#ffffff', a); txt('todos los días, gratis', 720, 64, '#ffffff', a)
+    gente(z, 235, 1450, HOY, t, esc=1.12, brb=(2.3+.2*onda(t, 6), .4) if t > k else (1.0, 1.2), bra=(.2, .4), boca='ja' if t > k else 'son', cab=.08); gente(z, 850, 1450, MAMA, t, esc=1.08, mira=-1, brb=(2.2+.2*onda(t, 6, 1), .4) if t > k else (1.0, 1.2), bra=(.2, .4), boca='ja' if t > k else 'son', lado=-1)
+    y = 1130+8*onda(t, 2); z.en(540, y, 1, .03*onda(t, 1.4)); z.rect(-125, -250, 250, 500, '#10131f', 36); z.rect(-110, -232, 220, 464, '#eef2f6', 24); z.rect(-110, -232, 220, 64, '#2f8f8a', 20)
+    for i in range(3):
+        e = reb(.9+i*.55, 1.3+i*.55, t)
+        if e: z.en(0, -120+i*112, e); z.rect(-96, -44, 192, 92, '#ffffff', 16); z.circ(-64, 2, 22, ('#ff9a3c', '#2f8f8a', '#e2473c')[i]); z.rect(-30, -18, 110, 12, '#5d6874', 6); z.rect(-30, 8, 76, 12, '#b4bcc6', 6); z.fin()
+    z.fin(); q = reb(k-.1, k+.4, t)
+    if q: z.en(540, 1590, q*(1+.02*onda(t, 6))); z.rect(-455, -105, 910, 210, '#ffd166', 50); z.c.select_font_face('Poppins', 0, 1); [(z.c.set_font_size(n), z.c.move_to(-z.c.text_extents(c).x_advance/2, yy), z.col('#1a1838'), z.c.show_text(c)) for c, n, yy in (('Únete gratis', 62, -18), ('ultraofertas.mx/canales', 64, 62))]; z.fin()
+SC = [(dulce_, ['01', '02'], (690, 980)), (bebe, ['03', '04'], (770, 1240)), (fabrica, ['05', '06'], (480, 1150)), (barco, ['07'], (600, 1120)), (tubos, ['08', '09'], (540, 1000)), (bolsa, ['10', '11'], (540, 1100)), (duda, ['12', '13'], (540, 960)), (maiz, ['14'], (650, 1150)), (huevo, ['15'], (640, 1150)), (patente, ['16'], (540, 1080)), (gigan, ['17', '18'], (660, 1100)), (rest, ['19'], (560, 1100)), (hogar, ['20', '21'], (640, 1080)), (leyenda, ['22', '23'], (540, 1050)), (monedas, ['24'], (540, 1200)), (hoy, ['25'], (720, 1150)), (nino, ['26'], (440, 1200)), (final, ['27'], (430, 1140)), (cierre, ['28', '29'], (540, 1000))]
 HIST = {f.__name__ for f, _, _ in SC[1:14]}

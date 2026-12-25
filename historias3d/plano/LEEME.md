@@ -19,3 +19,7 @@ Pedido de Sergio: historias reales de 2 a 3 minutos, tipo documental, con dibujo
 - HISTORY, «Microwave oven invention»: palomitas, casi seis pies y 750 libras, agua, hospitales, Tappan 1955, Amana 1967, 2 dólares.
 - Lemelson-MIT, «Percy Spencer»: dejó la escuela a los 12, estudiaba en sus guardias, fabricación en serie del magnetrón, patente.
 - Las fuentes no coinciden en: año del primer aparato (1946 o 1947) y precio (3,000 o 5,000 dólares). Por eso el video dice «miles de dólares» y no da el año.
+
+## Cierre y volumen (Sergio, 24 dic 22:19)
+- Todo video termina con la escena `cierre`: qué somos, qué hacemos y «Únete gratis en ultraofertas.mx/canales», hablado (voces fijas en `../voces/cierre/`) y en pantalla. Las dos partes de Facebook también lo llevan.
+- Volumen para teléfono: -13 LUFS y pico de -1.5 dBTP, voz por encima de la música (`sonido.py` lo deja así).

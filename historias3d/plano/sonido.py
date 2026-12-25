@@ -25,7 +25,7 @@ A = [3, None, 5, None, 6, None, 7, None, 5, None, 3, None, 2, None, 1, None]; B 
 tramo('dulce_', MIS, .56, 1, B, .8, .7); tramo('bebe', DUL, .72, 1.1, A); tramo('fabrica', DUL, .50, .8, B, .9, .7, .7); tramo('barco', DUL, .54, 1, A, .3, .6); tramo('tubos', LAB, .46, .9, None, 1, 1, .8, .7)
 tramo('bolsa', MIS, .60, 1.1, None, .7, .6); tramo('duda', MIS, .54, .8, None, 1, .8, .6); tramo('maiz', ALE, .40, .8, A, 1, 1, .9, 1); tramo('huevo', LAB, .46, .5, None, 1.1, .9, .7, .4); tramo('patente', LAB, .5, 1, B, .8, .9, .6, .6)
 tramo('gigan', MIS, .52, .9, None, .9, 1.2, .8); tramo('rest', LAB, .44, .8, B, .9, 1, .8, .8); tramo('hogar', ALE, .42, .9, A, .9, 1, 1, 1); tramo('leyenda', MIS, .60, 1.1, B, .6, .6); tramo('monedas', MIS, .60, .8, None, .7, .5)
-tramo('hoy', DUL, .60, 1, B, .4, .5); tramo('nino', DUL, .62, 1.3, A, .4, .8); tramo('final', DUL, .56, 1.1, A, .6, .8); [put(bed, caja(m), D-1.7+j*.07, .10) for j, m in enumerate((60, 64, 67, 72, 76))]
+tramo('hoy', DUL, .60, 1, B, .4, .5); tramo('nino', DUL, .62, 1.3, A, .4, .8); tramo('final', DUL, .56, 1.1, A, .6, .8); tramo('cierre', ALE, .44, .9, A, 1, 1, .9, .8); [put(bed, caja(m), D-1.7+j*.07, .10) for j, m in enumerate((60, 64, 67, 72, 76))]
 e = lambda n, k=0: E[n][0]+k; p = lambda k: F_[k][0]
 def gota(): t = tt(.12); return np.sin(2*np.pi*(500+900*t/.12)*t)*np.exp(-t*30)
 def viento(d): return lp(rng.normal(size=int(d*SR)), 380)*np.sin(np.pi*tt(d)[:int(d*SR)]/d)
@@ -33,7 +33,7 @@ def chispa(d=.5): x = lp(rng.normal(size=int(d*SR)), 9000)*(rng.random(int(d*SR)
 def zum(d, h=100): t = tt(d); return (np.sin(2*np.pi*h*t)+.5*np.sin(4*np.pi*h*t)+.25*np.sin(6*np.pi*h*t))*np.minimum(1, t*3)*np.minimum(1, (d-t)*4)
 def ding(): t = tt(1.8); return (np.sin(2*np.pi*1568*t)+.5*np.sin(2*np.pi*3140*t)*np.exp(-t*4))*np.exp(-t*2.6)
 def clic(h=1300): return pop(h)
-for n in ('bebe', 'fabrica', 'barco', 'tubos', 'bolsa', 'duda', 'maiz', 'huevo', 'patente', 'gigan', 'rest', 'hogar', 'leyenda', 'monedas', 'hoy', 'nino', 'final'): put(fx, whoosh(.45, 1500), E[n][0]-.24, .16)
+for n in ('bebe', 'fabrica', 'barco', 'tubos', 'bolsa', 'duda', 'maiz', 'huevo', 'patente', 'gigan', 'rest', 'hogar', 'leyenda', 'monedas', 'hoy', 'nino', 'final', 'cierre'): put(fx, whoosh(.45, 1500), E[n][0]-.24, .16)
 put(fx, whoosh(.6, 2500), .1, .2); [put(fx, gota(), 1.4+i*.62, .16, .3*(-1)**i) for i in range(int((E['dulce_'][1]-1.6)/.62))]; [put(fx, pop(500+120*i), p('02')+.12*i, .22) for i in range(3)]
 put(fx, viento(E['bebe'][1]-e('bebe')), e('bebe'), .30); [put(fx, pop(150), p('04')-.1+i*.26, .10) for i in range(6)]
 for t in np.arange(e('fabrica')+.1, p('06')-.4, .455): put(fx, pop(120), t, .28, .3); put(fx, clic(900), t+.2, .10, .4)
@@ -55,10 +55,15 @@ put(fx, lp(rng.normal(size=int(.35*SR)), 3000)*np.hanning(int(.35*SR)), e('leyen
 k = E['monedas'][0]+max(.8, E['monedas'][1]-E['monedas'][0]-1.9); [put(fx, caja(m), k+.66+i*.45, .20) for i, m in enumerate((93, 97))]
 a, b = E['hoy']; put(fx, np.sin(2*np.pi*1900*tt(.09))*np.hanning(int(.09*SR)), a+.72, .22); put(fx, zum(b-a-1.5, 120), a+.8, .07); put(fx, ding(), b-.75, .30); put(fx, whoosh(.9, 3200), e('nino')+.5*(E['nino'][1]-e('nino')), .18)
 a, b = E['final']; put(fx, zum(b-a-.8, 120), a, .05); [put(fx, pop(float(q.uniform(300, 600))), a+1.6+float(q.random())*2.5, .22, float(q.uniform(-.6, .6))) for _ in range(12)]
-voz = np.zeros(N); falta = []
+import importlib; sys.path.insert(0, '.'); SRC = getattr(importlib.import_module('guion'+I), 'SRC', {}); voz = np.zeros(N); falta = []
 for k, (a, b) in F_.items():
-    r = f'../voces/{I}/{k}.wav'
+    r = SRC.get(k, f'../voces/{I}/{k}.wav')
     if not os.path.exists(r): falta.append(k); continue
     raw = subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', r, '-af', 'highpass=f=75,acompressor=threshold=-20dB:ratio=2.5:attack=8:release=140,loudnorm=I=-15:TP=-1.5', '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True).stdout; x = np.frombuffer(raw, np.float32); i = int(a*SR); x = x[:N-i]; voz[i:i+len(x)] += x
 ev = np.sqrt(np.convolve(voz**2, np.ones(8820)/8820, 'same')); dk = 1-.60*np.clip(ev/.05, 0, 1); bed /= np.abs(bed).max(); fx /= max(1, np.abs(fx).max()/1.1)
-fin(bed*dk[:, None]*.42+fx*(1-.40*np.clip(ev/.05, 0, 1))[:, None]*.62+voz[:, None]*.95, D, f'{I}.m4a', 1.0); print(I, 'sonido', D, 'faltan voces:', falta)
+for i in range(3): put(fx, caja(84+4*i), E['cierre'][0]+1.0+i*.55, .16)
+put(fx, pop(220), p('29'), .4)
+fin(bed*dk[:, None]*.34+fx*(1-.40*np.clip(ev/.05, 0, 1))[:, None]*.62+voz[:, None]*.95, D, f'{I}.m4a', 1.0); 
+# volumen para teléfono: -13 LUFS, pico -1.5 dBTP (Sergio, 24 dic: los de píxeles se oían bajo)
+m = json.loads(subprocess.run(['ffmpeg', '-hide_banner', '-i', f'{I}.m4a', '-af', 'loudnorm=I=-13:TP=-1.5:LRA=7:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr.split('Parsed_loudnorm')[-1].split(']', 1)[1].split('[')[0]); L = 'loudnorm=I=-13:TP=-1.8:LRA=7:measured_I=%s:measured_TP=%s:measured_LRA=%s:measured_thresh=%s:offset=%s' % (m['input_i'], m['input_tp'], m['input_lra'], m['input_thresh'], m['target_offset'])
+subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', f'{I}.m4a', '-af', L, '-ar', '44100', '-c:a', 'aac', '-b:a', '192k', f'{I}b.m4a'], check=True); os.replace(f'{I}b.m4a', f'{I}.m4a'); print(I, 'sonido', D, 'faltan voces:', falta)
