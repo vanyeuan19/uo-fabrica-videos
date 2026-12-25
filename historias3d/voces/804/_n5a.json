@@ -1,0 +1,41 @@
+{
+ "_ref": [
+  "banco",
+  "narradora"
+ ],
+ "501": {
+  "mos": 3.973,
+  "viva": 3.29,
+  "texto": 0.955,
+  "oye": " La paleta helada la inventó un niño de 11 años, porque se le olvidó recoger su vaso.",
+  "dur": 4.91
+ },
+ "502": {
+  "mos": 4.354,
+  "viva": 3.5,
+  "texto": 0.869,
+  "oye": " Fue en 1905 en California. Frank Epperson preparó un refresco en polvo y lo revolvió con un palito.",
+  "dur": 7.43
+ },
+ "503": {
+  "mos": 4.425,
+  "viva": 3.78,
+  "texto": 1.0,
+  "oye": " lo dejó en el porche y esa noche hizo un frío tremendo.",
+  "dur": 3.87
+ },
+ "504": {
+  "mos": 4.254,
+  "viva": 3.0,
+  "texto": 1.0,
+  "oye": " En la mañana el vaso estaba congelado, con el palito adentro.",
+  "dur": 3.44
+ },
+ "505": {
+  "mos": 4.264,
+  "viva": 3.2,
+  "texto": 1.0,
+  "oye": " lo sacó, lo probó y se lo presumió a sus amigos.",
+  "dur": 3.4
+ }
+}
