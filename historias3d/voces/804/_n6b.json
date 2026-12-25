@@ -1,0 +1,34 @@
+{
+ "_ref": [
+  "banco",
+  "narradora"
+ ],
+ "606": {
+  "mos": 3.914,
+  "viva": 3.43,
+  "texto": 1.0,
+  "oye": " César llevó todo al comedor y lo revolvió en frente de la gente, como si fuera un show.",
+  "dur": 5.36
+ },
+ "607": {
+  "mos": 4.2,
+  "viva": 3.65,
+  "texto": 1.0,
+  "oye": " Les encantó, aunque ojo, hay quien dice que la receta era de la mamá de uno de sus cocineros.",
+  "dur": 6.0
+ },
+ "608": {
+  "mos": 4.463,
+  "viva": 3.72,
+  "texto": 0.953,
+  "oye": " Lo que casi nadie discute es el lugar.  Más de 100 años después, se sigue sirviendo en Tijuana.",
+  "dur": 5.61
+ },
+ "609": {
+  "mos": 4.201,
+  "viva": 4.82,
+  "texto": 1.0,
+  "oye": " ¿Tú sabías que era mexicana?",
+  "dur": 1.64
+ }
+}
