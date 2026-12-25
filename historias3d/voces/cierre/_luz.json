@@ -1,0 +1,48 @@
+{
+ "_ref": [
+  "banco",
+  "luz"
+ ],
+ "l11": {
+  "mos": 4.141,
+  "viva": 5.05,
+  "texto": 1.0,
+  "oye": " Somos Ultra ofertas, buscamos ofertas y te avisamos gratis.",
+  "dur": 3.81
+ },
+ "l12": {
+  "mos": 3.872,
+  "viva": 5.26,
+  "texto": 1.0,
+  "oye": " Somos UltraOfertas, la comunidad que comparte ofertas y cupones.",
+  "dur": 4.73
+ },
+ "l13": {
+  "mos": 4.211,
+  "viva": 5.49,
+  "texto": 1.0,
+  "oye": " En ultra ofertas, buscamos ofertas todos los días y las compartimos gratis.",
+  "dur": 5.51
+ },
+ "l21": {
+  "mos": 2.631,
+  "viva": 4.88,
+  "texto": 1.0,
+  "oye": " Únete gratis a nuestros canales.",
+  "dur": 2.18
+ },
+ "l22": {
+  "mos": 4.339,
+  "viva": 4.54,
+  "texto": 0.829,
+  "oye": " Únete en ultraoferta.mx, diagonal, canales.",
+  "dur": 4.53
+ },
+ "l31": {
+  "mos": 2.999,
+  "viva": 5.43,
+  "texto": 1.0,
+  "oye": " ¿Y esa pila? ¿De dónde salió abuelo?",
+  "dur": 2.54
+ }
+}
