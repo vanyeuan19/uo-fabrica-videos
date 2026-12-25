@@ -88,6 +88,11 @@ jobs:
             echo "hyperframes fallo; uso render2.py"
           fi
           python v4/render2.py "$T" || python v4/render.py "$T"
+      - name: Volumen para telefono e invitacion a los canales
+        # 24 dic 2026 (Sergio): los videos se oian bajos y todos deben invitar a ultraofertas.mx/canales. Si falla, el video queda como estaba.
+        continue-on-error: true
+        timeout-minutes: 12
+        run: '[ -f "salida/$T.mp4" ] && python v4/final.py "salida/$T.mp4" || true'
       - name: Transcribir la voz (control de calidad de la Fabrica de Videos)
         # 2 dic 2026: Whisper gratis en el runner. Escribe salida/<trabajo>.voz.json con lo que de verdad se oye;
         # el sitio (snippet 533) lo compara con el guion antes de publicar. Si falla, no frena nada.

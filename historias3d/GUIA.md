@@ -108,3 +108,6 @@ Sergio: sin depender de cupos ni planes de pago, una misma voz por personaje en 
 
 ## Si hay producto, que se entienda
 Al final, o al resolverse la escena, 2 a 4 s con el producto dibujado sin marca, qué es, para qué sirve y «Código ULTRA-… en ultraofertas.mx». Sin precio ni urgencia. Con «Publicidad».
+
+## Último paso de todos los videos (24 dic 2026)
+Si el video no trae ya la invitación hablada: `python3 ../v4/final.py ../salida-3d/<id>.mp4` ANTES de `publicar.py`. Sube el volumen a -12 LUFS y agrega 3 s de tarjeta con ultraofertas.mx/canales. Si ya la trae, agrega la palabra `sintarjeta` como tercer argumento (entrada, salida, sintarjeta). Los reels diarios de ofertas lo hacen solos en `clip-v4.yml`.
