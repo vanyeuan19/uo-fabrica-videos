@@ -149,12 +149,13 @@
         "811": {
             "tg": "ok",
             "fb": "ok",
-            "ig": "en proceso",
-            "th": "en proceso",
-            "igh": "en proceso",
+            "ig": "ok",
+            "th": "ok",
+            "igh": "ok",
+            "wa": "ok",
             "youtube UltraOfertasMX": "ERROR va otro día (1 por día)",
             "youtube ProductosTop by UltraOfertas": "ERROR va otro día (1 por día)",
-            "tiktok ultraofertas.mx": "sending "
+            "tiktok ultraofertas.mx": "sent https://tiktok.com/@ultraofertas.mx/video/7723367669218544914"
         },
         "300": {
             "youtube UltraOfertasMX": "ERROR You have already scheduled the maximum number of posts YouTube allows in a day (1). Please consider scheduling this post",
