@@ -122,6 +122,16 @@
             "youtube UltraOfertasMX": "ERROR va otro día (1 por día)",
             "youtube ProductosTop by UltraOfertas": "ERROR va otro día (1 por día)"
         },
+        "820": {
+            "tg": "ok",
+            "fb": "ok",
+            "ig": "en proceso",
+            "th": "en proceso",
+            "igh": "en proceso",
+            "youtube UltraOfertasMX": "ERROR va otro día (1 por día)",
+            "youtube ProductosTop by UltraOfertas": "ERROR va otro día (1 por día)",
+            "tiktok ultraofertas.mx": "sending "
+        },
         "300": {
             "youtube UltraOfertasMX": "ERROR You have already scheduled the maximum number of posts YouTube allows in a day (1). Please consider scheduling this post",
             "youtube ProductosTop by UltraOfertas": "ERROR You have already scheduled the maximum number of posts YouTube allows in a day (1). Please consider scheduling this post",
@@ -163,10 +173,6 @@
             "youtube ProductosTop by UltraOfertas": "ERROR va otro día (1 por día)"
         },
         "819": {
-            "youtube UltraOfertasMX": "ERROR va otro día (1 por día)",
-            "youtube ProductosTop by UltraOfertas": "ERROR va otro día (1 por día)"
-        },
-        "820": {
             "youtube UltraOfertasMX": "ERROR va otro día (1 por día)",
             "youtube ProductosTop by UltraOfertas": "ERROR va otro día (1 por día)"
         }
