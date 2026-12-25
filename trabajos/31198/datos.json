@@ -1,0 +1,78 @@
+{
+    "id": 31198,
+    "marca": "Swarovski",
+    "modelo": "Reloj Matrix Bangle 5679887",
+    "antes": 10500,
+    "precio": 5603.13,
+    "color": "#22e584",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/31S64+iXtPL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41Ig16vKEPL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41JrOo3ztdL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas un diseño elegante y útil?",
+            "voz": "¿Quieres un reloj de diseño elegante que luzca como pulsera?",
+            "sub": "¿Quieres un reloj de diseño elegante que luzca como pulsera?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Reloj Matrix Bangle 5679887",
+            "detalle": "Brazalete de acero y caja de 25 mm",
+            "voz": "Conoce este reloj de acero para mujer con formato compacto que combina funcionalidad y moda clásica.",
+            "sub": "Conoce este reloj de acero para mujer con formato compacto que combina funcionalidad y moda clásica."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Caja compacta",
+                    "Medidas de 25 x 25 mm y 7 mm de grosor"
+                ],
+                [
+                    "",
+                    "Banda ajustable",
+                    "Longitud útil de 13 a 19 cm y 0.9 cm de ancho"
+                ],
+                [
+                    "",
+                    "Construcción",
+                    "Diseño en acero tipo bangle"
+                ]
+            ],
+            "voz": "Tiene caja de veinticinco por veinticinco milímetros con siete milímetros de grosor. Banda ajustable de trece a diecinueve centímetros. Construcción en acero.",
+            "sub": "Tiene caja de 25x25 mm con 7 mm de grosor. Banda ajustable de 13 a 19 cm. Construcción en acero."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Uso diario",
+                "Estilo formal",
+                "Moda"
+            ],
+            "voz": "Compra este modelo si buscas un accesorio llamativo y ligero que combine perfecto con tus atuendos formales y casuales.",
+            "sub": "Compra este modelo si buscas un accesorio llamativo y ligero que combine perfecto con tus atuendos formales y casuales."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba diez mil quinientos pesos. Hoy está en cinco mil seiscientos tres pesos. Te ahorras cuatro mil ochocientos noventa y siete.",
+            "sub": "Antes $10,500. Hoy $5,603. Te ahorras $4,897."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
