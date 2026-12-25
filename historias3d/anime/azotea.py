@@ -207,13 +207,15 @@ def panorama(w=6144, h=2048, semilla=3):
     d = np.sqrt((az+5)**2+(el-11)**2); im += (np.exp(-(d/17)**2)*.55)[..., None]*np.array([1, .62, .20], np.float32); im += (np.exp(-(d/7)**2)*.8)[..., None]*np.array([1, .8, .35], np.float32)
     s = tinta_sm(3.3, 3.15, d)[..., None]; im = im*(1-s)+np.array([1.35, 1.12, .62], np.float32)*s; R = random.Random(semilla); px = w/180
     def nube(cx, cy, W, H, n, cl, cs):
-        P = []
-        for i in range(n): u = R.uniform(-1, 1); a = (1-abs(u)**1.6); P.append((cx+u*W, cy-R.random()**.7*H*a, (.20+.30*a*R.random())*H*.75))
-        ca = np.zeros((h, w), np.uint8); [cv2.circle(ca, (int(x), int(y)), int(r), 255, -1, cv2.LINE_AA) for x, y, r in P]; ca[min(h-1, int(cy+H*.10)):] = 0
-        lu = np.zeros((h, w), np.uint8); lm = np.zeros((h, w), np.uint8)
-        for x, y, r in sorted(P, key=lambda p: p[1]): cv2.circle(lu, (int(x), int(y)), int(r), 0, -1, cv2.LINE_AA); cv2.circle(lm, (int(x), int(y)), int(r), 0, -1, cv2.LINE_AA); q = -1 if x > (81*px) else 1; cv2.circle(lm, (int(x+q*r*.10), int(y-r*.10)), int(r*.86), 255, -1, cv2.LINE_AA); cv2.circle(lu, (int(x+q*r*.24), int(y-r*.26)), int(r*.62), 255, -1, cv2.LINE_AA)
-        x0, x1, y0, y1 = max(0, int(cx-W*1.5)), min(w, int(cx+W*1.5)), max(0, int(cy-H*1.8)), min(h, int(cy+H*.3)); z = im[y0:y1, x0:x1]; A = (cv2.GaussianBlur(ca[y0:y1, x0:x1], (0, 0), 1.6)/255.)[..., None]; M = (cv2.GaussianBlur(lm[y0:y1, x0:x1], (0, 0), 2)/255.)[..., None]; B = (cv2.GaussianBlur(lu[y0:y1, x0:x1], (0, 0), 1.8)/255.)[..., None]
-        g = np.linspace(1.08, .86, y1-y0)[:, None, None]; col = np.array(cs)*g; col = col*(1-M)+(np.array(cs)*.45+np.array(cl)*.55)*M; col = col*(1-B)+np.array(cl)*B; im[y0:y1, x0:x1] = z*(1-A)+col.astype(np.float32)*A
+        """bultos redondos convertidos en relieve y pintados en tres tonos"""
+        fl = H < W*.75; P = []
+        for i in range(n):
+            u = R.triangular(-1, 1, R.uniform(-.3, .3)); a = max(0, 1-abs(u))**.7; y_ = R.random()**.75; r = (.13+.27*a*(1.1-y_)+.05*R.random())*H; P.append((cx+u*W, cy-y_*H*a*.80, r*(2.2 if fl else 1.15), r, R.uniform(0, .5)*r))
+        for i in range(16): u = -1+2*i/15; r = (.10+.17*(1-abs(u)))*H; P.append((cx+u*W, cy+r*.15, r*(3.0 if fl else 1.7), r, 0))
+        x0, x1, y0, y1 = max(0, int(cx-W*1.6)), min(w, int(cx+W*1.6)), max(0, int(cy-H*1.7)), min(h, int(cy+H*.5)); X, Y = np.meshgrid(np.arange(x0, x1, dtype=np.float32), np.arange(y0, y1, dtype=np.float32)); hh = np.full(X.shape, -1e3, np.float32)
+        for x, y, rx, r, z in P: hh = np.maximum(hh, np.sqrt(np.maximum(0, 1-((X-x)/rx)**2-((Y-y)/r)**2))*r+z-1e3*(((X-x)/rx)**2+((Y-y)/r)**2 > 1))
+        A = cv2.GaussianBlur((hh > -1).astype(np.float32), (0, 0), 1.5); A *= 1-tinta_sm(cy+H*.02, cy+H*.16, Y+H*.03*np.sin(X/W*9)); q = cv2.GaussianBlur(np.maximum(hh, 0).astype(np.float32), (0, 0), H*.018); gx, gy = cv2.Sobel(q, cv2.CV_32F, 1, 0, ksize=3)/8, cv2.Sobel(q, cv2.CV_32F, 0, 1, ksize=3)/8; nn_ = np.sqrt(gx*gx+gy*gy+1); lx = .55 if cx < 85*px else -.55
+        L = (-gx*lx+gy*.62+.55)/nn_-.30*np.clip((Y-(cy-H*.55))/H, 0, 1); M = tinta_sm(.22, .30, L)[..., None]; B = tinta_sm(.62, .70, L)[..., None]; cl, cs = np.array(cl), np.array(cs); col = cs*(1-M)+(cs*.42+cl*.58)*M; col = col*(1-B)+cl*1.02*B; z = im[y0:y1, x0:x1]; A = A[..., None]; im[y0:y1, x0:x1] = (z*(1-A)+col*A).astype(np.float32)
     yy = lambda e_: (70-e_)/80*h
     for (a, e_, W, H, n, cl, cs) in ((-34, 23, 13, 15, 60, (1, .82, .70), (.80, .45, .78)), (27, 24, 15, 19, 80, (1, .86, .74), (.76, .44, .82)), (-3, 31, 10, 6, 40, (1, .90, .90), (.55, .55, .92)), (66, 22, 16, 15, 60, (1, .76, .60), (.86, .42, .66)), (-76, 20, 16, 16, 60, (1, .74, .58), (.86, .42, .66)), (-18, 15, 9, 6, 36, (1, .84, .52), (.98, .50, .50)), (13, 13, 10, 5, 36, (1, .84, .50), (1, .48, .48)), (46, 12, 13, 4.5, 36, (1, .78, .48), (.98, .44, .50)), (-52, 11, 13, 5, 36, (1, .78, .48), (.98, .44, .50))): nube((a+90)*px, yy(e_), W*px, H/80*h*.9, n, cl, cs)
     return np.clip(im, 0, 1.6).astype(np.float32)

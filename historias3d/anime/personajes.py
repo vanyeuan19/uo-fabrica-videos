@@ -93,13 +93,13 @@ class Per:
             def suela(t, l=l): K, d = s.P(t)['pie'+l]; L = c['pie']; return np.array([K+d*L*x+V(0, 0, -.235*L) for x in np.linspace(-.34, .80, 9)]), L*redondo(9, .265, .25, .3), L*.055
             tubo(g+'suela'+l, suela, mat(c['suela']), 14, 11, g)
         # torso
-        T = c['torso']; tubo(g+'torso', lambda t: (s.P(t)['esp'], np.interp(np.linspace(0, 1, len(s.P(t)['esp'])), T[0], T[1]), np.interp(np.linspace(0, 1, len(s.P(t)['esp'])), T[0], T[2])), mat(c['ropa']), 28, 6, g)
+        T = c['torso']; tubo(g+'torso', lambda t: (s.P(t)['esp'], np.interp(np.linspace(0, 1, len(s.P(t)['esp'])), T[0], T[1]), np.interp(np.linspace(0, 1, len(s.P(t)['esp'])), T[0], T[2]), s.P(t)['M'][:, 0]), mat(c['ropa']), 28, 6, g)
         c['extra'](s)
         for l in 'DI':
             if c.get('calceta'): tubo(g+'calc'+l, lambda t, l=l: (suaviza(s.P(t)['g'+l], 24)[17:], np.linspace(G[2][3], G[2][4]*1.05, 7)*1.12), mat(c['calceta']), 16, 12, g)
     def craneo(s, a, e, k=1.0):
         R = s.c['R']; dx, dy, dz = sin(a)*cos(e), -cos(a)*cos(e), sin(e); m = s.c['menton']; x, y, z = dx*.97, dy*.98, dz*1.02
-        if dz < 0: w = abs(dz); x *= 1-m[0]*w**1.7; y = y*(1-.32*w**1.6)-m[1]*w**2.2; z *= m[2]
+        if dz < 0: w = abs(dz); x *= 1-m[0]*w**(m[3] if len(m) > 3 else 1.7); y = y*(1-.32*w**1.6)-m[1]*w**2.2; z *= m[2]
         if dy < 0: y *= .95
         return V(x, y, z)*R*k
     def P(s, t):
@@ -138,21 +138,20 @@ def extra_luz(s):
         for j in range(na):
             a = 2*pi*j/na; fr = (1+cos(a))/2; lo = -.62+1.22*fr**1.5; e = lo+(pi/2-lo)*i/ne; vs.append(s.craneo(a, e, 1.085+.02*math.cos(a*9)*(1-i/ne)))
     vs = np.array(vs); din(g+'casco', lambda t: s.H(vs, t), pe, caras(ne+1, na, False), 3, g)
-    fl = [(-.62, .30, .17), (-.42, .12, .20), (-.20, .04, .21), (.03, .10, .20), (.24, .02, .21), (.45, .14, .19), (.64, .32, .16)]
-    for i, (x, zf, r) in enumerate(fl):
-        x0 = .10+x*.45; s.mechon('fl%d' % i, [(x0, -.62, .88), (x*.80, -.93, .74), (x*1.02, -1.045+.22*x*x, .45), (x*1.10+.05*(-1)**i, -1.03+.26*x*x, zf)], r, pe, viento=.35, fase=i)
+    fl = [(-1.02, -.12, .20), (-.72, .10, .23), (-.40, .00, .23), (-.10, .10, .22), (.18, .02, .22), (.46, .08, .22), (.74, .06, .23), (1.02, -.12, .20)]
+    for i, (az, ef, r) in enumerate(fl): s.mechon('fl%d' % i, [s.craneo(az*k_, e_, q_)/R for k_, e_, q_ in ((.45, 1.22, 1.06), (.80, .86, 1.10), (.98, .50, 1.12), (1.0+.06*(-1)**i, ef, 1.10))], r, pe, viento=.22, fase=i, plano=.42)
     for q in (-1, 1):
-        s.mechon('pat%d' % q, [(q*.74, -.52, .52), (q*.98, -.50, .15), (q*1.02, -.50, -.25), (q*.93, -.58, -.62)], .135, pe, viento=.6, fase=q); s.mechon('pat2%d' % q, [(q*.82, -.30, .50), (q*1.06, -.25, .10), (q*1.10, -.22, -.30), (q*1.08, -.30, -.50)], .15, pe, viento=.6, fase=q+1)
+        s.mechon('pat%d' % q, [(q*.80, -.50, .45), (q*1.00, -.46, .12), (q*1.04, -.46, -.28), (q*.96, -.56, -.72)], .15, pe, viento=.6, fase=q); s.mechon('pat2%d' % q, [(q*.82, -.30, .50), (q*1.06, -.25, .10), (q*1.10, -.22, -.30), (q*1.08, -.30, -.50)], .15, pe, viento=.6, fase=q+1)
         b = (q*1.02, .22, .28)
         for i in range(9):   # coletas onduladas
             a = i*2.4; e = .10+.05*(i % 3); w = Rn.uniform(.8, 1.15); L = 1.55*w; p = [b]
             for j in range(1, 7): x = j/6; p.append((b[0]+q*(.30*sin(min(1, x*1.6)*pi/2)+.08*x)+e*2.1*cos(a)*sin(pi*min(1, x*1.3+.15))+.11*sin(x*9+i), b[1]+.10*x+e*2.0*sin(a)*sin(pi*min(1, x*1.3+.15)), b[2]+.10*sin(x*pi)-L*x**1.25+.02*cos(x*9+i)))
-            s.mechon('col%d%d' % (q, i), p, .20, pe, viento=1.25, fase=i*.35+q, nn=22, plano=.7)
+            s.mechon('col%d%d' % (q, i), p, .27, pe, viento=1.25, fase=i*.35+q, nn=22, plano=.7)
         li = mat(c['liston'])   # moños
         for z in (-1, 1):
             for w in (0, 1):
                 P0 = V(b[0]-q*.02, b[1]-.16, b[2]+.05)*R; d = V(z*.52, -.16, .30-.42*w)*R
-                def lazo(t, P0=P0, d=d, w=w): x = np.linspace(0, 1, 9); return s.H(P0+x[:, None]*d+np.stack([0*x, 0*x, .04*R*np.sin(3*t+x*3+w)*x], 1), t), R*np.interp(x, [0, .25, .75, 1], [.035, .17, .22, .13]), R*.045
+                def lazo(t, P0=P0, d=d, w=w): x = np.linspace(0, 1, 9); return s.H(P0+x[:, None]*d+np.stack([0*x, 0*x, .04*R*np.sin(3*t+x*3+w)*x], 1), t), R*np.interp(x, [0, .30, .78, 1], [.05, .20, .27, .13]), R*.06, s.P(t)['HR'][:, 2]
                 if w == 0 or True: tubo(g+'lazo', lazo, li, 12, 13+w, g)
         tubo(g+'nudo', lambda t, b=b: (s.H(np.array([V(b[0]-q*.09, b[1]-.17, b[2]+.03), V(b[0], b[1]-.21, b[2]+.03), V(b[0]+q*.09, b[1]-.17, b[2]+.03)])*R, t), R*np.array([.07, .10, .07])), li, 12, 15, g)
     # vestido: falda con pliegues, bordado y viento
@@ -163,7 +162,7 @@ def extra_luz(s):
             x = i/(m-1); r = .098+.205*x**.72; pl = 1+.085*x*np.cos(a*12+.6*np.sin(2.2*t+x*2)); fl = .055*w*x**1.6*np.sin(3.1*t-x*2.4+np.cos(a)*1.3); X = r*np.cos(a)*pl; Y = r*.86*np.sin(a)*pl; Z = -.275*x+fl*.8+.012*x*np.cos(a*12); l = np.stack([X+x**1.5*(.055*w*(1+.6*np.sin(2.6*t))+bx), Y+x**1.5*by, Z], 1); o.append(l@M.T+ba)
         return np.vstack(o)
     din(g+'falda', falda, mat(img=imagen('falda', falda_tex(c['ropa'], bor))), [(i*(nk+1)+j, i*(nk+1)+j+1, (i+1)*(nk+1)+j+1, (i+1)*(nk+1)+j) for i in range(m-1) for j in range(nk)], 16, g, uv=[(j/nk, 1-i/(m-1)) for i in range(m) for j in range(nk+1)])
-    tubo(g+'cinto', lambda t: (s.P(t)['esp'][6:9], .108, .092), mat(bor[1]), 28, 17, g)
+    tubo(g+'cinto', lambda t: (s.P(t)['esp'][6:9], .108, .092, s.P(t)['M'][:, 0]), mat(bor[1]), 28, 17, g)
     # cuello bordado con olanes
     def olan(t):
         q = s.P(t); a = np.arange(48)*2*pi/48; o = []; M = q['M']
@@ -189,7 +188,7 @@ def extra_chema(s):
         for j in range(nk): a = 2*pi*j/nk; b = .20*max(0, r-1)*(abs(cos(a))**2); ab = -.13*max(0, 1-abs(r-.2)/.5)*max(0, cos(a*1))**0; vs.append((r*cos(a)*(1.0 if r > 1 else .98), r*sin(a)*1.02, z+b-(.12*math.exp(-(r*cos(a)/.22)**2) if i < 3 else 0))); h = c['sombrero'] if (j//3+i) % 2 else c['sombrero2']; h = c['cinta'] if i in (5, 6) else h; col.append(lin(h))
     vs = np.array(vs)*R*V(1, 1, 1)+V(0, .02*R, -.06*R); vs = vs@rx_(-.10).T; din(g+'sombrero', lambda t: s.H(vs, t), mat(vc=True), caras(len(pr), nk, False), 13, g, col=col)
     # camisa: faldón, solapa, botones, paliacate
-    T = c['torso']; tubo(g+'faldon', lambda t: (np.array([s.P(t)['esp'][4]+(s.P(t)['esp'][0]-s.P(t)['esp'][4])*x+s.P(t)['M']@V(.012*x*sin(2.6*t)*2, 0, 0) for x in np.linspace(0, 1.55, 8)]), np.linspace(.170, .214, 8), np.linspace(.128, .168, 8)), mat(c['ropa']), 32, 6, g, onda=lambda a: (1+.02*np.cos(a*9))[None])
+    T = c['torso']; tubo(g+'faldon', lambda t: (np.array([s.P(t)['esp'][4]+(s.P(t)['esp'][0]-s.P(t)['esp'][4])*x+s.P(t)['M']@V(.012*x*sin(2.6*t)*2, 0, 0) for x in np.linspace(0, 1.55, 8)]), np.linspace(.170, .206, 8), np.linspace(.128, .160, 8), s.P(t)['M'][:, 0]), mat(c['ropa']), 32, 6, g, onda=lambda a: (1+.02*np.cos(a*9))[None])
     def frente(t, z, d): q = s.P(t); e = q['esp']; i = z*17; k = int(min(16, i)); p = e[k]+(e[k+1]-e[k])*(i-k); r = np.interp(z, T[0], T[2]); return p+q['M']@V(d, -r*math.sqrt(max(0, 1-(d/np.interp(z, T[0], T[1]))**2))-.003, 0)
     for d in (-.055, .055):
         for e in (-.011, .011): tubo(g+'alf', lambda t, d=d, e=e: (np.array([frente(t, z, d+e) for z in np.linspace(.12, .90, 12)]), .0035), mat('#cfe0f2'), 6, 19, g)
@@ -197,9 +196,9 @@ def extra_chema(s):
     a = np.linspace(0, 2*pi, 25); tubo(g+'pal', lambda t: (np.stack([.092*np.cos(a), .082*np.sin(a)-.004, .012-.018*np.sin(a)*-1+0*a], 1)@s.P(t)['M'].T+s.P(t)['cu'], .026), mat(c['paliacate']), 12, 21, g)
     for q in (-1, 1): tubo(g+'pun', lambda t, q=q: (np.array([V(.0, -.095, .0), V(q*.03, -.118, -.03), V(q*.055+.02*sin(3*t+q), -.125, -.085)])@s.P(t)['M'].T+s.P(t)['cu'], np.array([.016, .034, .006]), np.array([.016, .014, .006])), mat(c['paliacate']), 10, 21, g)
 def bola_v(r, k=20, n=12): return np.array([(r*max(.02, sin(pi*i/n))*cos(2*pi*j/k), r*max(.02, sin(pi*i/n))*sin(2*pi*j/k), -r*cos(pi*i/n)) for i in range(n+1) for j in range(k)])
-LUZ = dict(n='luz', idx=1, R=.170, piel='#f6bd92', cadera=.50, cu=.80, hc=.215, homb=.098, ancho=.055, menton=(.44, .07, 1.04), cuello=np.linspace(.040, .036, 6), brazo=(.150, .145, .036), mano=.050, manga=(.36, [.70, 1.80, 1.95, 1.20], '#fff4e2'), puno='#19b8b0', pierna=(.225, .225, [.060, .048, .045, .044, .034], '#f6bd92'), pie=.125, zapato='#e0263a', suela='#ffffff', calceta='#ffffff',
-    torso=([0, .25, .55, .85, 1], [.105, .098, .104, .098, .040], [.090, .082, .086, .076, .036]), ropa='#ff3d8b', pelo='#5a2a2c', liston='#19c5c0', bordado=['#ffd23f', '#19b8b0', '#ffd23f', '#ff7a1a', '#fff4e2'], extra=extra_luz,
-    cara=dict(ojo=(.228, .232), oy=-.12, by=-.56, iris=('#5a1f14', '#b4541c', '#ffb43a'), linea=hex3('#3a1418'), pest=.050, ceja=hex3('#5a2a2c')))
+LUZ = dict(n='luz', idx=1, R=.170, piel='#f6bd92', cadera=.50, cu=.80, hc=.215, homb=.098, ancho=.055, menton=(.36, .05, .97, 2.6), cuello=np.linspace(.034, .031, 6), brazo=(.150, .145, .036), mano=.050, manga=(.40, [.95, 1.70, 1.85, 1.15], '#fff4e2'), puno='#19b8b0', pierna=(.225, .225, [.060, .048, .045, .044, .034], '#f6bd92'), pie=.125, zapato='#e0263a', suela='#ffffff', calceta='#ffffff',
+    torso=([0, .25, .55, .85, 1], [.105, .098, .104, .098, .040], [.090, .082, .086, .076, .036]), ropa='#ff3d8b', pelo='#8a4630', liston='#19c5c0', bordado=['#ffd23f', '#19b8b0', '#ffd23f', '#ff7a1a', '#fff4e2'], extra=extra_luz,
+    cara=dict(ojo=(.225, .275), oy=-.155, by=-.60, iris=('#4a1a16', '#a04a20', '#ffb648'), linea=hex3('#3a1418'), pest=.050, ceja=hex3('#6a3224')))
 CHEMA = dict(n='chema', idx=2, R=.172, piel='#dd9a68', cadera=.80, cu=1.25, hc=.235, homb=.150, ancho=.085, menton=(.24, .05, 1.0), cuello=np.linspace(.062, .058, 6), brazo=(.265, .250, .050), mano=.074, manga=(.44, [.62, 1.36, 1.44, 1.42], '#fffdf8'), puno='#e4edf7', pierna=(.36, .36, [.098, .078, .074, .078, .072], '#2f62c4'), pie=.20, zapato='#a2562a', suela='#5c2d1a',
     torso=([0, .3, .6, .85, .95, 1], [.158, .160, .168, .160, .11, .060], [.118, .124, .126, .108, .085, .055]), ropa='#fffdf8', sombrero='#ffd873', sombrero2='#f3bf4f', cinta='#e0263a', paliacate='#e0263a', extra=extra_chema,
     cara=dict(ojo=(.150, .125), oy=-.06, by=-.66, iris=('#2a1410', '#5a2a18', '#a8642a'), linea=hex3('#3a1a14'), pest=.040, ceja=hex3('#ffffff'), cejas=0, arrugas=3, nariz=0))

@@ -22,12 +22,12 @@ def bordes(p, e=1.0):
 def anime(p, cielo, k=1.0, tinta=1.0, sat=1.16, flor=1.0):
     """k: 0 = color plano sin sombras; 1 = luz completa"""
     c, L, n, idd, z = p['col'], p['luz'], p['nor'], p['id'], np.minimum(p['z'], 500); h, w = L.shape; cara = np.abs(idd-2) < .5; pelo = np.abs(idd-3) < .5
-    u0 = np.where(cara, .12, .20); s = sm(u0, u0+np.where(cara, .06, .07), L)[..., None]; s2 = sm(.70, .78, L)[..., None]
+    u0 = np.where(cara, .05, .20); s = sm(u0, u0+np.where(cara, .06, .07), L)[..., None]; s2 = sm(.70, .78, L)[..., None]
     cie = np.clip(n[..., 2:3]*.5+.5, 0, 1)
-    kc = np.where(cara, 1.28, 1.0)[..., None].astype(np.float32); somb = kc*c*(C(.50, .36, .62)*(1-cie)+C(.50, .50, .86)*cie)+c*c*C(.10, .02, .03); luzc = c*(C(1.10, .97, .80)+s2*C(.16, .13, .06))
+    kc = np.where(cara, 1.45, 1.0)[..., None].astype(np.float32); somb = kc*c*(C(.50, .36, .62)*(1-cie)+C(.50, .50, .86)*cie)+c*c*C(.10, .02, .03); luzc = c*(C(1.10, .97, .80)+s2*C(.16, .13, .06))
     x = somb*(1-s)+luzc*s; bor = np.exp(-((L-(u0+.05))/.045)**2)[..., None]*(1-.35*cara[..., None]); x = x+bor*c*C(.55, .10, -.02)*.75
     if pelo.any():
-        q = n[..., 2]+.10*np.sin(n[..., 0]*26); r = np.exp(-((q-.56)/.055)**2)*pelo; x = x*(1-r[..., None]*.0)+r[..., None]*(c*2.2+C(.05, .04, .07))*(.35+.65*s)
+        q = n[..., 2]+.035*np.sin(n[..., 0]*15); r = np.exp(-((q-.56)/.055)**2)*pelo; x = x*(1-r[..., None]*.0)+r[..., None]*(c*2.2+C(.05, .04, .07))*(.35+.65*s)
     fr = np.clip(1-np.abs(n[..., 1]), 0, 1); rim = sm(.80, .93, fr)*sm(.15, .5, -n[..., 0]*.80+n[..., 2]*.40)*(idd >= 2); x = x+rim[..., None]*C(1.0, .62, .25)*.42
     x = c*(1-k)*.92+x*k; em = p['emi']; x = np.where(em.max(-1, keepdims=True) > .002, em, x)
     b = bordes(p)[..., None]*tinta; x = x*(1-b)+(c*C(.16, .09, .14)+C(.012, .006, .016))*b

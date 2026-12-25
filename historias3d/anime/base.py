@@ -31,14 +31,14 @@ def obj(n, v, f, m=None, idx=1, suave=True, uv=None, col=None, grupo='fondo'):
     if m: me.materials.append(m)
     GR.setdefault(grupo, []).append(o); return o
 def mueve(o, v): o.data.vertices.foreach_set('co', np.asarray(v, np.float32).ravel()); o.data.update()
-def marcos(P):
+def marcos(P, eje=None):
     """ejes que acompañan a la curva sin torcerse"""
     P = np.asarray(P, float); T = np.gradient(P, axis=0); T /= np.linalg.norm(T, axis=1)[:, None]+1e-9
-    r = np.array([1., 0, 0]) if abs(T[0][0]) < .8 else np.array([0, 1., 0]); U = []; u = r-T[0]*(r@T[0]); u /= np.linalg.norm(u)
+    r = np.array([1., 0, 0]) if abs(T[0][0]) < .8 else np.array([0, 1., 0]); r = r if eje is None else np.asarray(eje, float); U = []; u = r-T[0]*(r@T[0]); u /= np.linalg.norm(u)
     for t in T: u = u-t*(u@t); u = u/(np.linalg.norm(u)+1e-9); U.append(u)
     U = np.array(U); return P, U, np.cross(T, U)
-def anillos(P, rx, ry=None, k=14, gir=0, onda=None):
-    P, U, W = marcos(P); m = len(P); rx = np.broadcast_to(rx, m); ry = rx if ry is None else np.broadcast_to(ry, m); a = np.arange(k)*2*pi/k+gir
+def anillos(P, rx, ry=None, eje=None, k=14, gir=0, onda=None):
+    P, U, W = marcos(P, eje); m = len(P); rx = np.broadcast_to(rx, m); ry = rx if ry is None else np.broadcast_to(ry, m); a = np.arange(k)*2*pi/k+gir
     ca, sa = np.cos(a)[None, :, None], np.sin(a)[None, :, None]; q = 1 if onda is None else onda(a)[..., None]
     return (P[:, None]+(U[:, None]*ca*rx[:, None, None]+W[:, None]*sa*ry[:, None, None])*q).reshape(-1, 3)
 def caras(m, k, tapa=True):

@@ -36,3 +36,9 @@ Enlace: facebook.com/reel/1186686464119396 (Obsidian Diffusion, 25 s, marcado co
 - **Estilo:** sombreado plano tipo anime (dos o tres tonos con borde duro), línea oscura en contornos, sol de tarde con sombras de hojas, plantas que se mueven, muchos detalles de casa (tubos, minisplit, macetas).
 - **Estructura que funciona:** pantalla partida desde el primer segundo (bloques grises contra resultado final), «¿Cómo?», 8 pasos numerados de 2 a 3 s con barra de avance, resultado, y cierre con pregunta: «¿Cuál paso cambió más?».
 - **Cómo hacerlo nosotros:** mismo Blender por código que ya usa `fieltro/`; cambiar materiales de fibra por sombreado de anime. Personajes, lugar y textos propios.
+
+## Más ideas de anime en Blender (25 dic 2026, tres enlaces de Sergio)
+- Transformaciones que sorprenden (en 901: un papel picado se suelta y se vuelve colibrí), acercamientos de cine y la escena mostrada por capas.
+- Pantalla partida: de un lado los bloques, del otro el final. Sirve de arranque.
+- Motor propio en `anime/`: Blender entrega los pases y `tinta.py` los convierte en dibujo (dos tonos, tinta, luz naranja). Escena en `escena<id>.py`, tiempos por voz en `tiempos<id>.py`, letras y tarjeta en `acabado<id>.py`. Se lanza con `anime/pedido.txt`. No publica nada.
+- Todo original: ni personajes, ni textos, ni logos de las referencias.
