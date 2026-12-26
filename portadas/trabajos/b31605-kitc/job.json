@@ -1,0 +1,27 @@
+{
+    "estilo": "G",
+    "col": "#c0392b",
+    "w": [
+        "JITO",
+        "MATE"
+    ],
+    "wf": "JITOMATE",
+    "sec": "Noticias de ahorro",
+    "g": "Jitomate sube 58% y vuelos 24%",
+    "tit": [
+        {
+            "e": "INFLACIÓN DICIEMBRE",
+            "t": "El jitomate sube cincuenta y ocho por ciento"
+        },
+        {
+            "e": "PRECIOS ALTOS",
+            "t": "Los vuelos aumentan veinticuatro por ciento este mes"
+        },
+        {
+            "e": "ECONOMÍA FAMILIAR",
+            "t": "Consejos para cuidar tu gasto con inflación"
+        }
+    ],
+    "imgs": [],
+    "foto": "foto.jpg"
+}
