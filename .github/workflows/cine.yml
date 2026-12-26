@@ -1,0 +1,42 @@
+name: cine
+on:
+  workflow_dispatch:
+  push:
+    paths: ['cine/PEDIR']
+permissions: {contents: write}
+jobs:
+  cuadros:
+    runs-on: ubuntu-latest
+    timeout-minutes: 170
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix: {t: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]}
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: cine}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libsm6 libxkbcommon0 >/dev/null
+          pip install -q bpy==5.3.1 numpy
+          python cine/resorte.py salida ${{ matrix.t }} 167 100 72 20
+          ls salida
+      - uses: actions/upload-artifact@v4
+        with: {name: 'c${{ matrix.t }}', path: salida}
+  unir:
+    needs: cuadros
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: cine}
+      - uses: actions/download-artifact@v4
+        with: {path: todo, merge-multiple: true}
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg python3-scipy >/dev/null
+          ls todo | wc -l; test $(ls todo | wc -l) -eq 168
+          /usr/bin/python3 cine/sonido.py s.wav
+          mkdir -p cine/salida
+          ffmpeg -y -v error -framerate 24 -i todo/f%04d.jpg -i s.wav -c:v libx264 -crf 17 -preset slow -pix_fmt yuv420p -c:a aac -b:a 192k -shortest -movflags +faststart cine/salida/resorte.mp4
+          git config user.name Claude; git config user.email noreply@anthropic.com
+          git add --sparse -f cine/salida/resorte.mp4; git commit -qm "Escena de cine: resorte"; git pull -q --rebase; git push -q
