@@ -1,0 +1,76 @@
+{
+    "id": 31403,
+    "marca": "SHEIN",
+    "modelo": "Bolso Cuadrado Pequeño",
+    "antes": 377,
+    "precio": 227.76,
+    "color": "#ff3d7f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/ultraofertas.mx\/wp-content\/uploads\/2026\/12\/1762451178f75987e54651122ce6f91d52df557497.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas un bolso práctico y ligero?",
+            "voz": "¿Buscas un bolso ligero para tus salidas rápidas?",
+            "sub": "¿Buscas un bolso ligero para tus salidas rápidas?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_0.jpg",
+            "rotulo": "Bolso Cuadrado Pequeño",
+            "detalle": "Accesorio práctico para el día a día",
+            "voz": "Este bolso de hombro cuadrado de SHEIN es un complemento ligero y compacto para llevar lo indispensable sin cargar de más.",
+            "sub": "Este bolso de hombro cuadrado de SHEIN es un complemento ligero y compacto para llevar lo indispensable sin cargar de más."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_0.jpg",
+            "specs": [
+                [
+                    "",
+                    "Diseño compacto",
+                    "Fácil de combinar con atuendos casuales"
+                ],
+                [
+                    "",
+                    "Formato ligero",
+                    "Ideal para salidas rápidas y paseos"
+                ],
+                [
+                    "",
+                    "Uso cotidiano",
+                    "Lleva llaves tarjetas y teléfono celular"
+                ]
+            ],
+            "voz": "Tiene un diseño cuadrado y fácil de combinar. Es un formato ligero para salidas rápidas. Y es perfecto para llevar llaves y teléfono.",
+            "sub": "Tiene un diseño cuadrado y fácil de combinar. Es un formato ligero para salidas rápidas. Y es perfecto para llevar llaves y teléfono."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Salidas",
+                "Mandados",
+                "Paseos"
+            ],
+            "voz": "Te conviene comprarlo porque es cómodo al hombro y funcional cuando quieres prescindir de bolsos grandes.",
+            "sub": "Te conviene comprarlo porque es cómodo al hombro y funcional cuando quieres prescindir de bolsos grandes."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba trescientos setenta y siete pesos. Hoy está en doscientos veintiocho pesos. Te ahorras ciento cuarenta y nueve.",
+            "sub": "Antes $377. Hoy $228. Te ahorras $149."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
