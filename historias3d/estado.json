@@ -9,6 +9,11 @@
             "k": "3670e4343ada0b15eea3db4eebe58c0d",
             "n": 1,
             "ok": 1
+        },
+        "507": {
+            "k": "0859794f4f695e220a06e71fe022452c",
+            "n": 1,
+            "ok": 1
         }
     },
     "redes": {
@@ -126,6 +131,7 @@
             "th": "ok",
             "igh": "ok",
             "wa": "ok",
+            "wah": "ok",
             "youtube UltraOfertasMX": "ERROR va otro día (1 por día)",
             "youtube ProductosTop by UltraOfertas": "ERROR va otro día (1 por día)",
             "tiktok ultraofertas.mx": "sent https://tiktok.com/@ultraofertas.mx/video/7723398396744191284"
@@ -395,6 +401,7 @@
         }
     },
     "registro": [
+        "2026-12-25 19:27 · #507 voz: lista",
         "2026-12-25 15:58 · #823 programado",
         "2026-12-25 15:58 · #822 programado",
         "2026-12-25 15:58 · #821 programado",
@@ -418,7 +425,6 @@
         "2026-12-25 01:17 · #801 programado",
         "2026-12-25 01:16 · #702 programado",
         "2026-12-25 01:16 · #701 programado",
-        "2026-12-24 20:26 · #506 programado",
-        "2026-12-24 20:11 · #505 programado"
+        "2026-12-24 20:26 · #506 programado"
     ]
 }
