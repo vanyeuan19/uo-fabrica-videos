@@ -1,0 +1,28 @@
+{
+    "estilo": "F",
+    "col": "#b34700",
+    "w": [
+        "GRAN",
+        "BARATA",
+        "LIVERPOOL"
+    ],
+    "wf": "GRAN BARATA DE LIVERPOOL",
+    "sec": "Eventos",
+    "g": "Gran Barata de Liverpool abre a todos el domingo 27",
+    "tit": [
+        {
+            "e": "FECHAS CLAVE",
+            "t": "Abre a todos el domingo 27"
+        },
+        {
+            "e": "PROMOCIONES",
+            "t": "Reembolsos especiales con tarjeta HSBC"
+        },
+        {
+            "e": "BENEFICIOS",
+            "t": "Cupones y pagos a meses"
+        }
+    ],
+    "imgs": [],
+    "foto": "foto.jpg"
+}
