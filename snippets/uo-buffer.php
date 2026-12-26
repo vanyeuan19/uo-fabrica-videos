@@ -1,5 +1,6 @@
 /**
- * UO-BUFFER v1.3 (26 dic 2026, tarde: Sergio pidió publicar hasta el tope todos los días. Cada video va a UN canal de YouTube (id par o non) para que salgan dos distintos al día; si un canal queda libre se llena con un video anterior que nunca salió ahí; y se guarda lugar en TikTok para las historias del día)
+ * UO-BUFFER v1.4 (26 dic 2026, 15:20: los videos que Buffer tiene apartados para otro día ya no gastan lugar hoy; ocupan lugar cuando de verdad salen)
+ * v1.3 (26 dic 2026, tarde: Sergio pidió publicar hasta el tope todos los días. Cada video va a UN canal de YouTube (id par o non) para que salgan dos distintos al día; si un canal queda libre se llena con un video anterior que nunca salió ahí; y se guarda lugar en TikTok para las historias del día)
  * v1.2 (26 dic 2026: pregunta menos a Buffer, que deja 600 consultas cada 24 h; si no cabe por el tope diario, espera y se reintenta solo hasta 3 días) · Los videos con historia salen también en TikTok y YouTube Shorts por medio de Buffer.
  * Pantalla: Herramientas -> TikTok y YouTube (Buffer) (tools.php?page=uo-buffer). Sergio pega ahí su clave; nadie más la ve y no se vuelve a mostrar.
  * Toma los videos del plan de campañas (uocamp_plan): ids 501-899 y las felicitaciones en video. Cuando llega su hora sube el archivo a Buffer
@@ -47,7 +48,7 @@ function uobuf_cabe($ch, $s, $aparta = 0) {
     $de = time() - DAY_IN_SECONDS - 600; $n = 0; $l = array();
     foreach (uobuf_est() as $c) { if (!empty($c[$ch])) { $l[] = $c[$ch]; } }
     if ($s === 'tiktok') { $m = get_option('uomas_est', array()); foreach ((array) ($m['tt'] ?? array()) as $x) { $l[] = $x; } }
-    foreach ($l as $x) { if (!empty($x['ok']) && $x['ok'] !== 'no-aplica' && ($x['st'] ?? '') !== 'error' && (int) $x['t'] > $de) { $n++; } }
+    foreach ($l as $x) { if (!empty($x['ok']) && $x['ok'] !== 'no-aplica' && ($x['st'] ?? '') !== 'error' && !(($x['st'] ?? '') === 'scheduled' && (int) ($x['due'] ?? 0) > time() + 1800) && max((int) $x['t'], (int) ($x['salio'] ?? 0)) > $de) { $n++; } }
     return $n < ($s === 'youtube' ? 1 : 14 - $aparta);
 }
 /* A qué canal de YouTube le toca cada video: se reparten por número par o non */
@@ -137,11 +138,12 @@ function uobuf_paso() {
     /* ¿De verdad salió? Buffer puede aceptar y fallar después. */
     $sinc = 0; /* 1 = Buffer ya no acepta consultas por ahora */
     foreach (uobuf_est() as $id => $chs) { foreach ($chs as $ch => $x) {
-        if (empty($x['ok']) || $x['ok'] === 'no-aplica' || ($x['st'] ?? '') === 'sent' || (($x['st'] ?? '') === 'error' && !empty($x['det'])) || $ahora - (int) $x['t'] < 240 || $ahora - (int) $x['t'] > DAY_IN_SECONDS) { continue; }
+        if (empty($x['ok']) || $x['ok'] === 'no-aplica' || ($x['st'] ?? '') === 'sent' || (($x['st'] ?? '') === 'error' && !empty($x['det'])) || $ahora - (int) $x['t'] < 240 || $ahora - max((int) $x['t'], (int) ($x['due'] ?? 0)) > DAY_IN_SECONDS) { continue; }
+        if ((int) ($x['due'] ?? 0) > $ahora) { continue; } /* apartado para más tarde: no hace falta preguntar */
         if ($sinc || $ahora - (int) ($x['rev'] ?? 0) < ($ahora - (int) $x['t'] < 1800 ? 540 : HOUR_IN_SECONDS)) { continue; } $x['rev'] = $ahora; uobuf_guarda($id, $ch, $x);
-        list($co, $d, $er) = uobuf_api('query($i: PostId!) { post(input: {id: $i}) { status externalLink error { message } } }', array('i' => $x['ok'])); if ($co === 429) { $sinc = 1; continue; }
+        list($co, $d, $er) = uobuf_api('query($i: PostId!) { post(input: {id: $i}) { status dueAt sentAt externalLink error { message } } }', array('i' => $x['ok'])); if ($co === 429) { $sinc = 1; continue; }
         if ($er !== '' || empty($d['post'])) { if (empty($x['aviso'])) { $x['aviso'] = 1; uobuf_guarda($id, $ch, $x); uobuf_log('#' . $id . ' no pude leer el estado: ' . $er); } continue; }
-        $x['st'] = strtolower((string) $d['post']['status']); $x['url'] = $d['post']['externalLink'] ?? ''; $x['det'] = $d['post']['error']['message'] ?? ''; if ($x['st'] === 'error' && $x['det'] === '') { $x['det'] = 'sin detalle'; }
+        $x['st'] = strtolower((string) $d['post']['status']); $x['due'] = (int) strtotime((string) ($d['post']['dueAt'] ?? '')); $x['salio'] = (int) strtotime((string) ($d['post']['sentAt'] ?? '')); $x['url'] = $d['post']['externalLink'] ?? ''; $x['det'] = $d['post']['error']['message'] ?? ''; if ($x['st'] === 'error' && $x['det'] === '') { $x['det'] = 'sin detalle'; }
         if ($x['st'] === 'error' && uobuf_es_tope($x['det'])) { uobuf_guarda($id, $ch, array('espera' => 1, 't' => $ahora, 'sig' => $ahora + 2 * HOUR_IN_SECONDS, 'det' => $x['det'])); uobuf_log('#' . $id . ' ' . ($c['canales'][$ch]['s'] ?? '') . ': no cupo hoy, se reintenta solo'); continue; }
         uobuf_guarda($id, $ch, $x);
         if ($x['st'] === 'sent' || $x['st'] === 'error') { uobuf_log('#' . $id . ' ' . ($c['canales'][$ch]['s'] ?? '') . ': ' . ($x['st'] === 'sent' ? 'publicado ' . $x['url'] : 'FALLÓ ' . $x['det'])); }
