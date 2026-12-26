@@ -1,0 +1,31 @@
+{
+    "estilo": "H",
+    "col": "#9b1c6c",
+    "w": [
+        "CONTRO",
+        "LES Y",
+        "AUDIO"
+    ],
+    "wf": "CONTROLES Y AUDIO GAMER",
+    "sec": "Gaming",
+    "g": "Gaming por menos de $1,500",
+    "tit": [
+        {
+            "e": "OPCIÓN ECONÓMICA",
+            "t": "¿Qué audífonos gamer convienen?"
+        },
+        {
+            "e": "PARA CONSOLA",
+            "t": "¿Qué control me conviene?"
+        },
+        {
+            "e": "AVISO CLAVE",
+            "t": "Revisa la compatibilidad antes"
+        }
+    ],
+    "imgs": [
+        "p1.jpg",
+        "p2.jpg",
+        "p3.jpg"
+    ]
+}
