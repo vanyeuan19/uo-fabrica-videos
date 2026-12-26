@@ -1,0 +1,12 @@
+{"id": "854",
+ "clips": [{"f": "t69-casita-clip1.mp4", "a": 0, "l": 9.6, "g": 1.4}, {"f": "t69-casita-clip2.mp4", "a": 1.2, "l": 7.8, "g": 1.4}, {"f": "casita3l.mp4", "a": 0, "l": 7.0, "g": 1.4}],
+ "voces": {
+  "01": {"t": 0.7, "tx": ["¿Casita nueva? ¿Otra vez?", "No, gracias."]},
+  "02": {"t": 6.2, "tx": ["El cartón…", "sí tiene alma."]},
+  "03": {"t": 9.9, "tx": ["Mi pequeño", "departamento de lujo."]},
+  "04": {"t": 13.7, "tx": ["Mmm… ¿quién", "le bajó el techo?"]},
+  "05": {"t": 17.6, "tx": ["Está bien, casita.", "Tú ganas… esta noche."]},
+  "06": {"t": "+0.1", "tx": ["¿El tuyo es de casita…", "o de caja?"], "col": [255, 255, 255]}},
+ "titulo": ["¿Casita nueva?\nNo, gracias", 3.4],
+ "producto": ["La casita: ULTRA-YWJB · ultraofertas.mx", 17.4],
+ "aviso": "Publicidad · imágenes creadas con IA", "musica": "travieso", "cierre_voz": "c12", "invita": "c21"}
