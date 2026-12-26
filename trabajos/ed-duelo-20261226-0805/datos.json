@@ -1,0 +1,56 @@
+{
+    "plantilla": "duelo",
+    "color": "#3fb6ff",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precios al momento de publicar; pueden cambiar.",
+    "tts": "gemini",
+    "voz_edge": "es-MX-JorgeNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "titulo": "DUELO",
+            "detalle": "¿Cuál es mejor oferta?",
+            "voz": "Duelo de ofertas. ¿Cuál te llevas?",
+            "sub": "Duelo de ofertas. ¿Cuál te llevas?"
+        },
+        {
+            "tipo": "item",
+            "lado": 1,
+            "img": "img_0.jpg",
+            "nombre": "Sony WH-CH730N Audífonos Inalámbricos Cancel…",
+            "antes": 2999,
+            "precio": 1796.98,
+            "pct": 40,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-YP1M",
+            "voz": "Opción 1: Sony Audífonos Inalámbricos, a 1,797 pesos, con 40 por ciento de descuento.",
+            "sub": "Opción 1: Sony WH-CH730N Audífonos Inalámbricos Cancel…, a $1,797 (-40%)"
+        },
+        {
+            "tipo": "item",
+            "lado": 2,
+            "img": "img_1.jpg",
+            "nombre": "Technics Auriculares Bluetooth Inalámbricos…",
+            "antes": 4873,
+            "precio": 2097.89,
+            "pct": 57,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-YRC1",
+            "voz": "Opción 2: Technics Auriculares Bluetooth, a 2,098 pesos, con 57 por ciento de descuento.",
+            "sub": "Opción 2: Technics Auriculares Bluetooth Inalámbricos…, a $2,098 (-57%)"
+        },
+        {
+            "tipo": "voto",
+            "titulo": "¿1 o 2?",
+            "voz": "Vota en comentarios: uno o dos.",
+            "sub": "Vota en comentarios: 1 o 2"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "Comenta 1 o 2",
+            "voz": "Los enlaces están en ultraofertas punto eme equis.",
+            "sub": "Los enlaces están en ultraofertas.mx"
+        }
+    ],
+    "voz": "Fenrir",
+    "audio_unico": "voz_completa.wav"
+}
