@@ -1,0 +1,17 @@
+{
+ "id": "855b",
+ "personajes": {
+  "narradora": {
+   "banco": "narradora",
+   "voz": "Mexican woman around 30, native Mexico City accent, relaxed natural human voice, chatting with a close friend at home, easy smile, normal conversational pace. Not a narrator, not an announcer.",
+   "muestra": "Oye, ¿te acuerdas de la casa de mi abuelita? Pues fíjate que ayer pasé por ahí, ¡y seguía igualita! Hasta la puerta azul... me dio mucho gusto, la verdad.",
+   "viveza": 4.5,
+   "frases": {
+    "07": "¡Y entran los refuerzos a la cancha!"
+   },
+   "tono": {
+    "07": "sports commentator, excited"
+   }
+  }
+ }
+}
