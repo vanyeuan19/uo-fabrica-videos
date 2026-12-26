@@ -1,0 +1,27 @@
+{
+ "_ref": [
+  "banco",
+  "chema"
+ ],
+ "01": {
+  "mos": 4.366,
+  "viva": 4.98,
+  "texto": 1.0,
+  "oye": " ¡Luz! ¿Por qué esa silla está tan callada?",
+  "dur": 2.9
+ },
+ "04": {
+  "mos": 4.433,
+  "viva": 6.59,
+  "texto": 1.0,
+  "oye": " Muy elegante, la señora Silla.",
+  "dur": 2.22
+ },
+ "06": {
+  "mos": 4.287,
+  "viva": 4.88,
+  "texto": 1.0,
+  "oye": " ¡Eso! ¡Manos de directora!",
+  "dur": 2.38
+ }
+}
