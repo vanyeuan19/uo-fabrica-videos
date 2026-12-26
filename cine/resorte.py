@@ -131,7 +131,7 @@ def linea(fr):
     M = N * 40; pts = []; 
     for i in range(M + 1):
         q = i / 40
-        if q <= nA: pts.append((V((xc(k0), zpiso(k0) + q * TH)), V((0, 1)))); continue
+        if nA > 1e-6 and q <= nA: pts.append((V((xc(k0), zpiso(k0) + q * TH)), V((0, 1)))); continue
         if q >= N - nB: pts.append((V((xB, ab + (N - q) * TH)), V((0, -1)))); continue
         w = (q - nA) / nar; w = w + .13 * math.sin(2 * math.pi * w) / (2 * math.pi) * -1; s = w * Lg[-1]
         lo, hi = 0, len(Lg) - 1
@@ -189,7 +189,10 @@ r = sc.render; r.engine = 'CYCLES'; c = sc.cycles; c.device = 'CPU'; c.samples =
 r.resolution_x, r.resolution_y, r.resolution_percentage = 1080, 1920, esc; r.fps = FPS; r.use_persistent_data = True
 sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Medium High Contrast'; sc.view_settings.exposure = .35
 r.image_settings.file_format = 'PNG' if esc < 100 else 'JPEG'; r.image_settings.quality = 96
-for fr in range(a, b + 1, paso_f):
+lista = list(range(a, b + 1, paso_f))
+if os.environ.get('SOLO_VUELO'):  # solo los cuadros con el resorte en el aire, repartidos entre maquinas
+    vuelo = [f for f in range(NF) if f / CIC - int(f / CIC) >= .46]; lista = vuelo[a::paso_f]
+for fr in lista:
     # desenfoque de movimiento propio no hace falta a 24 fps con obturador corto: el resorte se rehace por cuadro
     sc.frame_set(fr); v, _ = malla_resorte(fr); res.data.vertices.foreach_set('co', [x for q in v for x in q]); res.data.update(); sigue(fr)
     r.filepath = os.path.join(os.path.abspath(out), 'f%04d' % fr); bpy.ops.render.render(write_still=True); print('CUADRO', fr, flush=True)

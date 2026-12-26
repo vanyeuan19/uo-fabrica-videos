@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     paths: ['cine/PEDIR']
-permissions: {contents: write}
+permissions: {contents: write, actions: read}
 jobs:
   cuadros:
     runs-on: ubuntu-latest
@@ -20,7 +20,7 @@ jobs:
       - run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libsm6 libxkbcommon0 >/dev/null
           pip install -q bpy==5.3.1 numpy
-          python cine/resorte.py salida ${{ matrix.t }} 167 100 72 20
+          SOLO_VUELO=1 python cine/resorte.py salida ${{ matrix.t }} 167 100 72 20
           ls salida
       - uses: actions/upload-artifact@v4
         with: {name: 'c${{ matrix.t }}', path: salida}
@@ -31,7 +31,10 @@ jobs:
       - uses: actions/checkout@v4
         with: {sparse-checkout: cine}
       - uses: actions/download-artifact@v4
-        with: {path: todo, merge-multiple: true}
+        with: {path: todo, pattern: 'c*', merge-multiple: true, run-id: '51974382451', github-token: '${{ github.token }}'}
+      - uses: actions/download-artifact@v4
+        with: {path: nuevos, pattern: 'c*', merge-multiple: true}
+      - run: ls nuevos | wc -l; cp nuevos/*.jpg todo/
       - run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg python3-scipy >/dev/null
           ls todo | wc -l; test $(ls todo | wc -l) -eq 168
