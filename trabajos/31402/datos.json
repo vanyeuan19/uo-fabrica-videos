@@ -1,0 +1,76 @@
+{
+    "id": 31402,
+    "marca": "SHEIN",
+    "modelo": "Organizador de Maquillaje",
+    "antes": 650,
+    "precio": 400.8,
+    "color": "#22e584",
+    "voz": "Kore",
+    "pie": "#Publicidad · Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/ultraofertas.mx\/wp-content\/uploads\/2026\/12\/1791254134e740a2a2e4443a8ab217c346e1f2f3f0.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Cansada de buscar tu maquillaje?",
+            "voz": "¿Cansada de buscar siempre tus cosméticos?",
+            "sub": "¿Cansada de buscar siempre tus cosméticos?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_0.jpg",
+            "rotulo": "Organizador de Maquillaje",
+            "detalle": "Con cajones para escritorio y tocador",
+            "voz": "Este organizador de escritorio con cajones es ideal para quienes buscan mantener sus cosméticos y accesorios diarios ordenados en un solo lugar.",
+            "sub": "Este organizador de escritorio con cajones es ideal para quienes buscan mantener sus cosméticos y accesorios diarios ordenados en un solo lugar."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_0.jpg",
+            "specs": [
+                [
+                    "",
+                    "Cajones integrados",
+                    "Para almacenar objetos pequeños discretamente"
+                ],
+                [
+                    "",
+                    "Formato de escritorio",
+                    "Se adapta a superficies estándar sin estorbar"
+                ],
+                [
+                    "",
+                    "Uso versátil",
+                    "Para cosméticos, pinceles y accesorios"
+                ]
+            ],
+            "voz": "Incluye cajones integrados para tus objetos. Tiene un formato de escritorio que no estorba. Es perfecto para tus cosméticos y pinceles diarios.",
+            "sub": "Incluye cajones integrados para tus objetos. Tiene un formato de escritorio que no estorba. Es perfecto para tus cosméticos y pinceles diarios."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Tocador",
+                "Escritorio",
+                "Maquillaje"
+            ],
+            "voz": "Te conviene comprarlo porque ayuda a mantener tu espacio despejado y hace tu arreglo personal mucho más ágil.",
+            "sub": "Te conviene comprarlo porque ayuda a mantener tu espacio despejado y hace tu arreglo personal mucho más ágil."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba seiscientos cincuenta pesos. Hoy está en cuatrocientos uno pesos. Te ahorras doscientos cuarenta y nueve.",
+            "sub": "Antes $650. Hoy $401. Te ahorras $249."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
