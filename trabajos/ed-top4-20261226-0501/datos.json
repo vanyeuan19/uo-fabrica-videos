@@ -1,0 +1,88 @@
+{
+    "plantilla": "top4",
+    "color": "#ffe600",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precios al momento de publicar; pueden cambiar.",
+    "tts": "edge",
+    "voz_edge": "es-MX-DaliaNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "titulo": "TOP 5",
+            "detalle": "Cómputo · Gran Barata",
+            "voz": "Las 5 mejores ofertas en cómputo de esta Gran Barata. Quédate hasta la número uno.",
+            "sub": "Las 5 mejores ofertas en cómputo de esta Gran Barata. Quédate hasta la número 1",
+            "kicker": "GRAN BARATA"
+        },
+        {
+            "tipo": "item",
+            "n": 5,
+            "img": "img_0.jpg",
+            "nombre": "ASUS Chromebook CM14 14\" FHD MediaTek",
+            "antes": 9699,
+            "precio": 5399,
+            "pct": 44,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-YCKJ",
+            "voz": "Número 5: ASUS Chromebook CM14 14\" FHD MediaTek, de 9,699 a 5,399 pesos.",
+            "sub": "Número 5: ASUS Chromebook CM14 14\" FHD MediaTek, de $9,699 a $5,399"
+        },
+        {
+            "tipo": "item",
+            "n": 4,
+            "img": "img_1.jpg",
+            "nombre": "Philips Avent Monitor de Bebé SCD973/37",
+            "antes": 9999,
+            "precio": 5996,
+            "pct": 40,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-YM2V",
+            "voz": "Número 4: Philips Avent Monitor de Bebé/37, de 9,999 a 5,996 pesos.",
+            "sub": "Número 4: Philips Avent Monitor de Bebé SCD973/37, de $9,999 a $5,996"
+        },
+        {
+            "tipo": "item",
+            "n": 3,
+            "img": "img_2.jpg",
+            "nombre": "Teclado Mecánico Logitech G G512 X",
+            "antes": 4499,
+            "precio": 2514.25,
+            "pct": 44,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-YM7Y",
+            "voz": "Número 3: Teclado Mecánico Logitech G G512 X, de 4,499 a 2,514 pesos.",
+            "sub": "Número 3: Teclado Mecánico Logitech G G512 X, de $4,499 a $2,514"
+        },
+        {
+            "tipo": "item",
+            "n": 2,
+            "img": "img_3.jpg",
+            "nombre": "Logitech MK235 Combo Teclado y Mouse",
+            "antes": 799,
+            "precio": 379,
+            "pct": 53,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-YRP7",
+            "voz": "Número 2: Logitech MK235 Combo Teclado y Mouse, de 799 a 379 pesos.",
+            "sub": "Número 2: Logitech MK235 Combo Teclado y Mouse, de $799 a $379"
+        },
+        {
+            "tipo": "item",
+            "n": 1,
+            "img": "img_4.jpg",
+            "nombre": "Logitech G29 Driving Force Volante Sim",
+            "antes": 7999,
+            "precio": 3676,
+            "pct": 54,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-Y449",
+            "voz": "Número 1: Logitech G29 Driving Force Volante Sim, de 7,999 a 3,676 pesos.",
+            "sub": "Número 1: Logitech G29 Driving Force Volante Sim, de $7,999 a $3,676"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Cuál te llevas? Del 1 al 5",
+            "voz": "Los enlaces están en ultraofertas punto eme equis. ¿Cuál te llevas? Comenta su número.",
+            "sub": "Los enlaces están en ultraofertas.mx. ¿Cuál te llevas? Comenta su número"
+        }
+    ]
+}
