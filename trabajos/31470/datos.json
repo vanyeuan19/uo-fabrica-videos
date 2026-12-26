@@ -1,0 +1,78 @@
+{
+    "id": 31470,
+    "marca": "Shark",
+    "modelo": "Aspiradora Autovaciable IW4521LAA",
+    "antes": 10999.99,
+    "precio": 5799,
+    "color": "#22e584",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/31GkzWhcN1L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51MIgmG++UL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51uZ9jinMyL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Cansado de vaciar tu aspiradora?",
+            "voz": "Olvídate de vaciar tu aspiradora a mano después de cada limpieza.",
+            "sub": "Olvídate de vaciar tu aspiradora a mano después de cada limpieza."
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Aspiradora Autovaciable IW4521LAA",
+            "detalle": "Se vacía y se carga sola en la base",
+            "voz": "Conoce la aspiradora autovaciable Shark para automatizar tu hogar y cuidar el aire que respiras.",
+            "sub": "Conoce la aspiradora autovaciable Shark para automatizar tu hogar y cuidar el aire que respiras."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Base autovaciable XL",
+                    "Se vacía y carga sola para estar siempre lista."
+                ],
+                [
+                    "",
+                    "Filtración True HEPA",
+                    "Atrapa el noventa y nueve punto nueve por ciento de polvo."
+                ],
+                [
+                    "",
+                    "Detección inteligente",
+                    "Aumenta hasta un cincuenta por ciento la potencia en alfombras."
+                ]
+            ],
+            "voz": "Tiene base autovaciable que se vacía sola. Incluye filtración True HEPA que atrapa el noventa y nueve punto nueve por ciento de alérgenos. Y detecta suciedad aumentando hasta un cincuenta por ciento la potencia en alfombras.",
+            "sub": "Tiene base autovaciable que se vacía sola. Incluye filtración True HEPA que atrapa el 99.9% de alérgenos. Y detecta suciedad aumentando hasta un 50% la potencia en alfombras."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Hogar",
+                "Oficina",
+                "Pisos"
+            ],
+            "voz": "Cómprala en UltraOfertas para automatizar tu limpieza y evitar nubes de polvo al vaciarla.",
+            "sub": "Cómprala en UltraOfertas para automatizar tu limpieza y evitar nubes de polvo al vaciarla."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba once mil pesos. Hoy está en cinco mil setecientos noventa y nueve pesos. Te ahorras cinco mil doscientos uno.",
+            "sub": "Antes $11,000. Hoy $5,799. Te ahorras $5,201."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
