@@ -1,0 +1,39 @@
+{
+ "id": "856",
+ "personajes": {
+  "narradora": {
+   "banco": "narradora",
+   "voz": "Mexican woman around 30, native Mexico City accent, relaxed natural human voice, chatting with a close friend at home, easy smile, normal conversational pace. Not a narrator, not an announcer.",
+   "muestra": "Oye, ¿te acuerdas de la casa de mi abuelita? Pues fíjate que ayer pasé por ahí, ¡y seguía igualita! Hasta la puerta azul... me dio mucho gusto, la verdad.",
+   "viveza": 4.5,
+   "frases": {
+    "01": "Este muchacho mexicano... le puso color a la televisión.",
+    "02": "Se llamaba Guillermo González Camarena.",
+    "03": "A los diecisiete años armó su primera cámara... ¡con piezas de radios descompuestos!",
+    "04": "Las buscaba en los puestos de Tepito y la Lagunilla.",
+    "05": "Pero todo se veía... en blanco y negro.",
+    "06": "Entonces imaginó un disco con tres colores: rojo, verde y azul.",
+    "07": "Lo puso a girar frente a la cámara... ¡y apareció el color!",
+    "08": "Lo patentó en mil novecientos cuarenta. ¡Tenía veintitrés años!",
+    "09": "Y en mil novecientos sesenta y tres, los niños de México vieron el primer programa a color.",
+    "10": "Fue en Canal Cinco.",
+    "11": "¿Y sabes qué? Sus iniciales siguen ahí, en el nombre del canal.",
+    "12": "¿A ti te tocó la tele en blanco y negro?"
+   },
+   "tono": {
+    "01": "intriguing, soft, storytelling",
+    "02": "warm, proud",
+    "03": "amazed, storytelling",
+    "04": "casual, smiling",
+    "05": "quiet, a bit sad",
+    "06": "curious, building suspense",
+    "07": "suspense, then joyful explosion",
+    "08": "proud, amazed",
+    "09": "tender, nostalgic",
+    "10": "warm",
+    "11": "secretive, smiling",
+    "12": "friendly, curious"
+   }
+  }
+ }
+}
