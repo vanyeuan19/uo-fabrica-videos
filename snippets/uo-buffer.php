@@ -1,5 +1,6 @@
 /**
- * UO-BUFFER v1.2 (26 dic 2026: pregunta menos a Buffer, que deja 600 consultas cada 24 h; si no cabe por el tope diario, espera y se reintenta solo hasta 3 días) · Los videos con historia salen también en TikTok y YouTube Shorts por medio de Buffer.
+ * UO-BUFFER v1.3 (26 dic 2026, tarde: Sergio pidió publicar hasta el tope todos los días. Cada video va a UN canal de YouTube (id par o non) para que salgan dos distintos al día; si un canal queda libre se llena con un video anterior que nunca salió ahí; y se guarda lugar en TikTok para las historias del día)
+ * v1.2 (26 dic 2026: pregunta menos a Buffer, que deja 600 consultas cada 24 h; si no cabe por el tope diario, espera y se reintenta solo hasta 3 días) · Los videos con historia salen también en TikTok y YouTube Shorts por medio de Buffer.
  * Pantalla: Herramientas -> TikTok y YouTube (Buffer) (tools.php?page=uo-buffer). Sergio pega ahí su clave; nadie más la ve y no se vuelve a mostrar.
  * Toma los videos del plan de campañas (uocamp_plan): ids 501-899 y las felicitaciones en video. Cuando llega su hora sube el archivo a Buffer
  * y lo publica en cada canal encendido. Un envío por canal y video: si la respuesta es dudosa NO repite (para no duplicar), solo avisa.
@@ -42,12 +43,44 @@ function uobuf_plan() {
 function uobuf_est() { $e = get_option('uobuf_est', array()); return is_array($e) ? $e : array(); }
 function uobuf_guarda($id, $ch, $x) { $e = uobuf_est(); $e[$id][$ch] = $x; update_option('uobuf_est', $e, false); }
 /* Topes de Buffer medidos: cuentan las últimas 24 horas, no el día. YouTube 1 por canal; TikTok 15 (se deja uno libre). */
-function uobuf_cabe($ch, $s) {
+function uobuf_cabe($ch, $s, $aparta = 0) {
     $de = time() - DAY_IN_SECONDS - 600; $n = 0; $l = array();
     foreach (uobuf_est() as $c) { if (!empty($c[$ch])) { $l[] = $c[$ch]; } }
     if ($s === 'tiktok') { $m = get_option('uomas_est', array()); foreach ((array) ($m['tt'] ?? array()) as $x) { $l[] = $x; } }
     foreach ($l as $x) { if (!empty($x['ok']) && $x['ok'] !== 'no-aplica' && ($x['st'] ?? '') !== 'error' && (int) $x['t'] > $de) { $n++; } }
-    return $n < ($s === 'youtube' ? 1 : 14);
+    return $n < ($s === 'youtube' ? 1 : 14 - $aparta);
+}
+/* A qué canal de YouTube le toca cada video: se reparten por número par o non */
+function uobuf_toca($id, $ch, $canales) {
+    $y = array(); foreach ($canales as $i => $h) { if ($h['s'] === 'youtube' && !empty($h['on'])) { $y[] = (string) $i; } } sort($y);
+    if (!in_array((string) $ch, $y, true) || count($y) < 2) { return true; }
+    return $y[$id % count($y)] === (string) $ch;
+}
+/* Cuántas historias faltan por salir en TikTok (las de las últimas 10 h y las próximas 14): el 832 les deja ese lugar */
+function uobuf_reserva($ch) {
+    $n = 0; $a = time(); $e = uobuf_est();
+    foreach (uobuf_plan() as $id => $p) { $t = uocamp_ts($p['t']); if ($t > $a - 10 * HOUR_IN_SECONDS && $t < $a + 14 * HOUR_IN_SECONDS && empty($e[$id][$ch]['ok']) && empty($e[$id][$ch]['duda'])) { $n++; } }
+    return min(5, $n);
+}
+/* Canal de YouTube con lugar y sin nada esperando: sube el video anterior más nuevo que nunca salió ahí. Uno por vuelta, de 9:00 a 21:59. */
+function uobuf_relleno($c) {
+    $h0 = (int) wp_date('G', null, new DateTimeZone('America/Cancun')); $a = time(); if ($h0 < 9 || $h0 > 21 || get_option('uobuf_sin_relleno')) { return; }
+    $e = uobuf_est(); $plan = uobuf_plan();
+    foreach ($c['canales'] as $ch => $h) {
+        if ($h['s'] !== 'youtube' || empty($h['on']) || !uobuf_cabe($ch, 'youtube')) { continue; }
+        $cand = array(); $viene = false;
+        foreach ($plan as $id => $p) {
+            $t = uocamp_ts($p['t']); $x = $e[$id][$ch] ?? array(); if (!empty($x['ok']) || !empty($x['duda']) || (int) ($x['n'] ?? 0) >= 2) { continue; }
+            if (uobuf_toca($id, $ch, $c['canales']) && $t > $a - 10 * HOUR_IN_SECONDS && $t < $a + 8 * HOUR_IN_SECONDS) { $viene = true; break; } /* hay uno nuevo en camino: el lugar es suyo */
+            if ($t > $a - 10 * HOUR_IN_SECONDS || $t < $a - 45 * DAY_IN_SECONDS || $id < 501 || ($id >= 600 && $id < 811)) { continue; }
+            if (preg_match('/navid|nochebuena|posada|santa|pi[ñn]ata|a[ñn]o nuevo|reyes|buen fin|regalo/iu', $p['tg'] . ' ' . uobuf_titulo($p))) { continue; } /* de temporada no */
+            $cand[$id] = $t;
+        }
+        if ($viene || !$cand) { continue; } arsort($cand); $id = (int) array_key_first($cand); $p = $plan[$id];
+        list($as, $er) = uobuf_subir(uocamp_media($p['media']), $h['o']); $r = $er !== '' ? array('err' => $er, 't' => $a) : uobuf_enviar($id, $p, $ch, $h, $as);
+        if (!empty($r['err'])) { $r['n'] = uobuf_es_tope($r['err']) ? 0 : (int) ($e[$id][$ch]['n'] ?? 0) + 1; }
+        uobuf_guarda($id, $ch, $r); uobuf_log('#' . $id . ' youtube ' . $h['n'] . ' (video anterior): ' . (!empty($r['ok']) ? 'entregado a Buffer' : 'ERROR ' . $r['err'])); return;
+    }
 }
 function uobuf_es_tope($t) { return (bool) preg_match('/daily posting limit|maximum number|too many requests/i', (string) $t); }
 /* Sube el mp4 local a Buffer. Devuelve array(id_del_archivo, error) */
@@ -88,7 +121,7 @@ function uobuf_paso() {
         $t = uocamp_ts($p['t']); if ($t > $ahora || $ahora - $t > 72 * HOUR_IN_SECONDS || $hecho) { continue; } $vieja = $ahora - $t > 10 * HOUR_IN_SECONDS;
         $sub = array();
         foreach ($c['canales'] as $ch => $h) {
-            $x = $e[$id][$ch] ?? null; if (empty($h['on']) || !empty($x['ok']) || !empty($x['duda']) || (int) ($x['n'] ?? 0) >= 2) { continue; }
+            $x = $e[$id][$ch] ?? null; if (empty($h['on']) || !uobuf_toca($id, $ch, $c['canales']) || !empty($x['ok']) || !empty($x['duda']) || (int) ($x['n'] ?? 0) >= 2) { continue; }
             if (($vieja && empty($x['espera'])) || (int) ($x['sig'] ?? 0) > $ahora) { continue; } /* después de 10 h solo sigue lo que quedó esperando turno */
             if (!uobuf_cabe($ch, $h['s'])) { if (empty($x['espera'])) { uobuf_guarda($id, $ch, array('espera' => 1, 't' => $ahora)); uobuf_log('#' . $id . ' ' . $h['s'] . ' ' . $h['n'] . ': espera turno (tope de 24 h)'); } continue; }
             if (!isset($sub[$h['o']])) { $sub[$h['o']] = uobuf_subir(uocamp_media($p['media']), $h['o']); }
@@ -100,6 +133,7 @@ function uobuf_paso() {
             uobuf_log('#' . $id . ' ' . $h['s'] . ' ' . $h['n'] . ': ' . (!empty($r['ok']) ? 'entregado a Buffer' : 'ERROR ' . $r['err']));
         }
     }
+    if (!$hecho && $ahora >= (int) get_option('uobuf_rel_sig', 0)) { update_option('uobuf_rel_sig', $ahora + 3000, false); uobuf_relleno($c); }
     /* ¿De verdad salió? Buffer puede aceptar y fallar después. */
     $sinc = 0; /* 1 = Buffer ya no acepta consultas por ahora */
     foreach (uobuf_est() as $id => $chs) { foreach ($chs as $ch => $x) {

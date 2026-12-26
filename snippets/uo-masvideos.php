@@ -1,5 +1,5 @@
 /**
- * UO-MASVIDEOS v1.2 (26 dic 2026) · Más videos al día: ofertas en TikTok, Mercado Libre con botón en Facebook y SHEIN.
+ * UO-MASVIDEOS v1.3 (26 dic 2026, tarde: TikTok llega al tope del día dejando lugar a las historias) · Más videos al día: ofertas en TikTok, Mercado Libre con botón en Facebook y SHEIN.
  * Sergio (25 dic, 17:50 a 18:05): «hay que subir más videos en todas las redes», «lo de SHEIN prográmalo para que sea constante y diario», «junto con ML directo en fb».
  * 1) TikTok: cada video de ofertas que ya salió en Instagram (444 y 476) sale también en TikTok por Buffer. Uno cada 30 min, 7:00 a 23:59, tope 8 al día.
  * 2) Mercado Libre: cada madrugada pide a la fábrica (444) hasta 3 clips de ofertas con enlace meli.la. A su hora los sube la PC (827, Repartidor 1.9) con el producto puesto;
@@ -42,7 +42,7 @@ function uomas_tiktok() {
     if ($h < 7 || time() < (int) get_option('uomas_tt_pausa', 0)) { return; }
     $hoy = 0; $ult = 0; foreach ($e['tt'] as $x) { if (wp_date('Ymd', $x['t']) === wp_date('Ymd') && !empty($x['ok'])) { $hoy++; } $ult = max($ult, (int) $x['t']); }
     foreach (uobuf_est() as $c) { foreach ($c as $x) { if (!empty($x['ok'])) { $ult = max($ult, (int) $x['t']); } } } /* no encimarse con los videos con historia */
-    if ($hoy >= (int) get_option('uomas_tt_tope', 8) || time() - $ult < 30 * MINUTE_IN_SECONDS) { return; }
+    if ($hoy >= (int) get_option('uomas_tt_tope', 13) || time() - $ult < 30 * MINUTE_IN_SECONDS) { return; }
     $cand = array(); $up = wp_upload_dir();
     foreach (uofab_pub_lista() as $id => $p) { if (!empty($p['res']['instagram']['id']) && (int) $p['t'] >= $ini && time() - (int) $p['t'] < 20 * HOUR_IN_SECONDS) { $cand['o' . $id] = array('t' => (int) $p['t'], 'id' => (int) $id, 'f' => 'uo-fab/' . (int) $id . '.mp4'); } }
     foreach ((array) get_option('uoed_trab', array()) as $k => $x) { if (!empty($x['pub']['instagram']['id']) && (int) ($x['pub_t'] ?? 0) >= $ini && time() - (int) $x['pub_t'] < 20 * HOUR_IN_SECONDS) { $cand['e' . $k] = array('t' => (int) $x['pub_t'], 'ed' => $x, 'f' => 'uo-fab/ed/' . $k . '.mp4'); } }
@@ -53,7 +53,7 @@ function uomas_tiktok() {
         else { if (uoed_vigente($c['ed']) !== true) { $e['tt'][$k] = array('t' => $ult, 'err' => 'caducó'); uomas_guarda($e); continue; } $txt = uoed_texto($c['ed']); }
         $ch = ''; $can = null; foreach ((uobuf_cfg()['canales'] ?? array()) as $i => $x) { if ($x['s'] === 'tiktok' && !empty($x['on'])) { $ch = $i; $can = $x; break; } }
         if ($ch === '') { return; }
-        if (function_exists('uobuf_cabe') && !uobuf_cabe($ch, 'tiktok')) { return; } /* tope de 24 h de Buffer: espera sin gastar la oferta */
+        if (function_exists('uobuf_cabe') && !uobuf_cabe($ch, 'tiktok', function_exists('uobuf_reserva') ? uobuf_reserva($ch) : 0)) { return; } /* tope de 24 h de Buffer: espera sin gastar la oferta */
         $e['tt'][$k] = array('t' => time(), 'err' => 'enviando'); uomas_guarda($e); /* se apunta antes: si algo se corta, no se duplica */
         list($as, $er) = uobuf_subir($up['baseurl'] . '/' . $c['f'], $can['o']);
         $r = $er !== '' ? array('err' => $er) : uobuf_enviar(999999, array('tt' => mb_substr($txt, 0, 2000)), $ch, $can, $as);
