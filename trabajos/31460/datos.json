@@ -1,0 +1,78 @@
+{
+    "id": 31460,
+    "marca": "Remington",
+    "modelo": "Secadora Remington D20A",
+    "antes": 1519,
+    "precio": 550,
+    "color": "#3fb6ff",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41yTH2rWvKL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41z6oaJ7FYL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41zZlO4UheL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas secar tu cabello sin frizz?",
+            "voz": "¿Buscas secar tu cabello sin gastar de más y olvidarte del frizz?",
+            "sub": "¿Buscas secar tu cabello sin gastar de más y olvidarte del frizz?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Secadora Remington D20A",
+            "detalle": "Cerámica anti frizz y cuatro accesorios",
+            "voz": "Conoce esta secadora ligera con tecnología cerámica ideal para cuidar tu cabello todos los días.",
+            "sub": "Conoce esta secadora ligera con tecnología cerámica ideal para cuidar tu cabello todos los días."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Potencia de mil novecientos W",
+                    "Flujo de aire fuerte y rápido."
+                ],
+                [
+                    "",
+                    "Tecnología de cerámica",
+                    "Microacondicionadores anti frizz."
+                ],
+                [
+                    "",
+                    "Cuatro accesorios",
+                    "Incluye difusor y boquilla."
+                ]
+            ],
+            "voz": "Tiene mil novecientos watts de potencia para un secado rápido. Su cerámica con microacondicionadores cuida tu cabello. E incluye cuatro accesorios para estilizar.",
+            "sub": "Tiene 1900 W de potencia para un secado rápido. Su cerámica con microacondicionadores cuida tu cabello. E incluye 4 accesorios para estilizar."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Casa",
+                "Cabello",
+                "Viaje"
+            ],
+            "voz": "Cómprala hoy en UltraOfertas para lucir un cabello suave y brillante todos los días.",
+            "sub": "Cómprala hoy en UltraOfertas para lucir un cabello suave y brillante todos los días."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba mil quinientos diecinueve pesos. Hoy está en quinientos cincuenta pesos. Te ahorras novecientos sesenta y nueve.",
+            "sub": "Antes $1,519. Hoy $550. Te ahorras $969."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
