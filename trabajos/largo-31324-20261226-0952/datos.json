@@ -1,0 +1,125 @@
+{
+    "plantilla": "largo",
+    "id": 31324,
+    "modelo": "Philips Serie 3300 EP3326/90",
+    "antes": 15999,
+    "precio": 6672.83,
+    "color": "#FFD400",
+    "tts": "edge",
+    "voz_edge": "es-MX-JorgeNeural",
+    "pie": "#Publicidad · Contiene enlaces de afiliado. Precio publicado el 25 Dic 2026; puede cambiar. · Imágenes: Amazon",
+    "segs": [
+        {
+            "tipo": "gancho",
+            "titulo": "¡Tu cafetería en casa, a un toque!",
+            "voz": "¿Y si tu café de cafetería saliera de tu propia cocina, recién molido y con un solo toque? Esta es la cafetera superautomática Philips Serie tres mil trescientos, y hoy en Amazon tiene un descuentazo. Quédate, porque te digo por qué vale cada peso, y algo que casi nadie sabe.",
+            "sub": "Philips Serie 3300: café recién molido con un solo toque, hoy con un descuentazo en Amazon. Quédate: te digo por qué vale cada peso.",
+            "img": "img_0.jpg",
+            "pexels": "32054118 30284611 32871080"
+        },
+        {
+            "tipo": "foto",
+            "rotulo": "Philips Serie 3300",
+            "detalle": "Superautomática · muele el grano · pantalla táctil",
+            "voz": "Tú pones granos de café enteros y ella hace todo lo demás: muele, prepara y sirve en tu taza. Se maneja con una pantalla táctil de íconos, y cualquiera en casa la usa desde el primer día.",
+            "sub": "Pones granos enteros y ella muele, prepara y sirve. Pantalla táctil de íconos: cualquiera la usa desde el primer día.",
+            "img": "img_1.jpg"
+        },
+        {
+            "tipo": "foto",
+            "rotulo": "5 bebidas a un toque",
+            "detalle": "Espresso · café · lungo · café helado · agua caliente",
+            "voz": "Con un toque tienes cinco bebidas: espresso, café negro, espresso lungo, café helado y agua caliente para tu té. Y con su espumador clásico preparas leche espumosa para tu capuchino, o leche caliente para un chocolatito en estas noches de frío.",
+            "sub": "5 bebidas a un toque: espresso, café, lungo, café helado y agua caliente. Su espumador hace espuma para capuchino o leche caliente para chocolate.",
+            "img": "img_2.jpg",
+            "pexels": "5095328 33563650"
+        },
+        {
+            "tipo": "sabias",
+            "numero": "2009",
+            "dato": "Philips compró Saeco, fabricante italiano de cafeteras espresso nacido cerca de Bolonia",
+            "voz": "¿Sabías que estas cafeteras tienen sangre italiana? En dos mil nueve, Philips compró Saeco, un fabricante italiano de máquinas de espresso fundado en mil novecientos ochenta y uno cerca de Bolonia. Y hoy la Serie tres mil trescientos se diseña en Italia.",
+            "sub": "¿Sabías que en 2009 Philips compró Saeco, fabricante italiano de espresso fundado en 1981 cerca de Bolonia? La Serie 3300 se diseña en Italia.",
+            "pexels": "36259344 38604297"
+        },
+        {
+            "tipo": "numero",
+            "detalle": "tazas con el filtro AquaClean",
+            "kicker": "SIN DESCALCIFICAR",
+            "numero": "5,000",
+            "voz": "Y aquí está uno de sus secretos. Con el filtro AquaClean, que cambias cuando la máquina te avisa, puedes preparar hasta cinco mil tazas sin descalcificar. Agua limpia y purificada en cada taza.",
+            "sub": "Con el filtro AquaClean, hasta 5,000 tazas sin descalcificar. Agua limpia y purificada en cada taza.",
+            "img": "img_0.jpg"
+        },
+        {
+            "tipo": "specs",
+            "voz": "Lo técnico, en sencillo. Molino cien por ciento de cerámica, muy resistente, con doce niveles, de fino a grueso. Bomba de quince bares de presión, para esa crema rica del espresso. Y un tanque de un litro ochocientos con contenedor para doscientos setenta y cinco gramos de granos.",
+            "sub": "Molino 100% cerámico con 12 niveles, 15 bar de presión y tanque de 1.8 L con depósito para 275 g de granos.",
+            "specs": [
+                [
+                    "",
+                    "Cerámica",
+                    "molino 100% cerámico con 12 niveles"
+                ],
+                [
+                    "",
+                    "15 bar",
+                    "de presión para una buena crema"
+                ],
+                [
+                    "",
+                    "1.8 L",
+                    "tanque de agua de acceso frontal"
+                ]
+            ],
+            "img": "img_0.jpg",
+            "pexels": "8763285 34907989"
+        },
+        {
+            "tipo": "lista",
+            "kicker": "LO QUE CASI NADIE SABE",
+            "icono": "🤫",
+            "voz": "Ahora, lo que casi nadie sabe. Uno: con su tecnología SilentBrew hace cuarenta por ciento menos ruido que los modelos anteriores, y tiene el sello Quiet Mark, que solo reciben los aparatos más silenciosos de su categoría. Dos: para el café helado prepara con un flujo más lento y a menor temperatura, así no queda aguado. Y tres: su app HomeID te enseña recetas de cafetería.",
+            "sub": "1: SilentBrew, 40% menos ruido y sello Quiet Mark. 2: café helado con flujo lento y menor temperatura, no queda aguado. 3: app HomeID con recetas de cafetería.",
+            "items": [
+                "Es 40% más silenciosa con SilentBrew",
+                "Su café helado no queda aguado",
+                "Su app HomeID trae recetas de cafetería"
+            ],
+            "pexels": "32698842 34454295"
+        },
+        {
+            "tipo": "foto",
+            "rotulo": "Hecha a tu gusto",
+            "detalle": "Intensidad · cantidad · espuma",
+            "voz": "Y es tuya de verdad: con la función My Coffee Choice eliges la intensidad, la cantidad de café y el nivel de espuma. La charola y el espumador se pueden lavar en lavavajillas. Ideal para los que aman el café, para la oficina en casa y para un regalo de Reyes que se usa todos los días.",
+            "sub": "Con My Coffee Choice eliges intensidad, cantidad y espuma. Charola y espumador van al lavavajillas. Ideal para amantes del café, home office o regalo de Reyes.",
+            "img": "img_1.jpg",
+            "pexels": "39584334 5095328"
+        },
+        {
+            "tipo": "lista",
+            "kicker": "POR QUÉ VALE LA PENA",
+            "icono": "✓",
+            "voz": "¿Por qué vale la pena? Porque tienes café recién molido con un toque. Porque son cinco bebidas, hasta café helado. Porque llega a cinco mil tazas sin descalcificar. Y porque es silenciosa y está diseñada en Italia. Por lo que cuesta hoy, es una gran compra.",
+            "sub": "Café recién molido a un toque, 5 bebidas, hasta 5,000 tazas sin descalcificar, silenciosa y diseñada en Italia. Por lo que cuesta hoy, es una gran compra.",
+            "items": [
+                "Café recién molido a un toque",
+                "5 bebidas, también café helado",
+                "Hasta 5,000 tazas sin descalcificar",
+                "Silenciosa y diseñada en Italia"
+            ]
+        },
+        {
+            "tipo": "precio",
+            "voz": "Normalmente cuesta 15,999 pesos, y hoy lo encontramos en 6,673. Te ahorras 9,326 pesos.",
+            "sub": "Antes $15,999. Hoy $6,673. Te ahorras $9,326."
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Espresso o capuchino?",
+            "voz": "En Ultra Ofertas buscamos todos los días las mejores ofertas de México y las compartimos en nuestra comunidad. Únete gratis a nuestros canales en ultraofertas punto eme equis diagonal canales, y encuentra ahí el enlace de esta cafetera antes de que se acabe. Y cuéntame en los comentarios: ¿tú eres más de espresso o de capuchino?",
+            "sub": "En UltraOfertas buscamos cada día las mejores ofertas de México. Únete gratis en ultraofertas.mx/canales y encuentra el enlace. ¿Espresso o capuchino?"
+        }
+    ]
+}
