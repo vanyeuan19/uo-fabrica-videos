@@ -1,0 +1,27 @@
+{
+ "id": "857",
+ "personajes": {
+  "chema": {
+   "banco": "chema",
+   "voz": "Mexican farmer around 66 from a small town, native rural Mexican accent, natural husky warm voice, talks like a real grandfather, a bit worried, friendly.",
+   "muestra": "¡Buenas noches, muchachos! ¡Qué bueno que los encuentro! Ando manejando desde bien temprano, con mis naranjas... ¿y ustedes qué hacen aquí, con este frío?",
+   "viveza": 4.8,
+   "frases": {
+    "01": "Esa torre... está haciendo drama.",
+    "02": "Yo también, pero con elegancia.",
+    "03": "Ahora sí: ¡orden doméstico!",
+    "04": "Dos pisos. Como debe ser.",
+    "05": "No se mueve... ¡qué carácter!",
+    "06": "Perfecto. Me retiro, indignado."
+   },
+   "tono": {
+    "01": "disdainful, elegant",
+    "02": "smug, proud",
+    "03": "approving, solemn",
+    "04": "satisfied, snobbish",
+    "05": "surprised, offended",
+    "06": "dignified, offended, funny"
+   }
+  }
+ }
+}
