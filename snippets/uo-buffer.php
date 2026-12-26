@@ -1,5 +1,5 @@
 /**
- * UO-BUFFER v1 (24 dic 2026) · Los videos con historia salen también en TikTok y YouTube Shorts por medio de Buffer.
+ * UO-BUFFER v1.1 (26 dic 2026: si no cabe por el tope diario, espera y se reintenta solo hasta 3 días) · Los videos con historia salen también en TikTok y YouTube Shorts por medio de Buffer.
  * Pantalla: Herramientas -> TikTok y YouTube (Buffer) (tools.php?page=uo-buffer). Sergio pega ahí su clave; nadie más la ve y no se vuelve a mostrar.
  * Toma los videos del plan de campañas (uocamp_plan): ids 501-899 y las felicitaciones en video. Cuando llega su hora sube el archivo a Buffer
  * y lo publica en cada canal encendido. Un envío por canal y video: si la respuesta es dudosa NO repite (para no duplicar), solo avisa.
@@ -41,6 +41,15 @@ function uobuf_plan() {
 }
 function uobuf_est() { $e = get_option('uobuf_est', array()); return is_array($e) ? $e : array(); }
 function uobuf_guarda($id, $ch, $x) { $e = uobuf_est(); $e[$id][$ch] = $x; update_option('uobuf_est', $e, false); }
+/* Topes de Buffer medidos: cuentan las últimas 24 horas, no el día. YouTube 1 por canal; TikTok 15 (se deja uno libre). */
+function uobuf_cabe($ch, $s) {
+    $de = time() - DAY_IN_SECONDS - 600; $n = 0; $l = array();
+    foreach (uobuf_est() as $c) { if (!empty($c[$ch])) { $l[] = $c[$ch]; } }
+    if ($s === 'tiktok') { $m = get_option('uomas_est', array()); foreach ((array) ($m['tt'] ?? array()) as $x) { $l[] = $x; } }
+    foreach ($l as $x) { if (!empty($x['ok']) && $x['ok'] !== 'no-aplica' && ($x['st'] ?? '') !== 'error' && (int) $x['t'] > $de) { $n++; } }
+    return $n < ($s === 'youtube' ? 1 : 14);
+}
+function uobuf_es_tope($t) { return (bool) preg_match('/daily posting limit|maximum number|too many requests/i', (string) $t); }
 /* Sube el mp4 local a Buffer. Devuelve array(id_del_archivo, error) */
 function uobuf_subir($url, $org) {
     $up = wp_upload_dir(); $ruta = str_replace($up['baseurl'], $up['basedir'], $url);
@@ -76,13 +85,16 @@ function uobuf_paso() {
     $c = uobuf_cfg(); if (empty($c['clave']) || empty($c['canales']) || get_option('uobuf_off') === '1' || get_transient('uobuf_lock')) { return; }
     set_transient('uobuf_lock', 1, 600); $ahora = time(); $e = uobuf_est(); $hecho = 0;
     foreach (uobuf_plan() as $id => $p) {
-        $t = uocamp_ts($p['t']); if ($t > $ahora || $ahora - $t > 10 * HOUR_IN_SECONDS || $hecho) { continue; }
+        $t = uocamp_ts($p['t']); if ($t > $ahora || $ahora - $t > 72 * HOUR_IN_SECONDS || $hecho) { continue; } $vieja = $ahora - $t > 10 * HOUR_IN_SECONDS;
         $sub = array();
         foreach ($c['canales'] as $ch => $h) {
             $x = $e[$id][$ch] ?? null; if (empty($h['on']) || !empty($x['ok']) || !empty($x['duda']) || (int) ($x['n'] ?? 0) >= 2) { continue; }
+            if (($vieja && empty($x['espera'])) || (int) ($x['sig'] ?? 0) > $ahora) { continue; } /* después de 10 h solo sigue lo que quedó esperando turno */
+            if (!uobuf_cabe($ch, $h['s'])) { if (empty($x['espera'])) { uobuf_guarda($id, $ch, array('espera' => 1, 't' => $ahora)); uobuf_log('#' . $id . ' ' . $h['s'] . ' ' . $h['n'] . ': espera turno (tope de 24 h)'); } continue; }
             if (!isset($sub[$h['o']])) { $sub[$h['o']] = uobuf_subir(uocamp_media($p['media']), $h['o']); }
             list($as, $er) = $sub[$h['o']];
             $r = $er !== '' ? array('err' => $er, 't' => $ahora) : uobuf_enviar($id, $p, $ch, $h, $as);
+            if (!empty($r['err']) && empty($r['duda']) && uobuf_es_tope($r['err'])) { uobuf_guarda($id, $ch, array('espera' => 1, 't' => $ahora, 'sig' => $ahora + 2 * HOUR_IN_SECONDS, 'det' => $r['err'])); $hecho = 1; uobuf_log('#' . $id . ' ' . $h['s'] . ' ' . $h['n'] . ': no cupo hoy, se reintenta solo'); continue; }
             if (!empty($r['err'])) { $r['n'] = (int) ($x['n'] ?? 0) + 1; }
             uobuf_guarda($id, $ch, $r); $hecho = 1;
             uobuf_log('#' . $id . ' ' . $h['s'] . ' ' . $h['n'] . ': ' . (!empty($r['ok']) ? 'entregado a Buffer' : 'ERROR ' . $r['err']));
@@ -90,12 +102,25 @@ function uobuf_paso() {
     }
     /* ¿De verdad salió? Buffer puede aceptar y fallar después. */
     foreach (uobuf_est() as $id => $chs) { foreach ($chs as $ch => $x) {
-        if (empty($x['ok']) || in_array($x['st'] ?? '', array('sent', 'error'), true) || $ahora - (int) $x['t'] < 240 || $ahora - (int) $x['t'] > DAY_IN_SECONDS) { continue; }
+        if (empty($x['ok']) || $x['ok'] === 'no-aplica' || ($x['st'] ?? '') === 'sent' || (($x['st'] ?? '') === 'error' && !empty($x['det'])) || $ahora - (int) $x['t'] < 240 || $ahora - (int) $x['t'] > DAY_IN_SECONDS) { continue; }
         list(, $d, $er) = uobuf_api('query($i: PostId!) { post(input: {id: $i}) { status externalLink error { message } } }', array('i' => $x['ok']));
         if ($er !== '' || empty($d['post'])) { if (empty($x['aviso'])) { $x['aviso'] = 1; uobuf_guarda($id, $ch, $x); uobuf_log('#' . $id . ' no pude leer el estado: ' . $er); } continue; }
-        $x['st'] = strtolower((string) $d['post']['status']); $x['url'] = $d['post']['externalLink'] ?? ''; $x['det'] = $d['post']['error']['message'] ?? ''; uobuf_guarda($id, $ch, $x);
+        $x['st'] = strtolower((string) $d['post']['status']); $x['url'] = $d['post']['externalLink'] ?? ''; $x['det'] = $d['post']['error']['message'] ?? ''; if ($x['st'] === 'error' && $x['det'] === '') { $x['det'] = 'sin detalle'; }
+        if ($x['st'] === 'error' && uobuf_es_tope($x['det'])) { uobuf_guarda($id, $ch, array('espera' => 1, 't' => $ahora, 'sig' => $ahora + 2 * HOUR_IN_SECONDS, 'det' => $x['det'])); uobuf_log('#' . $id . ' ' . ($c['canales'][$ch]['s'] ?? '') . ': no cupo hoy, se reintenta solo'); continue; }
+        uobuf_guarda($id, $ch, $x);
         if ($x['st'] === 'sent' || $x['st'] === 'error') { uobuf_log('#' . $id . ' ' . ($c['canales'][$ch]['s'] ?? '') . ': ' . ($x['st'] === 'sent' ? 'publicado ' . $x['url'] : 'FALLÓ ' . $x['det'])); }
     } }
+    /* Las ofertas que manda el 832 a TikTok: comprobar también si de verdad salieron. Las que no cupieron se sueltan para que el 832 las repita. */
+    $k = 0; $m = get_option('uomas_est', array());
+    foreach ((array) ($m['tt'] ?? array()) as $i => $x) {
+        if ($k >= 4 || empty($x['ok']) || !empty($x['st']) || $ahora - (int) $x['t'] < 240 || $ahora - (int) $x['t'] > DAY_IN_SECONDS) { continue; }
+        $k++; list(, $d, $er) = uobuf_api('query($i: PostId!) { post(input: {id: $i}) { status externalLink error { message } } }', array('i' => $x['ok']));
+        if ($er !== '' || empty($d['post'])) { break; }
+        $st = strtolower((string) $d['post']['status']); if ($st !== 'sent' && $st !== 'error') { continue; }
+        $det = (string) ($d['post']['error']['message'] ?? ''); $m = get_option('uomas_est', array()); if (empty($m['tt'][$i])) { continue; }
+        if ($st === 'error' && uobuf_es_tope($det)) { unset($m['tt'][$i]); } else { $m['tt'][$i]['st'] = $st; $m['tt'][$i]['url'] = $d['post']['externalLink'] ?? ''; if ($det !== '') { $m['tt'][$i]['err'] = mb_substr($det, 0, 160); } }
+        update_option('uomas_est', $m, false); uobuf_log('oferta ' . $i . ' tiktok: ' . ($st === 'sent' ? 'publicado ' . ($d['post']['externalLink'] ?? '') : (uobuf_es_tope($det) ? 'no cupo, se reintenta solo' : 'FALLÓ ' . $det)));
+    }
     delete_transient('uobuf_lock');
 }
 add_action('uobuf_paso', 'uobuf_paso');
@@ -122,7 +147,7 @@ function uobuf_pantalla() {
         if (!$ch) { echo '<p>Buffer no tiene conectado TikTok ni YouTube todavía. Conéctalos allá y luego toca «Volver a leer».</p>'; }
         else { echo '<form method="post">' . $n . '<input type="hidden" name="a" value="canales">'; foreach ($ch as $i => $h) { echo '<label class="c"><input type="checkbox" name="on[]" value="' . esc_attr($i) . '"' . checked(!empty($h['on']), true, false) . '> <strong>' . ($h['s'] === 'tiktok' ? 'TikTok' : 'YouTube') . '</strong> · ' . esc_html($h['n']) . '</label>'; } echo '<p><button class="button button-primary">Guardar</button></p></form>'; }
         echo '<form method="post">' . $n . '<input type="hidden" name="a" value="leer"><button class="button">Volver a leer los canales</button></form></div>';
-        echo '<div class="uob"><h2>3. Lo que viene</h2><ul>'; $k = 0; foreach (uobuf_plan() as $id => $p) { if (uocamp_ts($p['t']) > time() - DAY_IN_SECONDS && $k++ < 12) { $es = array(); foreach ((uobuf_est()[$id] ?? array()) as $i => $x) { $es[] = ($ch[$i]['s'] ?? '?') . ': ' . (!empty($x['ok']) ? (($x['st'] ?? '') === 'sent' ? 'publicado' : (($x['st'] ?? '') === 'error' ? 'falló' : 'en camino')) : 'error'); } echo '<li>' . esc_html($p['t'] . ' · ' . uobuf_titulo($p) . ($es ? ' — ' . implode(', ', $es) : '')) . '</li>'; } } if (!$k) { echo '<li>No hay videos programados.</li>'; } echo '</ul></div>';
+        echo '<div class="uob"><h2>3. Lo que viene</h2><ul>'; $k = 0; foreach (uobuf_plan() as $id => $p) { if (uocamp_ts($p['t']) > time() - DAY_IN_SECONDS && $k++ < 12) { $es = array(); foreach ((uobuf_est()[$id] ?? array()) as $i => $x) { $es[] = ($ch[$i]['s'] ?? '?') . ': ' . (!empty($x['espera']) ? 'espera turno' : (!empty($x['ok']) ? (($x['st'] ?? '') === 'sent' ? 'publicado' : (($x['st'] ?? '') === 'error' ? 'falló' : 'en camino')) : 'error')); } echo '<li>' . esc_html($p['t'] . ' · ' . uobuf_titulo($p) . ($es ? ' — ' . implode(', ', $es) : '')) . '</li>'; } } if (!$k) { echo '<li>No hay videos programados.</li>'; } echo '</ul></div>';
         echo '<div class="uob"><h2>Registro</h2><ul>'; foreach (array_slice((array) get_option('uobuf_log', array()), 0, 15) as $l) { echo '<li>' . esc_html($l) . '</li>'; } echo '</ul><form method="post" onsubmit="return confirm(\'¿Borrar la clave?\')">' . $n . '<input type="hidden" name="a" value="borrar"><button class="button">Borrar la clave</button></form></div>';
     }
     echo '</div>';

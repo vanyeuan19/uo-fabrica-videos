@@ -53,6 +53,7 @@ function uomas_tiktok() {
         else { if (uoed_vigente($c['ed']) !== true) { $e['tt'][$k] = array('t' => $ult, 'err' => 'caducó'); uomas_guarda($e); continue; } $txt = uoed_texto($c['ed']); }
         $ch = ''; $can = null; foreach ((uobuf_cfg()['canales'] ?? array()) as $i => $x) { if ($x['s'] === 'tiktok' && !empty($x['on'])) { $ch = $i; $can = $x; break; } }
         if ($ch === '') { return; }
+        if (function_exists('uobuf_cabe') && !uobuf_cabe($ch, 'tiktok')) { return; } /* tope de 24 h de Buffer: espera sin gastar la oferta */
         $e['tt'][$k] = array('t' => time(), 'err' => 'enviando'); uomas_guarda($e); /* se apunta antes: si algo se corta, no se duplica */
         list($as, $er) = uobuf_subir($up['baseurl'] . '/' . $c['f'], $can['o']);
         $r = $er !== '' ? array('err' => $er) : uobuf_enviar(999999, array('tt' => mb_substr($txt, 0, 2000)), $ch, $can, $as);
