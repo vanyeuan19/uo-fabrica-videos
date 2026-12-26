@@ -1,0 +1,37 @@
+{
+ "id": "951",
+ "personajes": {
+  "chema": {
+   "banco": "chema",
+   "voz": "Mexican farmer around 66 from a small town, native rural Mexican accent, natural husky warm voice, talks like a real grandfather, a bit worried, friendly.",
+   "muestra": "¡Buenas noches, muchachos! ¡Qué bueno que los encuentro! Ando manejando desde bien temprano, con mis naranjas... ¿y ustedes qué hacen aquí, con este frío?",
+   "viveza": 4.8,
+   "frases": {
+    "01": "¿Agua quieta? ¿Otra vez?",
+    "02": "No, gracias. Yo me retiro.",
+    "04": "A ver, a ver... ¿y eso qué es?",
+    "05": "Mmm... ahora sí nos entendemos."
+   },
+   "tono": {
+    "01": "grumpy, offended, dry humor, like a spoiled old cat",
+    "02": "dignified, disdainful, funny",
+    "04": "curious, suspicious, slow",
+    "05": "pleased, satisfied, smug"
+   }
+  },
+  "narradora": {
+   "banco": "narradora",
+   "voz": "Mexican woman around 30, native Mexico City accent, relaxed natural human voice, chatting with a close friend at home, easy smile, normal conversational pace. Not a narrator, not an announcer.",
+   "muestra": "Oye, ¿te acuerdas de la casa de mi abuelita? Pues fíjate que ayer pasé por ahí, ¡y seguía igualita! Hasta la puerta azul... me dio mucho gusto, la verdad.",
+   "viveza": 4.5,
+   "frases": {
+    "03": "A muchos gatos les llama más el agua que se mueve.",
+    "06": "¿El tuyo también es así de especial?"
+   },
+   "tono": {
+    "03": "amused, natural, like telling a friend",
+    "06": "playful, asking a friend, smiling"
+   }
+  }
+ }
+}
