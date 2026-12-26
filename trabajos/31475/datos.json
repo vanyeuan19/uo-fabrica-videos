@@ -1,0 +1,78 @@
+{
+    "id": 31475,
+    "marca": "Logitech",
+    "modelo": "Logitech G522 Lightspeed",
+    "antes": 3599,
+    "precio": 1759,
+    "color": "#ff3d7f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/31fXmUDNXBL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41XZex3tcIL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41UrwXA5R5L._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas diadema gamer inalámbrica?",
+            "voz": "¿Buscas la mejor diadema gamer inalámbrica para jugar sin cables?",
+            "sub": "¿Buscas la mejor diadema gamer inalámbrica para jugar sin cables?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Logitech G522 Lightspeed",
+            "detalle": "Diadema Gamer Inalámbrica",
+            "voz": "Conoce la diadema Logitech G522 Lightspeed en color negro, ideal para jugadores y usuarios de PC que buscan libertad inalámbrica y comodidad.",
+            "sub": "Conoce la diadema Logitech G522 Lightspeed en color negro, ideal para jugadores y usuarios de PC que buscan libertad inalámbrica y comodidad."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Transductores PRO-G",
+                    "Audio sincronizado de 48 kHz y 24 bits"
+                ],
+                [
+                    "",
+                    "Micrófono integrado",
+                    "Ancho de banda completo de 48 kHz y 16 bits"
+                ],
+                [
+                    "",
+                    "Iluminación LIGHTSYNC RGB",
+                    "Hasta dieciséis punto ocho millones de colores"
+                ]
+            ],
+            "voz": "Tiene transductores PRO-G con audio sincronizado de cuarenta y ocho kilohercios. Micrófono integrado con transmisión de baja latencia. E iluminación LIGHTSYNC RGB personalizable.",
+            "sub": "Tiene transductores PRO-G con audio sincronizado de 48 kHz. Micrófono integrado con transmisión de baja latencia. E iluminación LIGHTSYNC RGB personalizable."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "PC",
+                "Bluetooth",
+                "Inalámbrica"
+            ],
+            "voz": "Cómprala en UltraOfertas para disfrutar de su diseño ligero de doscientos ochenta gramos y conectividad flexible.",
+            "sub": "Cómprala en UltraOfertas para disfrutar de su diseño ligero de 280 g y conectividad flexible."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba tres mil quinientos noventa y nueve pesos. Hoy está en mil setecientos cincuenta y nueve pesos. Te ahorras mil ochocientos cuarenta.",
+            "sub": "Antes $3,599. Hoy $1,759. Te ahorras $1,840."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
