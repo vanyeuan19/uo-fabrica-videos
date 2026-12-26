@@ -1,0 +1,31 @@
+{
+    "estilo": "G",
+    "col": "#9a4a17",
+    "w": [
+        "BATIDO",
+        "RA Y",
+        "LICUA"
+    ],
+    "wf": "LICUADORAS",
+    "sec": "Hogar y cocina",
+    "g": "Batidora, procesador o licuadora",
+    "tit": [
+        {
+            "e": "PEDESTAL",
+            "t": "¿Para qué sirve una batidora?"
+        },
+        {
+            "e": "PROCESADOR",
+            "t": "¿Cuándo conviene un procesador de alimentos?"
+        },
+        {
+            "e": "ELEGIR",
+            "t": "Cómo elegir según tu cocina"
+        }
+    ],
+    "imgs": [
+        "p1.jpg",
+        "p2.jpg",
+        "p3.jpg"
+    ]
+}
