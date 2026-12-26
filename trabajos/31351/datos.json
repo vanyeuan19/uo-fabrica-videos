@@ -1,0 +1,78 @@
+{
+    "id": 31351,
+    "marca": "Sony",
+    "modelo": "Sony WH-1000XM4C",
+    "antes": 6429,
+    "precio": 3324,
+    "color": "#ff3d7f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/31ue7QpbTdL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51Zl878DG3L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41aV0aLwawL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Cansado del ruido al estudiar?",
+            "voz": "¿Buscas silencio total para concentrarte en casa o la oficina?",
+            "sub": "¿Buscas silencio total para concentrarse en casa o la oficina?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Sony WH-1000XM4C",
+            "detalle": "Audífonos con cancelación de ruido",
+            "voz": "Son los audífonos inalámbricos Sony con cancelación de ruido avanzada y diseño cómodo para profesionales y estudiantes.",
+            "sub": "Son los audífonos inalámbricos Sony con cancelación de ruido avanzada y diseño cómodo para profesionales y estudiantes."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Cancelación de ruido",
+                    "Procesador HD QN1"
+                ],
+                [
+                    "",
+                    "Batería de 27 horas",
+                    "Carga de 3 minutos para 1 hora"
+                ],
+                [
+                    "",
+                    "Conexión Bluetooth",
+                    "Emparejamiento simultáneo con dos dispositivos"
+                ]
+            ],
+            "voz": "Tienen cancelación de ruido avanzada con procesador dedicado. Su batería dura hasta veintisiete horas y se conectan a dos dispositivos bluetooth a la vez.",
+            "sub": "Tienen cancelación de ruido avanzada con procesador dedicado. Su batería dura hasta 27 horas y se conectan a 2 dispositivos bluetooth a la vez."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Trabajo",
+                "Estudio",
+                "Viajes"
+            ],
+            "voz": "Cómpralos hoy en UltraOfertas y disfruta tu música favorita sin distracciones con máxima calidad de sonido.",
+            "sub": "Cómpralos hoy en UltraOfertas y disfruta tu música favorita sin distracciones con máxima calidad de sonido."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba seis mil cuatrocientos veintinueve pesos. Hoy está en tres mil trescientos veinticuatro pesos. Te ahorras tres mil ciento cinco.",
+            "sub": "Antes $6,429. Hoy $3,324. Te ahorras $3,105."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
