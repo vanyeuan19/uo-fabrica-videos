@@ -1,0 +1,30 @@
+{
+    "estilo": "D",
+    "col": "#3f7d12",
+    "w": [
+        "REGA",
+        "LOS"
+    ],
+    "wf": "REGALOS",
+    "sec": "Por menos de…",
+    "g": "Para ella por menos de $1,000",
+    "tit": [
+        {
+            "e": "Belleza",
+            "t": "Secadora Remington por menos de mil pesos"
+        },
+        {
+            "e": "Skincare",
+            "t": "CeraVe para el cuidado de la piel"
+        },
+        {
+            "e": "Accesorios",
+            "t": "Reloj Casio ideal para regalar"
+        }
+    ],
+    "imgs": [
+        "p1.jpg",
+        "p2.jpg",
+        "p3.jpg"
+    ]
+}
