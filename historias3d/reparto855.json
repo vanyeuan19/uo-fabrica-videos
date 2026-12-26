@@ -1,11 +1,11 @@
 {
  "id": "855",
  "personajes": {
-  "chema": {
-   "banco": "chema",
-   "voz": "Mexican farmer around 66 from a small town, native rural Mexican accent, natural husky warm voice, talks like a real grandfather, a bit worried, friendly.",
-   "muestra": "¡Buenas noches, muchachos! ¡Qué bueno que los encuentro! Ando manejando desde bien temprano, con mis naranjas... ¿y ustedes qué hacen aquí, con este frío?",
-   "viveza": 4.8,
+  "narradora": {
+   "banco": "narradora",
+   "voz": "Mexican woman around 30, native Mexico City accent, relaxed natural human voice, chatting with a close friend at home, easy smile, normal conversational pace. Not a narrator, not an announcer.",
+   "muestra": "Oye, ¿te acuerdas de la casa de mi abuelita? Pues fíjate que ayer pasé por ahí, ¡y seguía igualita! Hasta la puerta azul... me dio mucho gusto, la verdad.",
+   "viveza": 4.5,
    "frases": {
     "01": "Atención, afición... ¡la familia está lista!",
     "02": "Pero esa llanta... está más baja que mi paciencia.",

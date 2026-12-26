@@ -116,3 +116,12 @@ Si el video no trae ya la invitación hablada: `python3 ../v4/final.py ../salida
 - Id entre 501 y 899: `salida-3d/<id>.mp4` (≤19.8 MB), `<id>-historia.jpg` (`portada.py <video> <segundo> <salida> [pastilla] [solida] [publicidad] ["título|título"]`), `assets/campana/s<id>.json` y luego `publicar.py <id>`. `oferta: 0` = video propio sin producto (sin «Publicidad»).
 - Facebook no acepta reels de más de 90 s: los largos van en partes. 801 es la historia completa (todas las redes menos Facebook); 802 y 803 son sus dos partes y solo salen en Facebook (las demás redes quedan marcadas «no aplica» en el estado de la campaña).
 - YouTube (Buffer) solo admite 1 video al día por canal: ese día se lo lleva el que sale primero. Ya apartados: 701 (26 dic 12:00), 702 (27 dic 10:30), 801 (30 dic 12:30), 602 (2 ene 11:00). No programes una historia antes de esas horas esos días.
+
+## Videos de producto con clips de Muse (26 dic 2026)
+Reparto del trabajo: **Muse** hace los clips, **DeepSeek** los diálogos y títulos, **Codex** los guiones de historias, **Claude** revisa, arma con voz y programa. Ids 851 en adelante.
+1. Elige una oferta viva (`ofertas.json`), de preferencia Mercado Libre o SHEIN, con foto limpia. Pon la foto en `cine/ref/` (Muse no puede abrir las del sitio).
+2. Encarga a Muse 3 clips en la biblioteca (modelos: tareas 69 y 70) y a DeepSeek los diálogos (modelo: tarea 72).
+3. Voces: `reparto<id>.json` (modelos: 854, 855) y su nombre en `pedido-voces.txt`; push. Tardan de 10 a 25 min. Solo voces del banco: luz, chema, narradora. Revisa `voces/<id>/_*.json`: que «oye» diga lo mismo que el guion.
+4. Arma: `python3 producto/armar_clips.py producto/receta<id>.json <carpeta de clips> ../salida-3d/<id>.mp4` (modelo: `receta852.json`; la receta se explica al inicio del programa). Mira una hoja de cuadros: nada deforme, letreros inventados ni producto distinto a la foto.
+5. Portada `<id>-historia.jpg` (1080×1920), textos `assets/campana/s<id>.json` (modelos: s851 con producto, s852 sin producto), `publicar.py <id>` y push.
+Personajes fijos: el gato naranja (voz chema) y Luz (diseño 2 de Muse, voz luz). La Luz de anime quedó descartada.
