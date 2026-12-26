@@ -1,0 +1,48 @@
+{
+ "_ref": [
+  "banco",
+  "chema"
+ ],
+ "01": {
+  "mos": 4.022,
+  "viva": 4.15,
+  "texto": 1.0,
+  "oye": " Esa torre está haciendo drama.",
+  "dur": 2.52
+ },
+ "02": {
+  "mos": 4.256,
+  "viva": 5.73,
+  "texto": 1.0,
+  "oye": " Yo también, pero con elegancia.",
+  "dur": 2.13
+ },
+ "03": {
+  "mos": 4.325,
+  "viva": 5.61,
+  "texto": 1.0,
+  "oye": " Ahora sí, orden doméstico.",
+  "dur": 2.3
+ },
+ "04": {
+  "mos": 4.272,
+  "viva": 5.36,
+  "texto": 1.0,
+  "oye": " Dos pisos. ¿Cómo debe ser?",
+  "dur": 2.23
+ },
+ "05": {
+  "mos": 4.366,
+  "viva": 5.45,
+  "texto": 1.0,
+  "oye": " No se mueve.  ¿Qué carácter?",
+  "dur": 2.03
+ },
+ "06": {
+  "mos": 3.911,
+  "viva": 5.58,
+  "texto": 1.0,
+  "oye": " Perfecto. Me retiro. Indignado.",
+  "dur": 3.05
+ }
+}
