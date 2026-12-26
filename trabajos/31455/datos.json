@@ -1,0 +1,78 @@
+{
+    "id": 31455,
+    "marca": "Hukën x MasterChef",
+    "modelo": "Horno Freidora 12 L",
+    "antes": 3999,
+    "precio": 1582.99,
+    "color": "#ff3d7f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41E420p93AL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51PrXhaWplL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41pHfDxnMYL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas un horno y freidora de aire?",
+            "voz": "¿Quieres cocinar para toda la familia con un solo aparato?",
+            "sub": "¿Quieres cocinar para toda la familia con un solo aparato?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Horno Freidora 12 L",
+            "detalle": "Multiuso con diez funciones preestablecidas",
+            "voz": "Conoce este horno y freidora de aire Hukën con diez funciones preestablecidas, ideal para quienes buscan versatilidad en la cocina.",
+            "sub": "Conoce este horno y freidora de aire Hukën con 10 funciones preestablecidas, ideal para quienes buscan versatilidad en la cocina."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Capacidad de 12 litros",
+                    "Gran tamaño ideal para porciones familiares."
+                ],
+                [
+                    "",
+                    "Diez funciones",
+                    "Permite freír con aire, hornear y rostizar."
+                ],
+                [
+                    "",
+                    "Accesorios incluidos",
+                    "Incluye rejillas y canasta giratoria."
+                ]
+            ],
+            "voz": "Tiene una gran capacidad de doce litros para porciones familiares. Cuenta con diez funciones para freír con aire, hornear y rostizar. Incluye accesorios como rejillas y canasta giratoria.",
+            "sub": "Tiene una gran capacidad de 12 L para porciones familiares. Cuenta con 10 funciones para freír con aire, hornear y rostizar. Incluye accesorios como rejillas y canasta giratoria."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Cocina",
+                "Familia",
+                "Recetas"
+            ],
+            "voz": "Te conviene comprarlo para preparar variedad de platos deliciosos con facilidad y simplificar la limpieza gracias a su puerta desmontable.",
+            "sub": "Te conviene comprarlo para preparar variedad de platos deliciosos con facilidad y simplificar la limpieza gracias a su puerta desmontable."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba tres mil novecientos noventa y nueve pesos. Hoy está en mil quinientos ochenta y tres pesos. Te ahorras dos mil cuatrocientos dieciséis.",
+            "sub": "Antes $3,999. Hoy $1,583. Te ahorras $2,416."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
