@@ -1,5 +1,5 @@
 /**
- * UO-ESTILO v1.0 (26 dic 2026) · Piel nueva de TODO el sitio, con el mismo estilo de la portada (837).
+ * UO-ESTILO v1.1 (26 dic 2026) · Piel nueva de TODO el sitio, con el mismo estilo de la portada (837).
  * Sergio (26 dic, 18:20): «rediseña todo el sitio, cada entrada, cada página, cada sección, cada menú».
  * Pone la barra de arriba, el menú y el pie nuevos, y cambia el aspecto por CSS sin tocar las plantillas: siguen igual los enlaces de afiliado, comentarios, anuncios, datos SEO y formularios.
  * Opción uoes_modo: 0 apagado · 1 solo lo ven los administradores · 2 todos. Ver el diseño de siempre: ?clasico=1. La hoja de estilos es uploads/uo-estilo/sitio.css (fuente: estilo/sitio.css del repo).
@@ -28,6 +28,10 @@ add_action('wp_body_open', function () {
 }, 0);
 add_action('wp_footer', function () {
     if (!uoes_on()) { return; } echo '<div id="uesf"><p>© ' . wp_date('Y') . ' UltraOfertas México. Algunos enlaces son de afiliado: podemos ganar una comisión, sin costo extra para ti.</p>'; foreach (array('Nosotros' => '/nosotros/', 'Anunciantes' => '/anunciantes/', 'Contacto' => '/contacto/', 'Términos' => '/terminos/', 'Privacidad' => '/privacidad/', 'Cookies' => '/cookies/', 'Aviso de afiliados' => '/afiliados/') as $n => $x) { echo '<a href="' . esc_url(home_url($x)) . '">' . $n . '</a>'; } echo '</div>';
+    if (is_singular('cbtrkr_shop')) { /* la ficha de la tienda venía sin logo */
+        $n = html_entity_decode(get_the_title(), ENT_QUOTES, 'UTF-8'); $l = ''; $t = get_term_by('name', $n, 'dealstore'); if ($t) { $l = (string) get_term_meta($t->term_id, 'brandimage', true); } $dm = preg_replace('/[^a-z0-9.\-]/i', '', (string) get_post_meta(get_the_ID(), '_cbtrkr_shop_domain', true)); if ($l === '' && $dm !== '') { $l = 'https://www.google.com/s2/favicons?domain=' . $dm . '&sz=128'; }
+        if ($l) { echo '<script data-no-optimize="1">(function(){var c=document.querySelector(".cbtrkr_single_img");if(c&&!c.querySelector("img")){var i=new Image;i.className="ueslg";i.alt=' . wp_json_encode($n, JSON_HEX_TAG) . ';i.src=' . wp_json_encode($l, JSON_HEX_TAG) . ';c.textContent="";c.appendChild(i)}})()</script>'; }
+    }
 }, 1);
 add_action('admin_menu', function () { add_management_page('Estilo del sitio', 'Estilo del sitio', 'manage_options', 'uo-estilo', function () {
     if (!current_user_can('manage_options')) { return; }
