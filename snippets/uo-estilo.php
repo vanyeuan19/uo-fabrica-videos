@@ -15,6 +15,8 @@ add_filter('body_class', function ($c) { if (uoes_on()) { $c[] = 'ues'; } return
 add_action('wp_head', function () {
     if (!uoes_on()) { return; } $u = wp_upload_dir(); $f = $u['basedir'] . '/uo-estilo/sitio.css'; if (is_file($f)) { echo '<link rel="stylesheet" id="uo-estilo" href="' . esc_url($u['baseurl'] . '/uo-estilo/sitio.css?v=' . filemtime($f)) . '">'; }
 }, 9999);
+/* títulos en español claro en las páginas de publicar (solo el que se ve; no cambia la página ni el SEO) */
+add_filter('the_title', function ($t, $id = 0) { static $n = array('add-deal' => 'Publicar una oferta', 'agregar-cupon' => 'Publicar un cupón', 'publica-un-blog-post' => 'Publicar en el blog', 'wishlist' => 'Mi lista de deseos'); if (!is_admin() && did_action('wp_body_open') && $id && is_page() && (int) $id === get_queried_object_id() && uoes_on()) { $s = get_post_field('post_name', $id); if (isset($n[$s])) { return $n[$s]; } } return $t; }, 20, 2);
 function uoes_ic($n, $z = 24) { return function_exists('uomv_ic') ? uomv_ic($n, $z) : ''; }
 add_action('wp_body_open', function () {
     if (!uoes_on()) { return; } static $ya = 0; if ($ya++) { return; } $H = function ($p) { return esc_url(home_url($p)); }; $b = home_url(function_exists('uomv_modo') && uomv_modo() === 2 ? '/' : '/m/');
