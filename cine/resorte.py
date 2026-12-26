@@ -103,7 +103,7 @@ for i, e, s in ((1, .95, 1), (4, 1.1, 2), (7, .9, 3), (9, 1.15, 4), (12, 1, 5)):
 # ---- resorte ----
 acero, nt, p = mat('acero', (.80, .81, .83), .16, 1); p.inputs['Anisotropic'].default_value = .3
 def bez(P0, T0, P1, T1, n=160):
-    h = max(.10, (P1 - P0).length * .95); A, B, C, E = P0, P0 + T0 * h, P1 - T1 * h, P1; r = []
+    h = (P1 - P0).length * (.34 + .61 * (1 - T0.dot(T1)) / 2); A, B, C, E = P0, P0 + T0 * h, P1 - T1 * h, P1; r = []
     for i in range(n + 1): t = i / n; u = 1 - t; r.append(A * u ** 3 + B * 3 * u * u * t + C * 3 * u * t * t + E * t ** 3)
     return r
 def sm(x): x = max(0, min(1, x)); return x * x * (3 - 2 * x)
@@ -117,7 +117,7 @@ def linea(fr):
     def arco(nA, nB):
         if est == 0: P0 = V((xc(k0), zpiso(k0) + nA * TH)); T0 = V((0, 1)); P1 = V((xB, ab + nB * TH)); T1 = V((0, -1))
         else:
-            al = math.pi * (1 - u); P1 = V((xB, ab + nB * TH)); T1 = V((0, -1)); dz = RISE * (1 - 2 * u); amp = .115
+            al = math.pi * (1 - u); P1 = V((xB, ab + nB * TH)); T1 = V((0, -1)); dz = RISE * (1 - 2 * u); amp = .165
             P0 = V((xB + RUN * math.cos(al), ab + dz + (amp + nB * TH * .7) * math.sin(al)))
             an = math.radians(270 - 360 * u); T0 = -V((math.cos(an), math.sin(an)))
         return bez(P0, T0, P1, T1)
