@@ -1,0 +1,34 @@
+{
+ "_ref": [
+  "banco",
+  "chema"
+ ],
+ "01": {
+  "mos": 4.257,
+  "viva": 5.1,
+  "texto": 1.0,
+  "oye": " Agua quieta, otra vez.",
+  "dur": 1.9
+ },
+ "02": {
+  "mos": 4.136,
+  "viva": 4.89,
+  "texto": 1.0,
+  "oye": " No. Gracias. Yo me retiro.",
+  "dur": 2.38
+ },
+ "04": {
+  "mos": 4.196,
+  "viva": 5.78,
+  "texto": 1.0,
+  "oye": " A ver, a ver, ¿y eso qué es?",
+  "dur": 2.73
+ },
+ "05": {
+  "mos": 3.837,
+  "viva": 5.0,
+  "texto": 1.0,
+  "oye": " ¡Mmm! Ahora sí nos entendemos.",
+  "dur": 2.98
+ }
+}
