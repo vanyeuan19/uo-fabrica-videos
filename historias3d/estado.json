@@ -288,10 +288,10 @@
             "th": "ok",
             "igh": "ok",
             "wa": "ok",
-            "wah": "ERROR error puse la imagen pero no apareció el editor del estado. Veo: botones: · cajas: INPUT:Buscar | DIV:Escribir un mensaj",
-            "youtube UltraOfertasMX": "error ",
-            "youtube ProductosTop by UltraOfertas": "error ",
-            "tiktok ultraofertas.mx": "error "
+            "wah": "ok",
+            "youtube UltraOfertasMX": "ERROR ",
+            "youtube ProductosTop by UltraOfertas": "ERROR ",
+            "tiktok ultraofertas.mx": "ERROR "
         },
         "300": {
             "youtube UltraOfertasMX": "ERROR You have already scheduled the maximum number of posts YouTube allows in a day (1). Please consider scheduling this post",
