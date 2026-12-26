@@ -1,0 +1,78 @@
+{
+    "id": 31324,
+    "marca": "Philips",
+    "modelo": "Cafetera Superautomatica 3300",
+    "antes": 15999,
+    "precio": 6672.83,
+    "color": "#3fb6ff",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/414TKF+0fzL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41gJGWZ9f1L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/516Fbeb6bvL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Quieres cafe perfecto en casa?",
+            "voz": "¿Quieres un cafe delicioso en casa sin complicaciones?",
+            "sub": "¿Quieres un café delicioso en casa sin complicaciones?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Cafetera Superautomatica 3300",
+            "detalle": "5 tipos de cafe y tecnologia SilentBrew",
+            "voz": "Conoce esta cafetera superautomatica de Philips, ideal para los amantes del cafe en grano que buscan rapidez y facilidad.",
+            "sub": "Conoce esta cafetera superautomática de Philips, ideal para los amantes del café en grano que buscan rapidez y facilidad."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "M",
+                    "o"
+                ],
+                [
+                    "",
+                    "T",
+                    "e"
+                ],
+                [
+                    "",
+                    "F",
+                    "i"
+                ]
+            ],
+            "voz": "Tiene molinillo de doce ajustes para tu grano, tecnologia silenciosa para tus mañanas y filtro para hasta cinco mil tazas sin descalcificar.",
+            "sub": "Tiene molinillo de 12 ajustes para tu grano, tecnología silenciosa para tus mañanas y filtro para hasta 5000 tazas sin descalcificar."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Capuchino",
+                "Espresso",
+                "Chocolate"
+            ],
+            "voz": "Consigue tu cafe favorito al instante, personaliza cada taza y disfruta bebidas con espuma suave todos los dias.",
+            "sub": "Consigue tu café favorito al instante, personaliza cada taza y disfruta bebidas con espuma suave todos los días."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba quince mil novecientos noventa y nueve pesos. Hoy está en seis mil seiscientos setenta y tres pesos. Te ahorras nueve mil trescientos veintiséis.",
+            "sub": "Antes $15,999. Hoy $6,673. Te ahorras $9,326."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
