@@ -1,0 +1,46 @@
+{
+ "id": "852",
+ "clips": [
+  {
+   "f": "t68-luz-oficial-clip-prueba-10s.mp4",
+   "a": 0,
+   "l": 9.9,
+   "g": 1.4
+  }
+ ],
+ "voces": {
+  "01": {
+   "t": 0.9,
+   "tx": [
+    "¿Mmm?",
+    "¿Qué fue eso?"
+   ]
+  },
+  "02": {
+   "t": 3.4,
+   "tx": [
+    "¡Ay! ¡Un colibrí!"
+   ]
+  },
+  "03": {
+   "t": "+0.5",
+   "tx": [
+    "Mi abuelo dice que",
+    "traen buenas noticias."
+   ],
+   "col": [
+    255,
+    255,
+    255
+   ]
+  }
+ },
+ "titulo": [
+  "Ella es Luz",
+  2.6
+ ],
+ "aviso": "Imágenes creadas con IA",
+ "musica": "tierno",
+ "cierre_voz": "04",
+ "invita": "l21"
+}

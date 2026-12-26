@@ -1,0 +1,27 @@
+{
+ "id": "855",
+ "personajes": {
+  "chema": {
+   "banco": "chema",
+   "voz": "Mexican farmer around 66 from a small town, native rural Mexican accent, natural husky warm voice, talks like a real grandfather, a bit worried, friendly.",
+   "muestra": "¡Buenas noches, muchachos! ¡Qué bueno que los encuentro! Ando manejando desde bien temprano, con mis naranjas... ¿y ustedes qué hacen aquí, con este frío?",
+   "viveza": 4.8,
+   "frases": {
+    "01": "Atención, afición... ¡la familia está lista!",
+    "02": "Pero esa llanta... está más baja que mi paciencia.",
+    "03": "Entran unas manos... ¡con refuerzos!",
+    "04": "¡Y la llanta se levanta, señores!",
+    "05": "Ahí van... rumbo a la playa.",
+    "06": "¿Y mi galleta de despedida?"
+   },
+   "tono": {
+    "01": "like a sports commentator, excited",
+    "02": "dry humor, worried",
+    "03": "suspense, sports commentator",
+    "04": "thrilled, goal celebration",
+    "05": "nostalgic, tender",
+    "06": "offended, funny"
+   }
+  }
+ }
+}

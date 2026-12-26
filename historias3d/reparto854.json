@@ -1,0 +1,27 @@
+{
+ "id": "854",
+ "personajes": {
+  "chema": {
+   "banco": "chema",
+   "voz": "Mexican farmer around 66 from a small town, native rural Mexican accent, natural husky warm voice, talks like a real grandfather, a bit worried, friendly.",
+   "muestra": "¡Buenas noches, muchachos! ¡Qué bueno que los encuentro! Ando manejando desde bien temprano, con mis naranjas... ¿y ustedes qué hacen aquí, con este frío?",
+   "viveza": 4.8,
+   "frases": {
+    "01": "¿Casita nueva? ¿Otra vez? No, gracias.",
+    "02": "El cartón... sí tiene alma.",
+    "03": "Mi pequeño departamento de lujo.",
+    "04": "Mmm... ¿quién le bajó el techo?",
+    "05": "Está bien, casita. Tú ganas... esta noche.",
+    "06": "¿El tuyo es de casita... o de caja?"
+   },
+   "tono": {
+    "01": "disdainful, elegant",
+    "02": "proud, solemn",
+    "03": "smug, satisfied",
+    "04": "annoyed, puzzled",
+    "05": "sleepy, tender, surrendering",
+    "06": "friendly, curious"
+   }
+  }
+ }
+}
