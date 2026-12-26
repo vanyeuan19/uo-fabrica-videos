@@ -1,0 +1,78 @@
+{
+    "id": 31362,
+    "marca": "Philips Avent",
+    "modelo": "Monitor SCD973\/37",
+    "antes": 9999,
+    "precio": 5996,
+    "color": "#22e584",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41xtgI4xFEL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51rvUp0iSKL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41wLw1kYDQL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Cómo vigilarás su sueño hoy?",
+            "voz": "¿Quieres vigilar el sueño y la respiración de tu bebé sin accesorios molestos?",
+            "sub": "¿Quieres vigilar el sueño y la respiración de tu bebé sin accesorios molestos?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Monitor SCD973\/37",
+            "detalle": "Con traductor de llanto y pantalla HD",
+            "voz": "Este monitor de Philips Avent con pantalla de cinco pulgadas es ideal para padres que buscan total tranquilidad y tecnología avanzada.",
+            "sub": "Este monitor de Philips Avent con pantalla de 5 pulgadas es ideal para padres que buscan total tranquilidad y tecnología avanzada."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Seguimiento sin accesorios",
+                    "Analiza millones de píxeles para ver respiración y sueño."
+                ],
+                [
+                    "",
+                    "Conexión segura sin Wi-Fi",
+                    "Sistema cifrado con alcance de cuatrocientos metros."
+                ],
+                [
+                    "",
+                    "Traductor de llanto",
+                    "Detecta si tiene hambre, gases, sueño o incomodidad."
+                ]
+            ],
+            "voz": "Monitorea la respiración sin accesorios y conéctate de forma privada hasta a cuatrocientos metros. Además incluye traductor de llanto científicamente comprobado.",
+            "sub": "Monitorea la respiración sin accesorios y conéctate de forma privada hasta a 400 metros. Además incluye traductor de llanto científicamente comprobado."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Cuarto infantil",
+                "Interiores",
+                "Exteriores"
+            ],
+            "voz": "Cómpralo ya en UltraOfertas punto mx y disfruta máxima seguridad con pantalla de cinco pulgadas y doce horas de batería.",
+            "sub": "Cómpralo ya en UltraOfertas.mx y disfruta máxima seguridad con pantalla de 5 pulgadas y 12 horas de batería."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba nueve mil novecientos noventa y nueve pesos. Hoy está en cinco mil novecientos noventa y seis pesos. Te ahorras cuatro mil tres.",
+            "sub": "Antes $9,999. Hoy $5,996. Te ahorras $4,003."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
