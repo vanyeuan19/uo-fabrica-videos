@@ -1,0 +1,48 @@
+{
+ "_ref": [
+  "banco",
+  "chema"
+ ],
+ "01": {
+  "mos": 4.226,
+  "viva": 5.24,
+  "texto": 1.0,
+  "oye": " ¿Casita nueva? ¿Otra vez? No, gracias.",
+  "dur": 4.09
+ },
+ "02": {
+  "mos": 4.284,
+  "viva": 6.68,
+  "texto": 1.0,
+  "oye": " ¿El cartón sí tiene alma?",
+  "dur": 2.87
+ },
+ "03": {
+  "mos": 4.011,
+  "viva": 4.84,
+  "texto": 1.0,
+  "oye": " Mi Pequeño Departamento de Lujo.",
+  "dur": 1.76
+ },
+ "04": {
+  "mos": 3.865,
+  "viva": 4.75,
+  "texto": 1.0,
+  "oye": " Mmm... ¿Quién le bajó el techo?",
+  "dur": 2.7
+ },
+ "05": {
+  "mos": 4.103,
+  "viva": 5.41,
+  "texto": 1.0,
+  "oye": " Está bien, casita, tú ganas esta noche.",
+  "dur": 3.87
+ },
+ "06": {
+  "mos": 4.05,
+  "viva": 5.53,
+  "texto": 1.0,
+  "oye": " El tuyo es de casita o de caja.",
+  "dur": 2.45
+ }
+}
