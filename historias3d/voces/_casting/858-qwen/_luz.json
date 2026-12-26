@@ -1,0 +1,27 @@
+{
+ "_ref": [
+  "banco",
+  "luz"
+ ],
+ "02": {
+  "mos": 2.404,
+  "viva": 3.94,
+  "texto": 1.0,
+  "oye": " ¿Eh? ¿Está pensando abuelito?",
+  "dur": 2.46
+ },
+ "03": {
+  "mos": 3.216,
+  "viva": 4.85,
+  "texto": 0.938,
+  "oye": " Ya quedó grisesita.",
+  "dur": 1.8
+ },
+ "05": {
+  "mos": 3.676,
+  "viva": 5.85,
+  "texto": 1.0,
+  "oye": " Ahora sí, con las dos manos.",
+  "dur": 2.45
+ }
+}
