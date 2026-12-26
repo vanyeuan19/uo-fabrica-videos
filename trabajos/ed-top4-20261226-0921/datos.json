@@ -1,0 +1,90 @@
+{
+    "plantilla": "top4",
+    "color": "#ffe600",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precios al momento de publicar; pueden cambiar.",
+    "tts": "gemini",
+    "voz_edge": "es-MX-DaliaNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "titulo": "TOP 5",
+            "detalle": "Cocina · Gran Barata",
+            "voz": "Las 5 mejores ofertas en cocina de esta Gran Barata. Quédate hasta la número uno.",
+            "sub": "Las 5 mejores ofertas en cocina de esta Gran Barata. Quédate hasta la número 1",
+            "kicker": "GRAN BARATA"
+        },
+        {
+            "tipo": "item",
+            "n": 5,
+            "img": "img_0.jpg",
+            "nombre": "AVERA Freidora de Aire y Horno",
+            "antes": 4119,
+            "precio": 2519,
+            "pct": 39,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-Y79C",
+            "voz": "Número 5: AVERA Freidora de Aire y Horno, de 4,119 a 2,519 pesos.",
+            "sub": "Número 5: AVERA Freidora de Aire y Horno, de $4,119 a $2,519"
+        },
+        {
+            "tipo": "item",
+            "n": 4,
+            "img": "img_1.jpg",
+            "nombre": "Hamilton Beach Batidora de Pedestal 7",
+            "antes": 2744,
+            "precio": 1499,
+            "pct": 45,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-YESW",
+            "voz": "Número 4: Hamilton Beach Batidora de Pedestal 7, de 2,744 a 1,499 pesos.",
+            "sub": "Número 4: Hamilton Beach Batidora de Pedestal 7, de $2,744 a $1,499"
+        },
+        {
+            "tipo": "item",
+            "n": 3,
+            "img": "img_2.jpg",
+            "nombre": "Ninja BC151BK",
+            "antes": 1799,
+            "precio": 799,
+            "pct": 56,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-YSFP",
+            "voz": "Número 3: Ninja, de 1,799 a 799 pesos.",
+            "sub": "Número 3: Ninja BC151BK, de $1,799 a $799"
+        },
+        {
+            "tipo": "item",
+            "n": 2,
+            "img": "img_3.jpg",
+            "nombre": "Philips Cafetera Superautomática Serie 3300…",
+            "antes": 15999,
+            "precio": 6672.83,
+            "pct": 58,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-YJWH",
+            "voz": "Número 2: Philips Cafetera Superautomática Serie, de 15,999 a 6,673 pesos.",
+            "sub": "Número 2: Philips Cafetera Superautomática Serie 3300…, de $15,999 a $6,673"
+        },
+        {
+            "tipo": "item",
+            "n": 1,
+            "img": "img_4.jpg",
+            "nombre": "Hukën x MasterChef Horno Freidora 12",
+            "antes": 3999,
+            "precio": 1582.99,
+            "pct": 60,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-YPZ6",
+            "voz": "Número 1: Hukën x MasterChef Horno Freidora 12, de 3,999 a 1,583 pesos.",
+            "sub": "Número 1: Hukën x MasterChef Horno Freidora 12, de $3,999 a $1,583"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Cuál te llevas? Del 1 al 5",
+            "voz": "Los enlaces están en ultraofertas punto eme equis. ¿Cuál te llevas? Comenta su número.",
+            "sub": "Los enlaces están en ultraofertas.mx. ¿Cuál te llevas? Comenta su número"
+        }
+    ],
+    "voz": "Kore",
+    "audio_unico": "voz_completa.wav"
+}
