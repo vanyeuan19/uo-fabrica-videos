@@ -1,0 +1,76 @@
+{
+    "id": 31405,
+    "marca": "SHEIN",
+    "modelo": "Escurridor 2 Niveles",
+    "antes": 309,
+    "precio": 222.27,
+    "color": "#ff8a1f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/ultraofertas.mx\/wp-content\/uploads\/2026\/12\/179240595431bafb64681f53ce04f624c0dbb44ec5.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Tu cocina es muy pequeña?",
+            "voz": "¿Batallas con el espacio en tu cocina pequeña?",
+            "sub": "¿Batallas con el espacio en tu cocina pequeña?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_0.jpg",
+            "rotulo": "Escurridor 2 Niveles",
+            "detalle": "Con bandeja y portautensilios",
+            "voz": "Conoce este escurridor de trastes SHEIN de dos niveles. Es perfecto para organizar tu vajilla diaria aprovechando la altura.",
+            "sub": "Conoce este escurridor de trastes SHEIN de 2 niveles. Es perfecto para organizar tu vajilla diaria aprovechando la altura."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_0.jpg",
+            "specs": [
+                [
+                    "",
+                    "2 niveles",
+                    "aprovecha el espacio vertical"
+                ],
+                [
+                    "",
+                    "bandeja de goteo",
+                    "evita charcos en tu barra"
+                ],
+                [
+                    "",
+                    "portautensilios",
+                    "separa tus cubiertos fácil"
+                ]
+            ],
+            "voz": "Tiene dos niveles para aprovechar el espacio vertical. Incluye una bandeja de goteo para evitar charcos. Cuenta con portautensilios integrado.",
+            "sub": "Tiene 2 niveles para aprovechar el espacio vertical. Incluye una bandeja de goteo para evitar charcos. Cuenta con portautensilios integrado."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Cocina",
+                "Barra",
+                "Tarja"
+            ],
+            "voz": "Conviene comprarlo porque optimiza el espacio de tu barra manteniendo tu cocina limpia y ordenada todos los días.",
+            "sub": "Conviene comprarlo porque optimiza el espacio de tu barra manteniendo tu cocina limpia y ordenada todos los días."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba trescientos nueve pesos. Hoy está en doscientos veintidós pesos. Te ahorras ochenta y siete.",
+            "sub": "Antes $309. Hoy $222. Te ahorras $87."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
