@@ -24,7 +24,7 @@ def llanta(q): # q 0 baja, 1 firme
 for i in range(int(L*F)):
     t=i/F;im=bg.copy();u=min(1,t/.45);s=(1+1.9*(u-1)**3+.9*(u-1)**2) if u<1 else 1+.02*(t-.45)/4
     ang=2.2*math.sin(t*2.1) if t>.45 else 0;c=card.resize((max(2,int(cw*s)),max(2,int(card.height*s))),Image.LANCZOS).rotate(ang,expand=True,resample=Image.BICUBIC)
-    sh=Image.new('RGBA',(W,H));x,y=(W-c.width)//2,690-c.height//2;sh.paste((0,0,0,130),(x+8,y+22),c.getchannel('A'));im=Image.alpha_composite(im.convert('RGBA'),sh.filter(ImageFilter.GaussianBlur(20)));im.alpha_composite(c,(x,max(0,y)))
-    q=min(1,max(0,(t-1.6)/2.2));q=q*q*(3-2*q);w0=llanta(q);m=w0.getchannel('A').filter(ImageFilter.MaxFilter(13));w=Image.new('RGBA',w0.size,(0,0,0,0));w.paste((255,255,255,255),(0,0),m);w.alpha_composite(w0);j=int(3*math.sin(t*60)) if 1.6<t<3.8 else 0;im.alpha_composite(w,(310+j,1085))
+    sh=Image.new('RGBA',(W,H));x,y=(W-c.width)//2,640-c.height//2;sh.paste((0,0,0,130),(x+8,y+22),c.getchannel('A'));im=Image.alpha_composite(im.convert('RGBA'),sh.filter(ImageFilter.GaussianBlur(20)));im.alpha_composite(c,(x,max(0,y)))
+    q=min(1,max(0,(t-1.6)/2.2));q=q*q*(3-2*q);w0=llanta(q);m=w0.getchannel('A').filter(ImageFilter.MaxFilter(13));w=Image.new('RGBA',w0.size,(0,0,0,0));w.paste((255,255,255,255),(0,0),m);w.alpha_composite(w0);j=int(3*math.sin(t*60)) if 1.6<t<3.8 else 0;im.alpha_composite(w,(310+j,1040))
     P.stdin.write(im.convert('RGB').tobytes())
 P.stdin.close();P.wait()

@@ -1,0 +1,12 @@
+{"id": "855",
+ "clips": [{"f": "t70-llanta-clip1.mp4", "a": 0, "l": 8.6, "g": 1.4}, {"f": "arrancador-foto.mp4", "a": 0, "l": 4.7, "g": 0.8}, {"f": "t70-llanta-clip3.mp4", "a": 5.6, "l": 4.3, "g": 1.4}],
+ "voces": {
+  "01": {"t": 0.5, "tx": ["Atención, afición…", "¡la familia está lista!"]},
+  "02": {"t": 4.7, "tx": ["Pero esa llanta… está", "más baja que mi paciencia."]},
+  "03": {"t": 8.8, "tx": ["¡Y entran los refuerzos", "a la cancha!"]},
+  "04": {"t": "+0.35", "tx": ["¡Y la llanta se levanta,", "señores!"]},
+  "05": {"t": 13.4, "tx": ["Ahí van… rumbo", "a la playa."]},
+  "06": {"t": "+0.1", "tx": ["¿Y mi galleta", "de despedida?"], "col": [255, 255, 255]}},
+ "titulo": ["El perrito que\nlo vio todo", 3.2],
+ "producto": ["El aparato: ULTRA-YEAK · ultraofertas.mx", 9.2],
+ "aviso": "Publicidad · escenas creadas con IA", "musica": "travieso", "cierre_voz": "n13", "invita": "n21"}

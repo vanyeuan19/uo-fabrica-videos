@@ -125,3 +125,12 @@ Reparto del trabajo: **Muse** hace los clips, **DeepSeek** los diálogos y títu
 4. Arma: `python3 producto/armar_clips.py producto/receta<id>.json <carpeta de clips> ../salida-3d/<id>.mp4` (modelo: `receta852.json`; la receta se explica al inicio del programa). Mira una hoja de cuadros: nada deforme, letreros inventados ni producto distinto a la foto.
 5. Portada `<id>-historia.jpg` (1080×1920), textos `assets/campana/s<id>.json` (modelos: s851 con producto, s852 sin producto), `publicar.py <id>` y push.
 Personajes fijos: el gato naranja (voz chema) y Luz (diseño 2 de Muse, voz luz). La Luz de anime quedó descartada.
+
+### Lo aprendido con el 854 y el 855 (26 dic 2026)
+- Los archivos de Muse también se bajan sin la PC: conector UltraOfertas_Agentes, `bajar_archivo` (partes de 1 MB, con sha256 para comprobar).
+- Las fotos limpias de muchas ofertas ya están en `trabajos/<id de la oferta>/img_0.jpg`: copiarlas a `cine/ref/`.
+- **Si Muse cambia el producto**, no uses ese clip: usa la foto real en una tarjeta animada (modelo: `producto/tarjeta855.py`) y devuelve solo ese clip.
+- Mira los clips a 6 cuadros por segundo donde el gato entra o sale: en el 854 apareció duplicado menos de un segundo.
+- Cierre con la misma voz: copia `voces/cierre/c12.wav` (o `n13`) a `voces/<id>/` y pon `"cierre_voz":"c12","invita":"c21"`.
+- Portada: sácala del clip original, no del video armado, para que no se vean los subtítulos detrás de la pastilla.
+- Dos IAs con la misma cola: si DeepSeek está ocupado, los diálogos los puede hacer Codex.
