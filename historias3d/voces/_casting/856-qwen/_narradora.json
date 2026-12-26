@@ -1,0 +1,90 @@
+{
+ "_ref": [
+  "banco",
+  "narradora"
+ ],
+ "01": {
+  "mos": 4.412,
+  "viva": 4.1,
+  "texto": 1.0,
+  "oye": " Este muchacho mexicano le puso color a la televisión.",
+  "dur": 3.34
+ },
+ "02": {
+  "mos": 4.3,
+  "viva": 3.98,
+  "texto": 1.0,
+  "oye": " Se llamaba Guillermo González Camarena.",
+  "dur": 2.24
+ },
+ "03": {
+  "mos": 4.346,
+  "viva": 4.31,
+  "texto": 0.905,
+  "oye": " A los 17 años armó su primera cámara, con piezas de radios descompuestos.",
+  "dur": 4.96
+ },
+ "04": {
+  "mos": 4.387,
+  "viva": 3.94,
+  "texto": 1.0,
+  "oye": " Las buscaba en los puestos de tepito y la lagunilla.",
+  "dur": 3.21
+ },
+ "05": {
+  "mos": 4.485,
+  "viva": 3.56,
+  "texto": 1.0,
+  "oye": " pero todo se veía en blanco y negro.",
+  "dur": 2.79
+ },
+ "06": {
+  "mos": 4.431,
+  "viva": 4.23,
+  "texto": 1.0,
+  "oye": " Entonces imaginó un disco con tres colores, rojo, verde y azul.",
+  "dur": 4.14
+ },
+ "07": {
+  "mos": 4.332,
+  "viva": 3.99,
+  "texto": 1.0,
+  "oye": " lo puso a girar frente a la cámara y apareció el color.",
+  "dur": 3.47
+ },
+ "08": {
+  "mos": 4.383,
+  "viva": 3.07,
+  "texto": 0.513,
+  "oye": " lo patentó en 1940. Tenía 23 años.",
+  "dur": 4.04
+ },
+ "09": {
+  "mos": 4.321,
+  "viva": 3.5,
+  "texto": 0.748,
+  "oye": " y en 1963 los niños de México vieron el primer programa color.",
+  "dur": 4.97
+ },
+ "10": {
+  "mos": 4.352,
+  "viva": 4.44,
+  "texto": 0.769,
+  "oye": " Fue en Canal 5.",
+  "dur": 1.2
+ },
+ "11": {
+  "mos": 4.376,
+  "viva": 4.29,
+  "texto": 1.0,
+  "oye": " Y sabes qué? Sus iniciales siguen ahí en el nombre del canal.",
+  "dur": 4.28
+ },
+ "12": {
+  "mos": 4.189,
+  "viva": 4.01,
+  "texto": 1.0,
+  "oye": " ¿A ti te tocó la tele en blanco y negro?",
+  "dur": 2.19
+ }
+}
