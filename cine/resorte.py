@@ -6,7 +6,7 @@ out, a, b = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]); esc = int(sys.argv[
 paso_f = int(sys.argv[6]) if len(sys.argv) > 6 else 1
 FPS = 24; NF = 168; CIC = 17.0            # cuadros por escalon
 RUN, RISE, NST = .22, .15, 15
-R, N, TH, SEP = .046, 44, .00185, .0098   # radio, vueltas, grosor apilado, separacion en el arco
+R, N, TH, SEP = .057, 58, .00185, .0084   # radio, vueltas, grosor apilado, separacion en el arco
 os.makedirs(out, exist_ok=True)
 bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene; D = bpy.data
 def nodo(nt, t, **k):
@@ -103,7 +103,7 @@ for i, e, s in ((1, .95, 1), (4, 1.1, 2), (7, .9, 3), (9, 1.15, 4), (12, 1, 5)):
 # ---- resorte ----
 acero, nt, p = mat('plastico', (.8, .2, .2), .24); p.inputs['Subsurface Weight'].default_value = .12; p.inputs['Subsurface Radius'].default_value = (.004, .003, .002); p.inputs['Coat Weight'].default_value = .5; p.inputs['Coat Roughness'].default_value = .08
 at = nodo(nt, 'ShaderNodeAttribute', attribute_name='arco'); nt.links.new(at.outputs['Color'], p.inputs['Base Color'])
-ARCO = [(.86, .02, .16), (.95, .16, .01), (.96, .55, .01), (.10, .50, .05), (.01, .34, .62), (.08, .06, .55), (.42, .03, .50), (.90, .03, .30)]
+ARCO = [(1.0, .02, .22), (1.0, .06, .10), (1.0, .30, .01), (1.0, .72, .01), (.42, .85, .03), (.02, .72, .30), (.01, .60, .72), (.02, .42, .80), (1.0, .03, .38)]
 def bez(P0, T0, P1, T1, n=160):
     h = (P1 - P0).length * (.34 + .61 * (1 - T0.dot(T1)) / 2); A, B, C, E = P0, P0 + T0 * h, P1 - T1 * h, P1; r = []
     for i in range(n + 1): t = i / n; u = 1 - t; r.append(A * u ** 3 + B * 3 * u * u * t + C * 3 * u * t * t + E * t ** 3)
