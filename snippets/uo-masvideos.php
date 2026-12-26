@@ -1,10 +1,12 @@
 /**
- * UO-MASVIDEOS v1.1 (25 dic 2026) · Más videos al día: ofertas en TikTok, Mercado Libre con botón en Facebook y SHEIN.
+ * UO-MASVIDEOS v1.2 (26 dic 2026) · Más videos al día: ofertas en TikTok, Mercado Libre con botón en Facebook y SHEIN.
  * Sergio (25 dic, 17:50 a 18:05): «hay que subir más videos en todas las redes», «lo de SHEIN prográmalo para que sea constante y diario», «junto con ML directo en fb».
- * 1) TikTok: cada video de ofertas que ya salió en Instagram (444 y 476) sale también en TikTok por Buffer. Uno cada 30 min, 7:00 a 23:59, tope 12 al día.
+ * 1) TikTok: cada video de ofertas que ya salió en Instagram (444 y 476) sale también en TikTok por Buffer. Uno cada 30 min, 7:00 a 23:59, tope 8 al día.
  * 2) Mercado Libre: cada madrugada pide a la fábrica (444) hasta 3 clips de ofertas con enlace meli.la. A su hora los sube la PC (827, Repartidor 1.9) con el producto puesto;
  *    si la PC no lo hace en 50 min, sale por la conexión normal sin botón. Si quedó en duda, NO se repite en Facebook. Después sale en Instagram.
- * 3) SHEIN: hasta 2 clips al día de ofertas de la tienda SHEIN, por la conexión normal.
+ * 3) SHEIN: hasta 4 clips al día de ofertas de la tienda SHEIN, por la conexión normal.
+ * v1.2 (26 dic): los clips escogidos se RESERVAN (el 474 se los llevaba antes de su hora y salían sin botón), se aprovechan clips de Mercado Libre ya hechos y sin publicar,
+ *    TikTok baja a 8 ofertas al día para dejar lugar a las historias (TikTok corta en 15 al día sumando todo), SHEIN sube a 4 clips al día y su enlace se deja directo antes de publicar.
  * Nada sale sin pasar el control de calidad (533), con la oferta publicada y con el mismo precio que dice el clip.
  * Apagar todo: opción uomas_off=1. Solo una parte: uomas_tt_off, uomas_ml_off, uomas_sh_off. Estado: admin-ajax.php?action=uomas
  */
@@ -12,13 +14,27 @@ if (!function_exists('uomas_paso')) {
 function uomas_est() { wp_cache_delete('uomas_est', 'options'); $e = get_option('uomas_est', array()); return is_array($e) ? $e + array('tt' => array(), 'clips' => array(), 'hoy' => array()) : array('tt' => array(), 'clips' => array(), 'hoy' => array()); }
 function uomas_guarda($e) { foreach (array('tt', 'clips') as $k) { if (count($e[$k]) > 150) { $e[$k] = array_slice($e[$k], -150, null, true); } } update_option('uomas_est', $e, false); }
 function uomas_log($t) { $l = get_option('uomas_log', array()); $l = is_array($l) ? $l : array(); array_unshift($l, wp_date('d M H:i') . ' · ' . $t); update_option('uomas_log', array_slice($l, 0, 60), false); }
-function uomas_horas() { return array('ml' => array('09:15', '13:20', '16:40'), 'sh' => array('12:05', '19:05')); }
+function uomas_horas() { return array('ml' => array('09:15', '13:20', '16:40'), 'sh' => array('11:05', '14:35', '19:05', '21:05')); }
 /* La oferta sigue publicada, vigente y con el precio que dice el clip */
 function uomas_vigente($id) {
     if (get_post_status($id) !== 'publish' || get_post_meta($id, 're_post_expired', true) === '1') { return false; }
     $d = uofab_datos($id); $pr = uofab_num(get_post_meta($id, 'rehub_offer_product_price', true));
     return $pr > 0 && (empty($d['precio']) || abs($pr - (float) $d['precio']) / $pr <= 0.02);
 }
+/* Reserva: con facebook.pend el 474 lo da por tomado. Se quita justo antes de publicarlo. */
+function uomas_reserva($id) { $p = uofab_pub_lista(); if (empty($p[$id]['res'])) { $p[$id] = array('t' => time(), 'res' => array('facebook' => array('pend' => 'reserva'))); uofab_pub_guarda($p); } }
+function uomas_suelta($id) { $p = uofab_pub_lista(); if (($p[$id]['res']['facebook']['pend'] ?? '') === 'reserva') { unset($p[$id]); uofab_pub_guarda($p); } }
+/* Enlace de SHEIN: siempre digidip directo al producto (el sitio lo envolvía dos veces) y con su tienda puesta */
+function uomas_shein_enlace($id) {
+    global $wpdb; $d = (int) get_post_meta($id, '_uopm_ext_deal_id', true); if (!$d) { return false; }
+    $u = (string) $wpdb->get_var($wpdb->prepare("SELECT url FROM {$wpdb->prefix}uopm_ext_deals WHERE id = %d", $d));
+    if (!preg_match('~^https://([a-z]+\.)?shein\.com(\.mx)?/~i', $u) || !preg_match('~-p-(\d{5,})~', $u, $m)) { return false; }
+    $af = 'https://ultraofertas-mx.digidip.net/visit?url=' . rawurlencode('https://www.shein.com.mx/x-p-' . $m[1] . '.html');
+    foreach (array('rehub_offer_product_url', '_uopm_product_url_orig', '_uopm_product_url_aff') as $k) { if (get_post_meta($id, $k, true) !== $af) { update_post_meta($id, $k, $af); } }
+    if (!has_term('shein', 'dealstore', $id) && ($t = get_term_by('slug', 'shein', 'dealstore'))) { wp_set_object_terms($id, (int) $t->term_id, 'dealstore'); }
+    return true;
+}
+add_action('transition_post_status', function ($n, $o, $p) { if ($n === 'publish' && $o !== 'publish' && $p->post_type === 'post') { uomas_shein_enlace($p->ID); } }, 1, 3);
 /* 1) TikTok */
 function uomas_tiktok() {
     if (get_option('uomas_tt_off') || !function_exists('uobuf_enviar') || !function_exists('uobuf_subir')) { return; }
@@ -26,7 +42,7 @@ function uomas_tiktok() {
     if ($h < 7 || time() < (int) get_option('uomas_tt_pausa', 0)) { return; }
     $hoy = 0; $ult = 0; foreach ($e['tt'] as $x) { if (wp_date('Ymd', $x['t']) === wp_date('Ymd') && !empty($x['ok'])) { $hoy++; } $ult = max($ult, (int) $x['t']); }
     foreach (uobuf_est() as $c) { foreach ($c as $x) { if (!empty($x['ok'])) { $ult = max($ult, (int) $x['t']); } } } /* no encimarse con los videos con historia */
-    if ($hoy >= 12 || time() - $ult < 30 * MINUTE_IN_SECONDS) { return; }
+    if ($hoy >= (int) get_option('uomas_tt_tope', 8) || time() - $ult < 30 * MINUTE_IN_SECONDS) { return; }
     $cand = array(); $up = wp_upload_dir();
     foreach (uofab_pub_lista() as $id => $p) { if (!empty($p['res']['instagram']['id']) && (int) $p['t'] >= $ini && time() - (int) $p['t'] < 20 * HOUR_IN_SECONDS) { $cand['o' . $id] = array('t' => (int) $p['t'], 'id' => (int) $id, 'f' => 'uo-fab/' . (int) $id . '.mp4'); } }
     foreach ((array) get_option('uoed_trab', array()) as $k => $x) { if (!empty($x['pub']['instagram']['id']) && (int) ($x['pub_t'] ?? 0) >= $ini && time() - (int) $x['pub_t'] < 20 * HOUR_IN_SECONDS) { $cand['e' . $k] = array('t' => (int) $x['pub_t'], 'ed' => $x, 'f' => 'uo-fab/ed/' . $k . '.mp4'); } }
@@ -41,7 +57,7 @@ function uomas_tiktok() {
         list($as, $er) = uobuf_subir($up['baseurl'] . '/' . $c['f'], $can['o']);
         $r = $er !== '' ? array('err' => $er) : uobuf_enviar(999999, array('tt' => mb_substr($txt, 0, 2000)), $ch, $can, $as);
         $e = uomas_est(); $e['tt'][$k] = array('t' => time()) + (!empty($r['ok']) ? array('ok' => $r['ok']) : array('err' => mb_substr((string) $r['err'], 0, 160))); uomas_guarda($e);
-        if (!empty($r['err']) && preg_match('/maximum|limit/i', $r['err'])) { update_option('uomas_tt_pausa', time() + 6 * HOUR_IN_SECONDS, false); }
+        if (!empty($r['err']) && preg_match('/maximum|limit/i', $r['err'])) { unset($e['tt'][$k]); uomas_guarda($e); /* no fue culpa del video: se intenta después */ update_option('uomas_tt_pausa', time() + 6 * HOUR_IN_SECONDS, false); }
         uomas_log('TikTok ' . $k . ': ' . (!empty($r['ok']) ? 'entregado a Buffer' : 'ERROR ' . $r['err'])); return;
     }
 }
@@ -57,9 +73,18 @@ function uomas_elegir() {
         $t = !get_option('uomas_ml_off') && uorfb_enlace($id) !== '' ? 'ml' : (!get_option('uomas_sh_off') && has_term('shein', 'dealstore', $id) ? 'sh' : ''); if ($t === '') { continue; }
         $c[$t][$id] = uofab_puntos(array('titulo' => get_the_title($id), 'precio' => $pr, 'antes' => $an));
     }
+    /* clips de Mercado Libre o SHEIN ya hechos y que nadie ha publicado: se usan primero, sin gastar otra producción */
+    $listos = array('ml' => array(), 'sh' => array());
+    foreach (glob(uofab_dir() . '/*.mp4') ?: array() as $f1) {
+        $id = (int) basename($f1, '.mp4'); if ($id <= 0 || time() - filemtime($f1) > 4 * DAY_IN_SECONDS || filesize($f1) < 500000 || isset($e['clips'][$id]) || uoreel_publicado_ok($id) || !uomas_vigente($id) || !uofv_aprobado('clip', $id)) { continue; }
+        if (!get_option('uomas_ml_off') && uorfb_enlace($id) !== '') { $listos['ml'][] = $id; } elseif (!get_option('uomas_sh_off') && has_term('shein', 'dealstore', $id)) { $listos['sh'][] = $id; }
+    }
     $cola = get_option('uofab_cola', array()); $cola = is_array($cola) ? $cola : array(); $el = array();
-    foreach (array('ml' => 3, 'sh' => 2) as $t => $n) { arsort($c[$t]); foreach (array_slice(array_keys($c[$t]), 0, $n) as $id) {
-        $cola[] = array('id' => (int) $id, 'fase' => 'hacer', 't' => time()); update_post_meta($id, '_uofab_hecho', time()); $e['clips'][$id] = array('tipo' => $t, 't' => time(), 'st' => 'haciendo'); $el[] = $t . ' ' . $id;
+    foreach (array('ml' => 3, 'sh' => 4) as $t => $n) {
+        foreach ($e['clips'] as $id => $x) { if ($x['tipo'] === $t && $x['st'] === 'haciendo' && time() - (int) $x['t'] < 4 * DAY_IN_SECONDS && uomas_vigente($id) && ($n > 0)) { uomas_reserva($id); $n--; } }
+        foreach (array_slice($listos[$t], 0, $n) as $id) { $e['clips'][$id] = array('tipo' => $t, 't' => time(), 'st' => 'haciendo'); uomas_reserva($id); $el[] = $t . ' ' . $id . ' (ya hecho)'; $n--; }
+        arsort($c[$t]); foreach (array_slice(array_keys($c[$t]), 0, $n) as $id) {
+        $cola[] = array('id' => (int) $id, 'fase' => 'hacer', 't' => time()); update_post_meta($id, '_uofab_hecho', time()); $e['clips'][$id] = array('tipo' => $t, 't' => time(), 'st' => 'haciendo'); uomas_reserva($id); $el[] = $t . ' ' . $id;
     } }
     update_option('uofab_cola', $cola, false); $e['hoy'] = array('f' => $f, 'h' => array()); uomas_guarda($e); uomas_log('escogidas: ' . ($el ? implode(', ', $el) : 'ninguna'));
 }
@@ -83,9 +108,10 @@ function uomas_salir() {
         list($a, $b) = array_map('intval', explode(':', $h)); $m = $a * 60 + $b; if ($ahora < $m || $ahora > $m + 100 || !empty($e['hoy']['h'][$h])) { continue; }
         foreach ($e['clips'] as $id => $x) {
             if ($x['tipo'] !== $t || $x['st'] !== 'haciendo') { continue; }
-            if (time() - (int) $x['t'] > 4 * DAY_IN_SECONDS || !uomas_vigente($id) || uoreel_publicado_ok($id)) { $e['clips'][$id]['st'] = 'descartado'; uomas_guarda($e); continue; }
+            $res = ($pl = uofab_pub_lista()) && ($pl[$id]['res']['facebook']['pend'] ?? '') === 'reserva';
+            if (time() - (int) $x['t'] > 4 * DAY_IN_SECONDS || !uomas_vigente($id) || (!$res && uoreel_publicado_ok($id))) { uomas_suelta($id); $e['clips'][$id]['st'] = 'descartado'; uomas_guarda($e); continue; }
             $f = uofab_dir() . '/' . $id . '.mp4'; if (!file_exists($f) || filesize($f) < 500000 || !uofv_aprobado('clip', $id)) { continue; }
-            $e['hoy']['h'][$h] = $id;
+            $e['hoy']['h'][$h] = $id; uomas_suelta($id);
             if ($t === 'ml' && uorfb_pc_viva()) {
                 $q = uorfb_cola(); $q['m' . $id] = array('t' => time(), 'video' => uofab_url($id . '.mp4'), 'texto' => mb_substr(uosoc_texto(uosoc_datos($id), 'facebook'), 0, 2000), 'enlace' => uorfb_enlace($id), 'oferta' => (int) $id, 'modo' => 'activo', 'estado' => 'espera', 'n' => 0); uorfb_guarda($q);
                 $e['clips'][$id]['st'] = 'pc'; $e['clips'][$id]['tp'] = time(); uomas_guarda($e);
