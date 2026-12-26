@@ -42,3 +42,12 @@ Enlace: facebook.com/reel/1186686464119396 (Obsidian Diffusion, 25 s, marcado co
 - Pantalla partida: de un lado los bloques, del otro el final. Sirve de arranque.
 - Motor propio en `anime/`: Blender entrega los pases y `tinta.py` los convierte en dibujo (dos tonos, tinta, luz naranja). Escena en `escena<id>.py`, tiempos por voz en `tiempos<id>.py`, letras y tarjeta en `acabado<id>.py`. Se lanza con `anime/pedido.txt`. No publica nada.
 - Todo original: ni personajes, ni textos, ni logos de las referencias.
+
+## Referencia de Sergio, 26 dic 2026: «me gusta el video, podemos tomarle lo mejor y hacer videos así»
+Enlace: tiktok.com/@crono3d/video/7723630173056191764 (57 s, vida de un inventor en 3D; 25.6 mil me gusta en 5 h). Se toma la FORMA, nunca sus personajes, escenas ni textos.
+- Biografía corta: arranca con el personaje y un dato que sorprende; cada 4 a 6 s cambia el lugar y la fecha.
+- Letra grande y condensada ARRIBA (Anton), palabra por palabra al ritmo de la voz, con la palabra clave en color. Sin subtítulos abajo.
+- Fondos oscuros, una luz fuerte, contorno claro en los personajes, proporciones de adulto.
+- Modelo nuestro: `ep856.js` (piezas `gente()`, `tele()`, `camara()`, `contorno()`, `letrero()`) y `tiempos856.py`, que calcula tiempos, letreros y efectos a partir de las voces. Necesita `anton.woff2` (licencia libre OFL).
+- Cada video debe tener una idea visual propia: en el 856 todo es gris hasta que gira el disco de tres colores.
+- Temas para seguir (comprobar en dos fuentes): inventores mexicanos y objetos de la casa. No tocar muertes ni salud.
