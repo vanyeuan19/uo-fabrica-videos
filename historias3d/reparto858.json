@@ -1,0 +1,37 @@
+{
+ "id": "858",
+ "personajes": {
+  "chema": {
+   "banco": "chema",
+   "voz": "Mexican farmer around 66 from a small town, native rural Mexican accent, natural husky warm voice, talks like a real grandfather, a bit worried, friendly.",
+   "muestra": "¡Buenas noches, muchachos! ¡Qué bueno que los encuentro! Ando manejando desde bien temprano, con mis naranjas... ¿y ustedes qué hacen aquí, con este frío?",
+   "viveza": 4.8,
+   "frases": {
+    "01": "Luz... ¿por qué esa silla está tan callada?",
+    "04": "¡Muy elegante, la señora silla!",
+    "06": "Eso. ¡Manos de directora!"
+   },
+   "tono": {
+    "01": "suspicious, tender, dry humor",
+    "04": "amused, proud",
+    "06": "warm, proud, playful"
+   }
+  },
+  "luz": {
+   "banco": "luz",
+   "voz": "A cute cheerful high-pitched cartoon character voice for a little girl in an animated family film, native Mexican accent, bright, joyful, excited.",
+   "muestra": "¡Miren, miren! ¡La estrella está brillando otra vez, y viene directo a mi casa!",
+   "viveza": 5.0,
+   "frases": {
+    "02": "Eh... ¡está pensando, abuelito!",
+    "03": "¡Ya quedó grisecita!",
+    "05": "Ahora sí... ¡con las dos manos!"
+   },
+   "tono": {
+    "02": "nervous, innocent, funny",
+    "03": "cheerful, proud",
+    "05": "very careful, concentrated"
+   }
+  }
+ }
+}
