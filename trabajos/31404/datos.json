@@ -1,0 +1,76 @@
+{
+    "id": 31404,
+    "marca": "SHEIN",
+    "modelo": "Estantes para Baño 3 Piezas",
+    "antes": 925,
+    "precio": 569.6,
+    "color": "#3fb6ff",
+    "voz": "Kore",
+    "pie": "#Publicidad · Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/ultraofertas.mx\/wp-content\/uploads\/2026\/12\/1783300927a2509d4e8cdf16523a4c7aedeed7e027.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Tu baño es pequeño y hay desorden?",
+            "voz": "¿Cansado del desorden en la ducha?",
+            "sub": "¿Cansado del desorden en la ducha?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_0.jpg",
+            "rotulo": "Estantes para Baño 3 Piezas",
+            "detalle": "Juego de tres estantes y una jabonera",
+            "voz": "Este juego de tres estantes con jabonera es ideal para organizar tus artículos de higiene personal sin ocupar espacio en el lavabo.",
+            "sub": "Este juego de 3 estantes con jabonera es ideal para organizar tus artículos de higiene personal sin ocupar espacio en el lavabo."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_0.jpg",
+            "specs": [
+                [
+                    "",
+                    "Incluye tres estantes",
+                    "Más una jabonera para organizar"
+                ],
+                [
+                    "",
+                    "Montaje en pared",
+                    "Ahorra espacio en tu baño"
+                ],
+                [
+                    "",
+                    "Uso diario",
+                    "Ten tus productos a la mano"
+                ]
+            ],
+            "voz": "Incluye tres estantes y una jabonera. Su diseño de montaje en pared ahorra espacio. Organiza tus productos de uso diario fácilmente.",
+            "sub": "Incluye 3 estantes y una jabonera. Su diseño de montaje en pared ahorra espacio. Organiza tus productos de uso diario fácilmente."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Ducha",
+                "Lavabo",
+                "Baño"
+            ],
+            "voz": "Conviene comprarlo para optimizar espacios reducidos y mantener tus accesorios ordenados y siempre al alcance en la regadera.",
+            "sub": "Conviene comprarlo para optimizar espacios reducidos y mantener tus accesorios ordenados y siempre al alcance en la regadera."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba novecientos veinticinco pesos. Hoy está en quinientos setenta pesos. Te ahorras trescientos cincuenta y cinco.",
+            "sub": "Antes $925. Hoy $570. Te ahorras $355."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
