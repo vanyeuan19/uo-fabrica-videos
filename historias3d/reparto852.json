@@ -1,0 +1,23 @@
+{
+ "id": "852",
+ "personajes": {
+  "luz": {
+   "banco": "luz",
+   "voz": "A cute cheerful high-pitched cartoon character voice for a little girl in an animated family film, native Mexican accent, bright, joyful, excited.",
+   "muestra": "¡Miren, miren! ¡La estrella está brillando otra vez, y viene directo a mi casa!",
+   "viveza": 5.0,
+   "frases": {
+    "01": "¿Mmm? ¿Qué fue eso?",
+    "02": "¡Ay! ¡Un colibrí!",
+    "03": "Mi abuelo dice que traen buenas noticias.",
+    "04": "Y sí... ¡la mía es que aquí te avisamos de las ofertas, gratis!"
+   },
+   "tono": {
+    "01": "curious, surprised, soft",
+    "02": "amazed, delighted, giggling",
+    "03": "tender, telling a secret",
+    "04": "joyful, inviting, smiling"
+   }
+  }
+ }
+}
