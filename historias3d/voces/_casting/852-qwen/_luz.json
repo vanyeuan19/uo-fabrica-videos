@@ -1,0 +1,34 @@
+{
+ "_ref": [
+  "banco",
+  "luz"
+ ],
+ "01": {
+  "mos": 3.175,
+  "viva": 5.4,
+  "texto": 0.87,
+  "oye": " ¿Hm? ¿Qué fue eso?",
+  "dur": 1.93
+ },
+ "02": {
+  "mos": 1.878,
+  "viva": 4.15,
+  "texto": 0.957,
+  "oye": " ¡Hay un colibrí!",
+  "dur": 1.42
+ },
+ "03": {
+  "mos": 3.475,
+  "viva": 4.86,
+  "texto": 1.0,
+  "oye": " Mi abuelo dice que traen buenas noticias.",
+  "dur": 2.71
+ },
+ "04": {
+  "mos": 4.369,
+  "viva": 4.93,
+  "texto": 1.0,
+  "oye": " Y sí, la mía es que aquí te avisamos de las ofertas. Gratis!",
+  "dur": 4.39
+ }
+}
