@@ -1,0 +1,31 @@
+{
+    "estilo": "F",
+    "col": "#3f7d12",
+    "w": [
+        "DÍA",
+        "DE",
+        "REYES"
+    ],
+    "wf": "DÍA DE REYES",
+    "sec": "Por menos de…",
+    "g": "Día de Reyes por menos de $1,000",
+    "tit": [
+        {
+            "e": "MUÑECAS",
+            "t": "¿Qué regalar a una niña?"
+        },
+        {
+            "e": "NIÑOS",
+            "t": "Opciones para un niño activo"
+        },
+        {
+            "e": "VIDEOJUEGOS",
+            "t": "Regalos para fans de videojuegos"
+        }
+    ],
+    "imgs": [
+        "p1.jpg",
+        "p2.jpg",
+        "p3.jpg"
+    ]
+}
