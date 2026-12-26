@@ -1,9 +1,9 @@
 /**
- * UO-MOVIL v2.1 (26 dic 2026) · Rediseño del sitio para el celular, en /inicio-movil/, con los datos reales: ofertas, categorías, tiendas, cashback, cupones, eventos, apps y menú.
+ * UO-MOVIL v2.1.1 (26 dic 2026) · Rediseño del sitio para el celular, en /inicio-movil/, con los datos reales: ofertas, categorías, tiendas, cashback, cupones, eventos, apps y menú.
  * v2.0: estilo claro y limpio (Sergio, 26 dic 16:53: «muy limpia, estilo iPhone, con los bordes muy perfectos», con todo lo que ya tiene el sitio y el cashback como las apps de cashback).
  * Sergio (26 dic, 15:32 a 15:34): el sitio como aplicación, con historias y banners arriba; idea propia, mezcla de lo mejor de las apps de ofertas, sin copiar a ninguna.
  * v2.1 (Sergio, 26 dic 17:23: «me gusta el rediseño, ya lo puedes aplicar», con el botón + de publicar en medio de la barra): se aplica a los celulares.
- * La portada se guarda en caché igual para todos los aparatos (Cloudflare), así que NO se puede servir distinta por aparato: un script chico en / pasa a los celulares a /inicio-movil/ (canonical a /).
+ * La portada se guarda en caché igual para todos los aparatos (Cloudflare), así que NO se puede servir distinta por aparato: un script chico en / pasa a los celulares a /m/ (canonical a /). /inicio-movil/ sigue sirviendo para la vista previa.
  * Interruptor: Herramientas > Portada móvil (opción uomv_publico). Apagada, /inicio-movil/ regresa a la gente a la portada de siempre. Todo apagado: uomv_off=1. Ver la clásica en el celular: /?clasico=1.
  * Solo lee ofertas publicadas y vigentes. Lo guardado y las historias vistas viven en el teléfono de cada quien (localStorage).
  */
@@ -59,10 +59,10 @@ function uomv_pub() { return get_option('uomv_publico') === '1' && get_option('u
 /* En la portada: los celulares pasan a la versión nueva. Guarda de dónde venía la persona para que las estadísticas no lo pierdan. */
 add_action('wp_head', function () {
     if (!uomv_pub() || !is_front_page() || is_paged() || is_customize_preview() || isset($_GET['elementor-preview'])) { return; }
-    echo '<link rel="alternate" media="only screen and (max-width: 767px)" href="' . esc_url(home_url('/inicio-movil/')) . '"><script id="uo-movil-ir" data-no-optimize="1">(function(){try{var q=location.search;if(/[?&]clasico/.test(q))sessionStorage.setItem("uomv_c","1");if(self!==top||sessionStorage.getItem("uomv_c")||!matchMedia("(max-width:767px)").matches)return;sessionStorage.setItem("uomv_r",document.referrer);location.replace("/inicio-movil/"+q+location.hash)}catch(e){}})()</script>' . "\n";
+    echo '<link rel="alternate" media="only screen and (max-width: 767px)" href="' . esc_url(home_url('/m/')) . '"><script id="uo-movil-ir" data-no-optimize="1">(function(){try{var q=location.search;if(/[?&]clasico/.test(q))sessionStorage.setItem("uomv_c","1");if(self!==top||sessionStorage.getItem("uomv_c")||!matchMedia("(max-width:767px)").matches)return;sessionStorage.setItem("uomv_r",document.referrer);location.replace("/m/"+q+location.hash)}catch(e){}})()</script>' . "\n";
 }, -9999);
 add_action('template_redirect', function () {
-    $r = trim((string) wp_parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH), '/'); if ($r !== 'inicio-movil') { return; }
+    $r = trim((string) wp_parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH), '/'); if ($r !== 'm' && $r !== 'inicio-movil') { return; }
     if (!defined('DONOTCACHEPAGE')) { define('DONOTCACHEPAGE', true); }
     $k = function_exists('uohw_clave') ? uohw_clave() : ''; $ad = current_user_can('manage_options'); $g = (string) ($_GET['ver'] ?? $_COOKIE['uomv_ver'] ?? ''); $con = !$ad && $k !== '' && $g !== '' && hash_equals($k, $g);
     if (get_option('uomv_off') === '1' || (!uomv_pub() && !$ad && !$con)) { nocache_headers(); wp_safe_redirect(home_url('/?clasico=1'), 302); exit; }
@@ -76,7 +76,7 @@ add_action('template_redirect', function () {
 add_action('admin_menu', function () { add_management_page('Portada móvil', 'Portada móvil', 'manage_options', 'uo-movil', function () {
     if (!current_user_can('manage_options')) { return; }
     if ($_SERVER['REQUEST_METHOD'] === 'POST' && check_admin_referer('uomv')) { update_option('uomv_publico', empty($_POST['pub']) ? '0' : '1', false); if (function_exists('wp_cache_clear_cache')) { wp_cache_clear_cache(); } }
-    $p = uomv_pub(); echo '<div class="wrap"><h1>Portada móvil</h1><p>En celulares se ve: <strong>' . ($p ? 'la portada nueva' : 'la portada de siempre') . '</strong>. En computadora no cambia.</p><p><a class="button button-primary" target="_blank" href="' . esc_url(home_url('/inicio-movil/')) . '">Ver la portada nueva</a></p><form method="post">' . wp_nonce_field('uomv', '_wpnonce', true, false) . '<input type="hidden" name="pub" value="' . ($p ? '' : '1') . '"><button class="button">' . ($p ? 'Volver a la portada de siempre' : 'Poner la portada nueva en celulares') . '</button></form><p>El cambio puede tardar hasta una hora en verse, por la copia que guarda Cloudflare.</p></div>';
+    $p = uomv_pub(); echo '<div class="wrap"><h1>Portada móvil</h1><p>En celulares se ve: <strong>' . ($p ? 'la portada nueva' : 'la portada de siempre') . '</strong>. En computadora no cambia.</p><p><a class="button button-primary" target="_blank" href="' . esc_url(home_url('/m/')) . '">Ver la portada nueva</a></p><form method="post">' . wp_nonce_field('uomv', '_wpnonce', true, false) . '<input type="hidden" name="pub" value="' . ($p ? '' : '1') . '"><button class="button">' . ($p ? 'Volver a la portada de siempre' : 'Poner la portada nueva en celulares') . '</button></form><p>El cambio puede tardar hasta una hora en verse, por la copia que guarda Cloudflare.</p></div>';
 }); });
 function uomv_carta($o, $x = '') {
     $e = 'esc_html'; $din = function ($v) { return '$' . number_format($v, 0); };
