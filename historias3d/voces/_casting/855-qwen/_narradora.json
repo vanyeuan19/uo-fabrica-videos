@@ -1,0 +1,48 @@
+{
+ "_ref": [
+  "banco",
+  "narradora"
+ ],
+ "01": {
+  "mos": 4.425,
+  "viva": 3.76,
+  "texto": 1.0,
+  "oye": " Atención, afición, la familia está lista.",
+  "dur": 3.52
+ },
+ "02": {
+  "mos": 4.478,
+  "viva": 4.91,
+  "texto": 1.0,
+  "oye": " Pero esa llanta está más baja que mi paciencia.",
+  "dur": 3.04
+ },
+ "03": {
+  "mos": 4.037,
+  "viva": 4.82,
+  "texto": 1.0,
+  "oye": " Entran unas manos con refuerzos.",
+  "dur": 2.62
+ },
+ "04": {
+  "mos": 4.237,
+  "viva": 5.01,
+  "texto": 1.0,
+  "oye": " Y la llanta se levanta, señores.",
+  "dur": 1.67
+ },
+ "05": {
+  "mos": 4.0,
+  "viva": 3.78,
+  "texto": 1.0,
+  "oye": " Ahí van, rumbo a la playa.",
+  "dur": 2.07
+ },
+ "06": {
+  "mos": 3.831,
+  "viva": 4.79,
+  "texto": 1.0,
+  "oye": " ¿Y mi galleta de despedida?",
+  "dur": 1.49
+ }
+}
