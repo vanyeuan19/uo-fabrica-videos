@@ -1,0 +1,78 @@
+{
+    "id": 31465,
+    "marca": "Hisense",
+    "modelo": "WD5S1645BB",
+    "antes": 17999,
+    "precio": 10999,
+    "color": "#ff8a1f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41WRwSJlGkL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41aqRrw14mL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/417r6WuqGUL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas lavadora y secadora juntas?",
+            "voz": "¿Cansado de cambiar la ropa mojada a otro aparato?",
+            "sub": "¿Cansado de cambiar la ropa mojada a otro aparato?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "WD5S1645BB",
+            "detalle": "Lavadora y secadora 16 Kg negro",
+            "voz": "Conoce este centro de lavado automático en color negro ideal para hogares medianos a grandes.",
+            "sub": "Conoce este centro de lavado automático en color negro ideal para hogares medianos a grandes."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Capacidad de 16 Kg",
+                    "Para cargas considerables en el hogar"
+                ],
+                [
+                    "",
+                    "Función vapor",
+                    "Integrada para un mejor lavado"
+                ],
+                [
+                    "",
+                    "Auto dosificación",
+                    "Sistema inteligente para optimizar el ciclo"
+                ]
+            ],
+            "voz": "Ofrece dieciséis kilogramos de capacidad. Cuenta con función vapor integrada. Incluye un práctico sistema de auto dosificación.",
+            "sub": "Ofrece 16 kg de capacidad. Cuenta con función vapor integrada. Incluye un práctico sistema de auto dosificación."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Lavado",
+                "Secado",
+                "Hogar"
+            ],
+            "voz": "Cómprala hoy en Ultra Ofertas MX para ahorrar espacio y optimizar tus tareas diarias.",
+            "sub": "Cómprala hoy en UltraOfertas.mx para ahorrar espacio y optimizar tus tareas diarias."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba diecisiete mil novecientos noventa y nueve pesos. Hoy está en diez mil novecientos noventa y nueve pesos. Te ahorras siete mil.",
+            "sub": "Antes $17,999. Hoy $10,999. Te ahorras $7,000."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
