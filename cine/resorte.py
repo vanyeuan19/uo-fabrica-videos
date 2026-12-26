@@ -6,7 +6,7 @@ out, a, b = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]); esc = int(sys.argv[
 paso_f = int(sys.argv[6]) if len(sys.argv) > 6 else 1
 FPS = 24; NF = 168; CIC = 17.0            # cuadros por escalon
 RUN, RISE, NST = .22, .15, 15
-R, N, TH, SEP = .048, 104, .00085, .0051   # radio, vueltas, grosor apilado, separacion en el arco
+R, N, TH, SEP = .046, 44, .00185, .0098   # radio, vueltas, grosor apilado, separacion en el arco
 os.makedirs(out, exist_ok=True)
 bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene; D = bpy.data
 def nodo(nt, t, **k):
@@ -101,7 +101,9 @@ def agave(x, y, z, e, sem):
         o = malla('hoja', v, [(i * 3 + k, i * 3 + k + 1, i * 3 + k + 4, i * 3 + k + 3) for i in range(S) for k in (0, 1)], hoja, True); so = o.modifiers.new('s', 'SOLIDIFY'); so.thickness = .0035 * e; ss = o.modifiers.new('u', 'SUBSURF'); ss.levels = ss.render_levels = 1
 for i, e, s in ((1, .95, 1), (4, 1.1, 2), (7, .9, 3), (9, 1.15, 4), (12, 1, 5)): agave(xc(i) - .01, .19, zpiso(i), e, s)
 # ---- resorte ----
-acero, nt, p = mat('acero', (.80, .81, .83), .16, 1); p.inputs['Anisotropic'].default_value = .3
+acero, nt, p = mat('plastico', (.8, .2, .2), .24); p.inputs['Subsurface Weight'].default_value = .12; p.inputs['Subsurface Radius'].default_value = (.004, .003, .002); p.inputs['Coat Weight'].default_value = .5; p.inputs['Coat Roughness'].default_value = .08
+at = nodo(nt, 'ShaderNodeAttribute', attribute_name='arco'); nt.links.new(at.outputs['Color'], p.inputs['Base Color'])
+ARCO = [(.86, .02, .16), (.95, .16, .01), (.96, .55, .01), (.10, .50, .05), (.01, .34, .62), (.08, .06, .55), (.42, .03, .50), (.90, .03, .30)]
 def bez(P0, T0, P1, T1, n=160):
     h = (P1 - P0).length * (.34 + .61 * (1 - T0.dot(T1)) / 2); A, B, C, E = P0, P0 + T0 * h, P1 - T1 * h, P1; r = []
     for i in range(n + 1): t = i / n; u = 1 - t; r.append(A * u ** 3 + B * 3 * u * u * t + C * 3 * u * t * t + E * t ** 3)
@@ -148,7 +150,7 @@ def linea(fr):
     return out_
 YS = -.115
 def malla_resorte(fr):
-    pts = linea(fr); v = []; f = []; wr, wt = .0029, .00040
+    pts = linea(fr); v = []; f = []; wr, wt = .0052, .00078
     for i, (c, t) in enumerate(pts):
         th = 2 * math.pi * i / 40; n = Vector((-t.y, t.x)); rad = Vector((n.x * math.cos(th), math.sin(th), n.y * math.cos(th))); ax = Vector((t.x, 0, t.y)); C = Vector((c.x, YS, c.y + .0006))
         for (dr, da) in ((-wr, -wt), (wr, -wt), (wr, wt), (-wr, wt)): q = C + rad * (R + dr) + ax * da; v.append(q)
@@ -157,7 +159,11 @@ def malla_resorte(fr):
             for k in range(4): f.append((a_ + k, a_ + (k + 1) % 4, b_ + (k + 1) % 4, b_ + k))
     return v, f
 res = malla('resorte', *malla_resorte(0), acero, True); 
-bv = res.modifiers.new('b', 'EDGE_SPLIT'); bv.split_angle = math.radians(50)
+ca = res.data.color_attributes.new('arco', 'FLOAT_COLOR', 'POINT'); nv = len(res.data.vertices); cc = []
+for i in range(nv):
+    q = i / nv * (len(ARCO) - 1) * .9999; k = int(q); t = q - k; t = t * t * (3 - 2 * t); cc += [ARCO[k][j] * (1 - t) + ARCO[k + 1][j] * t for j in range(3)] + [1]
+ca.data.foreach_set('color', cc)
+bv = res.modifiers.new('b', 'BEVEL'); bv.width = .0004; bv.segments = 2; bv.limit_method = 'ANGLE'; bv.angle_limit = math.radians(60)
 def pone(sc_, *_):
     v, _f = malla_resorte(sc_.frame_current_final if hasattr(sc_, 'frame_current_final') else sc_.frame_current); res.data.vertices.foreach_set('co', [x for q in v for x in q]); res.data.update()
 # ---- luz: sol de tarde con sombra de hojas, relleno de cielo ----
