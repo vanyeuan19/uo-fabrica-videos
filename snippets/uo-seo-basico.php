@@ -1,3 +1,5 @@
+/* v3 (27 dic, Sergio: «corrige todo»): la descripción de menos de 70 letras se cambia por la del texto de la ficha; descripción propia
+   en páginas armadas con bloques; un titular principal en cupones, categorías, tiendas y /shops/; vendedores fuera del sitemap. */
 /* v2 (24 dic, Sergio: «que ninguna a partir de ahora salga sin SEO»): cubre también tiendas de cashback y páginas, si el texto
    no alcanza arma la descripción con el título, quita el nombre del sitio cuando el título no cabe, y cada mañana revisa lo
    publicado en 24 h (opción uoseo_vigia; correo al administrador sólo si algo falla). */
@@ -49,10 +51,47 @@ function uoseo_vigia() {
     return count($ids) . ' revisadas, ' . count($mal) . ' con fallas';
 }
 add_filter('wpseo_metadesc', function ($d) {
-    if (trim((string) $d) !== '' || get_option('uoseo_basico_off') || !is_singular(array('post', 'blog', 'page', 'cbtrkr_shop')) || is_front_page()) { return $d; }
-    static $m = array(); $id = get_queried_object_id(); if (!isset($m[$id])) { $m[$id] = uoseo_desc_segura($id); }
-    return $m[$id] !== '' ? $m[$id] : $d;
+    if (get_option('uoseo_basico_off') || is_front_page()) { return $d; }
+    $v = trim(html_entity_decode((string) $d, ENT_QUOTES, 'UTF-8')); $n = mb_strlen($v);
+    if (is_post_type_archive('cbtrkr_shop')) { return $n ? $d : 'Tiendas donde puedes ganar cashback en puntos al comprar desde UltraOfertas México. Elige la tuya y revisa sus condiciones.'; }
+    if (!is_singular(array('post', 'blog', 'page', 'cbtrkr_shop')) || $n >= 70 || ($n && !is_singular(array('post', 'blog')))) { return $d; }
+    $id = get_queried_object_id(); if (is_page()) { $q = uoseo_desc_paginas(); $s = get_post_field('post_name', $id); if (isset($q[$s])) { return $q[$s]; } }
+    static $m = array(); if (!isset($m[$id])) { $m[$id] = uoseo_desc_segura($id); }
+    return mb_strlen($m[$id]) > $n ? $m[$id] : $d;
 }, 20);
+function uoseo_desc_paginas() {
+    return array(
+        'navidad' => 'Compras de Navidad y fin de año: regalos para la familia, rebajas de temporada y ofertas nuevas cada día en UltraOfertas México.',
+        'anunciantes' => 'Entrada al panel de anunciantes de UltraOfertas México: sube tus ofertas, revisa tu saldo y consulta tus resultados.',
+        'comunidad' => 'Participa en la comunidad de UltraOfertas México: comparte ofertas, comenta, suma puntos y sube de nivel.',
+        'collab' => 'Publicidad en UltraOfertas México: paquetes y precios para mostrar tu producto o cupón a personas que buscan ofertas.',
+        'colaboracion' => 'Media kit de UltraOfertas México: audiencia, formatos de patrocinio y cómo anunciar tu marca en el sitio y sus canales.',
+        'reglas' => 'Reglas de la comunidad de UltraOfertas México: qué se puede publicar y cómo mantenemos el sitio libre de spam.',
+        'trabaja-con-nosotros' => 'Trabaja con UltraOfertas México: conoce al equipo, los perfiles que buscamos y cómo postularte.',
+        'retroalimentacion' => '¿Tienes una idea o encontraste una falla en UltraOfertas México? Cuéntanos qué mejorar y ayúdanos a corregirlo.',
+        'tarjetas-de-regalo-ultraofertas' => 'Tarjetas de regalo de $100 a $500 MXN escondidas en UltraOfertas México. Regístrate gratis y conoce cómo participar.',
+        'privacidad' => 'Política de privacidad de UltraOfertas México: qué datos usamos, para qué y cómo ejercer tus derechos.',
+        'terminos' => 'Términos y condiciones de uso de UltraOfertas México, incluidas las reglas del cashback.',
+        'cookies' => 'Política de cookies de UltraOfertas México: cuáles usamos, para qué sirven y cómo administrarlas.',
+        'eliminar-datos' => 'Cómo pedir que se eliminen tu cuenta y tus datos de UltraOfertas México.',
+    );
+}
+/* Un titular principal por página, a partir del que ya existe */
+add_filter('render_block', function ($h, $b) {
+    static $ya = false; if ($ya || is_admin() || get_option('uoseo_basico_off') || strpos((string) $h, '<h2') === false) { return $h; }
+    $n = $b['blockName'] ?? '';
+    if (is_page('cupones')) { if (strpos($h, 'gsbp-42dec864-f726') === false || strpos($n, 'greenshift-blocks/heading') === false) { return $h; } }
+    elseif (!is_page(array('categorias', 'tiendas-afiliadas')) || $n !== 'core/heading') { return $h; }
+    $r = preg_replace('~<h2(\b[^>]*)>(.*?)</h2>~s', '<h1$1>$2</h1>', $h, 1, $c); if ($r === null || !$c) { return $h; }
+    $ya = true; return is_page('categorias') ? preg_replace('~\s?wp-block-hidden-(?:desktop|tablet|mobile)~', '', $r) : $r;
+}, 20, 2);
+add_filter('the_content', function ($h) { return is_page('nosotros') && !get_option('uoseo_basico_off') ? preg_replace('~<(/?)h1\b~i', '<$1h2', (string) $h) : $h; }, 99);
+add_action('template_redirect', function () {
+    if (!is_post_type_archive('cbtrkr_shop') || get_option('uoseo_basico_off')) { return; }
+    ob_start(function ($h) { if (stripos($h, '<h1') !== false) { return $h; } $r = preg_replace('~<div class="main-side[^"]*">~', '$0<h1 style="font-size:28px;line-height:1.2;margin:0 0 8px">Tiendas con cashback</h1><p style="margin:0 0 20px">Elige una tienda para ver cuánto cashback da y qué condiciones tiene.</p>', $h, 1); return $r === null ? $h : $r; });
+}, 4);
+/* Las páginas de vendedor llevan noindex: no se mandan a Google en el sitemap */
+add_filter('wpseo_sitemap_exclude_taxonomy', function ($x, $t) { return $t === 'uo_vendedor' && !get_option('uoseo_basico_off') ? true : $x; }, 10, 2);
 add_filter('single_cat_title', function ($t) {
     if (is_admin() || !is_category() || get_option('uoseo_basico_off')) { return $t; }
     foreach (debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS, 9) as $f) {
