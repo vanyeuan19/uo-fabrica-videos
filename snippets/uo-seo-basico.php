@@ -89,6 +89,28 @@ add_action('template_redirect', function () {
     if (!is_post_type_archive('cbtrkr_shop') || get_option('uoseo_basico_off')) { return; }
     ob_start(function ($h) { if (stripos($h, '<h1') !== false) { return $h; } $r = preg_replace('~<div class="main-side[^"]*">~', '$0<h1 style="font-size:28px;line-height:1.2;margin:0 0 8px">Tiendas con cashback</h1><p style="margin:0 0 20px">Elige una tienda para ver cuánto cashback da y qué condiciones tiene.</p>', $h, 1); return $r === null ? $h : $r; });
 }, 4);
+/* v4 (27 dic, con el sí de Sergio): páginas de uso interno y contenido de ejemplo fuera de Google. Siguen abriendo igual; sólo cambia la
+   etiqueta robots y el sitemap. Para que una vuelva a salir, quitarla de la lista. No están: collab, comunidad, anunciantes, legales. */
+function uoseo_ocultas() {
+    return array(
+        'paginas' => array('wishlist', 'comparison', 'agregar-cupon', 'editar', 'editar-cupones', 'editar-ofertas', 'editar-blog-posts', 'donacion-exitosa', 'donacion-fallida', 'finanzas-afiliados', 'canjear-puntos', 'mi-cashback'),
+        'solo_sitemap' => array('finalizar-compra', 'carrito', 'mi-cuenta'), /* ya llevaban noindex */
+        'fichas' => array(139, 144, 151, 156, 159, 169, 176, 236, 3508, 3510, 3511), /* ejemplo del tema (2016) y tarjetas de prueba */
+    );
+}
+add_filter('wpseo_robots_array', function ($r) {
+    if (get_option('uoseo_basico_off') || !is_singular(array('page', 'post')) || is_front_page()) { return $r; }
+    $o = uoseo_ocultas(); $id = (int) get_queried_object_id();
+    $si = is_page() ? in_array(get_post_field('post_name', $id), $o['paginas'], true) : in_array($id, $o['fichas'], true);
+    if ($si) { $r = array('index' => 'noindex', 'follow' => is_array($r) && !empty($r['follow']) ? $r['follow'] : 'follow'); }
+    return $r;
+}, 99);
+add_filter('wpseo_exclude_from_sitemap_by_post_ids', function ($x) {
+    if (get_option('uoseo_basico_off')) { return $x; }
+    $o = uoseo_ocultas(); $x = array_merge((array) $x, $o['fichas']);
+    foreach (array_merge($o['paginas'], $o['solo_sitemap']) as $s) { $p = get_page_by_path($s); if ($p) { $x[] = (int) $p->ID; } }
+    return $x;
+}, 20);
 /* Las páginas de vendedor llevan noindex: no se mandan a Google en el sitemap */
 add_filter('wpseo_sitemap_exclude_taxonomy', function ($x, $t) { return $t === 'uo_vendedor' && !get_option('uoseo_basico_off') ? true : $x; }, 10, 2);
 add_filter('single_cat_title', function ($t) {
