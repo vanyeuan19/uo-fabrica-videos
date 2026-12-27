@@ -1,0 +1,76 @@
+{
+    "id": 31642,
+    "marca": "UltraOfertas.mx",
+    "modelo": "Mochila Funcional 40L",
+    "antes": 455,
+    "precio": 255.59,
+    "color": "#22e584",
+    "voz": "Kore",
+    "pie": "#Publicidad · Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/ultraofertas.mx\/wp-content\/uploads\/2026\/12\/28719FEBE4CDC3ECFCE41BD05494DBC4_thumbnail_900x.webp"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Necesitas una mochila de uso rudo?",
+            "voz": "¿Buscas espacio y resistencia para todos tus días?",
+            "sub": "¿Buscas espacio y resistencia para todos tus días?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_0.jpg",
+            "rotulo": "Mochila Funcional 40L",
+            "detalle": "Capacidad y uso rudo",
+            "voz": "Es una mochila funcional de cuarenta litros diseñada especialmente para hombres que necesitan llevar equipaje con una estructura resistente.",
+            "sub": "Es una mochila funcional de 40L diseñada especialmente para hombres que necesitan llevar equipaje con una estructura resistente."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_0.jpg",
+            "specs": [
+                [
+                    "",
+                    "Capacidad",
+                    "40 litros de almacenamiento"
+                ],
+                [
+                    "",
+                    "Diseño",
+                    "Uso rudo para hombre"
+                ],
+                [
+                    "",
+                    "Estructura",
+                    "Funcional para el día a día"
+                ]
+            ],
+            "voz": "Tiene cuarenta litros de capacidad. Ofrece un diseño de uso rudo para hombre. Cuenta con una estructura funcional para el día a día.",
+            "sub": "Tiene 40L de capacidad. Ofrece un diseño de uso rudo para hombre. Cuenta con una estructura funcional para el día a día."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Trabajo",
+                "Viajes",
+                "Diario"
+            ],
+            "voz": "Conviene comprarla porque aprovechas su gran volumen y su construcción resistente cuando necesitas llevar más equipaje contigo.",
+            "sub": "Conviene comprarla porque aprovechas su gran volumen y su construcción resistente cuando necesitas llevar más equipaje contigo."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba cuatrocientos cincuenta y cinco pesos. Hoy está en doscientos cincuenta y seis pesos. Te ahorras ciento noventa y nueve.",
+            "sub": "Antes $455. Hoy $256. Te ahorras $199."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
