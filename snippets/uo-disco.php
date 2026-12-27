@@ -54,10 +54,17 @@ function uodisco_fab_activa($v) {
     $c = get_option('uofab_auto_cfg', array()); if (!is_array($c)) { $c = array(); }
     $c['activo'] = $v ? 1 : 0; update_option('uofab_auto_cfg', $c, false);
 }
+/* 27 dic: la cuota se llenó entre dos revisiones y quedaron imágenes vacías. Ahora se mide cada hora y se avisa al 85 %, antes de llenarse */
+function uodisco_uso() { if (!function_exists('shell_exec')) { return null; } $q = (string) @shell_exec('quota -w 2>/dev/null'); if (!preg_match('~^\s*/dev/\S+\s+(\d+)\*?\s+(\d+)\s+(\d+)~m', $q, $m) || (int) $m[3] < 1) { return null; } return array('usado_gb' => round($m[1] / 1048576, 1), 'tope_gb' => round($m[3] / 1048576, 1), 'pct' => (int) round($m[1] * 100 / $m[3])); }
+function uodisco_cuota() {
+    $u = uodisco_uso(); if (!$u) { return; } update_option('uodisco_uso', $u + array('t' => time()), false); if ($u['pct'] < 85) { return; }
+    if (time() - (int) get_option('uodisco_av85') > 3 * DAY_IN_SECONDS) { update_option('uodisco_av85', time(), false); uodisco_avisa('va al ' . $u['pct'] . ' %', 'Tu sitio usa ' . $u['usado_gb'] . ' de ' . $u['tope_gb'] . " GB. Todavía se puede guardar todo, pero conviene ampliar el espacio o borrar videos viejos.\n" . admin_url('admin-ajax.php?action=uodisco'), true); }
+}
 function uodisco_hora() {
     if (get_option('uodisco_off')) { return; }
     $hoy = wp_date('Y-m-d');
     if ((int) wp_date('G') >= 4 && get_option('uodisco_dia') !== $hoy) { update_option('uodisco_dia', $hoy, false); uodisco_limpia_clips(7); }
+    uodisco_cuota();
     if (uodisco_prueba()) {
         if (get_option('uodisco_pause')) {
             delete_option('uodisco_pause'); uodisco_fab_activa(1);
@@ -80,5 +87,5 @@ add_action('uodisco_ev', 'uodisco_hora');
 add_action('init', function () { if (!wp_next_scheduled('uodisco_ev')) { wp_schedule_event(time() + 300, 'hourly', 'uodisco_ev'); } });
 add_action('wp_ajax_uodisco', function () {
     if (!current_user_can('manage_options')) { wp_die('', 403); }
-    wp_send_json(array('ok' => true, 'escritura' => uodisco_prueba(), 'fabrica_pausada_por_espacio' => (int) get_option('uodisco_pause'), 'ultima_ok' => (int) get_option('uodisco_ok'), 'log' => get_option('uodisco_log', array())));
+    wp_send_json(array('ok' => true, 'uso' => uodisco_uso(), 'escritura' => uodisco_prueba(), 'fabrica_pausada_por_espacio' => (int) get_option('uodisco_pause'), 'ultima_ok' => (int) get_option('uodisco_ok'), 'log' => get_option('uodisco_log', array())));
 });
