@@ -1,0 +1,53 @@
+{
+ "id": "cupones",
+ "personajes": {
+  "luz": {
+   "banco": "luz",
+   "voz": "A cute cheerful high-pitched cartoon character voice for a little girl in an animated family film, native Mexican accent, bright, joyful, excited.",
+   "muestra": "¡Miren, miren! ¡La estrella está brillando otra vez, y viene directo a mi casa!",
+   "viveza": 5.0,
+   "frases": {
+    "l01": "¡Llegaron los cupones de Mercado Libre!",
+    "l02": "¡Hay cupones nuevos de Mercado Libre!",
+    "l03": "¡Miren! ¡Llegaron cupones nuevos para sus compras!",
+    "l11": "Copia el código y pégalo antes de pagar.",
+    "l12": "Escribe el código al pagar, ¡y te cobran menos!",
+    "l21": "Revisa que tu producto participe, y que no se te pase la fecha.",
+    "l31": "Todos los cupones están en ultraofertas punto eme equis."
+   },
+   "tono": {
+    "l01": "joyful, excited",
+    "l02": "joyful, excited",
+    "l03": "joyful, excited",
+    "l11": "friendly, clear, natural",
+    "l12": "friendly, clear, natural",
+    "l21": "friendly, clear, natural",
+    "l31": "friendly, clear, natural"
+   }
+  },
+  "chema": {
+   "banco": "chema",
+   "voz": "Mexican farmer around 66 from a small town, native rural Mexican accent, natural husky warm voice, talks like a real grandfather, a bit worried, friendly.",
+   "muestra": "¡Buenas noches, muchachos! ¡Qué bueno que los encuentro! Ando manejando desde bien temprano, con mis naranjas... ¿y ustedes qué hacen aquí, con este frío?",
+   "viveza": 4.8,
+   "frases": {
+    "c01": "¡Llegaron los cupones de Mercado Libre, muchachos!",
+    "c02": "¡Hay cupones nuevos de Mercado Libre!",
+    "c03": "¡Miren nomás! Llegaron cupones nuevos para sus compras.",
+    "c11": "Copien el código y péguenlo antes de pagar.",
+    "c12": "Escriban el código al pagar, ¡y les cobran menos!",
+    "c21": "Nomás revisen que su producto participe, y que no se les pase la fecha.",
+    "c31": "Todos los cupones están en ultraofertas punto eme equis."
+   },
+   "tono": {
+    "c01": "joyful, excited",
+    "c02": "joyful, excited",
+    "c03": "joyful, excited",
+    "c11": "friendly, clear, natural",
+    "c12": "friendly, clear, natural",
+    "c21": "friendly, clear, natural",
+    "c31": "friendly, clear, natural"
+   }
+  }
+ }
+}
