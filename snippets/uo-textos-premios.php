@@ -26,5 +26,6 @@ add_filter('do_shortcode_tag', function ($h, $tag) {
     return $h;
 }, 30, 2);
 /* ningún premio por clics: el contador de clics vale 0 para el cálculo */
-add_filter('get_user_metadata', function ($v, $id, $k) { return $k === 'uo_gc_clicks' && !get_option('uotp_off') && !is_admin() ? array(0) : $v; }, 20, 3);
+add_filter('get_user_metadata', function ($v, $id, $k) { return $k === 'uo_gc_clicks' && !get_option('uotp_off') && (!is_admin() || wp_doing_ajax()) ? array(0) : $v; }, 20, 3);
+add_filter('update_user_metadata', function ($v, $id, $k) { return $k === 'uo_gc_clicks' && !get_option('uotp_off') ? true : $v; }, 20, 3); /* se conserva lo guardado */
 }
