@@ -1,0 +1,509 @@
+{
+"cupones": [
+{
+"tienda": "Walmart",
+"titulo": "$200 de descuento desde $1,299",
+"detalle": "Para clientes que compran en la app. Una vez por cliente. Aplica en productos de súper enviados desde tienda; revisa los que no participan.",
+"vence": "2026-12-31",
+"codigo": "WSAPPNUEVO",
+"origen": "tienda",
+"fuente": "https://www.walmart.com.mx/ayuda/articulo/cupones-y-bonificaciones-diciembre/129dbf9553374ee8bcfa617f5be14851"
+},
+{
+"tienda": "Walmart",
+"titulo": "$1,000 en motos Italika",
+"detalle": "En modelos participantes, solo en walmart.com.mx. Una vez por cliente, limitado a 600 usos.",
+"vence": "2026-12-30",
+"codigo": "WCATDIC",
+"origen": "tienda",
+"fuente": "https://www.walmart.com.mx/ayuda/articulo/cupones-y-bonificaciones-diciembre/129dbf9553374ee8bcfa617f5be14851"
+},
+{
+"tienda": "Walmart",
+"titulo": "Envío gratis en tu primer pedido de la app",
+"detalle": "Solo clientes nuevos en la app. Aplica en productos de súper con entrega en menos de 2 horas.",
+"vence": "2026-12-31",
+"codigo": "WECENAS",
+"origen": "tienda",
+"fuente": "https://www.walmart.com.mx/ayuda/articulo/cupones-y-bonificaciones-diciembre/129dbf9553374ee8bcfa617f5be14851"
+},
+{
+"tienda": "Walmart",
+"titulo": "20% en productos Unilever",
+"detalle": "Compra mínima de $250, con un tope de $60. Solo productos participantes. Es para pedidos en línea enviados desde tienda. Se aplica solo en tu carrito, con tu cuenta registrada.",
+"vence": "2027-01-16",
+"codigo": "",
+"origen": "tienda",
+"fuente": "https://www.walmart.com.mx/ayuda/articulo/cupones-y-bonificaciones-diciembre/129dbf9553374ee8bcfa617f5be14851"
+},
+{
+"tienda": "Walmart",
+"titulo": "20% en productos SC Johnson",
+"detalle": "Compra mínima de $300, con un tope de $80. Solo productos participantes. Es para pedidos en línea enviados desde tienda. Se aplica solo en tu carrito, con tu cuenta registrada.",
+"vence": "2027-02-26",
+"codigo": "",
+"origen": "tienda",
+"fuente": "https://www.walmart.com.mx/ayuda/articulo/cupones-y-bonificaciones-diciembre/129dbf9553374ee8bcfa617f5be14851"
+},
+{
+"tienda": "Walmart",
+"titulo": "25% en productos Alpura",
+"detalle": "Compra mínima de $200, con un tope de $65. Solo productos participantes. Es para pedidos en línea enviados desde tienda. Se aplica solo en tu carrito, con tu cuenta registrada.",
+"vence": "2027-01-11",
+"codigo": "",
+"origen": "tienda",
+"fuente": "https://www.walmart.com.mx/ayuda/articulo/cupones-y-bonificaciones-diciembre/129dbf9553374ee8bcfa617f5be14851"
+},
+{
+"tienda": "Walmart",
+"titulo": "25% en productos Lala",
+"detalle": "Compra mínima de $200, con un tope de $65. Solo productos participantes. Es para pedidos en línea enviados desde tienda. Se aplica solo en tu carrito, con tu cuenta registrada.",
+"vence": "2027-01-11",
+"codigo": "",
+"origen": "tienda",
+"fuente": "https://www.walmart.com.mx/ayuda/articulo/cupones-y-bonificaciones-diciembre/129dbf9553374ee8bcfa617f5be14851"
+},
+{
+"tienda": "Walmart",
+"titulo": "20% en productos Bimbo",
+"detalle": "Compra mínima de $250, con un tope de $75. Solo productos participantes. Es para pedidos en línea enviados desde tienda. Se aplica solo en tu carrito, con tu cuenta registrada.",
+"vence": "2027-01-07",
+"codigo": "",
+"origen": "tienda",
+"fuente": "https://www.walmart.com.mx/ayuda/articulo/cupones-y-bonificaciones-diciembre/129dbf9553374ee8bcfa617f5be14851"
+},
+{
+"tienda": "Walmart",
+"titulo": "25% en productos Verde Valle",
+"detalle": "Compra mínima de $200, con un tope de $100. Solo productos participantes. Es para pedidos en línea enviados desde tienda. Se aplica solo en tu carrito, con tu cuenta registrada.",
+"vence": "2027-01-07",
+"codigo": "",
+"origen": "tienda",
+"fuente": "https://www.walmart.com.mx/ayuda/articulo/cupones-y-bonificaciones-diciembre/129dbf9553374ee8bcfa617f5be14851"
+},
+{
+"tienda": "Walmart",
+"titulo": "25% en productos Ragasa",
+"detalle": "Compra mínima de $200, con un tope de $65. Solo productos participantes. Es para pedidos en línea enviados desde tienda. Se aplica solo en tu carrito, con tu cuenta registrada.",
+"vence": "2027-01-07",
+"codigo": "",
+"origen": "tienda",
+"fuente": "https://www.walmart.com.mx/ayuda/articulo/cupones-y-bonificaciones-diciembre/129dbf9553374ee8bcfa617f5be14851"
+},
+{
+"tienda": "Walmart",
+"titulo": "20% en productos Intercarnes",
+"detalle": "Compra mínima de $300, con un tope de $75. Solo productos participantes. Es para pedidos en línea enviados desde tienda. Se aplica solo en tu carrito, con tu cuenta registrada.",
+"vence": "2027-01-07",
+"codigo": "",
+"origen": "tienda",
+"fuente": "https://www.walmart.com.mx/ayuda/articulo/cupones-y-bonificaciones-diciembre/129dbf9553374ee8bcfa617f5be14851"
+},
+{
+"tienda": "Walmart",
+"titulo": "15% en productos Softys",
+"detalle": "Compra mínima de $300, con un tope de $60. Solo productos participantes. Es para pedidos en línea enviados desde tienda. Se aplica solo en tu carrito, con tu cuenta registrada.",
+"vence": "2026-12-31",
+"codigo": "",
+"origen": "tienda",
+"fuente": "https://www.walmart.com.mx/ayuda/articulo/cupones-y-bonificaciones-diciembre/129dbf9553374ee8bcfa617f5be14851"
+},
+{
+"tienda": "Walmart",
+"titulo": "20% en productos La Costeña",
+"detalle": "Compra mínima de $250, con un tope de $75. Solo productos participantes. Es para pedidos en línea enviados desde tienda. Se aplica solo en tu carrito, con tu cuenta registrada.",
+"vence": "2026-12-31",
+"codigo": "",
+"origen": "tienda",
+"fuente": "https://www.walmart.com.mx/ayuda/articulo/cupones-y-bonificaciones-diciembre/129dbf9553374ee8bcfa617f5be14851"
+},
+{
+"tienda": "Walmart",
+"titulo": "$100 en Sabritas, Gamesa y Quaker",
+"detalle": "Compra mínima de $350 en productos participantes. Es para pedidos en línea enviados desde tienda. Se aplica solo en tu carrito, con tu cuenta registrada.",
+"vence": "2027-01-11",
+"codigo": "",
+"origen": "tienda",
+"fuente": "https://www.walmart.com.mx/ayuda/articulo/cupones-y-bonificaciones-diciembre/129dbf9553374ee8bcfa617f5be14851"
+},
+{
+"tienda": "Walmart",
+"titulo": "$50 en dulces",
+"detalle": "Compra mínima de $200 en dulces participantes. No aplica en paquetes. Es para pedidos en línea enviados desde tienda. Se aplica solo en tu carrito, con tu cuenta registrada.",
+"vence": "2027-01-09",
+"codigo": "",
+"origen": "tienda",
+"fuente": "https://www.walmart.com.mx/ayuda/articulo/cupones-y-bonificaciones-diciembre/129dbf9553374ee8bcfa617f5be14851"
+},
+{
+"tienda": "Walmart",
+"titulo": "$50 en productos Nestlé",
+"detalle": "Compra mínima de $450 en productos participantes. Es para pedidos en línea enviados desde tienda. Se aplica solo en tu carrito, con tu cuenta registrada.",
+"vence": "2027-01-07",
+"codigo": "",
+"origen": "tienda",
+"fuente": "https://www.walmart.com.mx/ayuda/articulo/cupones-y-bonificaciones-diciembre/129dbf9553374ee8bcfa617f5be14851"
+},
+{
+"tienda": "Walmart",
+"titulo": "15% en chocolates",
+"detalle": "Compra mínima de $200, con un tope de $50. Solo chocolates participantes. Es para pedidos en línea enviados desde tienda. Se aplica solo en tu carrito, con tu cuenta registrada.",
+"vence": "2027-01-07",
+"codigo": "",
+"origen": "tienda",
+"fuente": "https://www.walmart.com.mx/ayuda/articulo/cupones-y-bonificaciones-diciembre/129dbf9553374ee8bcfa617f5be14851"
+},
+{
+"tienda": "Walmart",
+"titulo": "20% en Colgate y Palmolive",
+"detalle": "Compra mínima de $500, con un tope de $500. También en Neutro Balance, en productos participantes. Es para pedidos en línea enviados desde tienda. Se aplica solo en tu carrito, con tu cuenta registrada.",
+"vence": "2026-12-28",
+"codigo": "",
+"origen": "tienda",
+"fuente": "https://www.walmart.com.mx/ayuda/articulo/cupones-y-bonificaciones-diciembre/129dbf9553374ee8bcfa617f5be14851"
+},
+{
+"tienda": "Walmart",
+"titulo": "20% en garrafón de agua",
+"detalle": "Compra mínima de $100, con un tope de $20. Solo garrafones participantes. Es para pedidos en línea enviados desde tienda. Se aplica solo en tu carrito, con tu cuenta registrada.",
+"vence": "2026-12-31",
+"codigo": "",
+"origen": "tienda",
+"fuente": "https://www.walmart.com.mx/ayuda/articulo/cupones-y-bonificaciones-diciembre/129dbf9553374ee8bcfa617f5be14851"
+},
+{
+"tienda": "Bodega Aurrera",
+"titulo": "$100 en tu primera compra",
+"detalle": "Solo clientes nuevos, en la app o la tienda en línea. Compra mínima de $799. Hasta agotar 20,000 cupones.",
+"vence": "2026-12-31",
+"codigo": "BODEGA100",
+"origen": "tienda",
+"fuente": "https://www.bodegaaurrera.com.mx/ayuda/articulo/cupones-2026/44998818af5d4ed29392acd37b1458ea"
+},
+{
+"tienda": "Bodega Aurrera",
+"titulo": "$1,000 en motos Italika",
+"detalle": "Compra mínima de $9,999 en motos participantes.",
+"vence": "2026-12-31",
+"codigo": "BAMAN1000",
+"origen": "tienda",
+"fuente": "https://www.bodegaaurrera.com.mx/ayuda/articulo/cupones-2026/44998818af5d4ed29392acd37b1458ea"
+},
+{
+"tienda": "Walmart",
+"titulo": "12% pagando con débito",
+"detalle": "Solo pagando en línea con tarjetas de débito participantes.",
+"codigo": "WB14DEB26",
+"origen": "prensa",
+"fuente": "https://www.eluniversal.com.mx/descubre-y-compra/walmart-cupones-y-descuentos-ahorra-360-en-tu-compra-con-tu-cupon-walmart/",
+"cat": "bancos"
+},
+{
+"tienda": "Walmart",
+"titulo": "10% pagando con crédito Santander",
+"detalle": "Solo con tarjetas de crédito Santander participantes.",
+"codigo": "WBSAN14D",
+"origen": "prensa",
+"fuente": "https://www.eluniversal.com.mx/descubre-y-compra/walmart-cupones-y-descuentos-ahorra-360-en-tu-compra-con-tu-cupon-walmart/",
+"cat": "bancos"
+},
+{
+"tienda": "Mercado Libre",
+"titulo": "$600 de descuento",
+"detalle": "La compra mínima aparece al ponerlo en tu carrito.",
+"codigo": "NAVIDADCLUB",
+"origen": "prensa",
+"fuente": "https://www.eluniversal.com.mx/descubre-y-compra/mercado-libre-cupones-y-descuentos-10-off-con-bbva-hasta-650-de-ahorro/",
+"vence": "2026-12-31"
+},
+{
+"tienda": "Mercado Libre",
+"titulo": "10% de descuento desde $500",
+"detalle": "Compra mínima de $500. Puede pedir suscripción a Meli+ y tiene un tope que ves en el carrito.",
+"codigo": "MELICONECTADIC",
+"origen": "prensa",
+"fuente": "https://www.eluniversal.com.mx/descubre-y-compra/mercado-libre-cupones-y-descuentos-10-off-con-bbva-hasta-650-de-ahorro/"
+},
+{
+"tienda": "Mercado Libre",
+"titulo": "15% en artículos de Navidad para el hogar",
+"detalle": "En productos participantes.",
+"codigo": "NAVIDADMELI",
+"origen": "prensa",
+"fuente": "https://www.eluniversal.com.mx/descubre-y-compra/mercado-libre-cupones-y-descuentos-10-off-con-bbva-hasta-650-de-ahorro/",
+"cat": "hogar"
+},
+{
+"tienda": "Mercado Libre",
+"titulo": "15% en alimento para mascotas",
+"detalle": "En alimento y accesorios participantes.",
+"codigo": "PETFOOD15",
+"origen": "prensa",
+"fuente": "https://www.eluniversal.com.mx/descubre-y-compra/mercado-libre-cupones-y-descuentos-10-off-con-bbva-hasta-650-de-ahorro/",
+"cat": "hogar"
+},
+{
+"tienda": "Mercado Libre",
+"titulo": "10% en regalos de Navidad",
+"detalle": "En productos participantes.",
+"codigo": "NAVIDADGO",
+"origen": "prensa",
+"fuente": "https://www.eluniversal.com.mx/descubre-y-compra/mercado-libre-cupones-y-descuentos-10-off-con-bbva-hasta-650-de-ahorro/"
+},
+{
+"tienda": "Mercado Libre",
+"titulo": "10% de descuento desde $500",
+"detalle": "En productos participantes.",
+"codigo": "LLEGANAVIDAD",
+"origen": "prensa",
+"fuente": "https://www.eluniversal.com.mx/descubre-y-compra/mercado-libre-cupones-y-descuentos-10-off-con-bbva-hasta-650-de-ahorro/"
+},
+{
+"tienda": "Mercado Libre",
+"titulo": "10% en productos participantes",
+"detalle": "Compra mínima de $500.",
+"codigo": "MCONECTDIC",
+"origen": "prensa",
+"fuente": "https://www.eluniversal.com.mx/descubre-y-compra/mercado-libre-cupones-y-descuentos-10-off-con-bbva-hasta-650-de-ahorro/"
+},
+{
+"tienda": "Mercado Libre",
+"titulo": "6% extra pagando de contado",
+"detalle": "En productos participantes.",
+"codigo": "PLUSAHORRO",
+"origen": "prensa",
+"fuente": "https://www.eluniversal.com.mx/descubre-y-compra/mercado-libre-cupones-y-descuentos-10-off-con-bbva-hasta-650-de-ahorro/"
+},
+{
+"tienda": "Mercado Libre",
+"titulo": "10% en insecticidas",
+"detalle": "Compra mínima de $599, en productos participantes.",
+"codigo": "ENVUDIC",
+"origen": "prensa",
+"fuente": "https://www.eluniversal.com.mx/descubre-y-compra/mercado-libre-cupones-y-descuentos-10-off-con-bbva-hasta-650-de-ahorro/",
+"cat": "hogar"
+},
+{
+"tienda": "Mercado Libre",
+"titulo": "10% en productos para el auto",
+"detalle": "Compra mínima de $1,199, en productos participantes.",
+"codigo": "ENERAUTO",
+"origen": "prensa",
+"fuente": "https://www.eluniversal.com.mx/descubre-y-compra/mercado-libre-cupones-y-descuentos-10-off-con-bbva-hasta-650-de-ahorro/"
+},
+{
+"tienda": "Mercado Libre",
+"titulo": "10% en pilas y cargadores Energizer",
+"detalle": "En productos participantes.",
+"codigo": "PILASDIC",
+"origen": "prensa",
+"fuente": "https://www.eluniversal.com.mx/descubre-y-compra/mercado-libre-cupones-y-descuentos-10-off-con-bbva-hasta-650-de-ahorro/",
+"cat": "tecno"
+},
+{
+"tienda": "Mercado Libre",
+"titulo": "5% en juguetes Jansek",
+"detalle": "En productos participantes.",
+"codigo": "JUGUETESDICIEMBRE",
+"origen": "prensa",
+"fuente": "https://www.eluniversal.com.mx/descubre-y-compra/mercado-libre-cupones-y-descuentos-10-off-con-bbva-hasta-650-de-ahorro/"
+},
+{
+"tienda": "AliExpress",
+"titulo": "$20 de descuento",
+"detalle": "En compras participantes.",
+"codigo": "FSMX01",
+"origen": "prensa",
+"fuente": "https://www.eluniversal.com.mx/descubre-y-compra/cupon-aliexpress-en-agosto-2026/",
+"vence": "2026-12-31"
+},
+{
+"tienda": "Temu",
+"titulo": "30% en tu primera compra",
+"detalle": "Solo cuentas nuevas. No se junta con otra promoción.",
+"codigo": "MXNEW30",
+"origen": "prensa",
+"fuente": "https://www.eluniversal.com.mx/descubre-y-compra/cupon-temu-en-agosto-2026/"
+},
+{
+"tienda": "Temu",
+"titulo": "30% en tu primer pedido",
+"detalle": "Solo cuentas nuevas. No se junta con otra promoción.",
+"codigo": "AFM27436",
+"origen": "prensa",
+"fuente": "https://www.eluniversal.com.mx/descubre-y-compra/cupon-temu-en-agosto-2026/"
+},
+{
+"tienda": "Samsung",
+"titulo": "50% en el monitor Odyssey G9",
+"detalle": "En la tienda oficial de Samsung.",
+"codigo": "GIFT50",
+"origen": "prensa",
+"fuente": "https://www.eluniversal.com.mx/descubre-y-compra/samsung-cupones-y-descuentos-15-off-exclusivo-en-galaxy-buds4-pro/"
+},
+{
+"tienda": "Samsung",
+"titulo": "45% en el monitor Odyssey OLED",
+"detalle": "En la tienda oficial de Samsung.",
+"codigo": "GIFT45",
+"origen": "prensa",
+"fuente": "https://www.eluniversal.com.mx/descubre-y-compra/samsung-cupones-y-descuentos-15-off-exclusivo-en-galaxy-buds4-pro/"
+},
+{
+"tienda": "Samsung",
+"titulo": "45% en el Odyssey OLED G7 de 32 pulgadas",
+"detalle": "En la tienda oficial de Samsung.",
+"codigo": "BFPLUS45",
+"origen": "prensa",
+"fuente": "https://www.eluniversal.com.mx/descubre-y-compra/samsung-cupones-y-descuentos-15-off-exclusivo-en-galaxy-buds4-pro/"
+},
+{
+"tienda": "Samsung",
+"titulo": "30% en pantallas",
+"detalle": "En pantallas participantes de la tienda oficial.",
+"codigo": "HOLIDAYS30",
+"origen": "prensa",
+"fuente": "https://www.eluniversal.com.mx/descubre-y-compra/samsung-cupones-y-descuentos-15-off-exclusivo-en-galaxy-buds4-pro/"
+},
+{
+"tienda": "Samsung",
+"titulo": "25% extra en barras de sonido",
+"detalle": "También en pantallas participantes de la tienda oficial.",
+"codigo": "BARRAS-25",
+"origen": "prensa",
+"fuente": "https://www.eluniversal.com.mx/descubre-y-compra/samsung-cupones-y-descuentos-15-off-exclusivo-en-galaxy-buds4-pro/"
+},
+{
+"tienda": "Samsung",
+"titulo": "15% extra en tu carrito",
+"detalle": "En la tienda oficial, por tiempo limitado.",
+"codigo": "HOLIDAYMP",
+"origen": "prensa",
+"fuente": "https://www.eluniversal.com.mx/descubre-y-compra/samsung-cupones-y-descuentos-15-off-exclusivo-en-galaxy-buds4-pro/"
+},
+{
+"tienda": "Samsung",
+"titulo": "10% en toda la tienda",
+"detalle": "En la tienda oficial de Samsung.",
+"codigo": "LIVESEM",
+"origen": "prensa",
+"fuente": "https://www.eluniversal.com.mx/descubre-y-compra/samsung-cupones-y-descuentos-15-off-exclusivo-en-galaxy-buds4-pro/"
+},
+{
+"tienda": "Samsung",
+"titulo": "20% en refrigeradores y lavadoras",
+"detalle": "También en mini split, en modelos participantes.",
+"codigo": "CBHOME",
+"origen": "prensa",
+"fuente": "https://www.eluniversal.com.mx/descubre-y-compra/samsung-cupones-y-descuentos-15-off-exclusivo-en-galaxy-buds4-pro/",
+"cat": "hogar"
+},
+{
+"tienda": "Samsung",
+"titulo": "20% en línea blanca",
+"detalle": "En modelos participantes.",
+"codigo": "AFIHOME",
+"origen": "prensa",
+"fuente": "https://www.eluniversal.com.mx/descubre-y-compra/samsung-cupones-y-descuentos-15-off-exclusivo-en-galaxy-buds4-pro/",
+"cat": "hogar"
+},
+{
+"tienda": "Samsung",
+"titulo": "20% en línea blanca seleccionada",
+"detalle": "En modelos participantes.",
+"codigo": "MEMHOME",
+"origen": "prensa",
+"fuente": "https://www.eluniversal.com.mx/descubre-y-compra/samsung-cupones-y-descuentos-15-off-exclusivo-en-galaxy-buds4-pro/",
+"cat": "hogar"
+},
+{
+"tienda": "Adidas",
+"titulo": "30% pagando con Kueski Pay",
+"detalle": "Compra mínima de $200, con un tope de $450.",
+"codigo": "KUESKINUEVO30",
+"origen": "prensa",
+"fuente": "https://www.eluniversal.com.mx/descubre-y-compra/adidas-codigo-de-descuento-y-descuentos-hasta-50-en-deportes-envio-gratis/"
+},
+{
+"tienda": "Adidas",
+"titulo": "$250 pagando con Kueski Pay",
+"detalle": "Compra mínima de $2,500.",
+"codigo": "KUESKINAVIDAD",
+"origen": "prensa",
+"fuente": "https://www.eluniversal.com.mx/descubre-y-compra/adidas-codigo-de-descuento-y-descuentos-hasta-50-en-deportes-envio-gratis/",
+"vence": "2026-12-28"
+},
+{
+"tienda": "HP",
+"titulo": "$1,100 de descuento",
+"detalle": "En la tienda oficial, con tu sesión iniciada y por tiempo limitado.",
+"codigo": "HPDESC11",
+"origen": "prensa",
+"fuente": "https://www.eluniversal.com.mx/descubre-y-compra/cupon-descuento-hp/"
+},
+{
+"tienda": "HP",
+"titulo": "$500 en monitores",
+"detalle": "En monitores y pantallas participantes.",
+"codigo": "MONHP",
+"origen": "prensa",
+"fuente": "https://www.eluniversal.com.mx/descubre-y-compra/cupon-descuento-hp/",
+"vence": "2026-12-31"
+},
+{
+"tienda": "HP",
+"titulo": "$250 en accesorios de cómputo",
+"detalle": "Compra mínima de $999.",
+"codigo": "ACCHP",
+"origen": "prensa",
+"fuente": "https://www.eluniversal.com.mx/descubre-y-compra/cupon-descuento-hp/"
+},
+{
+"tienda": "HP",
+"titulo": "$250 en impresoras",
+"detalle": "En modelos participantes.",
+"codigo": "IMPRHP",
+"origen": "prensa",
+"fuente": "https://www.eluniversal.com.mx/descubre-y-compra/cupon-descuento-hp/",
+"vence": "2026-12-31"
+}
+],
+"bajas": [
+{
+"tienda": "Walmart",
+"codigo": "WSPOSADA"
+},
+{
+"tienda": "Walmart",
+"codigo": "WSANTA26"
+},
+{
+"tienda": "Walmart",
+"codigo": "WSREGALO"
+},
+{
+"tienda": "Walmart",
+"codigo": "WSINTERCAMBIO"
+},
+{
+"tienda": "Walmart",
+"codigo": "WCATFRAGANCIA15"
+},
+{
+"tienda": "Walmart",
+"codigo": "WCATPERFUME15"
+},
+{
+"tienda": "Bodega Aurrera",
+"codigo": "BAEL300DIC"
+},
+{
+"tienda": "Bodega Aurrera",
+"codigo": "BAOD200DIC"
+}
+],
+"completas": [
+"Walmart",
+"Bodega Aurrera"
+]
+}
