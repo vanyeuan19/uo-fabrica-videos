@@ -78,12 +78,12 @@ function uoseo_desc_paginas() {
 }
 /* Un titular principal por página, a partir del que ya existe */
 add_filter('render_block', function ($h, $b) {
-    static $ya = false; if ($ya || is_admin() || get_option('uoseo_basico_off') || strpos((string) $h, '<h2') === false) { return $h; }
+    if (is_admin() || get_option('uoseo_basico_off') || strpos((string) $h, '<h2') === false) { return $h; }
     $n = $b['blockName'] ?? '';
     if (is_page('cupones')) { if (strpos($h, 'gsbp-42dec864-f726') === false || strpos($n, 'greenshift-blocks/heading') === false) { return $h; } }
-    elseif (!is_page(array('categorias', 'tiendas-afiliadas')) || $n !== 'core/heading') { return $h; }
+    elseif (!is_page(array('categorias', 'tiendas-afiliadas')) || $n !== 'core/heading' || !preg_match('~^\s*(Categorías de Ofertas|Tiendas Afiliadas:)~u', wp_strip_all_tags($h))) { return $h; }
     $r = preg_replace('~<h2(\b[^>]*)>(.*?)</h2>~s', '<h1$1>$2</h1>', $h, 1, $c); if ($r === null || !$c) { return $h; }
-    $ya = true; return is_page('categorias') ? preg_replace('~\s?wp-block-hidden-(?:desktop|tablet|mobile)~', '', $r) : $r;
+    return is_page('categorias') ? preg_replace('~\s?wp-block-hidden-(?:desktop|tablet|mobile)~', '', $r) : $r;
 }, 20, 2);
 add_filter('the_content', function ($h) { return is_page('nosotros') && !get_option('uoseo_basico_off') ? preg_replace('~<(/?)h1\b~i', '<$1h2', (string) $h) : $h; }, 99);
 add_action('template_redirect', function () {
