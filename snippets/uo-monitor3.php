@@ -24,17 +24,17 @@ function uomon3_enlace($u) {
 }
 function uomon3_calcula() {
     global $wpdb; $p = $wpdb->prefix; $t0 = microtime(true); $out = array();
-    $no = '/er[oó]tic|sexual|vibrador|cond[oó]n|cuchillo|navaja|pistola|rifle|munici[oó]n|vape|cigarr|tequila|whisky|vodka|cerveza|\bvino\b|mezcal|adelgaz|quema ?grasa|medicament|\d+ ?tabletas|reacondicionad|usado|refacci|repuesto/iu';
+    $no = '/er[oó]tic|sexual|vibrador|cond[oó]n|cuchillo|navaja|pistola|rifle|munici[oó]n|vape|cigarr|tequila|whisky|vodka|cerveza|\bvino\b|mezcal|adelgaz|quema ?grasa|medicament|\d+ ?tabletas|reacondicionad|usado|refacci|repuesto|pantalla (soft|incell|oled) |touch para iphone|display .{0,20}iphone/iu';
     $rows = (array) $wpdb->get_results("SELECT asin,title,marketplace m,store,last_price pr,api_list_price li,thumbnail_url i,source_url u,post_id,last_checked_at c FROM {$p}uopm_tracked_asins
         WHERE active=1 AND last_in_stock=1 AND last_price>=90 AND thumbnail_url<>'' AND title<>'' AND (last_currency='MXN' OR last_currency='' OR last_currency IS NULL) AND last_checked_at>=DATE_SUB('" . current_time('mysql') . "', INTERVAL 48 HOUR)", ARRAY_A);
-    $h = array(); foreach ((array) $wpdb->get_results("SELECT asin,AVG(price) a,MAX(price) x,COUNT(*) n,DATEDIFF(MAX(checked_at),MIN(checked_at)) d FROM {$p}uopm_price_log WHERE price>0 AND checked_at>=DATE_SUB(NOW(), INTERVAL 60 DAY) AND checked_at<DATE_SUB('" . current_time('mysql') . "', INTERVAL 20 HOUR) GROUP BY asin", ARRAY_A) as $x) { $h[$x['asin']] = $x; }
+    $h = array(); foreach ((array) $wpdb->get_results("SELECT asin,AVG(price) a,MAX(price) x,COUNT(*) n,DATEDIFF(MAX(checked_at),MIN(checked_at)) d FROM {$p}uopm_price_log WHERE price>0 AND checked_at>=DATE_SUB(NOW(), INTERVAL 60 DAY) AND checked_at<DATE_SUB('" . current_time('mysql') . "', INTERVAL 20 HOUR) GROUP BY asin HAVING COUNT(*)>=4", ARRAY_A) as $x) { $h[$x['asin']] = $x; }
     foreach ($rows as $r) {
         $casa = $r['m'] === 'casa'; $k = uomon3_clave($casa ? $r['store'] : (strpos($r['asin'], 'ali_') === 0 ? 'AliExpress' : 'Amazon')); if ($k === '') { continue; }
         $t = trim($r['title']); if (mb_strlen($t) < 14 || preg_match($no, $t)) { continue; } $pr = (float) $r['pr']; $li = $casa ? (float) $r['li'] : 0; $x = $h[$r['asin']] ?? null; $a = 0; $hi = 0;
-        if ($x && $x['n'] >= 4 && (float) $x['a'] >= 1.1 * $pr && (float) $x['a'] < 2.5 * $pr) { $a = (float) $x['a']; $hi = 1; }
-        elseif ($li >= 1.12 * $pr && $li <= 2.6 * $pr && !($x && $x['n'] >= 5 && $x['d'] >= 14 && (float) $x['x'] <= 1.05 * $pr)) { $a = $li; }
+        if ($x && $x['n'] >= 4 && (float) $x['a'] >= 1.1 * $pr && (float) $x['a'] <= 1.8 * $pr) { $a = (float) $x['a']; $hi = 1; }
+        elseif ($li >= 1.12 * $pr && $li <= ($k === 'mercado-libre' ? 2 : 2.4) * $pr && !($x && $x['n'] >= 5 && $x['d'] >= 14 && (float) $x['x'] <= 1.05 * $pr)) { $a = $li; }
         if (!$a) { continue; } $d = (int) round(100 - $pr * 100 / $a); if ($d < 10) { continue; }
-        $out[$k][] = array('t' => $t, 'p' => $pr, 'a' => round($a), 'd' => $d, 'h' => $hi, 'n' => $x ? (int) $x['n'] : 0, 'i' => $r['i'], 'u' => $r['u'], 'k' => $r['asin'], 'o' => (int) $r['post_id'], 'c' => strtotime($r['c']), 'z' => min($d, 55) + 7 * log10($pr) + 12 * $hi);
+        $out[$k][] = array('t' => $t, 'p' => $pr, 'a' => round($a), 'd' => $d, 'h' => $hi, 'n' => $x ? (int) $x['n'] : 0, 'i' => $r['i'], 'u' => $r['u'], 'k' => $r['asin'], 'o' => (int) $r['post_id'], 'c' => strtotime($r['c']), 'z' => min($d, 45) + 7 * log10($pr) + 12 * $hi);
     }
     $fin = array(); $n = array();
     foreach (uomon3_tiendas() as $k => $T) { $l = $out[$k] ?? array(); usort($l, function ($x, $y) { return $y['z'] <=> $x['z']; }); $ya = array(); $pal = array(); $s = array();
@@ -56,7 +56,7 @@ function uomon3_lista($tienda = '', $orden = 'desc') {
     foreach (get_posts($q) as $id) { if (get_post_meta($id, 're_post_expired', true) == 1) { continue; } $x = uomon2_post_card($id); if (!$x || $x['d'] < 12 || $x['d'] > 75) { continue; } $k = $tienda ?: uomon3_clave($x['s']); if ($k === '') { continue; } $x['sk'] = $k; $x['s'] = $T[$k][0]; $g[$k][] = $x; }
     foreach ($R as $k => $l) { if ($tienda !== '' && $k !== $tienda) { continue; } foreach ($l as $x) { $g[$k][] = uomon3_tarjeta($k, $x); } }
     foreach ($g as $k => $l) { $ya = array(); $l = array_values(array_filter($l, function ($x) use (&$ya) { if (isset($ya[$x['u']])) { return false; } return $ya[$x['u']] = true; }));
-        usort($l, function ($x, $y) use ($orden) { if ($orden === 'nuevas') { return $y['f'] <=> $x['f']; } if ($orden === 'populares') { return $y['v'] <=> $x['v'] ?: $y['d'] <=> $x['d']; } return min(60, $y['d']) + 5 * log10(max(10, $y['p'])) <=> min(60, $x['d']) + 5 * log10(max(10, $x['p'])); }); $g[$k] = $l; }
+        usort($l, function ($x, $y) use ($orden) { if ($orden === 'nuevas') { return $y['f'] <=> $x['f']; } if ($orden === 'populares') { return $y['v'] <=> $x['v'] ?: $y['d'] <=> $x['d']; } return min(45, $y['d']) + 7 * log10(max(10, $y['p'])) + min(6, $y['v'] / 20) <=> min(45, $x['d']) + 7 * log10(max(10, $x['p'])) + min(6, $x['v'] / 20); }); $g[$k] = $l; }
     $o = array(); if ($tienda !== '') { $o = array_slice($g[$tienda] ?? array(), 0, 160); } else { while (count($o) < 240) { $m = 0; foreach ($T as $k => $t) { for ($i = 0; $i < $t[2]; $i++) { if (!empty($g[$k])) { $o[] = array_shift($g[$k]); $m = 1; } } } if (!$m) { break; } } }
     set_transient($ck, $o, 10 * MINUTE_IN_SECONDS); return $o;
 }
