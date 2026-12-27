@@ -1,5 +1,5 @@
 /**
- * UO-TIENDAS-ORDEN v1.0 (27 dic 2026) · Populares primero, orden, filtros, buscador y favoritas en las listas de tiendas y cashback.
+ * UO-TIENDAS-ORDEN v1.0.2 (27 dic 2026) · Populares primero, orden, filtros, buscador y favoritas en las listas de tiendas y cashback.
  * Dónde: portada (Cashback y Explorar > Tiendas), /tiendas-con-cashback/, /tiendas-afiliadas/ y /cashback/. /shops/ pasa a /tiendas-con-cashback/.
  * No cambia porcentajes, enlaces ni clics: solo lee. Apagar: uoti_off=1
  * Popular = lista corta de tiendas conocidas en México que están en nuestros programas y, después, las que más abre la gente aquí (tekq_uo_clics, 90 días).
@@ -99,6 +99,12 @@ add_filter('the_content', function ($h) {
     if (!uoti_on() || !is_page('tiendas-afiliadas') || !in_the_loop() || !is_main_query()) { return $h; }
     $i = strpos($h, 'Las tiendas con las ofertas más'); if (!$i) { return $h; } $j = strrpos(substr($h, 0, $i), '<p'); return $j ? substr($h, 0, $j) . uoti_dir('ti') : $h;
 }, 99);
+/* ficha de una tienda: «sigue acumulando» y la lista lateral salían por orden alfabético, con tiendas sin cashback. Ahora, populares que sí dan */
+add_action('pre_get_posts', function ($q) {
+    if (is_admin() || !uoti_on() || $q->is_main_query() || $q->get('post_type') !== 'cbtrkr_shop' || !did_action('wp') || !is_singular('cbtrkr_shop')) { return; }
+    $n = (int) ($q->get('posts_per_page') ?: $q->get('numberposts')); if ($n < 1 || $n > 30) { return; } $yo = get_queried_object_id(); $i = array(); foreach (uoti_todas()['cb'] as $x) { if ($x['id'] && !$x['s'] && $x['id'] !== $yo) { $i[] = $x['id']; } } if (!$i) { return; }
+    $q->set('post__not_in', array()); $q->set('post__in', array_slice($i, 0, $n)); $q->set('orderby', 'post__in');
+});
 /* ── portada (837): se ordena lo que guarda y se completa al salir, sin tocar su código ── */
 add_filter('transient_uomv_s3', function ($o) {
     if (!is_array($o) || !uoti_on() || empty($o['cb'])) { return $o; } $t = uoti_todas(); $pu = array(); foreach ($o['cb'] as $x) { $pu[$x['n']] = $x; }
