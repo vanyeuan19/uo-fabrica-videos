@@ -1,0 +1,90 @@
+{
+    "plantilla": "top4",
+    "color": "#ffe600",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precios al momento de publicar; pueden cambiar.",
+    "tts": "gemini",
+    "voz_edge": "es-MX-DaliaNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "titulo": "TOP 5",
+            "detalle": "Hogar · Gran Barata",
+            "voz": "Las 5 mejores ofertas en el hogar de esta Gran Barata. Quédate hasta la número uno.",
+            "sub": "Las 5 mejores ofertas en el hogar de esta Gran Barata. Quédate hasta la número 1",
+            "kicker": "GRAN BARATA"
+        },
+        {
+            "tipo": "item",
+            "n": 5,
+            "img": "img_0.jpg",
+            "nombre": "Lefant M2 Plus Robot Aspiradora y",
+            "antes": 5999.99,
+            "precio": 3899.98,
+            "pct": 35,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-Z5QE",
+            "voz": "Número 5: Lefant M2 Plus Robot Aspiradora y, de 6,000 a 3,900 pesos.",
+            "sub": "Número 5: Lefant M2 Plus Robot Aspiradora y, de $6,000 a $3,900"
+        },
+        {
+            "tipo": "item",
+            "n": 4,
+            "img": "img_1.jpg",
+            "nombre": "Lavadora y Secadora Hisense 16Kg WD5S1645BB",
+            "antes": 17999,
+            "precio": 10999,
+            "pct": 39,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-YQ9C",
+            "voz": "Número 4: Lavadora y Secadora Hisense 16Kg, de 17,999 a 10,999 pesos.",
+            "sub": "Número 4: Lavadora y Secadora Hisense 16Kg WD5S1645BB, de $17,999 a $10,999"
+        },
+        {
+            "tipo": "item",
+            "n": 3,
+            "img": "img_2.jpg",
+            "nombre": "Shark Cyclone Pet Aspiradora de Mano",
+            "antes": 1800,
+            "precio": 994.67,
+            "pct": 45,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-YJBT",
+            "voz": "Número 3: Shark Cyclone Pet Aspiradora de Mano, de 1,800 a 995 pesos.",
+            "sub": "Número 3: Shark Cyclone Pet Aspiradora de Mano, de $1,800 a $995"
+        },
+        {
+            "tipo": "item",
+            "n": 2,
+            "img": "img_3.jpg",
+            "nombre": "Shark Detect Clean &amp; Empty Aspiradora",
+            "antes": 10999.99,
+            "precio": 5799,
+            "pct": 47,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-YQEF",
+            "voz": "Número 2: Shark Detect Clean & Empty Aspiradora, de 11,000 a 5,799 pesos.",
+            "sub": "Número 2: Shark Detect Clean &amp; Empty Aspiradora, de $11,000 a $5,799"
+        },
+        {
+            "tipo": "item",
+            "n": 1,
+            "img": "img_4.jpg",
+            "nombre": "Colchón King Restonic Fresh Foam Alta",
+            "antes": 8599,
+            "precio": 2235.74,
+            "pct": 74,
+            "tienda": "Mercado Libre",
+            "codigo": "ULTRA-Z40D",
+            "voz": "Número 1: Colchón King Restonic Fresh Foam Alta, de 8,599 a 2,236 pesos.",
+            "sub": "Número 1: Colchón King Restonic Fresh Foam Alta, de $8,599 a $2,236"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Cuál te llevas? Del 1 al 5",
+            "voz": "Los enlaces están en ultraofertas punto eme equis. ¿Cuál te llevas? Comenta su número.",
+            "sub": "Los enlaces están en ultraofertas.mx. ¿Cuál te llevas? Comenta su número"
+        }
+    ],
+    "voz": "Kore",
+    "audio_unico": "voz_completa.wav"
+}
