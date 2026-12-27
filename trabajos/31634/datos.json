@@ -1,0 +1,76 @@
+{
+    "id": 31634,
+    "marca": "UltraOfertas",
+    "modelo": "Cama Cueva Oso",
+    "antes": 334,
+    "precio": 229.62,
+    "color": "#22e584",
+    "voz": "Kore",
+    "pie": "#Publicidad · Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/ultraofertas.mx\/wp-content\/uploads\/2026\/12\/1789927869ddd55adb548c8ffdc17b622975df1cdb_thumbnail_900x.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Tu michi busca un escondite?",
+            "voz": "¿Quieres que tu gatito duerma calientito y privado?",
+            "sub": "¿Quieres que tu gatito duerma calientito y privado?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_0.jpg",
+            "rotulo": "Cama Cueva Oso",
+            "detalle": "Refugio abrigador con almohada",
+            "voz": "Es una cama cueva con diseño de oso y almohada desmontable, ideal para gatos y cachorros pequeños que aman esconderse.",
+            "sub": "Es una cama cueva con diseño de oso y almohada desmontable, ideal para gatos y cachorros pequeños que aman esconderse."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_0.jpg",
+            "specs": [
+                [
+                    "",
+                    "Diseño de oso",
+                    "Original y luce bien en casa"
+                ],
+                [
+                    "",
+                    "Almohada desmontable",
+                    "Facilita la limpieza diaria"
+                ],
+                [
+                    "",
+                    "Formato tipo cueva",
+                    "Brinda privacidad y resguardo"
+                ]
+            ],
+            "voz": "Tiene diseño de oso que luce bien. Incluye una almohada desmontable para fácil limpieza. Su formato de cueva brinda gran privacidad y resguardo.",
+            "sub": "Tiene diseño de oso que luce bien. Incluye una almohada desmontable para fácil limpieza. Su formato de cueva brinda gran privacidad y resguardo."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Sala",
+                "Recámara",
+                "Esquina"
+            ],
+            "voz": "Conviene comprarla porque ofrece un espacio privado y abrigador para que tu mascota descanse protegida del frío cotidiano.",
+            "sub": "Conviene comprarla porque ofrece un espacio privado y abrigador para que tu mascota descanse protegida del frío cotidiano."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba trescientos treinta y cuatro pesos. Hoy está en doscientos treinta pesos. Te ahorras ciento cuatro.",
+            "sub": "Antes $334. Hoy $230. Te ahorras $104."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
