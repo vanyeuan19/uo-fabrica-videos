@@ -1,0 +1,48 @@
+{
+ "_ref": [
+  "banco",
+  "chema"
+ ],
+ "01": {
+  "mos": 4.128,
+  "viva": 5.36,
+  "texto": 1.0,
+  "oye": " ¿Quién organizó este escándalo?  Exijo nombres.",
+  "dur": 3.44
+ },
+ "02": {
+  "mos": 4.431,
+  "viva": 4.82,
+  "texto": 1.0,
+  "oye": " A mí no me miren, yo estaba supervisando.",
+  "dur": 2.86
+ },
+ "03": {
+  "mos": 4.077,
+  "viva": 5.35,
+  "texto": 1.0,
+  "oye": " Todas paraditas. ¿Qué educación tan repentina?",
+  "dur": 3.18
+ },
+ "04": {
+  "mos": 4.37,
+  "viva": 5.39,
+  "texto": 1.0,
+  "oye": " Este orden, si combina con mi porte.",
+  "dur": 2.85
+ },
+ "05": {
+  "mos": 4.125,
+  "viva": 5.41,
+  "texto": 1.0,
+  "oye": " Mmm, qué silencio tan sospechoso.",
+  "dur": 2.54
+ },
+ "06": {
+  "mos": 4.109,
+  "viva": 5.63,
+  "texto": 1.0,
+  "oye": " Ya extraño el chisme.",
+  "dur": 1.48
+ }
+}
