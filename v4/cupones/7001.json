@@ -1,5 +1,7 @@
 {"id":7001,"t":"2026-12-27 15:40","tienda":"Mercado Libre","voz":"l","gancho":"l01","cupones":[
-{"d":"$600","q":"de descuento","m":"Desde $5,000 · Vence hoy","c":"MEJOROFERTA"},
-{"d":"10%","q":"en productos participantes","m":"Desde $700, tope $140 · Vence hoy","c":"COMPRASWOW"},
 {"d":"13%","q":"en juguetes y bebés","m":"Desde $600, tope $180 · Hasta el 30 de dic","c":"TOYSMELI"},
-{"d":"15%","q":"en alimento para mascotas","m":"Desde $2,500, tope $500 · Hasta el 31 de dic","c":"PETFOOD15"}]}
+{"d":"15%","q":"en alimento para mascotas","m":"Desde $2,500, tope $500 · Hasta el 31 de dic","c":"PETFOOD15"},
+{"d":"10%","q":"en pilas Energizer","m":"Desde $599, tope $1,000 · Hasta el 31 de dic","c":"PILASDIC"},
+{"d":"10%","q":"en productos para auto","m":"Desde $1,199, tope $1,000 · Hasta el 31 de dic","c":"ENERAUTO"},
+{"d":"10%","q":"en productos participantes","m":"Desde $500, tope $60 · Hasta el 31 de dic","c":"MCONECTDIC"},
+{"d":"5%","q":"en juguetes Jansek","m":"Desde $899, tope $100 · Hasta el 31 de dic","c":"JUGUETESDICIEMBRE"}]}
