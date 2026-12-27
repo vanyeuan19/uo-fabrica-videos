@@ -1,0 +1,78 @@
+{
+    "id": 31722,
+    "marca": "FOREO",
+    "modelo": "BEAR Mint",
+    "antes": 8495,
+    "precio": 3190,
+    "color": "#22e584",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41xFF6er1vL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41WFWMbZ4HL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51pyKVPNAcL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas un lifting facial en casa?",
+            "voz": "¿Quieres un lifting facial en casa sin cirugías?",
+            "sub": "¿Quieres un lifting facial en casa sin cirugías?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "BEAR Mint",
+            "detalle": "Masajeador facial de microcorrientes",
+            "voz": "Conoce este masajeador facial con microcorrientes y pulsaciones, ideal para tu rutina antiedad diaria.",
+            "sub": "Conoce este masajeador facial con microcorrientes y pulsaciones, ideal para tu rutina antiedad diaria."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Cinco intensidades",
+                    "Niveles ajustables para tu piel"
+                ],
+                [
+                    "",
+                    "Pulsaciones T-Sonic",
+                    "Relajan los músculos faciales"
+                ],
+                [
+                    "",
+                    "Sistema anti-shock",
+                    "Máxima seguridad y comodidad"
+                ]
+            ],
+            "voz": "Tiene cinco intensidades para personalizar tu sesión. Sus pulsaciones T-Sonic relajan tu rostro y el sistema anti-shock cuida tu piel.",
+            "sub": "Tiene 5 intensidades para personalizar tu sesión. Sus pulsaciones T-Sonic relajan tu rostro y el sistema anti-shock cuida tu piel."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Skin care",
+                "Rostro",
+                "Antiedad"
+            ],
+            "voz": "Cómpralo hoy en UltraOfertas para mejorar la firmeza y absorción de tus productos desde casa.",
+            "sub": "Cómpralo hoy en UltraOfertas para mejorar la firmeza y absorción de tus productos desde casa."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba ocho mil cuatrocientos noventa y cinco pesos. Hoy está en tres mil ciento noventa pesos. Te ahorras cinco mil trescientos cinco.",
+            "sub": "Antes $8,495. Hoy $3,190. Te ahorras $5,305."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
