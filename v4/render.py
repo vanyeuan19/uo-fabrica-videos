@@ -49,7 +49,22 @@ def dividir(a, segs):
         else:
             i += 1
     if len(huecos) >= n - 1:
-        cortes = sorted(c for _, c in sorted(huecos, reverse=True)[:n - 1])
+        # 27 dic 2026: antes se tomaban las n-1 pausas mas largas y una pausa larga dentro de una frase descuadraba las
+        # escenas (31455: la voz del precio salia con la escena del cierre). Ahora se elige la combinacion de pausas en la
+        # que cada trozo dura lo que pide su texto; la pausa larga solo desempata.
+        H = sorted(((c, d) for d, c in huecos)); L = [max(1, len(s['voz'])) for s in segs]
+        P = [0] + [c for c, _ in H] + [len(a)]; k = len(a) / sum(L); dm = max(d for _, d in H)
+        inf = float('inf'); M = [[inf] * len(P) for _ in range(n + 1)]; V = [[0] * len(P) for _ in range(n + 1)]; M[0][0] = 0
+        for i in range(1, n + 1):
+            for j in (range(1, len(P) - 1) if i < n else [len(P) - 1]):
+                pausa = 0.10 * (1 - H[j - 1][1] / dm) if j < len(P) - 1 else 0
+                for q in range(j):
+                    if M[i - 1][q] < inf:
+                        x = M[i - 1][q] + np.log((P[j] - P[q]) / (L[i - 1] * k)) ** 2 + pausa
+                        if x < M[i][j]: M[i][j] = x; V[i][j] = q
+        j = len(P) - 1; cortes = []
+        for i in range(n, 1, -1): j = V[i][j]; cortes.append(P[j])
+        cortes = sorted(cortes)
     else:  # respaldo: reparto por longitud del texto
         pesos = np.array([max(1, len(s['voz'])) for s in segs], dtype=float)
         acum = np.cumsum(pesos)[:-1] / pesos.sum()

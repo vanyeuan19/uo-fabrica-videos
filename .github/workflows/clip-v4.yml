@@ -81,6 +81,13 @@ jobs:
           /tmp/voz/bin/python v4/voz_libre.py reel "$T"
       - name: Armar el clip
         run: |
+          # 27 dic 2026 (Sergio lo aprobo): la mitad de los reels de una oferta salen con el estilo Recortes. Cual toca se decide
+          # con el id, asi que al repetir el trabajo sale igual. Para apagarlo, borra v4/recortes_on. Si falla, sigue lo de siempre.
+          if [ -f v4/recortes_on ] && [[ "$T" =~ ^[0-9]+$ ]] && python3 -c "import sys,zlib;sys.exit(zlib.crc32(sys.argv[1].encode())%2)" "$T"; then
+            sudo apt-get install -y -qq libcairo2 fontconfig >/dev/null
+            pip install -q opencv-python-headless cairocffi && timeout 900 python v4/recortes.py "$T" && exit 0
+            echo "recortes fallo; uso hyperframes"
+          fi
           # 30 nov 2026: reels con HyperFrames (mismo estilo que los videos largos). Se activa con el archivo v4/hf_on
           # (o para trabajos prueba-*); si falla, cae a render2.py y no se pierde el clip.
           if [ -f v4/hf_on ] || [[ "$T" == prueba-* ]] || [[ "$T" == largo-* ]]; then
