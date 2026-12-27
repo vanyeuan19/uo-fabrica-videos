@@ -1,0 +1,27 @@
+{
+ "_ref": [
+  "banco",
+  "chema"
+ ],
+ "01": {
+  "mos": 4.319,
+  "viva": 5.51,
+  "texto": 1.0,
+  "oye": " ¿Luz? ¿A dónde vas con esa mochila?",
+  "dur": 2.3
+ },
+ "04": {
+  "mos": 4.253,
+  "viva": 5.81,
+  "texto": 1.0,
+  "oye": " esa piedra ya tiene más planes que yo.",
+  "dur": 2.29
+ },
+ "06": {
+  "mos": 4.329,
+  "viva": 5.09,
+  "texto": 1.0,
+  "oye": " ¡Perfecto! ¡Que la mochila toque el timbre!",
+  "dur": 2.95
+ }
+}
