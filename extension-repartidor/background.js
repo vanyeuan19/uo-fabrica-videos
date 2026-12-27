@@ -1,7 +1,8 @@
 // UltraOfertas · Repartidor (v1, 12 dic 2026). Publica en el canal de WhatsApp y en los grupos de Facebook
 // lo que el sitio le pide, cuando el sitio lo permite (topes, horario, pausas). El sitio decide; esto solo ejecuta.
 const A = "https://ultraofertas.mx/wp-admin/admin-ajax.php";
-const VERSION = "1.9";
+const VERSION = "1.9.1";
+// 1.9.1 (27 dic 2026, Sergio: «no le llegó imagen»): la foto se pide hasta 3 veces y, si no entra, no se publica solo texto.
 // 1.9 (24 dic 2026, Sergio: «automatízalo desde mi PC»): reel en la página de Facebook con el producto de afiliado (banner de Mercado Libre).
 // 1.8 (24 dic 2026, Sergio: «usa mi PC para hacerlo»): videos en el canal y en el estado del canal. Y se actualiza sola:
 // si el manifest.json de la carpeta trae otra versión, se recarga (ya no hay que entrar a chrome://extensions).
@@ -77,19 +78,23 @@ function esperaCarga(tabId, ms) {
 }
 
 async function imagen(url) {
-  if (!url) return "";
+  for (let i = 0; url && i < 3; i++) { const v = await imagen1(url); if (v) return v; await dormir(3000 * (i + 1)); }
+  return "";
+}
+async function imagen1(url) {
   try {
     const r = await fetch(url, { cache: "no-store" });
     if (!r.ok) return "";
     const b = await r.blob();
     if (b.type.indexOf("image") !== 0 && b.type !== "video/mp4") return "";
-    if (b.size > 40 * 1048576) return "";
+    if (b.size < 3000 || b.size > 40 * 1048576) return "";
     return await new Promise((ok) => { const fr = new FileReader(); fr.onload = () => ok(String(fr.result)); fr.onerror = () => ok(""); fr.readAsDataURL(b); });
   } catch (e) { return ""; }
 }
 
 async function ejecuta(job) {
   const img = await imagen(job.img);
+  if (job.img && !img) return { estado: "error", detalle: "la foto no se pudo descargar; no se publicó sin foto" };
   let win = null, tabId = null, propia = true;
   try {
     if (job.tipo === "wa" || job.tipo === "wag" || job.tipo === "wah") {
@@ -245,7 +250,7 @@ async function waPublicar(job, img) {
       conFoto = !!cap;
     } catch (e) { cap = null; }
   }
-  if (esVideo && !conFoto) return { estado: "error", detalle: "el video no entró en el canal" };
+  if (img && !conFoto) return { estado: "error", detalle: esVideo ? "el video no entró en el canal" : "la foto no entró en WhatsApp; no se publicó sin foto" };
   const destino = cap || caja;
   await azar(1200, 2500);
   pegaTexto(destino, job.texto);
