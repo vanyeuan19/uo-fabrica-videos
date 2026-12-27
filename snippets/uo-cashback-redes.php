@@ -28,6 +28,18 @@ function uoacred_marca($location, $uid) {
     if ($s !== '' && empty($q[$s]) && !empty($q[$p]) && strpos((string) $q[$p], 'cbtrkr-') !== 0) { $location = add_query_arg($s, rawurlencode($q[$p]), $location); }
     return add_query_arg($p, $yo, $location);
 }
+/* 27-dic-2026: Shein y Vevor salen por Admitad (ahi el cashback esta permitido; en Soicos no aparece). El conector solo
+ * reconoce mx.shein.com y vevor.com, asi que aqui se arma la salida y se conserva el producto. */
+add_action('template_redirect', function () {
+    $r = array(4296 => array('shein.com.mx', 'https://mx.shein.com/'), 4887 => array('vevor.mx', 'https://www.vevor.com/'));
+    $sid = (int) ($_GET['uorec_ir'] ?? 0); if (uoacred_off() || !isset($r[$sid]) || !is_user_logged_in() || get_post_meta($sid, '_uorec_admitad', true) !== '1' || !class_exists('UORec_Soicos')) { return; }
+    list($dm, $base) = $r[$sid]; $dl = isset($_GET['dl']) ? esc_url_raw(wp_unslash($_GET['dl'])) : ''; $h = strtolower((string) wp_parse_url($dl, PHP_URL_HOST)); $q = (string) wp_parse_url($dl, PHP_URL_QUERY);
+    $bh = preg_replace('/^(www|mx)\./', '', (string) wp_parse_url($base, PHP_URL_HOST)); $es = function ($d) use ($h) { return $h === $d || substr($h, -strlen('.' . $d)) === '.' . $d; };
+    $cam = $es($dm) || $es($bh) ? ltrim((string) wp_parse_url($dl, PHP_URL_PATH), '/') . ($q !== '' ? '?' . $q : '') : '';
+    $fin = $sid === 4887 ? ($es($bh) ? 'https://www.vevor.com/' : 'https://www.vevor.mx/') . $cam : $base . $cam;
+    $e = (string) UORec_Soicos::construir_enlace($sid, $base, get_current_user_id()); if (strpos($e, 'ulp=') === false) { return; }
+    wp_redirect(preg_replace_callback('/ulp=[^&]*/', function () use ($fin) { return 'ulp=' . rawurlencode($fin); }, $e, 1), 302); exit;
+}, 5);
 /* Impact: hoy el redirector no lo usa (el 327 solo actua al publicar), por eso Palace Resorts sale pelado. */
 add_filter('wp_redirect', function ($l) {
     if (uoacred_off() || empty($_GET['uorec_ir']) || !function_exists('uoim_deeplink') || !function_exists('uoim_programa')) { return $l; }
