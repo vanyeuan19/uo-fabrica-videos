@@ -1,0 +1,579 @@
+{
+"cupones": [
+{
+"tienda": "Mercado Libre",
+"titulo": "22% en alimento Hills",
+"detalle": "Compra mínima de $199, con un tope de $499. Se activa desde la sección Cupones de tu cuenta de Mercado Libre, en productos participantes. Puede no aparecer en todas las cuentas.",
+"origen": "tienda",
+"fuente": "https://www.mercadolibre.com.mx/cupones",
+"url": "https://www.mercadolibre.com.mx/cupones",
+"vence": "2026-12-29",
+"cat": "hogar"
+},
+{
+"tienda": "Mercado Libre",
+"titulo": "5% en pantallas Panasonic",
+"detalle": "Compra mínima de $5,260, con un tope de $600. Se activa desde la sección Cupones de tu cuenta de Mercado Libre, en productos participantes. Puede no aparecer en todas las cuentas.",
+"origen": "tienda",
+"fuente": "https://www.mercadolibre.com.mx/cupones",
+"url": "https://www.mercadolibre.com.mx/cupones",
+"vence": "2027-01-08",
+"cat": "tecno"
+},
+{
+"tienda": "Mercado Libre",
+"titulo": "10% en protección solar",
+"detalle": "Compra mínima de $250, con un tope de $800. Se activa desde la sección Cupones de tu cuenta de Mercado Libre, en productos participantes. Puede no aparecer en todas las cuentas.",
+"origen": "tienda",
+"fuente": "https://www.mercadolibre.com.mx/cupones",
+"url": "https://www.mercadolibre.com.mx/cupones",
+"vence": "2026-12-27",
+"cat": "moda"
+},
+{
+"tienda": "Mercado Libre",
+"titulo": "5% en ISDIN",
+"detalle": "Compra mínima de $299, con un tope de $500. Se activa desde la sección Cupones de tu cuenta de Mercado Libre, en productos participantes. Puede no aparecer en todas las cuentas.",
+"origen": "tienda",
+"fuente": "https://www.mercadolibre.com.mx/cupones",
+"url": "https://www.mercadolibre.com.mx/cupones",
+"vence": "2026-12-31",
+"cat": "moda"
+},
+{
+"tienda": "Mercado Libre",
+"titulo": "5% en cuidado invernal",
+"detalle": "Compra mínima de $683, con un tope de $55. Se activa desde la sección Cupones de tu cuenta de Mercado Libre, en productos participantes. Puede no aparecer en todas las cuentas.",
+"origen": "tienda",
+"fuente": "https://www.mercadolibre.com.mx/cupones",
+"url": "https://www.mercadolibre.com.mx/cupones",
+"cat": "moda"
+},
+{
+"tienda": "Mercado Libre",
+"titulo": "25% en Bacardi",
+"detalle": "Compra mínima de $899, con un tope de $500. Se activa desde la sección Cupones de tu cuenta de Mercado Libre, en productos participantes. Puede no aparecer en todas las cuentas.",
+"origen": "tienda",
+"fuente": "https://www.mercadolibre.com.mx/cupones",
+"url": "https://www.mercadolibre.com.mx/cupones",
+"vence": "2026-12-31",
+"cat": "super"
+},
+{
+"tienda": "Mercado Libre",
+"titulo": "5% en regalos de moda",
+"detalle": "Compra mínima de $649, con un tope de $130. Se activa desde la sección Cupones de tu cuenta de Mercado Libre, en productos participantes. Puede no aparecer en todas las cuentas.",
+"origen": "tienda",
+"fuente": "https://www.mercadolibre.com.mx/cupones",
+"url": "https://www.mercadolibre.com.mx/cupones",
+"cat": "moda"
+},
+{
+"tienda": "Mercado Libre",
+"titulo": "10% en Capa de Ozono",
+"detalle": "Compra mínima de $800, con un tope de $120. Se activa desde la sección Cupones de tu cuenta de Mercado Libre, en productos participantes. Puede no aparecer en todas las cuentas.",
+"origen": "tienda",
+"fuente": "https://www.mercadolibre.com.mx/cupones",
+"url": "https://www.mercadolibre.com.mx/cupones",
+"vence": "2026-12-31",
+"cat": "moda"
+},
+{
+"tienda": "Mercado Libre",
+"titulo": "10% en Kérastase",
+"detalle": "Compra mínima de $99, con un tope de $1,000. Se activa desde la sección Cupones de tu cuenta de Mercado Libre, en productos participantes. Puede no aparecer en todas las cuentas.",
+"origen": "tienda",
+"fuente": "https://www.mercadolibre.com.mx/cupones",
+"url": "https://www.mercadolibre.com.mx/cupones",
+"vence": "2026-12-28",
+"cat": "moda"
+},
+{
+"tienda": "Mercado Libre",
+"titulo": "$800 en Lenovo",
+"detalle": "Compra mínima de $7,000. Se activa desde la sección Cupones de tu cuenta de Mercado Libre, en productos participantes. Puede no aparecer en todas las cuentas.",
+"origen": "tienda",
+"fuente": "https://www.mercadolibre.com.mx/cupones",
+"url": "https://www.mercadolibre.com.mx/cupones",
+"vence": "2027-01-06",
+"cat": "tecno"
+},
+{
+"tienda": "Mercado Libre",
+"titulo": "20% en Saba",
+"detalle": "Compra mínima de $99, con un tope de $250. Se activa desde la sección Cupones de tu cuenta de Mercado Libre, en productos participantes. Puede no aparecer en todas las cuentas.",
+"origen": "tienda",
+"fuente": "https://www.mercadolibre.com.mx/cupones",
+"url": "https://www.mercadolibre.com.mx/cupones",
+"cat": "super"
+},
+{
+"tienda": "Mercado Libre",
+"titulo": "$500 en Asus",
+"detalle": "Compra mínima de $7,000. Se activa desde la sección Cupones de tu cuenta de Mercado Libre, en productos participantes. Puede no aparecer en todas las cuentas.",
+"origen": "tienda",
+"fuente": "https://www.mercadolibre.com.mx/cupones",
+"url": "https://www.mercadolibre.com.mx/cupones",
+"vence": "2026-12-31",
+"cat": "tecno"
+},
+{
+"tienda": "Mercado Libre",
+"titulo": "$730 en Lenovo",
+"detalle": "Compra mínima de $7,000. Se activa desde la sección Cupones de tu cuenta de Mercado Libre, en productos participantes. Puede no aparecer en todas las cuentas.",
+"origen": "tienda",
+"fuente": "https://www.mercadolibre.com.mx/cupones",
+"url": "https://www.mercadolibre.com.mx/cupones",
+"vence": "2027-01-06",
+"cat": "tecno"
+},
+{
+"tienda": "Mercado Libre",
+"titulo": "15% en Converse",
+"detalle": "Compra mínima de $500, con un tope de $1,200. Se activa desde la sección Cupones de tu cuenta de Mercado Libre, en productos participantes. Puede no aparecer en todas las cuentas.",
+"origen": "tienda",
+"fuente": "https://www.mercadolibre.com.mx/cupones",
+"url": "https://www.mercadolibre.com.mx/cupones",
+"vence": "2027-01-07",
+"cat": "moda"
+},
+{
+"tienda": "Mercado Libre",
+"titulo": "$1,000 en celulares Android",
+"detalle": "Compra mínima de $14,000. Se activa desde la sección Cupones de tu cuenta de Mercado Libre, en productos participantes. Puede no aparecer en todas las cuentas.",
+"origen": "tienda",
+"fuente": "https://www.mercadolibre.com.mx/cupones",
+"url": "https://www.mercadolibre.com.mx/cupones",
+"vence": "2026-12-31",
+"cat": "tecno"
+},
+{
+"tienda": "Mercado Libre",
+"titulo": "$500 en celulares Android",
+"detalle": "Compra mínima de $3,000. Se activa desde la sección Cupones de tu cuenta de Mercado Libre, en productos participantes. Puede no aparecer en todas las cuentas.",
+"origen": "tienda",
+"fuente": "https://www.mercadolibre.com.mx/cupones",
+"url": "https://www.mercadolibre.com.mx/cupones",
+"vence": "2026-12-31",
+"cat": "tecno"
+},
+{
+"tienda": "Mercado Libre",
+"titulo": "$65 en súper ofertas",
+"detalle": "Compra mínima de $1,200. Se activa desde la sección Cupones de tu cuenta de Mercado Libre, en productos participantes. Puede no aparecer en todas las cuentas.",
+"origen": "tienda",
+"fuente": "https://www.mercadolibre.com.mx/cupones",
+"url": "https://www.mercadolibre.com.mx/cupones",
+"vence": "2026-12-31"
+},
+{
+"tienda": "Mercado Libre",
+"titulo": "5% en equipos con Intel",
+"detalle": "Compra mínima de $4,000, con un tope de $2,000. Se activa desde la sección Cupones de tu cuenta de Mercado Libre, en productos participantes. Puede no aparecer en todas las cuentas.",
+"origen": "tienda",
+"fuente": "https://www.mercadolibre.com.mx/cupones",
+"url": "https://www.mercadolibre.com.mx/cupones",
+"cat": "tecno"
+},
+{
+"tienda": "Mercado Libre",
+"titulo": "$1,000 en equipos con Intel",
+"detalle": "Compra mínima de $5,000. Se activa desde la sección Cupones de tu cuenta de Mercado Libre, en productos participantes. Puede no aparecer en todas las cuentas.",
+"origen": "tienda",
+"fuente": "https://www.mercadolibre.com.mx/cupones",
+"url": "https://www.mercadolibre.com.mx/cupones",
+"cat": "tecno"
+},
+{
+"tienda": "Mercado Libre",
+"titulo": "5% en construcción",
+"detalle": "Compra mínima de $519, con un tope de $45. Se activa desde la sección Cupones de tu cuenta de Mercado Libre, en productos participantes. Puede no aparecer en todas las cuentas.",
+"origen": "tienda",
+"fuente": "https://www.mercadolibre.com.mx/cupones",
+"url": "https://www.mercadolibre.com.mx/cupones",
+"cat": "hogar"
+},
+{
+"tienda": "Mercado Libre",
+"titulo": "$18 en compras internacionales de China",
+"detalle": "Compra mínima de $180. Se activa desde la sección Cupones de tu cuenta de Mercado Libre, en productos participantes. Puede no aparecer en todas las cuentas.",
+"origen": "tienda",
+"fuente": "https://www.mercadolibre.com.mx/cupones",
+"url": "https://www.mercadolibre.com.mx/cupones",
+"vence": "2027-01-15",
+"cat": "inter"
+},
+{
+"tienda": "Mercado Libre",
+"titulo": "$60 en compras internacionales de China",
+"detalle": "Compra mínima de $600. Se activa desde la sección Cupones de tu cuenta de Mercado Libre, en productos participantes. Puede no aparecer en todas las cuentas.",
+"origen": "tienda",
+"fuente": "https://www.mercadolibre.com.mx/cupones",
+"url": "https://www.mercadolibre.com.mx/cupones",
+"vence": "2027-01-15",
+"cat": "inter"
+},
+{
+"tienda": "Mercado Libre",
+"titulo": "5% en compras desde China",
+"detalle": "Compra mínima de $799, con un tope de $500. Se activa desde la sección Cupones de tu cuenta de Mercado Libre, en productos participantes. Puede no aparecer en todas las cuentas.",
+"origen": "tienda",
+"fuente": "https://www.mercadolibre.com.mx/cupones",
+"url": "https://www.mercadolibre.com.mx/cupones",
+"cat": "inter"
+},
+{
+"tienda": "Mercado Libre",
+"titulo": "10% en moda desde $649",
+"detalle": "Compra mínima de $649. Se activa desde la sección Cupones de tu cuenta de Mercado Libre, en productos participantes. Puede no aparecer en todas las cuentas.",
+"origen": "tienda",
+"fuente": "https://www.mercadolibre.com.mx/cupones",
+"url": "https://www.mercadolibre.com.mx/cupones",
+"cat": "moda"
+},
+{
+"tienda": "Mercado Libre",
+"titulo": "10% en moda desde $1,039",
+"detalle": "Compra mínima de $1,039. Se activa desde la sección Cupones de tu cuenta de Mercado Libre, en productos participantes. Puede no aparecer en todas las cuentas.",
+"origen": "tienda",
+"fuente": "https://www.mercadolibre.com.mx/cupones",
+"url": "https://www.mercadolibre.com.mx/cupones",
+"cat": "moda"
+},
+{
+"tienda": "Mercado Libre",
+"titulo": "10% en moda desde $1,690",
+"detalle": "Compra mínima de $1,690. Se activa desde la sección Cupones de tu cuenta de Mercado Libre, en productos participantes. Puede no aparecer en todas las cuentas.",
+"origen": "tienda",
+"fuente": "https://www.mercadolibre.com.mx/cupones",
+"url": "https://www.mercadolibre.com.mx/cupones",
+"cat": "moda"
+},
+{
+"tienda": "Mercado Libre",
+"titulo": "10% en moda desde $4,160",
+"detalle": "Compra mínima de $4,160. Se activa desde la sección Cupones de tu cuenta de Mercado Libre, en productos participantes. Puede no aparecer en todas las cuentas.",
+"origen": "tienda",
+"fuente": "https://www.mercadolibre.com.mx/cupones",
+"url": "https://www.mercadolibre.com.mx/cupones",
+"cat": "moda"
+},
+{
+"tienda": "Mercado Libre",
+"titulo": "10% en autopartes desde $3,250",
+"detalle": "Compra mínima de $3,250. Se activa desde la sección Cupones de tu cuenta de Mercado Libre, en productos participantes. Puede no aparecer en todas las cuentas.",
+"origen": "tienda",
+"fuente": "https://www.mercadolibre.com.mx/cupones",
+"url": "https://www.mercadolibre.com.mx/cupones"
+},
+{
+"tienda": "Mercado Libre",
+"titulo": "10% en autopartes desde $5,070",
+"detalle": "Compra mínima de $5,070. Se activa desde la sección Cupones de tu cuenta de Mercado Libre, en productos participantes. Puede no aparecer en todas las cuentas.",
+"origen": "tienda",
+"fuente": "https://www.mercadolibre.com.mx/cupones",
+"url": "https://www.mercadolibre.com.mx/cupones"
+},
+{
+"tienda": "Mercado Libre",
+"titulo": "10% en autopartes desde $10,660",
+"detalle": "Compra mínima de $10,660. Se activa desde la sección Cupones de tu cuenta de Mercado Libre, en productos participantes. Puede no aparecer en todas las cuentas.",
+"origen": "tienda",
+"fuente": "https://www.mercadolibre.com.mx/cupones",
+"url": "https://www.mercadolibre.com.mx/cupones"
+},
+{
+"tienda": "Mercado Libre",
+"titulo": "$1,000 en HP",
+"detalle": "Compra mínima de $8,000. Se activa desde la sección Cupones de tu cuenta de Mercado Libre, en productos participantes. Puede no aparecer en todas las cuentas.",
+"origen": "tienda",
+"fuente": "https://www.mercadolibre.com.mx/cupones",
+"url": "https://www.mercadolibre.com.mx/cupones",
+"cat": "tecno"
+},
+{
+"tienda": "Mercado Libre",
+"titulo": "$500 en HP",
+"detalle": "Compra mínima de $3,000. Se activa desde la sección Cupones de tu cuenta de Mercado Libre, en productos participantes. Puede no aparecer en todas las cuentas.",
+"origen": "tienda",
+"fuente": "https://www.mercadolibre.com.mx/cupones",
+"url": "https://www.mercadolibre.com.mx/cupones",
+"cat": "tecno"
+},
+{
+"tienda": "Mercado Libre",
+"titulo": "$300 en HP",
+"detalle": "Compra mínima de $1,300. Se activa desde la sección Cupones de tu cuenta de Mercado Libre, en productos participantes. Puede no aparecer en todas las cuentas.",
+"origen": "tienda",
+"fuente": "https://www.mercadolibre.com.mx/cupones",
+"url": "https://www.mercadolibre.com.mx/cupones",
+"cat": "tecno"
+},
+{
+"tienda": "Mercado Libre",
+"titulo": "10% en Cetaphil y Benzac",
+"detalle": "Compra mínima de $99, con un tope de $1,000. Se activa desde la sección Cupones de tu cuenta de Mercado Libre, en productos participantes. Puede no aparecer en todas las cuentas.",
+"origen": "tienda",
+"fuente": "https://www.mercadolibre.com.mx/cupones",
+"url": "https://www.mercadolibre.com.mx/cupones",
+"vence": "2026-12-31",
+"cat": "moda"
+},
+{
+"tienda": "Mercado Libre",
+"titulo": "30% en bebés",
+"detalle": "Compra mínima de $199, con un tope de $2,000. Se activa desde la sección Cupones de tu cuenta de Mercado Libre, en productos participantes. Puede no aparecer en todas las cuentas.",
+"origen": "tienda",
+"fuente": "https://www.mercadolibre.com.mx/cupones",
+"url": "https://www.mercadolibre.com.mx/cupones",
+"cat": "hogar"
+},
+{
+"tienda": "Mercado Libre",
+"titulo": "10% en tu súper",
+"detalle": "Compra mínima de $2,999, con un tope de $350. Se activa desde la sección Cupones de tu cuenta de Mercado Libre, en productos participantes. Puede no aparecer en todas las cuentas.",
+"origen": "tienda",
+"fuente": "https://www.mercadolibre.com.mx/cupones",
+"url": "https://www.mercadolibre.com.mx/cupones",
+"cat": "super"
+},
+{
+"tienda": "Mercado Libre",
+"titulo": "5% en electrónicos desde $650",
+"detalle": "Compra mínima de $650. Se activa desde la sección Cupones de tu cuenta de Mercado Libre, en productos participantes. Puede no aparecer en todas las cuentas.",
+"origen": "tienda",
+"fuente": "https://www.mercadolibre.com.mx/cupones",
+"url": "https://www.mercadolibre.com.mx/cupones",
+"cat": "tecno"
+},
+{
+"tienda": "Mercado Libre",
+"titulo": "5% en electrónicos desde $1,950",
+"detalle": "Compra mínima de $1,950. Se activa desde la sección Cupones de tu cuenta de Mercado Libre, en productos participantes. Puede no aparecer en todas las cuentas.",
+"origen": "tienda",
+"fuente": "https://www.mercadolibre.com.mx/cupones",
+"url": "https://www.mercadolibre.com.mx/cupones",
+"cat": "tecno"
+},
+{
+"tienda": "Mercado Libre",
+"titulo": "5% en tecnología",
+"detalle": "Compra mínima de $4,000, con un tope de $300. Se activa desde la sección Cupones de tu cuenta de Mercado Libre, en productos participantes. Puede no aparecer en todas las cuentas.",
+"origen": "tienda",
+"fuente": "https://www.mercadolibre.com.mx/cupones",
+"url": "https://www.mercadolibre.com.mx/cupones",
+"cat": "tecno"
+},
+{
+"tienda": "Mercado Libre",
+"titulo": "$140 en electrónicos",
+"detalle": "Compra mínima de $2,500. Se activa desde la sección Cupones de tu cuenta de Mercado Libre, en productos participantes. Puede no aparecer en todas las cuentas.",
+"origen": "tienda",
+"fuente": "https://www.mercadolibre.com.mx/cupones",
+"url": "https://www.mercadolibre.com.mx/cupones",
+"cat": "tecno"
+},
+{
+"tienda": "Mercado Libre",
+"titulo": "10% en belleza",
+"detalle": "Compra mínima de $1,200, con un tope de $180. Se activa desde la sección Cupones de tu cuenta de Mercado Libre, en productos participantes. Puede no aparecer en todas las cuentas.",
+"origen": "tienda",
+"fuente": "https://www.mercadolibre.com.mx/cupones",
+"url": "https://www.mercadolibre.com.mx/cupones",
+"cat": "moda"
+},
+{
+"tienda": "Mercado Libre",
+"titulo": "10% en hogar",
+"detalle": "Compra mínima de $1,000, con un tope de $150. Se activa desde la sección Cupones de tu cuenta de Mercado Libre, en productos participantes. Puede no aparecer en todas las cuentas.",
+"origen": "tienda",
+"fuente": "https://www.mercadolibre.com.mx/cupones",
+"url": "https://www.mercadolibre.com.mx/cupones",
+"cat": "hogar"
+},
+{
+"tienda": "Mercado Libre",
+"titulo": "10% en productos seleccionados",
+"detalle": "Compra mínima de $300, con un tope de $300. Se activa desde la sección Cupones de tu cuenta de Mercado Libre, en productos participantes. Puede no aparecer en todas las cuentas.",
+"origen": "tienda",
+"fuente": "https://www.mercadolibre.com.mx/cupones",
+"url": "https://www.mercadolibre.com.mx/cupones"
+},
+{
+"tienda": "Mercado Libre",
+"titulo": "$1,000 en Xiaomi",
+"detalle": "Compra mínima de $5,227. En la tienda oficial de Xiaomi. Se activa desde la sección Cupones de tu cuenta de Mercado Libre, en productos participantes. Puede no aparecer en todas las cuentas.",
+"origen": "tienda",
+"fuente": "https://www.mercadolibre.com.mx/cupones",
+"url": "https://www.mercadolibre.com.mx/cupones",
+"vence": "2026-12-31",
+"cat": "tecno"
+},
+{
+"tienda": "Mercado Libre",
+"titulo": "$4,000 en Xiaomi",
+"detalle": "Compra mínima de $5,172. En la tienda oficial de Xiaomi. Se activa desde la sección Cupones de tu cuenta de Mercado Libre, en productos participantes. Puede no aparecer en todas las cuentas.",
+"origen": "tienda",
+"fuente": "https://www.mercadolibre.com.mx/cupones",
+"url": "https://www.mercadolibre.com.mx/cupones",
+"vence": "2026-12-31",
+"cat": "tecno"
+},
+{
+"tienda": "Mercado Libre",
+"titulo": "$3,000 en Xiaomi",
+"detalle": "Compra mínima de $8,585. En la tienda oficial de Xiaomi. Se activa desde la sección Cupones de tu cuenta de Mercado Libre, en productos participantes. Puede no aparecer en todas las cuentas.",
+"origen": "tienda",
+"fuente": "https://www.mercadolibre.com.mx/cupones",
+"url": "https://www.mercadolibre.com.mx/cupones",
+"vence": "2027-01-01",
+"cat": "tecno"
+},
+{
+"tienda": "Mercado Libre",
+"titulo": "$500 en Whirlpool",
+"detalle": "Compra mínima de $6,999. En la tienda de Whirlpool México. Se activa desde la sección Cupones de tu cuenta de Mercado Libre, en productos participantes. Puede no aparecer en todas las cuentas.",
+"origen": "tienda",
+"fuente": "https://www.mercadolibre.com.mx/cupones",
+"url": "https://www.mercadolibre.com.mx/cupones",
+"vence": "2027-01-26",
+"cat": "hogar"
+},
+{
+"tienda": "Mercado Libre",
+"titulo": "$200 en Whirlpool",
+"detalle": "Compra mínima de $4,000. En la tienda de Whirlpool México. Se activa desde la sección Cupones de tu cuenta de Mercado Libre, en productos participantes. Puede no aparecer en todas las cuentas.",
+"origen": "tienda",
+"fuente": "https://www.mercadolibre.com.mx/cupones",
+"url": "https://www.mercadolibre.com.mx/cupones",
+"vence": "2026-12-31",
+"cat": "hogar"
+},
+{
+"tienda": "Mercado Libre",
+"titulo": "$290 en Sony",
+"detalle": "Compra mínima de $4,000. En la tienda de Sony México. Se activa desde la sección Cupones de tu cuenta de Mercado Libre, en productos participantes. Puede no aparecer en todas las cuentas.",
+"origen": "tienda",
+"fuente": "https://www.mercadolibre.com.mx/cupones",
+"url": "https://www.mercadolibre.com.mx/cupones",
+"vence": "2026-12-31",
+"cat": "tecno"
+},
+{
+"tienda": "Mercado Libre",
+"titulo": "30% en Midea",
+"detalle": "Compra mínima de $1,599, con un tope de $7,900. En la tienda de Midea México. Se activa desde la sección Cupones de tu cuenta de Mercado Libre, en productos participantes. Puede no aparecer en todas las cuentas.",
+"origen": "tienda",
+"fuente": "https://www.mercadolibre.com.mx/cupones",
+"url": "https://www.mercadolibre.com.mx/cupones",
+"vence": "2026-12-31",
+"cat": "hogar"
+},
+{
+"tienda": "Mercado Libre",
+"titulo": "15% en Midea",
+"detalle": "Compra mínima de $5,790, con un tope de $1,400. En la tienda de Midea México. Se activa desde la sección Cupones de tu cuenta de Mercado Libre, en productos participantes. Puede no aparecer en todas las cuentas.",
+"origen": "tienda",
+"fuente": "https://www.mercadolibre.com.mx/cupones",
+"url": "https://www.mercadolibre.com.mx/cupones",
+"vence": "2026-12-31",
+"cat": "hogar"
+},
+{
+"tienda": "Amazon",
+"titulo": "$100 en tu primera compra",
+"detalle": "Solo cuentas nuevas. Un código por pedido; confirma el total en el resumen del carrito.",
+"codigo": "PRIMERA1216",
+"origen": "prensa",
+"fuente": "https://www.eluniversal.com.mx/descubre-y-compra/amazon-cupones-y-codigos-de-descuento-100-mxn-en-tu-primera-compra-desde-la-app/"
+},
+{
+"tienda": "Amazon",
+"titulo": "20% con Amazon Access",
+"detalle": "Para nuevos usuarios de Amazon Access.",
+"codigo": "ACCESSOF26",
+"origen": "prensa",
+"fuente": "https://www.eluniversal.com.mx/descubre-y-compra/amazon-cupones-y-codigos-de-descuento-100-mxn-en-tu-primera-compra-desde-la-app/"
+},
+{
+"tienda": "Amazon",
+"titulo": "15% en tu segundo pedido con Access",
+"detalle": "Para usuarios de Amazon Access, en la siguiente orden.",
+"codigo": "ACCESSOF2DA",
+"origen": "prensa",
+"fuente": "https://www.eluniversal.com.mx/descubre-y-compra/amazon-cupones-y-codigos-de-descuento-100-mxn-en-tu-primera-compra-desde-la-app/"
+},
+{
+"tienda": "Amazon",
+"titulo": "30% pagando con Kueski Pay",
+"detalle": "En tu primera compra con Kueski Pay, desde $100 y con un tope de $350.",
+"codigo": "KUESKI30",
+"origen": "prensa",
+"fuente": "https://www.eluniversal.com.mx/descubre-y-compra/amazon-cupones-y-codigos-de-descuento-100-mxn-en-tu-primera-compra-desde-la-app/",
+"vence": "2026-12-31",
+"cat": "bancos"
+},
+{
+"tienda": "Amazon",
+"titulo": "10% con BBVA",
+"detalle": "En compras elegibles con tarjetas BBVA participantes. Revisa el tope antes de pagar.",
+"codigo": "BBVAOD26",
+"origen": "prensa",
+"fuente": "https://www.eluniversal.com.mx/descubre-y-compra/amazon-cupones-y-codigos-de-descuento-100-mxn-en-tu-primera-compra-desde-la-app/",
+"cat": "bancos"
+},
+{
+"tienda": "Amazon",
+"titulo": "10% con Banamex",
+"detalle": "En compras elegibles con tarjetas Banamex participantes. Revisa el tope antes de pagar.",
+"codigo": "BNMXOD26",
+"origen": "prensa",
+"fuente": "https://www.eluniversal.com.mx/descubre-y-compra/amazon-cupones-y-codigos-de-descuento-100-mxn-en-tu-primera-compra-desde-la-app/",
+"cat": "bancos"
+},
+{
+"tienda": "Amazon",
+"titulo": "10% con Santander",
+"detalle": "En compras elegibles con tarjetas Santander participantes. Revisa el tope antes de pagar.",
+"codigo": "SANTAOD26",
+"origen": "prensa",
+"fuente": "https://www.eluniversal.com.mx/descubre-y-compra/amazon-cupones-y-codigos-de-descuento-100-mxn-en-tu-primera-compra-desde-la-app/",
+"cat": "bancos"
+},
+{
+"tienda": "Amazon",
+"titulo": "10% con Afirme",
+"detalle": "En compras elegibles con tarjetas Afirme participantes. Se suma a 12 meses sin intereses.",
+"codigo": "AFOD26",
+"origen": "prensa",
+"fuente": "https://www.eluniversal.com.mx/descubre-y-compra/amazon-cupones-y-codigos-de-descuento-100-mxn-en-tu-primera-compra-desde-la-app/",
+"cat": "bancos"
+},
+{
+"tienda": "Amazon",
+"titulo": "15% con HSBC",
+"detalle": "Comprando a meses sin intereses con tarjetas HSBC participantes.",
+"codigo": "HSBCDP15",
+"origen": "prensa",
+"fuente": "https://www.eluniversal.com.mx/descubre-y-compra/amazon-cupones-y-codigos-de-descuento-100-mxn-en-tu-primera-compra-desde-la-app/",
+"cat": "bancos"
+},
+{
+"tienda": "Amazon",
+"titulo": "10% adicional en tu súper",
+"detalle": "En productos de despensa participantes. No pide código.",
+"codigo": "",
+"origen": "prensa",
+"fuente": "https://www.eluniversal.com.mx/descubre-y-compra/amazon-cupones-y-codigos-de-descuento-100-mxn-en-tu-primera-compra-desde-la-app/",
+"cat": "super"
+},
+{
+"tienda": "Amazon",
+"titulo": "5% al llevar 5 o más artículos",
+"detalle": "Promoción Suma y Ahorra, en artículos elegibles. No pide código.",
+"codigo": "",
+"origen": "prensa",
+"fuente": "https://www.eluniversal.com.mx/descubre-y-compra/amazon-cupones-y-codigos-de-descuento-100-mxn-en-tu-primera-compra-desde-la-app/"
+}
+]
+}
