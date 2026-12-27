@@ -1,0 +1,55 @@
+{
+ "_ref": [
+  "banco",
+  "narradora"
+ ],
+ "01": {
+  "mos": 4.032,
+  "viva": 3.17,
+  "texto": 1.0,
+  "oye": " ¿El perro del vecino?",
+  "dur": 1.29
+ },
+ "02": {
+  "mos": 4.213,
+  "viva": 2.34,
+  "texto": 1.0,
+  "oye": " La licuadora.",
+  "dur": 0.91
+ },
+ "03": {
+  "mos": 4.282,
+  "viva": 4.39,
+  "texto": 1.0,
+  "oye": " y el camión del gas.",
+  "dur": 1.26
+ },
+ "04": {
+  "mos": 4.044,
+  "viva": 3.64,
+  "texto": 1.0,
+  "oye": " Estos audífonos bajan todo ese ruido.",
+  "dur": 2.24
+ },
+ "05": {
+  "mos": 4.441,
+  "viva": 3.8,
+  "texto": 0.887,
+  "oye": " y aguantan hasta 50 horas con la cancelación prendida.",
+  "dur": 3.31
+ },
+ "06": {
+  "mos": 4.21,
+  "viva": 4.23,
+  "texto": 0.863,
+  "oye": " Se te olvido cargarlos 10 minutos y tienes 4 horas más.",
+  "dur": 4.56
+ },
+ "07": {
+  "mos": 4.244,
+  "viva": 4.87,
+  "texto": 1.0,
+  "oye": " Hoy están en oferta. Búscalos en ultra ofertas.",
+  "dur": 3.12
+ }
+}
