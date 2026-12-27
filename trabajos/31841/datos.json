@@ -1,0 +1,76 @@
+{
+    "id": 31841,
+    "marca": "UltraOfertas",
+    "modelo": "Audífonos Diadema 3.5mm",
+    "antes": 800,
+    "precio": 200,
+    "color": "#ff8a1f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/ultraofertas.mx\/wp-content\/uploads\/2026\/12\/D_NQ_NP_727395-CBT119737993047_102026-O-audifonos-alambricos-diadema-35mm-plegables-con-microfono.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas audífonos sin batería?",
+            "voz": "¿Buscas audífonos sencillos y directos que no necesiten batería?",
+            "sub": "¿Buscas audífonos sencillos y directos que no necesiten batería?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_0.jpg",
+            "rotulo": "Audífonos Diadema 3.5mm",
+            "detalle": "Prácticos y económicos sin batería",
+            "voz": "Son unos audífonos de diadema con cable y micrófono integrado para quienes buscan una opción práctica sin complicaciones.",
+            "sub": "Son unos audífonos de diadema con cable y micrófono integrado para quienes buscan una opción práctica sin complicaciones."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_0.jpg",
+            "specs": [
+                [
+                    "",
+                    "Diseño plegable",
+                    "Guárdalos fácil en tu mochila o bolso"
+                ],
+                [
+                    "",
+                    "Conexión 3.5 mm",
+                    "Conecta y usa sin recargar energía"
+                ],
+                [
+                    "",
+                    "Micrófono integrado",
+                    "Atiende llamadas y videollamadas directo"
+                ]
+            ],
+            "voz": "Tienen diseño plegable para guardarlos fácil. Conexión de tres punto cinco milímetros sin recargar energía. Micrófono integrado para tus llamadas.",
+            "sub": "Tienen diseño plegable para guardarlos fácil. Conexión de 3.5 mm sin recargar energía. Micrófono integrado para tus llamadas."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Mochila",
+                "Celular",
+                "Videollamadas"
+            ],
+            "voz": "Conviene comprarlos porque son una opción práctica y de respaldo para tus tareas cotidianas.",
+            "sub": "Conviene comprarlos porque son una opción práctica y de respaldo para tus tareas cotidianas."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba ochocientos pesos. Hoy está en doscientos pesos. Te ahorras seiscientos.",
+            "sub": "Antes $800. Hoy $200. Te ahorras $600."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
