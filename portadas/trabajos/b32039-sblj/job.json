@@ -1,0 +1,27 @@
+{
+    "estilo": "F",
+    "col": "#b34700",
+    "w": [
+        "CUPÓN",
+        "KUESKI"
+    ],
+    "wf": "CUPONES KUESKI",
+    "sec": "Eventos",
+    "g": "Cupones Kueski de fin de año",
+    "tit": [
+        {
+            "e": "CHEDRAUI",
+            "t": "¿Cuánto gastar para el descuento?"
+        },
+        {
+            "e": "SORIANA",
+            "t": "Montos mínimos de compra válidos"
+        },
+        {
+            "e": "MAC STORE",
+            "t": "Rangos de compra aplicables"
+        }
+    ],
+    "imgs": [],
+    "foto": "foto.jpg"
+}
