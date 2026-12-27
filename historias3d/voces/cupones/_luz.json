@@ -1,0 +1,55 @@
+{
+ "_ref": [
+  "banco",
+  "luz"
+ ],
+ "l01": {
+  "mos": 3.78,
+  "viva": 3.96,
+  "texto": 1.0,
+  "oye": " Llegaron los cupones de mercado libre.",
+  "dur": 2.51
+ },
+ "l02": {
+  "mos": 3.099,
+  "viva": 3.99,
+  "texto": 1.0,
+  "oye": " ¡Hay cupones nuevos de Mercado Libre!",
+  "dur": 2.42
+ },
+ "l03": {
+  "mos": 2.823,
+  "viva": 4.72,
+  "texto": 1.0,
+  "oye": " ¡Miren! Llegaron cupones nuevos para sus compras.",
+  "dur": 3.42
+ },
+ "l11": {
+  "mos": 3.405,
+  "viva": 6.07,
+  "texto": 1.0,
+  "oye": " copia el código y pégalo antes de pagar.",
+  "dur": 3.24
+ },
+ "l12": {
+  "mos": 3.841,
+  "viva": 5.09,
+  "texto": 1.0,
+  "oye": " Escribe el código al pagar y te cobran menos.",
+  "dur": 3.18
+ },
+ "l21": {
+  "mos": 3.789,
+  "viva": 4.68,
+  "texto": 1.0,
+  "oye": " Revisa que tu producto participe y que no se te pase la fecha.",
+  "dur": 3.92
+ },
+ "l31": {
+  "mos": 2.811,
+  "viva": 4.62,
+  "texto": 0.843,
+  "oye": " Todos los cupones están en ultraofertas.mx.",
+  "dur": 3.97
+ }
+}
