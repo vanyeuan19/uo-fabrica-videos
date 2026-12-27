@@ -2,7 +2,7 @@
 import sys,json,hashlib,re,datetime,subprocess
 c=json.load(open('cola.json'));h=lambda p:hashlib.sha1(open(p,'rb').read()).hexdigest()
 for e in sys.argv[1:]:
-    assert re.fullmatch(r'[5-8]\d\d',e);t=json.load(open(f'../assets/campana/s{e}.json'))
+    assert re.fullmatch(r'[5-8]\d\d|7\d\d\d',e);t=json.load(open(f'../assets/campana/s{e}.json'))
     for k in('t','tg','wa','fb','ig','th','tt','yt_titulo'):assert t.get(k),(e,'falta',k)
     assert 'oferta' in t,(e,'falta oferta; 0 = video propio sin producto')
     assert len(t['th'])<=495 and len(t['tg'])<=1000 and len(t['yt_titulo'])<=95 

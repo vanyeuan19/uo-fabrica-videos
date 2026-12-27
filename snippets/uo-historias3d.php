@@ -53,11 +53,11 @@ function uoh3_paso() {
         $e['voz'][$id] = array('k' => $k, 'n' => $n) + ($g === true ? array('ok' => 1) : array('err' => mb_substr((string) $g, 0, 160))); uoh3_log("#$id voz: " . ($g === true ? 'lista' : 'ERROR ' . $g)); break;
     }
     foreach ((array) ($c['publicar'] ?? array()) as $id => $q) {
-        $id = (int) $id; $k = md5(wp_json_encode($q)); $y = $e['pub'][$id] ?? array(); if ($id < 501 || $id > 899 || (($y['k'] ?? '') === $k && (!empty($y['ok']) || ($y['n'] ?? 0) >= 3))) { continue; }
+        $id = (int) $id; $k = md5(wp_json_encode($q)); $y = $e['pub'][$id] ?? array(); if ($id < 501 || ($id > 899 && ($id < 7001 || $id > 7999)) || (($y['k'] ?? '') === $k && (!empty($y['ok']) || ($y['n'] ?? 0) >= 3))) { continue; }
         $n = ($y['k'] ?? '') === $k ? (int) ($y['n'] ?? 0) + 1 : 1; $g = uoh3_instalar($id, $q); $e['pub'][$id] = array('k' => $k, 'n' => $n) + ($g === '' ? array('ok' => 1, 't' => get_option('uocamp_serie')[$id]['t']) : array('err' => $g)); uoh3_log("#$id " . ($g === '' ? 'programado' : 'ERROR ' . $g)); break;
     }
     /* resultado de cada red, sin secretos */
-    $red = array(); foreach (uocamp_est() as $id => $x) { if ($id >= 501 && $id <= 899) { foreach ((array) $x as $k => $v) { if (is_array($v)) { $red[$id][$k] = !empty($v['ok']) ? 'ok' : (!empty($v['err']) ? 'ERROR ' . mb_substr((string) $v['err'], 0, 120) : 'en proceso'); } } } }
+    $red = array(); foreach (uocamp_est() as $id => $x) { if (($id >= 501 && $id <= 899) || ($id >= 7001 && $id <= 7999)) { foreach ((array) $x as $k => $v) { if (is_array($v)) { $red[$id][$k] = !empty($v['ok']) ? 'ok' : (!empty($v['err']) ? 'ERROR ' . mb_substr((string) $v['err'], 0, 120) : 'en proceso'); } } } }
     if (function_exists('uobuf_est')) { $cn = uobuf_cfg()['canales'] ?? array(); foreach (uobuf_est() as $id => $x) { foreach ($x as $h => $v) { $red[$id][($cn[$h]['s'] ?? '?') . ' ' . ($cn[$h]['n'] ?? '')] = !empty($v['ok']) ? ($v['st'] ?? '') . ' ' . ($v['url'] ?? '') : 'ERROR ' . mb_substr((string) ($v['err'] ?? ''), 0, 120); } } }
     $e['redes'] = $red; update_option('uoh3_est', $e, false);
     if (wp_json_encode($e) !== $antes) { uofab_commit(array('historias3d/estado.json' => wp_json_encode($e + array('registro' => array_slice((array) get_option('uoh3_log', array()), 0, 25)), JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)), 'Estado de las historias'); }

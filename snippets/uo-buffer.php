@@ -38,7 +38,7 @@ function uobuf_canales_leer() {
 }
 function uobuf_plan() {
     $o = array(); if (!function_exists('uocamp_plan')) { return $o; }
-    foreach (uocamp_plan() as $id => $p) { if ((($id >= 501 && $id <= 899) || in_array($id, array(300, 401, 402), true)) && uocamp_esvideo($p['media'])) { $o[$id] = $p; } }
+    foreach (uocamp_plan() as $id => $p) { if ((($id >= 501 && $id <= 899) || ($id >= 7001 && $id <= 7999) || in_array($id, array(300, 401, 402), true)) && uocamp_esvideo($p['media'])) { $o[$id] = $p; } }
     return $o;
 }
 function uobuf_est() { $e = get_option('uobuf_est', array()); return is_array($e) ? $e : array(); }
@@ -54,6 +54,7 @@ function uobuf_cabe($ch, $s, $aparta = 0) {
 /* A qué canal de YouTube le toca cada video: se reparten por número par o non */
 function uobuf_toca($id, $ch, $canales) {
     $y = array(); foreach ($canales as $i => $h) { if ($h['s'] === 'youtube' && !empty($h['on'])) { $y[] = (string) $i; } } sort($y);
+    if ($id >= 7001) { return !in_array((string) $ch, $y, true); } /* cupones del día: a YouTube no (1 al día por canal, es de las historias) */
     if (!in_array((string) $ch, $y, true) || count($y) < 2) { return true; }
     return $y[$id % count($y)] === (string) $ch;
 }
@@ -73,7 +74,7 @@ function uobuf_relleno($c) {
         foreach ($plan as $id => $p) {
             $t = uocamp_ts($p['t']); $x = $e[$id][$ch] ?? array(); if (!empty($x['ok']) || !empty($x['duda']) || (int) ($x['n'] ?? 0) >= 2) { continue; }
             if (uobuf_toca($id, $ch, $c['canales']) && $t > $a - 10 * HOUR_IN_SECONDS && $t < $a + 8 * HOUR_IN_SECONDS) { $viene = true; break; } /* hay uno nuevo en camino: el lugar es suyo */
-            if ($t > $a - 10 * HOUR_IN_SECONDS || $t < $a - 45 * DAY_IN_SECONDS || $id < 501 || ($id >= 600 && $id < 811)) { continue; }
+            if ($t > $a - 10 * HOUR_IN_SECONDS || $t < $a - 45 * DAY_IN_SECONDS || $id < 501 || $id >= 7001 || ($id >= 600 && $id < 811)) { continue; }
             if (preg_match('/navid|nochebuena|posada|santa|pi[ñn]ata|a[ñn]o nuevo|reyes|buen fin|regalo/iu', $p['tg'] . ' ' . uobuf_titulo($p))) { continue; } /* de temporada no */
             $cand[$id] = $t;
         }
