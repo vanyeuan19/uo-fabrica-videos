@@ -6,7 +6,7 @@
             '👀 Échenle un ojo a {este} {sust}, a mí me {llamo} la atención 👇',
             '💡 Por si les sirve: miren {este} {sust} 👇',
             '😮 Miren nada más {este} {sust}, ¡chéquen{los}! 👇',
-            '👉 {Este} {sust} me {gusto} para compartírselos, denle una mirada 👇',
+            '👉 {Este} {sust} me {gusto} para compartírse{los}, denle una mirada 👇',
             '🛍️ Si andaban pensando en {un} {sust}, miren {este} 👇',
             '🤩 Me topé con {este} {sust} y se {los} tenía que compartir 👇',
             '👀 ¿Qué les {parece} {este} {sust}? Ahí se {los} dejo 👇',
