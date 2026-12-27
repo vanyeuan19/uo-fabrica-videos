@@ -1,0 +1,28 @@
+{
+    "estilo": "F",
+    "col": "#c0392b",
+    "w": [
+        "PAGAR",
+        "CASE",
+        "TAS"
+    ],
+    "wf": "PAGO CON CODI EN CASETAS",
+    "sec": "Noticias de ahorro",
+    "g": "Pagar casetas con CoDi",
+    "tit": [
+        {
+            "e": "CASETAS HABILITADAS",
+            "t": "Conoce dónde se puede pagar"
+        },
+        {
+            "e": "PASO A PASO",
+            "t": "Así funciona el sistema digital"
+        },
+        {
+            "e": "COBRO EXTRA",
+            "t": "Averigua si aplican comisiones"
+        }
+    ],
+    "imgs": [],
+    "foto": "foto.jpg"
+}
