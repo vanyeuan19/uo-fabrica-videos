@@ -1,0 +1,78 @@
+{
+    "id": 31897,
+    "marca": "Marshall",
+    "modelo": "Marshall Middleton",
+    "antes": 7999,
+    "precio": 3509.42,
+    "color": "#ff8a1f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/31Zrvd+mk5L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/510V62caFwL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51mqY2Gue+L._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas sonido de treinta y seis grados?",
+            "voz": "¿Quieres un sonido multidireccional que llene cualquier espacio?",
+            "sub": "¿Quieres un sonido multidireccional que llene cualquier espacio?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Marshall Middleton",
+            "detalle": "Bocina portátil Bluetooth",
+            "voz": "Conoce la bocina Marshall Middleton en negro y latón, perfecta para quienes buscan audio espacial superior.",
+            "sub": "Conoce la bocina Marshall Middleton en negro y latón, perfecta para quienes buscan audio espacial superior."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "True Stereophonic",
+                    "Sonido espacial y binaural de 360 grados"
+                ],
+                [
+                    "",
+                    "Conexión Bluetooth",
+                    "Emparejamiento fácil con botón dedicado"
+                ],
+                [
+                    "",
+                    "App oficial",
+                    "Usa la aplicación Marshall Bluetooth para control"
+                ]
+            ],
+            "voz": "Disfruta sonido espacial de 360 grados con True Stereophonic. Conéctate fácil por Bluetooth y contrólala con su aplicación oficial.",
+            "sub": "Disfruta sonido espacial de 360° con True Stereophonic. Conéctate fácil por Bluetooth y contrólala con su aplicación oficial."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Exteriores",
+                "Fiestas",
+                "Casa"
+            ],
+            "voz": "Cómprala en UltraOfertas punto MX para llevar el diseño clásico y el mejor audio portátil a todas partes.",
+            "sub": "Cómprala en UltraOfertas.mx para llevar el diseño clásico y el mejor audio portátil a todas partes."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba siete mil novecientos noventa y nueve pesos. Hoy está en tres mil quinientos nueve pesos. Te ahorras cuatro mil cuatrocientos noventa.",
+            "sub": "Antes $7,999. Hoy $3,509. Te ahorras $4,490."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
