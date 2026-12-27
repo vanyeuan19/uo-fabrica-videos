@@ -1,0 +1,29 @@
+{
+ "id": "859",
+ "personajes": {
+  "narradora": {
+   "banco": "narradora",
+   "voz": "Mexican woman around 30, native Mexico City accent, relaxed natural human voice, chatting with a close friend at home, easy smile, normal conversational pace. Not a narrator, not an announcer.",
+   "muestra": "Oye, ¿te acuerdas de la casa de mi abuelita? Pues fíjate que ayer pasé por ahí, ¡y seguía igualita! Hasta la puerta azul... me dio mucho gusto, la verdad.",
+   "viveza": 4.5,
+   "frases": {
+    "01": "El perro del vecino...",
+    "02": "la licuadora...",
+    "03": "¡y el camión del gas!",
+    "04": "Estos audífonos bajan todo ese ruido.",
+    "05": "Y aguantan hasta cincuenta horas, con la cancelación prendida.",
+    "06": "¿Se te olvidó cargarlos? Diez minutos, y tienes cuatro horas más.",
+    "07": "Hoy están en oferta. Búscalos en UltraOfertas."
+   },
+   "tono": {
+    "01": "annoyed, funny, tired",
+    "02": "more annoyed, funny",
+    "03": "exasperated, comedic, loud",
+    "04": "relieved, calm, soft",
+    "05": "impressed, natural",
+    "06": "playful, like telling a friend",
+    "07": "friendly, smiling"
+   }
+  }
+ }
+}
