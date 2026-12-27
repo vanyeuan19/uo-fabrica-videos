@@ -1,0 +1,76 @@
+{
+    "id": 31854,
+    "marca": "UltraOfertas",
+    "modelo": "Audífonos Call Center",
+    "antes": 619.8,
+    "precio": 156.6,
+    "color": "#22e584",
+    "voz": "Kore",
+    "pie": "#Publicidad · Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/ultraofertas.mx\/wp-content\/uploads\/2026\/12\/D_NQ_NP_670522-CBT118709878328_102026-O-audifonos-alambricos-diadema-call-center-con-microfono.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Trabajas todo el día en llamadas?",
+            "voz": "¿Trabajas todo el día en llamadas telefónicas?",
+            "sub": "¿Trabajas todo el día en llamadas telefónicas?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_0.jpg",
+            "rotulo": "Audífonos Call Center",
+            "detalle": "Ideal para llamadas largas",
+            "voz": "Estos audífonos con diadema y micrófono integrado son para ti si pasas horas en atención al cliente.",
+            "sub": "Estos audífonos con diadema y micrófono integrado son para ti si pasas horas en atención al cliente."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_0.jpg",
+            "specs": [
+                [
+                    "",
+                    "Conexión",
+                    "Alámbrica estable sin interferencias"
+                ],
+                [
+                    "",
+                    "Micrófono",
+                    "Optimizado para captar voz"
+                ],
+                [
+                    "",
+                    "Diseño",
+                    "Para uso prolongado en oficina"
+                ]
+            ],
+            "voz": "Disfruta conexión alámbrica estable. Cuenta con micrófono optimizado para voz. Su diseño es para uso prolongado.",
+            "sub": "Disfruta conexión alámbrica estable. Cuenta con micrófono optimizado para voz. Su diseño es para uso prolongado."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Llamadas",
+                "Oficina",
+                "Soporte"
+            ],
+            "voz": "Conviene comprarlos por su gran precio actual y su conexión constante sin interrupciones para profesionales.",
+            "sub": "Conviene comprarlos por su gran precio actual y su conexión constante sin interrupciones para profesionales."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba seiscientos veinte pesos. Hoy está en ciento cincuenta y siete pesos. Te ahorras cuatrocientos sesenta y tres.",
+            "sub": "Antes $620. Hoy $157. Te ahorras $463."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
