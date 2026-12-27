@@ -1,0 +1,31 @@
+{
+    "estilo": "G",
+    "col": "#2b50aa",
+    "w": [
+        "PAN",
+        "TA",
+        "LLAS"
+    ],
+    "wf": "PANTALLAS",
+    "sec": "Tecnología",
+    "g": "Cómo elegir una pantalla",
+    "tit": [
+        {
+            "e": "TAMAÑO IDEAL",
+            "t": "¿Qué tamaño de pantalla necesito para mi sala?"
+        },
+        {
+            "e": "TECNOLOGÍA 4K",
+            "t": "¿Qué significa 4K y vale la pena?"
+        },
+        {
+            "e": "TIPOS DE PANEL",
+            "t": "¿Qué diferencia hay entre LED, QLED y Mini LED?"
+        }
+    ],
+    "imgs": [
+        "p1.jpg",
+        "p2.jpg",
+        "p3.jpg"
+    ]
+}
