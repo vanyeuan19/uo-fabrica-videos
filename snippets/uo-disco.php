@@ -55,7 +55,7 @@ function uodisco_fab_activa($v) {
     $c['activo'] = $v ? 1 : 0; update_option('uofab_auto_cfg', $c, false);
 }
 /* 27 dic: la cuota se llenó entre dos revisiones y quedaron imágenes vacías. Ahora se mide cada hora y se avisa al 85 %, antes de llenarse */
-function uodisco_uso() { if (!function_exists('shell_exec')) { return null; } $q = (string) @shell_exec('quota -w 2>/dev/null'); if (!preg_match('~^\s*/dev/\S+\s+(\d+)\*?\s+(\d+)\s+(\d+)~m', $q, $m) || (int) $m[3] < 1) { return null; } return array('usado_gb' => round($m[1] / 1048576, 1), 'tope_gb' => round($m[3] / 1048576, 1), 'pct' => (int) round($m[1] * 100 / $m[3])); }
+function uodisco_uso() { $f = dirname(rtrim(ABSPATH, '/')) . '/.uo-cuota'; /* lo escribe root cada hora: PHP no puede preguntar la cuota */ if (!is_readable($f) || time() - (int) filemtime($f) > 4 * HOUR_IN_SECONDS) { return null; } $q = (string) file_get_contents($f); if (!preg_match('~^\s*/dev/\S+\s+(\d+)\*?\s+(\d+)\s+(\d+)~m', $q, $m) || (int) $m[3] < 1) { return null; } return array('usado_gb' => round($m[1] / 1048576, 1), 'tope_gb' => round($m[3] / 1048576, 1), 'pct' => (int) round($m[1] * 100 / $m[3])); }
 function uodisco_cuota() {
     $u = uodisco_uso(); if (!$u) { return; } update_option('uodisco_uso', $u + array('t' => time()), false); if ($u['pct'] < 85) { return; }
     if (time() - (int) get_option('uodisco_av85') > 3 * DAY_IN_SECONDS) { update_option('uodisco_av85', time(), false); uodisco_avisa('va al ' . $u['pct'] . ' %', 'Tu sitio usa ' . $u['usado_gb'] . ' de ' . $u['tope_gb'] . " GB. Todavía se puede guardar todo, pero conviene ampliar el espacio o borrar videos viejos.\n" . admin_url('admin-ajax.php?action=uodisco'), true); }
