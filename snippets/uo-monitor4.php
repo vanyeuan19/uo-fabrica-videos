@@ -99,7 +99,7 @@ function uomon4_revisa() {
         if (!($a->base > 0)) { $wpdb->update(uomon4_t(), array('base' => $p), array('id' => $a->id)); $a->base = $p; }
         $si = $a->tipo === 'pct' ? $p <= $a->base * (1 - $a->meta / 100) : $p <= (float) $a->meta; if (!$si || ($a->aviso_p > 0 && $p >= 0.98 * $a->aviso_p)) { continue; }
         $l = uomon4_enlace($r->asin, $r->source_url ?: $a->url); if ($l === '') { continue; }
-        uomon4_avisa($a, "🔔 ¡Bajó de precio!\n\n" . wp_trim_words($r->title, 18, '…') . "\nAhora: " . uomon4_m($p) . ' en ' . uomon4_nombre($r) . ($a->base > $p ? "\nCuando creaste la alerta: " . uomon4_m($a->base) : ''), $l, 'Ver en ' . uomon4_nombre($r), $p) ? $n++ : $err++; }
+        uomon4_avisa($a, "🔔 ¡Bajó de precio!\n\n" . wp_trim_words($r->title, 18, '…') . "\nAhora: " . uomon4_m($p) . ' en ' . uomon4_nombre($r) . ($a->base > $p && !uomon4_es_ama($r->asin) ? "\nCuando creaste la alerta: " . uomon4_m($a->base) : ''), $l, 'Ver en ' . uomon4_nombre($r), $p) ? $n++ : $err++; }
     $wpdb->query("DELETE FROM " . uomon4_t() . " WHERE channel='uo_tg' AND confirmed=0 AND tipo IS NOT NULL AND created_at<DATE_SUB('$ah', INTERVAL 3 DAY)");
     update_option('uomon4_ult', array('hora' => $ah, 'avisos' => $n, 'errores' => $err), false); return $n;
 }
@@ -132,7 +132,7 @@ add_filter('rest_request_before_callbacks', function ($res, $h, $req) {
 function uomon4_ajax() {
     if (!uomon4_on()) { wp_send_json(array('ok' => false, 'm' => 'Las alertas no están disponibles ahora.')); } $op = sanitize_key($_POST['op'] ?? ''); $usr = get_current_user_id();
     if ($op === 'ficha') { /* el buscador manda aquí los enlaces: el cortafuegos corta los https:// dentro de la dirección */ $ip = 'uomon4_f_' . md5((string) ($_SERVER['REMOTE_ADDR'] ?? '')); $n = (int) get_transient($ip); if ($n >= 60) { wp_send_json(array('ok' => false, 'm' => 'Buscaste muchos enlaces seguidos. Espera una hora.')); } set_transient($ip, $n + 1, HOUR_IN_SECONDS);
-        $c = uomon4_clave(wp_unslash((string) ($_POST['q'] ?? ''))); if (is_string($c)) { wp_send_json(array('ok' => false, 'm' => $c)); } $f = uomon4_fila($c[0]); wp_send_json(array('ok' => true, 'ir' => !$f && $c[2] === 'Amazon' ? home_url('/ofertas/?asin=' . $c[0]) : add_query_arg(array('ver' => 'alertas', 'q' => rawurlencode($f ? $c[0] : preg_replace('~^https?://~i', '', $c[1]))), home_url('/ofertas/')))); }
+        $c = uomon4_clave(wp_unslash((string) ($_POST['q'] ?? ''))); if (is_string($c)) { wp_send_json(array('ok' => false, 'm' => $c)); } $f = uomon4_fila($c[0]); wp_send_json(array('ok' => true, 'ir' => !$f && $c[2] === 'Amazon' ? home_url('/ofertas/?asin=' . $c[0]) : add_query_arg(array('ver' => 'alertas', 'pr' => rawurlencode($f ? $c[0] : preg_replace('~^https?://~i', '', $c[1]))), home_url('/ofertas/')))); }
     if (!wp_verify_nonce($_POST['n'] ?? '', 'uomon4')) { wp_send_json(array('ok' => false, 'm' => 'La página venció. Recárgala e inténtalo de nuevo.')); }
     if ($op === 'quitar' && $usr) { global $wpdb; $wpdb->update(uomon4_t(), array('unsubscribed' => 1), array('id' => (int) $_POST['id'], 'usr' => $usr, 'channel' => 'uo_web')); wp_send_json(array('ok' => true)); }
     $ip = 'uomon4_ip_' . md5((string) ($_SERVER['REMOTE_ADDR'] ?? '')); $n = (int) get_transient($ip); if ($n >= 15) { wp_send_json(array('ok' => false, 'm' => 'Creaste muchas alertas seguidas. Espera una hora.')); } set_transient($ip, $n + 1, HOUR_IN_SECONDS);

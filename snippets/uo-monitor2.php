@@ -183,7 +183,7 @@ function uomon2_buscar($q) {
     if (preg_match('~^https?://~i', $q)) {
         $h = strtolower((string) parse_url($q, PHP_URL_HOST));
         if (strpos($h, 'ultraofertas.mx') !== false) { wp_safe_redirect(esc_url_raw($q)); exit; }
-        if (function_exists('uomon4_clave') && uomon4_on()) { $c4 = uomon4_clave($q); if (is_array($c4) && (uomon4_fila($c4[0]) || !in_array($c4[2], array('Amazon', 'Mercado Libre'), true))) { wp_safe_redirect(home_url('/ofertas/?ver=alertas&q=' . rawurlencode($c4[1]))); exit; } } /* 27 dic: ficha con alerta */
+        if (function_exists('uomon4_clave') && uomon4_on()) { $c4 = uomon4_clave($q); if (is_array($c4) && (uomon4_fila($c4[0]) || !in_array($c4[2], array('Amazon', 'Mercado Libre'), true))) { wp_safe_redirect(home_url('/ofertas/?ver=alertas&pr=' . rawurlencode(uomon4_fila($c4[0]) ? $c4[0] : preg_replace('~^https?://~i', '', $c4[1])))); exit; } } /* 27 dic: ficha con alerta */
         wp_safe_redirect(home_url('/ofertas/?asin=' . rawurlencode($q))); exit;
     }
     if (preg_match('/^B0[A-Z0-9]{8}$/i', $q)) { wp_safe_redirect(home_url('/ofertas/?asin=' . rawurlencode(strtoupper($q)))); exit; }
@@ -224,7 +224,7 @@ function uomon2_render() {
     $tienda = isset($_GET['tienda']) ? sanitize_title(wp_unslash($_GET['tienda'])) : '';
     $orden = isset($_GET['orden']) ? sanitize_key($_GET['orden']) : 'desc';
     $buscar = isset($_GET['buscar']) ? sanitize_text_field(wp_unslash($_GET['buscar'])) : '';
-    $q4 = isset($_GET['q']) ? sanitize_text_field(wp_unslash($_GET['q'])) : '';
+    $q4 = isset($_GET['pr']) ? sanitize_text_field(wp_unslash($_GET['pr'])) : '';
     $res = $buscar !== '' ? uomon2_buscar($buscar) : null;
     if ($tienda !== '') { $ver = 'tiendas'; }
 
