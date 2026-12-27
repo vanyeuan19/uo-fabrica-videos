@@ -1,0 +1,30 @@
+{
+    "estilo": "H",
+    "col": "#b0164f",
+    "w": [
+        "MAQUI",
+        "LLAJE"
+    ],
+    "wf": "MAQUILLAJE",
+    "sec": "Moda y belleza",
+    "g": "Belleza por menos de $300",
+    "tit": [
+        {
+            "e": "MARCAS",
+            "t": "Encuentra maquillaje por menos de trescientos"
+        },
+        {
+            "e": "PROTECCIÓN",
+            "t": "Usa bloqueador solar en invierno también"
+        },
+        {
+            "e": "COMPRAS",
+            "t": "Consejos para comprar belleza en línea"
+        }
+    ],
+    "imgs": [
+        "p1.jpg",
+        "p2.jpg",
+        "p3.jpg"
+    ]
+}
