@@ -1,0 +1,76 @@
+{
+    "id": 31641,
+    "marca": "",
+    "modelo": "Organizador Extraíble Ollas",
+    "antes": 274,
+    "precio": 211,
+    "color": "#ff8a1f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/ultraofertas.mx\/wp-content\/uploads\/2026\/12\/17865479796629640c63716d4ad7101d1c784552b2_square_thumbnail_900x.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Cansado de amontonar sartenes?",
+            "voz": "¿Cansado de amontonar sartenes en la cocina?",
+            "sub": "¿Cansado de amontonar sartenes en la cocina?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_0.jpg",
+            "rotulo": "Organizador Extraíble Ollas",
+            "detalle": "Para gabinetes de cocina",
+            "voz": "Conoce este organizador extraíble para ollas, sartenes y tapas, perfecto para mantener todo en orden dentro de tus gabinetes.",
+            "sub": "Conoce este organizador extraíble para ollas, sartenes y tapas, perfecto para mantener todo en orden dentro de tus gabinetes."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_0.jpg",
+            "specs": [
+                [
+                    "",
+                    "Sistema extraíble",
+                    "Desliza la estructura hacia el exterior"
+                ],
+                [
+                    "",
+                    "Acceso fácil",
+                    "Alcanza sin vaciar medio mueble"
+                ],
+                [
+                    "",
+                    "Cero rayones",
+                    "Evita que los utensilios choquen"
+                ]
+            ],
+            "voz": "Desliza la estructura para alcanzar el fondo con facilidad. Olvídate de cargar pilas pesadas de sartenes. Evita rayones y ruido diario.",
+            "sub": "Desliza la estructura para alcanzar el fondo con facilidad. Olvídate de cargar pilas pesadas de sartenes. Evita rayones y ruido diario."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Gabinete",
+                "Cocina",
+                "Ollas"
+            ],
+            "voz": "Cómpralo en UltraOfertas para aprovechar mejor el espacio interior de tus gabinetes y tener todo a la mano.",
+            "sub": "Cómpralo en UltraOfertas para aprovechar mejor el espacio interior de tus gabinetes y tener todo a la mano."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba doscientos setenta y cuatro pesos. Hoy está en doscientos once pesos. Te ahorras sesenta y tres.",
+            "sub": "Antes $274. Hoy $211. Te ahorras $63."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
