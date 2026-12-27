@@ -113,9 +113,9 @@ function uomon2_historial($tipo) {
     if (is_array($c)) { return $c; }
     global $wpdb; $p = $wpdb->prefix;
     $cond = $tipo === 'errores' ? 't.last_price <= 0.6 * s.avgp' : 't.last_price < s.minp AND t.last_price <= 0.92 * s.avgp';
-    $rows = $wpdb->get_results("SELECT t.asin, t.title, t.thumbnail_url, t.last_price, t.store, t.source_url, t.post_id, s.avgp, s.minp, s.n
+    $rows = $wpdb->get_results("SELECT t.asin, t.title, t.thumbnail_url, t.last_price, t.store, t.source_url, t.post_id, s.avgp, s.minp, s.n, s.d0
         FROM {$p}uopm_tracked_asins t
-        JOIN (SELECT asin, AVG(price) avgp, MIN(price) minp, COUNT(*) n FROM {$p}uopm_price_log
+        JOIN (SELECT asin, AVG(price) avgp, MIN(price) minp, COUNT(*) n, MIN(checked_at) d0 FROM {$p}uopm_price_log
               WHERE price > 0 AND checked_at >= DATE_SUB(NOW(), INTERVAL 90 DAY) AND checked_at < DATE_SUB(NOW(), INTERVAL 1 DAY)
               GROUP BY asin HAVING COUNT(*) >= 5) s ON s.asin = t.asin
         WHERE t.active = 1 AND t.last_in_stock = 1 AND t.last_price > 0 AND t.last_checked_at >= DATE_SUB(NOW(), INTERVAL 2 DAY) AND $cond
@@ -132,7 +132,7 @@ function uomon2_historial($tipo) {
         $avg = (float) $r['avgp'];
         $out[] = array('t' => wp_trim_words($r['title'], 18, '…'), 'u' => $u, 'i' => $img, 'p' => (float) $r['last_price'], 'a' => round($avg, 2),
             'd' => (int) round(100 - (float) $r['last_price'] * 100 / max(1, $avg)), 's' => $ali ? 'AliExpress' : ((string) $r['store'] !== '' && stripos((string) $r['store'], 'amazon') === false ? (string) $r['store'] : 'Amazon'), 'l' => '', /* 15 dic: tiendas de la PC de casa (uohist, 706) */
-            'x' => $tipo === 'errores' ? 'Error de precio' : 'Mínimo histórico', 'n' => 'Precio habitual ' . uomon2_money($avg) . ' · ' . (int) $r['n'] . ' lecturas', 'v' => 0, 'f' => 0);
+            'x' => $tipo === 'errores' ? 'Error de precio' : (strtotime((string) $r['d0']) < time() - 85 * DAY_IN_SECONDS ? 'Mínimo en 90 días' : 'Más bajo desde el ' . date_i18n('j M', strtotime((string) $r['d0']))), 'n' => 'Precio habitual ' . uomon2_money($avg) . ' · ' . (int) $r['n'] . ' lecturas', 'v' => 0, 'f' => 0);
     }
     set_transient($ck, $out, 20 * MINUTE_IN_SECONDS);
     return $out;
@@ -183,6 +183,7 @@ function uomon2_buscar($q) {
     if (preg_match('~^https?://~i', $q)) {
         $h = strtolower((string) parse_url($q, PHP_URL_HOST));
         if (strpos($h, 'ultraofertas.mx') !== false) { wp_safe_redirect(esc_url_raw($q)); exit; }
+        if (function_exists('uomon4_clave') && uomon4_on()) { $c4 = uomon4_clave($q); if (is_array($c4) && (uomon4_fila($c4[0]) || !in_array($c4[2], array('Amazon', 'Mercado Libre'), true))) { wp_safe_redirect(home_url('/ofertas/?ver=alertas&q=' . rawurlencode($c4[1]))); exit; } } /* 27 dic: ficha con alerta */
         wp_safe_redirect(home_url('/ofertas/?asin=' . rawurlencode($q))); exit;
     }
     if (preg_match('/^B0[A-Z0-9]{8}$/i', $q)) { wp_safe_redirect(home_url('/ofertas/?asin=' . rawurlencode(strtoupper($q)))); exit; }
@@ -223,6 +224,7 @@ function uomon2_render() {
     $tienda = isset($_GET['tienda']) ? sanitize_title(wp_unslash($_GET['tienda'])) : '';
     $orden = isset($_GET['orden']) ? sanitize_key($_GET['orden']) : 'desc';
     $buscar = isset($_GET['buscar']) ? sanitize_text_field(wp_unslash($_GET['buscar'])) : '';
+    $q4 = isset($_GET['q']) ? esc_url_raw(wp_unslash($_GET['q'])) : ''; if ($q4 === '' && isset($_GET['q'])) { $q4 = sanitize_text_field(wp_unslash($_GET['q'])); }
     $res = $buscar !== '' ? uomon2_buscar($buscar) : null;
     if ($tienda !== '') { $ver = 'tiendas'; }
 
@@ -237,12 +239,12 @@ function uomon2_render() {
 
     $err = uomon2_historial('errores'); $min = uomon2_historial('minimos');
     global $wpdb; $vig = (int) get_transient('uomon2_vig');
-    if (!$vig) { $vig = (int) $wpdb->get_var("SELECT COUNT(*) FROM {$wpdb->prefix}uopm_tracked_asins WHERE active = 1"); set_transient('uomon2_vig', $vig, HOUR_IN_SECONDS); }
+    if (!$vig) { $vig = (int) $wpdb->get_var("SELECT COUNT(*) FROM {$wpdb->prefix}uopm_tracked_asins WHERE active = 1 AND last_checked_at > DATE_SUB(NOW(), INTERVAL 7 DAY)"); set_transient('uomon2_vig', $vig, HOUR_IN_SECONDS); }
 
     status_header(200); nocache_headers();
     get_header();
     $base = home_url('/ofertas/');
-    $tabs = array('destacadas' => array('🔥', 'Destacadas'), 'errores' => array('🚨', 'Errores de precio'), 'minimos' => array('📉', 'Mínimos históricos'), 'tiendas' => array('🏬', 'Por tienda'), 'viajes' => array('✈️', 'Viajes'));
+    $tabs = array('destacadas' => array('🔥', 'Destacadas'), 'errores' => array('🚨', 'Errores de precio'), 'minimos' => array('📉', 'Mínimos históricos'), 'alertas' => array('🔔', 'Alertas'), 'tiendas' => array('🏬', 'Por tienda'), 'viajes' => array('✈️', 'Viajes'));
     ?>
 <style>
 .uom2{--m:#140a2e;--y:#ffc000;--g:#43a047;--p:#7c4dff;--bg:#edeff4;max-width:1200px;margin:0 auto;padding:0 12px 40px;font-family:Poppins,system-ui,sans-serif}
@@ -280,17 +282,18 @@ function uomon2_render() {
 <div class="uom2">
   <div class="uom2-hero">
     <h1>Ofertas monitoreadas</h1>
-    <p>Vigilamos los precios todos los días y solo te enseñamos descuentos reales.</p>
+    <p>Vigilamos los precios todos los días y te mostramos las rebajas de las tiendas más conocidas.</p>
+    <?php if (function_exists('uomon4_pend') && uomon4_pend(get_current_user_id())) { echo '<p><a style="display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:22px;background:#ffc000;color:#111;font-weight:700;text-decoration:none" href="' . esc_url(add_query_arg('ver', 'alertas', $base)) . '">Una de tus alertas se cumplió</a></p>'; } ?>
     <div class="uom2-stats">
       <div class="uom2-stat"><b><?php echo esc_html(number_format($vig)); ?></b>productos vigilados</div>
       <div class="uom2-stat"><b><?php echo count($err); ?></b>errores de precio</div>
       <div class="uom2-stat"><b><?php echo count($min); ?></b>mínimos históricos</div>
     </div>
     <form class="uom2-search" method="get" action="<?php echo esc_url($base); ?>">
-      <input type="search" name="buscar" value="<?php echo esc_attr($buscar); ?>" placeholder="Busca «audífonos», pega un enlace o un código ULTRA-…" aria-label="Buscar ofertas">
+      <input type="search" name="buscar" value="<?php echo esc_attr($buscar); ?>" placeholder="Busca «audífonos» o pega un enlace" aria-label="Buscar ofertas">
       <button type="submit">Buscar</button>
     </form>
-    <div class="uom2-ayuda">Funciona con palabras, enlaces de Amazon, Mercado Libre o AliExpress, un ASIN o el código ULTRA- de nuestras publicaciones.</div>
+    <div class="uom2-ayuda">Pega el enlace de un producto para ver su precio y crear una alerta.</div>
   </div>
 <?php
     if ($res !== null) {
@@ -309,11 +312,13 @@ function uomon2_render() {
             foreach (uomon3_menu() as $t) { echo '<a' . ($tienda === $t['slug'] ? ' class="on"' : '') . ' href="' . esc_url(add_query_arg('tienda', $t['slug'], $base)) . '"><img loading="lazy" src="' . esc_url($t['i']) . '" alt="" width="20" height="20">' . esc_html($t['n']) . '</a>'; }
             echo '</nav><p class="uom2-pub">Publicidad: ganamos una comisión si compras desde estos enlaces. Los precios cambian; confírmalo en la tienda.</p>';
         }
-        if ($ver === 'errores') {
-            echo '<div class="uom2-h2">Errores de precio</div><p class="uom2-desc">Productos que hoy cuestan 40 % o menos de su precio habitual, comparado con nuestro propio historial de precios. Pueden durar minutos.</p>';
+        if ($ver === 'alertas' && function_exists('uomon4_pantalla') && uomon4_on()) {
+            echo uomon4_pantalla($q4);
+        } elseif ($ver === 'errores') {
+            echo '<div class="uom2-h2">Errores de precio</div><p class="uom2-desc">Productos que hoy cuestan al menos 40 % menos que su precio habitual, comparado con nuestro propio historial de precios. Pueden durar minutos.</p>';
             echo uomon2_cards($err, '🔎 Ahora mismo no hay ningún error de precio confirmado.<br>Revisamos los precios todo el día; cuando aparezca uno, sale aquí y en nuestro <a href="https://t.me/UltraOfertasMXCanal">canal de Telegram</a>.');
         } elseif ($ver === 'minimos') {
-            echo '<div class="uom2-h2">Mínimos históricos</div><p class="uom2-desc">Hoy están en su precio más bajo de los últimos 90 días según nuestro historial.</p>';
+            echo '<div class="uom2-h2">Mínimos históricos</div><p class="uom2-desc">Hoy están en el precio más bajo que hemos registrado. Si llevamos menos de 90 días siguiendo un producto, la tarjeta dice desde cuándo.</p>';
             echo uomon2_cards($min, 'Hoy ningún producto está en su mínimo histórico. Vuelve más tarde.');
         } elseif ($ver === 'tiendas') {
             if ($tienda === '') { echo '<div class="uom2-h2">Ofertas por tienda</div><p class="uom2-desc">Elige una tienda.</p>'; }

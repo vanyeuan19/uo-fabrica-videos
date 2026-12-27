@@ -30,7 +30,7 @@ function uomon3_calcula() {
     $h = array(); foreach ((array) $wpdb->get_results("SELECT asin,AVG(price) a,MAX(price) x,COUNT(*) n,DATEDIFF(MAX(checked_at),MIN(checked_at)) d FROM {$p}uopm_price_log WHERE price>0 AND checked_at>=DATE_SUB(NOW(), INTERVAL 60 DAY) AND checked_at<DATE_SUB('" . current_time('mysql') . "', INTERVAL 20 HOUR) GROUP BY asin HAVING COUNT(*)>=4", ARRAY_A) as $x) { $h[$x['asin']] = $x; }
     foreach ($rows as $r) {
         $casa = $r['m'] === 'casa'; $k = uomon3_clave($casa ? $r['store'] : (strpos($r['asin'], 'ali_') === 0 ? 'AliExpress' : 'Amazon')); if ($k === '') { continue; }
-        $t = trim($r['title']); if (mb_strlen($t) < 14 || preg_match($no, $t)) { continue; } $pr = (float) $r['pr']; $li = $casa ? (float) $r['li'] : 0; $x = $h[$r['asin']] ?? null; $a = 0; $hi = 0;
+        $t = trim($r['title']); if (mb_strlen($t) < 14 || preg_match($no, $t)) { continue; } $pr = (float) $r['pr']; $li = $casa || $k === 'amazon' ? (float) $r['li'] : 0; $x = $k === 'amazon' ? null : ($h[$r['asin']] ?? null); /* Amazon: su precio de lista oficial (API), no nuestro historial */ $a = 0; $hi = 0;
         if ($x && $x['n'] >= 4 && (float) $x['a'] >= 1.1 * $pr && (float) $x['a'] <= 1.8 * $pr) { $a = (float) $x['a']; $hi = 1; }
         elseif ($li >= 1.12 * $pr && $li <= ($k === 'mercado-libre' ? 2 : 2.4) * $pr && !($x && $x['n'] >= 5 && $x['d'] >= 14 && (float) $x['x'] <= 1.05 * $pr)) { $a = $li; }
         if (!$a) { continue; } $d = (int) round(100 - $pr * 100 / $a); if ($d < 10) { continue; }
@@ -58,10 +58,10 @@ function uomon3_lista($tienda = '', $orden = 'desc') {
     foreach ($g as $k => $l) { $ya = array(); $l = array_values(array_filter($l, function ($x) use (&$ya) { if (isset($ya[$x['u']])) { return false; } return $ya[$x['u']] = true; }));
         usort($l, function ($x, $y) use ($orden) { if ($orden === 'nuevas') { return $y['f'] <=> $x['f']; } if ($orden === 'populares') { return $y['v'] <=> $x['v'] ?: $y['d'] <=> $x['d']; } return min(45, $y['d']) + 7 * log10(max(10, $y['p'])) + min(6, $y['v'] / 20) <=> min(45, $x['d']) + 7 * log10(max(10, $x['p'])) + min(6, $x['v'] / 20); }); $g[$k] = $l; }
     $o = array(); if ($tienda !== '') { $o = array_slice($g[$tienda] ?? array(), 0, 160); } else { while (count($o) < 240) { $m = 0; foreach ($T as $k => $t) { for ($i = 0; $i < $t[2]; $i++) { if (!empty($g[$k])) { $o[] = array_shift($g[$k]); $m = 1; } } } if (!$m) { break; } } }
-    set_transient($ck, $o, 10 * MINUTE_IN_SECONDS); return $o;
+    set_transient($ck, $o, 45 * MINUTE_IN_SECONDS); return $o;
 }
 function uomon3_menu() { $c = get_transient('uomon3_menu'); if (is_array($c)) { return $c; } $o = array();
-    foreach (uomon3_tiendas() as $k => $t) { $n = count(uomon3_lista($k)); if ($n) { $o[] = array('slug' => $k, 'n' => $t[0], 'c' => $n, 'i' => 'https://www.google.com/s2/favicons?domain=' . $t[3] . '&sz=64'); } } set_transient('uomon3_menu', $o, 15 * MINUTE_IN_SECONDS); return $o; }
+    foreach (uomon3_tiendas() as $k => $t) { $n = count(uomon3_lista($k)); if ($n) { $o[] = array('slug' => $k, 'n' => $t[0], 'c' => $n, 'i' => 'https://www.google.com/s2/favicons?domain=' . $t[3] . '&sz=64'); } } set_transient('uomon3_menu', $o, 50 * MINUTE_IN_SECONDS); return $o; }
 function uomon3_on() { return !get_option('uomon3_off') && !empty(get_option('uomon3_reb')['l']); }
 
 /* ---------- precio anterior que muestra la tienda ---------- */
@@ -100,7 +100,7 @@ function uomon3_listas() {
 }
 add_filter('cron_schedules', function ($s) { $s['uomon3_30'] = array('interval' => 1800, 'display' => 'Cada 30 minutos (monitor)'); return $s; });
 add_action('init', function () { if (!wp_next_scheduled('uomon3_ev')) { wp_schedule_event(time() + 420, 'uomon3_30', 'uomon3_ev'); } }, 20);
-add_action('uomon3_ev', function () { if (get_option('uomon3_off') || get_option('uo_pausa_trabajos')) { return; } if (get_transient('uomon3_lock')) { return; } set_transient('uomon3_lock', 1, 600); uomon3_relleno(800); if ((int) gmdate('i') < 30 || get_option('uomon3_el_i') === false) { uomon3_elektra(3); } uomon3_calcula(); delete_transient('uomon3_menu'); delete_transient('uomon3_lock'); });
+add_action('uomon3_ev', function () { if (get_option('uomon3_off') || get_option('uo_pausa_trabajos')) { return; } if (get_transient('uomon3_lock')) { return; } set_transient('uomon3_lock', 1, 600); uomon3_relleno(800); if ((int) gmdate('i') < 30 || get_option('uomon3_el_i') === false) { uomon3_elektra(3); } uomon3_calcula(); delete_transient('uomon3_menu'); uomon3_menu(); uomon3_lista(); delete_transient('uomon3_lock'); });
 add_action('wp_ajax_uomon3', function () { if (!current_user_can('manage_options')) { wp_send_json(array('ok' => false), 403); } $op = sanitize_key($_GET['op'] ?? 'estado');
     if ($op === 'correr') { delete_transient('uomon3_menu'); wp_send_json(uomon3_calcula()); } if ($op === 'elektra') { wp_send_json(array('guardados' => uomon3_elektra(2))); } if ($op === 'listas') { update_option('uofc_listas', uomon3_listas(), false); wp_send_json(array('listas' => count(uomon3_listas()))); }
     wp_send_json(array('ok' => true, 'est' => get_option('uomon3_est'), 'elektra_err' => get_option('uomon3_el_err'), 'prox' => wp_date('H:i', (int) wp_next_scheduled('uomon3_ev')), 'listas' => is_array(get_option('uofc_listas')) ? count(get_option('uofc_listas')) : 0)); });
