@@ -1,0 +1,27 @@
+{
+ "_ref": [
+  "banco",
+  "luz"
+ ],
+ "02": {
+  "mos": 3.449,
+  "viva": 5.67,
+  "texto": 1.0,
+  "oye": " a una misión familiar, abuelito.",
+  "dur": 2.62
+ },
+ "03": {
+  "mos": 2.989,
+  "viva": 4.5,
+  "texto": 1.0,
+  "oye": " llevó un peluche, dos galletas y una piedra simpática.",
+  "dur": 4.26
+ },
+ "05": {
+  "mos": 2.903,
+  "viva": 5.48,
+  "texto": 1.0,
+  "oye": " Voy con mi tía. Vive enfrente.",
+  "dur": 2.6
+ }
+}
