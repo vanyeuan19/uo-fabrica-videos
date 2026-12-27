@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>UltraOfertas</title><link rel="stylesheet" href="ventana.css"></head>
+<body>
+<header><img src="iconos/si-48.png" alt="" width="32" height="32"><strong>UltraOfertas</strong><a id="cuenta" href="https://ultraofertas.mx/mi-cashback/" target="_blank">Mi cashback</a></header>
+<main>
+  <section id="permiso" hidden>
+    <h1>Antes de empezar</h1>
+    <p>Cuando abras esta ventana en una tienda, preguntamos a ultraofertas.mx por la página que estás viendo para mostrarte su precio, cupones y cashback. No guardamos qué páginas miras y no consultamos nada mientras la ventana está cerrada.</p>
+    <p>Si activas cashback, usamos un enlace de afiliado y ganamos una comisión.</p>
+    <button class="p" id="acepto">Entendido</button>
+    <p class="s"><a href="privacidad.html" target="_blank">Aviso de privacidad de la extensión</a></p>
+  </section>
+  <div id="todo" hidden>
+    <section id="tienda" hidden></section>
+    <section id="precio" hidden></section>
+    <section id="otras" hidden></section>
+    <section id="cupones" hidden></section>
+    <form id="busca" role="search"><input type="search" name="q" minlength="3" maxlength="80" placeholder="Buscar ofertas" aria-label="Buscar ofertas"><button>Buscar</button></form>
+    <section id="lista"></section>
+    <section id="ajuste"><label><input type="checkbox" id="avisar"><span><b>Avisarme al entrar a una tienda</b>Muestra un aviso pequeño donde hay cashback. El navegador te pedirá permiso para esas tiendas.</span></label></section>
+  </div>
+</main>
+<footer>Los precios pueden cambiar en la tienda. Publicidad: algunos enlaces son de afiliado. <a href="privacidad.html" target="_blank">Privacidad</a></footer>
+<script src="comun.js"></script><script src="ventana.js"></script>
+</body></html>
