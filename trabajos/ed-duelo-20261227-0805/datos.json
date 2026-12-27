@@ -1,0 +1,56 @@
+{
+    "plantilla": "duelo",
+    "color": "#3fb6ff",
+    "pie": "#Publicidad · Precios al momento de publicar; pueden cambiar.",
+    "tts": "gemini",
+    "voz_edge": "es-MX-JorgeNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "titulo": "DUELO",
+            "detalle": "¿Cuál es mejor oferta?",
+            "voz": "Duelo de ofertas. ¿Cuál te llevas?",
+            "sub": "Duelo de ofertas. ¿Cuál te llevas?"
+        },
+        {
+            "tipo": "item",
+            "lado": 1,
+            "img": "img_0.jpg",
+            "nombre": "Arrancador de Batería Portátil EnergyArk 8000A",
+            "antes": 1700,
+            "precio": 439.8,
+            "pct": 74,
+            "tienda": "Mercado Libre",
+            "codigo": "ULTRA-Z3KJ",
+            "voz": "Opción 1: Arrancador de Batería Portátil EnergyArk 8000A, a 440 pesos, con 74 por ciento de descuento.",
+            "sub": "Opción 1: Arrancador de Batería Portátil EnergyArk 8000A, a $440 (-74%)"
+        },
+        {
+            "tipo": "item",
+            "lado": 2,
+            "img": "img_1.jpg",
+            "nombre": "Baseus Qi2 Power Bank 10000 mAh",
+            "antes": 1686.5,
+            "precio": 752.08,
+            "pct": 55,
+            "tienda": "Aliexpress",
+            "codigo": "ULTRA-YQVA",
+            "voz": "Opción 2: Baseus Qi2 Power Bank 10000 mAh, a 752 pesos, con 55 por ciento de descuento.",
+            "sub": "Opción 2: Baseus Qi2 Power Bank 10000 mAh, a $752 (-55%)"
+        },
+        {
+            "tipo": "voto",
+            "titulo": "¿1 o 2?",
+            "voz": "Vota en comentarios: uno o dos.",
+            "sub": "Vota en comentarios: 1 o 2"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "Comenta 1 o 2",
+            "voz": "Los enlaces están en ultraofertas punto eme equis.",
+            "sub": "Los enlaces están en ultraofertas.mx"
+        }
+    ],
+    "voz": "Fenrir",
+    "audio_unico": "voz_completa.wav"
+}
