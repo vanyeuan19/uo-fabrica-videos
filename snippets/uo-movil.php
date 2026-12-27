@@ -64,7 +64,10 @@ add_action('wp_head', function () {
     if (uomv_modo() !== 1 || !is_front_page() || is_paged() || is_customize_preview() || isset($_GET['elementor-preview'])) { return; }
     echo '<link rel="alternate" media="only screen and (max-width: 767px)" href="' . esc_url(home_url('/m/')) . '"><script id="uo-movil-ir" data-no-optimize="1">(function(){try{var q=location.search;if(/[?&]clasico/.test(q))sessionStorage.setItem("uomv_c","1");if(self!==top||sessionStorage.getItem("uomv_c")||!matchMedia("(max-width:767px)").matches)return;sessionStorage.setItem("uomv_r",document.referrer);location.replace("/m/"+q+location.hash)}catch(e){}})()</script>' . "\n";
 }, -9999);
+/* 27 dic 2026: la portada va con prioridad 0 y se quedaba con los enlaces que hacen algo en «/» (?uorec_ir=, ?uocu_ir=, ?uoamz_ir=…): nadie llegaba a la tienda. Con esos parámetros, no se pinta. */
+function uomv_accion() { foreach (array_keys($_GET) as $k) { if (preg_match('/^(uo(?!mv)|codeid|wc-|rest_|feed|sitemap|cbtrkr|mycred|wordfence|_wf|action$|key$)/i', (string) $k)) { return true; } } return false; }
 add_action('template_redirect', function () {
+    if (uomv_accion()) { return; }
     $r = trim((string) wp_parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH), '/'); $fp = $r === '' && uomv_modo() === 2 && is_front_page() && !is_paged() && !is_customize_preview() && !isset($_GET['clasico']) && !isset($_GET['s']) && !isset($_GET['elementor-preview']) && !isset($_GET['preview']) && ($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'POST'; if (!$fp && $r !== 'm' && $r !== 'inicio-movil') { return; }
     if (!defined('DONOTCACHEPAGE')) { define('DONOTCACHEPAGE', true); }
     $k = function_exists('uohw_clave') ? uohw_clave() : ''; $ad = current_user_can('manage_options'); $g = (string) ($_GET['ver'] ?? $_COOKIE['uomv_ver'] ?? ''); $con = !$ad && $k !== '' && $g !== '' && hash_equals($k, $g);
