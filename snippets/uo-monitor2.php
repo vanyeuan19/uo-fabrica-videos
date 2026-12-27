@@ -214,7 +214,7 @@ function uomon2_cards($items, $vacio) {
         $h .= '<div class="uom2-t">' . esc_html($k['t']) . '</div>';
         if ($k['n'] !== '') { $h .= '<div class="uom2-n">' . esc_html($k['n']) . '</div>'; }
         $h .= '<div class="uom2-pr">' . ($k['p'] > 0 ? '<b>' . uomon2_money($k['p']) . '</b>' : '<b class="uom2-cons">Ver precio</b>') . ($k['a'] > 0 ? '<s>' . uomon2_money($k['a']) . '</s>' : '') . '</div>';
-        $h .= '<span class="uom2-btn">' . esc_html($k['b'] ?? ($ext ? 'Ver tour' : 'Ver oferta')) . ' →</span></div></a>';
+        $h .= '<span class="uom2-btn">' . esc_html($k['b'] ?? ($ext ? 'Ver tour' : 'Ver oferta')) . '</span></div></a>';
     }
     return $h . '</div>' . ($tot > 48 ? '<button type="button" class="uom2-mas" onclick="var c=this.previousElementSibling.querySelectorAll(\'.uom2-card[hidden]\');for(var i=0;i<48&&i<c.length;i++)c[i].hidden=false;if(c.length<=48)this.remove()">Ver más ofertas</button>' : '');
 }
@@ -224,7 +224,7 @@ function uomon2_render() {
     $tienda = isset($_GET['tienda']) ? sanitize_title(wp_unslash($_GET['tienda'])) : '';
     $orden = isset($_GET['orden']) ? sanitize_key($_GET['orden']) : 'desc';
     $buscar = isset($_GET['buscar']) ? sanitize_text_field(wp_unslash($_GET['buscar'])) : '';
-    $q4 = isset($_GET['q']) ? esc_url_raw(wp_unslash($_GET['q'])) : ''; if ($q4 === '' && isset($_GET['q'])) { $q4 = sanitize_text_field(wp_unslash($_GET['q'])); }
+    $q4 = isset($_GET['q']) ? sanitize_text_field(wp_unslash($_GET['q'])) : '';
     $res = $buscar !== '' ? uomon2_buscar($buscar) : null;
     if ($tienda !== '') { $ver = 'tiendas'; }
 
@@ -293,6 +293,7 @@ function uomon2_render() {
       <input type="search" name="buscar" value="<?php echo esc_attr($buscar); ?>" placeholder="Busca «audífonos» o pega un enlace" aria-label="Buscar ofertas">
       <button type="submit">Buscar</button>
     </form>
+    <script>(function(f){f.addEventListener('submit',function(e){var v=f.buscar.value.trim();if(!/^https?:\/\//i.test(v)||/ultraofertas\.mx/i.test(v))return;e.preventDefault();var b=f.querySelector('button'),d=new FormData();b.disabled=true;d.append('action','uomon4_web');d.append('op','ficha');d.append('q',v);fetch('<?php echo esc_url(admin_url('admin-ajax.php')); ?>',{method:'POST',credentials:'same-origin',body:d}).then(function(r){return r.json()}).then(function(j){if(j.ok){location.href=j.ir;return}b.disabled=false;var m=document.querySelector('.uom2-ayuda');m.style.display='block';m.textContent=j.m}).catch(function(){b.disabled=false})})})(document.currentScript.previousElementSibling)</script>
     <div class="uom2-ayuda">Pega el enlace de un producto para ver su precio y crear una alerta.</div>
   </div>
 <?php

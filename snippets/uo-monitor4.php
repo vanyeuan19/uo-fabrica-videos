@@ -22,7 +22,7 @@ function uomon4_es_ama($k) { return (bool) preg_match('/^[A-Z0-9]{10}$/', (strin
 function uomon4_nombre($r) { if (!$r) { return ''; } return uomon4_es_ama($r->asin) ? 'Amazon' : (strpos($r->asin, 'ali_') === 0 ? 'AliExpress' : (string) $r->store); }
 /* devuelve array(clave, url limpia, tienda) o texto de error */
 function uomon4_clave($u) {
-    $u = trim((string) $u); if (preg_match('/^(ali_\d+|ml_MLM\d+|[a-z]{2,6}_[0-9a-f]{4,18}|[A-Z0-9]{10})$/', $u)) { $r = uomon4_fila($u); return $r ? array($u, (string) $r->source_url, uomon4_nombre($r)) : 'No encontramos ese producto.'; }
+    $u = trim((string) $u); if (preg_match('~^[a-z0-9.\-]+\.[a-z]{2,}/~i', $u)) { $u = 'https://' . $u; } if (preg_match('/^(ali_\d+|ml_MLM\d+|[a-z]{2,6}_[0-9a-f]{4,18}|[A-Z0-9]{10})$/', $u)) { $r = uomon4_fila($u); return $r ? array($u, (string) $r->source_url, uomon4_nombre($r)) : 'No encontramos ese producto.'; }
     if (!preg_match('~^https?://~i', $u) || !wp_http_validate_url($u)) { return 'Pega el enlace completo del producto (empieza con https://).'; }
     $h = strtolower((string) wp_parse_url($u, PHP_URL_HOST));
     if (preg_match('~(^|\.)(amzn\.to|amzn\.eu|a\.co|meli\.la|s\.click\.aliexpress\.com|a\.aliexpress\.com)$~', $h) && function_exists('uoan_resuelve_url')) { $u = (string) uoan_resuelve_url($u); $h = strtolower((string) wp_parse_url($u, PHP_URL_HOST)); }
@@ -131,11 +131,13 @@ add_filter('rest_request_before_callbacks', function ($res, $h, $req) {
 /* ---------- web: /ofertas/?ver=alertas ---------- */
 function uomon4_ajax() {
     if (!uomon4_on()) { wp_send_json(array('ok' => false, 'm' => 'Las alertas no están disponibles ahora.')); } $op = sanitize_key($_POST['op'] ?? ''); $usr = get_current_user_id();
+    if ($op === 'ficha') { /* el buscador manda aquí los enlaces: el cortafuegos corta los https:// dentro de la dirección */ $ip = 'uomon4_f_' . md5((string) ($_SERVER['REMOTE_ADDR'] ?? '')); $n = (int) get_transient($ip); if ($n >= 60) { wp_send_json(array('ok' => false, 'm' => 'Buscaste muchos enlaces seguidos. Espera una hora.')); } set_transient($ip, $n + 1, HOUR_IN_SECONDS);
+        $c = uomon4_clave(wp_unslash((string) ($_POST['q'] ?? ''))); if (is_string($c)) { wp_send_json(array('ok' => false, 'm' => $c)); } $f = uomon4_fila($c[0]); wp_send_json(array('ok' => true, 'ir' => !$f && $c[2] === 'Amazon' ? home_url('/ofertas/?asin=' . $c[0]) : add_query_arg(array('ver' => 'alertas', 'q' => rawurlencode($f ? $c[0] : preg_replace('~^https?://~i', '', $c[1]))), home_url('/ofertas/')))); }
     if (!wp_verify_nonce($_POST['n'] ?? '', 'uomon4')) { wp_send_json(array('ok' => false, 'm' => 'La página venció. Recárgala e inténtalo de nuevo.')); }
     if ($op === 'quitar' && $usr) { global $wpdb; $wpdb->update(uomon4_t(), array('unsubscribed' => 1), array('id' => (int) $_POST['id'], 'usr' => $usr, 'channel' => 'uo_web')); wp_send_json(array('ok' => true)); }
     $ip = 'uomon4_ip_' . md5((string) ($_SERVER['REMOTE_ADDR'] ?? '')); $n = (int) get_transient($ip); if ($n >= 15) { wp_send_json(array('ok' => false, 'm' => 'Creaste muchas alertas seguidas. Espera una hora.')); } set_transient($ip, $n + 1, HOUR_IN_SECONDS);
     $tipo = in_array($_POST['tipo'] ?? '', array('precio', 'pct', 'palabra'), true) ? $_POST['tipo'] : 'precio'; $web = $usr && ($_POST['canal'] ?? '') === 'web';
-    $id = uomon4_crea(array('tipo' => $tipo, 'meta' => (float) preg_replace('/[^\d.]/', '', (string) ($_POST['meta'] ?? '')), 'url' => esc_url_raw(wp_unslash($_POST['q'] ?? '')) , 'palabra' => sanitize_text_field(wp_unslash($_POST['q'] ?? ''))), '', $web ? $usr : 0);
+    $id = uomon4_crea(array('tipo' => $tipo, 'meta' => (float) preg_replace('/[^\d.]/', '', (string) ($_POST['meta'] ?? '')), 'url' => trim(wp_unslash((string) ($_POST['q'] ?? ''))), 'palabra' => sanitize_text_field(wp_unslash($_POST['q'] ?? ''))), '', $web ? $usr : 0);
     if (is_string($id)) { wp_send_json(array('ok' => false, 'm' => $id)); } global $wpdb; $a = $wpdb->get_row($wpdb->prepare("SELECT * FROM " . uomon4_t() . " WHERE id=%d", $id));
     wp_send_json(array('ok' => true, 'que' => uomon4_que($a) . (strpos($a->asin, 'ml_') === 0 ? '. En Mercado Libre el precio solo se actualiza cuando el producto aparece en sus ofertas.' : ''), 'tg' => $web ? '' : 'https://t.me/UltraOfertasMXBot?start=uoal_' . $a->token));
 }

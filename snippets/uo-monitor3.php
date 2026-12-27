@@ -47,7 +47,7 @@ function uomon3_calcula() {
 }
 /* tarjeta para el 652 */
 function uomon3_tarjeta($k, $x) { $n = uomon3_tiendas()[$k][0]; return array('t' => wp_trim_words($x['t'], 18, '…'), 'u' => $x['l'], 'i' => $x['i'], 'p' => $x['p'], 'a' => $x['a'], 'd' => $x['d'], 's' => $n, 'l' => '', 'x' => '', 'v' => 0, 'f' => $x['c'],
-    'n' => $x['h'] ? 'Bajó: suele costar ' . uomon2_money($x['a']) : 'Precio anterior según la tienda', 'ext' => $x['e'], 'b' => $x['e'] ? 'Ver en ' . $n : 'Ver oferta', 'sk' => $k); }
+    'n' => $x['h'] ? 'Bajó: suele costar ' . uomon2_money($x['a']) : 'Antes, según la tienda', 'ext' => $x['e'], 'b' => $x['e'] ? 'Ver en ' . $n : 'Ver oferta', 'sk' => $k); }
 function uomon3_lista($tienda = '', $orden = 'desc') {
     $orden = in_array($orden, array('nuevas', 'populares'), true) ? $orden : 'desc'; $ck = 'uomon3_c_' . $tienda . $orden; $c = get_transient($ck); if (is_array($c)) { return $c; }
     $R = (array) (get_option('uomon3_reb')['l'] ?? array()); $g = array(); $T = uomon3_tiendas();
