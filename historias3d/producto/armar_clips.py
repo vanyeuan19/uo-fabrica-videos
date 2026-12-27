@@ -29,7 +29,7 @@ def capa(txt, fu, y, sal, col=(255, 255, 255), b=9):
 for k, v in R['voces'].items():
     fr = v['tx']; n = sum(len(x)+4 for x in fr); a = I[k]
     for j, x in enumerate(fr): q = d[k]*(len(x)+4)/n; O.append((a, a+q+(.18 if j == len(fr)-1 else 0), capa(x, FT('pop.ttf', 66), 1440, f'{k}{j}', tuple(v.get('col', (255, 222, 120)))))); a += q
-if R.get('titulo'): O.append((0, R['titulo'][1], capa(R['titulo'][0], FT('lil.ttf', 104), 270, 'tit', b=15)))
+if R.get('titulo'): O.append((0, R['titulo'][1], capa(R['titulo'][0], FT('lil.ttf', R.get('titulo_t', 104)), R.get('titulo_y', 270), 'tit', b=15)))
 if R.get('producto'):
     im = Image.new('RGBA', (W, H)); g = ImageDraw.Draw(im); f = FT('pop.ttf', 38); t = R['producto'][0]; w = g.textlength(t, font=f); assert w < 960
     g.rounded_rectangle((W/2-w/2-34, 1562, W/2+w/2+34, 1642), 40, fill=(24, 16, 40, 215)); g.text((W/2, 1602), t, font=f, fill=(255, 255, 255, 255), anchor='mm'); im.save(TMP+'prod.png'); O.append((R['producto'][1], s4, TMP+'prod.png'))

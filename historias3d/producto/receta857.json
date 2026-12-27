@@ -1,0 +1,12 @@
+{"id": "857",
+ "clips": [{"f": "t75-platos-clip1.mp4", "a": 0, "l": 6.5, "g": 1.4}, {"f": "escurridor-foto.mp4", "a": 0, "l": 11.3, "g": 1.0}],
+ "voces": {
+  "01": {"t": 0.5, "tx": ["Esa torre…", "está haciendo drama."]},
+  "02": {"t": 3.2, "tx": ["Yo también,", "pero con elegancia."]},
+  "03": {"t": 7.0, "tx": ["Ahora sí:", "¡orden doméstico!"]},
+  "04": {"t": 9.6, "tx": ["Dos pisos.", "Como debe ser."]},
+  "05": {"t": 12.6, "tx": ["No se mueve…", "¡qué carácter!"]},
+  "06": {"t": 14.9, "tx": ["Perfecto.", "Me retiro, indignado."]}},
+ "titulo": ["La torre sospechosa", 3.0], "titulo_y": 215, "titulo_t": 92,
+ "producto": ["El escurridor: ULTRA-YND8 · ultraofertas.mx", 7.0],
+ "aviso": "Publicidad · escenas creadas con IA", "musica": "travieso", "cierre_voz": "c13", "invita": "c21"}
