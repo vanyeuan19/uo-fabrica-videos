@@ -1,0 +1,124 @@
+{
+    "plantilla": "largo",
+    "id": 31872,
+    "modelo": "Restonic Fresh Foam King",
+    "antes": 8599,
+    "precio": 2235.74,
+    "color": "#FFD400",
+    "tts": "edge",
+    "voz_edge": "es-MX-JorgeNeural",
+    "pie": "#Publicidad · Contiene enlaces de afiliado. Precio publicado el 27 Dic 2026; puede cambiar. · Imágenes: Mercado Libre",
+    "segs": [
+        {
+            "tipo": "gancho",
+            "titulo": "¡Colchón king a una fracción de su precio!",
+            "voz": "¿Un colchón king size Restonic con setenta y cuatro por ciento de descuento? Es el Restonic Fresh Foam de alta densidad, y hoy está en Mercado Libre a una fracción de su precio. Quédate, porque te digo por qué vale cada peso, y algo de esta marca que casi nadie sabe.",
+            "sub": "Colchón king size Restonic Fresh Foam con 74% de descuento en Mercado Libre. Quédate: te digo por qué vale cada peso.",
+            "img": "img_0.jpg",
+            "pexels": "5824187 17041569"
+        },
+        {
+            "tipo": "foto",
+            "rotulo": "Restonic Fresh Foam",
+            "detalle": "King size · 2.00 × 1.90 m · medio firme",
+            "voz": "Es un colchón king size: casi dos metros de ancho por uno noventa de largo. Espacio de sobra para dos. Su firmeza es media firme: te sostiene bien la espalda y se siente cómodo desde la primera noche.",
+            "sub": "King size: casi 2 m de ancho por 1.90 m de largo. Espacio de sobra para dos. Firmeza media firme: buen soporte y comodidad desde la primera noche.",
+            "img": "img_1.jpg"
+        },
+        {
+            "tipo": "numero",
+            "detalle": "espuma Fresh Foam sobre resortes continuos",
+            "kicker": "ALTA DENSIDAD",
+            "numero": "50 kg/m³",
+            "voz": "Y aquí está su corazón. Su espuma Fresh Foam es de alta densidad: cincuenta kilos por metro cúbico. O sea, una espuma compacta que mantiene su forma. Va sobre una base de resortes continuos, que reparte tu peso de forma pareja en todo el colchón.",
+            "sub": "Espuma Fresh Foam de alta densidad, 50 kg/m³: compacta y mantiene su forma. Sobre resortes continuos que reparten tu peso de forma pareja.",
+            "img": "img_0.jpg"
+        },
+        {
+            "tipo": "sabias",
+            "numero": "1938",
+            "dato": "Restonic nació en Estados Unidos como Triple Cushion Corporation",
+            "voz": "¿Sabías que Restonic lleva más de ochenta y cinco años haciendo colchones? Nació en mil novecientos treinta y ocho en Estados Unidos, con el nombre de Triple Cushion Corporation. Desde mil novecientos cuarenta y seis se llama Restonic, y hoy se fabrica en muchos países.",
+            "sub": "¿Sabías que Restonic nació en 1938 en EE. UU. como Triple Cushion Corporation? Desde 1946 se llama Restonic y hoy se fabrica en muchos países.",
+            "pexels": "7883968 29532417"
+        },
+        {
+            "tipo": "specs",
+            "voz": "Lo técnico, en sencillo. Trae pillow integrado, una capa extra de confort arriba. Soporta hasta quinientos kilos en total, así que aguanta perfecto a dos adultos. Y su tela es de algodón, con tratamiento antibacterial, para un descanso más limpio.",
+            "sub": "Pillow integrado para más confort. Soporta hasta 500 kg en total. Tela de algodón con tratamiento antibacterial.",
+            "specs": [
+                [
+                    "",
+                    "Pillow integrado",
+                    "capa extra de confort"
+                ],
+                [
+                    "",
+                    "Hasta 500 kg",
+                    "de peso soportado en total"
+                ],
+                [
+                    "",
+                    "Tela de algodón",
+                    "con tratamiento antibacterial"
+                ]
+            ],
+            "img": "img_0.jpg"
+        },
+        {
+            "tipo": "lista",
+            "kicker": "LO QUE CASI NADIE SABE",
+            "icono": "🤫",
+            "voz": "Ahora, lo que casi nadie sabe. Uno: Restonic se hizo famosa con su diseño «Marvelous Middle», que reforzaba el tercio central del colchón, justo donde va tu cadera. Dos: su espuma de alta densidad ayuda a aliviar la presión en hombros y cadera. Y tres: en Mercado Libre este modelo tiene más de dos mil opiniones, con calificación de cuatro punto cuatro de cinco.",
+            "sub": "1: Restonic nació con el «Marvelous Middle», soporte extra al centro. 2: su espuma de alta densidad alivia la presión. 3: más de 2,000 opiniones con 4.4 de 5 en Mercado Libre.",
+            "items": [
+                "Restonic nació con el «Marvelous Middle»: soporte extra en el centro",
+                "Su espuma de alta densidad alivia la presión",
+                "Tiene más de 2,000 opiniones con 4.4 de 5"
+            ],
+            "pexels": "6114429"
+        },
+        {
+            "tipo": "numero",
+            "detalle": "años: cada cuánto recomiendan cambiar de colchón",
+            "kicker": "BUEN MOMENTO PARA ESTRENAR",
+            "numero": "6 a 8",
+            "voz": "La Sleep Foundation recomienda cambiar de colchón cada seis a ocho años. Si el tuyo ya cumplió ese tiempo, este es el momento perfecto para estrenar, y empezar el año nuevo descansando como mereces.",
+            "sub": "La Sleep Foundation recomienda cambiar de colchón cada 6 a 8 años. Si el tuyo ya los cumplió, es el momento perfecto para estrenar y empezar el año descansando.",
+            "img": "img_1.jpg",
+            "pexels": "7749088"
+        },
+        {
+            "tipo": "foto",
+            "rotulo": "Ideal para",
+            "detalle": "Parejas · familias · recámara principal",
+            "voz": "¿Para quién es ideal? Para las parejas que quieren dormir sin estorbarse. Para las familias donde los peques se cuelan a la cama. Y para renovar tu recámara principal.",
+            "sub": "Ideal para parejas que quieren espacio, familias con peques que se cuelan a la cama y para renovar tu recámara principal.",
+            "img": "img_0.jpg"
+        },
+        {
+            "tipo": "lista",
+            "kicker": "POR QUÉ VALE LA PENA",
+            "icono": "✓",
+            "voz": "¿Por qué vale la pena? Porque es king size, con espacio de sobra para dos. Porque su espuma de alta densidad mantiene su forma. Porque trae pillow integrado y tela antibacterial. Y porque es de una marca con historia desde mil novecientos treinta y ocho. Por lo que cuesta hoy, es una gran compra.",
+            "sub": "King size, espuma de alta densidad, pillow integrado, tela antibacterial y marca con historia desde 1938. Por lo que cuesta hoy, es una gran compra.",
+            "items": [
+                "King size: espacio de sobra para dos",
+                "Espuma de alta densidad de 50 kg/m³",
+                "Pillow integrado y tela antibacterial",
+                "Marca con historia desde 1938"
+            ]
+        },
+        {
+            "tipo": "precio",
+            "voz": "Normalmente cuesta 8,599 pesos, y hoy lo encontramos en 2,236. Te ahorras 6,363 pesos.",
+            "sub": "Antes $8,599. Hoy $2,236. Te ahorras $6,363."
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Duermes del lado derecho o del izquierdo?",
+            "voz": "En Ultra Ofertas buscamos todos los días las mejores ofertas de México y las compartimos en nuestra comunidad. Únete gratis a nuestros canales en ultraofertas punto eme equis diagonal canales, y encuentra ahí el enlace de este colchón antes de que se acabe. Y cuéntame en los comentarios: ¿tú duermes del lado derecho o del izquierdo de la cama?",
+            "sub": "En UltraOfertas buscamos cada día las mejores ofertas de México. Únete gratis en ultraofertas.mx/canales y encuentra el enlace. ¿Lado derecho o izquierdo?"
+        }
+    ]
+}
