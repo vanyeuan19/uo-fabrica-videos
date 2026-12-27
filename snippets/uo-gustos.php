@@ -48,12 +48,14 @@ function uogu_base() { return 'var UOGU=(function(){var U="' . esc_url_raw(admin
 ,H=Math.floor(Date.now()/864e5),g=function(k){try{return localStorage.getItem(k)}catch(e){return null}},p=function(k,v){try{v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}};
 function lee(){var d;try{d=JSON.parse(g("uogu"))}catch(e){}d=d||{};d.c=d.c||{};d.t=d.t||{};d.b=d.b||0;["c","t"].forEach(function(k){Object.keys(d[k]).forEach(function(s){if(!(d[k][s][1]>=H-90))delete d[k][s]})});return d}
 function manda(op,d){if(!Y)return;var q=new URLSearchParams({action:"uogu_yo",n:Y.n,op:op});if(d)q.set("d",JSON.stringify({c:d.c,t:d.t}));fetch(U,{method:"POST",credentials:"same-origin",body:q,keepalive:true}).catch(function(){})}
-function graba(d,m){if(g("uogu_ok")!=="si")return;p("uogu",JSON.stringify(d));if(m!==0)manda("si",d)}
+/* se manda junto y una sola vez: dos envíos seguidos podían llegar al revés */
+var Z=0;function ya(){if(!Z)return;clearTimeout(Z);Z=0;if(g("uogu_ok")==="si")manda("si",lee())}addEventListener("pagehide",ya);
+function graba(d,m){if(g("uogu_ok")!=="si")return;p("uogu",JSON.stringify(d));if(m!==0&&Y){clearTimeout(Z);Z=setTimeout(ya,600)}}
 function suma(c,t,n){if(g("uogu_ok")!=="si")return;var d=lee();c.forEach(function(s){d.c[s]=[Math.min(999,(d.c[s]?d.c[s][0]:0)+n),H]});if(t)d.t[t]=[Math.min(999,(d.t[t]?d.t[t][0]:0)+n),H];graba(d)}
 /* la cuenta manda: si se apagó o se borró en otro aparato, aquí también */
 if(Y){if(Y.ok==="no"){if(g("uogu_ok")!=="no"){p("uogu_ok","no");p("uogu",null)}}else if(Y.ok==="si"){if(!g("uogu_ok"))p("uogu_ok","si");if(g("uogu_ok")==="si"){var d=lee();if(Y.b>d.b)d={c:{},t:{},b:Y.b};["c","t"].forEach(function(k){var y=Y.d[k]||{};Object.keys(y).forEach(function(s){if(!d[k][s]||d[k][s][0]<y[s][0])d[k][s]=[y[s][0],y[s][1]]})});graba(d,0)}}}
 return{U:U,ok:function(){return g("uogu_ok")},lee:lee,suma:suma,graba:graba,
-si:function(){p("uogu_ok","si");graba(lee())},no:function(){p("uogu_ok","no");p("uogu",null);manda("no")},borra:function(){var d={c:{},t:{},b:Math.floor(Date.now()/1000)};graba(d,0);manda("borra")}}})();
+si:function(){p("uogu_ok","si");graba(lee())},no:function(){p("uogu_ok","no");p("uogu",null);clearTimeout(Z);Z=0;manda("no")},borra:function(){var d={c:{},t:{},b:Math.floor(Date.now()/1000)};graba(d,0);clearTimeout(Z);Z=0;manda("borra")}}})();
 JS; }
 
 /* ── en cada oferta y categoría: suma solo si hay permiso ── */
