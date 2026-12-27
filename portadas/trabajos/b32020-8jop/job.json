@@ -1,0 +1,30 @@
+{
+    "estilo": "G",
+    "col": "#3f7d12",
+    "w": [
+        "TECHNO",
+        "Y OFI"
+    ],
+    "wf": "ESCUELA Y OFICINA",
+    "sec": "Por menos de…",
+    "g": "Escuela y oficina por menos de $1,000",
+    "tit": [
+        {
+            "e": "Ahorro total",
+            "t": "Equipamiento completo por menos de mil pesos"
+        },
+        {
+            "e": "Trabajo en casa",
+            "t": "Teclado y mouse ideales para oficina"
+        },
+        {
+            "e": "Clases en línea",
+            "t": "Audífonos con micrófono para videollamadas"
+        }
+    ],
+    "imgs": [
+        "p1.jpg",
+        "p2.jpg",
+        "p3.jpg"
+    ]
+}
