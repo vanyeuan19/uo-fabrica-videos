@@ -1,0 +1,37 @@
+{
+ "id": "861",
+ "personajes": {
+  "chema": {
+   "banco": "chema",
+   "voz": "Mexican farmer around 66 from a small town, native rural Mexican accent, natural husky warm voice, talks like a real grandfather, a bit worried, friendly.",
+   "muestra": "¡Buenas noches, muchachos! ¡Qué bueno que los encuentro! Ando manejando desde bien temprano, con mis naranjas... ¿y ustedes qué hacen aquí, con este frío?",
+   "viveza": 4.8,
+   "frases": {
+    "01": "Luz... ¿a dónde vas con esa mochila?",
+    "04": "Esa piedra ya tiene más planes que yo.",
+    "06": "Perfecto... que la mochila toque el timbre."
+   },
+   "tono": {
+    "01": "curious, amused, tender",
+    "04": "dry humor, resigned",
+    "06": "dry humor, warm"
+   }
+  },
+  "luz": {
+   "banco": "luz",
+   "voz": "A cute cheerful high-pitched cartoon character voice for a little girl in an animated family film, native Mexican accent, bright, joyful, excited.",
+   "muestra": "¡Miren, miren! ¡La estrella está brillando otra vez, y viene directo a mi casa!",
+   "viveza": 5.0,
+   "frases": {
+    "02": "¡A una misión familiar, abuelito!",
+    "03": "Llevo un peluche, dos galletas... ¡y una piedra simpática!",
+    "05": "Voy con mi tía... ¡vive enfrente!"
+   },
+   "tono": {
+    "02": "proud, determined",
+    "03": "excited, listing treasures",
+    "05": "innocent, cheerful"
+   }
+  }
+ }
+}

@@ -134,3 +134,11 @@ Personajes fijos: el gato naranja (voz chema) y Luz (diseño 2 de Muse, voz luz)
 - Cierre con la misma voz: copia `voces/cierre/c12.wav` (o `n13`) a `voces/<id>/` y pon `"cierre_voz":"c12","invita":"c21"`.
 - Portada: sácala del clip original, no del video armado, para que no se vean los subtítulos detrás de la pastilla.
 - Dos IAs con la misma cola: si DeepSeek está ocupado, los diálogos los puede hacer Codex.
+
+### Cuando Muse no tiene cupo de video (27 dic 2026, 857 y 858)
+- El cupo de video de Muse es **semanal** y se agotó con unos 14 clips. Pídele IMÁGENES de poses con fondo liso: aquí se recortan y se animan.
+- **Calcomanía sobre foto real** (`producto/tarjeta857.py`): la foto del producto en tarjeta y el personaje recortado cuadro por cuadro de un clip bueno, con orilla blanca. Recorte con `rembg` (modelo isnet-general-use; se instala con pip).
+- **Luz en estilo Recortes** (`recortes/video858.py` y `sonido858.py`): sus expresiones ya están recortadas en `recortes/luz/` (pie, ladeada, feliz, susto, risa, reojo). Pide `pip install pycairo`.
+- El título del armador se puede mover: `"titulo_y"` y `"titulo_t"` en la receta, para no tapar la cara del personaje. Subtítulos en y≈1440: que la cara quede arriba de eso.
+- Muse avisa con honestidad qué cuadros salieron mal: leer su entrega antes de cortar.
+- Repositorio en la nube sin rama: `git push origin HEAD:main`.

@@ -1,0 +1,27 @@
+{
+ "id": "860",
+ "personajes": {
+  "chema": {
+   "banco": "chema",
+   "voz": "Mexican farmer around 66 from a small town, native rural Mexican accent, natural husky warm voice, talks like a real grandfather, a bit worried, friendly.",
+   "muestra": "¡Buenas noches, muchachos! ¡Qué bueno que los encuentro! Ando manejando desde bien temprano, con mis naranjas... ¿y ustedes qué hacen aquí, con este frío?",
+   "viveza": 4.8,
+   "frases": {
+    "01": "¿Quién organizó este escándalo? ¡Exijo nombres!",
+    "02": "A mí no me miren... yo estaba supervisando.",
+    "03": "Todas paraditas. ¡Qué educación tan repentina!",
+    "04": "Este orden... sí combina con mi porte.",
+    "05": "Mmm... qué silencio tan sospechoso.",
+    "06": "¡Ya extraño el chisme!"
+   },
+   "tono": {
+    "01": "offended, solemn, funny",
+    "02": "innocent, dignified",
+    "03": "impressed, snobbish",
+    "04": "smug, proud",
+    "05": "suspicious, slow",
+    "06": "nostalgic, comedic"
+   }
+  }
+ }
+}
