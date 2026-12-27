@@ -358,6 +358,16 @@
             "youtube ProductosTop by UltraOfertas": "ERROR ",
             "tiktok ultraofertas.mx": "sent https://tiktok.com/@ultraofertas.mx/video/7724006812327922996"
         },
+        "855": {
+            "tg": "ok",
+            "fb": "en proceso",
+            "ig": "en proceso",
+            "th": "en proceso",
+            "igh": "en proceso",
+            "wa": "ok",
+            "youtube UltraOfertasMX": "ERROR ",
+            "tiktok ultraofertas.mx": "sent https://tiktok.com/@ultraofertas.mx/video/7724022571603217685"
+        },
         "300": {
             "youtube UltraOfertasMX": "ERROR You have already scheduled the maximum number of posts YouTube allows in a day (1). Please consider scheduling this post",
             "youtube ProductosTop by UltraOfertas": "ERROR You have already scheduled the maximum number of posts YouTube allows in a day (1). Please consider scheduling this post",
@@ -365,10 +375,6 @@
         },
         "804": {
             "tiktok ultraofertas.mx": "sent https://tiktok.com/@ultraofertas.mx/video/7723350233035525394"
-        },
-        "855": {
-            "youtube UltraOfertasMX": "ERROR ",
-            "tiktok ultraofertas.mx": "sending "
         }
     },
     "pub": {
