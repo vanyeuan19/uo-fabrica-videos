@@ -1,5 +1,5 @@
 /**
- * UO-CASHBACK · Acreditar todas las redes v1.0 (27 dic 2026)
+ * UO-CASHBACK · Acreditar todas las redes v1.1 (27 dic 2026)
  *
  * 1) Al salir por ?uorec_ir= con sesion iniciada, el identificador del comprador (cbtrkr-ID) viaja en
  *    Awin (clickref), Impact (subId1) y AliExpress (dp). El del publicador se queda en clickref2 / subId2.
@@ -32,6 +32,8 @@ function uoacred_marca($location, $uid) {
 add_filter('wp_redirect', function ($l) {
     if (uoacred_off() || empty($_GET['uorec_ir']) || !function_exists('uoim_deeplink') || !function_exists('uoim_programa')) { return $l; }
     if (function_exists('uoaw_ya_afiliado') && uoaw_ya_afiliado($l)) { return $l; }
+    /* con sesion y sin enlace de Soicos ni Admitad, el plugin regresa a la ficha: se usa la portada de la tienda */
+    $sid = (int) $_GET['uorec_ir']; if (is_user_logged_in() && get_post_type($sid) === 'cbtrkr_shop' && untrailingslashit((string) strtok($l, '?')) === untrailingslashit((string) get_permalink($sid))) { $dm = preg_replace('/[^a-z0-9.\-]/i', '', (string) get_post_meta($sid, '_cbtrkr_shop_domain', true)); if ($dm !== '') { $w = 'https://www.' . preg_replace('/^www\./i', '', $dm) . '/'; if (uoim_programa($w)) { $l = $w; } } }
     if (!uoim_programa($l)) { return $l; }
     $d = (string) uoim_deeplink($l, ''); return $d !== '' ? $d : $l;
 }, 6);
