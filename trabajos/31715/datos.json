@@ -1,0 +1,78 @@
+{
+    "id": 31715,
+    "marca": "Sony",
+    "modelo": "WH-1000XM4C Morado",
+    "antes": 6429,
+    "precio": 3166.99,
+    "color": "#ff3d7f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/21hySGX4zDL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51Zl878DG3L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/319JYWbXWKL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas aislarte del ruido?",
+            "voz": "¿Quieres olvidarte del ruido exterior en un dos por tres?",
+            "sub": "¿Quieres olvidarte del ruido exterior en un 2x3?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "WH-1000XM4C Morado",
+            "detalle": "Cancelación de ruido avanzada",
+            "voz": "Conoce estos audífonos inalámbricos de diadema Sony en color morado, ideales para quienes buscan una experiencia de audio completamente inmersiva y sin distracciones.",
+            "sub": "Conoce estos audífonos inalámbricos de diadema Sony en color morado, ideales para quienes buscan una experiencia de audio completamente inmersiva y sin distracciones."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Batería",
+                    "Hasta 27 horas de reproducción"
+                ],
+                [
+                    "",
+                    "Conectividad",
+                    "Emparejamiento simultáneo con dos dispositivos"
+                ],
+                [
+                    "",
+                    "Audio",
+                    "Cancelación de ruido con procesador HD QN1"
+                ]
+            ],
+            "voz": "Disfruta veintisiete horas de batería con carga rápida. Conecta dos aparatos por Bluetooth a la vez. Y aísla el sonido con su sensor dual avanzado.",
+            "sub": "Disfruta 27 horas de batería con carga rápida. Conecta 2 aparatos por Bluetooth a la vez. Y aísla el sonido con su sensor dual avanzado."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Oficina",
+                "Transporte",
+                "Casa"
+            ],
+            "voz": "Te conviene comprarlos porque su diseño ergonómico de doscientos cincuenta y tres gramos te da comodidad total durante tus largas sesiones diarias.",
+            "sub": "Te conviene comprarlos porque su diseño ergonómico de 253 g te da comodidad total durante tus largas sesiones diarias."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba seis mil cuatrocientos veintinueve pesos. Hoy está en tres mil ciento sesenta y siete pesos. Te ahorras tres mil doscientos sesenta y dos.",
+            "sub": "Antes $6,429. Hoy $3,167. Te ahorras $3,262."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
