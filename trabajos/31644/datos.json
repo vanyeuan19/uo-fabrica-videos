@@ -1,0 +1,76 @@
+{
+    "id": 31644,
+    "marca": "UltraOfertas",
+    "modelo": "Manta para Bebé de Felpa",
+    "antes": 236,
+    "precio": 145.6,
+    "color": "#3fb6ff",
+    "voz": "Kore",
+    "pie": "#Publicidad · Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/ultraofertas.mx\/wp-content\/uploads\/2026\/12\/1737388006d81fa863d6e25731bc143aa1025f4875_thumbnail_900x.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas abrigo suave para tu bebé?",
+            "voz": "¿Buscas una cobija ligera y muy suave para tu bebé?",
+            "sub": "¿Buscas una cobija ligera y muy suave para tu bebé?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_0.jpg",
+            "rotulo": "Manta para Bebé de Felpa",
+            "detalle": "Suave, ligera y cálida",
+            "voz": "Es una manta de felpa coral diseñada para quienes buscan abrigar al bebé durante sus siestas o paseos diarios.",
+            "sub": "Es una manta de felpa coral diseñada para quienes buscan abrigar al bebé durante sus siestas o paseos diarios."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_0.jpg",
+            "specs": [
+                [
+                    "",
+                    "Material de felpa coral",
+                    "Felpa coral suave y cálida"
+                ],
+                [
+                    "",
+                    "Uso cotidiano",
+                    "Ideal para cuna o carriola"
+                ],
+                [
+                    "",
+                    "Diseño práctico",
+                    "Fácil de doblar y llevar"
+                ]
+            ],
+            "voz": "Tiene felpa coral suave y cálida, es ideal para la cuna o carriola, y es muy fácil de doblar y llevar.",
+            "sub": "Tiene felpa coral suave y cálida, es ideal para la cuna o carriola, y es muy fácil de doblar y llevar."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Cuna",
+                "Carriola",
+                "Paseo"
+            ],
+            "voz": "Conviene comprarla porque es un complemento práctico y manejable para el uso diario en casa o de viaje.",
+            "sub": "Conviene comprarla porque es un complemento práctico y manejable para el uso diario en casa o de viaje."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba doscientos treinta y seis pesos. Hoy está en ciento cuarenta y seis pesos. Te ahorras noventa.",
+            "sub": "Antes $236. Hoy $146. Te ahorras $90."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
