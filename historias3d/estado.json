@@ -24,6 +24,11 @@
             "k": "dea10d64e310110a238d2db30b94af33",
             "n": 1,
             "ok": 1
+        },
+        "510": {
+            "k": "0af7b54c19e250471b943b24b11e5a4c",
+            "n": 1,
+            "ok": 1
         }
     },
     "redes": {
@@ -322,10 +327,11 @@
         },
         "851": {
             "tg": "ok",
-            "fb": "en proceso",
-            "ig": "en proceso",
-            "th": "en proceso",
-            "igh": "en proceso",
+            "fb": "ERROR la PC pulsó Publicar sin confirmación: revisar en Facebook. la página no respondió",
+            "ig": "ok",
+            "th": "ok",
+            "igh": "ok",
+            "wa": "ok",
             "youtube UltraOfertasMX": "ERROR ",
             "tiktok ultraofertas.mx": "sending "
         },
@@ -545,6 +551,7 @@
         }
     },
     "registro": [
+        "2026-12-26 19:31 · #510 voz: lista",
         "2026-12-26 19:26 · #509 voz: lista",
         "2026-12-26 18:11 · #855 programado",
         "2026-12-26 18:06 · #854 programado",
@@ -568,7 +575,6 @@
         "2026-12-25 15:57 · #814 programado",
         "2026-12-25 15:57 · #813 programado",
         "2026-12-25 15:57 · #812 programado",
-        "2026-12-25 15:57 · #811 programado",
-        "2026-12-25 11:39 · #605 programado"
+        "2026-12-25 15:57 · #811 programado"
     ]
 }
