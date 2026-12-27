@@ -132,7 +132,7 @@ function uomon2_historial($tipo) {
         $avg = (float) $r['avgp'];
         $out[] = array('t' => wp_trim_words($r['title'], 18, '…'), 'u' => $u, 'i' => $img, 'p' => (float) $r['last_price'], 'a' => round($avg, 2),
             'd' => (int) round(100 - (float) $r['last_price'] * 100 / max(1, $avg)), 's' => $ali ? 'AliExpress' : ((string) $r['store'] !== '' && stripos((string) $r['store'], 'amazon') === false ? (string) $r['store'] : 'Amazon'), 'l' => '', /* 15 dic: tiendas de la PC de casa (uohist, 706) */
-            'x' => $tipo === 'errores' ? 'Error de precio' : (strtotime((string) $r['d0']) < time() - 85 * DAY_IN_SECONDS ? 'Mínimo en 90 días' : 'Más bajo desde el ' . date_i18n('j M', strtotime((string) $r['d0']))), 'n' => 'Precio habitual ' . uomon2_money($avg) . ' · ' . (int) $r['n'] . ' lecturas', 'v' => 0, 'f' => 0);
+            'x' => $tipo === 'errores' ? 'Error de precio' : (strtotime((string) $r['d0']) < time() - 85 * DAY_IN_SECONDS ? 'Mínimo 90 d' : 'Más bajo'), 'n' => 'Habitual ' . uomon2_money($avg) . ' desde ' . strtolower(date_i18n('j M', strtotime((string) $r['d0']))), 'v' => 0, 'f' => 0);
     }
     set_transient($ck, $out, 20 * MINUTE_IN_SECONDS);
     return $out;
