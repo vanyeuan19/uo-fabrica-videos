@@ -1,0 +1,28 @@
+{
+    "estilo": "F",
+    "col": "#c0392b",
+    "w": [
+        "UVAS",
+        "DE",
+        "ANO"
+    ],
+    "wf": "UVAS",
+    "sec": "Noticias de ahorro",
+    "g": "¿VALEN ESO?",
+    "tit": [
+        {
+            "e": "PRECIOS",
+            "t": "¿Cuánto cuesta el kilo?"
+        },
+        {
+            "e": "ECONOMÍA",
+            "t": "¿Cuál es la más barata?"
+        },
+        {
+            "e": "TRADICIÓN",
+            "t": "¿Cuántas uvas necesito?"
+        }
+    ],
+    "imgs": [],
+    "foto": "foto.jpg"
+}
