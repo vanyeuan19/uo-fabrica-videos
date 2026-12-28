@@ -28,8 +28,8 @@ Hechos: 507 Naica, 509 rayo más largo, 511 fondo del mar, 513 lugar más silenc
 | ⬜ 17 | ¿UN LAGO CON LA QUINTA PARTE DEL AGUA DULCE? Baikal | 20 % del agua dulce sin congelar; unos 1,640 m de hondo; 25 millones de años | whc.unesco.org/en/list/754 · usgs.gov (lake-baikal-space) | «Agua dulce líquida de la superficie» | Garrafón, filtro, botella |
 | ⬜ 18 | ¿UN CHORRO DE 90 METROS? Géiser Steamboat, Yellowstone | Más de 90 m; entre una erupción grande y otra pueden pasar 3 días o 50 años | nps.gov/yell/learn/nature/steamboat-geyser.htm · geology.com/records/tallest-geyser.shtml | El más alto ACTIVO | Olla exprés, cafetera |
 | ⬜ 19 | ¿LA PARED MÁS BRUTAL? Monte Thor, Canadá | 1,250 m de caída y además se echa para afuera: 105 grados | guinnessworldrecords.com (93425) · livescience.com (mount-thor) | Solo el lugar, sin accidentes | Taladro, repisa, nivel |
-| ⬜ 20 | ¿EL MAR QUE SE VA Y REGRESA? Bahía de Fundy, Canadá | Sube y baja en promedio 14.5 m en mareas vivas, como un edificio de cinco pisos; unas 5 h 40 por fase | guinnessworldrecords.com (73813) · noaa.gov/ocean/fundy-max (abrir al hacerlo) | La segunda fuente se localizó pero no se leyó | Cubeta, botas de hule |
+| ⬜ 20 | ¿EL MAR QUE SE VA Y REGRESA? Bahía de Fundy, Canadá | Sube y baja en promedio 14.5 m en mareas vivas, como un edificio de cinco pisos; unas 5 h 40 por fase | guinnessworldrecords.com (73813) · noaa.gov/ocean/fundy-max | NOAA dice hasta 16 m entre marea alta y baja; dos mareas altas al día | Cubeta, botas de hule |
 | ⬜ 21 | ¿LA CUEVA MÁS LARGA? Mammoth, Kentucky | Unos 680 km explorados y siguen sumando | livescience.com (nota de Ox Bel Ha: 686 km) · guinnessworldrecords.com (114055) | Guinness aún dice 663: «más de 660» | Linterna, tenis |
 | ⬜ 22 | ¿UN AÑO CON 31 METROS DE NIEVE? Monte Rainier | 31.5 m de febrero de 1971 a febrero de 1972 | en.wikipedia.org/wiki/List_of_weather_records · buscar en nps.gov/mora | Falta la segunda fuente | Pala, cobija |
 
-Listos con dos fuentes leídas: del 1 al 19 y el 21. Al 20 y al 22 les falta leer la segunda.
+Listos con dos fuentes leídas: del 1 al 21. Al 22 le falta la segunda.
