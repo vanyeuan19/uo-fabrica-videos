@@ -1,0 +1,76 @@
+{
+    "id": 31976,
+    "marca": "UltraOfertas.mx",
+    "modelo": "Cosmetiquera de Viaje",
+    "antes": 185,
+    "precio": 111.54,
+    "color": "#3fb6ff",
+    "voz": "Kore",
+    "pie": "#Publicidad · Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/ultraofertas.mx\/wp-content\/uploads\/2026\/12\/17098212326f1b1a565727a38f0579638716ab74e9_square_thumbnail_900x.webp"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas ordenar tu maquillaje?",
+            "voz": "¿Cansada de perder tu maquillaje al viajar?",
+            "sub": "¿Cansada de perder tu maquillaje al viajar?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_0.jpg",
+            "rotulo": "Cosmetiquera de Viaje",
+            "detalle": "Gran capacidad con cierre",
+            "voz": "Una cosmetiquera con cierre de gran capacidad, ideal para personas que viajan con frecuencia y llevan múltiples artículos de cuidado personal.",
+            "sub": "Una cosmetiquera con cierre de gran capacidad, ideal para personas que viajan con frecuencia y llevan múltiples artículos de cuidado personal."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_0.jpg",
+            "specs": [
+                [
+                    "",
+                    "Gran capacidad",
+                    "Espacio para tus artículos de aseo"
+                ],
+                [
+                    "",
+                    "Diseño práctico",
+                    "Sistema de cierre estándar seguro"
+                ],
+                [
+                    "",
+                    "Uso versátil",
+                    "Ideal para viajes y día a día"
+                ]
+            ],
+            "voz": "Tiene gran capacidad para tus artículos de aseo. Cuenta con un diseño práctico y cierre seguro. Es ideal para viajes y el día a día.",
+            "sub": "Tiene gran capacidad para tus artículos de aseo. Cuenta con un diseño práctico y cierre seguro. Es ideal para viajes y el día a día."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Viajes",
+                "Maquillaje",
+                "Organización"
+            ],
+            "voz": "Te conviene porque organiza todo en un solo lugar y facilita tus traslados sin complicaciones.",
+            "sub": "Te conviene porque organiza todo en un solo lugar y facilita tus traslados sin complicaciones."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba ciento ochenta y cinco pesos. Hoy está en ciento doce pesos. Te ahorras setenta y tres.",
+            "sub": "Antes $185. Hoy $112. Te ahorras $73."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
