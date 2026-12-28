@@ -10,7 +10,9 @@ Sergio (28 dic 2026): «¿qué sigue para que ya puedas automatizar el trabajo e
 1. Protocolo de siempre: biblioteca (`arrancar`, área `laptop`), bitácora y cierre.
 2. Comprobar qué puede hacer en la laptop. La consola de la carpeta (`device_bash`) es un Linux dentro de Windows y NO ve la tarjeta NVIDIA: Blender hay que lanzarlo en Windows. Lo más sencillo: un `.bat` que Sergio abre una vez y deja una tarea del Programador de tareas de Windows que cada 5 minutos corre `trabajador.ps1`. Ese programa solo mira la carpeta local `C:\UltraOfertas-3050\pedidos\` y nada de internet.
 3. `trabajador.ps1` (por escribir y probar ahí): toma el primer `pedidos\<id>.json` (`escena`, `desde`, `hasta`, `paso`, `escala`, `muestras`), comprueba que el sha256 de la escena sea el que dice el pedido, corre `gpu.py`, guarda cada cuadro como imagen suelta (si se corta, sigue donde iba), escribe `avance.txt` y al terminar mueve el pedido a `hechos\`. Un solo Blender a la vez.
-4. Crear la tarea programada de Claude, de noche, con `requires_local_device`: lee `laptop/cola.json` del repositorio, copia escena y pedido a la carpeta y, si hay un trabajo terminado, arma el video, lo revisa y lo sube a la Sala de videos. Nunca publica.
+4. Crear la tarea programada de Claude CADA HORA, todo el día, con `requires_local_device`: lee `laptop/cola.json` del repositorio, copia a la carpeta las escenas y pedidos que falten (que siempre haya al menos dos esperando) y, si hay un trabajo terminado, arma el video, lo revisa y lo sube a la Sala de videos. Nunca publica.
+5. Que nunca se quede parada: Sergio (28 dic, 16:49) «la quiero trabajando todo el día». `trabajador.ps1` empieza el siguiente pedido en cuanto acaba uno. Si la cola se vacía, el chat propone y prepara el siguiente video (ver GUIA.md) en vez de esperar.
+6. Cuidar el calor: si `nvidia-smi` marca más de 87 grados, pausa de 5 minutos entre cuadros; anotarlo en `avance.txt`.
 
 ## Reglas
 - Sin ejecutor de GitHub en la laptop: el repositorio es público.
