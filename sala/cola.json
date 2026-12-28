@@ -257,6 +257,17 @@
    "v": 1
   },
   {
+   "id": "515",
+   "titulo": "El viento más rápido no está en un huracán",
+   "estilo": "historia-3d",
+   "estado": "Programado para el 31 de diciembre, 14:30",
+   "seg": 44,
+   "ancho": 0,
+   "mp4": "repo:salida-3d/515.mp4",
+   "img": "sala/p/515.jpg",
+   "v": 1
+  },
+  {
    "id": "856",
    "titulo": "González Camarena y la tele a color",
    "estilo": "biografia-3d",
