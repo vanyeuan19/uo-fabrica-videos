@@ -141,9 +141,20 @@ function uocr_cabeza($t) {
     $t = trim(preg_replace('/\s+/', ' ', preg_replace('~[^a-z0-9"&+./ |-]~u', ' ', $t))); $h = ''; foreach (explode(' | ', $t) as $p) { $h = trim($h . ' ' . $p); if (strlen($h) >= 22) { break; } } return substr($h, 0, 95);
 }
 function uocr_cat($titulo) { $h = uocr_cabeza($titulo); foreach (uocr_reglas() as $r) { if (preg_match($r[1], $h)) { return $r[0] === '*no*' ? '' : $r[0]; } } return ''; }
+/* 27 dic: la IA pone juguetes de niño en «Accesorios y Juguetes para Mascotas» o en «Autos», y pantallas en «Línea blanca». Devuelve lo que se quita y lo que se pone; con $haz=true lo aplica */
+function uocr_corrige($id, $haz = true) {
+    $ts = wp_get_object_terms($id, 'category'); if (is_wp_error($ts) || !$ts) { return null; } $sl = wp_list_pluck($ts, 'slug'); $ti = get_the_title($id); $h = remove_accents(mb_strtolower(html_entity_decode($ti, ENT_QUOTES, 'UTF-8'), 'UTF-8')); $q = array(); $c = '';
+    $mal = array_intersect($sl, array('accesorios-y-juguetes-para-mascotas', 'mascotas', 'camas-y-transportadoras', 'autos-motocicletas', 'accesorios-para-auto'));
+    if ($mal && !preg_match('~\b(perr[oa]s?|gat[oa]s?|mascotas?|cachorros?|gatitos?|canin[oa]s?|felin[oa]s?|pets?|dogs?|cats?|aves|peces|acuario|hamster|conejos?)\b~', $h)) {
+        $c = uocr_cat($ti); if (!in_array($c, array('colecccionables', 'juegos-de-mesa-y-rompecabezas', 'peluches', 'munecas-y-figuras-de-accion', 'aire-libre-y-montables', 'juguetes-por-edad'), true)) { $c = preg_match('~\bhot wheels\b|\bjuguetes?\b|\bcocinita\b|pista de carros|\bnerf\b|\blego\b|\bplaymobil\b~', $h) ? 'juguetes-por-edad' : ''; }
+        if ($c !== '' && preg_match('~scooter|patin|carro electrico para adulto|cuatrimoto~', $h)) { $c = ''; } if ($c !== '') { $q = $mal; }
+    }
+    if (array_intersect($sl, array('televisores', 'proyectores'))) { $q = array_merge($q, array_intersect($sl, array('electrodomesticos-linea-blanca', 'audio-y-electronica-para-auto', 'domotica-y-casa-inteligente'))); }
+    if (!$q) { return null; } if ($haz) { $n = array(); foreach ($ts as $t) { if (!in_array($t->slug, $q, true)) { $n[] = (int) $t->term_id; } } if ($c !== '' && ($t = get_term_by('slug', $c, 'category'))) { $n[] = (int) $t->term_id; } if (!$n) { return null; } wp_set_object_terms($id, array_unique($n), 'category', false); } return array(array_values($q), $c);
+}
 function uocr_aplica($id) {
     $id = (int) $id; if (get_option('uocr_off') || get_post_type($id) !== 'post' || get_post_status($id) !== 'publish' || get_post_meta($id, '_uo_giftcard', true)) { return ''; }
-    $ts = wp_get_object_terms($id, 'category'); if (is_wp_error($ts)) { return ''; } $sl = wp_list_pluck($ts, 'slug'); $solo = !array_diff($sl, array('sin-categoria')); $c = uocr_cat(get_the_title($id));
+    uocr_corrige($id); $ts = wp_get_object_terms($id, 'category'); if (is_wp_error($ts)) { return ''; } $sl = wp_list_pluck($ts, 'slug'); $solo = !array_diff($sl, array('sin-categoria')); $c = uocr_cat(get_the_title($id));
     if ($c === '' || in_array($c, $sl, true) || (!$solo && !in_array($c, uocr_agrega(), true))) { if ($solo) { $d = (array) get_option('uocr_dudas', array()); $d[$id] = time(); update_option('uocr_dudas', array_slice($d, -200, null, true), false); } return ''; }
     $t = get_term_by('slug', $c, 'category'); if (!$t) { return ''; } wp_set_object_terms($id, array((int) $t->term_id), 'category', !$solo); return $c;
 }
