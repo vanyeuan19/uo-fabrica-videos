@@ -42,6 +42,20 @@
   "toma": 4
  },
  {
+  "id": "camila",
+  "nombre": "Camila",
+  "grupo": "Niños",
+  "tipo": "nina",
+  "es": "niña de 8 años, traviesa y risueña",
+  "muestra": "¡Ven, ven! Escondí los zapatos de mi hermano en el refri. ¡Shhh, ahí viene! ¿Tú crees que los encuentre?",
+  "hz": 430,
+  "viva": 3.27,
+  "texto": 0.931,
+  "mos": 2.23,
+  "dur": 8.4,
+  "toma": 5
+ },
+ {
   "id": "abril",
   "nombre": "Abril",
   "grupo": "Niños",
@@ -140,6 +154,20 @@
   "toma": 1
  },
  {
+  "id": "fer",
+  "nombre": "Fer",
+  "grupo": "Jóvenes",
+  "tipo": "mujer",
+  "es": "joven de 22, alegre, estilo creadora de contenido",
+  "muestra": "¡Hola, hola! A ver, les tengo que enseñar esto, porque no lo van a creer. ¿Listos? ¡Miren nada más qué cosa tan bonita!",
+  "hz": 367,
+  "viva": 4.05,
+  "texto": 1.0,
+  "mos": 1.98,
+  "dur": 7.6,
+  "toma": 3
+ },
+ {
   "id": "mariajose",
   "nombre": "Majo",
   "grupo": "Jóvenes",
@@ -182,6 +210,20 @@
   "toma": 0
  },
  {
+  "id": "diego",
+  "nombre": "Diego",
+  "grupo": "Jóvenes",
+  "tipo": "hombre",
+  "es": "joven de 18, entusiasta",
+  "muestra": "¡Güey, no manches, funcionó! ¡La lancha flota! Bueno, flota de un lado, pero flota. ¿Quién se sube primero?",
+  "hz": 262,
+  "viva": 3.48,
+  "texto": 0.987,
+  "mos": 2.75,
+  "dur": 8.5,
+  "toma": 1
+ },
+ {
   "id": "iker",
   "nombre": "Iker",
   "grupo": "Jóvenes",
@@ -207,6 +249,34 @@
   "texto": 0.975,
   "mos": 3.74,
   "dur": 7.2,
+  "toma": 0
+ },
+ {
+  "id": "tono",
+  "nombre": "Toño",
+  "grupo": "Jóvenes",
+  "tipo": "hombre",
+  "es": "joven norteño de 24, directo",
+  "muestra": "¡Ándale, pues! Prende el carbón y yo pongo la carne. ¿Cómo que no trajiste tortillas? ¡Eso era lo único que te tocaba!",
+  "hz": 249,
+  "viva": 5.16,
+  "texto": 1.0,
+  "mos": 2.83,
+  "dur": 7.1,
+  "toma": 3
+ },
+ {
+  "id": "andres",
+  "nombre": "Andrés",
+  "grupo": "Jóvenes",
+  "tipo": "hombre",
+  "es": "joven de 22, nervioso y tierno",
+  "muestra": "Hola. Este... yo solo quería decirte que... ¡qué bonito suéter! No, no era eso. Bueno, también. ¿Quieres ir por un helado?",
+  "hz": 237,
+  "viva": 5.76,
+  "texto": 1.0,
+  "mos": 3.11,
+  "dur": 13.8,
   "toma": 0
  },
  {
@@ -378,6 +448,20 @@
   "toma": 6
  },
  {
+  "id": "beatriz",
+  "nombre": "Beatriz",
+  "grupo": "Mujeres",
+  "tipo": "mujer",
+  "es": "mujer de 47, ejecutiva directa",
+  "muestra": "Tenemos diez minutos y tres problemas, así que vamos al grano. ¿Quién empieza? Perfecto, empiezo yo.",
+  "hz": 219,
+  "viva": 4.12,
+  "texto": 0.928,
+  "mos": 3.92,
+  "dur": 8.1,
+  "toma": 0
+ },
+ {
   "id": "carmen",
   "nombre": "Carmen",
   "grupo": "Mujeres",
@@ -448,6 +532,20 @@
   "toma": 2
  },
  {
+  "id": "memo",
+  "nombre": "Memo",
+  "grupo": "Hombres",
+  "tipo": "hombre",
+  "es": "hombre de 33, chistoso",
+  "muestra": "¿Y qué crees que hizo el perro? ¡Se subió al coche y se sentó de copiloto! Y yo, pues ya ni modo, le puse el cinturón.",
+  "hz": 250,
+  "viva": 6.03,
+  "texto": 1.0,
+  "mos": 3.46,
+  "dur": 7.5,
+  "toma": 3
+ },
+ {
   "id": "arturo",
   "nombre": "Arturo",
   "grupo": "Hombres",
@@ -487,6 +585,20 @@
   "texto": 0.966,
   "mos": 3.74,
   "dur": 7.7,
+  "toma": 3
+ },
+ {
+  "id": "pancho",
+  "nombre": "Pancho",
+  "grupo": "Hombres",
+  "tipo": "hombre",
+  "es": "taquero de 50, dicharachero",
+  "muestra": "¡Pásele, pásele, güerita! ¿Con todo? ¡Así me gusta! ¿Cuántos le pongo? ¿Dos? No, hombre, con dos ni se despierta la panza.",
+  "hz": 192,
+  "viva": 4.79,
+  "texto": 0.977,
+  "mos": 2.85,
+  "dur": 8.8,
   "toma": 3
  },
  {
@@ -530,6 +642,20 @@
   "mos": 3.68,
   "dur": 8.9,
   "toma": 0
+ },
+ {
+  "id": "chucho",
+  "nombre": "Chucho",
+  "grupo": "Hombres",
+  "tipo": "hombre",
+  "es": "hombre de Veracruz de 37, fiestero",
+  "muestra": "¡Epa! ¿Y esa cara? ¡Si hoy hay fandango! Agarra la jarana, que la noche está fresquita y el café está recién hecho.",
+  "hz": 214,
+  "viva": 4.82,
+  "texto": 1.0,
+  "mos": 2.69,
+  "dur": 7.8,
+  "toma": 1
  },
  {
   "id": "esteban",
@@ -630,6 +756,20 @@
   "toma": 1
  },
  {
+  "id": "nacho",
+  "nombre": "Don Nacho",
+  "grupo": "Mayores",
+  "tipo": "hombre",
+  "es": "abuelo de 70, bromista",
+  "muestra": "¿Sabes por qué el pan no va a la escuela? ¡Porque ya es muy bueno! Ja, ja, ja. Ay, ese me lo enseñó mi compadre.",
+  "hz": 216,
+  "viva": 6.03,
+  "texto": 0.988,
+  "mos": 2.71,
+  "dur": 8.7,
+  "toma": 0
+ },
+ {
   "id": "eusebio",
   "nombre": "Don Eusebio",
   "grupo": "Mayores",
@@ -642,6 +782,34 @@
   "mos": 3.74,
   "dur": 8.8,
   "toma": 3
+ },
+ {
+  "id": "fidel",
+  "nombre": "Don Fidel",
+  "grupo": "Mayores",
+  "tipo": "hombre",
+  "es": "señor de 65, gruñón de buen corazón",
+  "muestra": "¿Y ahora qué es ese ruido? ¡Otra vez la pelota en mi jardín! Toma, pues. Y dile a tu hermano que tire más derecho.",
+  "hz": 242,
+  "viva": 4.01,
+  "texto": 1.0,
+  "mos": 2.57,
+  "dur": 6.6,
+  "toma": 1
+ },
+ {
+  "id": "aurelio",
+  "nombre": "Don Aurelio",
+  "grupo": "Mayores",
+  "tipo": "hombre",
+  "es": "pescador de 67, cuentero",
+  "muestra": "¡Así de grande era el pez, se lo juro! Me jaló la lancha hasta la otra isla. ¿Que no me cree? ¡Pregúntele al pez!",
+  "hz": 236,
+  "viva": 5.51,
+  "texto": 1.0,
+  "mos": 2.84,
+  "dur": 9.0,
+  "toma": 1
  },
  {
   "id": "locutora",
@@ -798,6 +966,20 @@
   "toma": 2
  },
  {
+  "id": "robotg",
+  "nombre": "Robot Tornillón",
+  "grupo": "Personajes",
+  "tipo": "libre",
+  "es": "robot enorme y torpe",
+  "muestra": "Yo... no quise... romper la puerta. La puerta... es muy chiquita. ¿Me perdonas? Te hice... otra ventana.",
+  "hz": 141,
+  "viva": 4.18,
+  "texto": 1.0,
+  "mos": 3.5,
+  "dur": 12.5,
+  "toma": 0
+ },
+ {
   "id": "bruja",
   "nombre": "Bruja Cachivache",
   "grupo": "Personajes",
@@ -852,6 +1034,20 @@
   "mos": 1.81,
   "dur": 7.0,
   "toma": 3
+ },
+ {
+  "id": "dragon",
+  "nombre": "Dragón Chamuco",
+  "grupo": "Personajes",
+  "tipo": "libre",
+  "es": "dragón bonachón",
+  "muestra": "¿Quién despierta al gran dragón? Ah, eres tú. ¿Trajiste los elotes? Ponlos ahí, que yo los aso con un estornudo.",
+  "hz": 106,
+  "viva": 4.91,
+  "texto": 1.0,
+  "mos": 3.75,
+  "dur": 11.9,
+  "toma": 2
  },
  {
   "id": "gato",
@@ -1022,6 +1218,20 @@
   "toma": 4
  },
  {
+  "id": "monstruo",
+  "nombre": "Monstruo Pelusa",
+  "grupo": "Personajes",
+  "tipo": "libre",
+  "es": "monstruo tierno",
+  "muestra": "¡Grrr! ¿Dije grrr? Perdón, es que tengo hambre. Yo no vivo debajo de tu cama por malo, ¡es que está fresquito!",
+  "hz": 172,
+  "viva": 5.02,
+  "texto": 0.933,
+  "mos": 2.36,
+  "dur": 11.8,
+  "toma": 1
+ },
+ {
   "id": "arbol",
   "nombre": "Árbol Ahuehuete",
   "grupo": "Personajes",
@@ -1176,6 +1386,34 @@
   "toma": 2
  },
  {
+  "id": "cubana",
+  "nombre": "Yanet",
+  "grupo": "Otros acentos",
+  "tipo": "mujer",
+  "es": "caribeña de 33, muy viva",
+  "muestra": "¡Oye, mi amor, ven acá! ¿Tú viste qué clase de lluvia? Quítate los zapatos y ponte a bailar, chica, que eso se seca.",
+  "hz": 361,
+  "viva": 3.24,
+  "texto": 1.0,
+  "mos": 3.22,
+  "dur": 7.2,
+  "toma": 2
+ },
+ {
+  "id": "puertorriqueno",
+  "nombre": "Joel",
+  "grupo": "Otros acentos",
+  "tipo": "hombre",
+  "es": "caribeño de 28, fiestero",
+  "muestra": "¡Wepa! ¿Qué es la que hay? Nos fuimos pa' la playa. Trae la neverita, que yo llevo la música. ¡Vamos, vamos!",
+  "hz": 170,
+  "viva": 5.67,
+  "texto": 0.968,
+  "mos": 3.65,
+  "dur": 6.8,
+  "toma": 4
+ },
+ {
   "id": "chilena",
   "nombre": "Antonia",
   "grupo": "Otros acentos",
@@ -1196,12 +1434,12 @@
   "tipo": "hombre",
   "es": "peruano de 39, cocinero orgulloso",
   "muestra": "Pruebe este ceviche, por favor. Fresquito, recién hecho. ¿Qué tal, ah? El secreto es el limón, pero no le diga a nadie.",
-  "hz": 153,
-  "viva": 5.64,
+  "hz": 157,
+  "viva": 5.41,
   "texto": 0.989,
-  "mos": 4.12,
-  "dur": 10.4,
-  "toma": 6
+  "mos": 3.57,
+  "dur": 7.3,
+  "toma": 4
  },
  {
   "id": "gringa",
@@ -1216,5 +1454,19 @@
   "mos": 3.49,
   "dur": 12.1,
   "toma": 2
+ },
+ {
+  "id": "frances",
+  "nombre": "Pierre",
+  "grupo": "Otros acentos",
+  "tipo": "hombre",
+  "es": "chef francés que habla español",
+  "muestra": "¡Oh, là, là! ¿Quién puso cátsup en mi obra maestra? ¡Mi pobre salsa! Siéntense. Vamos a empezar otra vez.",
+  "hz": 245,
+  "viva": 4.9,
+  "texto": 0.938,
+  "mos": 2.61,
+  "dur": 8.0,
+  "toma": 6
  }
 ]

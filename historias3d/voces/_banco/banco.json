@@ -374,5 +374,77 @@
  "gringa": {
   "que": "An American woman around 30 speaking Spanish with a noticeable but charming English accent, cheerful voice. Natural human recording, clean, no music.",
   "muestra": "¡Hola, amigos! Hoy yo aprendí a hacer tortillas. La primera salió cuadrada, pero, ¿saben qué? ¡Estaba deliciosa!"
+ },
+ "camila": {
+  "que": "A mischievous giggly girl around 8, native Mexican accent, high playful voice, tells secrets. Natural human recording, clean, no music.",
+  "muestra": "¡Ven, ven! Escondí los zapatos de mi hermano en el refri. ¡Shhh, ahí viene! ¿Tú crees que los encuentre?"
+ },
+ "fer": {
+  "que": "A cheerful young woman around 22, native Mexican accent, bright energetic natural voice, talking to her phone camera like to friends. Natural human recording, clean, no music.",
+  "muestra": "¡Hola, hola! A ver, les tengo que enseñar esto, porque no lo van a creer. ¿Listos? ¡Miren nada más qué cosa tan bonita!"
+ },
+ "diego": {
+  "que": "An enthusiastic teenage boy around 18, native Mexican accent, light young male voice, excited. Natural human recording, clean, no music.",
+  "muestra": "¡Güey, no manches, funcionó! ¡La lancha flota! Bueno, flota de un lado, pero flota. ¿Quién se sube primero?"
+ },
+ "tono": {
+  "que": "A straightforward young man around 24 from Monterrey, strong northern Mexican accent, firm cheerful voice. Natural human recording, clean, no music.",
+  "muestra": "¡Ándale, pues! Prende el carbón y yo pongo la carne. ¿Cómo que no trajiste tortillas? ¡Eso era lo único que te tocaba!"
+ },
+ "andres": {
+  "que": "A nervous sweet young man around 22, native Mexican accent, slightly trembling tenor, stumbles a bit. Natural human recording, clean, no music.",
+  "muestra": "Hola. Este... yo solo quería decirte que... ¡qué bonito suéter! No, no era eso. Bueno, también. ¿Quieres ir por un helado?"
+ },
+ "beatriz": {
+  "que": "A decisive businesswoman around 47, native Mexico City accent, firm precise low voice, a hint of humor. Natural human recording, clean, no music.",
+  "muestra": "Tenemos diez minutos y tres problemas, así que vamos al grano. ¿Quién empieza? Perfecto, empiezo yo."
+ },
+ "memo": {
+  "que": "A naturally funny man around 33, native Mexico City accent, lively tenor, tells anecdotes with big reactions. Natural human recording, clean, no music.",
+  "muestra": "¿Y qué crees que hizo el perro? ¡Se subió al coche y se sentó de copiloto! Y yo, pues ya ni modo, le puse el cinturón."
+ },
+ "pancho": {
+  "que": "A witty taco vendor around 50, native Mexico City accent, loud husky street voice, friendly. Natural human recording, clean, no music.",
+  "muestra": "¡Pásele, pásele, güerita! ¿Con todo? ¡Así me gusta! ¿Cuántos le pongo? ¿Dos? No, hombre, con dos ni se despierta la panza."
+ },
+ "chucho": {
+  "que": "A festive man around 37 from Veracruz, coastal Mexican accent, fast musical voice, always joking. Natural human recording, clean, no music.",
+  "muestra": "¡Epa! ¿Y esa cara? ¡Si hoy hay fandango! Agarra la jarana, que la noche está fresquita y el café está recién hecho."
+ },
+ "nacho": {
+  "que": "A joking grandfather around 70, native Mexican accent, cheerful raspy voice, laughs at his own jokes. Natural human recording, clean, no music.",
+  "muestra": "¿Sabes por qué el pan no va a la escuela? ¡Porque ya es muy bueno! Ja, ja, ja. Ay, ese me lo enseñó mi compadre."
+ },
+ "fidel": {
+  "que": "A grumpy good-hearted man around 65, native Mexican accent, rough low voice, complains about everything. Natural human recording, clean, no music.",
+  "muestra": "¿Y ahora qué es ese ruido? ¡Otra vez la pelota en mi jardín! Toma, pues. Y dile a tu hermano que tire más derecho."
+ },
+ "aurelio": {
+  "que": "An old fisherman around 67 from the Mexican Caribbean coast, salty husky voice, tells tall tales. Natural human recording, clean, no music.",
+  "muestra": "¡Así de grande era el pez, se lo juro! Me jaló la lancha hasta la otra isla. ¿Que no me cree? ¡Pregúntele al pez!"
+ },
+ "robotg": {
+  "que": "An adult man with a very deep slow monotone voice playing a huge gentle clumsy robot in an animated film, native Mexican accent, kind. Natural human recording, clean, no music.",
+  "muestra": "Yo... no quise... romper la puerta. La puerta... es muy chiquita. ¿Me perdonas? Te hice... otra ventana."
+ },
+ "dragon": {
+  "que": "An adult man with an extremely deep bass voice playing a big friendly sleepy dragon in an animated film, native Mexican accent, slow, low rumbling, warm. Natural human recording, clean, no music.",
+  "muestra": "¿Quién despierta al gran dragón? Ah, eres tú. ¿Trajiste los elotes? Ponlos ahí, que yo los aso con un estornudo."
+ },
+ "monstruo": {
+  "que": "An adult man with a very low gravelly growling voice playing a big furry lovable monster in an animated film, native Mexican accent, sweet and shy. Natural human recording, clean, no music.",
+  "muestra": "¡Grrr! ¿Dije grrr? Perdón, es que tengo hambre. Yo no vivo debajo de tu cama por malo, ¡es que está fresquito!"
+ },
+ "cubana": {
+  "que": "A lively woman around 33 from Havana, Cuban Caribbean accent, fast rhythmic warm voice. Natural human recording, clean, no music.",
+  "muestra": "¡Oye, mi amor, ven acá! ¿Tú viste qué clase de lluvia? Quítate los zapatos y ponte a bailar, chica, que eso se seca."
+ },
+ "puertorriqueno": {
+  "que": "A fun young man around 28 from Puerto Rico, Caribbean Spanish accent, rhythmic relaxed voice. Natural human recording, clean, no music.",
+  "muestra": "¡Wepa! ¿Qué es la que hay? Nos fuimos pa' la playa. Trae la neverita, que yo llevo la música. ¡Vamos, vamos!"
+ },
+ "frances": {
+  "que": "A comical French chef around 50 speaking Spanish with a strong French accent, theatrical refined voice. Natural human recording, clean, no music.",
+  "muestra": "¡Oh, là, là! ¿Quién puso cátsup en mi obra maestra? ¡Mi pobre salsa! Siéntense. Vamos a empezar otra vez."
  }
 }
