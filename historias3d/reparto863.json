@@ -1,0 +1,37 @@
+{
+ "id": "863",
+ "personajes": {
+  "chema": {
+   "banco": "chema",
+   "voz": "Mexican farmer around 66 from a small town, native rural Mexican accent, natural husky warm voice, talks like a real grandfather, a bit worried, friendly.",
+   "muestra": "¡Buenas noches, muchachos! ¡Qué bueno que los encuentro! Ando manejando desde bien temprano, con mis naranjas... ¿y ustedes qué hacen aquí, con este frío?",
+   "viveza": 4.8,
+   "frases": {
+    "01": "Luz... ¿dónde quedó mi taza?",
+    "04": "¿Y a qué hora me la entregan?",
+    "06": "Carísimo... ¡pero qué buen servicio!"
+   },
+   "tono": {
+    "01": "curious, a bit confused, tender",
+    "04": "resigned, dry humor",
+    "06": "dry humor, warm, amused"
+   }
+  },
+  "luz": {
+   "banco": "luz",
+   "voz": "A cute cheerful high-pitched cartoon character voice for a little girl in an animated family film, native Mexican accent, bright, joyful, excited.",
+   "muestra": "¡Miren, miren! ¡La estrella está brillando otra vez, y viene directo a mi casa!",
+   "viveza": 5.0,
+   "frases": {
+    "02": "¡Está hospedada en mi hotel, abuelito!",
+    "03": "Tiene techo que se abre... ¡y vista al fregadero!",
+    "05": "¡Cuando pague! Un abrazo... y dos galletas imaginarias."
+   },
+   "tono": {
+    "02": "proud, playful",
+    "03": "excited, showing off",
+    "05": "bossy, playful, cheerful"
+   }
+  }
+ }
+}
