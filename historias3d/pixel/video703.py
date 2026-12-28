@@ -12,6 +12,7 @@ for k, g in (('01', .35), ('02', .55), ('03', .75), ('04', .8), ('05', .7), ('06
     p0 = f'{VO}/{k}.wav'; p = f'/tmp/v703-{k}.wav'
     if os.path.exists(p0):
         q = 'silenceremove=stop_periods=-1:stop_duration=0.24:stop_threshold=-38dB,silenceremove=start_periods=1:start_threshold=-42dB:start_silence=0.03,areverse,silenceremove=start_periods=1:start_threshold=-42dB:start_silence=0.06,areverse,atempo=1.05'
+        if k == '08': q = q[q.index('silenceremove=start'):]      # aquí no se recortan las pausas: se comía el inicio de «qué» y «únete»
         subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', p0, '-af', q, '-ac', '1', '-c:a', 'pcm_s16le', p], check=True)
         w = wave.open(p); sr = w.getframerate(); a = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(float); U[k] = len(a)/sr; h = sr//FPS
         e = np.array([np.sqrt(np.mean(a[i:i+h]**2)) for i in range(0, len(a)-h, h)]); ENV[k] = np.clip(e/np.percentile(e, 92), 0, 1)
@@ -127,7 +128,7 @@ def grupos(tx):
         if g[-1] and (FD.getlength(' '.join(q[0] for q in g[-1]+[p])) > 172 or g[-1][-1][0][-1] in '.:!?,'): g.append([])
         g[-1].append(p)
     return g
-COR = {'02': (.16, .475, .59), '03': (.155, .27, .71), '04': (.19, .47, .69), '05': (.28, .69), '08': (.42, .67)}   # dónde cambia el subtítulo, medido en los silencios de la voz
+COR = {'02': (.16, .475, .59), '03': (.155, .27, .71), '04': (.19, .47, .69), '05': (.28, .69), '08': (.45, .715)}   # dónde cambia el subtítulo, medido en los silencios de la voz
 SUB = {k: grupos(v) for k, v in TXT.items()}
 def subtitulo(im, t):
     for k in I:
@@ -228,7 +229,7 @@ def cuadro(t):
     marcador3(im, t); subtitulo(im, t); return im
 def suena(M):
     C = [(60, 64, 67), (65, 69, 72), (57, 60, 64), (67, 71, 74)]; A = [79, None, 76, 79, 81, None, 79, None, 77, 81, None, 84, 81, None, 77, None, 76, None, 81, 79, 76, None, 72, None, 74, None, 79, 83, None, 81, 79, None]
-    M.musica(0, VUEL-.05, [(57, 60, 64), (55, 58, 62)], [69, None, 69, 67, None, 64, None, 63], .19, .85); M.musica(VUEL+.1, TAP, C, A, .165, .85); M.musica(OK+.75, FIN-.05, C, A[8:]+A[:8], .165, .9); M.musica(FIN, BOT, C, [72, None, None, 76, None, None, 74, None], .15, .7); M.musica(BOT, D-.4, C, [84, None, 83, 79, None, 81, 84, None, 86, None, 84, 81, 77, None, 81, None], .15, 1.15)
+    M.musica(0, VUEL-.05, [(57, 60, 64), (55, 58, 62)], [69, None, 69, 67, None, 64, None, 63], .19, .85); M.musica(VUEL+.1, TAP, C, A, .165, .85); M.musica(OK+.75, FIN-.05, C, A[8:]+A[:8], .165, .9); M.musica(FIN, BOT, C, [72, None, None, 76, None, None, 74, None], .15, .4); M.musica(BOT, D-.4, C, [84, None, 83, 79, None, 81, 84, None, 86, None, 84, 81, 77, None, 81, None], .15, 1.15)
     [M.fx(Z.tono(), .15+i*.38, .4, (-1)**i*.3) for i in range(5)]; M.fx(Z.triste(), max(.6, VUEL-.75), .16); M.fx(Z.moneda(), VUEL+.05, .4); [M.fx(Z.salto(), VUEL+.45+i*.17, .24) for i in range(5)]
     for a in (P1, P2, P3, AV, BU, FIN): M.fx(Z.rui(.22, 9, 3)*.7, a-.1, .35); M.fx(Z.ding(), a+.28, .3)
     a, b = en('03', .27), en('03', .97); [M.fx(Z.tecla(), a+(b-a)*(i+.5)/len(URL), .2, .2) for i in range(len(URL))]
