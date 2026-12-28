@@ -107,7 +107,8 @@ const foto = job.foto && fs.existsSync(path.join(dir, job.foto)) ? dataurl(job.f
     else if (L.length > 1) {
       const pos = [['22%', '8%', '60%', '62%', 3], ['0%', '38%', '48%', '55%', 2], ['52%', '40%', '48%', '55%', 1]];
       el.innerHTML = L.map((s, i) => `<img src="${s}" style="left:${pos[i][0]};top:${pos[i][1]};width:${pos[i][2]};height:${pos[i][3]};z-index:${pos[i][4]}">`).join('');
-    } else if (foto) el.innerHTML = `<img class="foto" src="${foto}" style="left:0;top:8%;width:100%;height:84%">`;
+    } else if (foto) { const ok = await new Promise((si) => { const im = new Image(); im.onload = () => si(im.naturalWidth > 100); im.onerror = () => si(false); im.src = foto; }); if (!ok) return { roto: 1 }; el.innerHTML = `<img class="foto" src="${foto}" style="left:0;top:8%;width:100%;height:84%">`; }
+    else return { roto: 1 };
     await Promise.all([...document.images].map((i) => i.decode().catch(() => 0)));
     document.querySelectorAll('.fitw,.fith,.fitb').forEach((e) => {
       const h = e.classList.contains('fith'), bb = e.classList.contains('fitb'); let s = parseFloat(getComputedStyle(e).fontSize);
@@ -115,6 +116,7 @@ const foto = job.foto && fs.existsSync(path.join(dir, job.foto)) ? dataurl(job.f
     });
     return { productos: L.length, foto: !!foto };
   }, { prods, foto });
+  if (info.roto) { await b.close(); fs.unlinkSync(tmp); console.error('sin foto que se pueda abrir: no se hace la portada'); process.exit(1); }
   fs.mkdirSync(path.dirname(out), { recursive: true });
   await p.screenshot({ path: out, type: 'jpeg', quality: 88 });
   await b.close();
