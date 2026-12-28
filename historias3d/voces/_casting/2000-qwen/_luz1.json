@@ -1,0 +1,69 @@
+{
+ "_ref": [
+  "banco",
+  "luz"
+ ],
+ "0101": {
+  "mos": 2.367,
+  "viva": 5.49,
+  "texto": 1.0,
+  "oye": " Abuelito, frena, una naranja está brillando.",
+  "dur": 4.01
+ },
+ "0202": {
+  "mos": 2.74,
+  "viva": 5.42,
+  "texto": 1.0,
+  "oye": " El baúl? Tampoco.",
+  "dur": 2.0
+ },
+ "0301": {
+  "mos": 3.19,
+  "viva": 3.65,
+  "texto": 1.0,
+  "oye": " ¡Oiga, oiga! ¿Usted sabe que abre esta llave?",
+  "dur": 2.69
+ },
+ "0402": {
+  "mos": 2.978,
+  "viva": 4.99,
+  "texto": 1.0,
+  "oye": " ¡Guau! Hay algo enorme debajo de esa sábana.",
+  "dur": 3.41
+ },
+ "0504": {
+  "mos": 3.223,
+  "viva": 4.62,
+  "texto": 1.0,
+  "oye": " Un carrusel, abuelito, hiciste un carrusel.",
+  "dur": 3.57
+ },
+ "0608": {
+  "mos": 2.318,
+  "viva": 4.88,
+  "texto": 1.0,
+  "oye": " ¡Lo sabía!  Usted mandó la llave.",
+  "dur": 3.21
+ },
+ "0801": {
+  "mos": 1.821,
+  "viva": 5.7,
+  "texto": 1.0,
+  "oye": " Canela, llévanos por donde lo encontraste.",
+  "dur": 3.41
+ },
+ "0909": {
+  "mos": 3.433,
+  "viva": 4.92,
+  "texto": 1.0,
+  "oye": " La estrella se cayó y ella se la llevó a su nido, nadie tuvo la culpa.",
+  "dur": 5.26
+ },
+ "1104": {
+  "mos": 2.351,
+  "viva": 4.45,
+  "texto": 1.0,
+  "oye": " El tornillo de canela y la llave azul.",
+  "dur": 3.37
+ }
+}
