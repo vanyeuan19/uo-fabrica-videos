@@ -1,0 +1,30 @@
+{
+    "estilo": "D",
+    "col": "#2b50aa",
+    "w": [
+        "CELU",
+        "LARES"
+    ],
+    "wf": "CELULARES",
+    "sec": "Tecnología",
+    "g": "Cómo elegir un celular",
+    "tit": [
+        {
+            "e": "ALMACENAMIENTO",
+            "t": "¿Cuánto almacenamiento necesita un celular?"
+        },
+        {
+            "e": "MEMORIA RAM",
+            "t": "¿Cuánta RAM es suficiente hoy?"
+        },
+        {
+            "e": "PANTALLA",
+            "t": "Revisa el tamaño y la tasa"
+        }
+    ],
+    "imgs": [
+        "p1.jpg",
+        "p2.jpg",
+        "p3.jpg"
+    ]
+}
