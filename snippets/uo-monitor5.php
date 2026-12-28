@@ -1,5 +1,5 @@
 /**
- * UO-MONITOR5 v1.0 (28 dic 2026) · Toda oferta publicada entra al monitor y su precio se mantiene al día
+ * UO-MONITOR5 v1.1 (28 dic 2026) · Toda oferta publicada entra al monitor y su precio se mantiene al día
  * Sergio: «que las ofertas que publicamos automáticamente y las del formulario se añadan al monitor, que se siga el historial
  * de todo lo que publicamos y que los precios se actualicen si cambian».
  * - Alta: cada entrada publicada recibe su clave de producto (_uom5_k) y queda en uopm_tracked_asins (discovered_via 'oferta'). 'no' = no se puede seguir.
@@ -36,7 +36,14 @@ function uom5_clave($id) {
         if (preg_match('~(^|\.)aliexpress\.~', $h)) { if (preg_match('~/item/(?:[^/]*/)?(\d{8,})~', $u, $m)) { return array('ali_' . $m[1], 'https://es.aliexpress.com/item/' . $m[1] . '.html'); } $mot = 'enlace corto de AliExpress'; continue; }
         if (preg_match('~(^|\.)(meli\.la|temu\.to|amzn\.to|a\.co|tidd\.ly|starlink\.com|ebay\.com|telcel\.com)$~', $h)) { $mot = 'enlace corto o servicio: ' . $h; continue; }
         list($k) = uohist_clave($u); if ($k !== '') { return array($k, preg_replace('~[?#].*$~', '', $u)); } }
+    if (strpos($mot, 'meli.la') !== false && ($k = uom5_foto_ml($id)) !== '') { return array($k, 'https://www.mercadolibre.com.mx/p/' . substr($k, 3)); }
     return array('', $mot);
+}
+/* publicación con enlace corto de Mercado Libre: si su foto es la misma de un producto que ya seguimos, es ese */
+function uom5_foto_ml($id) {
+    global $wpdb; foreach (array_merge(array(get_post_thumbnail_id($id)), explode(',', (string) get_post_meta($id, 'rh_post_image_gallery', true))) as $a) {
+        if ((int) $a && preg_match('~(\d{5,7}-ML[A-Z]\d{8,})~', (string) get_post_meta((int) $a, '_wp_attached_file', true), $m)) { $k = $wpdb->get_col($wpdb->prepare("SELECT asin FROM " . uom5_t() . " WHERE asin LIKE 'ml\\_%%' AND thumbnail_url LIKE %s LIMIT 2", '%' . $wpdb->esc_like($m[1]) . '%')); if (count($k) === 1) { return $k[0]; } } }
+    return '';
 }
 function uom5_alta($id) {
     global $wpdb; $t = uom5_t(); list($k, $u) = uom5_clave($id); if ($k === '') { update_post_meta($id, '_uom5_k', 'no'); update_post_meta($id, '_uom5_no', $u); return 'no'; }

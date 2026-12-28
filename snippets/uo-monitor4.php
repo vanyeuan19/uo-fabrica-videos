@@ -22,7 +22,7 @@ function uomon4_es_ama($k) { return (bool) preg_match('/^[A-Z0-9]{10}$/', (strin
 function uomon4_nombre($r) { if (!$r) { return ''; } return uomon4_es_ama($r->asin) ? 'Amazon' : (strpos($r->asin, 'ali_') === 0 ? 'AliExpress' : (string) $r->store); }
 /* devuelve array(clave, url limpia, tienda) o texto de error */
 function uomon4_clave($u) {
-    $u = trim((string) $u); if (preg_match('~^[a-z0-9.\-]+\.[a-z]{2,}/~i', $u)) { $u = 'https://' . $u; } if (preg_match('/^(ali_\d+|ml_MLM\d+|[a-z]{2,6}_[0-9a-f]{4,18}|[A-Z0-9]{10})$/', $u)) { $r = uomon4_fila($u); return $r ? array($u, (string) $r->source_url, uomon4_nombre($r)) : 'No encontramos ese producto.'; }
+    $u = trim((string) $u); if (preg_match('~^[a-z0-9.\-]+\.[a-z]{2,}/~i', $u)) { $u = 'https://' . $u; } if (preg_match('/^(ali_\d+|ml_MLMU?\d+|[a-z]{2,6}_[0-9a-f]{4,18}|[A-Z0-9]{10})$/', $u)) { $r = uomon4_fila($u); return $r ? array($u, (string) $r->source_url, uomon4_nombre($r)) : 'No encontramos ese producto.'; }
     if (!preg_match('~^https?://~i', $u) || !wp_http_validate_url($u)) { return 'Pega el enlace completo del producto (empieza con https://).'; }
     $h = strtolower((string) wp_parse_url($u, PHP_URL_HOST));
     if (preg_match('~(^|\.)(amzn\.to|amzn\.eu|a\.co|meli\.la|s\.click\.aliexpress\.com|a\.aliexpress\.com)$~', $h) && function_exists('uoan_resuelve_url')) { $u = (string) uoan_resuelve_url($u); $h = strtolower((string) wp_parse_url($u, PHP_URL_HOST)); }
