@@ -20,3 +20,12 @@ Sergio (28 dic 2026): «¿qué sigue para que ya puedas automatizar el trabajo e
 - No tocar nada fuera de `C:\UltraOfertas-3050`.
 - Tiempos: con la misma calidad, 26 s de video ≈ hora y media; 2 minutos ≈ 7 a 8 horas. Pelo realista (gato, perro) puede tardar bastante más: medir 3 cuadros antes de prometer.
 - Primer trabajo pedido por Sergio: corto realista de dos minutos del gato y el perro. Primero la historia y una escena terminada, luego lo demás.
+
+## Ya hecho (28 dic 2026, tarde): cómo funciona
+- **En la laptop** (`C:\UltraOfertas-3050`): `trabajador.ps1` (lo despierta cada 5 minutos la tarea de Windows «UltraOfertas 3050»), `encender-laptop.bat` (crea la tarea) y `apagar-laptop.bat` (crea el archivo `PARAR` y la quita). No hay `device_bash` en esa laptop: Claude solo puede listar, traer y dejar archivos.
+- **Carpetas:** `escena\` (los .py), `pedidos\` (lo que falta, se hace en orden alfabético), `trabajos\<id>\cuadros\` (las imágenes), `trabajos\<id>\<id>-limpio.mp4` (el video ya unido, sin sonido ni color), `hechos\` (terminado) y `fallidos\` (apartado; el motivo está en `bitacora.txt`).
+- **Cómo va:** `avance.txt` (último cuadro, segundos por cuadro, grados) y `bitacora.txt`.
+- **Pedido nuevo:** se prueba la escena en la nube (`pip install bpy==5.3.1`, al 40 % y 14 muestras, 3 o 4 cuadros, y se MIRAN), luego `python3 laptop/pedido.py <id> <escena.py> 0 <cuadros> 1 80 96`, que dice qué archivos lleva. Primero se copian los .py a `escena\` y al final el pedido a `pedidos\`. Si cambia un .py que usa un pedido en espera, hay que rehacer ese pedido: la huella ya no coincide y se aparta.
+- **No cambiar** un .py que esté usando el trabajo en curso.
+- **Cuidados que ya trae:** más de 87 grados o sin corriente, pausa de 5 minutos; si se corta, sigue donde iba; 45 minutos sin avanzar, lo cierra y reintenta; 3 fallas seguidas sin un cuadro nuevo, lo aparta y sigue con el siguiente.
+- La prueba en la nube se hizo con otro sistema (Linux). La historia del primer corto está en `historias3d/realista/HISTORIA-gato-y-perro.md`.

@@ -1,0 +1,17 @@
+{
+ "escena": "escena3101.py",
+ "desde": 0,
+ "hasta": 336,
+ "paso": 1,
+ "escala": 80,
+ "muestras": 96,
+ "fps": 24,
+ "huellas": {
+  "animales.py": "25744a8d8cdc827fa8f784df828a8b9aa6fdfd2c30f08b8a2ec497706d01f3fb",
+  "base.py": "7eb16cef6f4d6394fee30bfb74fce21a6a8df4ddc7d82a2ea7b6d0cb011c5861",
+  "escena3101.py": "25e10f41a8a704282522c5f03ebb830d4f90075100b27bbdc60b872a659f67fd",
+  "gato.py": "a1fba9d399d7c9d716b5a380bf59d5756e02e3021cb227928d2dc2b98dc6884c",
+  "gpu.py": "79b1851745b8f0e1fc9e61df302772929edcb62347070e10ab9a81ddd6e8981a",
+  "unir.py": "34fc1ac7a36ac1da8cf00a6a708b8f12b8ed4d0ef58d6cc7625ab5c901ffc210"
+ }
+}

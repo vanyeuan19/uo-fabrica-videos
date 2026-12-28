@@ -1,5 +1,24 @@
 {
+ "nota": "Lo que la laptop tiene que dibujar, en orden. estado: en-laptop, terminado (falta armar el video), en-sala, apartado. El pedido de cada uno esta en laptop/pedidos/<id>.json. Otros estados: falta-escena (hay que construirla y probarla en la nube) y espera.",
  "trabajos": [
+  {
+   "id": "10-3101-gato-ventana",
+   "video": "La mitad de la cobija, escena 1",
+   "cuadros": 336,
+   "estado": "en-laptop"
+  },
+  {
+   "id": "20-3102-amanecer",
+   "video": "La mitad de la cobija, escena final",
+   "cuadros": 240,
+   "estado": "en-laptop"
+  },
+  {
+   "id": "90-510-final",
+   "video": "El primer mouse era de madera, realista, calidad completa",
+   "cuadros": 621,
+   "estado": "en-laptop"
+  },
   {
    "id": "ballena-c01",
    "serie": "La ballena que trae el sol",
