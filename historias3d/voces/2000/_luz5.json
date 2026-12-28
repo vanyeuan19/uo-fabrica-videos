@@ -1,0 +1,69 @@
+{
+ "_ref": [
+  "banco",
+  "luz"
+ ],
+ "0109": {
+  "mos": 4.323,
+  "viva": 3.4,
+  "texto": 1.0,
+  "oye": " Abuelito, ¿por qué te tiemblan las manos?",
+  "dur": 2.78
+ },
+ "0208": {
+  "mos": 2.931,
+  "viva": 4.68,
+  "texto": 1.0,
+  "oye": " El cajón está abierto.",
+  "dur": 2.09
+ },
+ "0308": {
+  "mos": 3.224,
+  "viva": 4.49,
+  "texto": 1.0,
+  "oye": " La puerta de la bodega vieja tiene el mismo caballito.",
+  "dur": 4.05
+ },
+ "0409": {
+  "mos": 4.332,
+  "viva": 3.87,
+  "texto": 1.0,
+  "oye": " Está bien, pero algo se está moviendo allá arriba.",
+  "dur": 3.04
+ },
+ "0602": {
+  "mos": 1.818,
+  "viva": 5.26,
+  "texto": 1.0,
+  "oye": " Esa letra es igualita a la del papelito.",
+  "dur": 2.84
+ },
+ "0708": {
+  "mos": 3.619,
+  "viva": 4.91,
+  "texto": 1.0,
+  "oye": " tiene que decirle.",
+  "dur": 1.16
+ },
+ "0808": {
+  "mos": 1.386,
+  "viva": 4.21,
+  "texto": 1.0,
+  "oye": " ¡Ahí! ¡En el árbol grande!",
+  "dur": 2.21
+ },
+ "1006": {
+  "mos": 3.884,
+  "viva": 5.11,
+  "texto": 1.0,
+  "oye": " Señora Urraca, le cambió mi luz por su estrella.",
+  "dur": 3.26
+ },
+ "1205": {
+  "mos": 2.668,
+  "viva": 5.64,
+  "texto": 1.0,
+  "oye": " Eso le falta. ¡Súbete!",
+  "dur": 2.06
+ }
+}
