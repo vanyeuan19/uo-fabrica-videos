@@ -268,7 +268,7 @@ function uomon2_render() {
 @media(min-width:700px){.uom2-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(min-width:1000px){.uom2-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .uom2-card{background:#fff;border-radius:14px;overflow:hidden;text-decoration:none!important;color:#111;display:flex;flex-direction:column;box-shadow:0 1px 4px rgba(0,0,0,.07);transition:transform .15s,box-shadow .15s}
 .uom2-card:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(0,0,0,.12)}
-.uom2-in{display:flex;flex-direction:column;flex:1;color:#111;text-decoration:none!important}.uom2-his{display:flex;align-items:center;justify-content:center;min-height:44px;margin:-6px 12px 6px;font-size:13px;font-weight:600;color:#5b32c9!important;text-decoration:none!important}.uom2-his:hover{text-decoration:underline!important}
+.uom4p svg{max-width:640px}.uom2-in{display:flex;flex-direction:column;flex:1;color:#111;text-decoration:none!important}.uom2-his{display:flex;align-items:center;justify-content:center;min-height:44px;margin:-6px 12px 6px;font-size:13px;font-weight:600;color:#5b32c9!important;text-decoration:none!important}.uom2-his:hover{text-decoration:underline!important}
 .uom2-img{position:relative;aspect-ratio:1/1;background:#fff;display:flex;align-items:center;justify-content:center;padding:10px}.uom2-img img{max-width:100%;max-height:100%;object-fit:contain}
 .uom2-off{position:absolute;top:8px;left:8px;background:var(--g);color:#fff;font-weight:800;font-size:13px;border-radius:999px;padding:4px 9px}
 .uom2-tag{position:absolute;top:8px;right:8px;background:#e53935;color:#fff;font-size:10px;font-weight:700;border-radius:6px;padding:3px 6px}
