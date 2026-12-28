@@ -1,0 +1,55 @@
+{
+ "_ref": [
+  "banco",
+  "chema"
+ ],
+ "0110": {
+  "mos": 4.074,
+  "viva": 4.84,
+  "texto": 1.0,
+  "oye": " Es el motor, mija. Es el motor.",
+  "dur": 4.06
+ },
+ "0408": {
+  "mos": 4.255,
+  "viva": 6.33,
+  "texto": 1.0,
+  "oye": " Dame la llave, por favor.",
+  "dur": 1.9
+ },
+ "0507": {
+  "mos": 4.129,
+  "viva": 5.26,
+  "texto": 1.0,
+  "oye": " porque se rompió y fue mi culpa.",
+  "dur": 2.58
+ },
+ "0903": {
+  "mos": 4.211,
+  "viva": 4.67,
+  "texto": 0.947,
+  "oye": " ¿Y necesita la que se subía siete veces seguidas?",
+  "dur": 3.5
+ },
+ "1005": {
+  "mos": 4.218,
+  "viva": 5.13,
+  "texto": 0.958,
+  "oye": " ¿Tu lámpara, amiga?  Si no la sueltas ni dormida.",
+  "dur": 3.51
+ },
+ "1105": {
+  "mos": 4.353,
+  "viva": 4.79,
+  "texto": 1.0,
+  "oye": " La llave es de cobre. Yo la pinté. Pero si la fundimos, ya no se podrá cerrar la puerta.",
+  "dur": 6.15
+ },
+ "1204": {
+  "mos": 4.416,
+  "viva": 5.82,
+  "texto": 1.0,
+  "oye": " Yo?  Nunca.  Yo nomás lo hice para los demás.",
+  "dur": 4.07
+ }
+}
