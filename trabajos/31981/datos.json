@@ -1,0 +1,76 @@
+{
+    "id": 31981,
+    "marca": "UltraOfertas",
+    "modelo": "Bolígrafos Doble Punta",
+    "antes": 111,
+    "precio": 82.65,
+    "color": "#ff8a1f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/ultraofertas.mx\/wp-content\/uploads\/2026\/12\/17788340689cdf57235f3c4e08ae7552bac6acdb8d_thumbnail_900x.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Apuntes aburridos o creativos?",
+            "voz": "¿Quieres darle brillo a tus apuntes escolares?",
+            "sub": "¿Quieres darle brillo a tus apuntes escolares?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_0.jpg",
+            "rotulo": "Bolígrafos Doble Punta",
+            "detalle": "24 colores con purpurina",
+            "voz": "Son doce bolígrafos de doble punta con purpurina en veinticuatro colores, ideales para estudiantes y manualidades.",
+            "sub": "Son 12 bolígrafos de doble punta con purpurina en 24 colores, ideales para estudiantes y manualidades."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_0.jpg",
+            "specs": [
+                [
+                    "",
+                    "Doble punta",
+                    "versatilidad en los trazos"
+                ],
+                [
+                    "",
+                    "24 colores",
+                    "en 12 piezas"
+                ],
+                [
+                    "",
+                    "Efecto escarchado",
+                    "aporta destellos llamativos"
+                ]
+            ],
+            "voz": "Tienen diseño de doble punta. Veinticuatro colores en doce piezas. Y efecto con purpurina muy decorativo.",
+            "sub": "Tienen diseño de doble punta. 24 colores en 12 piezas. Y efecto con purpurina muy decorativo."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Apuntes",
+                "Tarjetas",
+                "Manualidades"
+            ],
+            "voz": "Conviene comprarlos para personalizar tus cuadernos y proyectos creativos con un toque brillante y divertido.",
+            "sub": "Conviene comprarlos para personalizar tus cuadernos y proyectos creativos con un toque brillante y divertido."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba ciento once pesos. Hoy está en ochenta y tres pesos. Te ahorras veintiocho.",
+            "sub": "Antes $111. Hoy $83. Te ahorras $28."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
