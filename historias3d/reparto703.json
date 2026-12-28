@@ -1,0 +1,28 @@
+{
+ "id": "703",
+ "personajes": {
+  "elena": {
+   "banco": "elena",
+   "voz": "A curious field reporter around 36, native Mexican accent, clear agile natural voice, walking and talking. Natural human recording, clean, no music.",
+   "muestra": "Estamos entrando justo ahora, y miren esto. ¿Alcanzan a ver el techo? Está hecho a mano, pieza por pieza. ¡Es impresionante!",
+   "viveza": 5.0,
+   "frases": {
+    "01": "¡Deja de buscar ofertas una por una!",
+    "02": "Mejor, que ellas te busquen a ti. ¡Mira qué fácil!",
+    "03": "Paso uno: entra a ultraofertas punto eme equis, diagonal, canales.",
+    "04": "Paso dos: elige WhatsApp, o Telegram. El que más uses.",
+    "05": "Paso tres: toca unirme. ¡Y ya quedó!",
+    "06": "Ahora las ofertas y los cupones te llegan solitos al celular.",
+    "07": "Nosotros las buscamos todos los días, y te avisamos gratis.",
+    "08": "Somos UltraOfertas. ¿Qué esperas? ¡Únete gratis!"
+   },
+   "tono": {
+    "01": "playful, provoking",
+    "02": "mischievous, excited",
+    "05": "triumphant, happy",
+    "06": "delighted",
+    "08": "joyful, inviting"
+   }
+  }
+ }
+}

@@ -32,7 +32,7 @@ META=P.get('viveza',5.0)
 def diseno(gen,n):
     B=P.get('banco') and f"voces/_banco/{P['banco']}.wav"
     if B and os.path.exists(B):
-        import shutil;shutil.copy(B,ref);P['muestra']=json.load(open('voces/_banco/banco.json'))[P['banco']]['muestra'];return ['banco',P['banco']]
+        import shutil;shutil.copy(B,ref);L={**{x['id']:x for x in json.load(open('banco/lista.json'))},**json.load(open('voces/_banco/banco.json'))};P['muestra']=L[P['banco']]['muestra'];return ['banco',P['banco']]
     c=[]
     for s in range(n):
         torch.manual_seed(100+s);t=time.time();w,sr=gen(s);w=limpia(w,sr);a=nota(P['muestra'],oye(w,sr));m=mos(w,sr);v=viva(w,sr);print('ref',q,s,'mos',m,'viva',v,round(a,3),round(len(w)/sr,1),'s en',round(time.time()-t),flush=True);c.append((m,a,w,sr,v))
