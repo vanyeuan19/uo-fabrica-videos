@@ -1,0 +1,78 @@
+{
+    "id": 32131,
+    "marca": "De'Longhi",
+    "modelo": "Pinguino PACEM370-6AL",
+    "antes": 9499,
+    "precio": 2863.67,
+    "color": "#ff3d7f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/31p6uifURxL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31mOQZONEfL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41vYP2u70GL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas aire fresco sin obras?",
+            "voz": "¿Quieres refrescar tu casa sin romper paredes?",
+            "sub": "¿Quieres refrescar tu casa sin romper paredes?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Pinguino PACEM370-6AL",
+            "detalle": "3 en 1, 11,500 BTU",
+            "voz": "Este aire acondicionado portátil De'Longhi de once mil quinientos BTU es ideal para enfriar, ventilar o quitar la humedad en recámaras y salas.",
+            "sub": "Este aire acondicionado portátil De'Longhi de 11,500 BTU es ideal para enfriar, ventilar o quitar la humedad en recámaras y salas."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Tres en uno",
+                    "Enfría, deshumidifica o ventila hasta 46 metros cuadrados."
+                ],
+                [
+                    "",
+                    "Ahorro y ecología",
+                    "Usa gas R-32 con hasta 17 por ciento menos energía."
+                ],
+                [
+                    "",
+                    "Fácil instalación",
+                    "Incluye ruedas, asa, control remoto y kit de ventana."
+                ]
+            ],
+            "voz": "Tiene tres funciones para espacios de hasta cuarenta y seis metros cuadrados. Usa gas ecológico con ahorro de energía. Es fácil de mover e instalar con control remoto.",
+            "sub": "Tiene 3 funciones para espacios de hasta 46 m². Usa gas ecológico con ahorro de energía. Es fácil de mover e instalar con control remoto."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Recámara",
+                "Sala",
+                "Oficina"
+            ],
+            "voz": "Cómpralo hoy en UltraOfertas para disfrutar el clima perfecto en cualquier habitación de tu hogar de forma práctica.",
+            "sub": "Cómpralo hoy en UltraOfertas para disfrutar el clima perfecto en cualquier habitación de tu hogar de forma práctica."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba nueve mil cuatrocientos noventa y nueve pesos. Hoy está en dos mil ochocientos sesenta y cuatro pesos. Te ahorras seis mil seiscientos treinta y cinco.",
+            "sub": "Antes $9,499. Hoy $2,864. Te ahorras $6,635."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
