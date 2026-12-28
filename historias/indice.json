@@ -1043,6 +1043,25 @@
   }
  ],
  "videos": {
+  "llave-azul": [
+   "La llave azul",
+   "Una serie de misterio en 12 capítulos, con Luz y su abuelo",
+   "Serie",
+   {
+    "881": "La llave",
+    "882": "El cajón cerrado",
+    "883": "La puerta azul",
+    "884": "Lo que había adentro",
+    "885": "El secreto de Chema",
+    "886": "La misma letra",
+    "887": "La niña de los listones",
+    "888": "Siguiendo a Canela",
+    "889": "La verdad",
+    "890": "Trato con la urraca",
+    "891": "La noche larga",
+    "892": "La feria"
+   }
+  ],
   "inventos": [
    "Inventos con historia",
    "Lo que usas todos los días, contado desde el inicio",
@@ -1158,6 +1177,18 @@
   "855": "aac462db7e",
   "856": "947dbc6628",
   "857": "dc19c092b3",
-  "858": "528d8465fc"
+  "858": "528d8465fc",
+  "881": "e666c4fcb8",
+  "882": "0ccecdf254",
+  "883": "57a71772a8",
+  "884": "2a8075a6da",
+  "885": "1c15185ad9",
+  "886": "8ef271d5d4",
+  "887": "94e8059607",
+  "888": "e1aba98de3",
+  "889": "f3744410f5",
+  "890": "78ae049764",
+  "891": "50a378536d",
+  "892": "8093d72f3f"
  }
 }
