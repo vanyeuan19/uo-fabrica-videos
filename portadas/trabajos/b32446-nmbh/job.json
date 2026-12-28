@@ -1,0 +1,27 @@
+{
+    "estilo": "G",
+    "col": "#c0392b",
+    "w": [
+        "TARIFAS",
+        "AÉREAS"
+    ],
+    "wf": "TUA DEL AICM",
+    "sec": "Noticias de ahorro",
+    "g": "Volar desde el AICM cuesta más desde el 1 de enero",
+    "tit": [
+        {
+            "e": "Aumento anual",
+            "t": "Volar desde el AICM cuesta más"
+        },
+        {
+            "e": "Pago obligatorio",
+            "t": "Así se cobra este cargo"
+        },
+        {
+            "e": "Compra anticipada",
+            "t": "Conviene adquirir boletos antes de enero"
+        }
+    ],
+    "imgs": [],
+    "foto": "foto.jpg"
+}
