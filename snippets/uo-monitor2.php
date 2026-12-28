@@ -132,7 +132,7 @@ function uomon2_historial($tipo) {
         $avg = (float) $r['avgp'];
         $out[] = array('t' => wp_trim_words($r['title'], 18, '…'), 'u' => $u, 'i' => $img, 'p' => (float) $r['last_price'], 'a' => round($avg, 2),
             'd' => (int) round(100 - (float) $r['last_price'] * 100 / max(1, $avg)), 's' => $ali ? 'AliExpress' : ((string) $r['store'] !== '' && stripos((string) $r['store'], 'amazon') === false ? (string) $r['store'] : 'Amazon'), 'l' => '', /* 15 dic: tiendas de la PC de casa (uohist, 706) */
-            'x' => $tipo === 'errores' ? 'Error de precio' : (strtotime((string) $r['d0']) < time() - 85 * DAY_IN_SECONDS ? 'Mínimo 90 d' : 'Más bajo'), 'n' => 'Habitual ' . uomon2_money($avg) . ' desde ' . strtolower(date_i18n('j M', strtotime((string) $r['d0']))), 'v' => 0, 'f' => 0);
+            'x' => $tipo === 'errores' ? 'Error de precio' : (strtotime((string) $r['d0']) < time() - 85 * DAY_IN_SECONDS ? 'Mínimo 90 d' : 'Más bajo'), 'ck' => !$ali && !preg_match('~^[A-Z0-9]{10}$~', (string) $r['asin']) ? $r['asin'] : '', 'n' => 'Habitual ' . uomon2_money($avg) . ' desde ' . strtolower(date_i18n('j M', strtotime((string) $r['d0']))), 'v' => 0, 'f' => 0);
     }
     set_transient($ck, $out, 20 * MINUTE_IN_SECONDS);
     return $out;
@@ -189,14 +189,17 @@ function uomon2_buscar($q) {
     if (preg_match('/^B0[A-Z0-9]{8}$/i', $q)) { wp_safe_redirect(home_url('/ofertas/?asin=' . rawurlencode(strtoupper($q)))); exit; }
     $pal = array_filter(preg_split('/\s+/', mb_strtolower(remove_accents($q))), function ($w) { return mb_strlen($w) >= 3; });
     if (!$pal) { return array(); }
+    $mon = function_exists('uomon3_busca') && !get_option('uomon3_off') ? uomon3_busca($pal) : array(); /* 28 dic: también lo que vigila el monitor */
     global $wpdb;
     $w = array(); foreach ($pal as $x) { $w[] = $wpdb->prepare('post_title LIKE %s', '%' . $wpdb->esc_like($x) . '%'); }
     $ids = $wpdb->get_col("SELECT ID FROM {$wpdb->posts} WHERE post_type = 'post' AND post_status = 'publish' AND post_date >= DATE_SUB(NOW(), INTERVAL 120 DAY) AND (" . implode(' AND ', $w) . ") ORDER BY post_date DESC LIMIT 80");
-    if (!$ids) { $ids = $wpdb->get_col("SELECT ID FROM {$wpdb->posts} WHERE post_type = 'post' AND post_status = 'publish' AND post_date >= DATE_SUB(NOW(), INTERVAL 60 DAY) AND (" . implode(' OR ', $w) . ") ORDER BY post_date DESC LIMIT 40"); }
+    if (!$ids && !$mon) { $ids = $wpdb->get_col("SELECT ID FROM {$wpdb->posts} WHERE post_type = 'post' AND post_status = 'publish' AND post_date >= DATE_SUB(NOW(), INTERVAL 60 DAY) AND (" . implode(' OR ', $w) . ") ORDER BY post_date DESC LIMIT 40"); }
     $out = array();
     foreach ($ids as $pid) { $k = uomon2_post_card((int) $pid); if ($k) { $out[] = $k; } }
     usort($out, function ($x, $y) { return ($y['d'] * 2 + min(50, $y['v'])) - ($x['d'] * 2 + min(50, $x['v'])); });
-    return array_slice($out, 0, 48);
+    /* una publicada y una del monitor, para que ninguna tienda tape a las demás */
+    $out = array_slice($out, 0, 48); $r = array(); $n = max(count($out), count($mon)); for ($i = 0; $i < $n; $i++) { if (isset($out[$i])) { $r[] = $out[$i]; } if (isset($mon[$i])) { $r[] = $mon[$i]; } }
+    return $r;
 }
 
 function uomon2_cards($items, $vacio) {
@@ -205,7 +208,8 @@ function uomon2_cards($items, $vacio) {
     $num = 0; $tot = count($items);
     foreach ($items as $k) {
         $ext = !empty($k['ext']);
-        $h .= '<a class="uom2-card"' . ($num++ >= 48 ? ' hidden' : '') . ' href="' . esc_url($k['u']) . '"' . ($ext ? ' target="_blank" rel="nofollow sponsored noopener"' : '') . '>';
+        $his = !empty($k['ck']) && function_exists('uomon4_pantalla') && uomon4_on(); /* 28 dic: gráfica del precio y alerta desde la tarjeta */
+        $h .= ($his ? '<div class="uom2-card"' : '<a class="uom2-card"') . ($num++ >= 48 ? ' hidden' : '') . ($his ? '><a class="uom2-in"' : '') . ' href="' . esc_url($k['u']) . '"' . ($ext ? ' target="_blank" rel="nofollow sponsored noopener"' : '') . '>';
         $h .= '<div class="uom2-img"><img loading="lazy" src="' . esc_url($k['i']) . '" alt="' . esc_attr($k['t']) . '">';
         if ($k['d'] >= 5) { $h .= '<span class="uom2-off">-' . (int) $k['d'] . '%</span>'; }
         if ($k['x'] !== '') { $h .= '<span class="uom2-tag">' . esc_html($k['x']) . '</span>'; }
@@ -214,7 +218,7 @@ function uomon2_cards($items, $vacio) {
         $h .= '<div class="uom2-t">' . esc_html($k['t']) . '</div>';
         if ($k['n'] !== '') { $h .= '<div class="uom2-n">' . esc_html($k['n']) . '</div>'; }
         $h .= '<div class="uom2-pr">' . ($k['p'] > 0 ? '<b>' . uomon2_money($k['p']) . '</b>' : '<b class="uom2-cons">Ver precio</b>') . ($k['a'] > 0 ? '<s>' . uomon2_money($k['a']) . '</s>' : '') . '</div>';
-        $h .= '<span class="uom2-btn">' . esc_html($k['b'] ?? ($ext ? 'Ver tour' : 'Ver oferta')) . '</span></div></a>';
+        $h .= '<span class="uom2-btn">' . esc_html($k['b'] ?? ($ext ? 'Ver tour' : 'Ver oferta')) . '</span></div></a>' . ($his ? '<a class="uom2-his" rel="nofollow" href="' . esc_url(home_url('/ofertas/?ver=alertas&pr=' . rawurlencode($k['ck']))) . '">Historial y alerta</a></div>' : '');
     }
     return $h . '</div>' . ($tot > 48 ? '<button type="button" class="uom2-mas" onclick="var c=this.previousElementSibling.querySelectorAll(\'.uom2-card[hidden]\');for(var i=0;i<48&&i<c.length;i++)c[i].hidden=false;if(c.length<=48)this.remove()">Ver más ofertas</button>' : '');
 }
@@ -264,6 +268,7 @@ function uomon2_render() {
 @media(min-width:700px){.uom2-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(min-width:1000px){.uom2-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .uom2-card{background:#fff;border-radius:14px;overflow:hidden;text-decoration:none!important;color:#111;display:flex;flex-direction:column;box-shadow:0 1px 4px rgba(0,0,0,.07);transition:transform .15s,box-shadow .15s}
 .uom2-card:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(0,0,0,.12)}
+.uom2-in{display:flex;flex-direction:column;flex:1;color:#111;text-decoration:none!important}.uom2-his{display:flex;align-items:center;justify-content:center;min-height:44px;margin:-6px 12px 6px;font-size:13px;font-weight:600;color:#5b32c9!important;text-decoration:none!important}.uom2-his:hover{text-decoration:underline!important}
 .uom2-img{position:relative;aspect-ratio:1/1;background:#fff;display:flex;align-items:center;justify-content:center;padding:10px}.uom2-img img{max-width:100%;max-height:100%;object-fit:contain}
 .uom2-off{position:absolute;top:8px;left:8px;background:var(--g);color:#fff;font-weight:800;font-size:13px;border-radius:999px;padding:4px 9px}
 .uom2-tag{position:absolute;top:8px;right:8px;background:#e53935;color:#fff;font-size:10px;font-weight:700;border-radius:6px;padding:3px 6px}
@@ -298,7 +303,7 @@ function uomon2_render() {
   </div>
 <?php
     if ($res !== null) {
-        echo '<div class="uom2-h2">Resultados para «' . esc_html($buscar) . '»</div><p class="uom2-desc">Ordenados por mejor descuento.</p>';
+        echo '<div class="uom2-h2">Resultados para «' . esc_html($buscar) . '»</div><p class="uom2-desc">Ofertas publicadas y productos que vigila el monitor en las tiendas.</p>';
         echo uomon2_cards($res, 'Ahora no tenemos ofertas de «' . esc_html($buscar) . '». Prueba con otra palabra o pega el enlace del producto para ver su precio.');
         echo '<p class="uom2-clasico"><a href="' . esc_url($base) . '">← Volver a las ofertas</a></p>';
     } else {

@@ -34,7 +34,7 @@ function uomon3_calcula() {
         if ($x && $x['n'] >= 4 && (float) $x['a'] >= 1.1 * $pr && (float) $x['a'] <= 1.8 * $pr) { $a = (float) $x['a']; $hi = 1; }
         elseif ($li >= 1.12 * $pr && $li <= ($k === 'mercado-libre' ? 2 : 2.4) * $pr && !($x && $x['n'] >= 5 && $x['d'] >= 14 && (float) $x['x'] <= 1.05 * $pr)) { $a = $li; }
         if (!$a) { continue; } $d = (int) round(100 - $pr * 100 / $a); if ($d < 10) { continue; }
-        $out[$k][] = array('t' => $t, 'p' => $pr, 'a' => round($a), 'd' => $d, 'h' => $hi, 'n' => $x ? (int) $x['n'] : 0, 'i' => $r['i'], 'u' => $r['u'], 'k' => $r['asin'], 'o' => (int) $r['post_id'], 'c' => strtotime($r['c']), 'z' => min($d, 45) + 7 * log10($pr) + 12 * $hi);
+        $out[$k][] = array('t' => $t, 'p' => $pr, 'a' => round($a), 'd' => $d, 'h' => $hi, 'n' => $x ? (int) $x['n'] : 0, 'i' => $r['i'], 'u' => $r['u'], 'k' => $r['asin'], 'o' => (int) $r['post_id'], 'c' => strtotime($r['c']), 'ck' => $casa ? $r['asin'] : '', 'z' => min($d, 45) + 7 * log10($pr) + 12 * $hi);
     }
     $fin = array(); $n = array();
     foreach (uomon3_tiendas() as $k => $T) { $l = $out[$k] ?? array(); usort($l, function ($x, $y) { return $y['z'] <=> $x['z']; }); $ya = array(); $pal = array(); $s = array();
@@ -47,7 +47,7 @@ function uomon3_calcula() {
 }
 /* tarjeta para el 652 */
 function uomon3_tarjeta($k, $x) { $n = uomon3_tiendas()[$k][0]; return array('t' => wp_trim_words($x['t'], 18, '…'), 'u' => $x['l'], 'i' => $x['i'], 'p' => $x['p'], 'a' => $x['a'], 'd' => $x['d'], 's' => $n, 'l' => '', 'x' => '', 'v' => 0, 'f' => $x['c'],
-    'n' => $x['h'] ? 'Bajó: suele costar ' . uomon2_money($x['a']) : 'Antes, según la tienda', 'ext' => $x['e'], 'b' => $x['e'] ? 'Ver en ' . $n : 'Ver oferta', 'sk' => $k); }
+    'n' => $x['h'] ? 'Bajó: suele costar ' . uomon2_money($x['a']) : 'Antes, según la tienda', 'ext' => $x['e'], 'ck' => (string) ($x['ck'] ?? ''), 'b' => $x['e'] ? 'Ver en ' . $n : 'Ver oferta', 'sk' => $k); }
 function uomon3_lista($tienda = '', $orden = 'desc') {
     $orden = in_array($orden, array('nuevas', 'populares'), true) ? $orden : 'desc'; $ck = 'uomon3_c_' . $tienda . $orden; $c = get_transient($ck); if (is_array($c)) { return $c; }
     $R = (array) (get_option('uomon3_reb')['l'] ?? array()); $g = array(); $T = uomon3_tiendas();
@@ -62,6 +62,14 @@ function uomon3_lista($tienda = '', $orden = 'desc') {
 }
 function uomon3_menu() { $c = get_transient('uomon3_menu'); if (is_array($c)) { return $c; } $o = array();
     foreach (uomon3_tiendas() as $k => $t) { $n = count(uomon3_lista($k)); if ($n) { $o[] = array('slug' => $k, 'n' => $t[0], 'c' => $n, 'i' => 'https://www.google.com/s2/favicons?domain=' . $t[3] . '&sz=64'); } } set_transient('uomon3_menu', $o, 50 * MINUTE_IN_SECONDS); return $o; }
+/* 28 dic: el buscador también encuentra lo que vigila el monitor (Mercado Libre y las demás tiendas), no solo lo publicado. */
+function uomon3_busca($pal, $max = 48) {
+    global $wpdb; $w = array(); foreach ($pal as $x) { $w[] = $wpdb->prepare('title LIKE %s', '%' . $wpdb->esc_like($x) . '%'); } if (!$w) { return array(); } $o = array(); $ya = array(); $ah = strtotime(current_time('mysql'));
+    foreach ((array) $wpdb->get_results("SELECT asin,title,store,last_price p,api_list_price li,thumbnail_url i,source_url u,last_checked_at c FROM {$wpdb->prefix}uopm_tracked_asins WHERE marketplace='casa' AND active=1 AND last_in_stock=1 AND last_price>=50 AND thumbnail_url<>'' AND last_checked_at>=DATE_SUB('" . current_time('mysql') . "', INTERVAL 72 HOUR) AND " . implode(' AND ', $w) . " ORDER BY last_checked_at DESC LIMIT 200") as $r) {
+        if (count($o) >= $max) { break; } $k = uomon3_clave($r->store); $q = $k . mb_strtolower(mb_substr($r->title, 0, 30)); if ($k === '' || isset($ya[$q]) || preg_match('/er[oó]tic|sexual|vibrador|cond[oó]n|cuchillo|navaja|pistola|rifle|munici[oó]n|vape|cigarr|tequila|whisky|vodka|cerveza|mezcal|adelgaz|medicament/iu', $r->title)) { continue; }
+        $l = uomon3_enlace($r->u); if ($l === '') { continue; } $ya[$q] = 1; $p = (float) $r->p; $a = (float) $r->li; $a = $a >= 1.1 * $p && $a <= 2 * $p ? $a : 0; $hh = max(1, (int) round(($ah - strtotime($r->c)) / 3600)); $n = uomon3_tiendas()[$k][0];
+        $o[] = array('t' => wp_trim_words($r->title, 18, '…'), 'u' => $l, 'i' => $r->i, 'p' => $p, 'a' => $a, 'd' => $a ? (int) round(100 - $p * 100 / $a) : 0, 's' => $n, 'l' => '', 'x' => '', 'v' => 0, 'f' => 0, 'n' => 'Precio revisado hace ' . ($hh < 24 ? $hh . ' h' : (int) round($hh / 24) . ' d'), 'ext' => 1, 'ck' => $r->asin, 'b' => 'Ver en ' . $n); }
+    return $o; }
 function uomon3_on() { return !get_option('uomon3_off') && !empty(get_option('uomon3_reb')['l']); }
 
 /* ---------- precio anterior que muestra la tienda ---------- */
