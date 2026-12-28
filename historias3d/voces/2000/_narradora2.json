@@ -1,0 +1,69 @@
+{
+ "_ref": [
+  "banco",
+  "narradora"
+ ],
+ "0304": {
+  "mos": 4.472,
+  "viva": 3.26,
+  "texto": 1.0,
+  "oye": " No. Digo. No. Soy Inés, la maestra nueva.",
+  "dur": 5.25
+ },
+ "0603": {
+  "mos": 4.078,
+  "viva": 4.62,
+  "texto": 1.0,
+  "oye": " ¿Luz? ¿Todo bien?",
+  "dur": 1.71
+ },
+ "0701": {
+  "mos": 4.387,
+  "viva": 4.0,
+  "texto": 1.0,
+  "oye": " Yo tenía siete años como tú, me subía todos los días.",
+  "dur": 3.82
+ },
+ "0709": {
+  "mos": 4.319,
+  "viva": 3.45,
+  "texto": 1.0,
+  "oye": " Primero hay que encontrar la estrella. Se fue rodando por aquí.",
+  "dur": 3.73
+ },
+ "0902": {
+  "mos": 4.468,
+  "viva": 3.77,
+  "texto": 1.0,
+  "oye": " Don Chema, soy yo Inesita, la de los Listones Amarillos.",
+  "dur": 4.03
+ },
+ "1103": {
+  "mos": 4.239,
+  "viva": 3.61,
+  "texto": 1.0,
+  "oye": " Miarete",
+  "dur": 0.84
+ },
+ "p2": {
+  "mos": 4.246,
+  "viva": 3.27,
+  "texto": 1.0,
+  "oye": " la del sol, la de tu lámpara, la que haya.",
+  "dur": 3.59
+ },
+ "k2": {
+  "mos": 4.29,
+  "viva": 4.26,
+  "texto": 1.0,
+  "oye": " El Camión del Gas",
+  "dur": 1.04
+ },
+ "k7": {
+  "mos": 4.041,
+  "viva": 4.9,
+  "texto": 1.0,
+  "oye": " ¿A quién le bajarías el volumen hoy?",
+  "dur": 1.84
+ }
+}
