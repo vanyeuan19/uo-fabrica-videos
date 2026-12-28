@@ -1,0 +1,79 @@
+name: Serie La llave azul
+# Dibuja en partes los capitulos 2001-2012 y los reeles de muestra 2101-2102. Se lanza al cambiar historias3d/serie/pedido.txt. NO publica nada.
+on:
+  workflow_dispatch:
+    inputs:
+      ids:
+        description: 'Episodios, separados por espacio'
+        required: true
+  push:
+    branches: [main]
+    paths: ['historias3d/serie/pedido.txt']
+permissions:
+  contents: write
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      m: ${{ steps.p.outputs.m }}
+      ids: ${{ steps.p.outputs.ids }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: historias3d
+      - id: p
+        env:
+          IDS: ${{ github.event.inputs.ids }}
+        run: python3 historias3d/serie/plan.py >> "$GITHUB_OUTPUT"
+  partes:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.m) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: historias3d
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          pip install -q playwright
+          cd historias3d && npm install --silent --no-save --no-package-lock --prefix . three@0.170.0
+          python3 serie/cap.py ${{ matrix.e }} video ${{ matrix.a }} ${{ matrix.z }} p${{ matrix.e }}-${{ matrix.p }}.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: s${{ matrix.e }}-${{ matrix.p }}
+          path: historias3d/p${{ matrix.e }}-*
+          retention-days: 2
+          if-no-files-found: error
+  unir:
+    needs: [plan, partes]
+    if: ${{ !cancelled() && needs.plan.result == 'success' }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        e: ${{ fromJSON(needs.plan.outputs.ids) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            historias3d
+            v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: s${{ matrix.e }}-*
+          merge-multiple: true
+          path: historias3d
+      - env:
+          E: ${{ matrix.e }}
+        run: |
+          set -e
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          pip install -q numpy
+          bash historias3d/serie/unir.sh $E
+          (cd historias3d && python3 -m venv /tmp/w && /tmp/w/bin/pip install -q faster-whisper && /tmp/w/bin/python oir.py $E) || echo "sin transcripcion"
+          git config user.name Claude && git config user.email claude@ultraofertas.mx
+          git add --sparse salida-3d && git commit -qm "Serie: $E lista (para aprobar)"
+          for i in 1 2 3 4 5 6 7 8; do git pull -q --rebase && git push -q && break; sleep $((RANDOM%8+3)); done
