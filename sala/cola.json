@@ -59,9 +59,175 @@
   "resena-larga": {
    "n": "Reseña larga",
    "d": "Casi tres minutos sobre un solo producto."
+  },
+  "serie-3d": {
+   "n": "Serie original en 3D",
+   "d": "La llave azul: Luz y su abuelo Chema, 12 capítulos que se siguen uno al otro. Sin producto."
+  },
+  "pedestal": {
+   "n": "Producto en pedestal",
+   "d": "El producto real sobre un pedestal, con luz de estudio que cambia en cada frase."
+  },
+  "cartel": {
+   "n": "Cartel que cambia cada dos segundos",
+   "d": "Un cartel distinto, con otro diseño, cada dos segundos."
   }
  },
  "videos": [
+  {
+   "id": "2001",
+   "titulo": "La llave azul 1: La llave",
+   "estilo": "serie-3d",
+   "estado": "Hecho el 28 de diciembre, sin programar",
+   "seg": 53,
+   "ancho": 0,
+   "mp4": "repo:salida-3d/2001.mp4",
+   "img": "sala/p/2001.jpg",
+   "v": 1
+  },
+  {
+   "id": "2002",
+   "titulo": "La llave azul 2: El cajón cerrado",
+   "estilo": "serie-3d",
+   "estado": "Hecho el 28 de diciembre, sin programar",
+   "seg": 48,
+   "ancho": 0,
+   "mp4": "repo:salida-3d/2002.mp4",
+   "img": "sala/p/2002.jpg",
+   "v": 1
+  },
+  {
+   "id": "2003",
+   "titulo": "La llave azul 3: La puerta azul",
+   "estilo": "serie-3d",
+   "estado": "Hecho el 28 de diciembre, sin programar",
+   "seg": 49,
+   "ancho": 0,
+   "mp4": "repo:salida-3d/2003.mp4",
+   "img": "sala/p/2003.jpg",
+   "v": 1
+  },
+  {
+   "id": "2004",
+   "titulo": "La llave azul 4: Lo que había adentro",
+   "estilo": "serie-3d",
+   "estado": "Hecho el 28 de diciembre, sin programar",
+   "seg": 47,
+   "ancho": 0,
+   "mp4": "repo:salida-3d/2004.mp4",
+   "img": "sala/p/2004.jpg",
+   "v": 1
+  },
+  {
+   "id": "2005",
+   "titulo": "La llave azul 5: El secreto de Chema",
+   "estilo": "serie-3d",
+   "estado": "Hecho el 28 de diciembre, sin programar",
+   "seg": 50,
+   "ancho": 0,
+   "mp4": "repo:salida-3d/2005.mp4",
+   "img": "sala/p/2005.jpg",
+   "v": 1
+  },
+  {
+   "id": "2006",
+   "titulo": "La llave azul 6: La misma letra",
+   "estilo": "serie-3d",
+   "estado": "Hecho el 28 de diciembre, sin programar",
+   "seg": 42,
+   "ancho": 0,
+   "mp4": "repo:salida-3d/2006.mp4",
+   "img": "sala/p/2006.jpg",
+   "v": 1
+  },
+  {
+   "id": "2007",
+   "titulo": "La llave azul 7: La niña de los listones",
+   "estilo": "serie-3d",
+   "estado": "Hecho el 28 de diciembre, sin programar",
+   "seg": 49,
+   "ancho": 0,
+   "mp4": "repo:salida-3d/2007.mp4",
+   "img": "sala/p/2007.jpg",
+   "v": 1
+  },
+  {
+   "id": "2008",
+   "titulo": "La llave azul 8: Siguiendo a Canela",
+   "estilo": "serie-3d",
+   "estado": "Hecho el 28 de diciembre, sin programar",
+   "seg": 46,
+   "ancho": 0,
+   "mp4": "repo:salida-3d/2008.mp4",
+   "img": "sala/p/2008.jpg",
+   "v": 1
+  },
+  {
+   "id": "2009",
+   "titulo": "La llave azul 9: La verdad",
+   "estilo": "serie-3d",
+   "estado": "Hecho el 28 de diciembre, sin programar",
+   "seg": 50,
+   "ancho": 0,
+   "mp4": "repo:salida-3d/2009.mp4",
+   "img": "sala/p/2009.jpg",
+   "v": 1
+  },
+  {
+   "id": "2010",
+   "titulo": "La llave azul 10: Trato con la urraca",
+   "estilo": "serie-3d",
+   "estado": "Hecho el 28 de diciembre, sin programar",
+   "seg": 46,
+   "ancho": 0,
+   "mp4": "repo:salida-3d/2010.mp4",
+   "img": "sala/p/2010.jpg",
+   "v": 1
+  },
+  {
+   "id": "2011",
+   "titulo": "La llave azul 11: La noche larga",
+   "estilo": "serie-3d",
+   "estado": "Hecho el 28 de diciembre, sin programar",
+   "seg": 49,
+   "ancho": 0,
+   "mp4": "repo:salida-3d/2011.mp4",
+   "img": "sala/p/2011.jpg",
+   "v": 1
+  },
+  {
+   "id": "2012",
+   "titulo": "La llave azul 12: La feria",
+   "estilo": "serie-3d",
+   "estado": "Hecho el 28 de diciembre, sin programar",
+   "seg": 54,
+   "ancho": 0,
+   "mp4": "repo:salida-3d/2012.mp4",
+   "img": "sala/p/2012.jpg",
+   "v": 1
+  },
+  {
+   "id": "2101",
+   "titulo": "Reloj Citizen que come luz",
+   "estilo": "pedestal",
+   "estado": "Hecho el 28 de diciembre, sin programar",
+   "seg": 27,
+   "ancho": 0,
+   "mp4": "repo:salida-3d/2101.mp4",
+   "img": "sala/p/2101.jpg",
+   "v": 1
+  },
+  {
+   "id": "2102",
+   "titulo": "Audífonos Sony y el ruido",
+   "estilo": "cartel",
+   "estado": "Hecho el 28 de diciembre, sin programar",
+   "seg": 32,
+   "ancho": 0,
+   "mp4": "repo:salida-3d/2102.mp4",
+   "img": "sala/p/2102.jpg",
+   "v": 1
+  },
   {
    "id": "510-realista",
    "titulo": "El primer mouse era de madera (prueba realista)",
