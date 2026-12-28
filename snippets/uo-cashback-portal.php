@@ -11,7 +11,7 @@ function uocc_n($n) { return number_format((float) $n, 0, '.', ','); }
 function uocc_min() { $d = array_filter(array_map('intval', (array) uorec_get_option('denominaciones'))); return $d ? min($d) : 100; }
 function uocc_fecha($t, $a = false) { return wp_date($a ? 'j \d\e F \d\e Y' : 'j \d\e F', $t); }
 function uocc_url($p) { return esc_url(home_url('/' . $p . '/')); }
-function uocc_entrar($u) { return function_exists('uorg_nuevo_codigo') && !get_option('uorg_off') ? home_url('/entrar/?ir=' . rawurlencode(wp_make_link_relative($u))) : wp_login_url($u); }
+function uocc_entrar($u) { $u = add_query_arg('dentro', 1, $u); return function_exists('uorg_nuevo_codigo') && !get_option('uorg_off') ? home_url('/entrar/?ir=' . rawurlencode(wp_make_link_relative($u))) : wp_login_url($u); }
 function uocc_pct($x) { return $x['p'] ? 'Hasta ' . $x['p'] . '%' : ($x['m'] !== '' ? ucfirst($x['m']) : ''); }
 
 function uocc_css() {
