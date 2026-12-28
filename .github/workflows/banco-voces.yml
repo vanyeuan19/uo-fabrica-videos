@@ -1,0 +1,75 @@
+name: Banco de voces
+# 28 dic 2026. Sergio: «llenar el repositorio de muchísimas voces… en el tiempo libre». Crea las voces de historias3d/banco/lista.json que aún no tienen audio.
+# Corre al cambiar la lista y cada madrugada (2:20 en Cancún) si queda alguna pendiente. Ocupa como mucho 8 máquinas para no estorbar a los videos.
+on:
+  push:
+    branches: [main]
+    paths: ['historias3d/banco/lista.json', 'historias3d/banco/crear.py']
+  schedule:
+    - cron: '20 7 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: banco-voces
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      t: ${{ steps.p.outputs.t }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            historias3d/banco
+            historias3d/voces/_banco
+      - id: p
+        run: echo "t=$(python3 historias3d/banco/crear.py plan 4 160)" >> "$GITHUB_OUTPUT"
+  voz:
+    needs: plan
+    if: needs.plan.outputs.t != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        t: ${{ fromJSON(needs.plan.outputs.t) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            historias3d/banco
+            historias3d/voces/_banco
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - env:
+          T: ${{ matrix.t }}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq sox libsox-dev ffmpeg >/dev/null
+          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          for n in 1 2 3; do pip install -q qwen-tts faster-whisper soundfile librosa praat-parselmouth && break; sleep 10; done
+          git config user.name Claude; git config user.email claude@ultraofertas.mx
+          python3 historias3d/banco/crear.py haz "$T"
+  junta:
+    needs: voz
+    if: always() && needs.voz.result != 'skipped'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout: |
+            historias3d/banco
+            historias3d/voces/_banco
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q numpy librosa webrtcvad-wheels "setuptools<81" scipy tqdm && pip install -q --no-deps resemblyzer || true
+          git config user.name Claude; git config user.email claude@ultraofertas.mx
+          python3 historias3d/banco/crear.py junta
+          git add --sparse historias3d/banco historias3d/voces/_banco && git commit -qm "Banco de voces: índice y muestras" || exit 0
+          for i in $(seq 1 12); do git pull -q --rebase -X theirs && git push -q && break; git rebase --abort 2>/dev/null; sleep $((RANDOM%9+3)); done
