@@ -18,6 +18,10 @@ TEMAS = [  # (palabras, voces). Gana el tema con más palabras; en empate, el de
     ('selva mar oceano cueva volcan animal animales planeta estrellas desierto frio profundo rayo tierra record', 'marco isabel documental gerardo'),
     ('invento inventor invencion ano siglo historia primera primer laboratorio accidente fabrica patente', 'octavio marco elena monica'),
 ]
+def vetadas():  # no.txt: voces que a Sergio no le gustan, una por renglón
+    f = os.path.join(AQ, 'no.txt'); return set(open(f, encoding='utf-8').read().split()) if os.path.exists(f) else set()
+
+
 GENERAL = 'narradora paola hector monica ricardo gaby memo elena'
 OTROS = {'laura': 'tutorial', 'pablo': 'tutorialh', 'isabel': 'documental'}
 
@@ -29,7 +33,7 @@ def nz(s):
 def elige(texto, clave=''):
     t = nz(texto); mejor = max(TEMAS, key=lambda x: sum(p in set(nz(x[0])) for p in t)); n = sum(p in set(nz(mejor[0])) for p in t)
     for lista in ([mejor[1]] if n >= 2 else []) + [GENERAL]:
-        v = [OTROS.get(x, x) for x in lista.split()]; v = [x for i, x in enumerate(v) if x not in v[:i] and os.path.exists(os.path.join(AQ, x + '.wav'))]
+        v = [OTROS.get(x, x) for x in lista.split()]; v = [x for i, x in enumerate(v) if x not in v[:i] and x not in vetadas() and os.path.exists(os.path.join(AQ, x + '.wav'))]
         if v:
             return v[int(hashlib.sha256(str(clave or texto).encode()).hexdigest(), 16) % len(v)]
     return 'narradora'

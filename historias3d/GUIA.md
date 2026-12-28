@@ -164,4 +164,4 @@ Sergio: «yo no quiero elegir las voces, quiero que tú las elijas conforme mejo
 - **Personaje fijo, voz fija:** Luz siempre `luz`, su abuelo siempre `chema`, el gato naranja siempre `chema`. Un personaje nuevo que vuelva a salir conserva la suya; apúntala aquí.
 - El cierre lo dice la misma voz que narró o un personaje: si no es luz, chema o narradora, agrega su frase de cierre al reparto.
 - Antes de usar una voz nueva por primera vez, revisa su ficha: `texto` de .95 o más, `viva` de 3.5 o más y que no sea casi igual a otra del mismo video (`parecida`).
-- Si Sergio dice que una no le gusta, no se usa más: apúntalo aquí.
+- Si Sergio dice que una no le gusta (aquí, o con «No» en /sala-voces/, que queda en la biblioteca en `areas/videos/voces-aprobadas.json`), agrega su id a `voces/_banco/no.txt`: `elige.py` ya no la da. Revisa esa lista antes de cada tanda de videos.
