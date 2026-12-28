@@ -459,6 +459,15 @@
             "youtube UltraOfertasMX": "ERROR ",
             "tiktok ultraofertas.mx": "sent https://tiktok.com/@ultraofertas.mx/video/7724393494856437044"
         },
+        "509": {
+            "tg": "ERROR telegram {\"description\":\"cURL error 28: Operation timed out after 15004 milliseconds with 0 bytes received\"}",
+            "fb": "ok",
+            "ig": "en proceso",
+            "th": "en proceso",
+            "igh": "en proceso",
+            "youtube UltraOfertasMX": "ERROR ",
+            "tiktok ultraofertas.mx": "sending "
+        },
         "300": {
             "youtube UltraOfertasMX": "ERROR You have already scheduled the maximum number of posts YouTube allows in a day (1). Please consider scheduling this post",
             "youtube ProductosTop by UltraOfertas": "ERROR You have already scheduled the maximum number of posts YouTube allows in a day (1). Please consider scheduling this post",
