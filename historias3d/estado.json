@@ -37,8 +37,8 @@
         },
         "512": {
             "k": "22584b2e56ec283a5b0b2ca8a2464225",
-            "n": 1,
-            "err": "voz: gemini-2.5-flash-preview-tts: 429 | gemini-3.1-flash-tts-preview: 429 | gemini-2.5-pro-preview-tts: 429"
+            "n": 2,
+            "ok": 1
         }
     },
     "redes": {
@@ -683,6 +683,7 @@
         }
     },
     "registro": [
+        "2026-12-27 19:37 · #512 voz: lista",
         "2026-12-27 19:32 · #512 voz: ERROR voz: gemini-2.5-flash-preview-tts: 429 | gemini-3.1-flash-tts-preview: 429 | gemini-2.5-pro-preview-tts: 429",
         "2026-12-27 19:28 · #511 voz: lista",
         "2026-12-27 18:11 · #858 programado",
@@ -706,7 +707,6 @@
         "2026-12-25 15:58 · #822 programado",
         "2026-12-25 15:58 · #821 programado",
         "2026-12-25 15:58 · #820 programado",
-        "2026-12-25 15:58 · #819 programado",
-        "2026-12-25 15:58 · #818 programado"
+        "2026-12-25 15:58 · #819 programado"
     ]
 }
