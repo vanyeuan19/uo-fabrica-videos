@@ -1,0 +1,62 @@
+{
+ "_ref": [
+  "banco",
+  "chema"
+ ],
+ "0104": {
+  "mos": 4.151,
+  "viva": 3.68,
+  "texto": 1.0,
+  "oye": " ¿A ver? No, no. Esa llave no es de nosotros.",
+  "dur": 3.91
+ },
+ "0205": {
+  "mos": 4.315,
+  "viva": 5.24,
+  "texto": 1.0,
+  "oye": " ese cajón está descompuesto.",
+  "dur": 1.97
+ },
+ "0501": {
+  "mos": 4.338,
+  "viva": 5.0,
+  "texto": 0.829,
+  "oye": " esa canción hace 23 años que no la oigo.",
+  "dur": 3.7
+ },
+ "0510": {
+  "mos": 4.304,
+  "viva": 5.28,
+  "texto": 1.0,
+  "oye": " Ya la busqué, mija. Por años.",
+  "dur": 2.79
+ },
+ "0908": {
+  "mos": 4.159,
+  "viva": 5.03,
+  "texto": 0.941,
+  "oye": " ¿La hurraca?",
+  "dur": 0.88
+ },
+ "1009": {
+  "mos": 4.159,
+  "viva": 5.68,
+  "texto": 1.0,
+  "oye": " La tengo.  Ay, no.",
+  "dur": 2.38
+ },
+ "1109": {
+  "mos": 4.397,
+  "viva": 5.81,
+  "texto": 1.0,
+  "oye": " ¡Listo! A ver si todavía se acuerda.",
+  "dur": 3.27
+ },
+ "1209": {
+  "mos": 4.399,
+  "viva": 6.34,
+  "texto": 1.0,
+  "oye": " Míralo, luz. Míralo.",
+  "dur": 1.93
+ }
+}
