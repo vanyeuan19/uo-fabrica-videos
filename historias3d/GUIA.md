@@ -166,3 +166,12 @@ Sergio: «yo no quiero elegir las voces, quiero que tú las elijas conforme mejo
 - El cierre lo dice la misma voz que narró o un personaje: si no es luz, chema o narradora, agrega su frase de cierre al reparto.
 - Antes de usar una voz nueva por primera vez, revisa su ficha: `texto` de .95 o más, `viva` de 3.5 o más y que no sea casi igual a otra del mismo video (`parecida`).
 - Si Sergio dice que una no le gusta (aquí, o con «No» en /sala-voces/, que queda en la biblioteca en `areas/videos/voces-aprobadas.json`), agrega su id a `voces/_banco/no.txt`: `elige.py` ya no la da. Revisa esa lista antes de cada tanda de videos.
+
+## Personajes en «Recortes» (28 dic 2026, 860 y 861)
+Lo más rápido cuando Muse solo entrega imágenes: unos 20 min por video y sin esperar a GitHub.
+- El gato oficial está recortado en `recortes/gato/` (frente, susto, ofendido, camina) y Luz en `recortes/luz/`. Pide `pip install pycairo`.
+- `recortes/comun.py` trae lo de siempre (subtítulos, cierre, grabado y volumen). Un video nuevo es una tabla en `sonido_rc.py` (voces, cortes, cierre) y un `video<id>.py` con sus escenas (modelos: 860 gato, 861 Luz).
+- Pasos: `sonido_rc.py <id>`, `video<id>.py hoja t1,t2…`, mirar, `video<id>.py todo`. Para la portada, `video<id>.py foto <segundo> x.png` sale sin el renglón del código.
+- `gato/ofendido.png` pierde la cola y las patas al recortar: usarlo solo hasta el 80 % de su alto.
+- Muse genera 4 imágenes por vuelta: encargarle tareas de 4, no de 6 u 8.
+- Para que Luz ande sola, jardín o andador; nunca una calle con carril.

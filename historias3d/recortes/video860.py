@@ -56,7 +56,7 @@ def esc3(t,q):
 def esc4(t,q):
     # desfila con corbata frente al mueble
     fr=base('rosa',q);v=t-s[3];pf(fr,v+1,q);x=1420-900*suave(v/2.1);p=v*9 if v<2.1 else 19;y=1210-16*abs(math.sin(p));g=2.2*math.sin(p);pega(fr,Gc,x,y,.80,g,1.4)
-    pega(fr,co,x-232,y-112,.62,g-10,.6);return fr
+    pega(fr,co,x-178,y-22,.62,g-14,.6);return fr
 def esc5(t,q):
     fr=base('noche',q);v=t-s[4];pega(fr,ran,540,900,1,3*v,0,0);pega(fr,al,540,470,.66,0,1.2);k,r=cae(v,.12)
     if k:pega(fr,shh,540,440,k*.95,-6+r+tb(q,2,.6),1.1)

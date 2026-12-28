@@ -1106,7 +1106,8 @@
     "854": "¿Casita nueva? No, gracias",
     "855": "El perrito que lo vio todo",
     "702": "El duelo que se quedó sin pila",
-    "857": "El inspector de platos"
+    "857": "El inspector de platos",
+    "860": "El gato que exigía nombres"
    }
   ],
   "luz": [
@@ -1117,7 +1118,8 @@
     "601": "El último regalo",
     "852": "Luz y el colibrí",
     "858": "La silla callada",
-    "602": "¿Y si los Reyes no la encuentran?"
+    "602": "¿Y si los Reyes no la encuentran?",
+    "861": "La mochila gigante"
    }
   ],
   "cortos-anime": [
@@ -1186,6 +1188,8 @@
   "856": "947dbc6628",
   "857": "dc19c092b3",
   "858": "528d8465fc",
+  "860": "42b5ac2a76",
+  "861": "db32e45c77",
   "881": "e666c4fcb8",
   "882": "0ccecdf254",
   "883": "57a71772a8",

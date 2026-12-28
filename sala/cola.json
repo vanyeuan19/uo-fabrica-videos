@@ -554,6 +554,28 @@
    "mp4": "repo:salida-3d/3001.mp4",
    "img": "sala/p/3001.jpg",
    "v": 1
+  },
+  {
+   "id": "860",
+   "titulo": "El gato y la alacena escandalosa",
+   "estilo": "recortes",
+   "estado": "Programado para el 29 de diciembre, 11:30",
+   "seg": 27,
+   "ancho": 0,
+   "mp4": "repo:salida-3d/860.mp4",
+   "img": "sala/p/860.jpg",
+   "v": 1
+  },
+  {
+   "id": "861",
+   "titulo": "Luz y la mochila gigante",
+   "estilo": "recortes",
+   "estado": "Programado para el 29 de diciembre, 20:30",
+   "seg": 29,
+   "ancho": 0,
+   "mp4": "repo:salida-3d/861.mp4",
+   "img": "sala/p/861.jpg",
+   "v": 1
   }
  ]
 }
