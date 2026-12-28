@@ -1,0 +1,53 @@
+name: Realista (Blender)
+# 28 dic 2026: escenas realistas con Blender (Cycles), 20 maquinas a la vez. Se lanza al cambiar historias3d/realista/pedido.txt: "<id> <escala%> <muestras>". NO publica nada.
+on:
+  push:
+    branches: [main]
+    paths: ['historias3d/realista/pedido.txt']
+permissions:
+  contents: write
+jobs:
+  cuadros:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        p: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: historias3d/realista
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libxkbcommon0 libsm6 libice6 >/dev/null
+          pip install -q "bpy==5.3.1" numpy
+          cd historias3d/realista; read E ESC MU < pedido.txt
+          N=$(python3 -c "import re;print(int(eval(re.search(r'TOMAS = (.*)',open('escena$E.py').read()).group(1))[-1][1]*24))")
+          python3 escena$E.py sal ${{ matrix.p }} $N 20 $ESC $MU </dev/null | grep -E "CUADRO|Error"; ls sal | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r${{ matrix.p }}
+          path: historias3d/realista/sal
+          retention-days: 5
+          if-no-files-found: error
+  unir:
+    needs: cuadros
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: historias3d/realista
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: r*
+          merge-multiple: true
+          path: cuadros
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          read E ESC MU < historias3d/realista/pedido.txt; mkdir -p salida-3d; ls cuadros | wc -l
+          ffmpeg -v error -framerate 24 -i cuadros/%05d.png -c:v libx264 -crf 10 -preset medium -pix_fmt yuv420p salida-3d/$E-realista-limpio.mp4; ls -la salida-3d/$E-realista-limpio.mp4
+          git config user.name Claude && git config user.email claude@ultraofertas.mx
+          git add --sparse salida-3d/$E-realista-limpio.mp4 && git commit -qm "Realista $E: imagen limpia" && for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && break; sleep 5; done
