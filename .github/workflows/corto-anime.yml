@@ -1,0 +1,72 @@
+name: Corto anime (Blender)
+# 28 dic 2026: dibuja el corto de la ballena, 20 partes a la vez. Se lanza al cambiar historias3d/corto-anime/pedido.txt:
+# "<escala%> <muestras>" y, para rehacer solo unos planos, "<planos con coma> <numero de la corrida anterior>" detras. NO publica nada.
+on:
+  push:
+    branches: [main]
+    paths: ['historias3d/corto-anime/pedido.txt']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  cuadros:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        p: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: historias3d/corto-anime
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libxkbcommon0 libsm6 libice6 libcairo2-dev pkg-config >/dev/null
+          pip install -q "bpy==5.3.1" numpy OpenEXR opencv-python-headless pycairo scipy scikit-image
+          cd historias3d/corto-anime; read ESC MU PL RID < pedido.txt; mkdir -p sal
+          python3 parte.py sal ${{ matrix.p }} 20 $ESC $MU $PL | grep -E "CUADRO|Error"; ls sal | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: f${{ matrix.p }}
+          path: historias3d/corto-anime/sal
+          retention-days: 5
+          if-no-files-found: error
+  unir:
+    needs: cuadros
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            historias3d/corto-anime
+            historias3d/voces/3001
+            historias3d/voces/cierre
+            v4/cierre
+      - id: q
+        run: read ESC MU PL RID < historias3d/corto-anime/pedido.txt; echo "rid=$RID" >> "$GITHUB_OUTPUT"
+      - if: steps.q.outputs.rid != ''
+        uses: actions/download-artifact@v4
+        with:
+          pattern: '*'
+          merge-multiple: true
+          path: cuadros
+          run-id: ${{ steps.q.outputs.rid }}
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: f*
+          merge-multiple: true
+          path: cuadros
+      - uses: actions/upload-artifact@v4
+        with:
+          name: todos
+          path: cuadros
+          retention-days: 5
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; pip install -q numpy pillow opencv-python-headless scipy
+          mkdir -p salida-3d; python3 historias3d/corto-anime/montaje.py "$PWD/cuadros" "$PWD/salida-3d/3001.mp4"
+          git config user.name Claude && git config user.email claude@ultraofertas.mx
+          git add --sparse -f salida-3d/3001.mp4 && git commit -qm "Corto anime 3001" && for i in 1 2 3 4 5 6 7 8; do git pull -q --rebase && git push -q && break; sleep $((RANDOM%6+3)); done
