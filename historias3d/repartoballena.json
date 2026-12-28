@@ -1,0 +1,4 @@
+{"id":"3001","personajes":{
+"narra":{"banco":"narradora","voz":"x","muestra":"x","viveza":5.0,"frases":{"01":"Dicen que en este pueblo, el sol no sale solo."},"tono":{}},
+"abuelo":{"banco":"chema","voz":"x","muestra":"x","viveza":4.8,"frases":{"02":"Sóplale fuerte, mija. ¡Que te oiga hasta el fondo!","04":"¡Muy buenos días, comadre!"},"tono":{}},
+"nina":{"banco":"luz","voz":"x","muestra":"x","viveza":5.2,"frases":{"03":"¡Abuelo! ¡Es más grande que el cerro!"},"tono":{}}}}
