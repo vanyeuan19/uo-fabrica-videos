@@ -2,10 +2,11 @@
 /**
  * Plugin Name: UO Tienda
  * Description: Tienda UltraOfertas (tienda.ultraofertas.mx): proveedores y comparador de precios, marketplace a la medida sobre Dokan Lite, guardia de importación y portada estilo app. Código propio (repo vanyeuan19/uo-fabrica-videos, carpeta snippets/uo-tienda-*).
- * Version: 1.1.0
+ * Version: 2.0.0
  * Author: UltraOfertas
  */
 if (!defined('ABSPATH')) { exit; }
-foreach (array('nucleo', 'marketplace', 'marketplace2', 'marketplace3', 'marketplace4', 'guardia', 'tema', 'portada') as $f) {
+define('UOT_V', '2.0.12280247');
+foreach (array('nucleo', 'marketplace', 'marketplace2', 'marketplace3', 'marketplace4', 'guardia', 'tema', 'datos', 'catalogo', 'paginas', 'portada') as $f) {
     if (!get_option('uot_mod_off_' . $f)) { require_once __DIR__ . '/inc/' . $f . '.php'; }
 }
