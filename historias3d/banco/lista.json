@@ -98,14 +98,14 @@
   "grupo": "Jóvenes",
   "tipo": "mujer",
   "es": "joven de 17, platicadora",
-  "que": "A chatty teenage girl around 17, native Mexico City accent, fast lively voice, gossiping with a friend. Natural human recording, clean, no music.",
+  "que": "A young adult woman around 20, native Mexico City accent, bright playful conversational voice, telling a friend a story at a natural pace. Natural human recording, clean, no music.",
   "muestra": "No, no, no, espérate, que no te conté lo mejor. ¡Me volteó a ver! ¿Tú crees? Y yo ahí, con el uniforme lleno de salsa.",
-  "semilla": 40,
+  "semilla": 80,
   "ritmo": 26,
-  "texto": 0.88,
+  "texto": 0.85,
   "hz": [
    150,
-   380
+   420
   ]
  },
  {
@@ -469,14 +469,14 @@
   "grupo": "Hombres",
   "tipo": "hombre",
   "es": "hombre de 27, enérgico, deportes",
-  "que": "An energetic sports fan around 27, native Mexican accent, powerful fast exciting voice. Natural human recording, clean, no music.",
+  "que": "A man around 27 with a low, warm, energetic voice, native Mexican accent, narrating an exciting moment with controlled enthusiasm. Clear diction. Natural human recording, clean, no music.",
   "muestra": "¡La lleva, la lleva, se quita a uno, se quita a dos! ¿Se atreve? ¡Se atrevió! ¡Qué locura, señores, qué manera de cerrar!",
-  "semilla": 40,
+  "semilla": 80,
   "ritmo": 26,
-  "texto": 0.88,
+  "texto": 0.85,
   "hz": [
    65,
-   270
+   330
   ]
  },
  {
@@ -729,14 +729,14 @@
   "grupo": "Locución",
   "tipo": "hombre",
   "es": "presentador de circo o concurso",
-  "que": "A flamboyant game show and circus host man around 45, Mexican accent, big theatrical exciting voice. Natural human recording, clean, no music.",
+  "que": "A mature man around 45 with a deep resonant baritone voice, Mexican accent, warm showman introducing an act, clear and elegant diction. Natural human recording, clean, no music.",
   "muestra": "¡Señoras y señores, niñas y niños! ¡Con ustedes, el momento más esperado! ¿Están listos? ¡No los escucho! ¿Están listos?",
-  "semilla": 40,
+  "semilla": 80,
   "ritmo": 26,
-  "texto": 0.88,
+  "texto": 0.85,
   "hz": [
    65,
-   270
+   330
   ]
  },
  {
@@ -890,14 +890,14 @@
   "grupo": "Personajes",
   "tipo": "hombre",
   "es": "pirata fanfarrón",
-  "que": "A boastful comical pirate captain, Mexican accent, rough roaring theatrical voice. Natural human recording, clean, no music.",
+  "que": "An older man with a deep gravelly raspy low voice, Mexican accent, funny and boastful, speaking clearly at a calm pace. Natural human recording, clean, no music.",
   "muestra": "¡Icen las velas, holgazanes! ¡El tesoro está a diez pasos! Uno, dos, tres... ¡Rayos! ¿Quién puso aquí este coco?",
-  "semilla": 40,
+  "semilla": 80,
   "ritmo": 26,
-  "texto": 0.88,
+  "texto": 0.85,
   "hz": [
    65,
-   270
+   330
   ]
  },
  {
@@ -915,14 +915,14 @@
   "grupo": "Personajes",
   "tipo": "hombre",
   "es": "villano ridículo",
-  "que": "A ridiculous cartoon villain scientist, Mexican accent, dramatic nasal voice with evil laugh. Natural human recording, clean, no music.",
-  "muestra": "¡Por fin! ¡Mi máquina está terminada! ¡Mua, ja, ja! Ahora todos los semáforos estarán en rojo. ¡Todos! ¡Mua, ja, ja!",
-  "semilla": 40,
+  "que": "A man around 50 with a low, sly, nasal, theatrical voice, Mexican accent, comical and self-important, clear diction. Natural human recording, clean, no music.",
+  "muestra": "Por fin, mi máquina está terminada. Ahora todos los semáforos estarán en rojo. ¡Todos! ¿Y saben qué es lo mejor? Que yo voy a pie.",
+  "semilla": 80,
   "ritmo": 26,
-  "texto": 0.88,
+  "texto": 0.85,
   "hz": [
    65,
-   270
+   330
   ]
  },
  {
@@ -949,14 +949,14 @@
   "grupo": "Personajes",
   "tipo": "hombre",
   "es": "superhéroe exagerado",
-  "que": "An over-the-top superhero cartoon character, Mexican accent, heroic booming proud voice, comical. Natural human recording, clean, no music.",
+  "que": "A man around 35 with a deep, proud, heroic baritone voice, Mexican accent, comically solemn, clear diction. Natural human recording, clean, no music.",
   "muestra": "¡No teman, ciudadanos! ¡El desayuno está a salvo! ¿Verde o de dulce? ¡La justicia no discrimina sabores!",
-  "semilla": 40,
+  "semilla": 80,
   "ritmo": 26,
-  "texto": 0.88,
+  "texto": 0.85,
   "hz": [
    65,
-   270
+   330
   ]
  },
  {
