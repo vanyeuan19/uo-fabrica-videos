@@ -1,0 +1,69 @@
+{
+ "_ref": [
+  "banco",
+  "luz"
+ ],
+ "0111": {
+  "mos": 3.931,
+  "viva": 4.34,
+  "texto": 1.0,
+  "oye": " pero el motor está apagado.",
+  "dur": 2.02
+ },
+ "0209": {
+  "mos": 3.325,
+  "viva": 4.37,
+  "texto": 1.0,
+  "oye": " ¡Una foto! Es mi abuelito, pero más joven.",
+  "dur": 3.66
+ },
+ "0310": {
+  "mos": 1.923,
+  "viva": 3.65,
+  "texto": 1.0,
+  "oye": " ¡Entra! ¡Gira! ¡Abrío!",
+  "dur": 2.77
+ },
+ "0411": {
+  "mos": 4.12,
+  "viva": 5.65,
+  "texto": 1.0,
+  "oye": " Entonces, ¿quién prendió la música?",
+  "dur": 2.73
+ },
+ "0604": {
+  "mos": 2.484,
+  "viva": 3.84,
+  "texto": 1.0,
+  "oye": " Maestra, ¿me escribe la palabra estrella?",
+  "dur": 3.07
+ },
+ "0710": {
+  "mos": 2.814,
+  "viva": 5.61,
+  "texto": 1.0,
+  "oye": " Canela, ¿qué traes en la boca?",
+  "dur": 2.38
+ },
+ "0810": {
+  "mos": 2.686,
+  "viva": 4.64,
+  "texto": 1.0,
+  "oye": " Algo brilla hasta arriba, es la estrella.",
+  "dur": 3.39
+ },
+ "1008": {
+  "mos": 3.296,
+  "viva": 5.55,
+  "texto": 1.0,
+  "oye": " La soltó. Abuelito, la soltó.",
+  "dur": 3.4
+ },
+ "1207": {
+  "mos": 3.968,
+  "viva": 4.68,
+  "texto": 1.0,
+  "oye": " Y yo muy chiquita para rogarte.  ¡Súbete!",
+  "dur": 2.89
+ }
+}
