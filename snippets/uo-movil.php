@@ -26,15 +26,15 @@ function uomv_ofertas($tax, $slugs, $n, $max = 0) {
     return $o;
 }
 function uomv_datos() {
-    $c = get_transient('uomv_d2'); if (is_array($c)) { return $c; }
+    $c = get_transient('uomv_d3'); if (is_array($c)) { return $c; }
     $f = array('Amazon' => uomv_ofertas('dealstore', array('amazon_'), 12), 'Mercado Libre' => uomv_ofertas('dealstore', array('mercadolibre'), 12), 'SHEIN' => uomv_ofertas('dealstore', array('shein'), 12), 'AliExpress' => uomv_ofertas('dealstore', array('aliexpress'), 12), 'Walmart' => uomv_ofertas('dealstore', array('walmart'), 12));
     $f = array_filter($f, function ($x) { return count($x) >= 2; });
     /* «Todas»: lo más nuevo de cada tienda, alternado, para que no salga una sola tienda */
     $m = array(); for ($k = 0; $k < 12 && count($m) < 20; $k++) { foreach ($f as $x) { if (isset($x[$k]) && count($m) < 20) { $m[] = $x[$k]; } } }
-    $h = array('Nuevas' => array_slice($m, 0, 6), 'Tecnología' => uomv_ofertas('category', array('electronica-y-tecnologia', 'audio', 'computadoras-y-computo', 'celulares-telefonia', 'accesorios-electronicos'), 6), 'Para tu casa' => uomv_ofertas('category', array('hogar', 'hogar-y-cocina', 'cocina-y-electrodomesticos-pequenos', 'domotica-y-casa-inteligente'), 6), 'Juguetes' => uomv_ofertas('category', array('juguetes-y-ninos', 'colecccionables'), 6), 'Belleza' => uomv_ofertas('category', array('belleza-y-cuidado-personal', 'cuidado-de-la-piel', 'cuidado-del-cabello', 'perfumes'), 6), 'Moda' => uomv_ofertas('category', array('accesorios-de-moda', 'ropa-zapatos-y-accesorios', 'bolsas-y-maletas'), 6));
+    $h = array('Nuevas' => array_slice($m, 0, 6), 'Tecnología' => uomv_ofertas('category', array('electronica-y-tecnologia', 'audio', 'computadoras-y-computo', 'celulares-telefonia', 'accesorios-electronicos'), 6), 'Para tu casa' => uomv_ofertas('category', array('hogar', 'hogar-y-cocina', 'cocina-y-electrodomesticos-pequenos', 'domotica-y-casa-inteligente'), 6), 'Juguetes' => uomv_ofertas('category', array('juguetes-y-ninos', 'colecccionables'), 6), 'Belleza' => uomv_ofertas('category', array('belleza-y-cuidado-personal', 'cuidado-de-la-piel', 'cuidado-del-cabello', 'perfumes'), 6), 'Moda' => uomv_ofertas('category', array('accesorios-de-moda', 'ropa-zapatos-y-accesorios', 'bolsas-y-maletas'), 6), 'Videojuegos' => uomv_ofertas('category', array('videojuegos'), 6), 'Deporte' => uomv_ofertas('category', array('deportes-y-aire-libre'), 6), 'Pantallas' => uomv_ofertas('category', array('pantallas-tv-audio'), 6), 'Línea blanca' => uomv_ofertas('category', array('electrodomesticos-linea-blanca'), 6), 'Mascotas' => uomv_ofertas('category', array('mascotas'), 6), 'Autos' => uomv_ofertas('category', array('autos-motocicletas'), 6)); /* 27 dic: 12 historias, para que en tableta la fila quede llena */
     $n = array(); foreach (get_posts(array('post_type' => 'blog', 'post_status' => 'publish', 'numberposts' => 4)) as $p) { $n[] = array('s' => function_exists('uobs_lista') ? uobs_lista()[uobs_clave($p->ID)] : 'Equipo UltraOfertas', 't' => html_entity_decode(get_the_title($p), ENT_QUOTES, 'UTF-8'), 'u' => get_permalink($p), 'i' => (string) get_the_post_thumbnail_url($p, 'medium')); }
     $d = array('f' => array('Todas' => $m, 'Menos de $300' => uomv_ofertas('', array(), 12, 300)) + $f, 'h' => array_filter($h), 'n' => $n);
-    set_transient('uomv_d2', $d, 5 * MINUTE_IN_SECONDS); return $d;
+    set_transient('uomv_d3', $d, 5 * MINUTE_IN_SECONDS); return $d;
 }
 /* Todo lo demás del sitio: categorías, tiendas, cashback, cupones y eventos. Se guarda 30 minutos. */
 function uomv_sitio() {
