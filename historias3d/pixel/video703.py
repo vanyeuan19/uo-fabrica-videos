@@ -25,7 +25,7 @@ def hab(t):
         if 0 <= i < len(ENV[k]): return float(ENV[k][i//2*2]) if ENV[k][i] > .12 else 0
     return 0
 # momentos
-VUEL = I['02']-.15; P1 = I['03']-.4; IR = F['03']+.12; P2 = I['04']-.42; WA = en('04', .42); TG = en('04', .62); P3 = I['05']-.4; TAP = en('05', .62); OK = TAP+.12; AV = I['06']-.55; BU = I['07']-.4; FIN = I['08']-.4; BOT = en('08', .74)
+VUEL = I['02']-.15; P1 = I['03']-.4; IR = F['03']+.12; P2 = I['04']-.42; WA = en('04', .33); TG = en('04', .55); P3 = I['05']-.4; TAP = en('05', .60); OK = TAP+.12; AV = I['06']-.55; BU = I['07']-.4; FIN = I['08']-.4; BOT = F['08']-.02
 
 # ================= mundo de día =================
 PISO = 280
@@ -127,13 +127,14 @@ def grupos(tx):
         if g[-1] and (FD.getlength(' '.join(q[0] for q in g[-1]+[p])) > 172 or g[-1][-1][0][-1] in '.:!?,'): g.append([])
         g[-1].append(p)
     return g
+COR = {'02': (.16, .475, .59), '03': (.155, .27, .71), '04': (.19, .47, .69), '05': (.28, .69), '08': (.42, .67)}   # dónde cambia el subtítulo, medido en los silencios de la voz
 SUB = {k: grupos(v) for k, v in TXT.items()}
 def subtitulo(im, t):
     for k in I:
         if not I[k]-.03 <= t < F[k]+.25: continue
-        G = SUB[k]; pes = [sum(len(p[0])+(3 if p[0][-1] in '.:!?,' else 1) for p in g)*(1.0 if k != '03' or i < len(G)-2 else 1.5) for i, g in enumerate(G)]; u = min(.999, max(0, (t-I[k])/U[k]))*sum(pes); i = 0
-        while i < len(G)-1 and u > pes[i]: u -= pes[i]; i += 1
-        c = capa(200, 34); d = lapiz(c); d.rounded_rectangle((0, 0, 199, 30), 5, fill=TIN); d.rounded_rectangle((2, 2, 197, 28), 4, outline=(255, 255, 255)); an = sum(FD.getlength(p[0]) for p in G[i])+5*(len(G[i])-1); x = 100-an/2; v = u/pes[i]*len(G[i])*1.25
+        G = SUB[k]; u = min(.999, max(0, (t-I[k])/U[k])); pes = [sum(len(p[0])+(3 if p[0][-1] in '.:!?,' else 1) for p in g) for g in G]; co = COR.get(k) if len(COR.get(k, ()))+1 == len(G) else np.cumsum(pes)[:-1]/sum(pes)
+        lim = [0, *co, 1]; i = sum(u >= z for z in lim[1:-1]); fr = (u-lim[i])/(lim[i+1]-lim[i])
+        c = capa(200, 34); d = lapiz(c); d.rounded_rectangle((0, 0, 199, 30), 5, fill=TIN); d.rounded_rectangle((2, 2, 197, 28), 4, outline=(255, 255, 255)); an = sum(FD.getlength(p[0]) for p in G[i])+5*(len(G[i])-1); x = 100-an/2; v = fr*len(G[i])*1.3
         for j, (p, h) in enumerate(G[i]):
             if j <= v: d.text((round(x), 15), p, font=FD, fill=AMA if h else (255, 255, 255), anchor='lm')
             x += FD.getlength(p)+5
@@ -155,9 +156,10 @@ def grito(im, tx, y, t, t0, f=F16, col=AMA, t1=99):
 # ================= pantallas =================
 URL = 'ultraofertas.mx/canales'
 def pag_url(p, d):
-    n = int(len(URL)*s(en('03', .34), en('03', .97), T)+.01); w = p.width; escribe(d, w/2, 14, 'ESCRIBE EN TU CELULAR', F8, (46, 110, 120)); d.rounded_rectangle((6, 25, w-7, 47), 5, fill=TIN); d.rounded_rectangle((8, 27, w-9, 45), 4, fill=(255, 255, 255)); tx = URL[:n]; d.text((14, 36), tx, font=FD, fill=(30, 26, 60), anchor='lm')
-    if int(T*5) % 2: x = 15+FD.getlength(tx); d.rectangle((x, 29, x+1, 43), fill=ROS)
-    boton(d, w//2-34, 57, w//2+34, 78, 'ENTRAR', (238, 110, 48), 0 <= T-IR < .14, F8)
+    n = int(len(URL)*s(en('03', .27), en('03', .97), T)+.01); w = p.width; escribe(d, w/2, 9, 'ESCRIBE EN TU CELULAR', F8, (46, 110, 120)); d.rounded_rectangle((14, 17, w-15, 57), 5, fill=TIN); d.rounded_rectangle((16, 19, w-17, 55), 4, fill=(255, 255, 255))
+    a, b = URL[:n][:15], URL[:n][15:]; d.text((24, 29), a, font=FD, fill=(30, 26, 60), anchor='lm'); d.text((24, 45), b, font=FD, fill=(214, 52, 84), anchor='lm')
+    if int(T*5) % 2: x, y = 25+FD.getlength(b or a), 45 if b else 29; d.rectangle((x, y-6, x+1, y+6), fill=ROS)
+    boton(d, w//2-40, 63, w//2+40, 82, 'ENTRAR', (238, 110, 48), 0 <= T-IR < .14, F8)
 def pag_canal(p, d):
     w = p.width; escribe(d, w/2, 11, '¿DÓNDE TE AVISAMOS?', F8, (46, 110, 120))
     for i, (n, c, ic, t0) in enumerate((('WhatsApp', (38, 178, 84), ico_wa(), WA), ('Telegram', (40, 140, 214), ico_tg(), TG))):
@@ -193,7 +195,7 @@ def cuadro(t):
     global T; T = t; x = pasos(t); im = mundo(x, t); an = (pasos(t+.03)-pasos(t-.03)) > 1.2; ab = hab(t)
     if t < P1:
         if t < VUEL:                                     # el problema
-            grito(im, 'DEJA DE', 48, t, -.3, F16, CRE); grito(im, 'BUSCAR', 72, t, -.2, F24); grito(im, 'OFERTAS', 100, t, -.1, F24); grito(im, 'UNA POR UNA', 125, t, .05, F16, CRE)
+            grito(im, 'DEJA DE', 48, t, -.3, F16, CRE); grito(im, 'BUSCAR', 72, t, -.3, F24); grito(im, 'OFERTAS', 100, t, -.3, F24); grito(im, 'UNA POR UNA', 125, t, -.3, F16, CRE)
             for i, (tx, a, y, c) in enumerate((('¿Y ESTA?', 46, 184, CRE), ('OTRA TIENDA...', 70, 204, (190, 236, 246)), ('AGOTADO', 40, 224, (255, 170, 160)), ('Y OTRA...', 58, 244, CRE), ('¿Y ESTA OTRA?', 66, 264, (190, 236, 246)))):
                 k = rebote(.15+i*.38, .4+i*.38, t)
                 if k > .1: globo(im, a-(1-k)*120, y, tx.replace('Á', 'A'), c, TIN, 14)
@@ -212,7 +214,7 @@ def cuadro(t):
         else: [pega(im, ofertin(t+i, c, t*15+i if an else 0), 150+i*32, PISO+4-(round(abs(math.sin(t*9+i))*9) if fest else 0)) for i, c in enumerate((ROS, AMA))]
         for a, b, n, l1, l2, ba_, f in ven: 
             if a-.05 <= t < b+.02: ventana(im, t, a, b, ba_, f); letrero(im, t, a, b, n, l1, l2)
-        cursor(im, t, [(P1+.5, 200, 230), (en('03', .3), 120, 124), (F['03']-.05, 120, 124), (IR-.03, 116, 158), (P2, 116, 158), (P2+.3, 150, 236)] if t < P2+.3 else [(P2+.3, 150, 236), (WA-.05, 58, 144), (WA+.45, 58, 144), (TG-.02, 150, 144), (TG+.55, 150, 144), (F['04']-.15, 58, 144), (P3, 58, 144), (P3+.3, 180, 220)] if t < P3+.3 else [(P3+.3, 180, 220), (TAP-.05, 112, 152), (OK+.5, 112, 152), (OK+.9, 260, 260)], (IR, F['04']-.02, TAP))
+        cursor(im, t, [(P1+.5, 200, 230), (F['03']-.35, 186, 222), (IR-.03, 116, 162), (P2, 116, 162), (P2+.3, 150, 236)] if t < P2+.3 else [(P2+.3, 150, 236), (WA-.05, 58, 144), (WA+.45, 58, 144), (TG-.02, 150, 144), (TG+.55, 150, 144), (F['04']-.15, 58, 144), (P3, 58, 144), (P3+.3, 180, 220)] if t < P3+.3 else [(P3+.3, 180, 220), (TAP-.05, 112, 152), (OK+.5, 112, 152), (OK+.9, 260, 260)], (IR, F['04']-.02, TAP))
         if t > OK: confeti(im, OK, t, 60) if t < AV+.3 else None; chispas(im, W/2, 138, OK, t, 50, v=190, dura=1.0, tam=5, cols=(AMA, CRE, (38, 178, 84), ROS))
     else:                                                # un solo botón
         rayos_ = capa(); q = ImageDraw.Draw(rayos_); [q.polygon([(W/2, 168), (W/2+math.cos(a+t*.4)*330, 168+math.sin(a+t*.4)*330), (W/2+math.cos(a+t*.4+.26)*330, 168+math.sin(a+t*.4+.26)*330)], fill=(255, 250, 210, 90)) for a in [i*math.pi/6 for i in range(12)]]; im.alpha_composite(rayos_)
@@ -226,10 +228,10 @@ def cuadro(t):
     marcador3(im, t); subtitulo(im, t); return im
 def suena(M):
     C = [(60, 64, 67), (65, 69, 72), (57, 60, 64), (67, 71, 74)]; A = [79, None, 76, 79, 81, None, 79, None, 77, 81, None, 84, 81, None, 77, None, 76, None, 81, 79, 76, None, 72, None, 74, None, 79, 83, None, 81, 79, None]
-    M.musica(0, VUEL-.05, [(57, 60, 64), (55, 58, 62)], [69, None, 69, 67, None, 64, None, 63], .19, .85); M.musica(VUEL+.1, TAP, C, A, .165, .85); M.musica(OK+.75, FIN-.05, C, A[8:]+A[:8], .165, .9); M.musica(FIN, D-.4, C, [84, None, 83, 79, None, 81, 84, None, 86, None, 84, 81, 77, None, 81, None], .15, 1.1)
+    M.musica(0, VUEL-.05, [(57, 60, 64), (55, 58, 62)], [69, None, 69, 67, None, 64, None, 63], .19, .85); M.musica(VUEL+.1, TAP, C, A, .165, .85); M.musica(OK+.75, FIN-.05, C, A[8:]+A[:8], .165, .9); M.musica(FIN, BOT, C, [72, None, None, 76, None, None, 74, None], .15, .7); M.musica(BOT, D-.4, C, [84, None, 83, 79, None, 81, 84, None, 86, None, 84, 81, 77, None, 81, None], .15, 1.15)
     [M.fx(Z.tono(), .15+i*.38, .4, (-1)**i*.3) for i in range(5)]; M.fx(Z.triste(), max(.6, VUEL-.75), .16); M.fx(Z.moneda(), VUEL+.05, .4); [M.fx(Z.salto(), VUEL+.45+i*.17, .24) for i in range(5)]
     for a in (P1, P2, P3, AV, BU, FIN): M.fx(Z.rui(.22, 9, 3)*.7, a-.1, .35); M.fx(Z.ding(), a+.28, .3)
-    a, b = en('03', .34), en('03', .97); [M.fx(Z.tecla(), a+(b-a)*(i+.5)/len(URL), .2, .2) for i in range(len(URL))]
+    a, b = en('03', .27), en('03', .97); [M.fx(Z.tecla(), a+(b-a)*(i+.5)/len(URL), .2, .2) for i in range(len(URL))]
     for a in (IR, F['04']-.02, TAP, BOT): M.fx(Z.tecla(), a, .9); M.fx(Z.golpe()[:3000]*.5, a, .3)
     [M.fx(Z.tono(), a, .35) for a in (WA, TG)]; M.fx(Z.fanfarria(), OK+.03, .36); [M.fx(Z.moneda(), AV+.5+i*.32, .3, (-1)**i*.35) for i in range(6)]; [M.fx(Z.ding(), BU+1.15+i*.4, .3) for i in range(3)]; M.fx(Z.golpe(), en('07', .55)+.1, .4); M.fx(Z.fanfarria(), BOT+.05, .34)
 
