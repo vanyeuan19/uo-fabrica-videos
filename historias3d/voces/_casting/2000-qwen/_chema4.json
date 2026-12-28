@@ -1,0 +1,62 @@
+{
+ "_ref": [
+  "banco",
+  "chema"
+ ],
+ "0108": {
+  "mos": 4.181,
+  "viva": 5.33,
+  "texto": 1.0,
+  "oye": " Nada, nada.  ¡Súbete!  ¡Que se nos hace tarde!",
+  "dur": 3.53
+ },
+ "0406": {
+  "mos": 4.25,
+  "viva": 5.16,
+  "texto": 0.958,
+  "oye": " Este lugar ya no existe, mi hija.",
+  "dur": 1.73
+ },
+ "0505": {
+  "mos": 4.175,
+  "viva": 5.26,
+  "texto": 1.0,
+  "oye": " Caballo por caballo. Venía toda la gente.",
+  "dur": 3.13
+ },
+ "0901": {
+  "mos": 4.326,
+  "viva": 6.29,
+  "texto": 1.0,
+  "oye": " Maestra, ¿qué hace usted aquí con mi nieta?",
+  "dur": 3.38
+ },
+ "1001": {
+  "mos": 4.092,
+  "viva": 6.68,
+  "texto": 1.0,
+  "oye": " ¿Se metió al kiosco?  ¡Corranle!",
+  "dur": 2.73
+ },
+ "1101": {
+  "mos": 4.363,
+  "viva": 4.6,
+  "texto": 1.0,
+  "oye": " Sin la estrella completa, no gira, no hay nada que hacer.",
+  "dur": 4.17
+ },
+ "1202": {
+  "mos": 4.287,
+  "viva": 5.9,
+  "texto": 1.0,
+  "oye": " Dígales que me perdonen. No gira.",
+  "dur": 2.27
+ },
+ "1212": {
+  "mos": 4.331,
+  "viva": 5.53,
+  "texto": 1.0,
+  "oye": " Ay, mija. Es así que no.",
+  "dur": 2.07
+ }
+}
