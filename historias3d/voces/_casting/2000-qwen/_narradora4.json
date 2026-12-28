@@ -1,0 +1,62 @@
+{
+ "_ref": [
+  "banco",
+  "narradora"
+ ],
+ "0309": {
+  "mos": 4.336,
+  "viva": 4.41,
+  "texto": 1.0,
+  "oye": " Luz espera, esa puerta lleva años cerrada.",
+  "dur": 3.18
+ },
+ "0607": {
+  "mos": 4.281,
+  "viva": 3.67,
+  "texto": 0.903,
+  "oye": " Está bien, estré ya.",
+  "dur": 2.66
+ },
+ "0703": {
+  "mos": 4.113,
+  "viva": 3.44,
+  "texto": 1.0,
+  "oye": " Se apagó todo. Me asusté y me fui corriendo.",
+  "dur": 3.54
+ },
+ "0804": {
+  "mos": 3.774,
+  "viva": 4.87,
+  "texto": 1.0,
+  "oye": " ¿En serio?",
+  "dur": 0.63
+ },
+ "0906": {
+  "mos": 4.365,
+  "viva": 3.37,
+  "texto": 1.0,
+  "oye": " No, no. Fui yo.",
+  "dur": 1.81
+ },
+ "1201": {
+  "mos": 4.28,
+  "viva": 3.67,
+  "texto": 1.0,
+  "oye": " Don Chema, ya llegó toda la gente.",
+  "dur": 2.17
+ },
+ "p4": {
+  "mos": 4.338,
+  "viva": 3.55,
+  "texto": 0.909,
+  "oye": " 40 milímetros dorado con la carátula negra y sin un solo número.",
+  "dur": 4.64
+ },
+ "k4": {
+  "mos": 3.794,
+  "viva": 4.44,
+  "texto": 1.0,
+  "oye": " Y de repente, paz.",
+  "dur": 1.53
+ }
+}
