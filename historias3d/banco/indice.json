@@ -11,7 +11,11 @@
   "texto": 0.994,
   "mos": 1.97,
   "dur": 7.6,
-  "toma": 4
+  "toma": 4,
+  "parecida": [
+   "fantasma",
+   0.911
+  ]
  },
  {
   "id": "renata",
@@ -25,7 +29,11 @@
   "texto": 1.0,
   "mos": 2.71,
   "dur": 8.4,
-  "toma": 0
+  "toma": 0,
+  "parecida": [
+   "locutora",
+   0.925
+  ]
  },
  {
   "id": "ximena",
@@ -39,7 +47,11 @@
   "texto": 0.989,
   "mos": 3.17,
   "dur": 10.3,
-  "toma": 4
+  "toma": 4,
+  "parecida": [
+   "colombiana",
+   0.91
+  ]
  },
  {
   "id": "camila",
@@ -53,7 +65,11 @@
   "texto": 0.931,
   "mos": 2.23,
   "dur": 8.4,
-  "toma": 5
+  "toma": 5,
+  "parecida": [
+   "abeja",
+   0.909
+  ]
  },
  {
   "id": "abril",
@@ -67,7 +83,11 @@
   "texto": 1.0,
   "mos": 2.26,
   "dur": 8.2,
-  "toma": 2
+  "toma": 2,
+  "parecida": [
+   "robot",
+   0.888
+  ]
  },
  {
   "id": "mateo",
@@ -81,7 +101,11 @@
   "texto": 1.0,
   "mos": 2.89,
   "dur": 7.7,
-  "toma": 1
+  "toma": 1,
+  "parecida": [
+   "buho",
+   0.894
+  ]
  },
  {
   "id": "emiliano",
@@ -95,7 +119,11 @@
   "texto": 1.0,
   "mos": 3.34,
   "dur": 6.7,
-  "toma": 1
+  "toma": 1,
+  "parecida": [
+   "diego",
+   0.802
+  ]
  },
  {
   "id": "santi",
@@ -109,7 +137,11 @@
   "texto": 1.0,
   "mos": 1.94,
   "dur": 7.9,
-  "toma": 0
+  "toma": 0,
+  "parecida": [
+   "hada",
+   0.905
+  ]
  },
  {
   "id": "leo",
@@ -123,7 +155,11 @@
   "texto": 0.944,
   "mos": 1.94,
   "dur": 8.1,
-  "toma": 1
+  "toma": 1,
+  "parecida": [
+   "mateo",
+   0.883
+  ]
  },
  {
   "id": "beto",
@@ -137,7 +173,29 @@
   "texto": 0.986,
   "mos": 2.76,
   "dur": 10.6,
-  "toma": 3
+  "toma": 3,
+  "parecida": [
+   "diego",
+   0.925
+  ]
+ },
+ {
+  "id": "valeria",
+  "nombre": "Valeria",
+  "grupo": "Jóvenes",
+  "tipo": "mujer",
+  "es": "joven de 17, platicadora",
+  "muestra": "No, no, no, espérate, que no te conté lo mejor. ¡Me volteó a ver! ¿Tú crees? Y yo ahí, con el uniforme lleno de salsa.",
+  "hz": 298,
+  "viva": 4.7,
+  "texto": 1.0,
+  "mos": 3.23,
+  "dur": 7.5,
+  "toma": 1,
+  "parecida": [
+   "carmen",
+   0.906
+  ]
  },
  {
   "id": "dani",
@@ -151,7 +209,11 @@
   "texto": 0.988,
   "mos": 3.92,
   "dur": 7.7,
-  "toma": 1
+  "toma": 1,
+  "parecida": [
+   "beatriz",
+   0.889
+  ]
  },
  {
   "id": "fer",
@@ -165,7 +227,11 @@
   "texto": 1.0,
   "mos": 1.98,
   "dur": 7.6,
-  "toma": 3
+  "toma": 3,
+  "parecida": [
+   "elena",
+   0.92
+  ]
  },
  {
   "id": "mariajose",
@@ -179,7 +245,11 @@
   "texto": 0.97,
   "mos": 3.28,
   "dur": 9.0,
-  "toma": 4
+  "toma": 4,
+  "parecida": [
+   "locutora",
+   0.903
+  ]
  },
  {
   "id": "regina",
@@ -193,7 +263,11 @@
   "texto": 1.0,
   "mos": 3.19,
   "dur": 9.2,
-  "toma": 2
+  "toma": 2,
+  "parecida": [
+   "lupita",
+   0.922
+  ]
  },
  {
   "id": "itzel",
@@ -207,7 +281,11 @@
   "texto": 0.989,
   "mos": 4.4,
   "dur": 9.2,
-  "toma": 0
+  "toma": 0,
+  "parecida": [
+   "cempasuchil",
+   0.896
+  ]
  },
  {
   "id": "diego",
@@ -221,7 +299,11 @@
   "texto": 0.987,
   "mos": 2.75,
   "dur": 8.5,
-  "toma": 1
+  "toma": 1,
+  "parecida": [
+   "beto",
+   0.925
+  ]
  },
  {
   "id": "iker",
@@ -235,7 +317,11 @@
   "texto": 1.0,
   "mos": 3.36,
   "dur": 8.6,
-  "toma": 5
+  "toma": 5,
+  "parecida": [
+   "aurelio",
+   0.848
+  ]
  },
  {
   "id": "rodri",
@@ -249,7 +335,11 @@
   "texto": 0.975,
   "mos": 3.74,
   "dur": 7.2,
-  "toma": 0
+  "toma": 0,
+  "parecida": [
+   "robotg",
+   0.843
+  ]
  },
  {
   "id": "tono",
@@ -263,7 +353,11 @@
   "texto": 1.0,
   "mos": 2.83,
   "dur": 7.1,
-  "toma": 3
+  "toma": 3,
+  "parecida": [
+   "fidel",
+   0.9
+  ]
  },
  {
   "id": "andres",
@@ -277,7 +371,11 @@
   "texto": 1.0,
   "mos": 3.11,
   "dur": 13.8,
-  "toma": 0
+  "toma": 0,
+  "parecida": [
+   "gato",
+   0.78
+  ]
  },
  {
   "id": "paola",
@@ -291,7 +389,11 @@
   "texto": 0.995,
   "mos": 2.69,
   "dur": 7.9,
-  "toma": 0
+  "toma": 0,
+  "parecida": [
+   "renata",
+   0.911
+  ]
  },
  {
   "id": "monica",
@@ -305,7 +407,11 @@
   "texto": 1.0,
   "mos": 4.11,
   "dur": 11.2,
-  "toma": 2
+  "toma": 2,
+  "parecida": [
+   "carmen",
+   0.902
+  ]
  },
  {
   "id": "lorena",
@@ -319,7 +425,11 @@
   "texto": 1.0,
   "mos": 2.73,
   "dur": 7.4,
-  "toma": 0
+  "toma": 0,
+  "parecida": [
+   "silvia",
+   0.923
+  ]
  },
  {
   "id": "karla",
@@ -333,7 +443,11 @@
   "texto": 1.0,
   "mos": 4.28,
   "dur": 11.2,
-  "toma": 5
+  "toma": 5,
+  "parecida": [
+   "monica",
+   0.873
+  ]
  },
  {
   "id": "adriana",
@@ -347,7 +461,11 @@
   "texto": 1.0,
   "mos": 3.59,
   "dur": 7.8,
-  "toma": 2
+  "toma": 2,
+  "parecida": [
+   "renata",
+   0.914
+  ]
  },
  {
   "id": "gaby",
@@ -361,7 +479,11 @@
   "texto": 0.963,
   "mos": 2.85,
   "dur": 7.3,
-  "toma": 3
+  "toma": 3,
+  "parecida": [
+   "lorena",
+   0.916
+  ]
  },
  {
   "id": "silvia",
@@ -375,7 +497,11 @@
   "texto": 1.0,
   "mos": 2.99,
   "dur": 8.7,
-  "toma": 2
+  "toma": 2,
+  "parecida": [
+   "lorena",
+   0.923
+  ]
  },
  {
   "id": "marisol",
@@ -389,7 +515,11 @@
   "texto": 0.989,
   "mos": 3.17,
   "dur": 8.5,
-  "toma": 5
+  "toma": 5,
+  "parecida": [
+   "ximena",
+   0.887
+  ]
  },
  {
   "id": "patricia",
@@ -403,7 +533,11 @@
   "texto": 1.0,
   "mos": 4.38,
   "dur": 8.5,
-  "toma": 0
+  "toma": 0,
+  "parecida": [
+   "tutorial",
+   0.848
+  ]
  },
  {
   "id": "rocio",
@@ -417,7 +551,11 @@
   "texto": 1.0,
   "mos": 3.31,
   "dur": 10.0,
-  "toma": 4
+  "toma": 4,
+  "parecida": [
+   "renata",
+   0.911
+  ]
  },
  {
   "id": "elena",
@@ -431,7 +569,11 @@
   "texto": 1.0,
   "mos": 3.46,
   "dur": 8.4,
-  "toma": 4
+  "toma": 4,
+  "parecida": [
+   "fer",
+   0.92
+  ]
  },
  {
   "id": "nadia",
@@ -445,7 +587,11 @@
   "texto": 1.0,
   "mos": 3.65,
   "dur": 9.3,
-  "toma": 6
+  "toma": 6,
+  "parecida": [
+   "cuentacuentos",
+   0.877
+  ]
  },
  {
   "id": "beatriz",
@@ -459,7 +605,11 @@
   "texto": 0.928,
   "mos": 3.92,
   "dur": 8.1,
-  "toma": 0
+  "toma": 0,
+  "parecida": [
+   "amparo",
+   0.893
+  ]
  },
  {
   "id": "carmen",
@@ -473,7 +623,11 @@
   "texto": 1.0,
   "mos": 4.15,
   "dur": 8.1,
-  "toma": 1
+  "toma": 1,
+  "parecida": [
+   "valeria",
+   0.906
+  ]
  },
  {
   "id": "lucero",
@@ -487,7 +641,11 @@
   "texto": 1.0,
   "mos": 3.98,
   "dur": 9.4,
-  "toma": 3
+  "toma": 3,
+  "parecida": [
+   "documental",
+   0.888
+  ]
  },
  {
   "id": "hector",
@@ -501,7 +659,11 @@
   "texto": 1.0,
   "mos": 3.71,
   "dur": 7.4,
-  "toma": 3
+  "toma": 3,
+  "parecida": [
+   "peruano",
+   0.794
+  ]
  },
  {
   "id": "ricardo",
@@ -515,7 +677,11 @@
   "texto": 0.994,
   "mos": 3.67,
   "dur": 7.7,
-  "toma": 4
+  "toma": 4,
+  "parecida": [
+   "colombiano",
+   0.81
+  ]
  },
  {
   "id": "marco",
@@ -529,7 +695,11 @@
   "texto": 1.0,
   "mos": 3.83,
   "dur": 10.2,
-  "toma": 2
+  "toma": 2,
+  "parecida": [
+   "eusebio",
+   0.854
+  ]
  },
  {
   "id": "memo",
@@ -543,7 +713,11 @@
   "texto": 1.0,
   "mos": 3.46,
   "dur": 7.5,
-  "toma": 3
+  "toma": 3,
+  "parecida": [
+   "villano",
+   0.847
+  ]
  },
  {
   "id": "arturo",
@@ -557,7 +731,11 @@
   "texto": 0.988,
   "mos": 4.08,
   "dur": 8.5,
-  "toma": 2
+  "toma": 2,
+  "parecida": [
+   "robotg",
+   0.842
+  ]
  },
  {
   "id": "ramiro",
@@ -571,7 +749,11 @@
   "texto": 0.989,
   "mos": 4.17,
   "dur": 10.2,
-  "toma": 0
+  "toma": 0,
+  "parecida": [
+   "aurelio",
+   0.893
+  ]
  },
  {
   "id": "julian",
@@ -585,7 +767,11 @@
   "texto": 0.966,
   "mos": 3.74,
   "dur": 7.7,
-  "toma": 3
+  "toma": 3,
+  "parecida": [
+   "peruano",
+   0.853
+  ]
  },
  {
   "id": "pancho",
@@ -599,7 +785,11 @@
   "texto": 0.977,
   "mos": 2.85,
   "dur": 8.8,
-  "toma": 3
+  "toma": 3,
+  "parecida": [
+   "beto",
+   0.914
+  ]
  },
  {
   "id": "octavio",
@@ -613,7 +803,29 @@
   "texto": 1.0,
   "mos": 3.45,
   "dur": 8.8,
-  "toma": 5
+  "toma": 5,
+  "parecida": [
+   "chole",
+   0.863
+  ]
+ },
+ {
+  "id": "ivan",
+  "nombre": "Iván",
+  "grupo": "Hombres",
+  "tipo": "hombre",
+  "es": "hombre de 27, enérgico, deportes",
+  "muestra": "¡La lleva, la lleva, se quita a uno, se quita a dos! ¿Se atreve? ¡Se atrevió! ¡Qué locura, señores, qué manera de cerrar!",
+  "hz": 221,
+  "viva": 5.02,
+  "texto": 0.988,
+  "mos": 2.72,
+  "dur": 7.6,
+  "toma": 2,
+  "parecida": [
+   "tencha",
+   0.899
+  ]
  },
  {
   "id": "gerardo",
@@ -627,7 +839,11 @@
   "texto": 1.0,
   "mos": 3.32,
   "dur": 12.1,
-  "toma": 1
+  "toma": 1,
+  "parecida": [
+   "marco",
+   0.796
+  ]
  },
  {
   "id": "raul",
@@ -641,7 +857,11 @@
   "texto": 1.0,
   "mos": 3.68,
   "dur": 8.9,
-  "toma": 0
+  "toma": 0,
+  "parecida": [
+   "trailer",
+   0.861
+  ]
  },
  {
   "id": "chucho",
@@ -655,7 +875,11 @@
   "texto": 1.0,
   "mos": 2.69,
   "dur": 7.8,
-  "toma": 1
+  "toma": 1,
+  "parecida": [
+   "diego",
+   0.895
+  ]
  },
  {
   "id": "esteban",
@@ -669,7 +893,11 @@
   "texto": 1.0,
   "mos": 3.59,
   "dur": 8.6,
-  "toma": 0
+  "toma": 0,
+  "parecida": [
+   "noticiero",
+   0.804
+  ]
  },
  {
   "id": "bruno",
@@ -683,7 +911,11 @@
   "texto": 1.0,
   "mos": 3.75,
   "dur": 8.9,
-  "toma": 3
+  "toma": 3,
+  "parecida": [
+   "eusebio",
+   0.825
+  ]
  },
  {
   "id": "mauricio",
@@ -697,7 +929,11 @@
   "texto": 1.0,
   "mos": 3.67,
   "dur": 9.0,
-  "toma": 3
+  "toma": 3,
+  "parecida": [
+   "raul",
+   0.849
+  ]
  },
  {
   "id": "lupita",
@@ -711,7 +947,11 @@
   "texto": 0.984,
   "mos": 3.66,
   "dur": 12.3,
-  "toma": 4
+  "toma": 4,
+  "parecida": [
+   "regina",
+   0.922
+  ]
  },
  {
   "id": "chole",
@@ -725,7 +965,11 @@
   "texto": 0.984,
   "mos": 2.98,
   "dur": 9.9,
-  "toma": 1
+  "toma": 1,
+  "parecida": [
+   "tencha",
+   0.901
+  ]
  },
  {
   "id": "amparo",
@@ -739,7 +983,11 @@
   "texto": 1.0,
   "mos": 3.79,
   "dur": 8.3,
-  "toma": 2
+  "toma": 2,
+  "parecida": [
+   "paola",
+   0.898
+  ]
  },
  {
   "id": "tencha",
@@ -753,7 +1001,11 @@
   "texto": 1.0,
   "mos": 2.82,
   "dur": 8.9,
-  "toma": 1
+  "toma": 1,
+  "parecida": [
+   "chole",
+   0.901
+  ]
  },
  {
   "id": "nacho",
@@ -767,7 +1019,11 @@
   "texto": 0.988,
   "mos": 2.71,
   "dur": 8.7,
-  "toma": 0
+  "toma": 0,
+  "parecida": [
+   "aurelio",
+   0.889
+  ]
  },
  {
   "id": "eusebio",
@@ -781,7 +1037,11 @@
   "texto": 1.0,
   "mos": 3.74,
   "dur": 8.8,
-  "toma": 3
+  "toma": 3,
+  "parecida": [
+   "marco",
+   0.854
+  ]
  },
  {
   "id": "fidel",
@@ -795,7 +1055,11 @@
   "texto": 1.0,
   "mos": 2.57,
   "dur": 6.6,
-  "toma": 1
+  "toma": 1,
+  "parecida": [
+   "tono",
+   0.9
+  ]
  },
  {
   "id": "aurelio",
@@ -809,7 +1073,11 @@
   "texto": 1.0,
   "mos": 2.84,
   "dur": 9.0,
-  "toma": 1
+  "toma": 1,
+  "parecida": [
+   "ramiro",
+   0.893
+  ]
  },
  {
   "id": "locutora",
@@ -823,7 +1091,11 @@
   "texto": 1.0,
   "mos": 3.36,
   "dur": 7.2,
-  "toma": 4
+  "toma": 4,
+  "parecida": [
+   "renata",
+   0.925
+  ]
  },
  {
   "id": "locutor",
@@ -837,7 +1109,11 @@
   "texto": 0.994,
   "mos": 3.64,
   "dur": 7.4,
-  "toma": 0
+  "toma": 0,
+  "parecida": [
+   "tutorialh",
+   0.842
+  ]
  },
  {
   "id": "noticias",
@@ -851,7 +1127,11 @@
   "texto": 1.0,
   "mos": 4.0,
   "dur": 10.2,
-  "toma": 6
+  "toma": 6,
+  "parecida": [
+   "paola",
+   0.906
+  ]
  },
  {
   "id": "noticiero",
@@ -865,7 +1145,11 @@
   "texto": 1.0,
   "mos": 4.07,
   "dur": 7.5,
-  "toma": 1
+  "toma": 1,
+  "parecida": [
+   "esteban",
+   0.804
+  ]
  },
  {
   "id": "documental",
@@ -879,7 +1163,11 @@
   "texto": 1.0,
   "mos": 4.08,
   "dur": 8.8,
-  "toma": 5
+  "toma": 5,
+  "parecida": [
+   "lucero",
+   0.888
+  ]
  },
  {
   "id": "trailer",
@@ -893,7 +1181,11 @@
   "texto": 1.0,
   "mos": 2.88,
   "dur": 9.1,
-  "toma": 4
+  "toma": 4,
+  "parecida": [
+   "aurelio",
+   0.883
+  ]
  },
  {
   "id": "cuentacuentos",
@@ -907,7 +1199,11 @@
   "texto": 1.0,
   "mos": 4.11,
   "dur": 11.4,
-  "toma": 6
+  "toma": 6,
+  "parecida": [
+   "nadia",
+   0.877
+  ]
  },
  {
   "id": "radio",
@@ -921,7 +1217,11 @@
   "texto": 0.99,
   "mos": 3.8,
   "dur": 6.9,
-  "toma": 4
+  "toma": 4,
+  "parecida": [
+   "beto",
+   0.877
+  ]
  },
  {
   "id": "tutorial",
@@ -935,7 +1235,11 @@
   "texto": 0.99,
   "mos": 4.05,
   "dur": 8.8,
-  "toma": 2
+  "toma": 2,
+  "parecida": [
+   "carmen",
+   0.881
+  ]
  },
  {
   "id": "tutorialh",
@@ -949,7 +1253,29 @@
   "texto": 1.0,
   "mos": 4.15,
   "dur": 8.8,
-  "toma": 1
+  "toma": 1,
+  "parecida": [
+   "peruano",
+   0.85
+  ]
+ },
+ {
+  "id": "maestro",
+  "nombre": "Maestro de ceremonias",
+  "grupo": "Locución",
+  "tipo": "hombre",
+  "es": "presentador de circo o concurso",
+  "muestra": "¡Señoras y señores, niñas y niños! ¡Con ustedes, el momento más esperado! ¿Están listos? ¡No los escucho! ¿Están listos?",
+  "hz": 228,
+  "viva": 4.61,
+  "texto": 1.0,
+  "mos": 2.99,
+  "dur": 13.0,
+  "toma": 0,
+  "parecida": [
+   "buho",
+   0.85
+  ]
  },
  {
   "id": "robot",
@@ -963,7 +1289,11 @@
   "texto": 1.0,
   "mos": 2.61,
   "dur": 8.5,
-  "toma": 2
+  "toma": 2,
+  "parecida": [
+   "regina",
+   0.901
+  ]
  },
  {
   "id": "robotg",
@@ -977,7 +1307,11 @@
   "texto": 1.0,
   "mos": 3.5,
   "dur": 12.5,
-  "toma": 0
+  "toma": 0,
+  "parecida": [
+   "gato",
+   0.868
+  ]
  },
  {
   "id": "bruja",
@@ -991,7 +1325,11 @@
   "texto": 0.958,
   "mos": 1.34,
   "dur": 7.4,
-  "toma": 4
+  "toma": 4,
+  "parecida": [
+   "abeja",
+   0.914
+  ]
  },
  {
   "id": "mago",
@@ -1005,7 +1343,11 @@
   "texto": 0.995,
   "mos": 2.88,
   "dur": 11.1,
-  "toma": 1
+  "toma": 1,
+  "parecida": [
+   "aurelio",
+   0.893
+  ]
  },
  {
   "id": "hada",
@@ -1019,7 +1361,11 @@
   "texto": 1.0,
   "mos": 1.74,
   "dur": 9.9,
-  "toma": 1
+  "toma": 1,
+  "parecida": [
+   "fantasma",
+   0.921
+  ]
  },
  {
   "id": "duende",
@@ -1033,7 +1379,11 @@
   "texto": 0.971,
   "mos": 1.81,
   "dur": 7.0,
-  "toma": 3
+  "toma": 3,
+  "parecida": [
+   "abeja",
+   0.924
+  ]
  },
  {
   "id": "dragon",
@@ -1047,7 +1397,11 @@
   "texto": 1.0,
   "mos": 3.75,
   "dur": 11.9,
-  "toma": 2
+  "toma": 2,
+  "parecida": [
+   "gato",
+   0.864
+  ]
  },
  {
   "id": "gato",
@@ -1061,7 +1415,11 @@
   "texto": 1.0,
   "mos": 3.54,
   "dur": 12.6,
-  "toma": 1
+  "toma": 1,
+  "parecida": [
+   "villano",
+   0.869
+  ]
  },
  {
   "id": "perro",
@@ -1075,21 +1433,11 @@
   "texto": 1.0,
   "mos": 2.59,
   "dur": 7.1,
-  "toma": 5
- },
- {
-  "id": "perico",
-  "nombre": "Perico Lencho",
-  "grupo": "Personajes",
-  "tipo": "libre",
-  "es": "perico hablador",
-  "muestra": "¡Rrrua! ¡Yo vi quién se comió el pastel! ¡Yo vi! ¿Quieres saber? ¡Una galleta! ¡Rrrua! ¡Primero la galleta!",
-  "hz": 457,
-  "viva": 3.58,
-  "texto": 0.954,
-  "mos": 1.4,
-  "dur": 9.9,
-  "toma": 2
+  "toma": 5,
+  "parecida": [
+   "silvia",
+   0.921
+  ]
  },
  {
   "id": "raton",
@@ -1103,7 +1451,11 @@
   "texto": 1.0,
   "mos": 1.56,
   "dur": 7.2,
-  "toma": 3
+  "toma": 3,
+  "parecida": [
+   "abeja",
+   0.894
+  ]
  },
  {
   "id": "tortuga",
@@ -1117,7 +1469,11 @@
   "texto": 1.0,
   "mos": 3.59,
   "dur": 12.5,
-  "toma": 1
+  "toma": 1,
+  "parecida": [
+   "nadia",
+   0.838
+  ]
  },
  {
   "id": "buho",
@@ -1131,7 +1487,11 @@
   "texto": 1.0,
   "mos": 2.54,
   "dur": 9.9,
-  "toma": 1
+  "toma": 1,
+  "parecida": [
+   "mateo",
+   0.894
+  ]
  },
  {
   "id": "gallina",
@@ -1145,7 +1505,11 @@
   "texto": 1.0,
   "mos": 1.3,
   "dur": 6.9,
-  "toma": 6
+  "toma": 6,
+  "parecida": [
+   "bruja",
+   0.874
+  ]
  },
  {
   "id": "oso",
@@ -1159,7 +1523,29 @@
   "texto": 0.97,
   "mos": 3.39,
   "dur": 9.7,
-  "toma": 1
+  "toma": 1,
+  "parecida": [
+   "villano",
+   0.891
+  ]
+ },
+ {
+  "id": "pirata",
+  "nombre": "Capitán Percebe",
+  "grupo": "Personajes",
+  "tipo": "hombre",
+  "es": "pirata fanfarrón",
+  "muestra": "¡Icen las velas, holgazanes! ¡El tesoro está a diez pasos! Uno, dos, tres... ¡Rayos! ¿Quién puso aquí este coco?",
+  "hz": 246,
+  "viva": 4.92,
+  "texto": 0.931,
+  "mos": 2.53,
+  "dur": 9.1,
+  "toma": 2,
+  "parecida": [
+   "nacho",
+   0.823
+  ]
  },
  {
   "id": "reina",
@@ -1173,21 +1559,29 @@
   "texto": 0.951,
   "mos": 3.49,
   "dur": 11.3,
-  "toma": 0
+  "toma": 0,
+  "parecida": [
+   "karla",
+   0.852
+  ]
  },
  {
-  "id": "extraterrestre",
-  "nombre": "Zip",
+  "id": "villano",
+  "nombre": "Doctor Fatalón",
   "grupo": "Personajes",
-  "tipo": "libre",
-  "es": "extraterrestre curioso",
-  "muestra": "Saludos, terrícolas. Vengo de muy lejos a preguntar una cosa. ¿Por qué ponen piña en la pizza? Mi planeta necesita saber.",
-  "hz": 464,
-  "viva": 4.6,
+  "tipo": "hombre",
+  "es": "villano ridículo",
+  "muestra": "Por fin, mi máquina está terminada. Ahora todos los semáforos estarán en rojo. ¡Todos! ¿Y saben qué es lo mejor? Que yo voy a pie.",
+  "hz": 203,
+  "viva": 5.81,
   "texto": 1.0,
-  "mos": 1.44,
-  "dur": 9.1,
-  "toma": 2
+  "mos": 3.07,
+  "dur": 11.1,
+  "toma": 0,
+  "parecida": [
+   "oso",
+   0.891
+  ]
  },
  {
   "id": "fantasma",
@@ -1201,7 +1595,29 @@
   "texto": 0.987,
   "mos": 2.33,
   "dur": 10.1,
-  "toma": 3
+  "toma": 3,
+  "parecida": [
+   "hada",
+   0.921
+  ]
+ },
+ {
+  "id": "superheroe",
+  "nombre": "Capitán Tamal",
+  "grupo": "Personajes",
+  "tipo": "hombre",
+  "es": "superhéroe exagerado",
+  "muestra": "¡No teman, ciudadanos! ¡El desayuno está a salvo! ¿Verde o de dulce? ¡La justicia no discrimina sabores!",
+  "hz": 208,
+  "viva": 5.27,
+  "texto": 1.0,
+  "mos": 3.38,
+  "dur": 8.8,
+  "toma": 0,
+  "parecida": [
+   "aurelio",
+   0.854
+  ]
  },
  {
   "id": "vampiro",
@@ -1215,7 +1631,11 @@
   "texto": 1.0,
   "mos": 3.57,
   "dur": 8.0,
-  "toma": 4
+  "toma": 4,
+  "parecida": [
+   "puertorriqueno",
+   0.813
+  ]
  },
  {
   "id": "monstruo",
@@ -1229,7 +1649,11 @@
   "texto": 0.933,
   "mos": 2.36,
   "dur": 11.8,
-  "toma": 1
+  "toma": 1,
+  "parecida": [
+   "frances",
+   0.876
+  ]
  },
  {
   "id": "arbol",
@@ -1243,7 +1667,11 @@
   "texto": 0.994,
   "mos": 3.35,
   "dur": 13.1,
-  "toma": 4
+  "toma": 4,
+  "parecida": [
+   "tortuga",
+   0.815
+  ]
  },
  {
   "id": "sirena",
@@ -1257,7 +1685,11 @@
   "texto": 1.0,
   "mos": 2.94,
   "dur": 8.8,
-  "toma": 3
+  "toma": 3,
+  "parecida": [
+   "marisol",
+   0.883
+  ]
  },
  {
   "id": "cempasuchil",
@@ -1271,7 +1703,11 @@
   "texto": 1.0,
   "mos": 3.53,
   "dur": 9.7,
-  "toma": 1
+  "toma": 1,
+  "parecida": [
+   "itzel",
+   0.896
+  ]
  },
  {
   "id": "cactus",
@@ -1285,7 +1721,11 @@
   "texto": 0.994,
   "mos": 2.64,
   "dur": 9.7,
-  "toma": 1
+  "toma": 1,
+  "parecida": [
+   "monstruo",
+   0.863
+  ]
  },
  {
   "id": "abeja",
@@ -1299,7 +1739,11 @@
   "texto": 0.994,
   "mos": 1.67,
   "dur": 8.8,
-  "toma": 5
+  "toma": 5,
+  "parecida": [
+   "duende",
+   0.924
+  ]
  },
  {
   "id": "colombiana",
@@ -1313,7 +1757,11 @@
   "texto": 1.0,
   "mos": 3.12,
   "dur": 8.2,
-  "toma": 3
+  "toma": 3,
+  "parecida": [
+   "ximena",
+   0.91
+  ]
  },
  {
   "id": "colombiano",
@@ -1327,7 +1775,11 @@
   "texto": 1.0,
   "mos": 3.79,
   "dur": 6.6,
-  "toma": 2
+  "toma": 2,
+  "parecida": [
+   "peruano",
+   0.851
+  ]
  },
  {
   "id": "argentina",
@@ -1341,7 +1793,11 @@
   "texto": 0.967,
   "mos": 4.15,
   "dur": 7.7,
-  "toma": 5
+  "toma": 5,
+  "parecida": [
+   "monica",
+   0.861
+  ]
  },
  {
   "id": "argentino",
@@ -1355,7 +1811,11 @@
   "texto": 0.988,
   "mos": 3.8,
   "dur": 8.4,
-  "toma": 0
+  "toma": 0,
+  "parecida": [
+   "locutor",
+   0.837
+  ]
  },
  {
   "id": "espanola",
@@ -1369,7 +1829,11 @@
   "texto": 1.0,
   "mos": 3.6,
   "dur": 8.0,
-  "toma": 6
+  "toma": 6,
+  "parecida": [
+   "gaby",
+   0.898
+  ]
  },
  {
   "id": "espanol",
@@ -1383,7 +1847,11 @@
   "texto": 1.0,
   "mos": 3.69,
   "dur": 7.2,
-  "toma": 2
+  "toma": 2,
+  "parecida": [
+   "raul",
+   0.824
+  ]
  },
  {
   "id": "cubana",
@@ -1397,7 +1865,11 @@
   "texto": 1.0,
   "mos": 3.22,
   "dur": 7.2,
-  "toma": 2
+  "toma": 2,
+  "parecida": [
+   "perro",
+   0.885
+  ]
  },
  {
   "id": "puertorriqueno",
@@ -1411,7 +1883,11 @@
   "texto": 0.968,
   "mos": 3.65,
   "dur": 6.8,
-  "toma": 4
+  "toma": 4,
+  "parecida": [
+   "buho",
+   0.853
+  ]
  },
  {
   "id": "chilena",
@@ -1425,7 +1901,11 @@
   "texto": 0.975,
   "mos": 2.32,
   "dur": 7.0,
-  "toma": 6
+  "toma": 6,
+  "parecida": [
+   "camila",
+   0.88
+  ]
  },
  {
   "id": "peruano",
@@ -1439,7 +1919,11 @@
   "texto": 0.989,
   "mos": 3.57,
   "dur": 7.3,
-  "toma": 4
+  "toma": 4,
+  "parecida": [
+   "radio",
+   0.859
+  ]
  },
  {
   "id": "gringa",
@@ -1453,7 +1937,11 @@
   "texto": 1.0,
   "mos": 3.49,
   "dur": 12.1,
-  "toma": 2
+  "toma": 2,
+  "parecida": [
+   "cempasuchil",
+   0.888
+  ]
  },
  {
   "id": "frances",
@@ -1467,6 +1955,10 @@
   "texto": 0.938,
   "mos": 2.61,
   "dur": 8.0,
-  "toma": 6
+  "toma": 6,
+  "parecida": [
+   "nacho",
+   0.883
+  ]
  }
 ]

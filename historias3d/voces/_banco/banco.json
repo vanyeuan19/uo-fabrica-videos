@@ -446,5 +446,29 @@
  "frances": {
   "que": "A comical French chef around 50 speaking Spanish with a strong French accent, theatrical refined voice. Natural human recording, clean, no music.",
   "muestra": "¡Oh, là, là! ¿Quién puso cátsup en mi obra maestra? ¡Mi pobre salsa! Siéntense. Vamos a empezar otra vez."
+ },
+ "valeria": {
+  "que": "A young adult woman around 20, native Mexico City accent, bright playful conversational voice, telling a friend a story at a natural pace. Natural human recording, clean, no music.",
+  "muestra": "No, no, no, espérate, que no te conté lo mejor. ¡Me volteó a ver! ¿Tú crees? Y yo ahí, con el uniforme lleno de salsa."
+ },
+ "ivan": {
+  "que": "A man around 27 with a low, warm, energetic voice, native Mexican accent, narrating an exciting moment with controlled enthusiasm. Clear diction. Natural human recording, clean, no music.",
+  "muestra": "¡La lleva, la lleva, se quita a uno, se quita a dos! ¿Se atreve? ¡Se atrevió! ¡Qué locura, señores, qué manera de cerrar!"
+ },
+ "maestro": {
+  "que": "A mature man around 45 with a deep resonant baritone voice, Mexican accent, warm showman introducing an act, clear and elegant diction. Natural human recording, clean, no music.",
+  "muestra": "¡Señoras y señores, niñas y niños! ¡Con ustedes, el momento más esperado! ¿Están listos? ¡No los escucho! ¿Están listos?"
+ },
+ "pirata": {
+  "que": "An older man with a deep gravelly raspy low voice, Mexican accent, funny and boastful, speaking clearly at a calm pace. Natural human recording, clean, no music.",
+  "muestra": "¡Icen las velas, holgazanes! ¡El tesoro está a diez pasos! Uno, dos, tres... ¡Rayos! ¿Quién puso aquí este coco?"
+ },
+ "villano": {
+  "que": "A man around 50 with a low, sly, nasal, theatrical voice, Mexican accent, comical and self-important, clear diction. Natural human recording, clean, no music.",
+  "muestra": "Por fin, mi máquina está terminada. Ahora todos los semáforos estarán en rojo. ¡Todos! ¿Y saben qué es lo mejor? Que yo voy a pie."
+ },
+ "superheroe": {
+  "que": "A man around 35 with a deep, proud, heroic baritone voice, Mexican accent, comically solemn, clear diction. Natural human recording, clean, no music.",
+  "muestra": "¡No teman, ciudadanos! ¡El desayuno está a salvo! ¿Verde o de dulce? ¡La justicia no discrimina sabores!"
  }
 }
