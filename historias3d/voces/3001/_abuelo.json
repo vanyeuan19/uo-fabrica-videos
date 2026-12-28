@@ -1,0 +1,20 @@
+{
+ "_ref": [
+  "banco",
+  "chema"
+ ],
+ "02": {
+  "mos": 4.329,
+  "viva": 5.02,
+  "texto": 1.0,
+  "oye": " Soplale fuerte, mija, que te oiga hasta el fondo.",
+  "dur": 3.16
+ },
+ "04": {
+  "mos": 4.252,
+  "viva": 4.85,
+  "texto": 1.0,
+  "oye": " Muy buenos días, comadre.",
+  "dur": 1.52
+ }
+}
