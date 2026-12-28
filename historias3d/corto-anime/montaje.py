@@ -9,6 +9,8 @@ for r, a, L, q in VOZ:
     if not L: continue
     d = dur(r); n = sum(map(len, L)); t = a
     for i, l in enumerate(L): k = d*len(l)/n; SUB.append((t-.04, t+k+(.30 if i == len(L)-1 else 0), letra(l, CO[q]))); t += k
+_co = [INI[n] for n, _ in PLANOS if n > 1]
+SUB = [(a, min([z]+[c for c in _co if a+.2 < c]), im) for a, z, im in SUB]   # ningún subtítulo pasa al plano siguiente
 def pega(b, im, cy, k, a):
     if abs(k-1) > .003: im = cv2.resize(im, None, fx=k, fy=k, interpolation=cv2.INTER_AREA)
     h, w = im.shape[:2]; x, y = (W-w)//2, int(cy-h/2); x0 = max(0, x); s = im[:, x0-x:x0-x+min(w, W)]; r = b[y:y+h, x0:x0+s.shape[1]]; m = s[..., 3:]*(a/255.); r[:] = (r*(1-m)+s[..., :3]*m+.5).astype(np.uint8)

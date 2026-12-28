@@ -83,7 +83,7 @@ def impacto(x, a, b, cx, cy, t, inv=False, p=None):
     y = cv2.GaussianBlur(x@np.array([.299, .587, .114], np.float32), (0, 0), x.shape[0]/1920*4); m = sm(.42, .45, y)[..., None]; m = 1-m if inv else m
     if p is not None:   # figura recortada: fondo de un color, persona del otro, con sus luces y contornos
         fi = cv2.GaussianBlur((np.round(p['id']) >= 50).astype(np.float32), (0, 0), 1.); lu = sm(.10, .2, p['luz']); bo = bordes(p, (20,), 1.6); fg = np.clip(1-lu+bo, 0, 1); m = ((1-fi)+fi*(1-fg))[..., None]; m = 1-m if inv else m
-    q = H(a)*(1-m)+H(b)*m; return lineas(q, cx, cy, t, H(b) if not inv else H(a), 120, .26, 1, 1.5, 3)
+    q = H(a)*(1-m)+H(b)*m; q = lineas(q, cx, cy, t, H(a) if not inv else H(b), 70, .40, 1, 1.2, 8) if p is not None else q; return lineas(q, cx, cy, t, H(b) if not inv else H(a), 120, .26, 1, 1.5, 3)
 def grafo(x, P, col, r, cam, ojo, k=1.):
     """puntos del mundo como manchitas de color (pétalos, chispas)"""
     return x
