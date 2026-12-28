@@ -1,0 +1,62 @@
+{
+ "_ref": [
+  "banco",
+  "chema"
+ ],
+ "0102": {
+  "mos": 4.058,
+  "viva": 5.75,
+  "texto": 0.988,
+  "oye": " ¿Cómo que brillando, las naranjas no traen foco mía?",
+  "dur": 3.28
+ },
+ "0203": {
+  "mos": 4.265,
+  "viva": 6.11,
+  "texto": 1.0,
+  "oye": " Ya duérmete, mija. Mañana hay que vender naranja.",
+  "dur": 3.67
+ },
+ "0410": {
+  "mos": 3.672,
+  "viva": 5.53,
+  "texto": 1.0,
+  "oye": " ¡Arriba! Ahí no hay nadie.",
+  "dur": 2.03
+ },
+ "0508": {
+  "mos": 4.342,
+  "viva": 5.54,
+  "texto": 1.0,
+  "oye": " le falta el corazón. Una estrella de cobre, así, chiquita.",
+  "dur": 4.66
+ },
+ "0905": {
+  "mos": 4.4,
+  "viva": 4.96,
+  "texto": 1.0,
+  "oye": " No, mija. Yo no la apreté bien. Fui yo.",
+  "dur": 3.1
+ },
+ "1007": {
+  "mos": 4.009,
+  "viva": 5.71,
+  "texto": 1.0,
+  "oye": " ¡Quietecitos!",
+  "dur": 0.99
+ },
+ "1107": {
+  "mos": 4.07,
+  "viva": 5.22,
+  "texto": 0.913,
+  "oye": " Prendele al fogón y necesita.",
+  "dur": 2.01
+ },
+ "1206": {
+  "mos": 4.146,
+  "viva": 5.46,
+  "texto": 1.0,
+  "oye": " Ya estoy muy viejo para un caballito.",
+  "dur": 2.06
+ }
+}
