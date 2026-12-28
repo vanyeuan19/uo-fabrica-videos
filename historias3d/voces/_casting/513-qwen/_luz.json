@@ -1,0 +1,97 @@
+{
+ "_ref": [
+  "banco",
+  "luz"
+ ],
+ "501": {
+  "mos": 3.304,
+  "viva": 5.18,
+  "texto": 1.0,
+  "oye": " ¿Dónde sopla el viento más fuerte?",
+  "dur": 2.04
+ },
+ "502": {
+  "mos": 2.193,
+  "viva": 4.97,
+  "texto": 1.0,
+  "oye": " ¡No es en un huracán!",
+  "dur": 1.28
+ },
+ "503": {
+  "mos": 3.221,
+  "viva": 5.11,
+  "texto": 0.862,
+  "oye": " En la Tierra, la Ráfaga Record fue de unos 400 kilómetros por hora.",
+  "dur": 4.68
+ },
+ "504": {
+  "mos": 2.949,
+  "viva": 5.33,
+  "texto": 1.0,
+  "oye": " ¿Mucho? ¡Eso es una brisita!",
+  "dur": 2.54
+ },
+ "505": {
+  "mos": 3.867,
+  "viva": 4.64,
+  "texto": 0.839,
+  "oye": " En Neptuno, el viento pasa de los 2000.",
+  "dur": 3.0
+ },
+ "506": {
+  "mos": 3.308,
+  "viva": 4.12,
+  "texto": 1.0,
+  "oye": " Cinco veces más.",
+  "dur": 1.91
+ },
+ "507": {
+  "mos": 2.826,
+  "viva": 4.35,
+  "texto": 1.0,
+  "oye": " Allá corre más rápido que el sonido.",
+  "dur": 2.25
+ },
+ "508": {
+  "mos": 4.28,
+  "viva": 4.21,
+  "texto": 0.943,
+  "oye": " Y sólo una nave lo ha visitado.  La Voyager 2.",
+  "dur": 4.01
+ },
+ "509": {
+  "mos": 3.618,
+  "viva": 4.58,
+  "texto": 1.0,
+  "oye": " ¿Yo con la secadora de mi mamá?",
+  "dur": 1.84
+ },
+ "510": {
+  "mos": 2.783,
+  "viva": 4.77,
+  "texto": 1.0,
+  "oye": " Ya soy un huracán.",
+  "dur": 1.48
+ },
+ "511": {
+  "mos": 2.967,
+  "viva": 4.63,
+  "texto": 1.0,
+  "oye": " ¿Tú saldrías a caminar a Neptuno?",
+  "dur": 1.96
+ },
+ "512": {
+  "mos": 2.865,
+  "viva": 4.86,
+  "texto": 1.0,
+  "oye": " Uno, agárrenme que vuelo.",
+  "dur": 2.33
+ },
+ "513": {
+  "mos": 2.584,
+  "viva": 5.04,
+  "texto": 1.0,
+  "oye": " ¡Dos! ¡Mejor me quedo en mi casa!",
+  "dur": 2.62
+ }
+}
