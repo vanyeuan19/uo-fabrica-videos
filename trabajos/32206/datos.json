@@ -1,0 +1,76 @@
+{
+    "id": 32206,
+    "marca": "UltraOfertas.mx",
+    "modelo": "Tapetes Lavables Perro",
+    "antes": 683.4,
+    "precio": 177.8,
+    "color": "#22e584",
+    "voz": "Kore",
+    "pie": "#Publicidad · Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/ultraofertas.mx\/wp-content\/uploads\/2026\/12\/D_NQ_NP_709416-CBT114463507831_072026-O-2pzs-tapetes-entrenamiento-sanitario-perro-lavable-45-x-60cm.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Cansado del desorden de tu cachorro?",
+            "voz": "¿Buscas entrenar a tu perro sin generar tanto desperdicio en casa?",
+            "sub": "¿Buscas entrenar a tu perro sin generar tanto desperdicio en casa?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_0.jpg",
+            "rotulo": "Tapetes Lavables Perro",
+            "detalle": "Paquete con dos piezas de 45 x 60 cm",
+            "voz": "Son dos tapetes sanitarios lavables y reutilizables, ideales para dueños de perros que buscan una alternativa práctica para el entrenamiento diario.",
+            "sub": "Son 2 tapetes sanitarios lavables y reutilizables, ideales para dueños de perros que buscan una alternativa práctica para el entrenamiento diario."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_0.jpg",
+            "specs": [
+                [
+                    "",
+                    "2 piezas",
+                    "Para alternar su uso"
+                ],
+                [
+                    "",
+                    "Lavables",
+                    "Formato reutilizable"
+                ],
+                [
+                    "",
+                    "45 x 60 cm",
+                    "Medida práctica"
+                ]
+            ],
+            "voz": "Incluye dos piezas para alternar su uso. Son totalmente lavables y reutilizables. Tienen una práctica medida de cuarenta y cinco por sesenta centímetros.",
+            "sub": "Incluye 2 piezas para alternar su uso. Son totalmente lavables y reutilizables. Tienen una práctica medida de 45 x 60 cm."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Casa",
+                "Cachorros",
+                "Higiene"
+            ],
+            "voz": "Conviene comprarlos para facilitar la rutina de higiene y mantener el orden de tus espacios con una opción reutilizable.",
+            "sub": "Conviene comprarlos para facilitar la rutina de higiene y mantener el orden de tus espacios con una opción reutilizable."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba seiscientos ochenta y tres pesos. Hoy está en ciento setenta y ocho pesos. Te ahorras quinientos seis.",
+            "sub": "Antes $683. Hoy $178. Te ahorras $506."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
