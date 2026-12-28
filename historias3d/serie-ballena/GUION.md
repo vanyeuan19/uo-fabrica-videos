@@ -13,7 +13,7 @@ Hay una sola ballena, un solo sol y dos pueblos. Nadie es el malo. Al final Alba
 - **Alba**, 9 años. Terca, preguntona, habla antes de pensar. Lleva un rebozo verde que le queda enorme. Es la niña del corto.
 - **Don Chente**, su abuelo. Toca el caracol desde joven y le dice «comadre» a la ballena. Bromea cuando está nervioso. Guarda un secreto.
 - **La Comadre**, la ballena. No habla. Cada hilo de su bordado es un amanecer que trajo. Siempre pasa enseñando el mismo costado.
-- **Bruno**, 10 años, del pueblo de abajo. Callado y muy observador. Nunca ha tenido sombra.
+- **Bruno**, 10 años, del pueblo de abajo. Callado y muy observador. Nunca ha visto su sombra.
 - **Doña Engracia**, relojera y alcaldesa de Cielo Alto. Quiere cuidar a su gente y le tiene pavor a lo que no puede controlar.
 - **Licenciado**, un guajolote muy digno que se cuela en todos lados. No sirve para nada, hasta que sirve.
 - **La Chispa**, la cría de la ballena. Todavía no tiene ni un hilo bordado.
@@ -21,7 +21,7 @@ Hay una sola ballena, un solo sol y dos pueblos. Nadie es el malo. Al final Alba
 ## Pistas que se siembran
 
 - La ballena siempre enseña el mismo lado (capítulo 1). En el otro está bordado el pueblo de abajo (capítulo 6).
-- Don Chente nunca deja que nadie le pregunte de dónde salió el caracol (capítulo 1). Lo trajo él, de abajo (capítulo 7).
+- Don Chente cambia de tema cuando le preguntan de dónde salió el caracol (capítulo 1). Lo trajo él, de abajo (capítulo 7).
 - Bruno pregunta qué es esa mancha pegada a los pies de Alba (capítulo 5). En el último capítulo ve la suya.
 - El rebozo de Alba se va deshilando capítulo a capítulo. Con ese hilo se arregla todo (capítulo 11).
 
@@ -124,7 +124,7 @@ Hay una sola ballena, un solo sol y dos pueblos. Nadie es el malo. Al final Alba
 
 *La ballena sale despacio. El ojo gigante la mira. Está cansada. En el lomo, un bordado se está apagando.*
 
-**ALBA:** ¿Qué tienes? ¿Te duele el sol?
+**ALBA:** ¿Qué tienes? ¿Te pesa el sol?
 
 *La ballena canta, bajito. De abajo contesta el otro caracol. Ella voltea hacia abajo. Luego hacia Cielo Alto. Luego hacia abajo.*
 
@@ -153,7 +153,7 @@ Hay una sola ballena, un solo sol y dos pueblos. Nadie es el malo. Al final Alba
 
 **ALBA:** Son las llamadas. Todas las veces que alguien la llamó… se quedaron aquí.
 
-*Una figura es Don Chente, de joven. Va caminando hacia arriba, con un caracol bajo el brazo. Viene de abajo.*
+*Una figura es Don Chente, de niño. Va caminando hacia arriba, con un caracol bajo el brazo. Viene de abajo.*
 
 **ALBA:** Abuelo… ¿por qué vienes subiendo?
 
@@ -167,7 +167,7 @@ Hay una sola ballena, un solo sol y dos pueblos. Nadie es el malo. Al final Alba
 
 **ALBA:** ¿¡Usted planea!? ¿¡Y no dijo nada!?
 
-*Caen girando, agarrada de las patas del guajolote. La nube se acaba. Abajo todo es gris, y llueve. Cientos de lucecitas.*
+*Caen girando, ella agarrada de las patas del guajolote. La nube se acaba. Abajo todo es gris, y llueve. Cientos de lucecitas.*
 
 **ALBA:** Hay casas. Licenciado… hay casas.
 
@@ -239,9 +239,9 @@ Hay una sola ballena, un solo sol y dos pueblos. Nadie es el malo. Al final Alba
 **ALBA:** Porque venía. Antes también venía con ustedes.
 **BRUNO:** ¿Y por qué dejó de venir?
 
-*Alba recuerda: su abuelo de joven, subiendo, con un caracol bajo el brazo.*
+*Alba recuerda la figura de nube: su abuelo de niño, subiendo, con un caracol bajo el brazo.*
 
-**ALBA:** Porque alguien se llevó el que faltaba.
+**ALBA:** Creo que sé quién sabe.
 
 ## Capítulo 7. Lo que callaba el abuelo
 
@@ -306,7 +306,7 @@ Hay una sola ballena, un solo sol y dos pueblos. Nadie es el malo. Al final Alba
 **BRUNO:** ¿Yo qué voy a saber?
 **ALBA:** ¡Nadie sabe! Ella lo guarda. Se lo lleva a dormir, todas las noches. ¿Y si en vez de guardarlo… se los pasa a ustedes?
 
-*Un golpe seco. La cueva se sacude. Una ancla de hierro atraviesa el techo.*
+*Un golpe seco. La ballena oye un caracol falso, de lata, y sube. La cueva se sacude. Un ancla de hierro atraviesa el techo.*
 
 **DON CHENTE:** Engracia.
 
@@ -353,7 +353,7 @@ Hay una sola ballena, un solo sol y dos pueblos. Nadie es el malo. Al final Alba
 
 **MUJER DE ABAJO:** ¡Entonces era cierto! ¡Lo tenían ustedes!
 **VECINO:** ¿Y estos quiénes son?
-**MUJER DE ABAJO:** ¡Los que viven debajo de su basura!
+**MUJER DE ABAJO:** ¡Los que vivimos debajo de su piso!
 
 *Gritos de los dos lados. Jalan la red en direcciones contrarias. La ballena se queja. La torre cruje.*
 
@@ -413,10 +413,10 @@ Hay una sola ballena, un solo sol y dos pueblos. Nadie es el malo. Al final Alba
 **VECINO:** ¿Se lo lleva?
 **ALBA:** Espérense. Miren.
 
-*El sol toca la nube. El cielo se pone naranja. Luego rosa. Luego un color que nadie ahí tiene nombre para decir.*
+*El sol toca la nube. El cielo se pone naranja. Luego rosa. Luego un color para el que nadie ahí tiene nombre.*
 
 **DOÑA ENGRACIA:** ¿Qué es eso?
-**DON CHENTE:** No sé, Engracia. Nunca me quedé a verlo.
+**DON CHENTE:** No sé, Engracia. Nunca había pasado.
 
 *Por el hueco, la luz entra al valle. Se quita la lluvia. En la pared de la escuela, el círculo pintado se enciende. La abuela de Bruno sale a la puerta, mira a todos y se ríe: ella ya lo había dicho.*
 
@@ -424,7 +424,7 @@ Hay una sola ballena, un solo sol y dos pueblos. Nadie es el malo. Al final Alba
 
 **ALBA:** Cuando aquí se mete, allá sale.
 
-*Bruno baja corriendo. Está parado en medio de su plaza, a la luz. Algo le llama la atención en el suelo. Levanta un brazo. Ella también.*
+*Bruno baja corriendo. Está parado en medio de su plaza, a la luz. Algo le llama la atención en el suelo. Levanta un brazo. La sombra también.*
 
 **BRUNO:** No muerde.
 
