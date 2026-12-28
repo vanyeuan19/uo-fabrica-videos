@@ -1,0 +1,62 @@
+{
+ "_ref": [
+  "banco",
+  "chema"
+ ],
+ "0106": {
+  "mos": 4.278,
+  "viva": 7.48,
+  "texto": 1.0,
+  "oye": " para luz, así con tu nombre.",
+  "dur": 2.62
+ },
+ "0404": {
+  "mos": 4.188,
+  "viva": 4.63,
+  "texto": 1.0,
+  "oye": " ¿Luz, sal de ahí?",
+  "dur": 1.7
+ },
+ "0503": {
+  "mos": 4.239,
+  "viva": 6.55,
+  "texto": 1.0,
+  "oye": " Yo la hice. Yo hice todo esto.",
+  "dur": 2.54
+ },
+ "0811": {
+  "mos": 4.216,
+  "viva": 5.75,
+  "texto": 1.0,
+  "oye": " ¿Cuál estrella?",
+  "dur": 0.9
+ },
+ "0910": {
+  "mos": 4.273,
+  "viva": 4.94,
+  "texto": 0.827,
+  "oye": " 23 años enojado conmigo y era una hurraca.",
+  "dur": 4.18
+ },
+ "1011": {
+  "mos": 4.336,
+  "viva": 6.47,
+  "texto": 1.0,
+  "oye": " Esta partida a la mitad y la feria es mañana.",
+  "dur": 3.58
+ },
+ "1111": {
+  "mos": 4.43,
+  "viva": 6.15,
+  "texto": 1.0,
+  "oye": " No gira, mija, no gira.",
+  "dur": 2.53
+ },
+ "1210": {
+  "mos": 4.152,
+  "viva": 5.57,
+  "texto": 0.964,
+  "oye": " Gracias por abrir la puerta, mi hija.",
+  "dur": 2.0
+ }
+}
