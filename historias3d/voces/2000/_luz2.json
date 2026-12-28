@@ -1,0 +1,69 @@
+{
+ "_ref": [
+  "banco",
+  "luz"
+ ],
+ "0103": {
+  "mos": 2.668,
+  "viva": 4.15,
+  "texto": 1.0,
+  "oye": " ¡No es naranja! ¡Es una llave azul!",
+  "dur": 2.99
+ },
+ "0204": {
+  "mos": 3.731,
+  "viva": 5.37,
+  "texto": 1.0,
+  "oye": " Y ese cajón, ese nunca lo abres.",
+  "dur": 3.17
+ },
+ "0303": {
+  "mos": 3.643,
+  "viva": 4.59,
+  "texto": 1.0,
+  "oye": " ¿La conoce?",
+  "dur": 0.78
+ },
+ "0403": {
+  "mos": 3.745,
+  "viva": 4.94,
+  "texto": 1.0,
+  "oye": " Una pata, una cola, canela, hay caballos.",
+  "dur": 4.77
+ },
+ "0506": {
+  "mos": 3.254,
+  "viva": 4.69,
+  "texto": 1.0,
+  "oye": " ¿Y por qué lo cerraste?",
+  "dur": 1.19
+ },
+ "0610": {
+  "mos": 3.575,
+  "viva": 4.69,
+  "texto": 1.0,
+  "oye": " ¿Por qué no?",
+  "dur": 0.77
+ },
+ "0803": {
+  "mos": 3.395,
+  "viva": 4.97,
+  "texto": 0.99,
+  "oye": " Candela nunca se pierde, una vez volvió solita desde la capital.",
+  "dur": 3.93
+ },
+ "0911": {
+  "mos": 4.078,
+  "viva": 4.38,
+  "texto": 0.988,
+  "oye": " Abuelito, la hurraca se está llevando la estrella.",
+  "dur": 3.71
+ },
+ "1106": {
+  "mos": 3.737,
+  "viva": 5.42,
+  "texto": 1.0,
+  "oye": " Pues ya no la cierres, abuelito.",
+  "dur": 2.22
+ }
+}
