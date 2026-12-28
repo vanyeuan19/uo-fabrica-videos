@@ -1,0 +1,41 @@
+{
+ "_ref": [
+  "banco",
+  "luz"
+ ],
+ "03": {
+  "mos": 3.705,
+  "viva": 4.71,
+  "texto": 1.0,
+  "oye": " El sol todavía no sale, entonces llego temprano.",
+  "dur": 3.52
+ },
+ "05": {
+  "mos": 2.387,
+  "viva": 4.94,
+  "texto": 1.0,
+  "oye": " ¿A mí? ¿Sola?",
+  "dur": 1.56
+ },
+ "08": {
+  "mos": 3.755,
+  "viva": 5.42,
+  "texto": 1.0,
+  "oye": " ¿Lo hice mal?",
+  "dur": 1.05
+ },
+ "13": {
+  "mos": 3.49,
+  "viva": 6.34,
+  "texto": 1.0,
+  "oye": " Abuelo, ¿de dónde sacaste el caracol?",
+  "dur": 2.65
+ },
+ "15": {
+  "mos": 3.416,
+  "viva": 5.69,
+  "texto": 1.0,
+  "oye": " Abuelo, ¿quién está tocando?",
+  "dur": 2.06
+ }
+}
