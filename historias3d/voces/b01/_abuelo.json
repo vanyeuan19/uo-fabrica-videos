@@ -1,0 +1,62 @@
+{
+ "_ref": [
+  "banco",
+  "chema"
+ ],
+ "02": {
+  "mos": 4.347,
+  "viva": 6.25,
+  "texto": 1.0,
+  "oye": " Llegas tarde.",
+  "dur": 0.93
+ },
+ "04": {
+  "mos": 4.445,
+  "viva": 4.8,
+  "texto": 1.0,
+  "oye": " Así no funciona. Bueno, así sí funciona. Ándale. Hoy te toca a ti.",
+  "dur": 5.86
+ },
+ "06": {
+  "mos": 4.286,
+  "viva": 6.77,
+  "texto": 1.0,
+  "oye": " ¡Sola no! Ella hace la parte pesada.",
+  "dur": 2.67
+ },
+ "07": {
+  "mos": 4.289,
+  "viva": 4.72,
+  "texto": 1.0,
+  "oye": " Con la panza, mija, como si llamaras a alguien que quieres.",
+  "dur": 3.84
+ },
+ "09": {
+  "mos": 4.366,
+  "viva": 5.01,
+  "texto": 1.0,
+  "oye": " Lo hiciste muy bien.",
+  "dur": 1.04
+ },
+ "11": {
+  "mos": 4.092,
+  "viva": 5.27,
+  "texto": 1.0,
+  "oye": " Ahí viene. Se le pegaron las cobijas.",
+  "dur": 2.55
+ },
+ "12": {
+  "mos": 4.254,
+  "viva": 5.42,
+  "texto": 0.857,
+  "oye": " En 40 años nunca me ha dejado esperando.",
+  "dur": 2.63
+ },
+ "14": {
+  "mos": 3.664,
+  "viva": 4.92,
+  "texto": 0.958,
+  "oye": " Ponte el reboso que hace frío.",
+  "dur": 2.0
+ }
+}
