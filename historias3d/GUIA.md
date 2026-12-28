@@ -32,6 +32,8 @@ De cada dos episodios diarios, **uno** sigue esta fórmula y el otro sigue siend
 7. **Pregunta de reto:** «¿Aguantarías una noche?» con 1 y 2.
 La mayoría se va en el primer segundo y solo 4 % termina: gasta el mayor cuidado en el arranque y prefiere 30 a 38 s sobre 45.
 
+**Lista grande y al día de temas (28 dic 2026): `TEMAS-RECORDS.md`.** Úsala primero; de la tabla de abajo ya se hicieron todos menos Krakatoa, que queda fuera.
+
 ### Temas listos (revisar la segunda fuente al hacerlos)
 | Tema y título | Dato comprobado | Fuente | Producto natural |
 |---|---|---|---|
