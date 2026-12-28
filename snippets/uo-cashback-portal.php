@@ -1,5 +1,5 @@
 /**
- * UO-CASHBACK-PORTAL v1.1 (28 dic 2026) · Cashback con estructura de portal: barra propia, ficha por tienda, cuenta con saldos, compras, visitas, reclamos y ayuda.
+ * UO-CASHBACK-PORTAL v1.1.1 (28 dic 2026) · Cashback con estructura de portal: barra propia, ficha por tienda, cuenta con saldos, compras, visitas, reclamos y ayuda.
  * Pedido de Sergio, 28 dic 00:41. Solo lee saldos, tasas y compras: no abona, no cambia porcentajes ni enlaces. Se apoya en 856 (tiendas), 859 (activaciones y reclamos) y uo-recompensas.
  * Encendido público: uocc_publico=1 (sin él solo lo ve un administrador con ?ver_cb=1). Apagar: uocc_off=1
  */
@@ -40,11 +40,14 @@ function uocc_barra($aqui) {
     foreach (array('tiendas-con-cashback' => 'Tiendas', 'mi-cashback' => 'Mi cashback' . $s, 'canjear-puntos' => 'Retirar', 'cashback' => 'Cómo funciona') as $k => $t) { $o .= '<a href="' . uocc_url($k) . '"' . ($k === $aqui ? ' aria-current="page"' : '') . '>' . $t . '</a>'; }
     return uocc_css() . $o . '</nav><script data-no-optimize="1">(function(){var n=document.currentScript.previousElementSibling,a=n.querySelector("[aria-current]");if(a)n.scrollLeft=a.offsetLeft-n.offsetLeft-20})()</script>';
 }
-function uocc_ir($id, $t, $cl = 'bt') { return is_user_logged_in() ? '<a class="' . $cl . '" data-uocc-ir rel="nofollow" href="' . esc_url(home_url('/?uorec_ir=' . (int) $id)) . '">' . $t . '</a>' : '<a class="' . $cl . '" rel="nofollow" href="' . esc_url(uocc_entrar(get_permalink($id))) . '">Entrar y activar cashback</a>'; }
+function uocc_ir($id, $t, $cl = 'bt') { return is_user_logged_in() ? '<a class="' . $cl . '" data-uocc-ir rel="nofollow" href="' . esc_url(home_url('/?uorec_ir=' . (int) $id)) . '">' . $t . '</a>' : '<a class="' . $cl . '" rel="nofollow" href="' . esc_url(home_url('/?uorec_ir=' . (int) $id)) . '">Entrar y activar cashback</a>'; }
 function uocc_js() {
     static $y = 0; if ($y++) { return ''; }
     return '<script data-no-optimize="1">(function(){document.addEventListener("click",function(e){var a=e.target.closest("[data-uocc-ir]");if(a&&!e.ctrlKey&&!e.metaKey){e.preventDefault();var o=document.createElement("div");o.id="uocc-go";o.setAttribute("role","status");o.innerHTML="<strong>Activando tu cashback</strong>Compra en esta misma visita, sin entrar a la tienda por otro lado.<div><i></i></div><a>Ir ahora</a>";o.lastChild.href=a.href;document.body.append(o);var t=setTimeout(function(){location.href=a.href},1700);addEventListener("pageshow",function(x){if(x.persisted){clearTimeout(t);o.remove()}})}var c=e.target.closest("[data-uocc-c]");if(c){var v=c.dataset.uoccC,k=c.textContent,ok=function(){c.textContent="Copiado";setTimeout(function(){c.textContent=k},1800)};if(navigator.clipboard)navigator.clipboard.writeText(v).then(ok,function(){prompt("Copia:",v)});else{var i=document.createElement("textarea");i.value=v;document.body.append(i);i.select();document.execCommand("copy");i.remove();ok()}}})})()</script>';
 }
+
+/* sin sesión: a la entrada nueva y de regreso a la ficha. El botón es el mismo enlace para todos, por si la página llega de una copia guardada */
+add_action('template_redirect', function () { if (uocc_on() && !empty($_GET['uorec_ir']) && !is_user_logged_in() && get_post_type((int) $_GET['uorec_ir']) === 'cbtrkr_shop') { nocache_headers(); wp_safe_redirect(uocc_entrar(get_permalink((int) $_GET['uorec_ir'])), 302); exit; } }, -9000);
 
 /* ── ficha de tienda ── */
 function uocc_ofertas($k) {
