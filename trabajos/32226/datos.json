@@ -1,0 +1,76 @@
+{
+    "id": 32226,
+    "marca": "UltraOfertas.mx",
+    "modelo": "Smartwatch Bluetooth",
+    "antes": 1041.2,
+    "precio": 281.8,
+    "color": "#22e584",
+    "voz": "Kore",
+    "pie": "#Publicidad · Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/ultraofertas.mx\/wp-content\/uploads\/2026\/12\/D_NQ_NP_889763-MLA107206742034_032026-F-2.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas llamadas desde tu reloj?",
+            "voz": "¿Quieres contestar llamadas directo desde tu reloj?",
+            "sub": "¿Quieres contestar llamadas directo desde tu reloj?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_0.jpg",
+            "rotulo": "Smartwatch Bluetooth",
+            "detalle": "Llamadas directas desde la muñeca",
+            "voz": "Este smartwatch impermeable con llamadas Bluetooth es ideal para mantenerte comunicado y revisar notificaciones de forma práctica.",
+            "sub": "Este smartwatch impermeable con llamadas Bluetooth es ideal para mantenerte comunicado y revisar notificaciones de forma práctica."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_0.jpg",
+            "specs": [
+                [
+                    "",
+                    "Llamadas Bluetooth",
+                    "Contesta y realiza llamadas vinculado"
+                ],
+                [
+                    "",
+                    "Resistente al agua",
+                    "Diseño preparado para el día a día"
+                ],
+                [
+                    "",
+                    "Notificaciones",
+                    "Revisa tus avisos sin sacar el celular"
+                ]
+            ],
+            "voz": "Cuenta con llamadas integradas por Bluetooth. Tiene un diseño resistente al agua. Y permite revisar tus notificaciones fácilmente.",
+            "sub": "Cuenta con llamadas integradas por Bluetooth. Tiene un diseño resistente al agua. Y permite revisar tus notificaciones fácilmente."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Llamadas",
+                "Notificaciones",
+                "Resistente"
+            ],
+            "voz": "Conviene comprarlo porque ofrece funciones clave de conectividad y resistencia para tus actividades diarias sin complicaciones.",
+            "sub": "Conviene comprarlo porque ofrece funciones clave de conectividad y resistencia para tus actividades diarias sin complicaciones."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba mil cuarenta y uno pesos. Hoy está en doscientos ochenta y dos pesos. Te ahorras setecientos cincuenta y nueve.",
+            "sub": "Antes $1,041. Hoy $282. Te ahorras $759."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
