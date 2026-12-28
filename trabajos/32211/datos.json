@@ -1,0 +1,76 @@
+{
+    "id": 32211,
+    "marca": "EA Sports",
+    "modelo": "FC25 PS5 Físico",
+    "antes": 998,
+    "precio": 259,
+    "color": "#ff3d7f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/ultraofertas.mx\/wp-content\/uploads\/2026\/12\/D_NQ_NP_607338-MLA99883939155_112025-F.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas EA Sports FC25 para PS5?",
+            "voz": "¿Buscas el nuevo juego de futbol para tu consola?",
+            "sub": "¿Buscas el nuevo juego de futbol para tu consola?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_0.jpg",
+            "rotulo": "FC25 PS5 Físico",
+            "detalle": "Edición física para PlayStation 5",
+            "voz": "Aquí tienes EA Sports FC25 en formato físico para PlayStation 5, ideal para los aficionados al futbol virtual.",
+            "sub": "Aquí tienes EA Sports FC25 en formato físico para PS5, ideal para los aficionados al futbol virtual."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_0.jpg",
+            "specs": [
+                [
+                    "",
+                    "Gráficos optimizados",
+                    "Diseñados para aprovechar la potencia de PS5"
+                ],
+                [
+                    "",
+                    "Modo multijugador",
+                    "Compatible con opciones online y offline"
+                ],
+                [
+                    "",
+                    "Formato físico",
+                    "Ideal para colección o reventa y conservar tu juego"
+                ]
+            ],
+            "voz": "Disfruta gráficos optimizados para PS5. Juega en modo multijugador online y offline. Consérvalo en formato físico para colección.",
+            "sub": "Disfruta gráficos optimizados para PS5. Juega en modo multijugador online y offline. Consérvalo en formato físico para colección."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Colección",
+                "Multijugador",
+                "Fútbol"
+            ],
+            "voz": "Compra hoy tu edición física en Ultra Ofertas y vive toda la emoción del futbol virtual con tus amigos.",
+            "sub": "Compra hoy tu edición física en Ultra Ofertas y vive toda la emoción del futbol virtual con tus amigos."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba novecientos noventa y ocho pesos. Hoy está en doscientos cincuenta y nueve pesos. Te ahorras setecientos treinta y nueve.",
+            "sub": "Antes $998. Hoy $259. Te ahorras $739."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
