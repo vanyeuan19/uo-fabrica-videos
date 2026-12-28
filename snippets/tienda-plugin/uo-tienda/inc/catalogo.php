@@ -75,7 +75,7 @@ add_action('wp', function () {
 });
 add_action('woocommerce_single_product_summary', function () {
     global $product; if (!$product) { return; } $dias = trim((string) get_option('uot_dias_envio', ''));
-    echo '<ul class="ut-dat"><li>' . uot_icon('M3 7h11v9H3zM14 10h4l3 3v3h-7M7 18h.01M17 18h.01', '#0B7A4B', 24) . '<span><b>Sale de una bodega en México</b>' . ($dias !== '' ? 'Llega en ' . esc_html($dias) . '. ' : '') . 'El costo de envío se calcula en el carrito.</span></li>';
+    echo '<ul class="ut-dat"><li>' . uot_icon('M3 7h11v9H3zM14 10h4l3 3v3h-7M7 18h.01M17 18h.01', '#0B7A4B', 24) . '<span><b>Sale de una bodega en México</b>' . ($dias !== '' ? 'Llega en ' . esc_html($dias) . '. ' : '') . (get_post_meta($product->get_id(), '_uop_flete', true) !== '' ? 'El envío ya va incluido en el precio.' : 'El costo de envío se calcula en el carrito.') . '</span></li>';
     echo '<li>' . uot_icon('M4 9h11a5 5 0 0 1 0 10H8M4 9l4-4M4 9l4 4', '#0B7A4B', 24) . '<span><b>30 días para pedir tu devolución</b><a href="' . esc_url(uot_url('envios-y-devoluciones')) . '">Cómo funciona</a></span></li>';
     echo '<li>' . uot_icon('M3 6h18v12H3zM3 10h18M7 15h4', '#0B7A4B', 24) . '<span><b>' . (uot_cobro_listo() ? 'Pago con Mercado Pago' : 'Los pagos están por abrir') . '</b><a href="' . esc_url(uot_url('medios-de-pago')) . '">Ver medios de pago</a></span></li></ul>';
 }, 32);
