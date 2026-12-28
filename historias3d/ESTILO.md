@@ -54,7 +54,7 @@ Enlace: tiktok.com/@crono3d/video/7723630173056191764 (57 s, vida de un inventor
 
 ## Referencia de Sergio, 28 dic 2026: samurái realista en Blender (mandó solo el enlace)
 Enlace: facebook.com/reel/918169891354237 (Obsidian Diffusion, 15 s, marcado como contenido de IA). El autor dice que Claude Opus 5.6 escribió el código, Blender lo dibujó, en 11 pedidos y sin bajar modelos; no comprobado. Regala los archivos a quien comente.
-- **Pantalla partida con UNA línea que recorre la imagen:** de un lado todo gris, del otro terminado, mismo encuadre y mismo instante. Es el gancho y también el cierre, para que se repita solo.
+- **DECISIÓN de Sergio (28 dic, voz): NO usar la línea que cambia de gris a terminado. Solo el resultado final realista, y no hace falta que sea un samurái: quiere ESA CALIDAD en cualquiera de nuestros videos.**
 - **Una sola escena muy trabajada** en 15 s, cámara lenta y algo que se mueve siempre (tela, agua, pasto, nubes). Personaje de espaldas o sin cara: evita el rostro, lo más difícil.
 - **Realismo:** paisaje con capas (flores cerca, personaje, cascada, montaña, nubes), luz de día, metal y tela gastados.
 - Para nosotros: escena mexicana propia, sin samurái ni su montaje. No publicar ni usar sus archivos.
