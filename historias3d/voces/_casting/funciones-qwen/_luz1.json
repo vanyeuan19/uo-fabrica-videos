@@ -1,0 +1,76 @@
+{
+ "_ref": [
+  "banco",
+  "luz"
+ ],
+ "cuponesa": {
+  "mos": 2.499,
+  "viva": 5.34,
+  "texto": 1.0,
+  "oye": " ¿Vas a pagar sin buscar cupón?  Espérame tantito.",
+  "dur": 3.34
+ },
+ "cuponesb": {
+  "mos": 3.108,
+  "viva": 5.03,
+  "texto": 1.0,
+  "oye": " Antes de pagar, busca tu cupón.",
+  "dur": 2.32
+ },
+ "cupones1": {
+  "mos": 3.679,
+  "viva": 4.39,
+  "texto": 1.0,
+  "oye": " Juntamos los cupones vigentes de muchas tiendas en un solo lugar.",
+  "dur": 3.93
+ },
+ "cupones2": {
+  "mos": 3.035,
+  "viva": 5.16,
+  "texto": 1.0,
+  "oye": " Busca tu tienda, copia el código y pégalo al pagar.",
+  "dur": 3.57
+ },
+ "cupones3": {
+  "mos": 4.183,
+  "viva": 4.79,
+  "texto": 1.0,
+  "oye": " y cuando un cupón se vence, lo quitamos.",
+  "dur": 2.81
+ },
+ "regaloa": {
+  "mos": 3.634,
+  "viva": 5.01,
+  "texto": 1.0,
+  "oye": " ¿No sabes qué regalar?  Yo te ayudo.",
+  "dur": 3.02
+ },
+ "regalob": {
+  "mos": 2.017,
+  "viva": 5.79,
+  "texto": 1.0,
+  "oye": " ¿Qué le regalo? Siempre es la misma duda.",
+  "dur": 3.01
+ },
+ "regalo1": {
+  "mos": 3.871,
+  "viva": 5.42,
+  "texto": 1.0,
+  "oye": " responde cinco preguntas.  ¿Para quién es, qué le gusta y cuánto quieres gastar?",
+  "dur": 5.67
+ },
+ "regalo2": {
+  "mos": 2.381,
+  "viva": 4.57,
+  "texto": 1.0,
+  "oye": " Te salen ideas de regalos para que tú elijas.",
+  "dur": 3.49
+ },
+ "regalo3": {
+  "mos": 4.291,
+  "viva": 4.64,
+  "texto": 1.0,
+  "oye": " Es rapidísimo y no cuesta nada.",
+  "dur": 3.02
+ }
+}
