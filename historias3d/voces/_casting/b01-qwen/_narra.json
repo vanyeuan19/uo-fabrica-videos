@@ -3,11 +3,25 @@
   "banco",
   "amparo"
  ],
- "01": {
-  "mos": 4.388,
-  "viva": 4.11,
+ "16": {
+  "mos": 3.994,
+  "viva": 5.4,
   "texto": 1.0,
-  "oye": " Dicen que en este pueblo el sol no sale solo.",
-  "dur": 3.14
+  "oye": " Cada mañana alguien toca un caracol y ella lo trae.",
+  "dur": 4.68
+ },
+ "17": {
+  "mos": 4.423,
+  "viva": 4.57,
+  "texto": 1.0,
+  "oye": " Así fue ayer, y antier y todos los días que alguien recuerda.",
+  "dur": 4.74
+ },
+ "18": {
+  "mos": 4.298,
+  "viva": 4.03,
+  "texto": 1.0,
+  "oye": " Menos hoy.",
+  "dur": 1.17
  }
 }
