@@ -246,6 +246,17 @@
    "v": 1
   },
   {
+   "id": "514",
+   "titulo": "La pirámide más grande del mundo está en México",
+   "estilo": "historia-3d",
+   "estado": "Programado para el 30 de diciembre, 17:30",
+   "seg": 46,
+   "ancho": 0,
+   "mp4": "repo:salida-3d/514.mp4",
+   "img": "sala/p/514.jpg",
+   "v": 1
+  },
+  {
    "id": "856",
    "titulo": "González Camarena y la tele a color",
    "estilo": "biografia-3d",
