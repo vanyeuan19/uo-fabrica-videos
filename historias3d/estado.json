@@ -451,9 +451,10 @@
         "857": {
             "tg": "ok",
             "fb": "ok",
-            "ig": "en proceso",
-            "th": "en proceso",
-            "igh": "en proceso",
+            "ig": "ok",
+            "th": "ok",
+            "igh": "ok",
+            "wa": "ok",
             "youtube UltraOfertasMX": "ERROR ",
             "tiktok ultraofertas.mx": "sending "
         },
@@ -799,9 +800,16 @@
             "n": 1,
             "ok": 1,
             "t": "2027-01-01 16:00"
+        },
+        "892": {
+            "k": "efa71c049d670b7445be484d8dfcbe6d",
+            "n": 1,
+            "ok": 1,
+            "t": "2027-01-01 19:00"
         }
     },
     "registro": [
+        "2026-12-28 11:40 · #892 programado",
         "2026-12-28 11:36 · #891 programado",
         "2026-12-28 11:28 · #890 programado",
         "2026-12-28 11:20 · #889 programado",
@@ -825,7 +833,6 @@
         "2026-12-27 18:07 · #857 programado",
         "2026-12-27 13:31 · #7001 programado",
         "2026-12-26 20:11 · #510 programado",
-        "2026-12-26 20:06 · #509 programado",
-        "2026-12-26 19:31 · #510 voz: lista"
+        "2026-12-26 20:06 · #509 programado"
     ]
 }
