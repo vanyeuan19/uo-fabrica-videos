@@ -1,0 +1,27 @@
+{
+ "_ref": [
+  "banco",
+  "luz"
+ ],
+ "02": {
+  "mos": 2.609,
+  "viva": 5.03,
+  "texto": 1.0,
+  "oye": " Está hospedada en mi hotel, abuelito.",
+  "dur": 2.7
+ },
+ "03": {
+  "mos": 3.621,
+  "viva": 3.89,
+  "texto": 1.0,
+  "oye": " Tiene techo que se abre y vista al fregadero.",
+  "dur": 3.25
+ },
+ "05": {
+  "mos": 4.314,
+  "viva": 3.82,
+  "texto": 1.0,
+  "oye": " Cuando pague, un abrazo y dos galletas imaginarias.",
+  "dur": 4.13
+ }
+}
