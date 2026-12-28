@@ -87,7 +87,7 @@ function uocc_faq() {
         array('Compré y no aparece nada', 'Espera 7 días. Si sigue sin salir, entra a <a href="' . uocc_url('mi-cashback') . '#reclamos">Compra que no aparece</a> y mándanos el número de pedido. Lo revisamos con la tienda.'),
         array('¿Por qué recibí menos del porcentaje?', 'El porcentaje es el máximo. Cambia según el producto, y las tiendas suelen descontar el envío, los impuestos y lo que pagaste con cupones.'),
         array('¿Puedo comprar en la aplicación de la tienda?', 'No conviene: casi ninguna aplicación nos avisa de la compra. Termina el pago en la página que se abre desde aquí.'),
-        array('¿Amazon y Mercado Libre dan cashback?', 'No. Sus programas no lo permiten. Ahí encuentras ofertas y cupones, sin cashback.')));
+        array('¿Amazon y Mercado Libre dan cashback?', 'No. Sus programas no lo permiten. Ahí encuentras ofertas y cupones, sin cashback.'));
 }
 function uocc_cuenta() {
     $e = 'esc_html'; $u = get_current_user_id();
