@@ -1,0 +1,28 @@
+{
+    "estilo": "G",
+    "col": "#c0392b",
+    "w": [
+        "ÚTILES",
+        "ESCO",
+        "LARES"
+    ],
+    "wf": "ÚTILES ESCOLARES",
+    "sec": "Noticias de ahorro",
+    "g": "¿GASTAS DE MÁS?",
+    "tit": [
+        {
+            "e": "ANÁLISIS",
+            "t": "¿Qué útiles analizó la Profeco?"
+        },
+        {
+            "e": "CALIDAD",
+            "t": "¿El cuaderno caro es mejor?"
+        },
+        {
+            "e": "REVISIÓN",
+            "t": "Lo que hay que revisar"
+        }
+    ],
+    "imgs": [],
+    "foto": "foto.jpg"
+}
