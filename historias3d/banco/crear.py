@@ -10,6 +10,7 @@ if M=='junta':  # banco.json, muestras en mp3, índice y parecidos entre voces
     import subprocess,numpy as np
     b=json.load(open(B+'/banco.json',encoding='utf8'));os.makedirs(A+'/oir',exist_ok=True);R=[];V={}
     try:
+        import torch;_l=torch.load;torch.load=lambda *q,**k:_l(*q,**{**k,'weights_only':False})  # el archivo de resemblyzer es de formato viejo
         from resemblyzer import VoiceEncoder,preprocess_wav;E=VoiceEncoder('cpu')
     except Exception as e:print('sin parecidos',e);E=None
     for x in L:
