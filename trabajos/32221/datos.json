@@ -1,0 +1,76 @@
+{
+    "id": 32221,
+    "marca": "Xiaomi",
+    "modelo": "Poco M8s 256GB",
+    "antes": 23563,
+    "precio": 6126.2,
+    "color": "#ff8a1f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/ultraofertas.mx\/wp-content\/uploads\/2026\/12\/D_NQ_NP_757270-MLA111749283897_052026-F.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas pantalla gigante y fluida?",
+            "voz": "¿Quieres pantalla gigante de seis punto nueve pulgadas y ciento cuarenta y cuatro hertz?",
+            "sub": "¿Quieres pantalla gigante de 6.9 pulgadas y 144Hz?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_0.jpg",
+            "rotulo": "Poco M8s 256GB",
+            "detalle": "Pantalla de 6.9 pulgadas con 144Hz",
+            "voz": "Conoce el Xiaomi Poco M8s en color negro, ideal para quienes buscan gran almacenamiento y rendimiento diario.",
+            "sub": "Conoce el Xiaomi Poco M8s en color negro, ideal para quienes buscan gran almacenamiento y rendimiento diario."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_0.jpg",
+            "specs": [
+                [
+                    "",
+                    "Pantalla",
+                    "6.9 pulgadas 144Hz"
+                ],
+                [
+                    "",
+                    "Memoria",
+                    "256GB y 8GB de RAM"
+                ],
+                [
+                    "",
+                    "Batería",
+                    "7000mAh masiva"
+                ]
+            ],
+            "voz": "Disfruta pantalla de seis punto nueve pulgadas con ciento cuarenta y cuatro hertz. Guarda todo con doscientos cincuenta y seis gigabytes y ocho gigabytes de memoria ram. Olvídate del cargador con su batería de siete mil miliamperيوs.",
+            "sub": "Disfruta pantalla de 6.9 pulgadas con 144Hz. Guarda todo con 256GB y 8GB de RAM. Olvídate del cargador con su batería de 7000mAh."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Navegación",
+                "Redes sociales",
+                "Jornadas largas"
+            ],
+            "voz": "Cómpralo ahora en UltraOfertas para disfrutar fluidez total y una batería enorme todo el día en México.",
+            "sub": "Cómpralo ahora en UltraOfertas para disfrutar fluidez total y una batería enorme todo el día en México."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba veintitrés mil quinientos sesenta y tres pesos. Hoy está en seis mil ciento veintiséis pesos. Te ahorras diecisiete mil cuatrocientos treinta y siete.",
+            "sub": "Antes $23,563. Hoy $6,126. Te ahorras $17,437."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
