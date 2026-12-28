@@ -1,0 +1,78 @@
+{
+    "id": 32156,
+    "marca": "Epson",
+    "modelo": "Epson Lifestudio Pop EF61",
+    "antes": 14499,
+    "precio": 7321.68,
+    "color": "#3fb6ff",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/21SIOH6mdbL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51UgAth-MoL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51MFNpZ4BqL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Cine en casa sin complicaciones?",
+            "voz": "¿Quieres una pantalla gigante en casa sin complicaciones ni instalaciones difíciles?",
+            "sub": "¿Quieres una pantalla gigante en casa sin complicaciones ni instalaciones difíciles?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Epson Lifestudio Pop EF61",
+            "detalle": "Proyector inteligente Full HD",
+            "voz": "Conoce este proyector portátil Epson ideal para transformar cualquier espacio en una sala de cine.",
+            "sub": "Conoce este proyector portátil Epson ideal para transformar cualquier espacio en una sala de cine."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Pantalla hasta 150''",
+                    "Imagen Full HD con colores brillantes"
+                ],
+                [
+                    "",
+                    "Audio Bose",
+                    "Sistema de sonido estéreo integrado"
+                ],
+                [
+                    "",
+                    "EpiqSense 2.0",
+                    "Configuración automática en segundos"
+                ]
+            ],
+            "voz": "Disfruta imagen Full HD de hasta ciento cincuenta pulgadas con colores brillantes. Escucha un audio potente con sonido Bose integrado. Configura todo en segundos con enfoque automático.",
+            "sub": "Disfruta imagen Full HD de hasta 150 pulgadas con colores brillantes. Escucha un audio potente con sonido Bose integrado. Configura todo en segundos con enfoque automático."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Cine en casa",
+                "Streaming",
+                "Habitación"
+            ],
+            "voz": "Cómpralo en UltraOfertas.mx para disfrutar tus series favoritas con Google TV integrado y máxima practicidad.",
+            "sub": "Cómpralo en UltraOfertas.mx para disfrutar tus series favoritas con Google TV integrado y máxima practicidad."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba catorce mil cuatrocientos noventa y nueve pesos. Hoy está en siete mil trescientos veintidós pesos. Te ahorras siete mil ciento setenta y siete.",
+            "sub": "Antes $14,499. Hoy $7,322. Te ahorras $7,177."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "tts": "edge",
+    "voz_edge": "es-MX-DaliaNeural"
+}
