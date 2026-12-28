@@ -1,0 +1,76 @@
+{
+ "_ref": [
+  "banco",
+  "narradora"
+ ],
+ "boletina": {
+  "mos": 4.094,
+  "viva": 4.89,
+  "texto": 1.0,
+  "oye": " No quieres andar buscando ofertas que te lleguen al correo.",
+  "dur": 3.59
+ },
+ "boletinb": {
+  "mos": 4.165,
+  "viva": 4.17,
+  "texto": 1.0,
+  "oye": " Un correo con ofertas, solo cuando hay algo nuevo.",
+  "dur": 3.04
+ },
+ "boletin1": {
+  "mos": 4.323,
+  "viva": 4.24,
+  "texto": 0.983,
+  "oye": " Tú eliges que recibir, cupones, promociones bancarias o ofertas nuevas.",
+  "dur": 5.04
+ },
+ "boletin2": {
+  "mos": 4.389,
+  "viva": 3.37,
+  "texto": 1.0,
+  "oye": " Son dos correos al día como máximo.  Si no hay novedades, no te escribimos.",
+  "dur": 4.79
+ },
+ "boletin3": {
+  "mos": 4.335,
+  "viva": 4.43,
+  "texto": 1.0,
+  "oye": " y te das de baja cuando quieras.",
+  "dur": 1.86
+ },
+ "viajesa": {
+  "mos": 4.337,
+  "viva": 3.23,
+  "texto": 1.0,
+  "oye": " ¿Ya tienes viaje pero no sabes qué hacer allá?",
+  "dur": 2.65
+ },
+ "viajesb": {
+  "mos": 4.005,
+  "viva": 5.32,
+  "texto": 1.0,
+  "oye": " ¿Qué se puede hacer en tu próximo viaje?",
+  "dur": 1.98
+ },
+ "viajes1": {
+  "mos": 4.46,
+  "viva": 3.82,
+  "texto": 1.0,
+  "oye": " Busca tu destino y te salen tours, excursiones y actividades.",
+  "dur": 4.76
+ },
+ "viajes2": {
+  "mos": 4.407,
+  "viva": 3.81,
+  "texto": 1.0,
+  "oye": " Ordenalos como quieras y pon tu precio máximo.",
+  "dur": 2.88
+ },
+ "viajes3": {
+  "mos": 4.354,
+  "viva": 4.4,
+  "texto": 1.0,
+  "oye": " Así comparas con calma antes de reservar.",
+  "dur": 2.32
+ }
+}
