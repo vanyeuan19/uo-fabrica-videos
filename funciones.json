@@ -1,0 +1,346 @@
+{
+ "ini": "2026-12-28",
+ "hora": "13:20",
+ "orden": [
+  "cupones",
+  "alertas",
+  "historias",
+  "tarjetas",
+  "cashback",
+  "regalo",
+  "monitor",
+  "boletin",
+  "lista",
+  "blog",
+  "parati",
+  "usa",
+  "viajes",
+  "mislinks",
+  "puntos",
+  "canales"
+ ],
+ "alt": "canales",
+ "fun": {
+  "cupones": {
+   "a": {
+    "tg": "🎟️ ¿Vas a pagar? Busca cupón primero\n\nJuntamos los cupones vigentes de muchas tiendas en una sola página: buscas la tienda, copias el código y lo pegas al pagar. Los que ya vencieron se quitan solos.\n\n👉 https://ultraofertas.mx/cupones/?utm_source=telegram&utm_medium=canal&utm_campaign=fun_cupones\n\nÚnete gratis a nuestros canales: https://ultraofertas.mx/canales\n\nPublicidad: podemos recibir una comisión si compras.",
+    "wa": "🎟️ *¿Vas a pagar? Busca cupón primero*\n\nJuntamos los cupones vigentes de muchas tiendas en una sola página: buscas la tienda, copias el código y lo pegas al pagar. Los que ya vencieron se quitan solos.\n\n👉 https://ultraofertas.mx/cupones/?utm_source=whatsapp&utm_medium=canal&utm_campaign=fun_cupones\n\nPublicidad: podemos recibir una comisión si compras.",
+    "ig": "🎟️ ¿Vas a pagar? Busca cupón primero\n\nJuntamos los cupones vigentes de muchas tiendas en una sola página: buscas la tienda, copias el código y lo pegas al pagar. Los que ya vencieron se quitan solos.\n\n¿De qué tienda buscas cupón? 👇\n\n✍️ ultraofertas.mx/cupones\nÚnete gratis: ultraofertas.mx/canales\n\nPublicidad: podemos recibir una comisión si compras.\n\n#Cupones #Descuentos #AhorroMéxico #UltraOfertas",
+    "th": "🎟️ ¿Vas a pagar? Busca cupón primero. Antes de pagar, busca aquí si tu tienda tiene cupón vigente. Copias el código y lo pegas.\n\nhttps://ultraofertas.mx/cupones/?utm_source=threads&utm_medium=canal&utm_campaign=fun_cupones\n\nPublicidad",
+    "tt": "¿Vas a pagar? Busca cupón primero 🎟️ Antes de pagar, busca aquí si tu tienda tiene cupón vigente. Copias el código y lo pegas. ultraofertas.mx/cupones Publicidad. #Cupones #Descuentos #AhorroMéxico",
+    "yt_titulo": "¿Vas a pagar? Busca cupón primero",
+    "url": "https://ultraofertas.mx/cupones/"
+   },
+   "b": {
+    "tg": "🎟️ Antes de pagar, dale una vuelta a los cupones\n\n1️⃣ Busca tu tienda\n2️⃣ Copia el código\n3️⃣ Pégalo antes de pagar\n\nRevisa la compra mínima y la fecha de cada uno.\n\n👉 https://ultraofertas.mx/cupones/?utm_source=telegram&utm_medium=canal&utm_campaign=fun_cupones2\n\nÚnete gratis a nuestros canales: https://ultraofertas.mx/canales\n\nPublicidad: podemos recibir una comisión si compras.",
+    "wa": "🎟️ *Antes de pagar, dale una vuelta a los cupones*\n\n1️⃣ Busca tu tienda\n2️⃣ Copia el código\n3️⃣ Pégalo antes de pagar\n\nRevisa la compra mínima y la fecha de cada uno.\n\n👉 https://ultraofertas.mx/cupones/?utm_source=whatsapp&utm_medium=canal&utm_campaign=fun_cupones2\n\nPublicidad: podemos recibir una comisión si compras.",
+    "ig": "🎟️ Antes de pagar, dale una vuelta a los cupones\n\n1️⃣ Busca tu tienda\n2️⃣ Copia el código\n3️⃣ Pégalo antes de pagar\n\nRevisa la compra mínima y la fecha de cada uno.\n\n¿De qué tienda buscas cupón? 👇\n\n✍️ ultraofertas.mx/cupones\nÚnete gratis: ultraofertas.mx/canales\n\nPublicidad: podemos recibir una comisión si compras.\n\n#Cupones #Descuentos #AhorroMéxico #UltraOfertas",
+    "th": "🎟️ Antes de pagar, dale una vuelta a los cupones. Tu tienda favorita puede tener cupón hoy. Búscalo antes de pagar.\n\nhttps://ultraofertas.mx/cupones/?utm_source=threads&utm_medium=canal&utm_campaign=fun_cupones2\n\nPublicidad",
+    "tt": "Antes de pagar, dale una vuelta a los cupones 🎟️ Tu tienda favorita puede tener cupón hoy. Búscalo antes de pagar. ultraofertas.mx/cupones Publicidad. #Cupones #Descuentos #AhorroMéxico",
+    "yt_titulo": "Antes de pagar, dale una vuelta a los cupones",
+    "url": "https://ultraofertas.mx/cupones/"
+   }
+  },
+  "alertas": {
+   "a": {
+    "tg": "🔔 Tú pon el precio, nosotros lo vigilamos\n\nPega el enlace del producto y escribe cuánto quieres pagar. Revisamos el precio varias veces al día en la mayoría de las tiendas y te avisamos por Telegram o por correo cuando llegue.\n\n👉 https://ultraofertas.mx/ofertas/?ver=alertas&utm_source=telegram&utm_medium=canal&utm_campaign=fun_alertas\n\nÚnete gratis a nuestros canales: https://ultraofertas.mx/canales\n\nPublicidad: podemos recibir una comisión si compras.",
+    "wa": "🔔 *Tú pon el precio, nosotros lo vigilamos*\n\nPega el enlace del producto y escribe cuánto quieres pagar. Revisamos el precio varias veces al día en la mayoría de las tiendas y te avisamos por Telegram o por correo cuando llegue.\n\n👉 https://ultraofertas.mx/ofertas/?ver=alertas&utm_source=whatsapp&utm_medium=canal&utm_campaign=fun_alertas\n\nPublicidad: podemos recibir una comisión si compras.",
+    "ig": "🔔 Tú pon el precio, nosotros lo vigilamos\n\nPega el enlace del producto y escribe cuánto quieres pagar. Revisamos el precio varias veces al día en la mayoría de las tiendas y te avisamos por Telegram o por correo cuando llegue.\n\n¿Qué producto traes en la mira? 👇\n\n✍️ ultraofertas.mx/ofertas (pestaña Alertas)\nÚnete gratis: ultraofertas.mx/canales\n\nPublicidad: podemos recibir una comisión si compras.\n\n#Ofertas #AhorroMéxico #ComprasInteligentes #UltraOfertas",
+    "th": "🔔 Tú pon el precio, nosotros lo vigilamos. Pega el enlace, pon cuánto quieres pagar y te avisamos cuando el precio llegue ahí.\n\nhttps://ultraofertas.mx/ofertas/?ver=alertas&utm_source=threads&utm_medium=canal&utm_campaign=fun_alertas\n\nPublicidad",
+    "tt": "Tú pon el precio, nosotros lo vigilamos 🔔 Pega el enlace, pon cuánto quieres pagar y te avisamos cuando el precio llegue ahí. ultraofertas.mx/ofertas (pestaña Alertas) Publicidad. #Ofertas #AhorroMéxico #ComprasInteligentes",
+    "yt_titulo": "Tú pon el precio, nosotros lo vigilamos",
+    "url": "https://ultraofertas.mx/ofertas/?ver=alertas"
+   },
+   "b": {
+    "tg": "🔔 Ya no revises el precio a cada rato\n\n¿Ya sabes qué quieres comprar, pero está caro? Crea una alerta gratis: cuando baje a tu precio te llega un aviso por Telegram o por correo.\n\n👉 https://ultraofertas.mx/ofertas/?ver=alertas&utm_source=telegram&utm_medium=canal&utm_campaign=fun_alertas2\n\nÚnete gratis a nuestros canales: https://ultraofertas.mx/canales\n\nPublicidad: podemos recibir una comisión si compras.",
+    "wa": "🔔 *Ya no revises el precio a cada rato*\n\n¿Ya sabes qué quieres comprar, pero está caro? Crea una alerta gratis: cuando baje a tu precio te llega un aviso por Telegram o por correo.\n\n👉 https://ultraofertas.mx/ofertas/?ver=alertas&utm_source=whatsapp&utm_medium=canal&utm_campaign=fun_alertas2\n\nPublicidad: podemos recibir una comisión si compras.",
+    "ig": "🔔 Ya no revises el precio a cada rato\n\n¿Ya sabes qué quieres comprar, pero está caro? Crea una alerta gratis: cuando baje a tu precio te llega un aviso por Telegram o por correo.\n\n¿Qué producto traes en la mira? 👇\n\n✍️ ultraofertas.mx/ofertas (pestaña Alertas)\nÚnete gratis: ultraofertas.mx/canales\n\nPublicidad: podemos recibir una comisión si compras.\n\n#Ofertas #AhorroMéxico #ComprasInteligentes #UltraOfertas",
+    "th": "🔔 Ya no revises el precio a cada rato. Crea una alerta gratis y deja de revisar el precio todos los días.\n\nhttps://ultraofertas.mx/ofertas/?ver=alertas&utm_source=threads&utm_medium=canal&utm_campaign=fun_alertas2\n\nPublicidad",
+    "tt": "Ya no revises el precio a cada rato 🔔 Crea una alerta gratis y deja de revisar el precio todos los días. ultraofertas.mx/ofertas (pestaña Alertas) Publicidad. #Ofertas #AhorroMéxico #ComprasInteligentes",
+    "yt_titulo": "Ya no revises el precio a cada rato",
+    "url": "https://ultraofertas.mx/ofertas/?ver=alertas"
+   }
+  },
+  "historias": {
+   "a": {
+    "tg": "📖 ¿Tienes un minuto? Te contamos una historia\n\nInventos que nacieron por accidente, récords y cosas que no sabías, en videos cortos. Puedes seguir donde te quedaste.\n\n👉 https://ultraofertas.mx/historias/?utm_source=telegram&utm_medium=canal&utm_campaign=fun_historias\n\nÚnete gratis a nuestros canales: https://ultraofertas.mx/canales",
+    "wa": "📖 *¿Tienes un minuto? Te contamos una historia*\n\nInventos que nacieron por accidente, récords y cosas que no sabías, en videos cortos. Puedes seguir donde te quedaste.\n\n👉 https://ultraofertas.mx/historias/?utm_source=whatsapp&utm_medium=canal&utm_campaign=fun_historias",
+    "ig": "📖 ¿Tienes un minuto? Te contamos una historia\n\nInventos que nacieron por accidente, récords y cosas que no sabías, en videos cortos. Puedes seguir donde te quedaste.\n\n¿Qué invento te gustaría que contáramos? 👇\n\n✍️ ultraofertas.mx/historias\nÚnete gratis: ultraofertas.mx/canales\n\n#Historias #DatosCuriosos #Inventos #UltraOfertas",
+    "th": "📖 ¿Tienes un minuto? Te contamos una historia. Inventos, récords y datos curiosos en videos cortos. Gratis.\n\nhttps://ultraofertas.mx/historias/?utm_source=threads&utm_medium=canal&utm_campaign=fun_historias",
+    "tt": "¿Tienes un minuto? Te contamos una historia 📖 Inventos, récords y datos curiosos en videos cortos. Gratis. ultraofertas.mx/historias #Historias #DatosCuriosos #Inventos",
+    "yt_titulo": "¿Tienes un minuto? Te contamos una historia",
+    "url": "https://ultraofertas.mx/historias/"
+   },
+   "b": {
+    "tg": "📖 Historias cortas para ver en tu celular\n\nVienen por series, duran poquito y son gratis. Empieza por la que más se te antoje.\n\n👉 https://ultraofertas.mx/historias/?utm_source=telegram&utm_medium=canal&utm_campaign=fun_historias2\n\nÚnete gratis a nuestros canales: https://ultraofertas.mx/canales",
+    "wa": "📖 *Historias cortas para ver en tu celular*\n\nVienen por series, duran poquito y son gratis. Empieza por la que más se te antoje.\n\n👉 https://ultraofertas.mx/historias/?utm_source=whatsapp&utm_medium=canal&utm_campaign=fun_historias2",
+    "ig": "📖 Historias cortas para ver en tu celular\n\nVienen por series, duran poquito y son gratis. Empieza por la que más se te antoje.\n\n¿Qué invento te gustaría que contáramos? 👇\n\n✍️ ultraofertas.mx/historias\nÚnete gratis: ultraofertas.mx/canales\n\n#Historias #DatosCuriosos #Inventos #UltraOfertas",
+    "th": "📖 Historias cortas para ver en tu celular. Series de historias cortas para ver gratis en el celular.\n\nhttps://ultraofertas.mx/historias/?utm_source=threads&utm_medium=canal&utm_campaign=fun_historias2",
+    "tt": "Historias cortas para ver en tu celular 📖 Series de historias cortas para ver gratis en el celular. ultraofertas.mx/historias #Historias #DatosCuriosos #Inventos",
+    "yt_titulo": "Historias cortas para ver en tu celular",
+    "url": "https://ultraofertas.mx/historias/"
+   },
+   "si": "uohw_publico"
+  },
+  "tarjetas": {
+   "a": {
+    "tg": "💌 Manda algo más bonito que un mensaje\n\nElige qué celebras, escribe tu mensaje y mándalo por WhatsApp. Se abre como un sobre, con animación y música. Es gratis.\n\n👉 https://ultraofertas.mx/tarjetas/?utm_source=telegram&utm_medium=canal&utm_campaign=fun_tarjetas\n\nÚnete gratis a nuestros canales: https://ultraofertas.mx/canales",
+    "wa": "💌 *Manda algo más bonito que un mensaje*\n\nElige qué celebras, escribe tu mensaje y mándalo por WhatsApp. Se abre como un sobre, con animación y música. Es gratis.\n\n👉 https://ultraofertas.mx/tarjetas/?utm_source=whatsapp&utm_medium=canal&utm_campaign=fun_tarjetas",
+    "ig": "💌 Manda algo más bonito que un mensaje\n\nElige qué celebras, escribe tu mensaje y mándalo por WhatsApp. Se abre como un sobre, con animación y música. Es gratis.\n\n¿A quién le mandarías una hoy? 👇\n\n✍️ ultraofertas.mx/tarjetas\nÚnete gratis: ultraofertas.mx/canales\n\n#TarjetasDigitales #Felicitaciones #WhatsApp #UltraOfertas",
+    "th": "💌 Manda algo más bonito que un mensaje. Una tarjeta que se abre como sobre, con música y tu mensaje. La mandas gratis por WhatsApp.\n\nhttps://ultraofertas.mx/tarjetas/?utm_source=threads&utm_medium=canal&utm_campaign=fun_tarjetas",
+    "tt": "Manda algo más bonito que un mensaje 💌 Una tarjeta que se abre como sobre, con música y tu mensaje. La mandas gratis por WhatsApp. ultraofertas.mx/tarjetas #TarjetasDigitales #Felicitaciones #WhatsApp",
+    "yt_titulo": "Manda algo más bonito que un mensaje",
+    "url": "https://ultraofertas.mx/tarjetas/"
+   },
+   "b": {
+    "tg": "💌 Sorprende a alguien con una tarjeta animada\n\nCumpleaños, aniversario, gracias, ánimo… Hay diseños para muchas ocasiones y armarla toma un momento. Gratis.\n\n👉 https://ultraofertas.mx/tarjetas/?utm_source=telegram&utm_medium=canal&utm_campaign=fun_tarjetas2\n\nÚnete gratis a nuestros canales: https://ultraofertas.mx/canales",
+    "wa": "💌 *Sorprende a alguien con una tarjeta animada*\n\nCumpleaños, aniversario, gracias, ánimo… Hay diseños para muchas ocasiones y armarla toma un momento. Gratis.\n\n👉 https://ultraofertas.mx/tarjetas/?utm_source=whatsapp&utm_medium=canal&utm_campaign=fun_tarjetas2",
+    "ig": "💌 Sorprende a alguien con una tarjeta animada\n\nCumpleaños, aniversario, gracias, ánimo… Hay diseños para muchas ocasiones y armarla toma un momento. Gratis.\n\n¿A quién le mandarías una hoy? 👇\n\n✍️ ultraofertas.mx/tarjetas\nÚnete gratis: ultraofertas.mx/canales\n\n#TarjetasDigitales #Felicitaciones #WhatsApp #UltraOfertas",
+    "th": "💌 Sorprende a alguien con una tarjeta animada. Cumpleaños, aniversario o solo porque sí: arma una tarjeta animada gratis.\n\nhttps://ultraofertas.mx/tarjetas/?utm_source=threads&utm_medium=canal&utm_campaign=fun_tarjetas2",
+    "tt": "Sorprende a alguien con una tarjeta animada 💌 Cumpleaños, aniversario o solo porque sí: arma una tarjeta animada gratis. ultraofertas.mx/tarjetas #TarjetasDigitales #Felicitaciones #WhatsApp",
+    "yt_titulo": "Sorprende a alguien con una tarjeta animada",
+    "url": "https://ultraofertas.mx/tarjetas/"
+   }
+  },
+  "cashback": {
+   "a": {
+    "tg": "💰 Algunas compras te regresan una parte\n\nAsí funciona:\n1️⃣ Entra a tu cuenta gratis y elige la tienda\n2️⃣ Compra como siempre, en su página oficial\n3️⃣ Cuando la tienda confirma la compra, recibes una parte en puntos\n\n⏳ La confirmación puede tardar unos 60 días, según la tienda. Puedes retirar desde $100.\n❗ No todas las tiendas participan: Amazon y Mercado Libre no dan cashback.\n\n👉 https://ultraofertas.mx/tiendas-con-cashback/?utm_source=telegram&utm_medium=canal&utm_campaign=fun_cashback\n\nÚnete gratis a nuestros canales: https://ultraofertas.mx/canales\n\nPublicidad: podemos recibir una comisión si compras.",
+    "wa": "💰 *Algunas compras te regresan una parte*\n\nAsí funciona:\n1️⃣ Entra a tu cuenta gratis y elige la tienda\n2️⃣ Compra como siempre, en su página oficial\n3️⃣ Cuando la tienda confirma la compra, recibes una parte en puntos\n\n⏳ La confirmación puede tardar unos 60 días, según la tienda. Puedes retirar desde $100.\n❗ No todas las tiendas participan: Amazon y Mercado Libre no dan cashback.\n\n👉 https://ultraofertas.mx/tiendas-con-cashback/?utm_source=whatsapp&utm_medium=canal&utm_campaign=fun_cashback\n\nPublicidad: podemos recibir una comisión si compras.",
+    "ig": "💰 Algunas compras te regresan una parte\n\nAsí funciona:\n1️⃣ Entra a tu cuenta gratis y elige la tienda\n2️⃣ Compra como siempre, en su página oficial\n3️⃣ Cuando la tienda confirma la compra, recibes una parte en puntos\n\n⏳ La confirmación puede tardar unos 60 días, según la tienda. Puedes retirar desde $100.\n❗ No todas las tiendas participan: Amazon y Mercado Libre no dan cashback.\n\n¿Ya conocías el cashback? 👇\n\n✍️ ultraofertas.mx/cashback\nÚnete gratis: ultraofertas.mx/canales\n\nPublicidad: podemos recibir una comisión si compras.\n\n#Cashback #ComprasEnLínea #AhorroMéxico #UltraOfertas",
+    "th": "💰 Algunas compras te regresan una parte. Entra con tu cuenta, compra en la tienda y, cuando ella lo confirme, recibes una parte en puntos. Puede tardar semanas. Amazon y Mercado Libre no participan.\n\nhttps://ultraofertas.mx/tiendas-con-cashback/?utm_source=threads&utm_medium=canal&utm_campaign=fun_cashback\n\nPublicidad",
+    "tt": "Algunas compras te regresan una parte 💰 Entra con tu cuenta, compra en la tienda y, cuando ella lo confirme, recibes una parte en puntos. Puede tardar semanas. Amazon y Mercado Libre no participan. ultraofertas.mx/cashback Publicidad. #Cashback #ComprasEnLínea #AhorroMéxico",
+    "yt_titulo": "Algunas compras te regresan una parte",
+    "url": "https://ultraofertas.mx/tiendas-con-cashback/"
+   },
+   "b": {
+    "tg": "💰 Si ya ibas a comprar, que te regresen algo\n\nAntes de ir a la tienda, entra desde UltraOfertas con tu cuenta. Pagas lo mismo y, si la tienda confirma la compra, recibes una parte en puntos.\n\nCada tienda tiene su porcentaje y sus condiciones; revísalas antes. La confirmación puede tardar unos 60 días y puedes retirar desde $100. Amazon y Mercado Libre no participan.\n\n👉 https://ultraofertas.mx/tiendas-con-cashback/?utm_source=telegram&utm_medium=canal&utm_campaign=fun_cashback2\n\nÚnete gratis a nuestros canales: https://ultraofertas.mx/canales\n\nPublicidad: podemos recibir una comisión si compras.",
+    "wa": "💰 *Si ya ibas a comprar, que te regresen algo*\n\nAntes de ir a la tienda, entra desde UltraOfertas con tu cuenta. Pagas lo mismo y, si la tienda confirma la compra, recibes una parte en puntos.\n\nCada tienda tiene su porcentaje y sus condiciones; revísalas antes. La confirmación puede tardar unos 60 días y puedes retirar desde $100. Amazon y Mercado Libre no participan.\n\n👉 https://ultraofertas.mx/tiendas-con-cashback/?utm_source=whatsapp&utm_medium=canal&utm_campaign=fun_cashback2\n\nPublicidad: podemos recibir una comisión si compras.",
+    "ig": "💰 Si ya ibas a comprar, que te regresen algo\n\nAntes de ir a la tienda, entra desde UltraOfertas con tu cuenta. Pagas lo mismo y, si la tienda confirma la compra, recibes una parte en puntos.\n\nCada tienda tiene su porcentaje y sus condiciones; revísalas antes. La confirmación puede tardar unos 60 días y puedes retirar desde $100. Amazon y Mercado Libre no participan.\n\n¿Ya conocías el cashback? 👇\n\n✍️ ultraofertas.mx/cashback\nÚnete gratis: ultraofertas.mx/canales\n\nPublicidad: podemos recibir una comisión si compras.\n\n#Cashback #ComprasEnLínea #AhorroMéxico #UltraOfertas",
+    "th": "💰 Si ya ibas a comprar, que te regresen algo. Pagas lo mismo y, si la tienda confirma tu compra, recibes una parte en puntos. Revisa antes si tu tienda participa.\n\nhttps://ultraofertas.mx/tiendas-con-cashback/?utm_source=threads&utm_medium=canal&utm_campaign=fun_cashback2\n\nPublicidad",
+    "tt": "Si ya ibas a comprar, que te regresen algo 💰 Pagas lo mismo y, si la tienda confirma tu compra, recibes una parte en puntos. Revisa antes si tu tienda participa. ultraofertas.mx/cashback Publicidad. #Cashback #ComprasEnLínea #AhorroMéxico",
+    "yt_titulo": "Si ya ibas a comprar, que te regresen algo",
+    "url": "https://ultraofertas.mx/tiendas-con-cashback/"
+   }
+  },
+  "regalo": {
+   "a": {
+    "tg": "🎁 ¿No sabes qué regalar?\n\nResponde cinco preguntas: para quién es, qué le gusta y cuánto quieres gastar. Te sugerimos regalos para que elijas. Gratis y sin registro.\n\n👉 https://ultraofertas.mx/que-le-regalo/?utm_source=telegram&utm_medium=canal&utm_campaign=fun_regalo\n\nÚnete gratis a nuestros canales: https://ultraofertas.mx/canales\n\nPublicidad: podemos recibir una comisión si compras.",
+    "wa": "🎁 *¿No sabes qué regalar?*\n\nResponde cinco preguntas: para quién es, qué le gusta y cuánto quieres gastar. Te sugerimos regalos para que elijas. Gratis y sin registro.\n\n👉 https://ultraofertas.mx/que-le-regalo/?utm_source=whatsapp&utm_medium=canal&utm_campaign=fun_regalo\n\nPublicidad: podemos recibir una comisión si compras.",
+    "ig": "🎁 ¿No sabes qué regalar?\n\nResponde cinco preguntas: para quién es, qué le gusta y cuánto quieres gastar. Te sugerimos regalos para que elijas. Gratis y sin registro.\n\n¿Quién es la persona más difícil de regalarle? 👇\n\n✍️ ultraofertas.mx/que-le-regalo\nÚnete gratis: ultraofertas.mx/canales\n\nPublicidad: podemos recibir una comisión si compras.\n\n#IdeasDeRegalo #Regalos #QuéLeRegalo #UltraOfertas",
+    "th": "🎁 ¿No sabes qué regalar? Responde cinco preguntas y te damos ideas de regalo según sus gustos y tu presupuesto.\n\nhttps://ultraofertas.mx/que-le-regalo/?utm_source=threads&utm_medium=canal&utm_campaign=fun_regalo\n\nPublicidad",
+    "tt": "¿No sabes qué regalar? 🎁 Responde cinco preguntas y te damos ideas de regalo según sus gustos y tu presupuesto. ultraofertas.mx/que-le-regalo Publicidad. #IdeasDeRegalo #Regalos #QuéLeRegalo",
+    "yt_titulo": "¿No sabes qué regalar?",
+    "url": "https://ultraofertas.mx/que-le-regalo/"
+   },
+   "b": {
+    "tg": "🎁 ¿Qué le regalo? La duda de siempre\n\nMamá, papá, pareja, compañero de trabajo… Dinos para quién es y te damos ideas dentro de tu presupuesto.\n\n👉 https://ultraofertas.mx/que-le-regalo/?utm_source=telegram&utm_medium=canal&utm_campaign=fun_regalo2\n\nÚnete gratis a nuestros canales: https://ultraofertas.mx/canales\n\nPublicidad: podemos recibir una comisión si compras.",
+    "wa": "🎁 *¿Qué le regalo? La duda de siempre*\n\nMamá, papá, pareja, compañero de trabajo… Dinos para quién es y te damos ideas dentro de tu presupuesto.\n\n👉 https://ultraofertas.mx/que-le-regalo/?utm_source=whatsapp&utm_medium=canal&utm_campaign=fun_regalo2\n\nPublicidad: podemos recibir una comisión si compras.",
+    "ig": "🎁 ¿Qué le regalo? La duda de siempre\n\nMamá, papá, pareja, compañero de trabajo… Dinos para quién es y te damos ideas dentro de tu presupuesto.\n\n¿Quién es la persona más difícil de regalarle? 👇\n\n✍️ ultraofertas.mx/que-le-regalo\nÚnete gratis: ultraofertas.mx/canales\n\nPublicidad: podemos recibir una comisión si compras.\n\n#IdeasDeRegalo #Regalos #QuéLeRegalo #UltraOfertas",
+    "th": "🎁 ¿Qué le regalo? La duda de siempre. Dinos para quién es y cuánto quieres gastar. Te damos ideas.\n\nhttps://ultraofertas.mx/que-le-regalo/?utm_source=threads&utm_medium=canal&utm_campaign=fun_regalo2\n\nPublicidad",
+    "tt": "¿Qué le regalo? La duda de siempre 🎁 Dinos para quién es y cuánto quieres gastar. Te damos ideas. ultraofertas.mx/que-le-regalo Publicidad. #IdeasDeRegalo #Regalos #QuéLeRegalo",
+    "yt_titulo": "¿Qué le regalo? La duda de siempre",
+    "url": "https://ultraofertas.mx/que-le-regalo/"
+   }
+  },
+  "monitor": {
+   "a": {
+    "tg": "🔎 ¿Será buena esa rebaja?\n\nVigilamos precios de las tiendas más conocidas todos los días. Busca un producto o pega su enlace y mira las rebajas de hoy.\n\n👉 https://ultraofertas.mx/ofertas/?utm_source=telegram&utm_medium=canal&utm_campaign=fun_monitor\n\nÚnete gratis a nuestros canales: https://ultraofertas.mx/canales\n\nPublicidad: podemos recibir una comisión si compras.",
+    "wa": "🔎 *¿Será buena esa rebaja?*\n\nVigilamos precios de las tiendas más conocidas todos los días. Busca un producto o pega su enlace y mira las rebajas de hoy.\n\n👉 https://ultraofertas.mx/ofertas/?utm_source=whatsapp&utm_medium=canal&utm_campaign=fun_monitor\n\nPublicidad: podemos recibir una comisión si compras.",
+    "ig": "🔎 ¿Será buena esa rebaja?\n\nVigilamos precios de las tiendas más conocidas todos los días. Busca un producto o pega su enlace y mira las rebajas de hoy.\n\n¿Te ha tocado una rebaja que no era rebaja? 👇\n\n✍️ ultraofertas.mx/ofertas\nÚnete gratis: ultraofertas.mx/canales\n\nPublicidad: podemos recibir una comisión si compras.\n\n#Ofertas #Rebajas #ComprasInteligentes #UltraOfertas",
+    "th": "🔎 ¿Será buena esa rebaja? Busca un producto o pega su enlace y revisa si la rebaja vale la pena.\n\nhttps://ultraofertas.mx/ofertas/?utm_source=threads&utm_medium=canal&utm_campaign=fun_monitor\n\nPublicidad",
+    "tt": "¿Será buena esa rebaja? 🔎 Busca un producto o pega su enlace y revisa si la rebaja vale la pena. ultraofertas.mx/ofertas Publicidad. #Ofertas #Rebajas #ComprasInteligentes",
+    "yt_titulo": "¿Será buena esa rebaja?",
+    "url": "https://ultraofertas.mx/ofertas/"
+   },
+   "b": {
+    "tg": "🔎 Miles de precios vigilados en una sola página\n\nRebajas del día, precios más bajos que hemos registrado y un buscador para que compares entre tiendas.\n\n👉 https://ultraofertas.mx/ofertas/?utm_source=telegram&utm_medium=canal&utm_campaign=fun_monitor2\n\nÚnete gratis a nuestros canales: https://ultraofertas.mx/canales\n\nPublicidad: podemos recibir una comisión si compras.",
+    "wa": "🔎 *Miles de precios vigilados en una sola página*\n\nRebajas del día, precios más bajos que hemos registrado y un buscador para que compares entre tiendas.\n\n👉 https://ultraofertas.mx/ofertas/?utm_source=whatsapp&utm_medium=canal&utm_campaign=fun_monitor2\n\nPublicidad: podemos recibir una comisión si compras.",
+    "ig": "🔎 Miles de precios vigilados en una sola página\n\nRebajas del día, precios más bajos que hemos registrado y un buscador para que compares entre tiendas.\n\n¿Te ha tocado una rebaja que no era rebaja? 👇\n\n✍️ ultraofertas.mx/ofertas\nÚnete gratis: ultraofertas.mx/canales\n\nPublicidad: podemos recibir una comisión si compras.\n\n#Ofertas #Rebajas #ComprasInteligentes #UltraOfertas",
+    "th": "🔎 Miles de precios vigilados en una sola página. Las rebajas del día de varias tiendas, en una sola página.\n\nhttps://ultraofertas.mx/ofertas/?utm_source=threads&utm_medium=canal&utm_campaign=fun_monitor2\n\nPublicidad",
+    "tt": "Miles de precios vigilados en una sola página 🔎 Las rebajas del día de varias tiendas, en una sola página. ultraofertas.mx/ofertas Publicidad. #Ofertas #Rebajas #ComprasInteligentes",
+    "yt_titulo": "Miles de precios vigilados en una sola página",
+    "url": "https://ultraofertas.mx/ofertas/"
+   }
+  },
+  "boletin": {
+   "a": {
+    "tg": "📬 Que las ofertas te lleguen al correo\n\nTú eliges qué recibir: cupones, promociones bancarias, ofertas nuevas o lo mejor cada viernes. Dos correos al día como máximo, y si no hay novedades, ninguno.\n\n👉 https://ultraofertas.mx/boletin/?utm_source=telegram&utm_medium=canal&utm_campaign=fun_boletin\n\nÚnete gratis a nuestros canales: https://ultraofertas.mx/canales\n\nPublicidad: podemos recibir una comisión si compras.",
+    "wa": "📬 *Que las ofertas te lleguen al correo*\n\nTú eliges qué recibir: cupones, promociones bancarias, ofertas nuevas o lo mejor cada viernes. Dos correos al día como máximo, y si no hay novedades, ninguno.\n\n👉 https://ultraofertas.mx/boletin/?utm_source=whatsapp&utm_medium=canal&utm_campaign=fun_boletin\n\nPublicidad: podemos recibir una comisión si compras.",
+    "ig": "📬 Que las ofertas te lleguen al correo\n\nTú eliges qué recibir: cupones, promociones bancarias, ofertas nuevas o lo mejor cada viernes. Dos correos al día como máximo, y si no hay novedades, ninguno.\n\n¿Qué te gustaría recibir: cupones u ofertas? 👇\n\n✍️ ultraofertas.mx/boletin\nÚnete gratis: ultraofertas.mx/canales\n\nPublicidad: podemos recibir una comisión si compras.\n\n#Ofertas #Cupones #AhorroMéxico #UltraOfertas",
+    "th": "📬 Que las ofertas te lleguen al correo. Elige qué quieres recibir: cupones, promociones bancarias u ofertas. Si no hay nada nuevo, no te escribimos.\n\nhttps://ultraofertas.mx/boletin/?utm_source=threads&utm_medium=canal&utm_campaign=fun_boletin\n\nPublicidad",
+    "tt": "Que las ofertas te lleguen al correo 📬 Elige qué quieres recibir: cupones, promociones bancarias u ofertas. Si no hay nada nuevo, no te escribimos. ultraofertas.mx/boletin Publicidad. #Ofertas #Cupones #AhorroMéxico",
+    "yt_titulo": "Que las ofertas te lleguen al correo",
+    "url": "https://ultraofertas.mx/boletin/"
+   },
+   "b": {
+    "tg": "📬 Un correo con ofertas, solo cuando hay algo nuevo\n\nSin llenarte la bandeja: escoges los temas que te interesan y te das de baja cuando quieras.\n\n👉 https://ultraofertas.mx/boletin/?utm_source=telegram&utm_medium=canal&utm_campaign=fun_boletin2\n\nÚnete gratis a nuestros canales: https://ultraofertas.mx/canales\n\nPublicidad: podemos recibir una comisión si compras.",
+    "wa": "📬 *Un correo con ofertas, solo cuando hay algo nuevo*\n\nSin llenarte la bandeja: escoges los temas que te interesan y te das de baja cuando quieras.\n\n👉 https://ultraofertas.mx/boletin/?utm_source=whatsapp&utm_medium=canal&utm_campaign=fun_boletin2\n\nPublicidad: podemos recibir una comisión si compras.",
+    "ig": "📬 Un correo con ofertas, solo cuando hay algo nuevo\n\nSin llenarte la bandeja: escoges los temas que te interesan y te das de baja cuando quieras.\n\n¿Qué te gustaría recibir: cupones u ofertas? 👇\n\n✍️ ultraofertas.mx/boletin\nÚnete gratis: ultraofertas.mx/canales\n\nPublicidad: podemos recibir una comisión si compras.\n\n#Ofertas #Cupones #AhorroMéxico #UltraOfertas",
+    "th": "📬 Un correo con ofertas, solo cuando hay algo nuevo. Ofertas y cupones en tu correo, solo de los temas que elijas.\n\nhttps://ultraofertas.mx/boletin/?utm_source=threads&utm_medium=canal&utm_campaign=fun_boletin2\n\nPublicidad",
+    "tt": "Un correo con ofertas, solo cuando hay algo nuevo 📬 Ofertas y cupones en tu correo, solo de los temas que elijas. ultraofertas.mx/boletin Publicidad. #Ofertas #Cupones #AhorroMéxico",
+    "yt_titulo": "Un correo con ofertas, solo cuando hay algo nuevo",
+    "url": "https://ultraofertas.mx/boletin/"
+   }
+  },
+  "lista": {
+   "a": {
+    "tg": "🛒 ¿Quién quedó de comprar la leche?\n\nHagan una sola lista y compártanla por WhatsApp: todos agregan y tachan al momento. Gratis.\n\n👉 https://ultraofertas.mx/lista/?utm_source=telegram&utm_medium=canal&utm_campaign=fun_lista\n\nÚnete gratis a nuestros canales: https://ultraofertas.mx/canales\n\nPublicidad: podemos recibir una comisión si compras.",
+    "wa": "🛒 *¿Quién quedó de comprar la leche?*\n\nHagan una sola lista y compártanla por WhatsApp: todos agregan y tachan al momento. Gratis.\n\n👉 https://ultraofertas.mx/lista/?utm_source=whatsapp&utm_medium=canal&utm_campaign=fun_lista\n\nPublicidad: podemos recibir una comisión si compras.",
+    "ig": "🛒 ¿Quién quedó de comprar la leche?\n\nHagan una sola lista y compártanla por WhatsApp: todos agregan y tachan al momento. Gratis.\n\n¿Qué es lo que siempre se les olvida? 👇\n\n✍️ ultraofertas.mx/lista\nÚnete gratis: ultraofertas.mx/canales\n\nPublicidad: podemos recibir una comisión si compras.\n\n#ListaDelSúper #Organización #Familia #UltraOfertas",
+    "th": "🛒 ¿Quién quedó de comprar la leche? Una lista del súper compartida: todos agregan y tachan al momento. Gratis.\n\nhttps://ultraofertas.mx/lista/?utm_source=threads&utm_medium=canal&utm_campaign=fun_lista\n\nPublicidad",
+    "tt": "¿Quién quedó de comprar la leche? 🛒 Una lista del súper compartida: todos agregan y tachan al momento. Gratis. ultraofertas.mx/lista Publicidad. #ListaDelSúper #Organización #Familia",
+    "yt_titulo": "¿Quién quedó de comprar la leche?",
+    "url": "https://ultraofertas.mx/lista/"
+   },
+   "b": {
+    "tg": "🛒 Una lista del súper para toda la familia\n\nEmpieza desde cero o con una plantilla: súper de la semana, útiles escolares, mudanza… Mándala al grupo y se acabaron los «se me olvidó».\n\n👉 https://ultraofertas.mx/lista/?utm_source=telegram&utm_medium=canal&utm_campaign=fun_lista2\n\nÚnete gratis a nuestros canales: https://ultraofertas.mx/canales\n\nPublicidad: podemos recibir una comisión si compras.",
+    "wa": "🛒 *Una lista del súper para toda la familia*\n\nEmpieza desde cero o con una plantilla: súper de la semana, útiles escolares, mudanza… Mándala al grupo y se acabaron los «se me olvidó».\n\n👉 https://ultraofertas.mx/lista/?utm_source=whatsapp&utm_medium=canal&utm_campaign=fun_lista2\n\nPublicidad: podemos recibir una comisión si compras.",
+    "ig": "🛒 Una lista del súper para toda la familia\n\nEmpieza desde cero o con una plantilla: súper de la semana, útiles escolares, mudanza… Mándala al grupo y se acabaron los «se me olvidó».\n\n¿Qué es lo que siempre se les olvida? 👇\n\n✍️ ultraofertas.mx/lista\nÚnete gratis: ultraofertas.mx/canales\n\nPublicidad: podemos recibir una comisión si compras.\n\n#ListaDelSúper #Organización #Familia #UltraOfertas",
+    "th": "🛒 Una lista del súper para toda la familia. Haz la lista, mándala al grupo de la familia y que cada quien tache lo suyo.\n\nhttps://ultraofertas.mx/lista/?utm_source=threads&utm_medium=canal&utm_campaign=fun_lista2\n\nPublicidad",
+    "tt": "Una lista del súper para toda la familia 🛒 Haz la lista, mándala al grupo de la familia y que cada quien tache lo suyo. ultraofertas.mx/lista Publicidad. #ListaDelSúper #Organización #Familia",
+    "yt_titulo": "Una lista del súper para toda la familia",
+    "url": "https://ultraofertas.mx/lista/"
+   }
+  },
+  "blog": {
+   "a": {
+    "tg": "📰 ¿Cuál te conviene? Te lo explicamos fácil\n\nEn el blog hay guías para elegir mejor, noticias de ahorro, promociones bancarias y viajes. Se leen en unos minutos.\n\n👉 https://ultraofertas.mx/blog/?utm_source=telegram&utm_medium=canal&utm_campaign=fun_blog\n\nÚnete gratis a nuestros canales: https://ultraofertas.mx/canales",
+    "wa": "📰 *¿Cuál te conviene? Te lo explicamos fácil*\n\nEn el blog hay guías para elegir mejor, noticias de ahorro, promociones bancarias y viajes. Se leen en unos minutos.\n\n👉 https://ultraofertas.mx/blog/?utm_source=whatsapp&utm_medium=canal&utm_campaign=fun_blog",
+    "ig": "📰 ¿Cuál te conviene? Te lo explicamos fácil\n\nEn el blog hay guías para elegir mejor, noticias de ahorro, promociones bancarias y viajes. Se leen en unos minutos.\n\n¿Sobre qué te gustaría una guía? 👇\n\n✍️ ultraofertas.mx/blog\nÚnete gratis: ultraofertas.mx/canales\n\n#GuíaDeCompra #Ahorro #Consejos #UltraOfertas",
+    "th": "📰 ¿Cuál te conviene? Te lo explicamos fácil. Guías de compra explicadas fácil, promociones bancarias y noticias de ahorro.\n\nhttps://ultraofertas.mx/blog/?utm_source=threads&utm_medium=canal&utm_campaign=fun_blog",
+    "tt": "¿Cuál te conviene? Te lo explicamos fácil 📰 Guías de compra explicadas fácil, promociones bancarias y noticias de ahorro. ultraofertas.mx/blog #GuíaDeCompra #Ahorro #Consejos",
+    "yt_titulo": "¿Cuál te conviene? Te lo explicamos fácil",
+    "url": "https://ultraofertas.mx/blog/"
+   },
+   "b": {
+    "tg": "📰 Antes de comprar, échale una leída\n\nTamaños, funciones y en qué fijarte antes de gastar. Busca tu tema en el blog.\n\n👉 https://ultraofertas.mx/blog/?utm_source=telegram&utm_medium=canal&utm_campaign=fun_blog2\n\nÚnete gratis a nuestros canales: https://ultraofertas.mx/canales",
+    "wa": "📰 *Antes de comprar, échale una leída*\n\nTamaños, funciones y en qué fijarte antes de gastar. Busca tu tema en el blog.\n\n👉 https://ultraofertas.mx/blog/?utm_source=whatsapp&utm_medium=canal&utm_campaign=fun_blog2",
+    "ig": "📰 Antes de comprar, échale una leída\n\nTamaños, funciones y en qué fijarte antes de gastar. Busca tu tema en el blog.\n\n¿Sobre qué te gustaría una guía? 👇\n\n✍️ ultraofertas.mx/blog\nÚnete gratis: ultraofertas.mx/canales\n\n#GuíaDeCompra #Ahorro #Consejos #UltraOfertas",
+    "th": "📰 Antes de comprar, échale una leída. Una leída de unos minutos te puede ahorrar una mala compra.\n\nhttps://ultraofertas.mx/blog/?utm_source=threads&utm_medium=canal&utm_campaign=fun_blog2",
+    "tt": "Antes de comprar, échale una leída 📰 Una leída de unos minutos te puede ahorrar una mala compra. ultraofertas.mx/blog #GuíaDeCompra #Ahorro #Consejos",
+    "yt_titulo": "Antes de comprar, échale una leída",
+    "url": "https://ultraofertas.mx/blog/"
+   }
+  },
+  "parati": {
+   "a": {
+    "tg": "💛 ¿Y si primero vieras lo que te gusta?\n\nEn la portada puedes activar «Para ti»: te mostramos primero las categorías y tiendas que más abres. Solo si aceptas, y lo apagas cuando quieras. No vendemos tus datos.\n\n👉 https://ultraofertas.mx/?utm_source=telegram&utm_medium=canal&utm_campaign=fun_parati\n\nÚnete gratis a nuestros canales: https://ultraofertas.mx/canales\n\nPublicidad: podemos recibir una comisión si compras.",
+    "wa": "💛 *¿Y si primero vieras lo que te gusta?*\n\nEn la portada puedes activar «Para ti»: te mostramos primero las categorías y tiendas que más abres. Solo si aceptas, y lo apagas cuando quieras. No vendemos tus datos.\n\n👉 https://ultraofertas.mx/?utm_source=whatsapp&utm_medium=canal&utm_campaign=fun_parati\n\nPublicidad: podemos recibir una comisión si compras.",
+    "ig": "💛 ¿Y si primero vieras lo que te gusta?\n\nEn la portada puedes activar «Para ti»: te mostramos primero las categorías y tiendas que más abres. Solo si aceptas, y lo apagas cuando quieras. No vendemos tus datos.\n\n¿Qué verías primero: tecnología, casa o ropa? 👇\n\n✍️ ultraofertas.mx\nÚnete gratis: ultraofertas.mx/canales\n\nPublicidad: podemos recibir una comisión si compras.\n\n#Ofertas #ParaTi #AhorroMéxico #UltraOfertas",
+    "th": "💛 ¿Y si primero vieras lo que te gusta? Activa «Para ti» en la portada y verás primero las ofertas de lo que más te interesa. Solo si tú aceptas.\n\nhttps://ultraofertas.mx/?utm_source=threads&utm_medium=canal&utm_campaign=fun_parati\n\nPublicidad",
+    "tt": "¿Y si primero vieras lo que te gusta? 💛 Activa «Para ti» en la portada y verás primero las ofertas de lo que más te interesa. Solo si tú aceptas. ultraofertas.mx Publicidad. #Ofertas #ParaTi #AhorroMéxico",
+    "yt_titulo": "¿Y si primero vieras lo que te gusta?",
+    "url": "https://ultraofertas.mx/"
+   },
+   "b": {
+    "tg": "💛 Que tus ofertas se parezcan a ti\n\nEntra a la portada, acepta ver ofertas según tus gustos y sigue navegando normal. Puedes ver, borrar o apagar todo cuando quieras.\n\n👉 https://ultraofertas.mx/?utm_source=telegram&utm_medium=canal&utm_campaign=fun_parati2\n\nÚnete gratis a nuestros canales: https://ultraofertas.mx/canales\n\nPublicidad: podemos recibir una comisión si compras.",
+    "wa": "💛 *Que tus ofertas se parezcan a ti*\n\nEntra a la portada, acepta ver ofertas según tus gustos y sigue navegando normal. Puedes ver, borrar o apagar todo cuando quieras.\n\n👉 https://ultraofertas.mx/?utm_source=whatsapp&utm_medium=canal&utm_campaign=fun_parati2\n\nPublicidad: podemos recibir una comisión si compras.",
+    "ig": "💛 Que tus ofertas se parezcan a ti\n\nEntra a la portada, acepta ver ofertas según tus gustos y sigue navegando normal. Puedes ver, borrar o apagar todo cuando quieras.\n\n¿Qué verías primero: tecnología, casa o ropa? 👇\n\n✍️ ultraofertas.mx\nÚnete gratis: ultraofertas.mx/canales\n\nPublicidad: podemos recibir una comisión si compras.\n\n#Ofertas #ParaTi #AhorroMéxico #UltraOfertas",
+    "th": "💛 Que tus ofertas se parezcan a ti. Ofertas según tus gustos, con tu permiso y con botón para apagarlo.\n\nhttps://ultraofertas.mx/?utm_source=threads&utm_medium=canal&utm_campaign=fun_parati2\n\nPublicidad",
+    "tt": "Que tus ofertas se parezcan a ti 💛 Ofertas según tus gustos, con tu permiso y con botón para apagarlo. ultraofertas.mx Publicidad. #Ofertas #ParaTi #AhorroMéxico",
+    "yt_titulo": "Que tus ofertas se parezcan a ti",
+    "url": "https://ultraofertas.mx/"
+   }
+  },
+  "usa": {
+   "a": {
+    "tg": "🛍️ ¿Tienes familia en Estados Unidos? Pásale este dato\n\nHicimos una página en español para buscar en varias tiendas de allá, con ideas por temporada y cupones. Precios en dólares y compra directa con la tienda.\n\n👉 https://ultraofertas.mx/usa/?utm_source=telegram&utm_medium=canal&utm_campaign=fun_usa\n\nÚnete gratis a nuestros canales: https://ultraofertas.mx/canales\n\nPublicidad: podemos recibir una comisión si compras.",
+    "wa": "🛍️ *¿Tienes familia en Estados Unidos? Pásale este dato*\n\nHicimos una página en español para buscar en varias tiendas de allá, con ideas por temporada y cupones. Precios en dólares y compra directa con la tienda.\n\n👉 https://ultraofertas.mx/usa/?utm_source=whatsapp&utm_medium=canal&utm_campaign=fun_usa\n\nPublicidad: podemos recibir una comisión si compras.",
+    "ig": "🛍️ ¿Tienes familia en Estados Unidos? Pásale este dato\n\nHicimos una página en español para buscar en varias tiendas de allá, con ideas por temporada y cupones. Precios en dólares y compra directa con la tienda.\n\n¿En qué ciudad vive tu familia? 👇\n\n✍️ ultraofertas.mx/usa\nÚnete gratis: ultraofertas.mx/canales\n\nPublicidad: podemos recibir una comisión si compras.\n\n#LatinosEnUSA #Ofertas #EstadosUnidos #UltraOfertas",
+    "th": "🛍️ ¿Tienes familia en Estados Unidos? Pásale este dato. Una página en español para comprar en tiendas de Estados Unidos. Pásala a tu familia de allá.\n\nhttps://ultraofertas.mx/usa/?utm_source=threads&utm_medium=canal&utm_campaign=fun_usa\n\nPublicidad",
+    "tt": "¿Tienes familia en Estados Unidos? Pásale este dato 🛍️ Una página en español para comprar en tiendas de Estados Unidos. Pásala a tu familia de allá. ultraofertas.mx/usa Publicidad. #LatinosEnUSA #Ofertas #EstadosUnidos",
+    "yt_titulo": "¿Tienes familia en Estados Unidos? Pásale este dato",
+    "url": "https://ultraofertas.mx/usa/"
+   },
+   "b": {
+    "tg": "🛍️ Comprar en Estados Unidos, pero en español\n\nUn buscador para varias tiendas, ideas por temporada y cupones. Todo en español.\n\n👉 https://ultraofertas.mx/usa/?utm_source=telegram&utm_medium=canal&utm_campaign=fun_usa2\n\nÚnete gratis a nuestros canales: https://ultraofertas.mx/canales\n\nPublicidad: podemos recibir una comisión si compras.",
+    "wa": "🛍️ *Comprar en Estados Unidos, pero en español*\n\nUn buscador para varias tiendas, ideas por temporada y cupones. Todo en español.\n\n👉 https://ultraofertas.mx/usa/?utm_source=whatsapp&utm_medium=canal&utm_campaign=fun_usa2\n\nPublicidad: podemos recibir una comisión si compras.",
+    "ig": "🛍️ Comprar en Estados Unidos, pero en español\n\nUn buscador para varias tiendas, ideas por temporada y cupones. Todo en español.\n\n¿En qué ciudad vive tu familia? 👇\n\n✍️ ultraofertas.mx/usa\nÚnete gratis: ultraofertas.mx/canales\n\nPublicidad: podemos recibir una comisión si compras.\n\n#LatinosEnUSA #Ofertas #EstadosUnidos #UltraOfertas",
+    "th": "🛍️ Comprar en Estados Unidos, pero en español. Busca en varias tiendas de Estados Unidos sin salir del español.\n\nhttps://ultraofertas.mx/usa/?utm_source=threads&utm_medium=canal&utm_campaign=fun_usa2\n\nPublicidad",
+    "tt": "Comprar en Estados Unidos, pero en español 🛍️ Busca en varias tiendas de Estados Unidos sin salir del español. ultraofertas.mx/usa Publicidad. #LatinosEnUSA #Ofertas #EstadosUnidos",
+    "yt_titulo": "Comprar en Estados Unidos, pero en español",
+    "url": "https://ultraofertas.mx/usa/"
+   }
+  },
+  "viajes": {
+   "a": {
+    "tg": "✈️ ¿Ya tienes viaje, pero no plan?\n\nBusca tu destino y mira tours, excursiones y actividades. Puedes ordenarlos y poner tu precio máximo.\n\n👉 https://ultraofertas.mx/viajes/?utm_source=telegram&utm_medium=canal&utm_campaign=fun_viajes\n\nÚnete gratis a nuestros canales: https://ultraofertas.mx/canales\n\nPublicidad: podemos recibir una comisión si compras.",
+    "wa": "✈️ *¿Ya tienes viaje, pero no plan?*\n\nBusca tu destino y mira tours, excursiones y actividades. Puedes ordenarlos y poner tu precio máximo.\n\n👉 https://ultraofertas.mx/viajes/?utm_source=whatsapp&utm_medium=canal&utm_campaign=fun_viajes\n\nPublicidad: podemos recibir una comisión si compras.",
+    "ig": "✈️ ¿Ya tienes viaje, pero no plan?\n\nBusca tu destino y mira tours, excursiones y actividades. Puedes ordenarlos y poner tu precio máximo.\n\n¿A dónde va tu próximo viaje? 👇\n\n✍️ ultraofertas.mx/viajes\nÚnete gratis: ultraofertas.mx/canales\n\nPublicidad: podemos recibir una comisión si compras.\n\n#Viajes #Tours #Vacaciones #UltraOfertas",
+    "th": "✈️ ¿Ya tienes viaje, pero no plan? Busca tu destino y encuentra tours y actividades dentro de tu presupuesto.\n\nhttps://ultraofertas.mx/viajes/?utm_source=threads&utm_medium=canal&utm_campaign=fun_viajes\n\nPublicidad",
+    "tt": "¿Ya tienes viaje, pero no plan? ✈️ Busca tu destino y encuentra tours y actividades dentro de tu presupuesto. ultraofertas.mx/viajes Publicidad. #Viajes #Tours #Vacaciones",
+    "yt_titulo": "¿Ya tienes viaje, pero no plan?",
+    "url": "https://ultraofertas.mx/viajes/"
+   },
+   "b": {
+    "tg": "✈️ ¿Qué se puede hacer en tu próximo viaje?\n\nCompara con calma tours y actividades antes de reservar, y arma tu plan desde el celular.\n\n👉 https://ultraofertas.mx/viajes/?utm_source=telegram&utm_medium=canal&utm_campaign=fun_viajes2\n\nÚnete gratis a nuestros canales: https://ultraofertas.mx/canales\n\nPublicidad: podemos recibir una comisión si compras.",
+    "wa": "✈️ *¿Qué se puede hacer en tu próximo viaje?*\n\nCompara con calma tours y actividades antes de reservar, y arma tu plan desde el celular.\n\n👉 https://ultraofertas.mx/viajes/?utm_source=whatsapp&utm_medium=canal&utm_campaign=fun_viajes2\n\nPublicidad: podemos recibir una comisión si compras.",
+    "ig": "✈️ ¿Qué se puede hacer en tu próximo viaje?\n\nCompara con calma tours y actividades antes de reservar, y arma tu plan desde el celular.\n\n¿A dónde va tu próximo viaje? 👇\n\n✍️ ultraofertas.mx/viajes\nÚnete gratis: ultraofertas.mx/canales\n\nPublicidad: podemos recibir una comisión si compras.\n\n#Viajes #Tours #Vacaciones #UltraOfertas",
+    "th": "✈️ ¿Qué se puede hacer en tu próximo viaje? Tours y actividades para comparar antes de reservar.\n\nhttps://ultraofertas.mx/viajes/?utm_source=threads&utm_medium=canal&utm_campaign=fun_viajes2\n\nPublicidad",
+    "tt": "¿Qué se puede hacer en tu próximo viaje? ✈️ Tours y actividades para comparar antes de reservar. ultraofertas.mx/viajes Publicidad. #Viajes #Tours #Vacaciones",
+    "yt_titulo": "¿Qué se puede hacer en tu próximo viaje?",
+    "url": "https://ultraofertas.mx/viajes/"
+   }
+  },
+  "mislinks": {
+   "a": {
+    "tg": "🔗 Todos tus códigos de invitación en un solo enlace\n\nCrea tu página gratis, agrega tus códigos y pon el enlace en tu perfil.\n\n👉 https://ultraofertas.mx/mislinks/?utm_source=telegram&utm_medium=canal&utm_campaign=fun_mislinks\n\nÚnete gratis a nuestros canales: https://ultraofertas.mx/canales",
+    "wa": "🔗 *Todos tus códigos de invitación en un solo enlace*\n\nCrea tu página gratis, agrega tus códigos y pon el enlace en tu perfil.\n\n👉 https://ultraofertas.mx/mislinks/?utm_source=whatsapp&utm_medium=canal&utm_campaign=fun_mislinks",
+    "ig": "🔗 Todos tus códigos de invitación en un solo enlace\n\nCrea tu página gratis, agrega tus códigos y pon el enlace en tu perfil.\n\n¿De qué app tienes código? 👇\n\n✍️ ultraofertas.mx/mislinks\nÚnete gratis: ultraofertas.mx/canales\n\n#LinkEnBio #CódigosDeInvitación #Referidos #UltraOfertas",
+    "th": "🔗 Todos tus códigos de invitación en un solo enlace. Junta tus códigos de invitación en una página gratis y comparte un solo enlace.\n\nhttps://ultraofertas.mx/mislinks/?utm_source=threads&utm_medium=canal&utm_campaign=fun_mislinks",
+    "tt": "Todos tus códigos de invitación en un solo enlace 🔗 Junta tus códigos de invitación en una página gratis y comparte un solo enlace. ultraofertas.mx/mislinks #LinkEnBio #CódigosDeInvitación #Referidos",
+    "yt_titulo": "Todos tus códigos de invitación en un solo enlace",
+    "url": "https://ultraofertas.mx/mislinks/"
+   },
+   "b": {
+    "tg": "🔗 ¿Compartes códigos? Júntalos en una página\n\nY si te vas a registrar en una app, busca primero: puede haber un código de invitación.\n\n👉 https://ultraofertas.mx/mislinks/?utm_source=telegram&utm_medium=canal&utm_campaign=fun_mislinks2\n\nÚnete gratis a nuestros canales: https://ultraofertas.mx/canales",
+    "wa": "🔗 *¿Compartes códigos? Júntalos en una página*\n\nY si te vas a registrar en una app, busca primero: puede haber un código de invitación.\n\n👉 https://ultraofertas.mx/mislinks/?utm_source=whatsapp&utm_medium=canal&utm_campaign=fun_mislinks2",
+    "ig": "🔗 ¿Compartes códigos? Júntalos en una página\n\nY si te vas a registrar en una app, busca primero: puede haber un código de invitación.\n\n¿De qué app tienes código? 👇\n\n✍️ ultraofertas.mx/mislinks\nÚnete gratis: ultraofertas.mx/canales\n\n#LinkEnBio #CódigosDeInvitación #Referidos #UltraOfertas",
+    "th": "🔗 ¿Compartes códigos? Júntalos en una página. Antes de registrarte en una app, busca si hay código de invitación.\n\nhttps://ultraofertas.mx/mislinks/?utm_source=threads&utm_medium=canal&utm_campaign=fun_mislinks2",
+    "tt": "¿Compartes códigos? Júntalos en una página 🔗 Antes de registrarte en una app, busca si hay código de invitación. ultraofertas.mx/mislinks #LinkEnBio #CódigosDeInvitación #Referidos",
+    "yt_titulo": "¿Compartes códigos? Júntalos en una página",
+    "url": "https://ultraofertas.mx/mislinks/"
+   }
+  },
+  "puntos": {
+   "a": {
+    "tg": "⭐ Aquí compartir ofertas sí cuenta\n\nPublica ofertas, comenta o avisa cuando una ya terminó, y ganas puntos para subir de nivel. No tienes que comprar nada y los puntos no valen dinero.\n\n👉 https://ultraofertas.mx/gana-puntos/?utm_source=telegram&utm_medium=canal&utm_campaign=fun_puntos\n\nÚnete gratis a nuestros canales: https://ultraofertas.mx/canales",
+    "wa": "⭐ *Aquí compartir ofertas sí cuenta*\n\nPublica ofertas, comenta o avisa cuando una ya terminó, y ganas puntos para subir de nivel. No tienes que comprar nada y los puntos no valen dinero.\n\n👉 https://ultraofertas.mx/gana-puntos/?utm_source=whatsapp&utm_medium=canal&utm_campaign=fun_puntos",
+    "ig": "⭐ Aquí compartir ofertas sí cuenta\n\nPublica ofertas, comenta o avisa cuando una ya terminó, y ganas puntos para subir de nivel. No tienes que comprar nada y los puntos no valen dinero.\n\n¿Qué oferta compartirías hoy? 👇\n\n✍️ ultraofertas.mx/gana-puntos\nÚnete gratis: ultraofertas.mx/canales\n\n#Comunidad #Ofertas #Compartir #UltraOfertas",
+    "th": "⭐ Aquí compartir ofertas sí cuenta. Comparte ofertas, comenta y sube de nivel en la comunidad. Sin comprar nada.\n\nhttps://ultraofertas.mx/gana-puntos/?utm_source=threads&utm_medium=canal&utm_campaign=fun_puntos",
+    "tt": "Aquí compartir ofertas sí cuenta ⭐ Comparte ofertas, comenta y sube de nivel en la comunidad. Sin comprar nada. ultraofertas.mx/gana-puntos #Comunidad #Ofertas #Compartir",
+    "yt_titulo": "Aquí compartir ofertas sí cuenta",
+    "url": "https://ultraofertas.mx/gana-puntos/"
+   },
+   "b": {
+    "tg": "⭐ Comparte una oferta y sube de nivel\n\nTambién sumas por entrar cada día. Es gratis; los puntos son para subir de nivel, no se cambian por dinero.\n\n👉 https://ultraofertas.mx/gana-puntos/?utm_source=telegram&utm_medium=canal&utm_campaign=fun_puntos2\n\nÚnete gratis a nuestros canales: https://ultraofertas.mx/canales",
+    "wa": "⭐ *Comparte una oferta y sube de nivel*\n\nTambién sumas por entrar cada día. Es gratis; los puntos son para subir de nivel, no se cambian por dinero.\n\n👉 https://ultraofertas.mx/gana-puntos/?utm_source=whatsapp&utm_medium=canal&utm_campaign=fun_puntos2",
+    "ig": "⭐ Comparte una oferta y sube de nivel\n\nTambién sumas por entrar cada día. Es gratis; los puntos son para subir de nivel, no se cambian por dinero.\n\n¿Qué oferta compartirías hoy? 👇\n\n✍️ ultraofertas.mx/gana-puntos\nÚnete gratis: ultraofertas.mx/canales\n\n#Comunidad #Ofertas #Compartir #UltraOfertas",
+    "th": "⭐ Comparte una oferta y sube de nivel. Entra, comparte y sube de nivel en la comunidad.\n\nhttps://ultraofertas.mx/gana-puntos/?utm_source=threads&utm_medium=canal&utm_campaign=fun_puntos2",
+    "tt": "Comparte una oferta y sube de nivel ⭐ Entra, comparte y sube de nivel en la comunidad. ultraofertas.mx/gana-puntos #Comunidad #Ofertas #Compartir",
+    "yt_titulo": "Comparte una oferta y sube de nivel",
+    "url": "https://ultraofertas.mx/gana-puntos/"
+   }
+  },
+  "canales": {
+   "a": {
+    "tg": "📣 Hay ofertas que duran muy poquito\n\nÚnete a nuestro canal de Telegram o de WhatsApp y te llegan al celular. Es gratis, nadie ve tu número y te sales cuando quieras.\n\n👉 https://ultraofertas.mx/canales/?utm_source=telegram&utm_medium=canal&utm_campaign=fun_canales",
+    "wa": "📣 *Hay ofertas que duran muy poquito*\n\nÚnete a nuestro canal de Telegram o de WhatsApp y te llegan al celular. Es gratis, nadie ve tu número y te sales cuando quieras.\n\n👉 https://ultraofertas.mx/canales/?utm_source=whatsapp&utm_medium=canal&utm_campaign=fun_canales",
+    "ig": "📣 Hay ofertas que duran muy poquito\n\nÚnete a nuestro canal de Telegram o de WhatsApp y te llegan al celular. Es gratis, nadie ve tu número y te sales cuando quieras.\n\n¿Telegram o WhatsApp? 👇\n\n✍️ ultraofertas.mx/canales\nÚnete gratis: ultraofertas.mx/canales\n\n#Ofertas #Telegram #WhatsApp #UltraOfertas",
+    "th": "📣 Hay ofertas que duran muy poquito. Ofertas directo en tu celular, por Telegram o WhatsApp. Gratis y sin que nadie vea tu número.\n\nhttps://ultraofertas.mx/canales/?utm_source=threads&utm_medium=canal&utm_campaign=fun_canales",
+    "tt": "Hay ofertas que duran muy poquito 📣 Ofertas directo en tu celular, por Telegram o WhatsApp. Gratis y sin que nadie vea tu número. ultraofertas.mx/canales #Ofertas #Telegram #WhatsApp",
+    "yt_titulo": "Hay ofertas que duran muy poquito",
+    "url": "https://ultraofertas.mx/canales/"
+   },
+   "b": {
+    "tg": "📣 ¿Dónde ves las ofertas cuando salen?\n\nElige el canal que más uses: Telegram o WhatsApp. Gratis, y te sales cuando quieras.\n\n👉 https://ultraofertas.mx/canales/?utm_source=telegram&utm_medium=canal&utm_campaign=fun_canales2",
+    "wa": "📣 *¿Dónde ves las ofertas cuando salen?*\n\nElige el canal que más uses: Telegram o WhatsApp. Gratis, y te sales cuando quieras.\n\n👉 https://ultraofertas.mx/canales/?utm_source=whatsapp&utm_medium=canal&utm_campaign=fun_canales2",
+    "ig": "📣 ¿Dónde ves las ofertas cuando salen?\n\nElige el canal que más uses: Telegram o WhatsApp. Gratis, y te sales cuando quieras.\n\n¿Telegram o WhatsApp? 👇\n\n✍️ ultraofertas.mx/canales\nÚnete gratis: ultraofertas.mx/canales\n\n#Ofertas #Telegram #WhatsApp #UltraOfertas",
+    "th": "📣 ¿Dónde ves las ofertas cuando salen? Elige tu canal, Telegram o WhatsApp, y entérate cuando salgan.\n\nhttps://ultraofertas.mx/canales/?utm_source=threads&utm_medium=canal&utm_campaign=fun_canales2",
+    "tt": "¿Dónde ves las ofertas cuando salen? 📣 Elige tu canal, Telegram o WhatsApp, y entérate cuando salgan. ultraofertas.mx/canales #Ofertas #Telegram #WhatsApp",
+    "yt_titulo": "¿Dónde ves las ofertas cuando salen?",
+    "url": "https://ultraofertas.mx/canales/"
+   }
+  }
+ }
+}
