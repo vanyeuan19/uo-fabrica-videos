@@ -1,0 +1,78 @@
+{
+    "id": 32268,
+    "marca": "Samsung",
+    "modelo": "Galaxy S26 Ultra 512GB",
+    "antes": 37999,
+    "precio": 20559,
+    "color": "#3fb6ff",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/31eg5vlXsEL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41aLx96qxOL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41mWO2Va7jL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas el celular más potente?",
+            "voz": "¿Buscas el celular más potente con la tecnología más avanzada de Samsung?",
+            "sub": "¿Buscas el celular más potente con la tecnología más avanzada de Samsung?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Galaxy S26 Ultra 512GB",
+            "detalle": "Versión Nacional en Amazon México",
+            "voz": "Conoce el nuevo Samsung Galaxy S26 Ultra de quinientos doce gigabytes, ideal para quienes exigen el máximo rendimiento.",
+            "sub": "Conoce el nuevo Samsung Galaxy S26 Ultra de 512GB, ideal para quienes exigen el máximo rendimiento."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Cámara de 200 MP",
+                    "Fotos nocturnas con mayor claridad y menos ruido"
+                ],
+                [
+                    "",
+                    "Privacy Display",
+                    "Protege tu pantalla y oculta tus notificaciones"
+                ],
+                [
+                    "",
+                    "Snapdragon 8 Elite",
+                    "Procesador con inteligencia artificial integrada"
+                ]
+            ],
+            "voz": "Disfruta una cámara de doscientos megapíxeles para fotos nocturnas, pantalla con privacidad integrada y un potente procesador Snapdragon con inteligencia artificial.",
+            "sub": "Disfruta una cámara de 200 MP para fotos nocturnas, pantalla con privacidad integrada y un potente procesador Snapdragon con inteligencia artificial."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Fotografía",
+                "Gaming",
+                "Productividad"
+            ],
+            "voz": "Cómpralo ya en UltraOfertas punto eme equis y estrena lo mejor de la tecnología en México.",
+            "sub": "Cómpralo ya en UltraOfertas.mx y estrena lo mejor de la tecnología en México."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba treinta y siete mil novecientos noventa y nueve pesos. Hoy está en veinte mil quinientos cincuenta y nueve pesos. Te ahorras diecisiete mil cuatrocientos cuarenta.",
+            "sub": "Antes $37,999. Hoy $20,559. Te ahorras $17,440."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
