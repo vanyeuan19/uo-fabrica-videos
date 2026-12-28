@@ -1,0 +1,315 @@
+{
+ "estilos": {
+  "clip-ia-animal": {
+   "n": "Animales con clips de inteligencia artificial",
+   "d": "Gatos y perros de aspecto real que cuentan una historia corta con el producto."
+  },
+  "luz-ia": {
+   "n": "Luz animada con inteligencia artificial",
+   "d": "Luz con aspecto de película animada."
+  },
+  "recortes": {
+   "n": "Recortes de colores",
+   "d": "Luz recortada sobre fondos de color, con letras grandes y la foto del producto."
+  },
+  "objeto-realista": {
+   "n": "Objeto realista en 3D",
+   "d": "Una sola escena muy trabajada, dibujada con Blender."
+  },
+  "fieltro": {
+   "n": "Muñecos de fieltro",
+   "d": "Luz y su abuelo Chema como muñecos de tela."
+  },
+  "pixel": {
+   "n": "Videojuego de píxeles",
+   "d": "Luz y su abuelo como en una consola antigua."
+  },
+  "dibujo-documental": {
+   "n": "Documental dibujado",
+   "d": "Historias reales con dibujo plano y narradora. En corto, mediano y largo."
+  },
+  "historia-3d": {
+   "n": "Historia curiosa en 3D",
+   "d": "Muñequitos 3D que cuentan un dato curioso, con pregunta al final."
+  },
+  "biografia-3d": {
+   "n": "Biografía en 3D",
+   "d": "La vida de un inventor, con letras grandes al ritmo de la voz."
+  },
+  "cuento-3d": {
+   "n": "Cuento narrado en 3D",
+   "d": "Un cuento de casi dos minutos, sin producto."
+  },
+  "cartel-cupones": {
+   "n": "Cartel de cupones",
+   "d": "Los códigos en grande, con fondo de color."
+  },
+  "felicitacion": {
+   "n": "Felicitación en 3D",
+   "d": "Para fechas especiales."
+  },
+  "lista-ofertas": {
+   "n": "Lista de ofertas con billetes",
+   "d": "El reel automático de siempre: conteo o duelo de productos."
+  },
+  "resena-larga": {
+   "n": "Reseña larga",
+   "d": "Casi tres minutos sobre un solo producto."
+  }
+ },
+ "videos": [
+  {
+   "id": "854",
+   "titulo": "El gato, la caja y la casita",
+   "estilo": "clip-ia-animal",
+   "estado": "Salió el 27 de diciembre",
+   "seg": 32,
+   "ancho": 0,
+   "mp4": "sitio:uo-campana/s854-bbab14.mp4",
+   "img": "sala/p/854.jpg",
+   "v": 1
+  },
+  {
+   "id": "855",
+   "titulo": "El perrito y la llanta baja",
+   "estilo": "clip-ia-animal",
+   "estado": "Salió el 27 de diciembre",
+   "seg": 25,
+   "ancho": 0,
+   "mp4": "sitio:uo-campana/s855-eddcc0.mp4",
+   "img": "sala/p/855.jpg",
+   "v": 1
+  },
+  {
+   "id": "857",
+   "titulo": "El gato y la torre de platos",
+   "estilo": "clip-ia-animal",
+   "estado": "Programado para el 28 de diciembre, 11:30",
+   "seg": 26,
+   "ancho": 0,
+   "mp4": "sitio:uo-campana/s857-cfb74e.mp4",
+   "img": "sala/p/857.jpg",
+   "v": 1
+  },
+  {
+   "id": "851",
+   "titulo": "El gato que no quería agua quieta",
+   "estilo": "clip-ia-animal",
+   "estado": "Salió el 26 de diciembre",
+   "seg": 29,
+   "ancho": 0,
+   "mp4": "sitio:uo-campana/s851-a1e94a.mp4",
+   "img": "sala/p/851.jpg",
+   "v": 1
+  },
+  {
+   "id": "852",
+   "titulo": "Luz y el colibrí",
+   "estilo": "luz-ia",
+   "estado": "Salió el 27 de diciembre",
+   "seg": 18,
+   "ancho": 0,
+   "mp4": "sitio:uo-campana/s852-62c544.mp4",
+   "img": "sala/p/852.jpg",
+   "v": 1
+  },
+  {
+   "id": "858",
+   "titulo": "Luz y la silla callada",
+   "estilo": "recortes",
+   "estado": "Programado para el 28 de diciembre, 20:30",
+   "seg": 28,
+   "ancho": 0,
+   "mp4": "sitio:uo-campana/s858-26ef39.mp4",
+   "img": "sala/p/858.jpg",
+   "v": 1
+  },
+  {
+   "id": "853",
+   "titulo": "El resorte de colores",
+   "estilo": "objeto-realista",
+   "estado": "Salió el 26 de diciembre",
+   "seg": 14,
+   "ancho": 0,
+   "mp4": "sitio:uo-campana/s853-8868bd.mp4",
+   "img": "sala/p/853.jpg",
+   "v": 1
+  },
+  {
+   "id": "602",
+   "titulo": "¿Y si los Reyes no encuentran mi casa?",
+   "estilo": "fieltro",
+   "estado": "Programado para el 2 de enero",
+   "seg": 32,
+   "ancho": 0,
+   "mp4": "sitio:uo-campana/s602-4eb9ef.mp4",
+   "img": "sala/p/602.jpg",
+   "v": 1
+  },
+  {
+   "id": "701",
+   "titulo": "¿Siempre llegas tarde a las ofertas?",
+   "estilo": "pixel",
+   "estado": "Salió el 26 de diciembre",
+   "seg": 33,
+   "ancho": 0,
+   "mp4": "sitio:uo-campana/s701-cfcb7b.mp4",
+   "img": "sala/p/701.jpg",
+   "v": 1
+  },
+  {
+   "id": "702",
+   "titulo": "La carta dorada",
+   "estilo": "pixel",
+   "estado": "Salió el 27 de diciembre",
+   "seg": 43,
+   "ancho": 0,
+   "mp4": "sitio:uo-campana/s702-c3f493.mp4",
+   "img": "sala/p/702.jpg",
+   "v": 1
+  },
+  {
+   "id": "816",
+   "titulo": "La ensalada César es de Tijuana",
+   "estilo": "dibujo-documental",
+   "estado": "Salió el 25 de diciembre",
+   "seg": 58,
+   "ancho": 0,
+   "mp4": "sitio:uo-campana/s816-6d8551.mp4",
+   "img": "sala/p/816.jpg",
+   "v": 1
+  },
+  {
+   "id": "801",
+   "titulo": "¿El microondas nació por un dulce?",
+   "estilo": "dibujo-documental",
+   "estado": "Programado para el 30 de diciembre",
+   "seg": 170,
+   "ancho": 0,
+   "mp4": "sitio:uo-campana/s801-6fade1.mp4",
+   "img": "sala/p/801.jpg",
+   "v": 1
+  },
+  {
+   "id": "804",
+   "titulo": "Diez inventos que nacieron por accidente",
+   "estilo": "dibujo-documental",
+   "estado": "Salió el 25 de diciembre",
+   "seg": 527,
+   "ancho": 0,
+   "mp4": "sitio:uo-campana/s804-93a291-tg.mp4",
+   "img": "sala/p/804.jpg",
+   "v": 1
+  },
+  {
+   "id": "510",
+   "titulo": "El primer mouse era de madera",
+   "estilo": "historia-3d",
+   "estado": "Programado para el 28 de diciembre, 17:30",
+   "seg": 40,
+   "ancho": 0,
+   "mp4": "sitio:uo-campana/s510-9000bc.mp4",
+   "img": "sala/p/510.jpg",
+   "v": 1
+  },
+  {
+   "id": "511",
+   "titulo": "El lugar más hondo del mar",
+   "estilo": "historia-3d",
+   "estado": "Programado para el 29 de diciembre, 14:30",
+   "seg": 46,
+   "ancho": 0,
+   "mp4": "sitio:uo-campana/s511-b270da.mp4",
+   "img": "sala/p/511.jpg",
+   "v": 1
+  },
+  {
+   "id": "512",
+   "titulo": "Los patines sin freno",
+   "estilo": "historia-3d",
+   "estado": "Programado para el 29 de diciembre, 17:30",
+   "seg": 44,
+   "ancho": 0,
+   "mp4": "sitio:uo-campana/s512-ab2397.mp4",
+   "img": "sala/p/512.jpg",
+   "v": 1
+  },
+  {
+   "id": "856",
+   "titulo": "González Camarena y la tele a color",
+   "estilo": "biografia-3d",
+   "estado": "Salió el 27 de diciembre",
+   "seg": 53,
+   "ancho": 0,
+   "mp4": "sitio:uo-campana/s856-d8fbfd.mp4",
+   "img": "sala/p/856.jpg",
+   "v": 1
+  },
+  {
+   "id": "601",
+   "titulo": "El último regalo",
+   "estilo": "cuento-3d",
+   "estado": "Salió el 25 de diciembre",
+   "seg": 116,
+   "ancho": 0,
+   "mp4": "sitio:uo-campana/s601-e6ae32.mp4",
+   "img": "sala/p/601.jpg",
+   "v": 1
+  },
+  {
+   "id": "7001",
+   "titulo": "Cupones de Mercado Libre",
+   "estilo": "cartel-cupones",
+   "estado": "Salió el 27 de diciembre",
+   "seg": 27,
+   "ancho": 0,
+   "mp4": "sitio:uo-campana/s7001-01a4be.mp4",
+   "img": "sala/p/7001.jpg",
+   "v": 1
+  },
+  {
+   "id": "ano-2027",
+   "titulo": "Feliz Año Nuevo 2027",
+   "estilo": "felicitacion",
+   "estado": "Preparado para Año Nuevo",
+   "seg": 18,
+   "ancho": 0,
+   "mp4": "sitio:uo-campana/ano-2027.mp4",
+   "img": "sala/p/ano-2027.jpg",
+   "v": 1
+  },
+  {
+   "id": "ed-top5",
+   "titulo": "Top 5 de juguetes",
+   "estilo": "lista-ofertas",
+   "estado": "Hecho el 27 de diciembre",
+   "seg": 51,
+   "ancho": 0,
+   "mp4": "repo:salida/ed-top4-20261227-0936.mp4",
+   "img": "sala/p/ed-top5.jpg",
+   "v": 1
+  },
+  {
+   "id": "ed-duelo",
+   "titulo": "Duelo de productos",
+   "estilo": "lista-ofertas",
+   "estado": "Hecho el 27 de diciembre",
+   "seg": 33,
+   "ancho": 0,
+   "mp4": "repo:salida/ed-duelo-20261227-1006.mp4",
+   "img": "sala/p/ed-duelo.jpg",
+   "v": 1
+  },
+  {
+   "id": "largo-31872",
+   "titulo": "Colchón Restonic Fresh Foam",
+   "estilo": "resena-larga",
+   "estado": "Hecho el 27 de diciembre",
+   "seg": 171,
+   "ancho": 0,
+   "mp4": "sitio:uo-fab/largo/largo-31872-20261227-0950-o1imfi6raq.mp4",
+   "img": "sala/p/largo-31872.jpg",
+   "v": 1
+  }
+ ]
+}
