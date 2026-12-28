@@ -1,0 +1,62 @@
+{
+ "_ref": [
+  "banco",
+  "narradora"
+ ],
+ "0311": {
+  "mos": 4.427,
+  "viva": 3.84,
+  "texto": 1.0,
+  "oye": " Ay, no. Todavía no.",
+  "dur": 2.0
+ },
+ "0609": {
+  "mos": 4.391,
+  "viva": 5.01,
+  "texto": 1.0,
+  "oye": " Sí, fui yo, pero tu abuelo no puede saberlo.",
+  "dur": 3.52
+ },
+ "0705": {
+  "mos": 4.394,
+  "viva": 3.38,
+  "texto": 1.0,
+  "oye": " Nos mudamos al otro día y me llevé la llave en la bolsa sin querer.",
+  "dur": 4.49
+ },
+ "0806": {
+  "mos": 4.278,
+  "viva": 5.65,
+  "texto": 1.0,
+  "oye": " ¡Mira! En el suelo, un botón, una cuchara, mi arete.",
+  "dur": 4.55
+ },
+ "1003": {
+  "mos": 4.118,
+  "viva": 3.7,
+  "texto": 1.0,
+  "oye": " Entonces, ¿qué hacemos?",
+  "dur": 1.24
+ },
+ "1208": {
+  "mos": 4.241,
+  "viva": 4.69,
+  "texto": 1.0,
+  "oye": " Está girando, está girando.",
+  "dur": 2.24
+ },
+ "p5": {
+  "mos": 4.423,
+  "viva": 4.61,
+  "texto": 1.0,
+  "oye": " ¿Lo usarías diario o no más para las bodas?",
+  "dur": 2.57
+ },
+ "k5": {
+  "mos": 4.24,
+  "viva": 4.39,
+  "texto": 1.0,
+  "oye": " Son unos audífonos sony con cancelación de ruido.",
+  "dur": 2.67
+ }
+}
