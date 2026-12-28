@@ -22,7 +22,7 @@ function uog_fotos($campo, $max) {
         if (count($o) >= $max) { break; }
         if (!$t || !is_uploaded_file($t) || filesize($t) > 8 * MB_IN_BYTES) { continue; }
         $z = @getimagesize($t); if (!$z || !in_array($z[2], array(IMAGETYPE_JPEG, IMAGETYPE_PNG, IMAGETYPE_WEBP), true) || $z[0] * $z[1] > 40000000) { continue; }
-        $im = @imagecreatefromstring(file_get_contents($t)); if (!$im) { continue; }
+        uog_mem(); $im = @imagecreatefromstring(file_get_contents($t)); if (!$im) { continue; }
         $k = min(1, 1600 / max($z[0], $z[1])); $w = max(1, (int) ($z[0] * $k)); $h = max(1, (int) ($z[1] * $k)); $n = imagecreatetruecolor($w, $h); imagefill($n, 0, 0, imagecolorallocate($n, 255, 255, 255)); imagecopyresampled($n, $im, 0, 0, 0, 0, $w, $h, $z[0], $z[1]);
         $f = wp_generate_password(24, false) . '.jpg'; if (imagejpeg($n, UOG_PRIV . '/' . $f, 82)) { $o[] = array('f' => $f, 'h' => md5_file(UOG_PRIV . '/' . $f)); }
     }
