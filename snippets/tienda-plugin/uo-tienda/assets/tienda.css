@@ -80,3 +80,4 @@ body.uot{background:var(--fo)!important;color:var(--ti);font-family:"Inter",syst
 .ut-sincobro .wc-block-components-totals-shipping .wc-block-components-totals-item__value,.ut-sincobro .wc-block-components-totals-shipping .wc-block-components-totals-item__description{font-size:0}.ut-sincobro .wc-block-components-totals-shipping .wc-block-components-totals-item__value *{display:none}.ut-sincobro .wc-block-components-totals-shipping .wc-block-components-totals-item__value:after{content:"Por confirmar";font-size:15px;font-weight:600}
 .ut-sincobro .wc-block-checkout__shipping-option,.ut-sincobro .wc-block-checkout__payment-method,.ut-sincobro .wc-block-components-checkout-place-order-button{display:none!important}
 @media(max-width:950px){.uoh-q select{display:none}}
+.uot .wp-block-woocommerce-empty-cart-block .wp-element-button,.uot .wp-block-woocommerce-empty-cart-block .wp-block-button__link{background:var(--ti);color:#fff;border-radius:12px}

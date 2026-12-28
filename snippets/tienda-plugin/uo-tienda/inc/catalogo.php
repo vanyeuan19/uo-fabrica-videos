@@ -99,3 +99,4 @@ add_action('woocommerce_before_single_product', function () {
 add_filter('body_class', function ($c) { if (!uot_cobro_listo()) { $c[] = 'ut-sincobro'; } return $c; });
 /* Las existencias son las del proveedor: decimos cuántas quedan solo cuando son pocas. */
 add_filter('pre_option_woocommerce_stock_format', function () { return 'low_amount'; });
+add_filter('render_block_woocommerce/empty-cart-block', function ($h) { return str_replace(array('Your cart is currently empty!', 'Your cart is empty'), 'Tu carrito está vacío', $h); });
