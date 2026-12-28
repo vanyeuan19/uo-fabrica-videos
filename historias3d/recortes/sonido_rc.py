@@ -1,0 +1,47 @@
+"""Tiempos y sonido de los «Recortes» con voces del banco (sale del sonido858.py, ahora para cualquier id de la tabla R).
+uso: sonido_rc.py <id>  → recortes/tiempos<id>.json y /tmp/rc/<id>.m4a"""
+import os,json,sys
+ID=sys.argv[1];AQ=os.path.dirname(os.path.abspath(__file__));os.chdir(AQ+'/..');os.makedirs('/tmp/rc',exist_ok=True);exec(open('sonido.py').read().split('# uso:')[0])
+def leer(f):
+    x=np.frombuffer(subprocess.run(['ffmpeg','-loglevel','error','-i',f,'-af','highpass=f=80,acompressor=threshold=-20dB:ratio=3:attack=8:release=120','-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True,check=True).stdout,np.float32).copy()
+    k=np.where(np.abs(x)>.012)[0];x=x[max(0,k[0]-900):k[-1]+2600];r=np.sqrt(np.mean(x[np.abs(x)>.02]**2));return x*(.15/r)
+# ini: cuándo entra la primera voz; hue: silencio después de cada una; cor: (voz con la que empieza cada escena, adelanto); pulso y acordes de la música
+R={'860':dict(ini=1.25,hue=[.35,.6,.35,.6,.35,.6,.25],cor=[(1,.2),(2,.45),(3,.2),(4,.45),(5,.2),(6,.3)],cierre=('c12','c21'),bpm=112,A=[(45,57,60,64),(50,57,62,65),(43,55,59,62),(48,55,60,64)],M=[69,None,72,None,71,69,None,None,74,None,72,None,71,None,67,None]),
+   '861':dict(ini=1.0,hue=[.3,.6,.4,.6,.45,.7,.25],cor=[(2,.45),(3,.25),(4,.4),(5,.3),(6,.3)],cierre=('l13','l21'),bpm=100,A=[(41,57,60,65),(43,58,62,67),(48,55,60,64),(41,57,60,65)],M=[77,None,76,77,None,72,None,None,74,None,72,74,None,70,69,None])}[ID]
+v=[leer(f'voces/{ID}/0{i}.wav') for i in range(1,7)]+[leer(f'voces/cierre/{k}.wav') for k in R['cierre']];d=[len(x)/SR for x in v];a=[R['ini']]
+for i in range(7):a.append(a[-1]+d[i]+R['hue'][i])
+D=round(a[7]+d[7]+1.0,3);s=[0]+[round(a[i]-k,3) for i,k in R['cor']];T=dict(D=D,a=[round(x,3) for x in a],d=[round(x,3) for x in d],s=s);json.dump(T,open(AQ+f'/tiempos{ID}.json','w'));print(T)
+N=int(D*SR);voz=np.zeros(N)
+for x,q in zip(v,a):i=int(q*SR);x=x[:N-i];voz[i:i+len(x)]+=x
+fx=np.zeros((N,2));bed=np.zeros((N,2))
+def papel(dd=.34,k=5200):
+    n=int(dd*SR);x=lp(rng.normal(size=n),k)-lp(rng.normal(size=n),900);g=np.interp(np.arange(n),np.linspace(0,n,28),rng.uniform(.15,1,28));return x*g*np.sin(np.pi*np.arange(n)/n)**.6
+def pum():x=tt(.28);return np.sin(2*np.pi*(120*x-120*x*x))*np.exp(-x*17)+lp(rng.normal(size=len(x)),2600)*np.exp(-x*75)*.8
+def clanc(f=900,dd=.7):
+    x=tt(dd);return sum(np.sin(2*np.pi*f*k*x+k)*np.exp(-x*(6+3*j))*g for j,(k,g) in enumerate(((1,.6),(1.51,.5),(2.37,.45),(3.18,.3),(4.6,.2))))+lp(rng.normal(size=len(x)),7000)*np.exp(-x*90)*.6
+def grillo():x=tt(.34);return np.sin(2*np.pi*4300*x)*(np.sin(2*np.pi*26*x)>0)*np.exp(-((x-.17)/.11)**2)
+def ding(f,dd=1.1):x=tt(dd);return (np.sin(2*np.pi*f*x)+.4*np.sin(2*np.pi*f*2.01*x)*np.exp(-x*4)+.2*np.sin(2*np.pi*f*3.9*x)*np.exp(-x*9))*np.exp(-x*3.4)
+for q in s[1:]:put(fx,papel(),q,.30)
+if ID=='860':
+    for q,f,g in((.02,820,.34),(.20,1130,.25),(.46,700,.32),(.62,1310,.2),(.86,930,.26)):put(fx,clanc(f),q,g,rng.uniform(-.3,.3));put(fx,pum(),q,.3)
+    for j in range(6):put(fx,clanc(620+140*(j*5%6)),s[1]+.10+.10*j,.24-.02*j,-.3+.12*j)
+    for j in range(7):put(fx,pluck(700+90*j),s[2]+.35+.07*j,.12)
+    for q in(0,.55,1.1):put(fx,grillo(),s[4]+.30+q,.16,.4)
+    put(fx,clanc(1500,.5),a[5]+d[5]+.02,.16)
+else:
+    put(fx,pum(),.03,.6);[put(fx,pum(),.35+.33*j,.3) for j in range(2)]
+    for q in(.16,.44,.72):put(fx,pluck(880+500*q),a[2]+d[2]*q,.25);put(fx,pum(),a[2]+d[2]*q,.35)
+    [put(fx,pluck(f),s[2]+.15+j*.09,.16) for j,f in enumerate((659,784,988))]
+    [put(fx,pum(),a[4]+d[4]*.62,.6)]
+    put(fx,ding(988),a[5]+d[5]+.02,.30);put(fx,ding(784),a[5]+d[5]+.36,.30)
+for q in(.05,.35):put(fx,pum(),s[-1]+q,.4)
+b=60/R['bpm'];hz=lambda m:440*2**((m-69)/12);k=.1;n=0;A,M=R['A'],R['M']
+while k<D-.5:
+    c=A[(n//8)%4];h=n%8;x=tt(.42);w=.18 if ID=='860' and s[4]<=k<a[5]-.05 else 1  # en el «silencio sospechoso» la música casi se calla
+    if h in(0,4):put(bed,np.tanh(1.6*np.sin(2*np.pi*hz(c[0])*x))*np.exp(-x*6)*np.minimum(1,x*200),k,.42*w)
+    if h in(2,6):x=tt(.12);put(bed,(lp(rng.normal(size=len(x)),5200)-lp(rng.normal(size=len(x)),1100))*np.exp(-x*36),k,.32*w,.15)
+    if h%2:[put(bed,pluck(hz(m+12)),k+z*.008,.11*w,.35*(z-1)) for z,m in enumerate(c[1:])]
+    if M[n%16]:put(bed,pluck(hz(M[n%16])),k,.17*w,.2)
+    k+=b/2;n+=1
+ev=np.sqrt(np.convolve(voz**2,np.ones(6000)/6000,'same'));du=1-.55*np.clip(ev/.06,0,1);bed/=np.abs(bed).max()
+fin(bed*du[:,None]*.30+fx*.8+voz[:,None]*1.15,D,f'/tmp/rc/{ID}.m4a',.7)
