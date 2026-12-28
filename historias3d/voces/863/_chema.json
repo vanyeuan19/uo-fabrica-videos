@@ -1,0 +1,27 @@
+{
+ "_ref": [
+  "banco",
+  "chema"
+ ],
+ "01": {
+  "mos": 4.34,
+  "viva": 5.56,
+  "texto": 1.0,
+  "oye": " ¿Luz?  ¿Dónde quedó mi taza?",
+  "dur": 2.6
+ },
+ "04": {
+  "mos": 3.934,
+  "viva": 4.89,
+  "texto": 1.0,
+  "oye": " ¿Y a qué hora me la entregan?",
+  "dur": 1.49
+ },
+ "06": {
+  "mos": 4.194,
+  "viva": 7.67,
+  "texto": 1.0,
+  "oye": " Carísimo. Pero qué buen servicio.",
+  "dur": 2.48
+ }
+}
