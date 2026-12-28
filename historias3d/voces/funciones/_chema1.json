@@ -1,0 +1,111 @@
+{
+ "_ref": [
+  "banco",
+  "chema"
+ ],
+ "alertasa": {
+  "mos": 4.264,
+  "viva": 5.17,
+  "texto": 1.0,
+  "oye": " ¿Esperas a que baje de precio?  Nosotros lo vigilamos por ti.",
+  "dur": 4.29
+ },
+ "alertasb": {
+  "mos": 3.804,
+  "viva": 5.24,
+  "texto": 1.0,
+  "oye": " Ya no andes revisando el precio a cada rato.",
+  "dur": 2.46
+ },
+ "alertas1": {
+  "mos": 4.23,
+  "viva": 4.49,
+  "texto": 1.0,
+  "oye": " Pega el enlace del producto y escribe cuánto quieres pagar.",
+  "dur": 3.45
+ },
+ "alertas2": {
+  "mos": 4.131,
+  "viva": 4.07,
+  "texto": 1.0,
+  "oye": " Revisamos el precio varias veces al día, en la mayoría de las tiendas.",
+  "dur": 4.2
+ },
+ "alertas3": {
+  "mos": 4.229,
+  "viva": 6.26,
+  "texto": 1.0,
+  "oye": " Cuando llegue a tu precio, te avisamos por Telegram o por correo.",
+  "dur": 3.77
+ },
+ "bloga": {
+  "mos": 4.358,
+  "viva": 5.51,
+  "texto": 1.0,
+  "oye": " ¿Cuál pantalla te conviene? Eso también te lo explicamos.",
+  "dur": 3.74
+ },
+ "blogb": {
+  "mos": 3.912,
+  "viva": 5.3,
+  "texto": 1.0,
+  "oye": " Antes de comprar, échale una leída.",
+  "dur": 2.61
+ },
+ "blog1": {
+  "mos": 4.259,
+  "viva": 4.1,
+  "texto": 1.0,
+  "oye": " En el blog hay guías para elegir mejor explicadas bien fácil.",
+  "dur": 3.44
+ },
+ "blog2": {
+  "mos": 4.033,
+  "viva": 4.84,
+  "texto": 1.0,
+  "oye": " También noticias de ahorro, promociones bancarias y viajes.",
+  "dur": 3.89
+ },
+ "blog3": {
+  "mos": 4.257,
+  "viva": 5.37,
+  "texto": 1.0,
+  "oye": " Busca tu tema y lo lees en unos minutos.",
+  "dur": 2.63
+ },
+ "puntosa": {
+  "mos": 4.352,
+  "viva": 5.15,
+  "texto": 1.0,
+  "oye": " Te gusta compartir ofertas? Aquí sí cuenta.",
+  "dur": 3.12
+ },
+ "puntosb": {
+  "mos": 4.219,
+  "viva": 4.8,
+  "texto": 1.0,
+  "oye": " Comparte una oferta y sube de nivel.",
+  "dur": 2.84
+ },
+ "puntos1": {
+  "mos": 4.125,
+  "viva": 4.84,
+  "texto": 1.0,
+  "oye": " Ganas puntos por publicar ofertas, comentar o avisar que una ya termino.",
+  "dur": 4.38
+ },
+ "puntos2": {
+  "mos": 3.943,
+  "viva": 4.88,
+  "texto": 1.0,
+  "oye": " También por entrar cada día.",
+  "dur": 1.57
+ },
+ "puntos3": {
+  "mos": 4.286,
+  "viva": 5.56,
+  "texto": 1.0,
+  "oye": " No tienes que comprar nada.  Los puntos son para subir de nivel.",
+  "dur": 4.23
+ }
+}
