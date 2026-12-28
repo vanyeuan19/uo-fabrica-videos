@@ -288,7 +288,7 @@
             "wa": "ok",
             "youtube UltraOfertasMX": "ERROR va otro día (1 por día)",
             "youtube ProductosTop by UltraOfertas": "ERROR va otro día (1 por día)",
-            "tiktok ultraofertas.mx": "scheduled "
+            "tiktok ultraofertas.mx": "sending "
         },
         "813": {
             "tg": "ok",
@@ -858,9 +858,16 @@
             "n": 1,
             "ok": 1,
             "t": "2026-12-29 11:30"
+        },
+        "861": {
+            "k": "f18fc94e23937c90f422f933b1358388",
+            "n": 1,
+            "ok": 1,
+            "t": "2026-12-29 20:30"
         }
     },
     "registro": [
+        "2026-12-28 18:11 · #861 programado",
         "2026-12-28 18:06 · #860 programado",
         "2026-12-28 18:00 · #860 programado",
         "2026-12-28 16:01 · #703 programado",
@@ -884,7 +891,6 @@
         "2026-12-27 19:51 · #511 programado",
         "2026-12-27 19:37 · #512 voz: lista",
         "2026-12-27 19:32 · #512 voz: ERROR voz: gemini-2.5-flash-preview-tts: 429 | gemini-3.1-flash-tts-preview: 429 | gemini-2.5-pro-preview-tts: 429",
-        "2026-12-27 19:28 · #511 voz: lista",
-        "2026-12-27 18:11 · #858 programado"
+        "2026-12-27 19:28 · #511 voz: lista"
     ]
 }
