@@ -1,0 +1,69 @@
+{
+ "_ref": [
+  "banco",
+  "narradora"
+ ],
+ "0302": {
+  "mos": 3.906,
+  "viva": 5.11,
+  "texto": 1.0,
+  "oye": " ¡Ay! ¿De dónde sacaste eso?",
+  "dur": 2.14
+ },
+ "0601": {
+  "mos": 4.462,
+  "viva": 4.41,
+  "texto": 1.0,
+  "oye": " Buenos días, hoy vamos a escribir una carta.",
+  "dur": 2.71
+ },
+ "0611": {
+  "mos": 3.622,
+  "viva": 3.3,
+  "texto": 1.0,
+  "oye": " porque yo rompí el carrusel.",
+  "dur": 1.55
+ },
+ "0707": {
+  "mos": 4.339,
+  "viva": 4.41,
+  "texto": 0.75,
+  "oye": " ¿Qué? ¿23 años creyendo eso?",
+  "dur": 2.63
+ },
+ "0809": {
+  "mos": 3.501,
+  "viva": 5.38,
+  "texto": 0.955,
+  "oye": " Es una orraca y mira su nido.",
+  "dur": 2.83
+ },
+ "1010": {
+  "mos": 4.126,
+  "viva": 5.6,
+  "texto": 1.0,
+  "oye": " ¿Qué pasa?",
+  "dur": 0.74
+ },
+ "p1": {
+  "mos": 4.422,
+  "viva": 4.75,
+  "texto": 0.964,
+  "oye": " Este reloj tiene una maña.  ¡COME LUS!",
+  "dur": 2.89
+ },
+ "k1": {
+  "mos": 3.9,
+  "viva": 3.91,
+  "texto": 1.0,
+  "oye": " El taladro del vecino.",
+  "dur": 1.46
+ },
+ "k6": {
+  "mos": 4.3,
+  "viva": 4.61,
+  "texto": 1.0,
+  "oye": " Se conectan a dos aparatos a la vez, tu celular y tu compu.",
+  "dur": 3.83
+ }
+}
