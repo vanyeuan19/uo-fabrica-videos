@@ -1,0 +1,76 @@
+{
+ "_ref": [
+  "banco",
+  "chema"
+ ],
+ "monitora": {
+  "mos": 3.921,
+  "viva": 5.14,
+  "texto": 1.0,
+  "oye": " ¿Será buena esa rebaja?  Vamos a revisarla.",
+  "dur": 3.4
+ },
+ "monitorb": {
+  "mos": 4.262,
+  "viva": 5.16,
+  "texto": 1.0,
+  "oye": " miles de precios vigilados en una sola página.",
+  "dur": 3.19
+ },
+ "monitor1": {
+  "mos": 4.335,
+  "viva": 5.25,
+  "texto": 1.0,
+  "oye": " Vigilamos los precios de las tiendas más conocidas, todos los días.",
+  "dur": 4.25
+ },
+ "monitor2": {
+  "mos": 4.296,
+  "viva": 4.85,
+  "texto": 1.0,
+  "oye": " busca un producto o pega su enlace.",
+  "dur": 2.66
+ },
+ "monitor3": {
+  "mos": 4.24,
+  "viva": 5.05,
+  "texto": 1.0,
+  "oye": " Ahí ves las rebajas de hoy y los precios más bajos que hemos registrado.",
+  "dur": 4.59
+ },
+ "usaa": {
+  "mos": 4.196,
+  "viva": 4.97,
+  "texto": 1.0,
+  "oye": " ¿Tienes familia en Estados Unidos? Pásale este dato.",
+  "dur": 3.27
+ },
+ "usab": {
+  "mos": 4.191,
+  "viva": 4.4,
+  "texto": 1.0,
+  "oye": " Comprar en Estados Unidos, pero en español.",
+  "dur": 2.55
+ },
+ "usa1": {
+  "mos": 4.319,
+  "viva": 5.55,
+  "texto": 1.0,
+  "oye": " Hicimos una página para buscar en varias tiendas de allá, en español.",
+  "dur": 4.06
+ },
+ "usa2": {
+  "mos": 4.251,
+  "viva": 5.14,
+  "texto": 1.0,
+  "oye": " Hay ideas por temporada y los precios vienen en dólares.",
+  "dur": 3.69
+ },
+ "usa3": {
+  "mos": 4.1,
+  "viva": 3.51,
+  "texto": 1.0,
+  "oye": " y la compra la haces directo con la tienda.",
+  "dur": 2.25
+ }
+}
