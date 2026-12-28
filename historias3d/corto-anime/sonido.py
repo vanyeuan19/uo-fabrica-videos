@@ -44,6 +44,7 @@ def ballena(d, a, b, c):
 # ---------- ambiente ----------
 v = fil(rng.normal(size=N), 160, 900)*(.55+.45*np.sin(2*np.pi*.13*np.arange(N)/SR)); e = np.interp(np.arange(N)/SR, [0, .8, I[3], I[6], I[7], I[8], I[10], I[10]+1, FIN, FIN+.4], [0, .9, .8, .5, .7, .6, .5, .30, .25, 0]); pon(fx, v*e, 0, .16, -.2); pon(fx, np.roll(v, 9000)*e, 0, .16, .2)
 def grillo(t0, p): t = tt(.32); pon(fx, np.sin(2*np.pi*4300*t)*(np.sin(2*np.pi*31*t) > 0)*np.hanning(len(t)), t0, .012, p)
+pon(fx, soplo(2.4, 260, 1100, .3), 0, .9)
 [grillo(q, (-.7, .6)[i % 2]) for i, q in enumerate(np.arange(.3, I[3]+.6, .47))]
 # ---------- música (re menor -> re mayor) ----------
 pon(eco, cuerdas([38, 45, 50], I[3]+1.6, 1.8, .6, 900), 0, .60); pon(eco, cuerdas([62, 65, 69], 4.4, 2., 1.4, 2200), I[1]+1.0, .22)

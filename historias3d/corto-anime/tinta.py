@@ -78,9 +78,12 @@ def lineas(x, cx, cy, t, col=(1, 1, 1), n=90, r0=.34, fu=.9, gr=1., sem=0):
     h, w = x.shape[:2]; R = np.random.default_rng(int(t*12)*7+sem); m = np.zeros((h, w), np.float32); cx, cy = cx*w, cy*h; L = hypot(w, h)
     for i in range(n): a = R.uniform(0, 2*pi); d = L*(r0+R.uniform(0, .20)); g = R.uniform(.0025, .010)*gr; p = np.array([(cx+d*cos(a), cy+d*sin(a)), (cx+L*cos(a-g), cy+L*sin(a-g)), (cx+L*cos(a+g), cy+L*sin(a+g))]); cv2.fillPoly(m, [(p*16).astype(np.int32)], 1., cv2.LINE_AA, 4)
     return x*(1-m[..., None]*fu)+np.array(col, np.float32)*m[..., None]*fu
-def impacto(x, a, b, cx, cy, t, inv=False):
+def impacto(x, a, b, cx, cy, t, inv=False, p=None):
     """cuadro de impacto: dos tintas y rayas"""
-    y = cv2.GaussianBlur(x@np.array([.299, .587, .114], np.float32), (0, 0), x.shape[0]/1920*4); m = sm(.42, .45, y)[..., None]; m = 1-m if inv else m; q = H(a)*(1-m)+H(b)*m; return lineas(q, cx, cy, t, H(b) if not inv else H(a), 120, .26, 1, 1.5, 3)
+    y = cv2.GaussianBlur(x@np.array([.299, .587, .114], np.float32), (0, 0), x.shape[0]/1920*4); m = sm(.42, .45, y)[..., None]; m = 1-m if inv else m
+    if p is not None:   # figura recortada: fondo de un color, persona del otro, con sus luces y contornos
+        fi = cv2.GaussianBlur((np.round(p['id']) >= 50).astype(np.float32), (0, 0), 1.); lu = sm(.10, .2, p['luz']); bo = bordes(p, (20,), 1.6); fg = np.clip(1-lu+bo, 0, 1); m = ((1-fi)+fi*(1-fg))[..., None]; m = 1-m if inv else m
+    q = H(a)*(1-m)+H(b)*m; return lineas(q, cx, cy, t, H(b) if not inv else H(a), 120, .26, 1, 1.5, 3)
 def grafo(x, P, col, r, cam, ojo, k=1.):
     """puntos del mundo como manchitas de color (pétalos, chispas)"""
     return x

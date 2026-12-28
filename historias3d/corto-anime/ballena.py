@@ -99,9 +99,9 @@ class Ballena:
         # aleta del lomo
         din('lomo', b.dorsal, b.m2, caras(8, 12), idx+1, 'ballena')
         # ojo
-        a = np.linspace(0, pi, 14); p = np.linspace(0, 2*pi, 28, endpoint=False); b.esf = np.stack([np.sin(a)[:, None]*np.cos(p)[None], np.sin(a)[:, None]*np.sin(p)[None], np.repeat(np.cos(a)[:, None], 28, 1)], -1)
+        a = np.linspace(0, pi, 26); p = np.linspace(0, 2*pi, 56, endpoint=False); b.esf = np.stack([np.sin(a)[:, None]*np.cos(p)[None], np.sin(a)[:, None]*np.sin(p)[None], np.repeat(np.cos(a)[:, None], 56, 1)], -1)
         for lado in (1, -1):
-            for nm, r, dz, c, lz in (('parpado', 1.5, -.62, '#3d47a4', 0), ('blanco', 1.22, -.22, '#d9c8f0', 0), ('iris', .98, .20, '#f0a62c', 0), ('pupila', .62, .52, '#140a30', 0), ('brillo', .15, .92, '#ffffff', 1.5)): din(nm, lambda t, l=lado, r=r, dz=dz, nm=nm: b.ojos(t, l, r, dz, nm), mat(c, luz=lz), caras(14, 28, False), idx+2+('parpado', 'blanco', 'iris', 'pupila', 'brillo').index(nm), 'ballena')
+            for nm, r, dz, c, lz in (('parpado', 1.5, -.62, '#3d47a4', 0), ('blanco', 1.22, -.22, '#d9c8f0', 0), ('iris', .98, .20, '#f0a62c', 0), ('pupila', .62, .52, '#140a30', 0), ('brillo', .15, .92, '#ffffff', 1.5)): din(nm, lambda t, l=lado, r=r, dz=dz, nm=nm: b.ojos(t, l, r, dz, nm), mat(c, luz=lz), caras(26, 56, False), idx+2+('parpado', 'blanco', 'iris', 'pupila', 'brillo').index(nm), 'ballena')
     def tela(b):
         W, H = 1024, 512; s1 = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); c = cairo.Context(s1); c.set_source_rgb(.275, .314, .69); c.paint(); s2 = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); g = cairo.Context(s2); g.set_source_rgb(0, 0, 0); g.paint(); g.set_line_cap(cairo.LINE_CAP_ROUND)
         for i in range(9):

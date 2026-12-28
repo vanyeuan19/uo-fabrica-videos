@@ -39,9 +39,9 @@ def cerro_pueblo(e=1.): N.cerro((0, 0, 0), 11.5, 60, mat('#5b4aa0'), 5, mp=mat('
 class P1:
     dur = 4.3; luz = (-.35, .75, .45)
     def monta(s): m = mat('#ffffff'); N.mar(m, -190, 190, 26, 560, -17, 17, 3, crece=.0022); N.mar(m, -40, 40, -18, 22, -26, 12, 9); cerro_pueblo()
-    def cuadro(s, t): k = sm(0, 4.6, t); return (-13+7*k, -74+17*k, 9.5-3*k), (1.5, 40, 17-1.5*k), 30, 0
+    def cuadro(s, t): k = sm(-.6, 4.6, t); u = 1-(1-min(1, t/2.2))**3; return (-15+9*k, -66+16*k, -15.5+23.5*u-1.5*k), (1.0, 40, 3+13.5*u-2*k), 30, .02*(1-u)
     def estilo(s, t): return {**NOCHE, 'sol': None}
-    def post(s, x, t, p): return x*sm(-.1, .7, t)
+    def post(s, x, t, p): return x
 # ---------- 2: en la orilla ----------
 def ledge(): N.cerro((0, -4.2, -.2), 6.3, 30, mat('#5b4aa0'), 8, cae=.4, mp=mat('#27566e')); N.maguey((-2.0, -.3, 0), 1.25, 3); N.maguey((1.9, .9, 0), .85, 5); N.maguey((-1.2, 1.9, 0), .6, 6)
 class P2:
@@ -64,13 +64,13 @@ class P3:
         def pn(t):
             a = sm(.15, .75, t); k = sm(.95, 1.25, t); so = t >= 1.33; v = .010*sin(40*t)*so; return dict(pos=(-.03-.05*so, 0, 0), giro=pi/2-.16, incl=.07*a*(1-k)-.10*k, cab=(0, -.03+.10*a*(1-k)-.05*k, 0), mD=(-.082, -.24, .77+.14*k+v), mI=(.082, -.24, .77+.14*k+v), rD=((.5, -.75, .1), (-.55, -.3, .4)), rI=((-.5, -.75, .1), (.55, -.3, .4)), ojo=1.05-.98*sm(.85, 1.15, t), sonrisa=.45 if not so else .1, ceja=.2-1.1*k, sopla=t > 1.0, viento=1.1+.9*so, dv=(-1, .15, .12), mira=(.0, .2), codo=(1.0, .1, -.7))
         s.n = Persona('nina', pn, idx=50); caracol(lambda t: conch(s.n, t, .25+.22*sm(.95, 1.25, t), -.122, .80+.128*sm(.95, 1.25, t), .20))
-    def cuadro(s, t): k = sm(0, 1.3, t); g = golpe(t, s.T0, .012, 3.5); b = .10*sm(1.35, 1.5, t); return (.155+.01*k, -1.62+.16*k-b, .98+g), (.155, 0, .945+g*2), 60, g*.6
+    def cuadro(s, t): k = sm(0, 1.3, t); g = golpe(t, s.T0, .012, 3.5); b = .10*sm(1.35, 1.5, t); cx = .125-.095*sm(.85, 1.3, t); return (cx, -1.64+.14*k-b, .98+g), (cx, 0, .955+g*2), 59, g*.6
     def estilo(s, t): k = sm(1.30, 1.42, t)*(1-.6*sm(1.6, 2.6, t)); return {**NOCHE, 'gan': 1.75, 'sombra': '#4a4a96', 'media': '#8f8fe0', 'claro': '#d9d6ff', 'sol': None, 'niebla': (20, 160, .8), 'rimk': .5+.5*k, 'cielo': [(a, hexm(c, '#1fd6c4', .35*k)) for a, c in NOCHE['cielo']]}
     def post(s, x, t, p):
         i = round((t-s.T0)*FPS); 
-        if i in (0, 1): return T.impacto(x, '#0b0d33', '#f4fbff', .86, .40, t)
-        if i in (2, 3): return T.impacto(x, '#12103a', '#35f0d8', .86, .40, t, True)
-        if i > 3: x = T.lineas(x, .84, .40, t, T.H('#c9fff6'), 80, .30+.10*sm(1.5, 2.6, t), .75*(1-.55*sm(1.6, 2.7, t)))
+        if i in (0, 1): return T.impacto(x, '#0b0d33', '#f4fbff', .80, .40, t, False, p)
+        if i in (2, 3): return T.impacto(x, '#12103a', '#35f0d8', .80, .40, t, True, p)
+        if i > 3: x = T.lineas(x, .78, .40, t, T.H('#c9fff6'), 80, .30+.10*sm(1.5, 2.6, t), .75*(1-.55*sm(1.6, 2.7, t)))
         return x
 # ---------- 4: la llamada cruza el mar de nubes ----------
 class P4:
@@ -94,11 +94,11 @@ class P5:
     def monta(s):
         m = mat('#ffffff'); s.n = N.mar(m, -120, 120, -40, 380, -14, 12, 7, crece=.0025); s.z = [o.location.z for o in s.n]
         s.x = lambda t: 32+60*t
-        def f(x, t): u = s.x(t)-x; return AR([-.42*u+10*sin(u*.02), u, -17.5+5.0*math.exp(-((x-60)/26)**2)*sm(.2, 1.0, t)-.0022*(x-60)**2])
+        def f(x, t): u = s.x(t)-x; return AR([-.42*u+10*sin(u*.02), u, -15.5+6.5*math.exp(-((x-60)/26)**2)*sm(.2, 1.0, t)-.0022*(x-60)**2])
         s.b = ballena(f, aleta=lambda t: (-.15, .6)); N.maguey((0, 0, -90), .1)
     def cuadro(s, t):
         ola(s.b.m, 1.3, 1.5); ola(s.b.ma, 5, 1.4); c = s.b.cur(56, t)
-        for o, z in zip(s.n, s.z): dx, dy = o.location.x-c[0]+.42*(o.location.y-c[1]), o.location.y-c[1]; q = math.exp(-(dx/13)**2)*(1/(1+math.exp(-(dy+48)/9)))*(1/(1+math.exp((dy-40)/7))); o.location.z = z+3.5*math.exp(-((abs(dx)-17)/8)**2-(dy/46)**2)-10*q
+        for o, z in zip(s.n, s.z): dx, dy = o.location.x-c[0]+.42*(o.location.y-c[1]), o.location.y-c[1]; q = math.exp(-(dx/16)**2)*(1/(1+math.exp(-(dy+48)/9)))*(1/(1+math.exp((dy-40)/7))); o.location.z = z+3.5*math.exp(-((abs(dx)-21)/8)**2-(dy/46)**2)-17*q
         k = t/2.3; return (20-6*k, -44+20*k, 25), (-2-12*k, 34+46*k, -12), 30, .03*ruido(t, 2)+golpe(t, .45, .012, 3)
     def estilo(s, t): c = s.b.cur(60, t); return {**NOCHE, 'sol': None, 'niebla': (60, 300, .85), 'emk': 1.35, 'brillos': [((c[0]-.42*o, c[1]+o, -10), (30, 26, 16), q, .95) for o, q in ((-45, '#ff5fa2'), (-8, '#20e0d0'), (30, '#35f0d8'))]}
 # ---------- 6: el salto ----------
@@ -167,7 +167,7 @@ class P10:
     dur = 5.2; luz = (-.42, -.62, .66)
     def monta(s):
         N.cerro((0, -4.0, -.25), 7.2, 30, mat('#c79a86'), 8, cae=.4, mp=mat('#5fae92')); N.maguey((-1.55, 1.2, 0), 1.1, 3, m=mat('#4fb7a0')); N.maguey((1.75, 1.7, 0), .9, 5, m=mat('#4fb7a0')); m = mat('#ffffff'); N.mar(m, -90, 90, 34, 420, -20, 11, 5, crece=.0032)
-        N.cerro((-7, 165, 16), 11.5, 60, mat('#d8a98f'), 5, mp=mat('#7cc49a')); N.pueblo((-7, 165, 16.3), 10.6, 22, .95, 4, ((-2.2, 1.2, 0), 1.05)); f = lambda x, t: AR([-150+ (30*t+95-x)*.95, 330, 60+46*sin((30*t+95-x)*.0165+.2)]); s.b = Ballena(Curva(f, (0, 0, 1.)), aleta=lambda t: (.2+.3*sin(1.5*t), .25), cola=lambda t: .4*sin(2*t))
+        N.cerro((-7, 165, 16), 11.5, 60, mat('#d8a98f'), 5, mp=mat('#7cc49a')); N.pueblo((-7, 165, 16.3), 10.6, 22, .95, 4, ((-2.2, 1.2, 0), 1.05)); f = lambda x, t: AR([-150+ (30*t+95-x)*.95, 330, 90+13*sin((30*t+95-x)*.022+.2)]); s.b = Ballena(Curva(f, (0, 0, 1.)), aleta=lambda t: (.2+.3*sin(1.5*t), .25), cola=lambda t: .4*sin(2*t))
         H0 = lambda t: sm(.55, .95, t)*(1-sm(3.0, 3.5, t))
         def pn(t): b = max(0, sin(2*pi*1.55*t))*sm(.1, .4, t)*(1-sm(3.4, 3.9, t)); s_ = sin(11*t); return dict(pos=(-.36, -.12, .06+.075*b), giro=-.12, baja=0, cab=(.12*sin(2*t), .10-.06*b, .05*sin(3*t)), mD=(-.245+.035*s_, -.09, 1.075), mI=(.13, -.20, .72), rD=((-.1+.5*s_, 0, 1), (0, .9, 0)), rI=((-.6, -.3, .4), (.5, -.6, .3)), boca=.72+.25*sin(9*t), sonrisa=1., ceja=.7, ojo=.06 if 1.5 < t % 2.9 < 2.3 else 1.05, viento=.75, dv=(1, .4, .1), codo=(1., .2, -.3))
         def pa(t): k = H0(t); hab = .5+.5*sin(13*t) if .7 < t < 2.5 else .12; return dict(pos=(.40, .12, .06), giro=.10, cab=(.10-.05*k, .02+.05*k+.03*sin(8*t)*(t < 2.6), -.05), mD=(-.27, -.13, .88), mI=(.33*(1-k)+.235*k, -.12*(1-k)-.20*k, .88*(1-k)+1.52*k), rI=((-.75*k+.0, -.1, .75), (.3, .2, 1)) if k > .5 else None, boca=.75*hab, sonrisa=.95, ceja=.6*k+.2, ojo=.08 if 2.7 < t < 4.4 else 1., viento=.55, dv=(1, .4, 0), sombrero=((.25*k, -.10*k, .46*k), .34*k) if k > .001 else None)
