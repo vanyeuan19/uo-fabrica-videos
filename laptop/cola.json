@@ -1,1 +1,73 @@
-{"trabajos": []}
+{
+ "trabajos": [
+  {
+   "id": "ballena-c01",
+   "serie": "La ballena que trae el sol",
+   "guion": "historias3d/serie-ballena/GUION.md",
+   "capitulo": 1,
+   "formato": "1080x1920",
+   "estado": "falta-escena",
+   "nota": "Usa historias3d/corto-anime (Cycles, 5 muestras, acabado en tinta.py). Falta construir la escena antes de dibujar. En la nube tarda unos 10 s por cuadro en CPU; medir en la laptop con tarjeta."
+  },
+  {
+   "id": "ballena-c02",
+   "capitulo": 2,
+   "estado": "espera"
+  },
+  {
+   "id": "ballena-c03",
+   "capitulo": 3,
+   "estado": "espera"
+  },
+  {
+   "id": "ballena-c04",
+   "capitulo": 4,
+   "estado": "espera"
+  },
+  {
+   "id": "ballena-c05",
+   "capitulo": 5,
+   "estado": "espera"
+  },
+  {
+   "id": "ballena-c06",
+   "capitulo": 6,
+   "estado": "espera"
+  },
+  {
+   "id": "ballena-c07",
+   "capitulo": 7,
+   "estado": "espera"
+  },
+  {
+   "id": "ballena-c08",
+   "capitulo": 8,
+   "estado": "espera"
+  },
+  {
+   "id": "ballena-c09",
+   "capitulo": 9,
+   "estado": "espera"
+  },
+  {
+   "id": "ballena-c10",
+   "capitulo": 10,
+   "estado": "espera"
+  },
+  {
+   "id": "ballena-c11",
+   "capitulo": 11,
+   "estado": "espera"
+  },
+  {
+   "id": "ballena-c12",
+   "capitulo": 12,
+   "estado": "espera"
+  },
+  {
+   "id": "gato-perro",
+   "estado": "falta-escena",
+   "nota": "corto realista de dos minutos"
+  }
+ ]
+}
