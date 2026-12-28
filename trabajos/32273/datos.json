@@ -1,0 +1,78 @@
+{
+    "id": 32273,
+    "marca": "LG",
+    "modelo": "Lavasecadora 12 kg WD12WVC4S6",
+    "antes": 14979,
+    "precio": 10290,
+    "color": "#ff8a1f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/31akgyqjKiL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41szYhcyeoL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41QV31+KIrL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas lavar y secar sin dramas?",
+            "voz": "¿Quieres lavar y secar tu ropa en un solo aparato?",
+            "sub": "¿Quieres lavar y secar tu ropa en un solo aparato?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Lavasecadora 12 kg WD12WVC4S6",
+            "detalle": "lava y seca en un solo equipo",
+            "voz": "Conoce esta lavasecadora de carga frontal de doce kilogramos, ideal para optimizar el espacio en tu hogar.",
+            "sub": "Conoce esta lavasecadora de carga frontal de 12 kg, ideal para optimizar el espacio en tu hogar."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Capacidad 2 en 1",
+                    "lava 12 kg y seca 7 kg en un solo equipo"
+                ],
+                [
+                    "",
+                    "Motor Inverter",
+                    "funcionamiento silencioso y menor vibración"
+                ],
+                [
+                    "",
+                    "LG ThinQ",
+                    "controla y monitorea desde tu smartphone"
+                ]
+            ],
+            "voz": "Tiene capacidad dos en uno para lavar doce kilogramos y secar siete. Cuenta con motor Inverter para menor vibración y conectividad con LG ThinQ.",
+            "sub": "Tiene capacidad 2 en 1 para lavar 12 kg y secar 7. Cuenta con motor Inverter para menor vibración y conectividad con LG ThinQ."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Lavado",
+                "Secado",
+                "Hogar"
+            ],
+            "voz": "Cómprala ahora en Ultra Ofertas para cuidar tus prendas con vapor y tecnología inteligente ahorrando espacio.",
+            "sub": "Cómprala ahora en Ultra Ofertas para cuidar tus prendas con vapor y tecnología inteligente ahorrando espacio."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba catorce mil novecientos setenta y nueve pesos. Hoy está en diez mil doscientos noventa pesos. Te ahorras cuatro mil seiscientos ochenta y nueve.",
+            "sub": "Antes $14,979. Hoy $10,290. Te ahorras $4,689."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
