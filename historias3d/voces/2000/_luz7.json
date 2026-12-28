@@ -1,0 +1,69 @@
+{
+ "_ref": [
+  "banco",
+  "luz"
+ ],
+ "0201": {
+  "mos": 3.867,
+  "viva": 5.11,
+  "texto": 1.0,
+  "oye": " Yo pruebo esta llave en todo. La alacena? No.",
+  "dur": 3.6
+ },
+ "0210": {
+  "mos": 3.279,
+  "viva": 5.15,
+  "texto": 1.0,
+  "oye": " y trae colgada la llave azul.",
+  "dur": 2.77
+ },
+ "0401": {
+  "mos": 3.029,
+  "viva": 6.03,
+  "texto": 1.0,
+  "oye": " ¡Hola! Huele a polvo y anaranja.",
+  "dur": 3.54
+ },
+ "0502": {
+  "mos": 3.196,
+  "viva": 5.31,
+  "texto": 1.0,
+  "oye": " ¡La conoces!",
+  "dur": 1.11
+ },
+ "0606": {
+  "mos": 3.837,
+  "viva": 4.7,
+  "texto": 1.0,
+  "oye": " para aprender. Soy muy aplicada.",
+  "dur": 2.43
+ },
+ "0711": {
+  "mos": 2.239,
+  "viva": 5.2,
+  "texto": 1.0,
+  "oye": " Un tornillo de cobre ¿De dónde lo sacaste?",
+  "dur": 3.37
+ },
+ "0907": {
+  "mos": 1.937,
+  "viva": 5.44,
+  "texto": 0.968,
+  "oye": " ¡Ay! ¡Ya! ¡Fue la hurraca!",
+  "dur": 2.14
+ },
+ "1102": {
+  "mos": 2.524,
+  "viva": 5.17,
+  "texto": 1.0,
+  "oye": " ¿Quién tiene algo de cobre?",
+  "dur": 1.44
+ },
+ "1211": {
+  "mos": 2.581,
+  "viva": 5.43,
+  "texto": 1.0,
+  "oye": " ¡Abuelito! ¿Y esta llave roja?",
+  "dur": 3.03
+ }
+}
