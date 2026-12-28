@@ -1,0 +1,31 @@
+{
+    "estilo": "H",
+    "col": "#9a4a17",
+    "w": [
+        "HOGAR",
+        "POR MENOS",
+        "DE MIL"
+    ],
+    "wf": "HOGAR POR MENOS DE MIL PESOS",
+    "sec": "Hogar y cocina",
+    "g": "Hogar por menos de $1,000",
+    "tit": [
+        {
+            "e": "Seguridad en casa",
+            "t": "Protege tu entrada con videovigilancia accesible."
+        },
+        {
+            "e": "Orden total",
+            "t": "Organiza tus espacios sin gastar de más."
+        },
+        {
+            "e": "Mantenimiento fácil",
+            "t": "Soluciona pequeños arreglos en el hogar."
+        }
+    ],
+    "imgs": [
+        "p1.jpg",
+        "p2.jpg",
+        "p3.jpg"
+    ]
+}
