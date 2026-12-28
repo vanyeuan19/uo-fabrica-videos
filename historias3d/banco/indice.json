@@ -1440,6 +1440,24 @@
   ]
  },
  {
+  "id": "perico",
+  "nombre": "Perico Lencho",
+  "grupo": "Personajes",
+  "tipo": "libre",
+  "es": "perico hablador",
+  "muestra": "¡Rrrua! ¡Yo vi quién se comió el pastel! ¡Yo vi! ¿Quieres saber? ¡Una galleta! ¡Rrrua! ¡Primero la galleta!",
+  "hz": 336,
+  "viva": 4.67,
+  "texto": 0.946,
+  "mos": 1.97,
+  "dur": 13.8,
+  "toma": 3,
+  "parecida": [
+   "buho",
+   0.884
+  ]
+ },
+ {
   "id": "raton",
   "nombre": "Ratón Quesillo",
   "grupo": "Personajes",
@@ -1543,8 +1561,8 @@
   "dur": 9.1,
   "toma": 2,
   "parecida": [
-   "nacho",
-   0.823
+   "perico",
+   0.836
   ]
  },
  {
