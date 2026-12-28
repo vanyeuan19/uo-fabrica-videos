@@ -1,0 +1,78 @@
+{
+    "id": 32161,
+    "marca": "Hisense",
+    "modelo": "Mini-LED Pro 55 U7S",
+    "antes": 16999,
+    "precio": 10341.09,
+    "color": "#ff8a1f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41oDt0ElFbL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51xvPiFwigL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41tRhuZkRSL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas tele nueva para tu sala?",
+            "voz": "¿Buscas una pantalla con imagen increíble para tu casa?",
+            "sub": "¿Buscas una pantalla con imagen increíble para tu casa?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Mini-LED Pro 55 U7S",
+            "detalle": "55 pulgadas 4K 165Hz",
+            "voz": "Es la Hisense Mini-LED Pro de cincuenta y cinco pulgadas, perfecta para mejorar tu entretenimiento con la mejor calidad de imagen y sonido.",
+            "sub": "Es la Hisense Mini-LED Pro de 55 pulgadas, perfecta para mejorar tu entretenimiento con la mejor calidad de imagen y sonido."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Mini-LED Pro",
+                    "Control de luz y negros profundos"
+                ],
+                [
+                    "",
+                    "165Hz Nativos",
+                    "Movimiento fluido y sin interrupciones"
+                ],
+                [
+                    "",
+                    "Sonido 2.1.2",
+                    "Audio envolvente en todo el espacio"
+                ]
+            ],
+            "voz": "Disfruta tecnología Mini-LED Pro con gran control de luz, ciento sesenta y cinco hertz nativos para máxima fluidez y sonido envolvente dos punto uno punto dos.",
+            "sub": "Disfruta tecnología Mini-LED Pro con gran control de luz, 165Hz nativos para máxima fluidez y sonido envolvente 2.1.2."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Sala",
+                "Recámara",
+                "Gaming"
+            ],
+            "voz": "Cómprala en Ultra Ofertas para disfrutar películas y videojuegos con calidad de cine gracias a su inteligencia artificial y capa antirreflejos.",
+            "sub": "Cómprala en Ultra Ofertas para disfrutar películas y videojuegos con calidad de cine gracias a su inteligencia artificial y capa antirreflejos."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba dieciséis mil novecientos noventa y nueve pesos. Hoy está en diez mil trescientos cuarenta y uno pesos. Te ahorras seis mil seiscientos cincuenta y ocho.",
+            "sub": "Antes $16,999. Hoy $10,341. Te ahorras $6,658."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
