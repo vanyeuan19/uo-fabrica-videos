@@ -1,5 +1,5 @@
 /**
- * UO-HISTORIAS-WEB v2.0 (28 dic 2026) · «Historias UltraOfertas» en /historias/: videos por capítulos e historias ilustradas para leer.
+ * UO-HISTORIAS-WEB v2.0.1 (28 dic 2026) · «Historias UltraOfertas» en /historias/: videos por capítulos e historias ilustradas para leer.
  * Sergio (28 dic, 00:36): «ábrelo de una vez y hay que perfeccionar esa parte… y meterle muchísimo más historias».
  * Contenido: repo uo-fabrica-videos, carpeta historias/ (textos.py, dibujos*.py, indice.py -> indice.json, img/, portadas/). El sitio lo lee solo cada hora (uohw_sinc) y guarda una copia; si GitHub falla, sigue con la última.
  * Videos: los del plan de campañas (uocamp_plan); un capítulo aparece cuando ya salió en redes. Los 5xx sin serie entran solos en «Inventos con historia».
@@ -9,7 +9,7 @@
  */
 if (!function_exists('uohw_series')) {
 define('UOHW_REPO', 'https://raw.githubusercontent.com/vanyeuan19/uo-fabrica-videos/main/historias/');
-function uohw_ind() { static $c = null; if ($c === null) { $c = get_option('uohw_indice', array()); if (!is_array($c)) { $c = array(); } } return $c; }
+function uohw_ind() { static $c = null; if ($c === null) { $c = get_option('uohw_indice', array()); if (!is_array($c) || !$c) { global $wpdb; $c = maybe_unserialize($wpdb->get_var("SELECT option_value FROM {$wpdb->options} WHERE option_name='uohw_indice'")); /* la caché de opciones a veces dice que no existe */ if (!is_array($c)) { $c = array(); } } } return $c; }
 function uohw_series() {
     $o = array(); foreach ((array) (uohw_ind()['videos'] ?? array()) as $s => $x) { if (is_array($x) && count($x) === 4) { $o[$s] = array('n' => $x[0], 'd' => $x[1], 'g' => $x[2], 'c' => (array) $x[3]); } }
     return $o;
@@ -25,14 +25,14 @@ function uohw_sinc() {
     $r = wp_remote_get(UOHW_REPO . 'indice.json', array('timeout' => 20)); if (is_wp_error($r) || wp_remote_retrieve_response_code($r) !== 200) { return array('err' => 'indice'); }
     $j = json_decode(wp_remote_retrieve_body($r), true); if (!is_array($j) || empty($j['leer']) || empty($j['videos']) || empty($j['temas'])) { return array('err' => 'formato'); }
     $up = wp_upload_dir(); $dir = $up['basedir'] . '/uo-historias'; wp_mkdir_p($dir . '/leer'); $n = 0; $mal = array(); $ok = array();
-    $baja = function ($url, $des, $tipo) { $r = wp_remote_get($url, array('timeout' => 20)); $b = is_wp_error($r) ? '' : wp_remote_retrieve_body($r); if (strlen($b) < 2000 || strlen($b) > 900000) { return false; } $g = @getimagesizefromstring($b); if (!$g || $g['mime'] !== $tipo) { return false; } return (bool) file_put_contents($des, $b); };
+    $baja = function ($url, $des, $tipo) { usleep(250000); $r = wp_remote_get($url, array('timeout' => 20)); $b = is_wp_error($r) ? '' : wp_remote_retrieve_body($r); if (strlen($b) < 2000 || strlen($b) > 900000) { return false; } $g = @getimagesizefromstring($b); if (!$g || $g['mime'] !== $tipo) { return false; } return (bool) file_put_contents($des, $b); };
     foreach ($j['leer'] as $h) {
         if (!is_array($h) || !preg_match('/^[a-z0-9-]{2,40}$/', (string) ($h['k'] ?? '')) || !preg_match('/^[0-9a-f]{10}$/', (string) ($h['i'] ?? '')) || !isset($h['t'], $h['b'], $h['d'], $h['s'], $h['e']) || count((array) ($h['p'] ?? 0)) < 3 || count((array) ($h['f'] ?? 0)) < 2) { $mal[] = $h['k'] ?? '?'; continue; }
         $f = $dir . '/leer/' . $h['k'] . '-' . $h['i'] . '.webp'; if (!is_file($f)) { if ($n >= 60 || !$baja(UOHW_REPO . 'img/' . $h['k'] . '.webp', $f, 'image/webp')) { $mal[] = $h['k']; } else { $n++; } } $ok[] = $h;
     }
     $j['leer'] = $ok; $pv = (array) get_option('uohw_port', array());
     foreach ((array) ($j['portadas'] ?? array()) as $id => $x) { if (!ctype_digit((string) $id)) { continue; } $f = $dir . '/' . $id . '.jpg'; if (($pv[$id] ?? '') === $x && is_file($f)) { continue; } if ($baja(UOHW_REPO . 'portadas/' . $id . '.jpg', $f, 'image/jpeg')) { $pv[$id] = $x; $n++; } else { $mal[] = $id; } }
-    update_option('uohw_port', $pv, false); update_option('uohw_indice', $j, false); delete_transient('uohw_datos2'); $e = array('t' => time(), 'leer' => count($ok), 'nuevas' => $n, 'mal' => $mal); update_option('uohw_sinc', $e, false); return $e;
+    wp_cache_delete('notoptions', 'options'); wp_cache_delete('uohw_indice', 'options'); if ($mal && !wp_next_scheduled('uohw_cron', array(1))) { wp_schedule_single_event(time() + 300, 'uohw_cron', array(1)); } update_option('uohw_port', $pv, false); update_option('uohw_indice', $j, false); delete_transient('uohw_datos2'); $e = array('t' => time(), 'leer' => count($ok), 'nuevas' => $n, 'mal' => $mal); update_option('uohw_sinc', $e, false); return $e;
 }
 add_action('uohw_cron', 'uohw_sinc'); add_action('init', function () { if (!wp_next_scheduled('uohw_cron')) { wp_schedule_event(time() + 600, 'hourly', 'uohw_cron'); } });
 function uohw_clave() { $k = (string) get_option('uohw_clave', ''); if ($k === '') { $k = wp_generate_password(20, false); update_option('uohw_clave', $k, false); } return $k; }
@@ -57,7 +57,7 @@ function uohw_datos() {
         }
         if ($caps) { $o[$s] = array('n' => $x['n'], 'd' => $x['d'], 'g' => $x['g'], 'c' => $caps); }
     }
-    set_transient('uohw_datos2', $o, 10 * MINUTE_IN_SECONDS); return $o;
+    if ($o) { set_transient('uohw_datos2', $o, 10 * MINUTE_IN_SECONDS); } return $o;
 }
 /* Si un video nuevo llega sin portada, se recorta de su imagen de historia */
 function uohw_portada_auto($id, $p, $up) {
