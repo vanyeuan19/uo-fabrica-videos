@@ -1,5 +1,5 @@
 /**
- * UO-SALA v1.0 (28 dic 2026) · Sala de videos: Sergio ve los estilos y dice «Aprobado» o «No aprobado».
+ * UO-SALA v1.0.1 (28 dic 2026) · Sala de videos: Sergio ve los estilos y dice «Aprobado» o «No aprobado».
  * Sergio (28 dic, 00:37, voz): «crear una sección donde subas todos los que ya me tienes listos y yo te voy dando ahí si aprobado o no aprobado para que tú sepas si armamos ese tipo de videos».
  * Página: /sala-videos/ (solo administradores). Aprobar es el visto bueno al ESTILO: aquí nada se publica, ni se detiene lo programado.
  * Videos: se agregan en el repo uo-fabrica-videos, archivo sala/cola.json (cada hora, al abrir la página o con op=traer). El sitio no acepta archivos de nadie más.
@@ -14,7 +14,7 @@ function uosala_dec() { $d = get_option('uosala_dec'); return is_array($d) ? $d 
 /* Un archivo del repo a uploads/uo-sala. Solo mp4 y jpg de verdad. */
 function uosala_baja($ruta, $dest, $firma) {
     if (is_file($dest)) { return true; }
-    $t = $dest . '.tmp'; $r = wp_safe_remote_get(UOSALA_RAIZ . $ruta, array('timeout' => 120, 'stream' => true, 'filename' => $t));
+    $t = $dest . '.' . wp_rand() . '.tmp'; $r = wp_safe_remote_get(UOSALA_RAIZ . $ruta, array('timeout' => 120, 'stream' => true, 'filename' => $t));
     $ok = !is_wp_error($r) && wp_remote_retrieve_response_code($r) === 200 && is_file($t) && strpos((string) file_get_contents($t, false, null, 0, 16), $firma) !== false;
     if ($ok) { return rename($t, $dest); }
     if (is_file($t)) { unlink($t); }
@@ -72,7 +72,7 @@ add_action('wp_ajax_uosala', function () {
 add_action('template_redirect', function () {
     if (trim((string) wp_parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH), '/') !== 'sala-videos' || get_option('uosala_off') === '1') { return; }
     nocache_headers(); header('X-Robots-Tag: noindex, nofollow'); if (!defined('DONOTCACHEPAGE')) { define('DONOTCACHEPAGE', true); }
-    if (!is_user_logged_in()) { wp_safe_redirect(wp_login_url(home_url('/sala-videos/'))); exit; }
+    if (!is_user_logged_in()) { wp_safe_redirect(home_url('/entrar/?ir=/sala-videos/')); exit; /* nunca wp_login_url: enseñaría la entrada de administrador */ }
     if (!current_user_can('manage_options')) { return; }
     if (!get_transient('uosala_hecho')) { set_transient('uosala_hecho', 1, 10 * MINUTE_IN_SECONDS); wp_schedule_single_event(time(), 'uosala_hora'); }
     global $wp_query; if ($wp_query) { $wp_query->is_404 = false; } status_header(200); header('Content-Type: text/html; charset=utf-8');
