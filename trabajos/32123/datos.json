@@ -1,0 +1,76 @@
+{
+    "id": 32123,
+    "marca": "UltraOfertas.mx",
+    "modelo": "Caja Escurridora",
+    "antes": 180,
+    "precio": 129.2,
+    "color": "#ff3d7f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/ultraofertas.mx\/wp-content\/uploads\/2026\/12\/1792484576490dc8680a340122721daf2f6555c25f_thumbnail_900x.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Cansado del polvo en tus platos?",
+            "voz": "¿Cansado del polvo en tus platos recién lavados?",
+            "sub": "¿Cansado del polvo en tus platos recién lavados?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_0.jpg",
+            "rotulo": "Caja Escurridora",
+            "detalle": "Protege tus platos del polvo",
+            "voz": "Esta caja escurridora con tapa es ideal para mantener tus platos y tazones limpios y ordenados en la cocina.",
+            "sub": "Esta caja escurridora con tapa es ideal para mantener tus platos y tazones limpios y ordenados en la cocina."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_0.jpg",
+            "specs": [
+                [
+                    "",
+                    "Incluye tapa",
+                    "Protege del polvo"
+                ],
+                [
+                    "",
+                    "Tamaño práctico",
+                    "Ideal para platos"
+                ],
+                [
+                    "",
+                    "Ordena tu barra",
+                    "Optimiza espacios"
+                ]
+            ],
+            "voz": "Incluye tapa antipolvo. Tiene tamaño práctico para platos. Ayuda a ordenar tu barra.",
+            "sub": "Incluye tapa antipolvo. Tiene tamaño práctico para platos. Ayuda a ordenar tu barra."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Cocina",
+                "Barra",
+                "Fregadero"
+            ],
+            "voz": "Conviene comprarla para secar y resguardar tus trastes de forma protegida en cocinas pequeñas o medianas.",
+            "sub": "Conviene comprarla para secar y resguardar tus trastes de forma protegida en cocinas pequeñas o medianas."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba ciento ochenta pesos. Hoy está en ciento veintinueve pesos. Te ahorras cincuenta y uno.",
+            "sub": "Antes $180. Hoy $129. Te ahorras $51."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
