@@ -1,0 +1,97 @@
+{
+ "_ref": [
+  "banco",
+  "chema"
+ ],
+ "301": {
+  "mos": 4.113,
+  "viva": 4.62,
+  "texto": 1.0,
+  "oye": " ¿El lugar más silencioso del mundo?",
+  "dur": 1.91
+ },
+ "302": {
+  "mos": 4.359,
+  "viva": 5.14,
+  "texto": 0.935,
+  "oye": " No es el desierto ni tu casa a las 3 de la mañana.",
+  "dur": 3.7
+ },
+ "303": {
+  "mos": 4.371,
+  "viva": 5.62,
+  "texto": 1.0,
+  "oye": " Es un cuarto en Minneapolis.",
+  "dur": 2.12
+ },
+ "304": {
+  "mos": 3.946,
+  "viva": 3.87,
+  "texto": 1.0,
+  "oye": " Sus paredes se tragan casi todo el sonido.",
+  "dur": 2.6
+ },
+ "305": {
+  "mos": 4.203,
+  "viva": 4.91,
+  "texto": 1.0,
+  "oye": " Hay tan poquito ruido que el medidor marca bajo cero.",
+  "dur": 3.72
+ },
+ "306": {
+  "mos": 4.279,
+  "viva": 5.01,
+  "texto": 0.735,
+  "oye": " casi menos 25 decibeles.",
+  "dur": 2.17
+ },
+ "307": {
+  "mos": 4.112,
+  "viva": 5.66,
+  "texto": 1.0,
+  "oye": " y sabes qué se oye ahí adentro.",
+  "dur": 1.82
+ },
+ "308": {
+  "mos": 4.283,
+  "viva": 5.04,
+  "texto": 1.0,
+  "oye": " ¿A ti? ¿Tu corazón, tu panza y hasta tus ojos cuando parpadeas?",
+  "dur": 5.61
+ },
+ "309": {
+  "mos": 3.961,
+  "viva": 4.9,
+  "texto": 1.0,
+  "oye": " ¿En mi casa hay taladro, perro y licuadora?",
+  "dur": 2.61
+ },
+ "310": {
+  "mos": 4.279,
+  "viva": 5.6,
+  "texto": 1.0,
+  "oye": " Mi silencio lo traigo puesto.",
+  "dur": 1.97
+ },
+ "311": {
+  "mos": 4.325,
+  "viva": 5.76,
+  "texto": 1.0,
+  "oye": " ¿Tú aguantarías ahí una hora?",
+  "dur": 1.64
+ },
+ "312": {
+  "mos": 3.952,
+  "viva": 6.93,
+  "texto": 1.0,
+  "oye": " ¿Uno? Ahí me duermo.",
+  "dur": 1.75
+ },
+ "313": {
+  "mos": 4.384,
+  "viva": 4.89,
+  "texto": 1.0,
+  "oye": " Dos. A los cinco minutos ya estoy cantando.",
+  "dur": 3.3
+ }
+}
