@@ -148,5 +148,5 @@ Personajes fijos: el gato naranja (voz chema) y Luz (diseño 2 de Muse, voz luz)
 ## Llevar lo nuevo a ultraofertas.mx/historias/ (desde el 28 dic 2026, abierta al público)
 Sergio pidió que esa sección esté siempre llena. Se hace todo con archivos del repo; el sitio los lee cada hora. Instrucciones completas: `historias/LEEME.md`. Agrega `historias` al sparse-checkout.
 - **Cada video nuevo** (5xx, 8xx) con historia: ponlo AL FINAL de su serie en `historias/indice.py` (título de 4 a 8 palabras) y deja su portada en `historias/portadas/<id>.jpg` (480x720, recorte del video SIN letras ni subtítulos).
-- **La tarea diaria de historias 3D** agrega además UNA historia para leer, distinta de los videos: tema nuevo, dos fuentes serias, 5 párrafos cortos y un dibujo original hecho con `historias/arte.py`. Mira el dibujo antes de subirlo. Si no queda bien, ese día no se agrega.
+- PENDIENTE del sí de Sergio, NO hacerlo todavía: que la tarea diaria de historias 3D agregue además una historia para leer al día (dos fuentes serias, dibujo original con `historias/arte.py`).
 - Al final: `python3 historias/indice.py`, push, y a la hora comprueba que https://ultraofertas.mx/historias/leer/<clave>/ abra.
