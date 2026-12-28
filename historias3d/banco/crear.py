@@ -48,12 +48,12 @@ def guarda(i):
         subprocess.run('git rebase --abort 2>/dev/null',shell=True);time.sleep(np.random.randint(3,14))
 os.makedirs(F,exist_ok=True)
 for i in sys.argv[2].split(','):
-    x=next(z for z in L if z['id']==i);lo,hi=T[x['tipo']];c=[]
+    x=next(z for z in L if z['id']==i);lo,hi=x.get('hz') or T[x['tipo']];c=[]
     for s in range(7):
         torch.manual_seed(100+s+x.get('semilla',0));t=time.time()
         try:w,sr=D.generate_voice_design(text=x['muestra'],language='Spanish',instruct=x['que']);w=limpia(np.asarray(w[0],np.float32),sr);a,m,v,f,h=mide(w,sr,x['muestra'])
         except Exception as e:print(i,s,'error',e,flush=True);continue
-        d=len(w)/sr;r=len(x['muestra'])/d;ok=a>.93 and lo<=f<=hi and 6<r<22;lento=i in('tortuga','arbol','robotg')
+        d=len(w)/sr;r=len(x['muestra'])/d;ok=a>x.get('texto',.93) and lo<=f<=hi and 6<r<x.get('ritmo',22);lento=i in('tortuga','arbol','robotg')
         if lento and a>.9 and r>3:ok=True
         n=min(v,5.2)*.8+min(m,3.6)*.5-8*max(0,.95-a)-(0 if ok else 4);print(i,s,'texto',round(a,3),'mos',round(m,2),'viva',round(v,2),'hz',round(f),round(d,1),'s',ok,'en',round(time.time()-t),flush=True);c.append((n,ok,s,w,sr,a,m,v,f,d,h))
         if sum(z[1] for z in c)>=3 and max(z[7] for z in c if z[1])>4:break

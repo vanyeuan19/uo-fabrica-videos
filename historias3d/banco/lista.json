@@ -33,7 +33,10 @@
   "tipo": "nina",
   "es": "niña de 8 años, traviesa y risueña",
   "que": "A mischievous giggly girl around 8, native Mexican accent, high playful voice, tells secrets. Natural human recording, clean, no music.",
-  "muestra": "¡Ven, ven! Escondí los zapatos de mi hermano en el refri. ¡Shhh, ahí viene! ¿Tú crees que los encuentre?"
+  "muestra": "¡Ven, ven! Escondí los zapatos de mi hermano en el refri. ¡Shhh, ahí viene! ¿Tú crees que los encuentre?",
+  "semilla": 40,
+  "ritmo": 26,
+  "texto": 0.88
  },
  {
   "id": "abril",
@@ -96,7 +99,14 @@
   "tipo": "mujer",
   "es": "joven de 17, platicadora",
   "que": "A chatty teenage girl around 17, native Mexico City accent, fast lively voice, gossiping with a friend. Natural human recording, clean, no music.",
-  "muestra": "No, no, no, espérate, que no te conté lo mejor. ¡Me volteó a ver! ¿Tú crees? Y yo ahí, con el uniforme lleno de salsa."
+  "muestra": "No, no, no, espérate, que no te conté lo mejor. ¡Me volteó a ver! ¿Tú crees? Y yo ahí, con el uniforme lleno de salsa.",
+  "semilla": 40,
+  "ritmo": 26,
+  "texto": 0.88,
+  "hz": [
+   150,
+   380
+  ]
  },
  {
   "id": "dani",
@@ -114,7 +124,14 @@
   "tipo": "mujer",
   "es": "joven de 22, alegre, estilo creadora de contenido",
   "que": "A cheerful young woman around 22, native Mexican accent, bright energetic natural voice, talking to her phone camera like to friends. Natural human recording, clean, no music.",
-  "muestra": "¡Hola, hola! A ver, les tengo que enseñar esto, porque no lo van a creer. ¿Listos? ¡Miren nada más qué cosa tan bonita!"
+  "muestra": "¡Hola, hola! A ver, les tengo que enseñar esto, porque no lo van a creer. ¿Listos? ¡Miren nada más qué cosa tan bonita!",
+  "semilla": 40,
+  "ritmo": 26,
+  "texto": 0.88,
+  "hz": [
+   150,
+   380
+  ]
  },
  {
   "id": "mariajose",
@@ -150,7 +167,14 @@
   "tipo": "hombre",
   "es": "joven de 18, entusiasta",
   "que": "An enthusiastic teenage boy around 18, native Mexican accent, light young male voice, excited. Natural human recording, clean, no music.",
-  "muestra": "¡Güey, no manches, funcionó! ¡La lancha flota! Bueno, flota de un lado, pero flota. ¿Quién se sube primero?"
+  "muestra": "¡Güey, no manches, funcionó! ¡La lancha flota! Bueno, flota de un lado, pero flota. ¿Quién se sube primero?",
+  "semilla": 40,
+  "ritmo": 26,
+  "texto": 0.88,
+  "hz": [
+   65,
+   270
+  ]
  },
  {
   "id": "iker",
@@ -177,7 +201,14 @@
   "tipo": "hombre",
   "es": "joven norteño de 24, directo",
   "que": "A straightforward young man around 24 from Monterrey, strong northern Mexican accent, firm cheerful voice. Natural human recording, clean, no music.",
-  "muestra": "¡Ándale, pues! Prende el carbón y yo pongo la carne. ¿Cómo que no trajiste tortillas? ¡Eso era lo único que te tocaba!"
+  "muestra": "¡Ándale, pues! Prende el carbón y yo pongo la carne. ¿Cómo que no trajiste tortillas? ¡Eso era lo único que te tocaba!",
+  "semilla": 40,
+  "ritmo": 26,
+  "texto": 0.88,
+  "hz": [
+   65,
+   270
+  ]
  },
  {
   "id": "andres",
@@ -186,7 +217,14 @@
   "tipo": "hombre",
   "es": "joven de 22, nervioso y tierno",
   "que": "A nervous sweet young man around 22, native Mexican accent, slightly trembling tenor, stumbles a bit. Natural human recording, clean, no music.",
-  "muestra": "Hola. Este... yo solo quería decirte que... ¡qué bonito suéter! No, no era eso. Bueno, también. ¿Quieres ir por un helado?"
+  "muestra": "Hola. Este... yo solo quería decirte que... ¡qué bonito suéter! No, no era eso. Bueno, también. ¿Quieres ir por un helado?",
+  "semilla": 40,
+  "ritmo": 26,
+  "texto": 0.88,
+  "hz": [
+   65,
+   270
+  ]
  },
  {
   "id": "paola",
@@ -303,7 +341,14 @@
   "tipo": "mujer",
   "es": "mujer de 47, ejecutiva directa",
   "que": "A decisive businesswoman around 47, native Mexico City accent, firm precise low voice, a hint of humor. Natural human recording, clean, no music.",
-  "muestra": "Tenemos diez minutos y tres problemas, así que vamos al grano. ¿Quién empieza? Perfecto, empiezo yo."
+  "muestra": "Tenemos diez minutos y tres problemas, así que vamos al grano. ¿Quién empieza? Perfecto, empiezo yo.",
+  "semilla": 40,
+  "ritmo": 26,
+  "texto": 0.88,
+  "hz": [
+   150,
+   380
+  ]
  },
  {
   "id": "carmen",
@@ -357,7 +402,14 @@
   "tipo": "hombre",
   "es": "hombre de 33, chistoso",
   "que": "A naturally funny man around 33, native Mexico City accent, lively tenor, tells anecdotes with big reactions. Natural human recording, clean, no music.",
-  "muestra": "¿Y qué crees que hizo el perro? ¡Se subió al coche y se sentó de copiloto! Y yo, pues ya ni modo, le puse el cinturón."
+  "muestra": "¿Y qué crees que hizo el perro? ¡Se subió al coche y se sentó de copiloto! Y yo, pues ya ni modo, le puse el cinturón.",
+  "semilla": 40,
+  "ritmo": 26,
+  "texto": 0.88,
+  "hz": [
+   65,
+   270
+  ]
  },
  {
   "id": "arturo",
@@ -393,7 +445,14 @@
   "tipo": "hombre",
   "es": "taquero de 50, dicharachero",
   "que": "A witty taco vendor around 50, native Mexico City accent, loud husky street voice, friendly. Natural human recording, clean, no music.",
-  "muestra": "¡Pásele, pásele, güerita! ¿Con todo? ¡Así me gusta! ¿Cuántos le pongo? ¿Dos? No, hombre, con dos ni se despierta la panza."
+  "muestra": "¡Pásele, pásele, güerita! ¿Con todo? ¡Así me gusta! ¿Cuántos le pongo? ¿Dos? No, hombre, con dos ni se despierta la panza.",
+  "semilla": 40,
+  "ritmo": 26,
+  "texto": 0.88,
+  "hz": [
+   65,
+   270
+  ]
  },
  {
   "id": "octavio",
@@ -411,7 +470,14 @@
   "tipo": "hombre",
   "es": "hombre de 27, enérgico, deportes",
   "que": "An energetic sports fan around 27, native Mexican accent, powerful fast exciting voice. Natural human recording, clean, no music.",
-  "muestra": "¡La lleva, la lleva, se quita a uno, se quita a dos! ¿Se atreve? ¡Se atrevió! ¡Qué locura, señores, qué manera de cerrar!"
+  "muestra": "¡La lleva, la lleva, se quita a uno, se quita a dos! ¿Se atreve? ¡Se atrevió! ¡Qué locura, señores, qué manera de cerrar!",
+  "semilla": 40,
+  "ritmo": 26,
+  "texto": 0.88,
+  "hz": [
+   65,
+   270
+  ]
  },
  {
   "id": "gerardo",
@@ -438,7 +504,14 @@
   "tipo": "hombre",
   "es": "hombre de Veracruz de 37, fiestero",
   "que": "A festive man around 37 from Veracruz, coastal Mexican accent, fast musical voice, always joking. Natural human recording, clean, no music.",
-  "muestra": "¡Epa! ¿Y esa cara? ¡Si hoy hay fandango! Agarra la jarana, que la noche está fresquita y el café está recién hecho."
+  "muestra": "¡Epa! ¿Y esa cara? ¡Si hoy hay fandango! Agarra la jarana, que la noche está fresquita y el café está recién hecho.",
+  "semilla": 40,
+  "ritmo": 26,
+  "texto": 0.88,
+  "hz": [
+   65,
+   270
+  ]
  },
  {
   "id": "esteban",
@@ -510,7 +583,14 @@
   "tipo": "hombre",
   "es": "abuelo de 70, bromista",
   "que": "A joking grandfather around 70, native Mexican accent, cheerful raspy voice, laughs at his own jokes. Natural human recording, clean, no music.",
-  "muestra": "¿Sabes por qué el pan no va a la escuela? ¡Porque ya es muy bueno! Ja, ja, ja. Ay, ese me lo enseñó mi compadre."
+  "muestra": "¿Sabes por qué el pan no va a la escuela? ¡Porque ya es muy bueno! Ja, ja, ja. Ay, ese me lo enseñó mi compadre.",
+  "semilla": 40,
+  "ritmo": 26,
+  "texto": 0.88,
+  "hz": [
+   65,
+   270
+  ]
  },
  {
   "id": "eusebio",
@@ -528,7 +608,14 @@
   "tipo": "hombre",
   "es": "señor de 65, gruñón de buen corazón",
   "que": "A grumpy good-hearted man around 65, native Mexican accent, rough low voice, complains about everything. Natural human recording, clean, no music.",
-  "muestra": "¿Y ahora qué es ese ruido? ¡Otra vez la pelota en mi jardín! Toma, pues. Y dile a tu hermano que tire más derecho."
+  "muestra": "¿Y ahora qué es ese ruido? ¡Otra vez la pelota en mi jardín! Toma, pues. Y dile a tu hermano que tire más derecho.",
+  "semilla": 40,
+  "ritmo": 26,
+  "texto": 0.88,
+  "hz": [
+   65,
+   270
+  ]
  },
  {
   "id": "aurelio",
@@ -537,7 +624,14 @@
   "tipo": "hombre",
   "es": "pescador de 67, cuentero",
   "que": "An old fisherman around 67 from the Mexican Caribbean coast, salty husky voice, tells tall tales. Natural human recording, clean, no music.",
-  "muestra": "¡Así de grande era el pez, se lo juro! Me jaló la lancha hasta la otra isla. ¿Que no me cree? ¡Pregúntele al pez!"
+  "muestra": "¡Así de grande era el pez, se lo juro! Me jaló la lancha hasta la otra isla. ¿Que no me cree? ¡Pregúntele al pez!",
+  "semilla": 40,
+  "ritmo": 26,
+  "texto": 0.88,
+  "hz": [
+   65,
+   270
+  ]
  },
  {
   "id": "locutora",
@@ -636,7 +730,14 @@
   "tipo": "hombre",
   "es": "presentador de circo o concurso",
   "que": "A flamboyant game show and circus host man around 45, Mexican accent, big theatrical exciting voice. Natural human recording, clean, no music.",
-  "muestra": "¡Señoras y señores, niñas y niños! ¡Con ustedes, el momento más esperado! ¿Están listos? ¡No los escucho! ¿Están listos?"
+  "muestra": "¡Señoras y señores, niñas y niños! ¡Con ustedes, el momento más esperado! ¿Están listos? ¡No los escucho! ¿Están listos?",
+  "semilla": 40,
+  "ritmo": 26,
+  "texto": 0.88,
+  "hz": [
+   65,
+   270
+  ]
  },
  {
   "id": "robot",
@@ -653,8 +754,13 @@
   "grupo": "Personajes",
   "tipo": "libre",
   "es": "robot enorme y torpe",
-  "que": "A huge clumsy gentle robot cartoon character, Mexican Spanish, very deep slow mechanical voice, kind. Natural human recording, clean, no music.",
-  "muestra": "Yo... no quise... romper la puerta. La puerta... es muy chiquita. ¿Me perdonas? Te hice... otra ventana."
+  "que": "An adult man with a very deep slow monotone voice playing a huge gentle clumsy robot in an animated film, native Mexican accent, kind. Natural human recording, clean, no music.",
+  "muestra": "Yo... no quise... romper la puerta. La puerta... es muy chiquita. ¿Me perdonas? Te hice... otra ventana.",
+  "hz": [
+   45,
+   190
+  ],
+  "semilla": 40
  },
  {
   "id": "bruja",
@@ -698,8 +804,13 @@
   "grupo": "Personajes",
   "tipo": "libre",
   "es": "dragón bonachón",
-  "que": "A big friendly dragon cartoon character, Mexican accent, huge rumbling deep voice, warm and sleepy. Natural human recording, clean, no music.",
-  "muestra": "¿Quién despierta al gran dragón? Ah, eres tú. ¿Trajiste los elotes? Ponlos ahí, que yo los aso con un estornudo."
+  "que": "An adult man with an extremely deep bass voice playing a big friendly sleepy dragon in an animated film, native Mexican accent, slow, low rumbling, warm. Natural human recording, clean, no music.",
+  "muestra": "¿Quién despierta al gran dragón? Ah, eres tú. ¿Trajiste los elotes? Ponlos ahí, que yo los aso con un estornudo.",
+  "hz": [
+   45,
+   190
+  ],
+  "semilla": 40
  },
  {
   "id": "gato",
@@ -780,7 +891,14 @@
   "tipo": "hombre",
   "es": "pirata fanfarrón",
   "que": "A boastful comical pirate captain, Mexican accent, rough roaring theatrical voice. Natural human recording, clean, no music.",
-  "muestra": "¡Icen las velas, holgazanes! ¡El tesoro está a diez pasos! Uno, dos, tres... ¡Rayos! ¿Quién puso aquí este coco?"
+  "muestra": "¡Icen las velas, holgazanes! ¡El tesoro está a diez pasos! Uno, dos, tres... ¡Rayos! ¿Quién puso aquí este coco?",
+  "semilla": 40,
+  "ritmo": 26,
+  "texto": 0.88,
+  "hz": [
+   65,
+   270
+  ]
  },
  {
   "id": "reina",
@@ -798,7 +916,14 @@
   "tipo": "hombre",
   "es": "villano ridículo",
   "que": "A ridiculous cartoon villain scientist, Mexican accent, dramatic nasal voice with evil laugh. Natural human recording, clean, no music.",
-  "muestra": "¡Por fin! ¡Mi máquina está terminada! ¡Mua, ja, ja! Ahora todos los semáforos estarán en rojo. ¡Todos! ¡Mua, ja, ja!"
+  "muestra": "¡Por fin! ¡Mi máquina está terminada! ¡Mua, ja, ja! Ahora todos los semáforos estarán en rojo. ¡Todos! ¡Mua, ja, ja!",
+  "semilla": 40,
+  "ritmo": 26,
+  "texto": 0.88,
+  "hz": [
+   65,
+   270
+  ]
  },
  {
   "id": "extraterrestre",
@@ -825,7 +950,14 @@
   "tipo": "hombre",
   "es": "superhéroe exagerado",
   "que": "An over-the-top superhero cartoon character, Mexican accent, heroic booming proud voice, comical. Natural human recording, clean, no music.",
-  "muestra": "¡No teman, ciudadanos! ¡El desayuno está a salvo! ¿Verde o de dulce? ¡La justicia no discrimina sabores!"
+  "muestra": "¡No teman, ciudadanos! ¡El desayuno está a salvo! ¿Verde o de dulce? ¡La justicia no discrimina sabores!",
+  "semilla": 40,
+  "ritmo": 26,
+  "texto": 0.88,
+  "hz": [
+   65,
+   270
+  ]
  },
  {
   "id": "vampiro",
@@ -842,8 +974,13 @@
   "grupo": "Personajes",
   "tipo": "libre",
   "es": "monstruo tierno",
-  "que": "A big furry lovable monster cartoon character, Mexican accent, gravelly growly but sweet voice. Natural human recording, clean, no music.",
-  "muestra": "¡Grrr! ¿Dije grrr? Perdón, es que tengo hambre. Yo no vivo debajo de tu cama por malo, ¡es que está fresquito!"
+  "que": "An adult man with a very low gravelly growling voice playing a big furry lovable monster in an animated film, native Mexican accent, sweet and shy. Natural human recording, clean, no music.",
+  "muestra": "¡Grrr! ¿Dije grrr? Perdón, es que tengo hambre. Yo no vivo debajo de tu cama por malo, ¡es que está fresquito!",
+  "hz": [
+   45,
+   190
+  ],
+  "semilla": 40
  },
  {
   "id": "arbol",
@@ -951,7 +1088,14 @@
   "tipo": "mujer",
   "es": "caribeña de 33, muy viva",
   "que": "A lively woman around 33 from Havana, Cuban Caribbean accent, fast rhythmic warm voice. Natural human recording, clean, no music.",
-  "muestra": "¡Oye, mi amor, ven acá! ¿Tú viste qué clase de lluvia? Quítate los zapatos y ponte a bailar, chica, que eso se seca."
+  "muestra": "¡Oye, mi amor, ven acá! ¿Tú viste qué clase de lluvia? Quítate los zapatos y ponte a bailar, chica, que eso se seca.",
+  "semilla": 40,
+  "ritmo": 26,
+  "texto": 0.88,
+  "hz": [
+   150,
+   380
+  ]
  },
  {
   "id": "puertorriqueno",
@@ -960,7 +1104,14 @@
   "tipo": "hombre",
   "es": "caribeño de 28, fiestero",
   "que": "A fun young man around 28 from Puerto Rico, Caribbean Spanish accent, rhythmic relaxed voice. Natural human recording, clean, no music.",
-  "muestra": "¡Wepa! ¿Qué es la que hay? Nos fuimos pa' la playa. Trae la neverita, que yo llevo la música. ¡Vamos, vamos!"
+  "muestra": "¡Wepa! ¿Qué es la que hay? Nos fuimos pa' la playa. Trae la neverita, que yo llevo la música. ¡Vamos, vamos!",
+  "semilla": 40,
+  "ritmo": 26,
+  "texto": 0.88,
+  "hz": [
+   65,
+   270
+  ]
  },
  {
   "id": "chilena",
@@ -978,7 +1129,14 @@
   "tipo": "hombre",
   "es": "peruano de 39, cocinero orgulloso",
   "que": "A proud cook around 39 from Lima, Peruvian accent, clear polite warm voice. Natural human recording, clean, no music.",
-  "muestra": "Pruebe este ceviche, por favor. Fresquito, recién hecho. ¿Qué tal, ah? El secreto es el limón, pero no le diga a nadie."
+  "muestra": "Pruebe este ceviche, por favor. Fresquito, recién hecho. ¿Qué tal, ah? El secreto es el limón, pero no le diga a nadie.",
+  "semilla": 40,
+  "ritmo": 26,
+  "texto": 0.88,
+  "hz": [
+   65,
+   270
+  ]
  },
  {
   "id": "gringa",
@@ -996,6 +1154,13 @@
   "tipo": "hombre",
   "es": "chef francés que habla español",
   "que": "A comical French chef around 50 speaking Spanish with a strong French accent, theatrical refined voice. Natural human recording, clean, no music.",
-  "muestra": "¡Oh, là, là! ¿Quién puso cátsup en mi obra maestra? ¡Mi pobre salsa! Siéntense. Vamos a empezar otra vez."
+  "muestra": "¡Oh, là, là! ¿Quién puso cátsup en mi obra maestra? ¡Mi pobre salsa! Siéntense. Vamos a empezar otra vez.",
+  "semilla": 40,
+  "ritmo": 26,
+  "texto": 0.88,
+  "hz": [
+   65,
+   270
+  ]
  }
 ]
