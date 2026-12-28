@@ -1,5 +1,9 @@
 {
  "estilos": {
+  "realista": {
+   "n": "Realista",
+   "d": "Escena 3D con acabado de foto: materiales, luz y cámara de cine. Sin mostrar el modelo sin terminar."
+  },
   "clip-ia-animal": {
    "n": "Animales con clips de inteligencia artificial",
    "d": "Gatos y perros de aspecto real que cuentan una historia corta con el producto."
@@ -58,6 +62,17 @@
   }
  },
  "videos": [
+  {
+   "id": "510-realista",
+   "titulo": "El primer mouse era de madera (prueba realista)",
+   "estilo": "realista",
+   "estado": "Prueba, sin publicar",
+   "seg": 26,
+   "ancho": 0,
+   "mp4": "repo:salida-3d/510-realista.mp4",
+   "img": "sala/p/510-realista.jpg",
+   "v": 1
+  },
   {
    "id": "854",
    "titulo": "El gato, la caja y la casita",
