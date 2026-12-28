@@ -75,6 +75,10 @@
   "tutorial-pixel": {
    "n": "Tutorial de videojuego",
    "d": "Un problema en grande, tres pasos, el cursor que da clic y un solo botón. Con Mar y las ofertas con patitas."
+  },
+  "anime-cine": {
+   "n": "Anime de cine",
+   "d": "Corto en Blender con acabado de dibujo: escala enorme, contraluz, pocos colores y cortes rápidos."
   }
  },
  "videos": [
@@ -538,6 +542,17 @@
    "ancho": 0,
    "mp4": "sitio:uo-fab/largo/largo-31872-20261227-0950-o1imfi6raq.mp4",
    "img": "sala/p/largo-31872.jpg",
+   "v": 1
+  },
+  {
+   "id": "3001",
+   "titulo": "La ballena que trae el sol",
+   "estilo": "anime-cine",
+   "estado": "Prueba, sin publicar",
+   "seg": 39,
+   "ancho": 0,
+   "mp4": "repo:salida-3d/3001.mp4",
+   "img": "sala/p/3001.jpg",
    "v": 1
   }
  ]
