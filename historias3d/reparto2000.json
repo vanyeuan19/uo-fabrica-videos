@@ -1,0 +1,463 @@
+{
+ "id": "2000",
+ "personajes": {
+  "luz1": {
+   "banco": "luz",
+   "voz": "A cute cheerful high-pitched cartoon character voice for a little girl in an animated family film, native Mexican accent, bright, joyful, excited.",
+   "muestra": "¡Miren, miren! ¡La estrella está brillando otra vez, y viene directo a mi casa!",
+   "viveza": 5.0,
+   "frases": {
+    "0101": "¡Abuelito, frena! ¡Una naranja está brillando!",
+    "0202": "¡El baúl! Tampoco.",
+    "0301": "¡Oiga, oiga! ¿Usted sabe qué abre esta llave?",
+    "0402": "¡Guau! Hay algo enorme debajo de esa sábana.",
+    "0504": "¡Un carrusel! ¡Abuelito, hiciste un carrusel!",
+    "0608": "¡Lo sabía! ¡Usted mandó la llave!",
+    "0801": "¡Canela, llévanos! ¡Por donde lo encontraste!",
+    "0909": "La estrella se cayó, y ella se la llevó a su nido. ¡Nadie tuvo la culpa!",
+    "1104": "¡El tornillo de Canela! Y... ¡la llave azul!"
+   },
+   "tono": {
+    "0101": "very excited, shouting",
+    "0202": "disappointed",
+    "0301": "cheerful",
+    "0402": "amazed",
+    "0504": "overjoyed",
+    "0608": "triumphant",
+    "0801": "excited, leader",
+    "0909": "explaining, excited",
+    "1104": "excited, idea"
+   }
+  },
+  "luz2": {
+   "banco": "luz",
+   "voz": "A cute cheerful high-pitched cartoon character voice for a little girl in an animated family film, native Mexican accent, bright, joyful, excited.",
+   "muestra": "¡Miren, miren! ¡La estrella está brillando otra vez, y viene directo a mi casa!",
+   "viveza": 5.0,
+   "frases": {
+    "0103": "¡No es naranja! ¡Es una llave azul!",
+    "0204": "¿Y ese cajón? Ese nunca lo abres.",
+    "0303": "¿La conoce?",
+    "0403": "Una pata. Una cola... Canela, ¡hay caballos!",
+    "0506": "¿Y por qué lo cerraste?",
+    "0610": "¿Por qué no?",
+    "0803": "Canela nunca se pierde. Una vez volvió solita desde la capital.",
+    "0911": "Abuelito... ¡la urraca se está llevando la estrella!",
+    "1106": "Pues ya no la cierres, abuelito."
+   },
+   "tono": {
+    "0103": "amazed",
+    "0204": "suspicious",
+    "0303": "curious",
+    "0403": "discovering, excited",
+    "0506": "soft",
+    "0610": "soft",
+    "0803": "proud",
+    "0911": "alarmed",
+    "1106": "soft, sweet"
+   }
+  },
+  "luz3": {
+   "banco": "luz",
+   "voz": "A cute cheerful high-pitched cartoon character voice for a little girl in an animated family film, native Mexican accent, bright, joyful, excited.",
+   "muestra": "¡Miren, miren! ¡La estrella está brillando otra vez, y viene directo a mi casa!",
+   "viveza": 5.0,
+   "frases": {
+    "0105": "Trae un papelito. Dice... ¡para Luz!",
+    "0206": "Abuelito, los cajones no se descomponen.",
+    "0305": "Se puso roja, maestra.",
+    "0405": "¡Abuelito! ¿Tú conocías este lugar?",
+    "0509": "¡Pues la buscamos!",
+    "0704": "¿Y no le dijo a mi abuelito?",
+    "0805": "No. Pero suena bonito.",
+    "1002": "No la asusten. No es mala. Nomás le gusta lo que brilla.",
+    "1110": "¿Por qué no se mueve?"
+   },
+   "tono": {
+    "0105": "curious, surprised",
+    "0206": "deadpan, funny",
+    "0305": "innocent, funny",
+    "0405": "surprised",
+    "0509": "determined",
+    "0704": "surprised",
+    "0805": "deadpan, funny",
+    "1002": "soft, tender",
+    "1110": "worried"
+   }
+  },
+  "luz4": {
+   "banco": "luz",
+   "voz": "A cute cheerful high-pitched cartoon character voice for a little girl in an animated family film, native Mexican accent, bright, joyful, excited.",
+   "muestra": "¡Miren, miren! ¡La estrella está brillando otra vez, y viene directo a mi casa!",
+   "viveza": 5.0,
+   "frases": {
+    "0107": "Ábrela antes de la feria. ¿Abrir qué, abuelito?",
+    "0207": "¡Ay! Se fue la luz. Qué bueno que tengo mi lámpara.",
+    "0307": "¡Es cierto! ¡Un caballito! Canela, ¿qué miras?",
+    "0407": "Pero si lo estoy viendo.",
+    "0511": "Abuelito, aquí hay otro papelito. Dice... yo sé dónde se perdió la estrella.",
+    "0706": "Maestra... mi abuelito cree que fue su culpa.",
+    "0807": "Alguien está juntando cosas que brillan.",
+    "1004": "Un cambio. ¡Mi lámpara!",
+    "1203": "Abuelito, ¿cuándo fue la última vez que te subiste?"
+   },
+   "tono": {
+    "0107": "reading, curious",
+    "0207": "startled then relieved",
+    "0307": "amazed",
+    "0407": "puzzled, innocent",
+    "0511": "amazed",
+    "0706": "soft, sad",
+    "0807": "detective, mysterious",
+    "1004": "idea, excited",
+    "1203": "curious, soft"
+   }
+  },
+  "luz5": {
+   "banco": "luz",
+   "voz": "A cute cheerful high-pitched cartoon character voice for a little girl in an animated family film, native Mexican accent, bright, joyful, excited.",
+   "muestra": "¡Miren, miren! ¡La estrella está brillando otra vez, y viene directo a mi casa!",
+   "viveza": 5.0,
+   "frases": {
+    "0109": "Abuelito... ¿por qué te tiemblan las manos?",
+    "0208": "¡El cajón! ¡Está abierto!",
+    "0308": "¡La puerta de la bodega vieja! ¡Tiene el mismo caballito!",
+    "0409": "Está bien. Pero algo se está moviendo allá arriba.",
+    "0602": "Esa letra... ¡es igualita a la del papelito!",
+    "0708": "Tiene que decirle.",
+    "0808": "¡Ahí! ¡En el árbol grande!",
+    "1006": "Señora urraca... le cambio mi luz por su estrella.",
+    "1205": "¡Eso le falta! ¡Súbete!"
+   },
+   "tono": {
+    "0109": "soft, suspicious",
+    "0208": "whisper excited",
+    "0308": "very excited",
+    "0409": "nervous",
+    "0602": "whisper excited",
+    "0708": "firm, sweet",
+    "0808": "shouting, excited",
+    "1006": "polite, sweet, slow",
+    "1205": "realizing, excited"
+   }
+  },
+  "luz6": {
+   "banco": "luz",
+   "voz": "A cute cheerful high-pitched cartoon character voice for a little girl in an animated family film, native Mexican accent, bright, joyful, excited.",
+   "muestra": "¡Miren, miren! ¡La estrella está brillando otra vez, y viene directo a mi casa!",
+   "viveza": 5.0,
+   "frases": {
+    "0111": "Pero el motor está apagado.",
+    "0209": "Una foto. Es mi abuelito, ¡pero más joven!",
+    "0310": "Entra... gira... ¡abrió!",
+    "0411": "Entonces... ¿quién prendió la música?",
+    "0604": "Maestra, ¿me escribe la palabra estrella?",
+    "0710": "Canela, ¿qué traes en la boca?",
+    "0810": "¡Algo brilla hasta arriba! ¡Es la estrella!",
+    "1008": "¡La soltó! ¡Abuelito, la soltó!",
+    "1207": "Y yo muy chiquita para rogarte. ¡Súbete!"
+   },
+   "tono": {
+    "0111": "soft, mysterious",
+    "0209": "surprised",
+    "0310": "concentrated then triumphant",
+    "0411": "whisper, scared",
+    "0604": "innocent, sly",
+    "0710": "curious, funny",
+    "0810": "overjoyed",
+    "1008": "overjoyed",
+    "1207": "bossy, funny"
+   }
+  },
+  "luz7": {
+   "banco": "luz",
+   "voz": "A cute cheerful high-pitched cartoon character voice for a little girl in an animated family film, native Mexican accent, bright, joyful, excited.",
+   "muestra": "¡Miren, miren! ¡La estrella está brillando otra vez, y viene directo a mi casa!",
+   "viveza": 5.0,
+   "frases": {
+    "0201": "Yo pruebo esta llave en todo. ¡La alacena! No.",
+    "0210": "Y trae colgada... ¡la llave azul!",
+    "0401": "¿Hola? Huele a polvo... y a naranja.",
+    "0502": "¿La conoces?",
+    "0606": "Para aprender. Soy muy aplicada.",
+    "0711": "¡Un tornillo de cobre! ¿De dónde lo sacaste?",
+    "0907": "¡Ay, ya! ¡Fue la urraca!",
+    "1102": "¿Quién tiene algo de cobre?",
+    "1211": "Abuelito... ¿y esta llave roja?"
+   },
+   "tono": {
+    "0201": "determined, playful",
+    "0210": "shocked",
+    "0401": "cautious, curious",
+    "0502": "curious",
+    "0606": "sly, funny",
+    "0711": "very excited",
+    "0907": "exasperated, funny",
+    "1102": "determined",
+    "1211": "curious, mysterious"
+   }
+  },
+  "chema1": {
+   "banco": "chema",
+   "voz": "Mexican farmer around 66 from a small town, native rural Mexican accent, natural husky warm voice, talks like a real grandfather, a bit worried, friendly.",
+   "muestra": "¡Buenas noches, muchachos! ¡Qué bueno que los encuentro! Ando manejando desde bien temprano, con mis naranjas... ¿y ustedes qué hacen aquí, con este frío?",
+   "viveza": 4.8,
+   "frases": {
+    "0102": "¿Cómo que brillando? Las naranjas no traen foco, mi'ja.",
+    "0203": "Ya duérmete, mi'ja. Mañana hay que vender naranja.",
+    "0410": "¿Arriba? Ahí no hay nadie.",
+    "0508": "Le falta el corazón: una estrella de cobre, así, chiquita.",
+    "0905": "No, mi'ja. Yo no la apreté bien. Fui yo.",
+    "1007": "Quietecitos...",
+    "1107": "Préndele al fogón, Inesita.",
+    "1206": "Ya estoy muy viejo para un caballito."
+   },
+   "tono": {
+    "0102": "amused, dry humor",
+    "0203": "tired, tender",
+    "0410": "worried",
+    "0508": "tender, sad",
+    "0905": "tender",
+    "1007": "whisper",
+    "1107": "moved, determined",
+    "1206": "embarrassed, funny"
+   }
+  },
+  "chema2": {
+   "banco": "chema",
+   "voz": "Mexican farmer around 66 from a small town, native rural Mexican accent, natural husky warm voice, talks like a real grandfather, a bit worried, friendly.",
+   "muestra": "¡Buenas noches, muchachos! ¡Qué bueno que los encuentro! Ando manejando desde bien temprano, con mis naranjas... ¿y ustedes qué hacen aquí, con este frío?",
+   "viveza": 4.8,
+   "frases": {
+    "0104": "A ver... No, no. Esa llave no es de nosotros.",
+    "0205": "Ese cajón está descompuesto.",
+    "0501": "Esa canción... hace veintitrés años que no la oigo.",
+    "0510": "Ya la busqué, mi'ja. Por años.",
+    "0908": "¿La urraca?",
+    "1009": "La tengo. Ay, no.",
+    "1109": "Listo. A ver si todavía se acuerda.",
+    "1209": "¡Míralo, Luz! ¡Míralo!"
+   },
+   "tono": {
+    "0104": "suddenly nervous",
+    "0205": "evasive, dry",
+    "0501": "moved, nostalgic",
+    "0510": "resigned",
+    "0908": "confused, funny",
+    "1009": "relieved then worried",
+    "1109": "hopeful",
+    "1209": "crying with joy"
+   }
+  },
+  "chema3": {
+   "banco": "chema",
+   "voz": "Mexican farmer around 66 from a small town, native rural Mexican accent, natural husky warm voice, talks like a real grandfather, a bit worried, friendly.",
+   "muestra": "¡Buenas noches, muchachos! ¡Qué bueno que los encuentro! Ando manejando desde bien temprano, con mis naranjas... ¿y ustedes qué hacen aquí, con este frío?",
+   "viveza": 4.8,
+   "frases": {
+    "0106": "¿Para Luz? ¿Así, con tu nombre?",
+    "0404": "¡Luz! ¡Sal de ahí!",
+    "0503": "Yo la hice. Yo hice todo esto.",
+    "0811": "¿Cuál estrella?",
+    "0910": "Veintitrés años enojado conmigo... ¡y era una urraca!",
+    "1011": "Está partida a la mitad. Y la feria... es mañana.",
+    "1111": "No gira, mi'ja. No gira.",
+    "1210": "Gracias por abrir la puerta, mi'ja."
+   },
+   "tono": {
+    "0106": "worried",
+    "0404": "alarmed, shouting",
+    "0503": "quiet, moved",
+    "0811": "serious, surprised",
+    "0910": "laughing",
+    "1011": "sad, low",
+    "1111": "heartbroken, low",
+    "1210": "very tender"
+   }
+  },
+  "chema4": {
+   "banco": "chema",
+   "voz": "Mexican farmer around 66 from a small town, native rural Mexican accent, natural husky warm voice, talks like a real grandfather, a bit worried, friendly.",
+   "muestra": "¡Buenas noches, muchachos! ¡Qué bueno que los encuentro! Ando manejando desde bien temprano, con mis naranjas... ¿y ustedes qué hacen aquí, con este frío?",
+   "viveza": 4.8,
+   "frases": {
+    "0108": "Nada, nada. Súbete, que se nos hace tarde.",
+    "0406": "Este lugar ya no existe, mi'ja.",
+    "0505": "Caballo por caballo. Venía toda la gente.",
+    "0901": "Maestra... ¿qué hace usted aquí, con mi nieta?",
+    "1001": "¡Se metió al kiosco! ¡Córranle!",
+    "1101": "Sin la estrella completa, no gira. No hay nada que hacer.",
+    "1202": "Dígales que me perdonen. No gira.",
+    "1212": "Ay, mi'ja... ¡esa sí que no!"
+   },
+   "tono": {
+    "0108": "evasive",
+    "0406": "sad, low",
+    "0505": "proud, nostalgic",
+    "0901": "confused, serious",
+    "1001": "shouting, breathless",
+    "1101": "defeated",
+    "1202": "sad",
+    "1212": "alarmed, funny"
+   }
+  },
+  "chema5": {
+   "banco": "chema",
+   "voz": "Mexican farmer around 66 from a small town, native rural Mexican accent, natural husky warm voice, talks like a real grandfather, a bit worried, friendly.",
+   "muestra": "¡Buenas noches, muchachos! ¡Qué bueno que los encuentro! Ando manejando desde bien temprano, con mis naranjas... ¿y ustedes qué hacen aquí, con este frío?",
+   "viveza": 4.8,
+   "frases": {
+    "0110": "Es el motor, mi'ja. Es... el motor.",
+    "0408": "Dame la llave. Por favor.",
+    "0507": "Porque se rompió. Y fue mi culpa.",
+    "0903": "¿Inesita? ¿La que se subía siete veces seguidas?",
+    "1005": "¿Tu lámpara, mi'ja? Si no la sueltas ni dormida.",
+    "1105": "La llave es de cobre, yo la pinté. Pero si la fundimos, ya no se podrá cerrar la puerta.",
+    "1204": "¿Yo? Nunca. Yo nomás lo hice para los demás."
+   },
+   "tono": {
+    "0110": "nervous, low",
+    "0408": "tender, serious",
+    "0507": "sad",
+    "0903": "moved, amazed",
+    "1005": "surprised, tender",
+    "1105": "thoughtful",
+    "1204": "humble"
+   }
+  },
+  "narradora1": {
+   "banco": "narradora",
+   "voz": "Mexican woman around 30, native Mexico City accent, relaxed natural human voice, chatting with a close friend at home, easy smile, normal conversational pace. Not a narrator, not an announcer.",
+   "muestra": "",
+   "viveza": 4.6,
+   "frases": {
+    "0302": "¡Ay! ¿De dónde sacaste eso?",
+    "0601": "Buenos días. Hoy vamos a escribir una carta.",
+    "0611": "Porque yo rompí el carrusel.",
+    "0707": "¿Qué? ¿Veintitrés años creyendo eso?",
+    "0809": "¡Es una urraca! ¡Y mira su nido!",
+    "1010": "¿Qué pasa?",
+    "p1": "Este reloj tiene una maña: ¡come luz!",
+    "k1": "El taladro del vecino.",
+    "k6": "Se conectan a dos aparatos a la vez: tu celular y tu compu."
+   },
+   "tono": {
+    "0302": "startled",
+    "0601": "warm, cheerful teacher",
+    "0611": "confessing, sad",
+    "0707": "shocked",
+    "0809": "amazed",
+    "1010": "worried",
+    "p1": "playful, intriguing",
+    "k1": "annoyed, funny",
+    "k6": "natural, helpful"
+   }
+  },
+  "narradora2": {
+   "banco": "narradora",
+   "voz": "Mexican woman around 30, native Mexico City accent, relaxed natural human voice, chatting with a close friend at home, easy smile, normal conversational pace. Not a narrator, not an announcer.",
+   "muestra": "",
+   "viveza": 4.6,
+   "frases": {
+    "0304": "No. Digo... no. Soy Inés, la maestra nueva.",
+    "0603": "¿Luz? ¿Todo bien?",
+    "0701": "Yo tenía siete años, como tú. Me subía todos los días.",
+    "0709": "Primero hay que encontrar la estrella. Se fue rodando por aquí.",
+    "0902": "Don Chema, soy yo, Inesita. La de los listones amarillos.",
+    "1103": "¡Mi arete!",
+    "p2": "La del sol, la de tu lámpara... la que haya.",
+    "k2": "El camión del gas.",
+    "k7": "¿A quién le bajarías el volumen hoy?"
+   },
+   "tono": {
+    "0304": "nervous, smiling",
+    "0603": "friendly",
+    "0701": "nostalgic, warm",
+    "0709": "determined",
+    "0902": "emotional",
+    "1103": "excited",
+    "p2": "relaxed, smiling",
+    "k2": "annoyed, funny",
+    "k7": "teasing, funny"
+   }
+  },
+  "narradora3": {
+   "banco": "narradora",
+   "voz": "Mexican woman around 30, native Mexico City accent, relaxed natural human voice, chatting with a close friend at home, easy smile, normal conversational pace. Not a narrator, not an announcer.",
+   "muestra": "",
+   "viveza": 4.6,
+   "frases": {
+    "0306": "Es el sol. Oye, mira: la llave tiene un caballito grabado.",
+    "0605": "¿Estrella? ¿Para qué?",
+    "0702": "Un día quise tocar la estrella. Me estiré... ¡y se cayó!",
+    "0802": "¿De verdad estamos siguiendo a una burra?",
+    "0904": "Yo tiré la estrella. Perdóneme.",
+    "1108": "¡Ya casi amanece!",
+    "p3": "Por eso no le tienes que andar cambiando la pila.",
+    "k3": "Tu primo... ¡cantando!"
+   },
+   "tono": {
+    "0306": "changing subject",
+    "0605": "nervous",
+    "0702": "storytelling, tense",
+    "0802": "incredulous, funny",
+    "0904": "sad, sincere",
+    "1108": "tired, hopeful",
+    "p3": "casual, natural",
+    "k3": "horrified, funny"
+   }
+  },
+  "narradora4": {
+   "banco": "narradora",
+   "voz": "Mexican woman around 30, native Mexico City accent, relaxed natural human voice, chatting with a close friend at home, easy smile, normal conversational pace. Not a narrator, not an announcer.",
+   "muestra": "",
+   "viveza": 4.6,
+   "frases": {
+    "0309": "Luz, espera. Esa puerta lleva años cerrada.",
+    "0607": "Está bien. Es, tre, lla.",
+    "0703": "Se apagó todo. Me asusté, y me fui corriendo.",
+    "0804": "¿En serio?",
+    "0906": "No, no. Fui yo.",
+    "1201": "Don Chema, ya llegó toda la gente.",
+    "p4": "Cuarenta milímetros, dorado, con la carátula negra y sin un solo número.",
+    "k4": "Y de repente... paz."
+   },
+   "tono": {
+    "0309": "worried",
+    "0607": "slow, nervous",
+    "0703": "ashamed",
+    "0804": "amazed",
+    "0906": "insisting",
+    "1201": "worried",
+    "p4": "admiring, natural",
+    "k4": "relieved, soft"
+   }
+  },
+  "narradora5": {
+   "banco": "narradora",
+   "voz": "Mexican woman around 30, native Mexico City accent, relaxed natural human voice, chatting with a close friend at home, easy smile, normal conversational pace. Not a narrator, not an announcer.",
+   "muestra": "",
+   "viveza": 4.6,
+   "frases": {
+    "0311": "Ay, no. Todavía no.",
+    "0609": "Sí, fui yo. Pero tu abuelo no puede saberlo.",
+    "0705": "Nos mudamos al otro día. Y me llevé la llave en la bolsa, sin querer.",
+    "0806": "Mira, en el suelo. Un botón, una cuchara... ¡mi arete!",
+    "1003": "¿Entonces qué hacemos?",
+    "1208": "¡Está girando! ¡Está girando!",
+    "p5": "¿Lo usarías diario, o nomás para las bodas?",
+    "k5": "Son unos audífonos Sony con cancelación de ruido."
+   },
+   "tono": {
+    "0311": "worried whisper",
+    "0609": "whisper, worried",
+    "0705": "sad, sincere",
+    "0806": "surprised",
+    "1003": "whisper",
+    "1208": "overjoyed",
+    "p5": "teasing, funny",
+    "k5": "natural, friendly"
+   }
+  }
+ }
+}
