@@ -66,20 +66,20 @@ def mano():
 class Persona:
     def __init__(s, q, pose, piel=None, idx=50):
         """pose(t) -> dict: pos, giro, cab(giro, sube, ladea), mD, mI (mano: punto local), rD, rI (dirección de dedos, dorso), ojo, boca, sonrisa, ceja, mira, incl, viento, baja"""
-        s.q, s.pose, s.i = q, pose, idx; s.v = q == 'abuelo'; s.t = None; s.h = .285 if not s.v else .27; GEN.append(s)
+        s.q, s.pose, s.i = q, pose, idx; s.v = q == 'abuelo'; s.ve = q == 'vecina'; s.t = None; s.h = (.245 if s.ve else .285) if not s.v else .27; GEN.append(s)
         s.D = dict(cz=1.0, cu=.845, ho=.79, an=.105, ci=.55, l1=.165, l2=.17) if not s.v else dict(cz=1.50, cu=1.355, ho=1.255, an=.135, ci=.80, l1=.25, l2=.25)
         PI = '#eaa173' if not s.v else '#e8a87c'; s.mp = mat(PI); v, F, n, s.fr = cabeza(s.v); malla('cab', v, F, n, s.mp, idx, s.mc); s.pelo(); s.cara_()
         D = s.D
         if not s.v:
             s.anil('cuello', [(D['cu']-.06, .043, .04), (D['cu']+.035, .040, .038)], s.mp, idx+1)
-            s.anil('huipil', [(.865, .045, .042), (.835, .075, .062), (.80, .125, .078), (.74, .135, .092), (.62, .150, .110), (.50, .175, .130), (.485, .172, .128)], mat(img=imagen('huipil', huipil())), idx+2, vu=.35, uv=True)
-            s.anil('falda', [(.60, .10, .08), (.52, .15, .12), (.42, .185, .155), (.30, .225, .19), (.20, .255, .215), (.19, .245, .205)], mat(img=imagen('falda', falda())), idx+3, vu=1., uv=True, pl=.05); s.piernas((.055, .19, .034, .028), s.mp, '#8a4a2a'); s.rebozo()
+            s.anil('huipil', [(.865, .045, .042), (.835, .075, .062), (.80, .125, .078), (.74, .135, .092), (.62, .150, .110), (.50, .175, .130), (.485, .172, .128)], mat(img=imagen('huipil', huipil())) if not s.ve else mat('#6fc3c9'), idx+2, vu=.35, uv=not s.ve)
+            s.anil('falda', [(.60, .10, .08), (.52, .15, .12), (.42, .185, .155), (.30, .225, .19), (.20, .255, .215), (.19, .245, .205)], mat(img=imagen('falda', falda())), idx+3, vu=1., uv=True, pl=.05); s.piernas((.055, .19, .034, .028), s.mp, '#8a4a2a'); s.ve or s.rebozo()
         else:
             s.anil('cuello', [(D['cu']-.07, .058, .056), (D['cu']+.04, .054, .052)], s.mp, idx+1); s.anil('camisa', [(1.36, .06, .06), (1.32, .11, .085), (1.25, .20, .115), (1.0, .20, .13), (.74, .20, .14)], mat('#fff1da'), idx+2, vu=.1)
             s.anil('sarape', [(1.375, .085, .08), (1.34, .135, .11), (1.28, .225, .145), (1.15, .29, .17), (.95, .335, .19), (.72, .37, .215), (.70, .36, .205)], mat(img=imagen('sarape', sarape())), idx+3, vu=1., uv=True, pl=.035); s.piernas((.085, .82, .078, .062), mat('#f3e4cc'), '#5a3322')
         vm, fm, nn = mano(); s.vm = vm; k = .052 if not s.v else .068
         for l in (-1, 1):
-            tubo('h_brazo', lambda t, l=l: s.brazo(t, l, 0), s.mp if not s.v else mat('#fff1da'), 14, idx+4, 'personas'); tubo('h_manga', lambda t, l=l: s.brazo(t, l, 1), mat(img=imagen('huipil', huipil())) if not s.v else mat('#fff1da'), 18, idx+5, 'personas')
+            tubo('h_brazo', lambda t, l=l: s.brazo(t, l, 0), s.mp if not s.v else mat('#fff1da'), 14, idx+4, 'personas'); tubo('h_manga', lambda t, l=l: s.brazo(t, l, 1), (mat('#6fc3c9') if s.ve else mat(img=imagen('huipil', huipil()))) if not s.v else mat('#fff1da'), 18, idx+5, 'personas')
             malla('mano', vm*V(1, l, 1)*k, fm if l > 0 else fm[:, ::-1], nn*V(1, l, 1), s.mp, idx+6, lambda t, l=l: s.mm(t, l))
     # --- marcos ---
     def P(s, t):
@@ -97,11 +97,15 @@ class Persona:
             return s.W(np.stack([X, Y, np.repeat(z[:, None], k+1, 1)+q*ola_*.35], -1).reshape(-1, 3))
         F = [(i*(k+1)+j, (i+1)*(k+1)+j, (i+1)*(k+1)+j+1, i*(k+1)+j+1) for i in range(mm-1) for j in range(k)]; kw = dict(uv=np.stack([np.repeat(a[None]/(2*pi), mm, 0), np.repeat(1-u[:, None], k+1, 1)], -1).reshape(-1, 2)) if uv else {}
         din('h_'+n, fn, m, F, idx, 'personas', **kw)
+    def paso(s, l):
+        f = s.p.get('paso'); 
+        if f is None: return V(0, 0, 0)
+        a = f+(0 if l > 0 else pi); k = s.p.get('zanc', .17); return V(0, -k*cos(a), max(0, sin(a))*k*.75)
     def piernas(s, d, m, zap):
         x, z0, r0, r1 = d; K = s.p if s.t is not None else None
         for l in (-1, 1):
-            tubo('h_pierna', lambda t, l=l: (s.P(t), (np.linspace(0, 1, 8)[:, None]*(s.W((l*x*1.1, .0, z0+.12))-(s.o+V(0, 0, s.p['baja'])+s.R@V(l*x*1.15, .01, .03)))+(s.o+V(0, 0, s.p['baja'])+s.R@V(l*x*1.15, .01, .03)), np.linspace(r1, r0, 8)))[1], m, 14, s.i+7, 'personas')
-            tubo('h_pie', lambda t, l=l: (s.P(t), (s.o+V(0, 0, s.p['baja'])+np.array([(l*x*1.15, .055-.17*u*(1.25 if s.v else 1), .032-.008*u) for u in np.linspace(0, 1, 10)])@s.R.T, redondo(10, .036 if not s.v else .046, .3, .35), redondo(10, .03, .3, .35)))[1], mat(zap), 14, s.i+8, 'personas', eje=(1, 0, 0))
+            tubo('h_pierna', lambda t, l=l: (s.P(t), (np.linspace(0, 1, 8)[:, None]*(s.W((l*x*1.1, .0, z0+.12))-(s.o+V(0, 0, s.p['baja'])+s.R@(V(l*x*1.15, .01, .03)+s.paso(l))))+(s.o+V(0, 0, s.p['baja'])+s.R@(V(l*x*1.15, .01, .03)+s.paso(l))), np.linspace(r1, r0, 8)))[1], m, 14, s.i+7, 'personas')
+            tubo('h_pie', lambda t, l=l: (s.P(t), (s.o+V(0, 0, s.p['baja'])+(np.array([(l*x*1.15, .055-.17*u*(1.25 if s.v else 1), .032-.008*u) for u in np.linspace(0, 1, 10)])+s.paso(l))@s.R.T, redondo(10, .036 if not s.v else .046, .3, .35), redondo(10, .03, .3, .35)))[1], mat(zap), 14, s.i+8, 'personas', eje=(1, 0, 0))
     def brazo(s, t, l, manga):
         p = s.P(t); D = s.D; a = s.W((l*D['an'], .0, D['ho'])); c = s.W(p['mI' if l > 0 else 'mD']); h = s.Rt@V(l*.6, .25, -.9) if 'codo' not in p else s.Rt@V(l*p['codo'][0], *p['codo'][1:]); e, c = ik(a, c, D['l1'], D['l2'], h); C = suaviza([a, (a+e)/2, e, (e+c)/2, c], 16); s.ma = getattr(s, 'ma', {}); s.ma[l] = (c, nm(c-e)); k = 1 if not s.v else 1.45
         if manga: n = 9 if not s.v else 15; Q = C[:n]; r = np.linspace(.050, .068, n)*k if not s.v else np.interp(np.linspace(0, 1, n), [0, .3, 1], [.055, .078, .064]); return Q, r
@@ -110,7 +114,7 @@ class Persona:
         s.brazo(t, l, 0); c, d = s.ma[l]; p = s.p; r = p.get('rI' if l > 0 else 'rD'); X = nm(s.Rt@V(*r[0])) if r else d; Z = s.Rt@V(*r[1]) if r else s.Rt@V(l, 0, .2); Z = nm(Z-X*(X@Z)); Y = np.cross(Z, X); M = np.eye(4); M[:3, 0], M[:3, 1], M[:3, 2] = X, Y, Z; M[:3, 3] = c+X*(.030 if not s.v else .04); return M
     # --- pelo, sombrero ---
     def pelo(s):
-        c = '#231634' if not s.v else '#d9d3e6'; m = mat(c); i = s.i+9
+        c = ('#4a2338' if s.ve else '#231634') if not s.v else '#d9d3e6'; m = mat(c); i = s.i+9
         def cas(X, Y, Z):
             d = el(X, Y, Z, (0, .06, .12), (.475, .50, .465))
             if not s.v: d = su(d, el(X, Y, Z, (0, .20, -.16), (.40, .36, .26)), .10); return np.maximum(np.maximum(d, -(np.sqrt(((Y+.60)/.46)**2+((Z+.12)/.46)**2)-1)*.4), -(Z+.42))
@@ -120,7 +124,10 @@ class Persona:
             # fleco: mechones que caen desde la coronilla
             for j, (x0, x1, z1, w) in enumerate(((-.02, -.36, .02, .15), (.0, -.25, .10, .13), (.03, -.10, .135, .12), (.05, .06, .13, .12), (.06, .22, .09, .13), (.08, .37, .0, .15))):
                 Q = bez((x0, -.12, .60), (x0*1+x1*.35, -.42, .54), (x1*.95, -.52, .33), (x1, -.44+.55*max(0, abs(x1)-.2), z1), 14); r = np.sin(pi*np.clip(np.linspace(.18, 1, 14), 0, 1))**.7*w+.004; v = anillos(Q, r, r*.30, eje=(1, 0, 0), k=12); malla('fleco', v, caras(14, 12), None, m, i, s.mc)
-            for l in (-1, 1):
+            if s.ve:   # rulos
+                for x, y, z, g in ((-.29, -.30, .46, .5), (0, -.36, .57, 0), (.29, -.30, .46, -.5), (-.40, .0, .24, 1.1), (.40, .0, .24, -1.1), (-.17, .10, .58, .3), (.17, .10, .58, -.3)):
+                    d = V(cos(g), 0, sin(g))*.15; Q = np.linspace(V(x, y, z)-d, V(x, y, z)+d, 12); malla('rulo', anillos(Q, .092*(1+.10*np.cos(np.arange(12)*pi)), k=14), caras(12, 14), None, mat('#ff6fa8'), i+1, s.mc)
+            for l in (-1, 1) if not s.ve else ():
                 def tre(t, l=l):
                     p = s.P(t); a = s.Hc((l*.40, .10, -.10)); w = s.R@s.vi*p['viento']; r = []; q = a.copy(); d = V(0, 0, -1)
                     for u in range(9): sw = .5*sin(8*t-.7*u+l); q = q+nm(V(0, 0, -1)+w*(.10+.13*u)*(1+.25*sw)+V(0, 0, .05*sw*u)+s.R@V(l*.25*(u < 2), 0, 0))*.040; r.append(q.copy())
@@ -149,7 +156,7 @@ class Persona:
         return M
     # --- cara dibujada ---
     def cara_(s):
-        i = s.i+40; INK = mat('#1a0c22', luz=1.); bl = mat('#fff7ea'); iris = mat('#5a2c18' if not s.v else '#3a2418'); lz = mat('#ffffff', luz=1.); bo = mat('#8c2338', luz=.0); X0, Z0 = (.185, -.015) if not s.v else (.165, .0); A, B = (.098, .118) if not s.v else (.066, .060); K = 26; a = np.arange(K)*2*pi/K
+        i = s.i+40; INK = mat('#1a0c22', luz=1.); bl = mat('#fff7ea'); iris = mat('#5a2c18' if not s.v else '#3a2418'); lz = mat('#ffffff', luz=1.); bo = mat('#8c2338', luz=.0); X0, Z0 = (.185, -.015) if not s.v else (.165, .0); A, B = ((.078, .080) if s.ve else (.098, .118)) if not s.v else (.066, .060); K = 26; a = np.arange(K)*2*pi/K
         def pega(pts, e): pts = np.asarray(pts, float); return np.stack([pts[:, 0], s.fr(pts)-e, pts[:, 1]], -1)
         def disco(fn, m, idx, e, n=K):
             F = [tuple(range(n))]
@@ -167,12 +174,12 @@ class Persona:
         for l in (-1, 1):
             if not s.v: disco(oj(l, A, B), bl, i, .006)
             else: disco(oj(l, A, B), bl, i, .006)
-            q = .068 if not s.v else .042; disco(oj(l, q, q*1.28, mv=.045), iris, i, .010); disco(oj(l, q*.55, q*.74, mv=.045), INK, i, .013); disco(oj(l, q*.34, q*.36, -.022, .042 if not s.v else .02, .045), lz, i, .017)
+            q = (.050 if s.ve else .068) if not s.v else .042; disco(oj(l, q, q*1.28, mv=.045), iris, i, .010); disco(oj(l, q*.55, q*.74, mv=.045), INK, i, .013); disco(oj(l, q*.34, q*.36, -.022, .042 if not s.v else .02, .045), lz, i, .017)
             def pest(t, l=l): p = s.P(t); o = p['ojo']; c = .055*(p['sonrisa'] > .8)*(1-min(1, o*3)); x = l*X0+u*A*1.12; z = Z0+B*o*(1-.35*u**2)*.92+c*(1-u*u)*1.3-.02*(1-o); return np.stack([x, z+.012*u*l*0], -1), (.016+.012*(u*l > .2)*np.abs(u))*(1 if not s.v else .72)*np.sqrt(np.clip(1.02-u**8, 0, 1))
             cinta(l, pest, INK, .019, i)
             def cej(t, l=l): p = s.P(t); k = p['ceja']; x = l*X0*1.02+u*.10; z = Z0+(.205 if not s.v else .15)+.05*k+.022*(1-u*u)+.02*k*(-u*l); return np.stack([x, z], -1), (.012 if not s.v else .030)*np.sqrt(np.clip(1.05-u**2, 0, 1))
             cinta(l, cej, mat('#2a1736') if not s.v else mat('#f4eefc'), .02, i)
-            if not s.v: disco(lambda t, l=l: np.stack([l*.265+.062*np.cos(a), -.165+.030*np.sin(a)], -1), mat('#ea7a62'), i, .009)
+            if not s.v and not s.ve: disco(lambda t, l=l: np.stack([l*.265+.062*np.cos(a), -.165+.030*np.sin(a)], -1), mat('#ea7a62'), i, .009)
         zb = -.262 if not s.v else -.315
         def boc(t):
             p = s.P(t); b, sn = p['boca'], p['sonrisa']; w = .060+.055*sn-.02*b*(sn < .3); x = w*np.cos(a); z = np.sin(a); zz = np.where(z > 0, .016*b*z, (.020*b+.095*b)*z); 
