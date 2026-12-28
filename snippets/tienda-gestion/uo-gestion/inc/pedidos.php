@@ -56,7 +56,7 @@ function uog_costo($o) { $c = $o->get_meta('_uog_compra'); if (is_array($c) && i
 /* Lo que de verdad te queda de un pedido. De un vendedor, tu comisión; de los tuyos, venta menos costo y menos Mercado Pago. */
 function uog_ganancia($o) {
     global $wpdb; $tot = (float) $o->get_total() - (float) $o->get_total_refunded(); $mp = uog_mp($tot);
-    if (uog_vend_de($o)) { $r = $wpdb->get_row($wpdb->prepare("SELECT order_total t, net_amount n FROM {$wpdb->prefix}dokan_orders WHERE order_id = %d", $o->get_id())); return array($r ? (float) $r->t - (float) $r->n - $mp : 0, true); }
+    if (uog_vend_de($o)) { return array(round(uog_desglose($o)['com'] - $mp / 1.16, 2), true); } // la comisión sin IVA, menos Mercado Pago
     list($c, , $ok) = uog_costo($o); return array($tot - $c - $mp, $ok);
 }
 function uog_prov_txt($o) { $l = array('PEDIDO ' . $o->get_order_number()); foreach ($o->get_items() as $i) { $id = $i->get_product_id(); $l[] = $i->get_quantity() . ' × ' . $i->get_name() . ' | clave ' . (get_post_meta($id, '_uot_clave', true) ?: '—'); } $l[] = 'Entregar a: ' . (trim($o->get_shipping_first_name() . ' ' . $o->get_shipping_last_name()) ?: $o->get_formatted_billing_full_name()); $l[] = trim($o->get_shipping_address_1() . ' ' . $o->get_shipping_address_2()); $l[] = $o->get_shipping_postcode() . ' ' . $o->get_shipping_city() . ', ' . $o->get_shipping_state(); $l[] = 'Tel. ' . ($o->get_shipping_phone() ?: $o->get_billing_phone()); if ($o->get_customer_note()) { $l[] = 'Nota: ' . $o->get_customer_note(); } return implode("\n", array_filter($l)); }
@@ -105,7 +105,9 @@ function uog_tareas() {
     $n = (int) $wpdb->get_var("SELECT COUNT(*) FROM {$wpdb->posts} WHERE post_type = 'product' AND post_status = 'pending'"); if ($n) { $o[] = array(0, $s($n, 'producto por revisar', 'productos por revisar'), $u . '?v=productos'); }
     $n = (int) $wpdb->get_var('SELECT COUNT(DISTINCT vend) FROM ' . uog_t('rep') . " WHERE estado = 'abierto'"); if ($n) { $o[] = array(1, $s($n, 'vendedor reportado', 'vendedores reportados'), $u . '?v=vendedores#rep'); }
     $n = (int) $wpdb->get_var('SELECT COUNT(*) FROM ' . uog_t('msj') . " WHERE leido = 0 AND vend = 0 AND de = 'cli' AND resp IS NULL"); if ($n) { $o[] = array(0, $s($n, 'mensaje por contestar', 'mensajes por contestar'), $u . '?v=mensajes'); }
-    $tw = $wpdb->prefix . 'dokan_withdraw'; $n = (int) $wpdb->get_var("SELECT COUNT(*) FROM $tw WHERE status = 0"); if ($n) { $o[] = array(0, $s($n, 'retiro de vendedor por pagar', 'retiros de vendedores por pagar'), $u . '?v=dinero#ret'); }
+    $n = (int) $wpdb->get_var('SELECT COUNT(*) FROM ' . uog_t('pago') . " WHERE estado = 'por_pagar'"); if ($n) { $o[] = array(1, $s($n, 'vendedor por pagar', 'vendedores por pagar'), $u . '?v=pagos'); }
+    $n = (int) $wpdb->get_var('SELECT COUNT(DISTINCT vend) FROM ' . uog_t('msj') . " WHERE tipo = 'sop' AND de = 'ven' AND leido = 0"); if ($n) { $o[] = array(0, $s($n, 'vendedor espera tu respuesta', 'vendedores esperan tu respuesta'), $u . '?v=mensajes'); }
+    $n = 0; foreach (get_users(array('role' => 'seller', 'number' => 1000, 'fields' => 'ID')) as $v) { $q = implode(' ', uog_falta_pago((int) $v)); if (strpos($q, 'revises') !== false) { $n++; } } if ($n) { $o[] = array(0, $s($n, 'vendedor con datos de pago por revisar', 'vendedores con datos de pago por revisar'), $u . '?v=pagos#falta'); }
     foreach (get_users(array('role' => 'seller', 'number' => 200, 'fields' => 'ID')) as $v) { if (uog_listo_para_subir((int) $v)) { $o[] = array(0, uog_tienda_nombre($v) . ' ya cumplió su periodo de prueba', $u . '?v=vendedores'); } }
     usort($o, function ($a, $b) { return $b[0] - $a[0]; }); return $o;
 }

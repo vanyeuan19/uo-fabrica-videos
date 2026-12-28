@@ -13,7 +13,7 @@ function uog_prod_senales($pid) {
     if (!$p->get_image_id()) { $o[] = array(15, 'No tiene foto'); } if ((float) $p->get_price() <= 0) { $o[] = array(30, 'No tiene precio'); } if (mb_strlen(wp_strip_all_tags($p->get_description() . $p->get_short_description())) < 40) { $o[] = array(10, 'Casi no tiene descripción'); }
     if ($p->is_on_sale() && (float) $p->get_regular_price() > 0) { $o[] = array(20, 'Pone precio tachado de ' . uog_pesos($p->get_regular_price()) . ': pídele comprobar que antes lo vendía así'); }
     if (function_exists('uot_precio_mercado') && (float) $p->get_price() > 0) { $m = @uot_precio_mercado($p->get_name()); if (!empty($m['min']) && (float) $p->get_price() < $m['min'] * .5) { $o[] = array(40, 'Cuesta menos de la mitad que en otras tiendas (' . uog_pesos($m['min']) . ')'); } }
-    if (uog_nivel($v) === 'prueba' && (float) $p->get_price() > uog_cfg('p_precio')) { $o[] = array(40, 'Pasa del precio permitido a prueba'); }
+    if (uog_nivel($v) === 'prueba' && (float) $p->get_price() > uog_cfg('p_precio')) { $o[] = array(40, 'Pasa del precio permitido a prueba'); } if ((float) $p->get_price() > 0 && (float) $p->get_price() < uog_cfg('p_min')) { $o[] = array(25, 'Cuesta menos de ' . uog_pesos(uog_cfg('p_min')) . ': la comisión casi no cubre a Mercado Pago'); }
     return $o;
 }
 /* Límites del periodo de prueba. El producto se guarda como borrador y se le dice por qué. */
@@ -53,19 +53,20 @@ function uog_reactivar($v) {
 
 /* ---------- Dinero: se libera días después de la entrega ---------- */
 function uog_cuentas($v) {
-    global $wpdb; $r = array('camino' => 0, 'retenido' => 0, 'liberado' => 0, 'filas' => array()); $dias = uog_cfg(uog_nivel($v) === 'pleno' ? 'ret_pleno' : 'ret_prueba'); $sus = uog_es_vend($v) && !dokan_is_seller_enabled($v);
-    foreach ($wpdb->get_results($wpdb->prepare("SELECT order_id, order_total, net_amount, order_status FROM {$wpdb->prefix}dokan_orders WHERE seller_id = %d AND order_status IN ('wc-processing','wc-completed') ORDER BY order_id DESC LIMIT 2000", $v)) as $x) {
-        $o = wc_get_order($x->order_id); if (!$o) { continue; } $n = (float) $x->net_amount;
-        if ($x->order_status === 'wc-processing') { $e = 'camino'; $c = 'Se libera después de entregar'; }
+    global $wpdb; $r = array('camino' => 0, 'retenido' => 0, 'liberado' => 0, 'en_pago' => 0, 'pagado' => 0, 'ajuste' => 0, 'filas' => array(), 'lib' => array(), 'aj' => array()); $dias = uog_cfg(uog_nivel($v) === 'pleno' ? 'ret_pleno' : 'ret_prueba'); $sus = uog_es_vend($v) && !dokan_is_seller_enabled($v); $pg = array(); foreach ($wpdb->get_results($wpdb->prepare('SELECT id, estado FROM ' . uog_t('pago') . ' WHERE vend = %d', $v)) as $x) { $pg[(int) $x->id] = $x->estado; }
+    foreach ($wpdb->get_col($wpdb->prepare("SELECT order_id FROM {$wpdb->prefix}dokan_orders WHERE seller_id = %d AND order_status IN ('wc-processing','wc-completed','wc-refunded') ORDER BY order_id DESC LIMIT 2000", $v)) as $id) {
+        $o = wc_get_order($id); if (!$o) { continue; } $st = $o->get_status(); $p = (int) $o->get_meta('_uog_pago'); if ($st === 'refunded' && !isset($pg[$p])) { continue; } $d = uog_desglose($o); $n = $d['neto'];
+        if (isset($pg[$p])) { $ya = (float) $o->get_meta('_uog_pago_neto'); $e = $pg[$p] === 'pagado' ? 'pagado' : 'en_pago'; $c = $e === 'pagado' ? 'Pagado en el corte ' . $p : 'En el pago de esta semana'; if (abs($n - $ya) >= .01) { $r['aj'][(int) $id] = round($n - $ya, 2); $r['ajuste'] += $n - $ya; $c .= '. Hubo un reembolso de ' . uog_pesos($ya - $n); $n = $ya; } }
+        elseif ($st === 'processing') { $e = 'camino'; $c = 'Se libera después de entregar'; }
         elseif (!$o->get_meta('_uog_entregado')) { $e = 'retenido'; $c = 'Falta confirmar la entrega'; }
-        else { $f = (int) $o->get_meta('_uog_entregado'); $lib = $f + $dias * DAY_IN_SECONDS;
-            if (uog_problema($o)) { $e = 'retenido'; $c = 'Hay un problema o devolución abierta'; } elseif ($sus) { $e = 'retenido'; $c = 'Tienda en pausa'; } elseif ($lib > time()) { $e = 'retenido'; $c = 'Se libera el ' . uog_fecha($lib, false); } else { $e = 'liberado'; $c = 'Liberado'; } }
-        $r[$e] += $n; if (count($r['filas']) < 60) { $r['filas'][] = array($x->order_id, (float) $x->order_total, $n, $e, $c); }
+        else { $lib = (int) $o->get_meta('_uog_entregado') + $dias * DAY_IN_SECONDS;
+            if (uog_problema($o)) { $e = 'retenido'; $c = 'Hay un problema o devolución abierta'; } elseif ($sus) { $e = 'retenido'; $c = 'Tienda en pausa'; } elseif ($lib > time()) { $e = 'retenido'; $c = 'Se libera el ' . uog_fecha($lib, false); } else { $e = 'liberado'; $c = 'Entra en el próximo pago'; $r['lib'][(int) $id] = $d; } }
+        $r[$e] += $n; if (count($r['filas']) < 60) { $r['filas'][] = array((int) $id, $d['total'], $n, $e, $c); }
     }
-    return $r;
+    $r['ajuste'] = round($r['ajuste'], 2); return $r;
 }
 function uog_problema($o) { $d = $o->get_meta('_uomk3_dev'); if (is_array($d) && in_array($d['estado'] ?? '', array('pendiente', 'aceptada'), true)) { return 'devolucion'; } $p = $o->get_meta('_uog_problema'); return is_array($p) && empty($p['ok']) ? 'problema' : ''; }
-add_filter('dokan_get_seller_balance', function ($b, $v) { if (!uog_on() || !uog_es_vend($v)) { return $b; } static $c = array(); if (!isset($c[$v])) { $c[$v] = uog_cuentas($v)['retenido']; } return max(0, round((float) $b - $c[$v], 2)); }, 20, 2);
+add_filter('dokan_get_seller_balance', function ($b, $v) { if (!uog_on() || !uog_es_vend($v)) { return $b; } static $c = array(); if (!isset($c[$v])) { $k = uog_cuentas($v); $c[$v] = $k['liberado'] + $k['ajuste']; } return max(0, round($c[$v], 2)); }, 20, 2);
 add_filter('dokan_get_formatted_seller_balance', function ($h, $v) { return uog_on() && uog_es_vend($v) ? wc_price(dokan_get_seller_balance($v, false)) : $h; }, 20, 2);
 
 /* ---------- Reputación: solo con pedidos reales ---------- */

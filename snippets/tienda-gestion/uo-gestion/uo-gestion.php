@@ -2,17 +2,17 @@
 /**
  * Plugin Name: UO Gestión de la tienda
  * Description: Vendedores (solicitud, verificación, prueba, límites, señales de fraude), pedidos, envíos, proveedor, dinero y panel único de Sergio (/panel-tienda/). Código propio sobre WooCommerce y Dokan Lite; no copia nada de Dokan Pro. Repo vanyeuan19/uo-fabrica-videos, snippets/tienda-gestion.
- * Version: 1.0.0
+ * Version: 2.0.0
  * Author: UltraOfertas
  * Escotilla: opción uog_off = 1.
  */
 if (!defined('ABSPATH')) { exit; }
-define('UOG_V', '1.0.0');
+define('UOG_V', '2.0.0');
 define('UOG_PRIV', dirname(untrailingslashit(ABSPATH)) . '/tienda-privado'); // fuera del sitio público
 
 function uog_on() { return !get_option('uog_off') && function_exists('WC') && function_exists('dokan_is_user_seller'); }
 function uog_cfg($k = null) {
-    $d = array('p_prod' => 10, 'p_precio' => 3000, 'p_ped' => 10, 'ret_prueba' => 7, 'ret_pleno' => 3, 'h_envio' => 48, 'd_auto' => 15, 'd_pregunta' => 5, 'sube_ped' => 10, 'sube_dias' => 30, 'compra_auto' => 0, 'tope_dia' => 0, 'digesto' => 1);
+    $d = array('p_prod' => 10, 'p_precio' => 3000, 'p_ped' => 10, 'ret_prueba' => 7, 'ret_pleno' => 7, 'h_envio' => 48, 'd_auto' => 15, 'd_pregunta' => 5, 'sube_ped' => 10, 'sube_dias' => 30, 'compra_auto' => 0, 'tope_dia' => 0, 'digesto' => 1, 'com' => 12, 'com_iva' => 1, 'p_min' => 100, 'clabe_dias' => 3, 'ret_on' => 0, 'ret_isr' => 2.5, 'ret_iva' => 8, 'ret_isr_sin' => 20, 'ret_iva_sin' => 16);
     $c = wp_parse_args((array) get_option('uog_cfg', array()), $d);
     return $k === null ? $c : ($c[$k] ?? null);
 }
@@ -37,7 +37,7 @@ function uog_mail($para, $asunto, $titulo, $html) {
     if (!is_email($para)) { return false; }
     $m = WC()->mailer(); return $m->send($para, $asunto, $m->wrap_message($titulo, $html));
 }
-function uog_boton($url, $txt) { return '<p style="margin:22px 0"><a href="' . esc_url($url) . '" style="background:#E84A0C;color:#fff;padding:13px 22px;border-radius:10px;text-decoration:none;font-weight:700;display:inline-block">' . esc_html($txt) . '</a></p>'; }
+function uog_boton($url, $txt) { return '<p style="margin:22px 0"><a href="' . esc_url($url) . '" style="background:#FFC72E;color:#12234A;padding:14px 24px;border-radius:14px;text-decoration:none;font-weight:700;display:inline-block">' . esc_html($txt) . '</a></p>'; }
 function uog_ip() { return substr(hash_hmac('sha256', (string) ($_SERVER['REMOTE_ADDR'] ?? ''), wp_salt('nonce')), 0, 32); }
 function uog_freno($q, $max, $seg) { $k = 'uog_f_' . md5($q . uog_ip()); $n = (int) get_transient($k); if ($n >= $max) { return false; } set_transient($k, $n + 1, $seg); return true; }
 function uog_p($k, $max = 200, $area = false) { $v = wp_unslash($_POST[$k] ?? ''); if (is_array($v)) { return ''; } return mb_substr(trim($area ? sanitize_textarea_field($v) : sanitize_text_field($v)), 0, $max); }
@@ -50,7 +50,7 @@ function uog_limpia($t, &$tocado = false) {
     $n = preg_replace(array('/[\w.+-]+\s?@\s?[\w-]+\s?\.\s?\w{2,}/u', '~(https?://|www\.)\S+~iu', '/(?<![\d#])(?:\+?\d[\s().-]?){10,13}(?!\d)/u', '/\b(whats?app|wsp|telegram|fuera de la (página|tienda))\b/iu'), '[dato oculto]', $t);
     $tocado = $n !== $t; return $n;
 }
-foreach (array('solicitud', 'control', 'pedidos', 'vendedor', 'panel') as $f) { require_once __DIR__ . '/inc/' . $f . '.php'; }
+foreach (array('estilo', 'solicitud', 'control', 'pedidos', 'pagos', 'vendedor', 'panel', 'app') as $f) { require_once __DIR__ . '/inc/' . $f . '.php'; }
 
 /* Página real para cada parte pública (una sola vez). */
 add_action('init', function () {

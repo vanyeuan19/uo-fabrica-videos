@@ -124,7 +124,7 @@ add_action('dokan_store_profile_frame_after', function ($store_user) {
     if (!uomk3_on()) { return; } $v = is_object($store_user) ? (int) $store_user->ID : (int) $store_user; if (!$v) { return; }
     echo '<div style="padding:10px 0">' . uomk3_bloque($v);
     $r = array_slice(uomk3_resenas($v), 0, 5);
-    foreach ($r as $x) { echo '<p style="font-size:13px;margin:2px 0"><span style="color:#f5a623">' . uomk3_estrellas($x['n']) . '</span> ' . esc_html($x['c']) . ' <small>— ' . esc_html($x['q']) . ', ' . esc_html($x['f']) . '</small></p>'; }
+    foreach ($r as $x) { echo '<p style="font-size:13px;margin:2px 0"><span style="color:#f5a623">' . uomk3_estrellas($x['n']) . '</span> ' . esc_html($x['c']) . ' <small>— ' . esc_html($x['q']) . ', ' . esc_html($x['f']) . '</small>' . (!empty($x['r']) ? '<br><b>Respuesta de la tienda:</b> ' . esc_html($x['r']) : '') . '</p>'; }
     echo '</div>';
 }, 20);
 
