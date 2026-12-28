@@ -229,7 +229,7 @@ def cuadro(t):
     marcador3(im, t); subtitulo(im, t); return im
 def suena(M):
     C = [(60, 64, 67), (65, 69, 72), (57, 60, 64), (67, 71, 74)]; A = [79, None, 76, 79, 81, None, 79, None, 77, 81, None, 84, 81, None, 77, None, 76, None, 81, 79, 76, None, 72, None, 74, None, 79, 83, None, 81, 79, None]
-    M.musica(0, VUEL-.05, [(57, 60, 64), (55, 58, 62)], [69, None, 69, 67, None, 64, None, 63], .19, .85); M.musica(VUEL+.1, TAP, C, A, .165, .85); M.musica(OK+.75, FIN-.05, C, A[8:]+A[:8], .165, .9); M.musica(FIN, BOT, C, [72, None, None, 76, None, None, 74, None], .15, .4); M.musica(BOT, D-.4, C, [84, None, 83, 79, None, 81, 84, None, 86, None, 84, 81, 77, None, 81, None], .15, 1.15)
+    M.musica(0, VUEL-.05, [(57, 60, 64), (55, 58, 62)], [69, None, 69, 67, None, 64, None, 63], .19, .85); M.musica(VUEL+.1, TAP, C, A, .165, .85); M.musica(OK+.75, FIN-.05, C, A[8:]+A[:8], .165, .9); M.musica(FIN, BOT, C, [72, None, None, 76, None, None, 74, None], .15, .4, False); M.musica(BOT, D-.4, C, [84, None, 83, 79, None, 81, 84, None, 86, None, 84, 81, 77, None, 81, None], .15, 1.15)
     [M.fx(Z.tono(), .15+i*.38, .4, (-1)**i*.3) for i in range(5)]; M.fx(Z.triste(), max(.6, VUEL-.75), .16); M.fx(Z.moneda(), VUEL+.05, .4); [M.fx(Z.salto(), VUEL+.45+i*.17, .24) for i in range(5)]
     for a in (P1, P2, P3, AV, BU, FIN): M.fx(Z.rui(.22, 9, 3)*.7, a-.1, .35); M.fx(Z.ding(), a+.28, .3)
     a, b = en('03', .27), en('03', .97); [M.fx(Z.tecla(), a+(b-a)*(i+.5)/len(URL), .2, .2) for i in range(len(URL))]
