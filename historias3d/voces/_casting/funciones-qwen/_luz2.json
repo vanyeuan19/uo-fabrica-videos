@@ -1,0 +1,76 @@
+{
+ "_ref": [
+  "banco",
+  "luz"
+ ],
+ "historiasa": {
+  "mos": 3.281,
+  "viva": 5.3,
+  "texto": 1.0,
+  "oye": " ¿Tienes un minuto?  Te cuento una historia.",
+  "dur": 3.23
+ },
+ "historiasb": {
+  "mos": 3.212,
+  "viva": 5.07,
+  "texto": 1.0,
+  "oye": " Historias cortitas para ver en tu celular.",
+  "dur": 3.07
+ },
+ "historias1": {
+  "mos": 2.913,
+  "viva": 4.63,
+  "texto": 1.0,
+  "oye": " Hay inventos, récords y cosas que no sabías.",
+  "dur": 3.36
+ },
+ "historias2": {
+  "mos": 2.602,
+  "viva": 4.83,
+  "texto": 1.0,
+  "oye": " vienen por series y puedes seguir donde te quedaste.",
+  "dur": 3.47
+ },
+ "historias3": {
+  "mos": 2.503,
+  "viva": 6.08,
+  "texto": 1.0,
+  "oye": " y verlas es gratis.",
+  "dur": 1.88
+ },
+ "paratia": {
+  "mos": 2.724,
+  "viva": 4.76,
+  "texto": 1.0,
+  "oye": " ¿Y si primero vieras las ofertas que te gustan?",
+  "dur": 2.87
+ },
+ "paratib": {
+  "mos": 2.907,
+  "viva": 3.62,
+  "texto": 1.0,
+  "oye": " que tus ofertas se parezcan a ti.",
+  "dur": 1.91
+ },
+ "parati1": {
+  "mos": 3.59,
+  "viva": 4.72,
+  "texto": 1.0,
+  "oye": " Entra a la portada y acepta ver ofertas según tus gustos.",
+  "dur": 4.08
+ },
+ "parati2": {
+  "mos": 2.674,
+  "viva": 5.08,
+  "texto": 1.0,
+  "oye": " Te ponemos primero las categorías y las tiendas que más abres.",
+  "dur": 4.01
+ },
+ "parati3": {
+  "mos": 2.788,
+  "viva": 4.24,
+  "texto": 1.0,
+  "oye": " No vendemos tus datos y lo puedes apagar cuando quieras.",
+  "dur": 3.74
+ }
+}
