@@ -1,0 +1,5 @@
+{"id":"b01","personajes":{
+"narra":{"banco":"amparo","voz":"x","muestra":"x","viveza":4.6,"frases":{"01":"Dicen que en este pueblo, el sol no sale solo."},"tono":{}},
+"abuelo":{"banco":"chema","voz":"x","muestra":"x","viveza":4.8,"frases":{"02":"Llegas tarde.","04":"Así no funciona... Bueno, así sí funciona. Ándale, hoy te toca a ti.","06":"Sola no. Ella hace la parte pesada.","07":"Con la panza, mija. Como si llamaras a alguien que quieres.","09":"Lo hiciste muy bien.","11":"¡Ahí viene! ¡Se le pegaron las cobijas!","12":"En cuarenta años, nunca me ha dejado esperando.","14":"Ponte el rebozo, que hace frío."},"tono":{}},
+"nina":{"banco":"luz","voz":"x","muestra":"x","viveza":5.2,"frases":{"03":"El sol todavía no sale. Entonces llego temprano.","05":"¿A mí? ¿Sola?","08":"¿Lo hice mal?","13":"Abuelo... ¿De dónde sacaste el caracol?","15":"Abuelo... ¿Quién está tocando?"},"tono":{}},
+"vecina":{"banco":"rocio","voz":"x","muestra":"x","viveza":5.0,"frases":{"10":"¡Don Chente! ¿Y el sol?"},"tono":{}}}}
