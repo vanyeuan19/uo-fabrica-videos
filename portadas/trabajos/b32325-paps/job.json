@@ -1,0 +1,30 @@
+{
+    "estilo": "D",
+    "col": "#3f7d12",
+    "w": [
+        "REGALOS",
+        "FUTBOL"
+    ],
+    "wf": "REGALOS DE FUTBOL",
+    "sec": "Por menos de…",
+    "g": "Fútbol por menos de $1,000",
+    "tit": [
+        {
+            "e": "Presupuesto escolar",
+            "t": "Fútbol por menos de mil pesos"
+        },
+        {
+            "e": "Calzado deportivo",
+            "t": "Tacos adidas y Puma para Reyes"
+        },
+        {
+            "e": "Accesorios",
+            "t": "Portería para jugar en casa"
+        }
+    ],
+    "imgs": [
+        "p1.jpg",
+        "p2.jpg",
+        "p3.jpg"
+    ]
+}
