@@ -146,11 +146,11 @@ function uocamp_plan_starlink() {
 /* v1.8 (23 dic, pedido de Sergio): felicitación de Navidad en todas las redes. Sale solo con uocamp_ok_nav=1 (su visto bueno). */
 function uocamp_esvideo($m) { return in_array($m, array('reel', 'nav', 'an27', 'rey27'), true) || preg_match('/^(s\d{3,4}|f_[a-z]+_[ab])$/', (string) $m) === 1; }
 /* v1.12 (27 dic 2026, Sergio: «varios cupones en una sola publicación… a nuestros canales»): ids 7001-7999 = reel de cupones del día.
-   Van a Telegram, Instagram, Threads, TikTok, canal y grupos de WhatsApp. No van a la página de Facebook (en riesgo) ni a YouTube (1 al día, reservado a las historias). Apagar: uocamp_cup_off=1. */
+   Van a Telegram, Instagram, Threads, TikTok, canal y grupos de WhatsApp y, desde el 28 dic 2026 (Sergio: «lo de facebook en riesgo no importa, envía ahí todo también»), a la página y los grupos de Facebook. A YouTube no (1 al día, reservado a las historias). Apagar: uocamp_cup_off=1. */
 function uocamp_escupon($id) { return $id >= 7001 && $id <= 7999; }
 /* v1.13 (28 dic 2026, Sergio: «no cada semana, más bien diario… sí quiero cada función»): campaña DIARIA de una función del sitio. Ids 8001 en adelante, uno por día.
    Opción uocamp_fun: ini, hora, orden (funciones), alt, fun[clave][a|b] = textos por red. Da la vuelta sola: primera vuelta con el video «a», la siguiente con el «b».
-   Va a Telegram, Instagram (reel e historia), Threads, TikTok y canal de WhatsApp. NO a la página de Facebook (en riesgo), ni a grupos, ni a YouTube.
+   v1.14 (28 dic 2026): va a Telegram, página y grupos de Facebook, Instagram (reel e historia), Threads, TikTok y canal de WhatsApp. No a los grupos de WhatsApp ni a YouTube. Sin la página: uocamp_sin_fb=1.
    Una función con «si» espera a que esa opción valga 1; mientras, sale la de «alt». Apagar: uocamp_fun_off=1. Textos y videos: repo v4/funciones/. */
 function uocamp_esfun($id) { return $id >= 8001 && $id <= 9999; }
 function uocamp_plan_fun() {
@@ -162,6 +162,7 @@ function uocamp_plan_fun() {
         if (!empty($f['si']) && get_option($f['si']) != '1') { $k = $c['alt']; $f = $c['fun'][$k] ?? array(); }
         $d = (new DateTime($c['ini'], uocamp_tz()))->modify('+' . $n . ' days')->format('Y-m-d');
         if (empty($f[$v]['tg']) || uocamp_media('f_' . $k . '_' . $v) === '' || in_array($d, (array) ($c['saltar'] ?? array()), true)) { continue; }
+        if (empty($f[$v]['fb'])) { $f[$v]['fb'] = str_replace(array('utm_source=telegram', 'utm_medium=canal'), array('utm_source=facebook', 'utm_medium=pagina'), $f[$v]['tg']) . (preg_match('/(#\S+(?:\s+#\S+)*)\s*$/u', (string) ($f[$v]['ig'] ?? ''), $hh) ? "\n\n" . $hh[1] : ''); }
         $m[8001 + $n] = array_merge($f[$v], array('t' => $d . ' ' . ($c['horas'][$d] ?? $c['hora']), 'media' => 'f_' . $k . '_' . $v, 'story' => 'f_' . $k . '_' . $v . 'h', 'historia' => 1, 'fun' => $k));
     }
     return $m;
@@ -312,7 +313,7 @@ function uocamp_paso($forzar = 0) {
     foreach (uocamp_plan() as $id => $p) {
         $t = uocamp_ts($p['t']);
         if ($forzar !== $id && ($t > $ahora || $ahora - $t > 8 * HOUR_IN_SECONDS)) { continue; }
-        $redes = array('tg', 'fb', 'ig', 'th'); if (!empty($p['historia'])) { $redes[] = 'igh'; } if (uocamp_escupon($id) || uocamp_esfun($id)) { $redes = array_diff($redes, array('fb')); }
+        $redes = array('tg', 'fb', 'ig', 'th'); if (!empty($p['historia'])) { $redes[] = 'igh'; } if ((uocamp_escupon($id) || uocamp_esfun($id)) && get_option('uocamp_sin_fb')) { $redes = array_diff($redes, array('fb')); }
         if (uocamp_esfun($id) && !uocamp_fun_viva($id, $p)) { continue; }
         foreach ($redes as $red) {
             $x = isset($e[$id][$red]) ? $e[$id][$red] : null;
@@ -372,19 +373,19 @@ function uocamp_wa_toca() {
    una sola vez, a cada grupo de WhatsApp y de Facebook del repartidor, con la imagen, de 9 a 22 h y con 10 min o más entre dos grupos de la misma red. */
 function uocamp_grupos_toca($rc, $er) {
     if (get_option('uocamp_grupos_off')) { return; } $pl = uocamp_plan();
-    foreach ($pl as $id => $p) { if ((int) $id === 300 || uocamp_escupon($id)) { uocamp_grupo_uno((int) $id, $p, $rc, $er); } }
+    foreach ($pl as $id => $p) { if ((int) $id === 300 || uocamp_escupon($id) || (uocamp_esfun($id) && !get_option('uocamp_sin_fb') && !empty(uocamp_est()[$id]['fb']['ok']))) { uocamp_grupo_uno((int) $id, $p, $rc, $er); } }
 }
-function uocamp_grupo_uno($id, $p, $rc, $er) { $cup = uocamp_escupon($id);
+function uocamp_grupo_uno($id, $p, $rc, $er) { $fun = uocamp_esfun($id); $cup = uocamp_escupon($id) || $fun; /* la función del día va solo a los grupos de Facebook; todo cuenta dentro del tope diario de cada grupo */
     $ahora = time(); $t = uocamp_ts($p['t']) + ($cup ? 10 * MINUTE_IN_SECONDS : 0); $h = (int) wp_date('G'); $e = uocamp_est();
     if ($ahora < $t || $ahora - $t > ($cup ? 8 : 14) * HOUR_IN_SECONDS || (($h < 9 || $h >= 22) && wp_date('Y-m-d') !== '2026-12-24')) { return; }
     foreach ($rc['dest'] as $k => $d) {
-        if (empty($d['on']) || !in_array($d['tipo'], array('wag', 'fb'), true) || trim((string) $d['nombre']) === '' || ($d['tipo'] === 'wag' && !get_option('uorap_wag_activo')) || ($cup && ($d['tipo'] !== 'wag' || (int) ($er['cuenta'][$k] ?? 0) >= (int) $d['tope']))) { continue; }
+        if (empty($d['on']) || !in_array($d['tipo'], array('wag', 'fb'), true) || trim((string) $d['nombre']) === '' || ($d['tipo'] === 'wag' && !get_option('uorap_wag_activo')) || ($fun && $d['tipo'] !== 'fb') || ($cup && $d['tipo'] === 'fb' && get_option('uocamp_sin_fb')) || ($cup && (int) ($er['cuenta'][$k] ?? 0) >= (int) $d['tope'])) { continue; }
         $x = $e[$id]['g_' . $k] ?? array(); if (!empty($x['ok']) || (int) ($x['n'] ?? 0) >= 2) { continue; }
         $red = $d['tipo'] === 'fb' ? 'fb' : 'wa'; $ult = (int) ($er[$d['tipo'] === 'fb' ? 'ult_fb' : 'ult_wag'] ?? 0);
         if ($ahora - $ult < 10 * MINUTE_IN_SECONDS || $ahora < (int) ($er['pausa'][$red]['hasta'] ?? 0) || $ahora < (int) ($er['pausa'][$k]['hasta'] ?? 0)) { continue; }
         $tx = uocamp_texto($p, $red); $job = wp_generate_password(12, false);
         $e[$id]['g_' . $k] = array('n' => (int) ($x['n'] ?? 0) + 1, 'err' => 'enviado a la PC, sin respuesta'); update_option('uocamp_est', $e, false);
-        $er['res'] = array('job' => $job, 'dst' => $k, 'id' => 0, 'ts' => $ahora, 'camp' => $id, 'grupo' => $k); $er['latido'] = $ahora; $er['ult_motivo'] = ($cup ? 'cupones ' : 'felicitación ') . $k; if ($cup) { $er['cuenta'][$k] = (int) ($er['cuenta'][$k] ?? 0) + 1; } uorep_guarda($er);
+        $er['res'] = array('job' => $job, 'dst' => $k, 'id' => 0, 'ts' => $ahora, 'camp' => $id, 'grupo' => $k); $er['latido'] = $ahora; $er['ult_motivo'] = ($fun ? 'función del día ' : ($cup ? 'cupones ' : 'felicitación ')) . $k; if ($cup) { $er['cuenta'][$k] = (int) ($er['cuenta'][$k] ?? 0) + 1; } uorep_guarda($er);
         wp_send_json(array('ok' => true, 'n' => wp_create_nonce('uorep'), 'job' => array('job' => $job, 'dst' => $k, 'tipo' => $d['tipo'], 'nombre' => $d['nombre'], 'url' => $d['url'], 'modo' => $rc['modo'],
             'id' => 0, 'titulo' => (string) strtok($tx, "\n"), 'texto' => $tx, 'img' => uocamp_media($p['story']))));
     }
@@ -426,7 +427,7 @@ add_action('wp_ajax_uorep_resultado', function () {
         $e = uocamp_est(); $k = 'g_' . $r['grupo']; $bien = $estado === 'publicado'; $n = (int) ($e[$id][$k]['n'] ?? 1); $esfb = strpos((string) $r['grupo'], 'fb') === 0;
         $e[$id][$k] = array($bien ? 'ok' : 'err' => ($bien ? '' : $estado . ' ') . $det, 'n' => $n); $er[$esfb ? 'ult_fb' : 'ult_wag'] = time();
         if ($estado === 'bloqueo') { $er['pausa'][$esfb ? 'fb' : 'wa'] = array('hasta' => time() + 48 * HOUR_IN_SECONDS, 'motivo' => $det); }
-        uorep_anota($er, ($bien ? 'PUBLICADA · ' : 'ERROR · ') . $r['grupo'] . ' · felicitación #' . $id . ' · ' . $det);
+        uorep_anota($er, ($bien ? 'PUBLICADA · ' : 'ERROR · ') . $r['grupo'] . ' · campaña #' . $id . ' · ' . $det);
         update_option('uocamp_est', $e, false); uocamp_log('#' . $id . ' ' . $r['grupo'] . ': ' . ($bien ? 'publicado' : 'ERROR ' . $estado . ' ' . $det)); uorep_guarda($er); wp_send_json(array('ok' => true));
     }
     if (!empty($r['estado'])) {
