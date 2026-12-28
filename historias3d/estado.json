@@ -448,6 +448,15 @@
             "youtube ProductosTop by UltraOfertas": "ERROR ",
             "tiktok ultraofertas.mx": "sent https://tiktok.com/@ultraofertas.mx/video/7724161446635982100"
         },
+        "857": {
+            "tg": "ok",
+            "fb": "ok",
+            "ig": "en proceso",
+            "th": "en proceso",
+            "igh": "en proceso",
+            "youtube UltraOfertasMX": "ERROR ",
+            "tiktok ultraofertas.mx": "sending "
+        },
         "300": {
             "youtube UltraOfertasMX": "ERROR You have already scheduled the maximum number of posts YouTube allows in a day (1). Please consider scheduling this post",
             "youtube ProductosTop by UltraOfertas": "ERROR You have already scheduled the maximum number of posts YouTube allows in a day (1). Please consider scheduling this post",
@@ -784,9 +793,16 @@
             "n": 1,
             "ok": 1,
             "t": "2027-01-01 12:15"
+        },
+        "891": {
+            "k": "c837c8409bfff047f56dc27214b6e6ba",
+            "n": 1,
+            "ok": 1,
+            "t": "2027-01-01 16:00"
         }
     },
     "registro": [
+        "2026-12-28 11:36 · #891 programado",
         "2026-12-28 11:28 · #890 programado",
         "2026-12-28 11:20 · #889 programado",
         "2026-12-28 11:15 · #888 programado",
@@ -810,7 +826,6 @@
         "2026-12-27 13:31 · #7001 programado",
         "2026-12-26 20:11 · #510 programado",
         "2026-12-26 20:06 · #509 programado",
-        "2026-12-26 19:31 · #510 voz: lista",
-        "2026-12-26 19:26 · #509 voz: lista"
+        "2026-12-26 19:31 · #510 voz: lista"
     ]
 }
