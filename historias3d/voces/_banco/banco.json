@@ -26,5 +26,353 @@
  "narradora_vieja": {
   "que": "Mexican woman around 38, native Mexico City accent. Extremely expressive storyteller reading a magical tale to a child: big rises and falls in pitch, whispers, ",
   "muestra": "¿Sabes qué pasó esa noche? ¡Nadie lo podía creer! El viejito abrió la puerta, muy despacito... ¡y ahí estaba! ¿Te imaginas? Después de tantos años... por fin había llegado."
+ },
+ "sofi": {
+  "que": "A little girl around 5, native Mexican accent, tiny sweet curious voice, asks a lot of questions, natural and spontaneous. Natural human recording, clean, no music.",
+  "muestra": "¿Y por qué los perros mueven la cola? ¿Es que están saludando? ¡Yo también quiero una cola para saludar!"
+ },
+ "renata": {
+  "que": "A clever bossy girl around 9, native Mexico City accent, bright confident voice, explains things like a little teacher. Natural human recording, clean, no music.",
+  "muestra": "A ver, pongan atención, porque solo lo voy a explicar una vez. Primero va la harina, ¡no los huevos! ¿Quién los puso ahí?"
+ },
+ "ximena": {
+  "que": "A shy gentle girl around 7, native Mexican accent, soft small voice, a bit nervous, sweet. Natural human recording, clean, no music.",
+  "muestra": "Es que... yo hice este dibujo. Es mi gato, pero me salió como caballo. ¿De verdad te gusta? ¿No lo dices nada más por decir?"
+ },
+ "abril": {
+  "que": "A dreamy imaginative girl around 6, native Mexican accent, airy sweet voice full of wonder. Natural human recording, clean, no music.",
+  "muestra": "Anoche soñé que la luna era de queso y que un ratón me daba permiso de probarla. ¿Y sabes a qué sabía? ¡A vainilla!"
+ },
+ "mateo": {
+  "que": "A mischievous energetic boy around 8, native Mexican accent, bright raspy kid voice, always up to something. Natural human recording, clean, no music.",
+  "muestra": "¡Yo no fui! Bueno, sí fui, pero fue sin querer. ¿Cómo iba a saber que la pelota iba a llegar hasta allá?"
+ },
+ "emiliano": {
+  "que": "A smart nerdy boy around 10, native Mexico City accent, clear excited voice, loves facts. Natural human recording, clean, no music.",
+  "muestra": "¿Sabías que los pulpos tienen tres corazones? ¡Tres! Lo leí en un libro, y también decía que son azules por dentro."
+ },
+ "santi": {
+  "que": "A sweet little boy around 5, native Mexican accent, small tender voice, sleepy and cute. Natural human recording, clean, no music.",
+  "muestra": "Mamá, ¿me cuentas otro cuento? Uno cortito. Bueno, uno largo. Pero que tenga dragones, ¿sí?"
+ },
+ "leo": {
+  "que": "A sporty enthusiastic boy around 9, native northern Mexican accent, loud happy voice, loves soccer. Natural human recording, clean, no music.",
+  "muestra": "¡Pásala, pásala! ¡Estoy solo! ¡Gooool! ¿Vieron eso? ¡De chilena! Bueno, casi de chilena."
+ },
+ "beto": {
+  "que": "A lazy funny boy around 11, native Mexican accent, slightly hoarse kid voice, deadpan humor. Natural human recording, clean, no music.",
+  "muestra": "¿Otra vez brócoli? No, gracias. Yo estoy a dieta de brócoli. O sea, lo miro, y con eso ya me lleno."
+ },
+ "dani": {
+  "que": "A laid-back young woman around 19, native Mexican accent, low relaxed slightly husky voice, cool and friendly. Natural human recording, clean, no music.",
+  "muestra": "Mira, yo la verdad no me estreso. Si llega el camión, qué bueno, y si no, pues caminamos. ¿Traes audífonos?"
+ },
+ "mariajose": {
+  "que": "A witty sarcastic young woman around 20, native Mexico City accent, dry tone, medium voice, amused. Natural human recording, clean, no music.",
+  "muestra": "Ah, claro, qué buena idea. Vamos a armar el mueble sin instrucciones. ¿Qué puede salir mal? Nada más nos sobraron doce tornillos."
+ },
+ "regina": {
+  "que": "A sweet calm young woman around 24, native Mexican accent, soft clear voice, kind smile. Natural human recording, clean, no music.",
+  "muestra": "¿Ya viste el cielo? Está todo rosa. A mí me gusta salir a esta hora, cuando el calor baja y todo se pone calladito."
+ },
+ "itzel": {
+  "que": "A warm young woman around 23 from Yucatan in southeast Mexico, regional accent, melodic friendly voice. Natural human recording, clean, no music.",
+  "muestra": "¡Qué bueno que viniste! Pasa, siéntate aquí en la hamaca. Mi abuela hizo panuchos, y si no comes, se va a poner sentida."
+ },
+ "iker": {
+  "que": "A chill young man around 20, native Mexican accent, soft low young voice, relaxed and thoughtful. Natural human recording, clean, no music.",
+  "muestra": "La neta, yo pensaba que era difícil. Pero le vas agarrando el modo, poquito a poquito, y un día ya te sale solo."
+ },
+ "rodri": {
+  "que": "A joking young man around 23, native Mexico City accent, playful tenor voice, teasing his friends. Natural human recording, clean, no music.",
+  "muestra": "¿Tú cocinaste esto? No, no, sabe bien. Es nomás que nunca había probado un arroz con tanta personalidad."
+ },
+ "paola": {
+  "que": "A friendly woman around 28, native Mexico City accent, natural warm lively voice, recommending something to a friend, not an announcer. Natural human recording, clean, no music.",
+  "muestra": "Oye, esto te va a servir muchísimo. Yo lo tengo en la cocina y lo uso diario, te lo juro. ¿Te acuerdas de lo que batallabas?"
+ },
+ "monica": {
+  "que": "A confident clear woman around 35, native Mexican accent, medium low voice, explains things simply and warmly. Natural human recording, clean, no music.",
+  "muestra": "Vamos por partes, que no es tan complicado. Primero revisas la medida, luego el espacio, y al final decides. ¿Ves? Era más fácil de lo que parecía."
+ },
+ "lorena": {
+  "que": "A busy funny mother around 38, native Mexican accent, expressive voice, rushing around the house. Natural human recording, clean, no music.",
+  "muestra": "¡Ya es tarde! ¿Quién tiene mis llaves? ¿Y tu otro zapato? No me digas que está con el perro. ¡Ay, sí está con el perro!"
+ },
+ "karla": {
+  "que": "An elegant woman around 32, native Mexican accent, deep smooth velvety voice, calm and intimate. Natural human recording, clean, no music.",
+  "muestra": "Hay lugares que uno no visita, sino que lo visitan a uno. Este es así. Llegas por una tarde, y te quedas toda la vida."
+ },
+ "adriana": {
+  "que": "A patient schoolteacher around 40, native Mexican accent, warm clear friendly voice, encouraging. Natural human recording, clean, no music.",
+  "muestra": "Muy bien, casi lo tienes. ¿Qué pasa si lo intentas al revés? ¡Eso es! ¿Ya viste? Tú solito lo descubriste."
+ },
+ "gaby": {
+  "que": "A very cheerful woman around 30, native Mexican accent, laughs while she talks, bright contagious voice. Natural human recording, clean, no music.",
+  "muestra": "¡Ja, ja, ja! No, no, espérame, es que me acordé y ya no puedo. ¡Se subió al camión equivocado y llegó hasta Puebla!"
+ },
+ "silvia": {
+  "que": "A frank warm woman around 45 from Sonora, northern Mexican accent, strong hearty voice. Natural human recording, clean, no music.",
+  "muestra": "Mira, mijo, yo te voy a decir la verdad, aunque te arda: esa camisa ya dio lo que tenía que dar. ¡Déjala descansar!"
+ },
+ "marisol": {
+  "que": "A joyful woman around 34 from Veracruz, coastal Mexican accent, musical fast voice, full of energy. Natural human recording, clean, no music.",
+  "muestra": "¡Ay, qué calor, pero qué sabroso! Póngame la música más fuerte, que hoy se baila aunque sea en la banqueta. ¡Ándele, véngase!"
+ },
+ "patricia": {
+  "que": "A trustworthy warm woman around 50, native Mexican accent, medium low mature voice, like a dear aunt. Natural human recording, clean, no music.",
+  "muestra": "Tú no te apures, hija. Las cosas salen cuando tienen que salir. Ahorita te hago un café y lo platicamos con calma, ¿sale?"
+ },
+ "rocio": {
+  "que": "A gossipy neighborhood woman around 42, native Mexico City accent, expressive nasal lively voice, telling news over the fence. Natural human recording, clean, no music.",
+  "muestra": "Oiga, vecina, ¿ya supo? ¡Que pintaron la casa de la esquina de morado! ¡Morado! No, si yo no digo nada, nomás digo."
+ },
+ "elena": {
+  "que": "A curious field reporter around 36, native Mexican accent, clear agile natural voice, walking and talking. Natural human recording, clean, no music.",
+  "muestra": "Estamos entrando justo ahora, y miren esto. ¿Alcanzan a ver el techo? Está hecho a mano, pieza por pieza. ¡Es impresionante!"
+ },
+ "nadia": {
+  "que": "A young woman around 29, native Mexican accent, very soft close whispery voice, relaxing and gentle. Natural human recording, clean, no music.",
+  "muestra": "Cierra los ojos un momento. ¿Escuchas la lluvia? Así, despacito. No hay prisa. Todo lo demás puede esperar tantito."
+ },
+ "carmen": {
+  "que": "A warm woman around 60 from Yucatan, regional southeastern Mexican accent, slow sweet mature voice, proud cook. Natural human recording, clean, no music.",
+  "muestra": "Mare, niño, ¡qué flaco estás! Siéntate, que ya casi está la cochinita. ¿Cómo que ya comiste? Eso no es comer."
+ },
+ "lucero": {
+  "que": "A mysterious storyteller around 33, native Mexican accent, low quiet intriguing voice, slow pace. Natural human recording, clean, no music.",
+  "muestra": "Nadie había abierto esa puerta en años. Y sin embargo, aquella noche, había luz del otro lado. ¿Quién la encendió?"
+ },
+ "hector": {
+  "que": "A friendly man around 30, native Mexico City accent, natural warm voice, recommending something to a friend, not an announcer. Natural human recording, clean, no music.",
+  "muestra": "Mira, yo pensaba que era puro cuento, pero lo probé y sí jala. Lo traigo en la mochila desde hace un mes. ¿Tú qué usas?"
+ },
+ "ricardo": {
+  "que": "A calm clear man around 35, native Mexican accent, medium baritone, explains patiently and simply. Natural human recording, clean, no music.",
+  "muestra": "Es más sencillo de lo que parece. Le das la vuelta, aprietas aquí, y listo. ¿Ya viste? Ni herramienta necesitas."
+ },
+ "marco": {
+  "que": "A documentary storyteller around 40, native Mexican accent, deep warm resonant voice, wonder and calm. Natural human recording, clean, no music.",
+  "muestra": "En el fondo de esta selva hay un río que nadie ve. Corre por debajo de la tierra, en silencio, desde hace miles de años."
+ },
+ "arturo": {
+  "que": "A caring father around 45, native Mexican accent, warm slightly tired baritone, dad jokes. Natural human recording, clean, no music.",
+  "muestra": "¿Quién dejó prendida la luz? ¿Qué somos, dueños de la compañía? Ándale, apágala, y ven a ayudarme con las bolsas."
+ },
+ "ramiro": {
+  "que": "A sturdy rancher around 48 from Chihuahua, northern Mexican accent, strong gravelly voice, good hearted. Natural human recording, clean, no music.",
+  "muestra": "¡Quihubo, compadre! ¿Ya viste cómo viene el cielo? Hoy sí llueve, te lo firmo. Vamos metiendo los becerros, ándale."
+ },
+ "julian": {
+  "que": "A tender young man around 28, native Mexican accent, soft warm baritone, intimate and sincere. Natural human recording, clean, no music.",
+  "muestra": "Guardé el boleto del cine, ¿te acuerdas? Fila siete. Ese día ni vi la película, la verdad. Nomás te estaba viendo reír."
+ },
+ "octavio": {
+  "que": "A wise history professor around 55, native Mexican accent, cultured warm deep voice, enthusiastic. Natural human recording, clean, no music.",
+  "muestra": "Y aquí viene lo interesante, jóvenes. ¿Saben quién llegó tarde a esa reunión? ¡El que la había convocado! La historia está llena de estas cosas."
+ },
+ "gerardo": {
+  "que": "A mysterious storyteller around 38, native Mexican accent, low hushed gripping voice, slow tension. Natural human recording, clean, no music.",
+  "muestra": "El reloj marcaba las tres. La casa estaba en silencio. Y entonces, desde la cocina, alguien dijo su nombre. ¿Quién podía ser?"
+ },
+ "raul": {
+  "que": "A reliable mechanic around 43, native Mexican accent, husky everyday voice, honest and practical. Natural human recording, clean, no music.",
+  "muestra": "No, jefe, no es el motor. ¿Oye ese ruidito? Es una piedrita. Se la quito y ya, ni le voy a cobrar. ¿Cómo ve?"
+ },
+ "esteban": {
+  "que": "A calm man around 52 from Merida, Yucatan accent, unhurried gentle voice, dry humor. Natural human recording, clean, no music.",
+  "muestra": "No corras, que el calor corre más que tú. Siéntate a la sombra, tómate tu agua fresca, y luego vemos qué hacemos."
+ },
+ "bruno": {
+  "que": "A man around 36, native Mexican accent, very soft close whispery deep voice, relaxing. Natural human recording, clean, no music.",
+  "muestra": "Respira. Afuera está lloviendo, y aquí adentro huele a café. No tienes que ir a ningún lado. Quédate un ratito."
+ },
+ "mauricio": {
+  "que": "A refined ironic man around 42, native Mexico City accent, polished baritone, subtle humor. Natural human recording, clean, no music.",
+  "muestra": "Me parece una idea extraordinaria. Extraordinariamente mala, quiero decir. Pero sigamos, me intriga saber cómo termina."
+ },
+ "lupita": {
+  "que": "A sweet grandmother around 72, native Mexican accent, soft slightly shaky tender voice, loving. Natural human recording, clean, no music.",
+  "muestra": "Ay, mi cielo, ven, dame un abrazo. ¡Pero mira nada más cuánto creciste! ¿Quieres un chocolatito caliente? Ya está listo."
+ },
+ "chole": {
+  "que": "A grumpy funny grandmother around 68, native rural Mexican accent, raspy sharp voice, scolds with love. Natural human recording, clean, no music.",
+  "muestra": "¡Límpiate los pies, que acabo de trapear! ¿Y ese pelo? Pareces escoba. Ándale, ya, siéntate a comer antes de que se enfríe."
+ },
+ "amparo": {
+  "que": "An elegant lady around 75, native Mexico City accent, delicate aged voice, nostalgic and amused. Natural human recording, clean, no music.",
+  "muestra": "En mis tiempos, para llamar por teléfono había que hacer fila. ¡Fila! Y toda la cuadra se enteraba de con quién hablabas."
+ },
+ "tencha": {
+  "que": "A market vendor around 63, native Mexican accent, loud husky cheerful voice, sells fruit. Natural human recording, clean, no music.",
+  "muestra": "¡Llévelo, llévelo, marchante! ¡Dulcecitos los mangos! Pruebe, pruebe sin compromiso. ¿Verdad que sí? Si yo no miento."
+ },
+ "eusebio": {
+  "que": "A wise old man around 78, native rural Mexican accent, slow deep weathered voice, peaceful. Natural human recording, clean, no music.",
+  "muestra": "El árbol no tiene prisa, muchacho. Y mira hasta dónde llegó. Tú riégalo, y deja que el tiempo haga su parte."
+ },
+ "locutora": {
+  "que": "A professional commercial voice actress around 30, neutral Mexican accent, bright smiling dynamic voice, natural not exaggerated. Natural human recording, clean, no music.",
+  "muestra": "¡Llegó el momento que estabas esperando! Todo lo que quieres, en un solo lugar. ¿Qué vas a descubrir hoy?"
+ },
+ "locutor": {
+  "que": "A professional commercial voice actor around 38, neutral Mexican accent, energetic warm deep voice, natural smile. Natural human recording, clean, no music.",
+  "muestra": "¡Esto sí es una buena noticia! Abre los ojos, afina el oído y no te muevas de ahí, porque lo mejor viene ahora."
+ },
+ "noticias": {
+  "que": "A professional news anchor woman around 40, neutral Mexican Spanish, clear steady trustworthy voice. Natural human recording, clean, no music.",
+  "muestra": "Muy buenas noches. Hoy amaneció con una sorpresa en la ciudad: miles de mariposas llegaron al parque central. Aquí le contamos."
+ },
+ "noticiero": {
+  "que": "A professional news anchor man around 48, neutral Mexican Spanish, deep steady trustworthy voice. Natural human recording, clean, no music.",
+  "muestra": "Buenas noches. Esta es la información que marcó el día. Comenzamos con una historia que nadie esperaba, y que empezó en una panadería."
+ },
+ "documental": {
+  "que": "A nature documentary narrator woman around 45, neutral Mexican Spanish, warm mature voice, calm wonder. Natural human recording, clean, no music.",
+  "muestra": "Pesa menos que una moneda, y aun así cruza un continente entero. Nadie le enseñó el camino. ¿Cómo sabe a dónde ir?"
+ },
+ "trailer": {
+  "que": "An epic movie trailer voice, man around 50, neutral Mexican Spanish, extremely deep dramatic powerful voice. Natural human recording, clean, no music.",
+  "muestra": "En un mundo donde nadie encuentra el control remoto, un hombre se atrevió a buscar debajo del sillón. Este verano: ¡el cojín!"
+ },
+ "cuentacuentos": {
+  "que": "A bedtime storyteller woman around 42, native Mexican accent, tender soft warm voice, slow and cozy. Natural human recording, clean, no music.",
+  "muestra": "Y entonces el osito cerró su libro, apagó la lamparita y le dio las buenas noches a la luna. Y la luna, ¿sabes qué hizo? Le guiñó un ojo."
+ },
+ "radio": {
+  "que": "A cool radio host around 34, native Mexico City accent, smooth lively baritone, talks to the listeners like friends. Natural human recording, clean, no music.",
+  "muestra": "¡Qué tal, qué tal! Aquí seguimos, contigo, en esta tarde de lluvia. ¿Vas en el tráfico? Pues súbele, que esta canción es para ti."
+ },
+ "tutorial": {
+  "que": "A friendly tutorial instructor woman around 33, neutral Mexican accent, clear steady pleasant voice, natural. Natural human recording, clean, no music.",
+  "muestra": "Abre la aplicación y busca el botón de arriba a la derecha. ¿Ya lo tienes? Perfecto. Ahora escribe tu nombre y presiona guardar."
+ },
+ "tutorialh": {
+  "que": "A friendly tutorial instructor man around 32, neutral Mexican accent, clear steady pleasant tenor, natural. Natural human recording, clean, no music.",
+  "muestra": "Hoy te enseño a dejarlo como nuevo en tres pasos. ¿Listo? Lo primero es quitar la tapa, con cuidado, sin forzarla."
+ },
+ "robot": {
+  "que": "A friendly small robot cartoon character, Mexican Spanish, precise clipped metallic high voice, curious and polite. Natural human recording, clean, no music.",
+  "muestra": "Hola, humano. He contado todas las galletas. Faltan tres. ¿Usted tiene migajas en la camisa? Mis sensores dicen que sí."
+ },
+ "bruja": {
+  "que": "A funny clumsy cartoon witch, Mexican accent, cackling raspy high voice, theatrical. Natural human recording, clean, no music.",
+  "muestra": "¡Je, je, je! Ojo de papa, pelo de elote, ¡y una pizca de canela! ¿Cómo que esto es sopa? ¡Era una pócima!"
+ },
+ "mago": {
+  "que": "An ancient kind wizard cartoon character, Mexican accent, deep trembling mystical voice, absent-minded. Natural human recording, clean, no music.",
+  "muestra": "Por las barbas de mi abuelo... ¡la profecía era cierta! El elegido llegará con la luna llena. ¿O era menguante? Pásame mis lentes."
+ },
+ "hada": {
+  "que": "A tiny sparkling fairy cartoon character, Mexican accent, very high delicate quick voice, joyful. Natural human recording, clean, no music.",
+  "muestra": "¡Un deseo, un deseo! Pero piénsalo bien, porque ayer un señor pidió un perro caliente, ¡y ahora no sabe dónde pasearlo!"
+ },
+ "duende": {
+  "que": "A sneaky funny goblin cartoon character, Mexican accent, squeaky raspy nasal voice, playful trickster. Natural human recording, clean, no music.",
+  "muestra": "¿Buscas tus calcetines? ¡Ji, ji! Yo solo me llevo uno de cada par. Con dos, ¿qué chiste tiene?"
+ },
+ "gato": {
+  "que": "A vain lazy cat cartoon character, Mexican accent, smooth purring sly male voice, arrogant and funny. Natural human recording, clean, no music.",
+  "muestra": "Permíteme explicarte. Tú trabajas, tú compras la comida y tú abres la puerta. Yo soy bonito. Así funciona esta casa."
+ },
+ "perro": {
+  "que": "An overexcited loyal dog cartoon character, Mexican accent, fast goofy panting voice, extremely happy. Natural human recording, clean, no music.",
+  "muestra": "¡Llegaste, llegaste, llegaste! ¡Fuiste a tirar la basura y pensé que nunca ibas a volver! ¿Jugamos? ¿Sí? ¿Jugamos?"
+ },
+ "perico": {
+  "que": "A talkative parrot cartoon character, Mexican accent, squawky high scratchy voice, repeats and gossips. Natural human recording, clean, no music.",
+  "muestra": "¡Rrrua! ¡Yo vi quién se comió el pastel! ¡Yo vi! ¿Quieres saber? ¡Una galleta! ¡Rrrua! ¡Primero la galleta!"
+ },
+ "raton": {
+  "que": "A brave tiny mouse cartoon character, Mexican accent, small high determined voice, heroic. Natural human recording, clean, no music.",
+  "muestra": "Soy pequeño, sí. ¡Pero mi hambre es gigante! ¡Apártate, gato, que ese queso lleva mi nombre!"
+ },
+ "tortuga": {
+  "que": "A very slow old turtle cartoon character, female, Mexican accent, extremely calm drawn-out gentle voice. Natural human recording, clean, no music.",
+  "muestra": "Ya voy... ya voy... No me apuren. Salí el martes... y mira... ya casi llego... a la puerta."
+ },
+ "buho": {
+  "que": "A pompous scholarly owl cartoon character, Mexican accent, hooting dignified nasal male voice. Natural human recording, clean, no music.",
+  "muestra": "¡Uh, uh! Según mis cálculos, que nunca fallan, el norte está por allá. ¿Cómo que ahí está el baño? ¡Uh, qué raro!"
+ },
+ "gallina": {
+  "que": "A nervous dramatic hen cartoon character, female, Mexican accent, clucking fast high worried voice. Natural human recording, clean, no music.",
+  "muestra": "¡Ay, ay, ay! ¡Conté los pollitos y son siete! ¡Eran seis! ¿De dónde salió el otro? ¡Alguien dígame algo!"
+ },
+ "oso": {
+  "que": "A cuddly gentle bear cartoon character, male, Mexican accent, soft low sleepy cozy voice. Natural human recording, clean, no music.",
+  "muestra": "Yo iba a dormir todo el invierno, pero olió a pan. ¿Me das uno? Uno chiquito. O la charola, lo que sea más fácil."
+ },
+ "reina": {
+  "que": "An elegant villain queen cartoon character, Mexican accent, cold low velvety theatrical voice, amused. Natural human recording, clean, no music.",
+  "muestra": "¿De verdad creyeron que sería tan fácil? Qué ternura. Guardias, tráiganme mi capa. La morada. Hoy me siento terrible."
+ },
+ "extraterrestre": {
+  "que": "A curious cute alien cartoon character, Spanish with odd charming rhythm, high bubbly strange voice. Natural human recording, clean, no music.",
+  "muestra": "Saludos, terrícolas. Vengo de muy lejos a preguntar una cosa. ¿Por qué ponen piña en la pizza? Mi planeta necesita saber."
+ },
+ "fantasma": {
+  "que": "A cute scared little ghost cartoon character, Mexican accent, airy trembling echoing high voice, shy. Natural human recording, clean, no music.",
+  "muestra": "¡Buuu! ¿Te asusté? ¿No? Ay, es que me da pena. ¿Lo intento otra vez? Pero no apagues la luz, que me da miedo."
+ },
+ "vampiro": {
+  "que": "A refined comical vampire cartoon character, Spanish with an old theatrical European flavor, deep silky voice. Natural human recording, clean, no music.",
+  "muestra": "Buenas noches. Pasen, pasen. ¿Jugo de tomate? Es lo único que tomo. Lo otro mancha muchísimo las camisas."
+ },
+ "arbol": {
+  "que": "An ancient talking tree cartoon character, Mexican accent, extremely deep slow creaking gentle voice. Natural human recording, clean, no music.",
+  "muestra": "He visto pasar... mil primaveras. Y todas... todas... me hicieron cosquillas en las ramas. ¿Tú también las sientes?"
+ },
+ "sirena": {
+  "que": "A dreamy mermaid cartoon character, Mexican accent, melodic clear enchanting female voice. Natural human recording, clean, no music.",
+  "muestra": "¿Tú vienes de la arena? ¡Cuéntame! ¿Es cierto que allá las estrellas están arriba? Aquí las tengo en mi jardín."
+ },
+ "cempasuchil": {
+  "que": "An elegant flirtatious talking marigold flower cartoon character, female, Mexican accent, refined playful warm voice. Natural human recording, clean, no music.",
+  "muestra": "Buenas tardes, corazón. ¿Verdad que hoy me veo radiante? Es el sol, que me adora. ¡Y el riego, claro, no hay que ser ingrata!"
+ },
+ "cactus": {
+  "que": "A prickly little cactus cartoon character, male, northern Mexican accent, dry scratchy funny voice. Natural human recording, clean, no music.",
+  "muestra": "No, abrazos no. No es que sea seco, bueno, sí soy seco. ¡Pero es que luego se andan quejando de las espinas!"
+ },
+ "abeja": {
+  "que": "A hard-working busy bee cartoon character, female, Mexican accent, buzzing fast high voice. Natural human recording, clean, no music.",
+  "muestra": "¡Con permisito, con permisito! Llevo tres flores de retraso y la reina ya preguntó por mí. ¿Alguien vio mi cubeta?"
+ },
+ "colombiana": {
+  "que": "A kind woman around 29 from Bogota, Colombian accent, sweet polite melodic voice. Natural human recording, clean, no music.",
+  "muestra": "¡Hola! ¿Cómo me le va? Venga, siéntese, que ya le traigo un tinto. ¿Y qué más, qué me cuenta de su viaje?"
+ },
+ "colombiano": {
+  "que": "A cheerful man around 34 from Medellin, Colombian paisa accent, singing friendly voice. Natural human recording, clean, no music.",
+  "muestra": "¡Qué más, pues, parcero! ¿Bien o qué? Vea, le tengo un plan buenísimo. ¿Usted ha montado en globo?"
+ },
+ "argentina": {
+  "que": "An expressive woman around 31 from Buenos Aires, Argentine rioplatense accent, passionate lively voice. Natural human recording, clean, no music.",
+  "muestra": "¡No sabés lo que me pasó! Che, vení, sentate. Fui a comprar pan y volví con un piano. ¿Vos podés creer?"
+ },
+ "argentino": {
+  "que": "A joking man around 36 from Buenos Aires, Argentine rioplatense accent, warm baritone. Natural human recording, clean, no music.",
+  "muestra": "Mirá, yo no soy de presumir, pero el asado me sale de película. ¿Probaste? Dale, probá, y después me contás."
+ },
+ "espanola": {
+  "que": "A direct cheerful woman around 35 from Madrid, Castilian Spanish accent from Spain, bright voice. Natural human recording, clean, no music.",
+  "muestra": "¡Venga, hombre, que llegamos tarde! ¿Has cogido las llaves? Vale, pues vámonos. ¡Qué ganas tengo de ver el mar!"
+ },
+ "espanol": {
+  "que": "A dry-humored man around 41 from Madrid, Castilian Spanish accent from Spain, medium low voice. Natural human recording, clean, no music.",
+  "muestra": "Pues a mí me parece estupendo. Eso sí, la tortilla con cebolla, ¿eh? En eso no pienso ceder, que quede claro."
+ },
+ "chilena": {
+  "que": "A fresh friendly young woman around 27 from Santiago, Chilean accent, quick light voice. Natural human recording, clean, no music.",
+  "muestra": "¡Ya po, apúrate! ¿Cachai que desde acá se ve toda la cordillera? Está nevada enterita. ¡Qué lindo, en serio!"
+ },
+ "peruano": {
+  "que": "A proud cook around 39 from Lima, Peruvian accent, clear polite warm voice. Natural human recording, clean, no music.",
+  "muestra": "Pruebe este ceviche, por favor. Fresquito, recién hecho. ¿Qué tal, ah? El secreto es el limón, pero no le diga a nadie."
+ },
+ "gringa": {
+  "que": "An American woman around 30 speaking Spanish with a noticeable but charming English accent, cheerful voice. Natural human recording, clean, no music.",
+  "muestra": "¡Hola, amigos! Hoy yo aprendí a hacer tortillas. La primera salió cuadrada, pero, ¿saben qué? ¡Estaba deliciosa!"
  }
 }
