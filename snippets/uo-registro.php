@@ -233,6 +233,8 @@ JS
 /* MI CUENTA: página propia en lugar del escritorio de WooCommerce. La tienda vive en tienda.ultraofertas.mx, así que aquí no hay pedidos, descargas ni direcciones. Apagar: opción uorg_cuenta_off=1 */
 function uorg_cta_on() { return uorg_on() && get_option('uorg_cuenta_off') !== '1' && is_user_logged_in(); }
 add_action('template_redirect', function () { if (!uorg_cta_on() || !function_exists('is_wc_endpoint_url')) { return; } foreach (array('orders', 'view-order', 'downloads', 'edit-address', 'payment-methods', 'add-payment-method') as $x) { if (is_wc_endpoint_url($x)) { wp_safe_redirect(home_url('/mi-cuenta/')); exit; } } }, 5);
+/* sin anuncios en medio de los datos personales */
+add_action('wp', function () { global $wp_filter; if (!function_exists('is_account_page') || !is_account_page() || empty($wp_filter['the_content']->callbacks[20])) { return; } foreach ($wp_filter['the_content']->callbacks[20] as $x) { if (is_array($x['function']) && $x['function'][1] === 'inject_content_ads') { remove_filter('the_content', $x['function'], 20); } } }, 99);
 add_filter('pre_do_shortcode_tag', function ($r, $tag) { if ($tag !== 'woocommerce_my_account' || !uorg_cta_on() || !function_exists('is_wc_endpoint_url')) { return $r; }
     if (is_wc_endpoint_url('edit-account')) { ob_start(); echo uorg_cta_css() . '<div class="uoct"><p><a class="vu" href="' . esc_url(home_url('/mi-cuenta/')) . '">‹ Mi cuenta</a></p><div class="woocommerce da">'; if (function_exists('wc_print_notices')) { wc_print_notices(); } if (class_exists('WC_Shortcode_My_Account')) { WC_Shortcode_My_Account::edit_account(); } echo '</div></div>'; return ob_get_clean(); }
     return is_wc_endpoint_url() ? $r : uorg_cuenta(get_current_user_id()); }, 10, 2);
