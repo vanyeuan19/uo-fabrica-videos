@@ -144,10 +144,39 @@ function uocamp_plan_starlink() {
     return $out;
 }
 /* v1.8 (23 dic, pedido de Sergio): felicitación de Navidad en todas las redes. Sale solo con uocamp_ok_nav=1 (su visto bueno). */
-function uocamp_esvideo($m) { return in_array($m, array('reel', 'nav', 'an27', 'rey27'), true) || preg_match('/^s\d{3,4}$/', (string) $m) === 1; }
+function uocamp_esvideo($m) { return in_array($m, array('reel', 'nav', 'an27', 'rey27'), true) || preg_match('/^(s\d{3,4}|f_[a-z]+_[ab])$/', (string) $m) === 1; }
 /* v1.12 (27 dic 2026, Sergio: «varios cupones en una sola publicación… a nuestros canales»): ids 7001-7999 = reel de cupones del día.
    Van a Telegram, Instagram, Threads, TikTok, canal y grupos de WhatsApp. No van a la página de Facebook (en riesgo) ni a YouTube (1 al día, reservado a las historias). Apagar: uocamp_cup_off=1. */
 function uocamp_escupon($id) { return $id >= 7001 && $id <= 7999; }
+/* v1.13 (28 dic 2026, Sergio: «no cada semana, más bien diario… sí quiero cada función»): campaña DIARIA de una función del sitio. Ids 8001 en adelante, uno por día.
+   Opción uocamp_fun: ini, hora, orden (funciones), alt, fun[clave][a|b] = textos por red. Da la vuelta sola: primera vuelta con el video «a», la siguiente con el «b».
+   Va a Telegram, Instagram (reel e historia), Threads, TikTok y canal de WhatsApp. NO a la página de Facebook (en riesgo), ni a grupos, ni a YouTube.
+   Una función con «si» espera a que esa opción valga 1; mientras, sale la de «alt». Apagar: uocamp_fun_off=1. Textos y videos: repo v4/funciones/. */
+function uocamp_esfun($id) { return $id >= 8001 && $id <= 9999; }
+function uocamp_plan_fun() {
+    static $m = null; if ($m !== null) { return $m; } $m = array(); $c = get_option('uocamp_fun', array());
+    if (get_option('uocamp_fun_off') || !is_array($c) || empty($c['orden']) || empty($c['ini'])) { return $m; }
+    $o = array_values($c['orden']); $n0 = (int) floor((uocamp_ts(wp_date('Y-m-d', null, uocamp_tz()) . ' 12:00') - uocamp_ts($c['ini'] . ' 12:00')) / DAY_IN_SECONDS + .5);
+    for ($n = max(0, $n0 - 3); $n <= $n0 + 32; $n++) {
+        $k = $o[$n % count($o)]; $v = intdiv($n, count($o)) % 2 ? 'b' : 'a'; $f = $c['fun'][$k] ?? array();
+        if (!empty($f['si']) && get_option($f['si']) != '1') { $k = $c['alt']; $f = $c['fun'][$k] ?? array(); }
+        $d = (new DateTime($c['ini'], uocamp_tz()))->modify('+' . $n . ' days')->format('Y-m-d');
+        if (empty($f[$v]['tg']) || uocamp_media('f_' . $k . '_' . $v) === '' || in_array($d, (array) ($c['saltar'] ?? array()), true)) { continue; }
+        $m[8001 + $n] = array_merge($f[$v], array('t' => $d . ' ' . ($c['horas'][$d] ?? $c['hora']), 'media' => 'f_' . $k . '_' . $v, 'story' => 'f_' . $k . '_' . $v . 'h', 'historia' => 1, 'fun' => $k));
+    }
+    return $m;
+}
+/* antes de publicar: la página de la función tiene que existir (404 o error del servidor = hoy no sale) */
+function uocamp_fun_viva($id, $p) {
+    $k = 'uocamp_fv_' . $id; $x = get_transient($k); if ($x !== false) { return $x === 'si'; }
+    $r = wp_remote_get($p['url'], array('timeout' => 25, 'redirection' => 3)); $c = is_wp_error($r) ? 0 : (int) wp_remote_retrieve_response_code($r); $ok = !in_array($c, array(404, 410), true) && $c < 500;
+    set_transient($k, $ok ? 'si' : 'no', $ok ? DAY_IN_SECONDS : HOUR_IN_SECONDS); uocamp_log('#' . $id . ' ' . $p['fun'] . ': la página responde ' . $c . ($ok ? '' : ', no se publica')); return $ok;
+}
+/* visitas que trae cada campaña: utm_campaign=fun_<clave>. Solo totales por función y red */
+add_action('template_redirect', function () {
+    $c = isset($_GET['utm_campaign']) ? sanitize_key($_GET['utm_campaign']) : ''; if (!preg_match('/^fun_([a-z]+)2?$/', $c, $m) || preg_match('/bot|crawl|spider|preview|facebookexternalhit|whatsapp|telegram|slurp|curl/i', (string) ($_SERVER['HTTP_USER_AGENT'] ?? 'bot'))) { return; }
+    $v = (array) get_option('uocamp_fun_vis', array()); $s = substr(sanitize_key($_GET['utm_source'] ?? 'otro'), 0, 12); $v[$m[1]][$s] = (int) ($v[$m[1]][$s] ?? 0) + 1; update_option('uocamp_fun_vis', $v, false);
+}, 1);
 function uocamp_plan_nav() {
     $t = "🎄✨ ¡Feliz Navidad!\n\nGracias por estar con nosotros en cada oferta de este 2026. Que hoy tu casa se llene de paz, amor y momentos que no tienen precio. 💛\n\nCon cariño, la familia UltraOfertas 🎁";
     $h = "\n\n#FelizNavidad #Navidad2026 #UltraOfertas";
@@ -174,7 +203,7 @@ function uocamp_plan_serie() {
     }
     return $out;
 }
-function uocamp_plan() { $ok = get_option('uocamp_ok2') === '1'; $okn = get_option('uocamp_ok_nav') === '1'; return array_filter(uocamp_plan0() + uocamp_plan_ene() + uocamp_plan_starlink() + uocamp_plan_nav() + uocamp_plan_fiestas() + uocamp_plan_serie(), function ($p) use ($ok, $okn) { return (empty($p['ap']) || $ok) && (empty($p['apn']) || $okn); }); }
+function uocamp_plan() { $ok = get_option('uocamp_ok2') === '1'; $okn = get_option('uocamp_ok_nav') === '1'; return array_filter(uocamp_plan0() + uocamp_plan_ene() + uocamp_plan_starlink() + uocamp_plan_nav() + uocamp_plan_fiestas() + uocamp_plan_serie() + uocamp_plan_fun(), function ($p) use ($ok, $okn) { return (empty($p['ap']) || $ok) && (empty($p['apn']) || $okn); }); }
 /* Texto por red: si no hay uno propio, sale del de Telegram (Instagram sin enlace clicable, Threads ≤ 500) */
 function uocamp_texto($p, $red) {
     if (!empty($p[$red])) { return $p[$red]; }
@@ -283,7 +312,8 @@ function uocamp_paso($forzar = 0) {
     foreach (uocamp_plan() as $id => $p) {
         $t = uocamp_ts($p['t']);
         if ($forzar !== $id && ($t > $ahora || $ahora - $t > 8 * HOUR_IN_SECONDS)) { continue; }
-        $redes = array('tg', 'fb', 'ig', 'th'); if (!empty($p['historia'])) { $redes[] = 'igh'; } if (uocamp_escupon($id)) { $redes = array_diff($redes, array('fb')); }
+        $redes = array('tg', 'fb', 'ig', 'th'); if (!empty($p['historia'])) { $redes[] = 'igh'; } if (uocamp_escupon($id) || uocamp_esfun($id)) { $redes = array_diff($redes, array('fb')); }
+        if (uocamp_esfun($id) && !uocamp_fun_viva($id, $p)) { continue; }
         foreach ($redes as $red) {
             $x = isset($e[$id][$red]) ? $e[$id][$red] : null;
             if ($x && (isset($x['ok']) || isset($x['err']))) { continue; }
@@ -309,7 +339,7 @@ add_action('wp_ajax_uocamp', function () {
     if ($op === 'reintentar' && $_SERVER['REQUEST_METHOD'] === 'POST') { $e = uocamp_est(); $i = (int) ($_POST['id'] ?? 0); $rd = sanitize_key($_POST['red'] ?? ''); if (isset($e[$i][$rd]['err'])) { unset($e[$i][$rd]); update_option('uocamp_est', $e, false); } }
     if ($op === 'ahora' && $_SERVER['REQUEST_METHOD'] === 'POST') { delete_transient('uocamp_lock'); uocamp_paso((int) ($_POST['id'] ?? 0)); }
     $plan = array(); foreach (uocamp_plan() as $id => $p) { $plan[$id] = array('t' => $p['t'], 'media' => $p['media']); }
-    wp_send_json(array('ok' => true, 'on' => (int) get_option('uocamp_on'), 'media' => get_option('uocamp_media'), 'plan' => $plan, 'est' => uocamp_est(), 'log' => array_slice((array) get_option('uocamp_log', array()), 0, 30), 'cron' => wp_next_scheduled('uocamp_paso')));
+    wp_send_json(array('ok' => true, 'on' => (int) get_option('uocamp_on'), 'media' => get_option('uocamp_media'), 'plan' => $plan, 'est' => uocamp_est(), 'visitas_funciones' => get_option('uocamp_fun_vis', array()), 'log' => array_slice((array) get_option('uocamp_log', array()), 0, 30), 'cron' => wp_next_scheduled('uocamp_paso')));
 });
 
 /* ---------- v1.2 (17 dic 14:30, pedido de Sergio): canal de WhatsApp por el repartidor (666) del Chrome de casa ----------

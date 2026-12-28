@@ -3,7 +3,7 @@
  * v1.3 (26 dic 2026, tarde: Sergio pidió publicar hasta el tope todos los días. Cada video va a UN canal de YouTube (id par o non) para que salgan dos distintos al día; si un canal queda libre se llena con un video anterior que nunca salió ahí; y se guarda lugar en TikTok para las historias del día)
  * v1.2 (26 dic 2026: pregunta menos a Buffer, que deja 600 consultas cada 24 h; si no cabe por el tope diario, espera y se reintenta solo hasta 3 días) · Los videos con historia salen también en TikTok y YouTube Shorts por medio de Buffer.
  * Pantalla: Herramientas -> TikTok y YouTube (Buffer) (tools.php?page=uo-buffer). Sergio pega ahí su clave; nadie más la ve y no se vuelve a mostrar.
- * Toma los videos del plan de campañas (uocamp_plan): ids 501-899 y las felicitaciones en video. Cuando llega su hora sube el archivo a Buffer
+ * Toma los videos del plan de campañas (uocamp_plan): 8001-9999 = campaña diaria por función (solo TikTok), ids 501-899 y las felicitaciones en video. Cuando llega su hora sube el archivo a Buffer
  * y lo publica en cada canal encendido. Un envío por canal y video: si la respuesta es dudosa NO repite (para no duplicar), solo avisa.
  * Apagar: opción uobuf_off=1 o desactivar este snippet. Estado: uobuf_est. Registro: uobuf_log. No toca las demás redes.
  */
@@ -38,7 +38,7 @@ function uobuf_canales_leer() {
 }
 function uobuf_plan() {
     $o = array(); if (!function_exists('uocamp_plan')) { return $o; }
-    foreach (uocamp_plan() as $id => $p) { if ((($id >= 501 && $id <= 899) || ($id >= 7001 && $id <= 7999) || in_array($id, array(300, 401, 402), true)) && uocamp_esvideo($p['media'])) { $o[$id] = $p; } }
+    foreach (uocamp_plan() as $id => $p) { if ((($id >= 501 && $id <= 899) || ($id >= 7001 && $id <= 9999) || in_array($id, array(300, 401, 402), true)) && uocamp_esvideo($p['media'])) { $o[$id] = $p; } }
     return $o;
 }
 function uobuf_est() { $e = get_option('uobuf_est', array()); return is_array($e) ? $e : array(); }
