@@ -1,3 +1,5 @@
+/* v5 (28 dic, SEO diario): el título para Google se recorta a 65 letras (sólo en Google; el de la página no cambia) y la descripción
+   automática de las fichas empieza con el precio y la tienda, que es lo que la gente busca. Apagar sólo esto: uoseo_v5_off = 1. */
 /* v3 (27 dic, Sergio: «corrige todo»): la descripción de menos de 70 letras se cambia por la del texto de la ficha; descripción propia
    en páginas armadas con bloques; un titular principal en cupones, categorías, tiendas y /shops/; vendedores fuera del sitemap. */
 /* v2 (24 dic, Sergio: «que ninguna a partir de ahora salga sin SEO»): cubre también tiendas de cashback y páginas, si el texto
@@ -23,6 +25,36 @@ function uoseo_desc_auto($id) {
     if ($s !== false && $s >= 90) { return mb_substr($c, 0, $s + 1); }
     $e = mb_strrpos($c, ' '); return rtrim(mb_substr($c, 0, $e ?: 152), " ,;:.-–") . '…';
 }
+/* Recorta en un separador natural; si no hay, en palabra completa y sin dejar un «con» o «de» colgando */
+function uoseo_titulo_corto($t, $max = 65) {
+    $o = trim(html_entity_decode((string) $t, ENT_QUOTES, 'UTF-8')); if (mb_strlen($o) <= $max) { return (string) $t; }
+    $x = preg_replace('~[\x{1F000}-\x{1FAFF}\x{2600}-\x{27BF}\x{2B00}-\x{2BFF}\x{FE0F}\x{200D}®™©]~u', '', $o);
+    $x = preg_replace('~^\s*mercado\s*libre\s*:\s*|\s*[(|,-]?\s*(?:último modelo|modelo más reciente)\s*\)?~iu', '', (string) $x);
+    $x = trim((string) preg_replace('~\s+~u', ' ', (string) $x), " ,;:|-–—"); if ($x === '') { return $o; }
+    if (mb_strlen($x) <= $max) { return $x; }
+    $c = mb_substr($x, 0, $max + 1); $m = 0;
+    foreach (array(' | ', ' - ', ' – ', ' — ', ', ', '; ', ': ', ' (', ' • ', '. ') as $s) { $p = mb_strrpos($c, $s); if ($p !== false && $p > $m) { $m = $p; } }
+    if ($m >= 38) { $c = mb_substr($c, 0, $m); } else { $e = mb_strrpos($c, ' '); $c = mb_substr($c, 0, $e ?: $max); }
+    if (mb_substr_count($c, '(') > mb_substr_count($c, ')')) { $p = mb_strrpos($c, '('); if ($p >= 25) { $c = mb_substr($c, 0, $p); } }
+    do { $a = $c; $c = rtrim($c, " ,;:|-–—+&/("); $c = (string) preg_replace('~\s(?:de|del|con|para|por|y|e|o|u|a|al|en|el|la|los|las|un|una|sin|su|tu|más|que|hasta|desde|the|of|and|for|with|to|in|solo|sólo|incluye)$~iu', '', $c); } while ($a !== $c);
+    return mb_strlen($c) >= 20 ? $c : $o;
+}
+/* «Precio en la ficha: $729 en Amazon México (antes $1,139).» Sale de los mismos datos que se ven en la ficha; vacío si algo no cuadra */
+function uoseo_precio_txt($id) {
+    if (get_post_type($id) !== 'post' || get_post_meta($id, 're_post_expired', true) === '1' || preg_match('~cup[oó]n|c[oó]digo|gift ?card|tarjeta de regalo|\d\s?%|bonifica~iu', get_the_title($id))) { return ''; }
+    $n = function ($k) use ($id) { $v = trim(html_entity_decode((string) get_post_meta($id, $k, true), ENT_QUOTES, 'UTF-8')); return preg_match('~^\$?\s?(\d{1,3}(?:,\d{3})+|\d+)(\.\d{1,2})?(?:\s?MXN)?$~i', $v, $m) ? (float) str_replace(',', '', $m[1] . ($m[2] ?? '')) : 0; };
+    $p = $n('rehub_offer_product_price'); $a = $n('rehub_offer_product_price_old'); if ($p < 20) { return ''; }
+    $t = get_the_terms($id, 'dealstore'); if (!$t || is_wp_error($t) || count($t) !== 1) { return ''; }
+    $f = function ($v) { return '$' . number_format($v, floor($v) == $v ? 0 : 2); };
+    return 'Precio en la ficha: ' . $f($p) . ' en ' . html_entity_decode($t[0]->name, ENT_QUOTES, 'UTF-8') . ($a > $p * 1.02 && $a < $p * 10 ? ' (antes ' . $f($a) . ')' : '') . '. ';
+}
+function uoseo_desc_precio($id) {
+    $d = uoseo_desc_segura($id); if ($d === '' || get_option('uoseo_v5_off')) { return $d; }
+    $p = uoseo_precio_txt($id); if ($p === '' || strpos($d, ': precio, descuento') !== false) { return $d; }
+    $q = 155 - mb_strlen($p); if (mb_strlen($d) <= $q) { return $p . $d; }
+    $c = mb_substr($d, 0, $q - 1); $s = mb_strrpos($c, '. '); if ($s !== false && $s >= 45) { return $p . mb_substr($c, 0, $s + 1); }
+    $e = mb_strrpos($c, ' '); return $p . rtrim(mb_substr($c, 0, $e ?: $q - 1), " ,;:.-–…") . '…';
+}
 function uoseo_desc_segura($id) {
     $d = uoseo_desc_auto($id); if ($d !== '' || !in_array(get_post_type($id), array('post', 'blog'), true)) { return $d; }
     $t = trim(html_entity_decode(wp_strip_all_tags(get_the_title($id)), ENT_QUOTES, 'UTF-8')); if ($t === '') { return ''; }
@@ -31,7 +63,8 @@ function uoseo_desc_segura($id) {
 }
 add_filter('wpseo_title', function ($t) {
     if (get_option('uoseo_basico_off') || !is_singular(array('post', 'blog')) || mb_strlen(html_entity_decode((string) $t, ENT_QUOTES, 'UTF-8')) <= 62) { return $t; }
-    $c = preg_replace('~\s*(?:-|–|\||&#8211;|&#45;)\s*UltraOfertas México\s*$~u', '', (string) $t); return $c ? $c : $t;
+    $c = preg_replace('~\s*(?:-|–|\||&#8211;|&#45;)\s*UltraOfertas México\s*$~u', '', (string) $t); $c = $c ? $c : $t;
+    return get_option('uoseo_v5_off') ? $c : uoseo_titulo_corto($c, is_singular('blog') ? 70 : 65);
 }, 20);
 add_action('init', function () { if (!wp_next_scheduled('uoseo_vigia_ev')) { wp_schedule_event(strtotime('tomorrow 13:20 UTC'), 'daily', 'uoseo_vigia_ev'); } });
 add_action('uoseo_vigia_ev', 'uoseo_vigia');
@@ -56,9 +89,23 @@ add_filter('wpseo_metadesc', function ($d) {
     if (is_post_type_archive('cbtrkr_shop')) { return $n ? $d : 'Tiendas donde puedes ganar cashback en puntos al comprar desde UltraOfertas México. Elige la tuya y revisa sus condiciones.'; }
     if (!is_singular(array('post', 'blog', 'page', 'cbtrkr_shop')) || $n >= 70 || ($n && !is_singular(array('post', 'blog')))) { return $d; }
     $id = get_queried_object_id(); if (is_page()) { $q = uoseo_desc_paginas(); $s = get_post_field('post_name', $id); if (isset($q[$s])) { return $q[$s]; } }
-    static $m = array(); if (!isset($m[$id])) { $m[$id] = uoseo_desc_segura($id); }
+    static $m = array(); if (!isset($m[$id])) { $m[$id] = uoseo_desc_precio($id); }
     return mb_strlen($m[$id]) > $n ? $m[$id] : $d;
 }, 20);
+/* Tiendas de cashback: título y descripción con lo que la ficha dice hoy. Antes todas prometían cashback, también las que no dan. */
+function uoseo_shop_meta() {
+    if (get_option('uoseo_basico_off') || get_option('uoseo_v5_off') || !is_singular('cbtrkr_shop')) { return null; }
+    $id = get_queried_object_id(); $n = trim(html_entity_decode(get_post_field('post_title', $id), ENT_QUOTES, 'UTF-8')); $m = trim((string) get_post_meta($id, '_cbtrkr_shop_cashback', true));
+    if ($n === '') { return null; }
+    if (preg_match('~^(hasta\s+)?(\$\s?[\d.,]+|[\d.]+\s?%)~iu', $m, $x)) {
+        $c = ($x[1] !== '' ? 'hasta ' : '') . $x[2]; $nu = stripos($m, 'clientes nuevos') !== false;
+        return array('t' => 'Cashback en ' . $n . ': ' . $c . ($nu ? ' para clientes nuevos' : ' y cómo activarlo'), 'd' => 'Compra en ' . $n . ' desde UltraOfertas México y recibe ' . $c . ' de cashback en puntos' . ($nu ? ', solo clientes nuevos' : '') . '. Cómo se activa, cuánto tarda en confirmarse y cuándo no se abona.');
+    }
+    if (stripos($m, 'sin cashback') === false) { return null; }
+    return array('t' => $n . ': hoy sin cashback en UltraOfertas México', 'd' => $n . ' no da cashback por ahora en UltraOfertas México. Si vuelve a participar, aquí verás el porcentaje. Mira también las tiendas que sí dan cashback.');
+}
+foreach (array('wpseo_title', 'wpseo_opengraph_title', 'wpseo_twitter_title') as $x) { add_filter($x, function ($v) { $m = uoseo_shop_meta(); return $m ? $m['t'] : $v; }, 25); }
+foreach (array('wpseo_metadesc', 'wpseo_opengraph_desc', 'wpseo_twitter_description') as $x) { add_filter($x, function ($v) { $m = uoseo_shop_meta(); return $m ? $m['d'] : $v; }, 25); }
 function uoseo_desc_paginas() {
     return array(
         'navidad' => 'Compras de Navidad y fin de año: regalos para la familia, rebajas de temporada y ofertas nuevas cada día en UltraOfertas México.',

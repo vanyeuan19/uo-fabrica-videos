@@ -120,6 +120,17 @@ add_filter('the_content', function ($h) {
     return $h;
 }, 40);
 
+/* 28 dic 2026: unos 600 productos de Amazon se publicaron más de una vez. Cada ficha enlaza a la más reciente del mismo producto
+   (o, si ella es la más reciente, a la anterior), para que nadie se quede en un precio viejo. */
+function uoryd_mismo($id) {
+    global $wpdb; $a = (string) get_post_meta($id, '_uo_asin', true);
+    if (!preg_match('~^B0[A-Z0-9]{8}$~', $a)) { return array(); }
+    $q = $wpdb->get_results($wpdb->prepare("SELECT p.ID, p.post_date FROM {$wpdb->postmeta} m JOIN {$wpdb->posts} p ON p.ID = m.post_id WHERE m.meta_key = '_uo_asin' AND m.meta_value = %s AND p.post_status = 'publish' AND p.post_type = 'post' ORDER BY p.post_date DESC, p.ID DESC LIMIT 6", $a));
+    if (count((array) $q) < 2) { return array(); }
+    $n = (int) $q[0]->ID !== (int) $id; $x = $n ? $q[0] : $q[1]; $f = uoryd_txt(substr($x->post_date, 0, 10), substr($x->post_date, 0, 10));
+    return array(array(get_permalink((int) $x->ID), $n ? 'Publicación más reciente de este producto (' . $f . ')' : 'Publicación anterior de este producto (' . $f . ')'));
+}
+
 function uoryd_enlaces($id) {
     $l = array();
     $t = get_the_terms($id, 'dealstore');
@@ -128,6 +139,7 @@ function uoryd_enlaces($id) {
     if ($c) { $u = get_category_link($c[0]); if ($u) { $l[] = array($u, 'Más ofertas de ' . $c[0]->name); } }
     $l[] = array(home_url('/faq-error-de-precio/'), '¿Qué es un error de precio?');
     $l[] = array(uoryd_url_datos(), '¿De verdad bajan los precios? Lo que medimos');
+    foreach (array_reverse(uoryd_mismo($id)) as $x) { array_unshift($l, $x); }
     $o = '<nav class="uoryd-mas" aria-label="También te puede servir" style="margin:22px 0 8px;padding:14px 16px;border:1px solid #e3e8e3;border-radius:12px"><strong style="display:block;margin-bottom:6px">También te puede servir</strong><ul style="margin:0;padding-left:18px">';
     foreach ($l as $x) { $o .= '<li style="margin:4px 0"><a href="' . esc_url($x[0]) . '">' . esc_html($x[1]) . '</a></li>'; }
     return $o . '</ul></nav>';
