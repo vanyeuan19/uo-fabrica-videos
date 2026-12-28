@@ -9,3 +9,4 @@ Pedido de Sergio (24 dic 2026, voz): videos «estilo Pixelania» para promociona
 - Nada importante debajo de y=324 del lienzo (1620 del video). Con producto de afiliado va «Publicidad»; para canales propios no.
 - Fuentes: Press Start 2P (`consola.ttf`) y Pixelify Sans (`dialogo.ttf`), licencia SIL OFL 1.1.
 - `cierre(t, t0, a, b, abuelo)` en `video701.py`: final reutilizable (qué somos + únete), lo dice Luz o el abuelo. `producto()` es la tarjeta del producto con su código.
+- `video703.py`: fórmula de tutorial que le gustó a Sergio (28 dic 2026): problema en grande, 3 pasos numerados con ventana y cursor, avisos que llegan, marcador de nivel y un solo botón. Personaje propio Mar (`mar()`), etiquetas con patitas (`ofertin()`), pueblo de día (`mundo()`). Para otro tema: copiar, cambiar `TXT`, las páginas `pag_*` y los momentos; medir `COR` con silencedetect.

@@ -71,9 +71,24 @@
   "cartel": {
    "n": "Cartel que cambia cada dos segundos",
    "d": "Un cartel distinto, con otro diseño, cada dos segundos."
+  },
+  "tutorial-pixel": {
+   "n": "Tutorial de videojuego",
+   "d": "Un problema en grande, tres pasos, el cursor que da clic y un solo botón. Con Mar y las ofertas con patitas."
   }
  },
  "videos": [
+  {
+   "id": "703",
+   "titulo": "Deja de buscar ofertas una por una",
+   "estilo": "tutorial-pixel",
+   "estado": "Sin publicar",
+   "seg": 32,
+   "ancho": 0,
+   "mp4": "repo:salida-3d/703.mp4",
+   "img": "sala/p/703.jpg",
+   "v": 1
+  },
   {
    "id": "2001",
    "titulo": "La llave azul 1: La llave",
