@@ -1,0 +1,27 @@
+{
+    "estilo": "F",
+    "col": "#b34700",
+    "w": [
+        "WAL",
+        "MART"
+    ],
+    "wf": "WALMART",
+    "sec": "Eventos",
+    "g": "CASI NADIE LO SABE",
+    "tit": [
+        {
+            "e": "OFERTA",
+            "t": "Diez por ciento extra con Santander"
+        },
+        {
+            "e": "DESCUENTO",
+            "t": "Ocho por ciento con tarjeta BBVA"
+        },
+        {
+            "e": "VIGENCIA",
+            "t": "Promociones válidas hasta Año Nuevo"
+        }
+    ],
+    "imgs": [],
+    "foto": "foto.jpg"
+}
