@@ -51,3 +51,10 @@ Enlace: tiktok.com/@crono3d/video/7723630173056191764 (57 s, vida de un inventor
 - Modelo nuestro: `ep856.js` (piezas `gente()`, `tele()`, `camara()`, `contorno()`, `letrero()`) y `tiempos856.py`, que calcula tiempos, letreros y efectos a partir de las voces. Necesita `anton.woff2` (licencia libre OFL).
 - Cada video debe tener una idea visual propia: en el 856 todo es gris hasta que gira el disco de tres colores.
 - Temas para seguir (comprobar en dos fuentes): inventores mexicanos y objetos de la casa. No tocar muertes ni salud.
+
+## Referencia de Sergio, 28 dic 2026: samurái realista en Blender (mandó solo el enlace)
+Enlace: facebook.com/reel/918169891354237 (Obsidian Diffusion, 15 s, marcado como contenido de IA). El autor dice que Claude Opus 5.6 escribió el código, Blender lo dibujó, en 11 pedidos y sin bajar modelos; no comprobado. Regala los archivos a quien comente.
+- **Pantalla partida con UNA línea que recorre la imagen:** de un lado todo gris, del otro terminado, mismo encuadre y mismo instante. Es el gancho y también el cierre, para que se repita solo.
+- **Una sola escena muy trabajada** en 15 s, cámara lenta y algo que se mueve siempre (tela, agua, pasto, nubes). Personaje de espaldas o sin cara: evita el rostro, lo más difícil.
+- **Realismo:** paisaje con capas (flores cerca, personaje, cascada, montaña, nubes), luz de día, metal y tela gastados.
+- Para nosotros: escena mexicana propia, sin samurái ni su montaje. No publicar ni usar sus archivos.
