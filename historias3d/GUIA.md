@@ -144,3 +144,9 @@ Personajes fijos: el gato naranja (voz chema) y Luz (diseño 2 de Muse, voz luz)
 - El título del armador se puede mover: `"titulo_y"` y `"titulo_t"` en la receta, para no tapar la cara del personaje. Subtítulos en y≈1440: que la cara quede arriba de eso.
 - Muse avisa con honestidad qué cuadros salieron mal: leer su entrega antes de cortar.
 - Repositorio en la nube sin rama: `git push origin HEAD:main`.
+
+## Llevar lo nuevo a ultraofertas.mx/historias/ (desde el 28 dic 2026, abierta al público)
+Sergio pidió que esa sección esté siempre llena. Se hace todo con archivos del repo; el sitio los lee cada hora. Instrucciones completas: `historias/LEEME.md`. Agrega `historias` al sparse-checkout.
+- **Cada video nuevo** (5xx, 8xx) con historia: ponlo AL FINAL de su serie en `historias/indice.py` (título de 4 a 8 palabras) y deja su portada en `historias/portadas/<id>.jpg` (480x720, recorte del video SIN letras ni subtítulos).
+- **La tarea diaria de historias 3D** agrega además UNA historia para leer, distinta de los videos: tema nuevo, dos fuentes serias, 5 párrafos cortos y un dibujo original hecho con `historias/arte.py`. Mira el dibujo antes de subirlo. Si no queda bien, ese día no se agrega.
+- Al final: `python3 historias/indice.py`, push, y a la hora comprueba que https://ultraofertas.mx/historias/leer/<clave>/ abra.
