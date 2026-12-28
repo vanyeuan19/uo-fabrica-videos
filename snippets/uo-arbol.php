@@ -312,6 +312,8 @@ function uoarbol_cat() {
         'aniversario' => array('d' => array('av-corazones', 'av-copas', 'av-fotos', 'av-arbol'), 'm' => array('nupcial', 'canon', 'elisa', 'minueto'), 'e' => '💞'), /* v53 */
         'amor' => array('d' => array('am-frasco', 'am-cartas', 'am-globo', 'am-arbol'), 'm' => array('alegria', 'canon', 'elisa', 'minueto'), 'e' => '💌'),
         'mama' => array('d' => array('ma-ramo', 'ma-jardin', 'ma-corazon', 'ma-mariposas'), 'm' => array('brahms', 'elisa', 'minueto', 'canon'), 'e' => '💐'),
+        'nino' => array('d' => array('cu-pinata', 'cu-globos', 'fe-caja', 'fe-estrellas'), 'm' => array('estrellita', 'cucaracha', 'turca', 'alegria'), 'e' => '🧒'), /* v55 */
+        'papa' => array('d' => array('gr-trofeo', 'fe-estrellas', 'fe-caja', 'cu-globos'), 'm' => array('cucaracha', 'canon', 'elisa', 'turca'), 'e' => '👔'), /* v55 */
         'grad' => array('d' => array('gr-birretes', 'gr-pizarron', 'gr-cohete', 'gr-trofeo'), 'm' => array('alegria', 'turca', 'joy', 'minueto'), 'e' => '🎓'),
         'fecha' => array('d' => array('fe-estrellas', 'fe-caja', 'cu-globos', 'cu-pastel'), 'm' => array('hbd', 'alegria', 'canon', 'cucaracha'), 'e' => '🎁'),
         'memoria' => array('d' => array('me-velas', 'me-cielo', 'me-flores', 'me-arbol'), 'm' => array('canon', 'elisa', 'brahms', 'minueto'), 'e' => '🕯️'),
@@ -450,6 +452,8 @@ function uoarbol_fecha_ocasion($oc, $fecha) {
     if ($oc === 'anionuevo') { return uoarbol_fijo(1, 1, $tz, $hoy); }
     if ($oc === 'amor') { return uoarbol_fijo(2, 14, $tz, $hoy); }
     if ($oc === 'mama') { return uoarbol_fijo(5, 10, $tz, $hoy); }
+    if ($oc === 'nino') { return uoarbol_fijo(4, 30, $tz, $hoy); }
+    if ($oc === 'papa') { $d = new DateTime('third sunday of june ' . $y . ' 00:00:00', $tz); return $d > $hoy ? $d : new DateTime('third sunday of june ' . ($y + 1) . ' 00:00:00', $tz); }
     if (preg_match('~^\d{4}-\d{2}-\d{2}$~', (string) $fecha)) {
         $d = DateTime::createFromFormat('Y-m-d H:i:s', $fecha . ' 00:00:00', $tz);
         if ($d && $d > $hoy && $d < (clone $hoy)->modify('+400 days')) { return $d; }
@@ -592,7 +596,7 @@ function uoarbol_ideas_re($tema) {
         'mama' => 'perfume|fragancia|bolsa|cartera|reloj|joyer|aretes|collar|crema|maquillaje|secadora|plancha para (el )?cabello|cafetera|freidora|licuadora|pijama|bata|flores',
         'cumple' => 'juguete|lego|mu[ñn]eca|barbie|hot wheels|consola|nintendo|playstation|xbox|bicicleta|patines|aud[ií]fonos|bocina|reloj|perfume|tenis',
     );
-    $al = array('bshower' => 'bebe', 'bautizo' => 'bebe', 'revela' => 'bebe', 'comunion' => 'cumple', 'aniversario' => 'boda', 'pareja' => 'boda', 'amor' => 'boda', 'aniversario' => 'boda');
+    $al = array('bshower' => 'bebe', 'bautizo' => 'bebe', 'revela' => 'bebe', 'comunion' => 'cumple', 'aniversario' => 'boda', 'pareja' => 'boda', 'amor' => 'boda', 'nino' => 'cumple', 'papa' => 'grad');
     if (isset($al[$tema])) { $tema = $al[$tema]; }
     return isset($re[$tema]) ? $re[$tema] : '';
 }
@@ -1311,7 +1315,7 @@ add_action('template_redirect', function () {
     $codigo = (isset($m[1]) && $m[1] !== '') ? $m[1] : '';
     if ($codigo !== '' && $codigo !== strtolower($codigo)) { wp_redirect(uoarbol_url(strtolower($codigo) . '/'), 301); exit; }
     $titulo = 'Crea tu árbol de regalos y deseos | UltraOfertas';
-    $desc = 'Crea gratis tu árbol, pon tu lista de deseos y compártelo: tus amigos te dejan mensajes secretos que se abren en Navidad, Año Nuevo, Reyes, tu cumpleaños o la fecha que elijas.';
+    $desc = 'Crea gratis tu árbol, pon tu lista de deseos y compártelo: tus amigos te dejan mensajes secretos que se abren en tu cumpleaños, tu boda, Reyes, Navidad o la fecha que elijas.';
     if ($codigo !== '') {
         uoarbol_listo();
         $a = uoarbol_get($codigo);
@@ -3260,11 +3264,20 @@ var EVENTOS={
   aniversario:{n:'Aniversario',e:'💞',f:'tú eliges el día',fecha:1,d:['av-corazones','av-copas','av-fotos','av-arbol'],m:['nupcial','canon','elisa','minueto']},
   amor:{n:'Amor y Amistad',e:'💌',f:'14 de febrero',d:['am-frasco','am-cartas','am-globo','am-arbol'],m:['alegria','canon','elisa','minueto']},
   mama:{n:'Día de las Madres',e:'💐',f:'10 de mayo',d:['ma-ramo','ma-jardin','ma-corazon','ma-mariposas'],m:['brahms','elisa','minueto','canon']},
+  nino:{n:'Día del Niño',e:'🧒',f:'30 de abril',d:['cu-pinata','cu-globos','fe-caja','fe-estrellas'],m:['estrellita','cucaracha','turca','alegria']},
+  papa:{n:'Día del Padre',e:'👔',f:'tercer domingo de junio',d:['gr-trofeo','fe-estrellas','fe-caja','cu-globos'],m:['cucaracha','canon','elisa','turca']},
   grad:{n:'Graduación',e:'🎓',f:'tú eliges el día',fecha:1,d:['gr-birretes','gr-pizarron','gr-cohete','gr-trofeo'],m:['alegria','turca','joy','minueto']},
   fecha:{n:'Otra fecha',e:'🎁',f:'aniversario, despedida…',fecha:1,d:['fe-estrellas','fe-caja','cu-globos','cu-pastel'],m:['hbd','alegria','canon','cucaracha']},
   memoria:{n:'En memoria',e:'🕯️',f:'siempre abierto',d:['me-velas','me-cielo','me-flores','me-arbol'],m:['canon','elisa','brahms','minueto']}
 };
-var EV_ORDEN=['navidad','anionuevo','reyes','cumple','boda','xv','bshower','revela','bautizo','comunion','aniversario','amor','mama','grad','fecha'];
+/* v55 (28 dic 2026): lo que sigue va primero y ya elegido; cuando llega su día, pasa solo al siguiente. Si faltan más de 60 días, primero los eventos de todo el año. */
+var EV_DIA={navidad:[12,25],anionuevo:[1,1],reyes:[1,6],amor:[2,14],nino:[4,30],mama:[5,10],papa:0};
+function evFalta(k){if(!(k in EV_DIA))return 999;var h=new Date(),y=h.getFullYear(),f=function(a){if(EV_DIA[k])return new Date(a,EV_DIA[k][0]-1,EV_DIA[k][1]);var d=new Date(a,5,1);return new Date(a,5,1+(7-d.getDay())%7+14)},d=f(y);if(d<=h)d=f(y+1);return Math.ceil((d-h)/864e5)}
+var EV_FIJOS=Object.keys(EV_DIA).sort(function(a,b){return evFalta(a)-evFalta(b)}),EV_CERCA=EV_FIJOS.filter(function(k){return evFalta(k)<=60});
+var EV_ORDEN=EV_CERCA.concat(['cumple','boda','xv','bshower','revela','bautizo','comunion','aniversario'],EV_FIJOS.filter(function(k){return EV_CERCA.indexOf(k)<0}),['grad','fecha']);
+function evCuando(k,i){var n=evFalta(k);return i===0&&n<=60?(n===1?'¡es mañana!':'faltan '+n+' días'):EVENTOS[k].f}
+var EV_CREAR={navidad:'de Navidad',anionuevo:'de Año Nuevo',reyes:'de Reyes',amor:'de San Valentín',nino:'del Día del Niño',mama:'para mamá',papa:'para papá'};
+function evLista(){var N={navidad:'Navidad',anionuevo:'Año Nuevo',reyes:'Reyes',amor:'el Día del Amor y la Amistad',nino:'el Día del Niño',mama:'el Día de las Madres',papa:'el Día del Padre'};return EV_FIJOS.slice(0,3).map(function(k){return N[k]}).join(', ')}
 function evDe(r){return EVENTOS[r&&r.ocasion]||EVENTOS.navidad}
 function esArbol(t){return !!TEMAS[t]}
 /* ---- canciones: melodías de dominio público, tocadas por el propio navegador ---- */
@@ -4724,7 +4737,7 @@ function textoBase(r){var n=r.nombre,ab=r.abierto,f=r.abre_txt,cuando=function(p
   if(oc==='boda'){var b=r.boda||{},ns=b.n1&&b.n2?b.n1+' y '+b.n2:n;return '💍 ¡Nos casamos! Este es el árbol de nuestra boda, '+ns+'. Déjanos un mensaje bonito y, si quieres, una foto de la fiesta: los vamos a leer con muchísimo cariño'+(ab?'':' al terminar la celebración')+'. ¡Gracias por ser parte de nuestro día! 💛'}
   if(r.tipo==='familia')return '👨‍👩‍👧 Este es el árbol de '+(/^familia\b/i.test(n)?'la ':'')+n+'. Si eres de la familia o nos conoces, déjanos un mensaje o tus buenos deseos para toda la familia'+cuando('; lo abrimos todos juntos el ')+'. ¡Gracias! 💛';
   if(r.tipo==='pareja')return '💑 Este es el árbol de '+n+'. Déjanos un mensaje bonito'+cuando('; lo abrimos juntos el ')+'. ¡Gracias por querernos! 💌';
-  var T={navidad:'🎄 ¡Feliz Navidad! Déjame un mensaje secreto en mi árbol'+cuando()+' 🎁',anionuevo:'🎆 Quiero empezar el año con tus buenos deseos. Déjame un mensaje secreto'+cuando()+' ✨',reyes:'👑 ¡Ya vienen los Reyes! Déjame un mensaje secreto'+cuando()+' 🎁',cumple:'🎂 ¡Se acerca mi cumpleaños! Déjame un mensaje secreto'+cuando(' para que lo lea el ')+' 🎈',amor:'💌 Por el Día del Amor y la Amistad, déjame un mensaje secreto'+cuando()+' 💕',mama:'💐 Déjame un mensaje bonito por el Día de las Madres'+cuando()+' 🌷',grad:'🎓 ¡Me gradúo! Déjame un mensaje secreto'+cuando()+' 🎉',fecha:'🎁 Déjame un mensaje secreto en mi árbol'+cuando()+'.'};
+  var T={navidad:'🎄 ¡Feliz Navidad! Déjame un mensaje secreto en mi árbol'+cuando()+' 🎁',anionuevo:'🎆 Quiero empezar el año con tus buenos deseos. Déjame un mensaje secreto'+cuando()+' ✨',reyes:'👑 ¡Ya vienen los Reyes! Déjame un mensaje secreto'+cuando()+' 🎁',cumple:'🎂 ¡Se acerca mi cumpleaños! Déjame un mensaje secreto'+cuando(' para que lo lea el ')+' 🎈',amor:'💌 Por el Día del Amor y la Amistad, déjame un mensaje secreto'+cuando()+' 💕',mama:'💐 Déjame un mensaje bonito por el Día de las Madres'+cuando()+' 🌷',nino:'🧒 ¡Ya viene el Día del Niño! Déjame un mensaje secreto'+cuando()+' 🎈',papa:'👔 Déjame un mensaje bonito por el Día del Padre'+cuando()+' 💙',grad:'🎓 ¡Me gradúo! Déjame un mensaje secreto'+cuando()+' 🎉',fecha:'🎁 Déjame un mensaje secreto en mi árbol'+cuando()+'.'};
   return (T[oc]||T.fecha)+' — '+n}
 function textoCompartir(r,priv){var t=textoBase(r)+'\n👉 '+r.url;
   if(r.privado){var pw=pwLee();if(priv!==false&&pw&&pwIncluye())t+='\n\n🔒 Es un árbol privado. Tu contraseña de acceso es: *'+pw+'*\nEs solo para familia y amigos cercanos: por favor no la compartas con nadie más.';else t+='\n🔒 Es privado: '+(r.tipo==='yo'?'pídeme':'pídenos')+' la contraseña.'}
@@ -5194,7 +5207,7 @@ function crearWizard(){var cd=$('#crear');if(!cd||cd.getAttribute('data-wzon'))r
  var KB='uoarbol_borrador',F=['c-nombre','c-fecha','c-hora','c-tope','c-correo'];
  function guarda(){try{var o={p:cur,oc:($('input[name=oc]:checked')||{}).value,tp:($('input[name=tipo]:checked')||{}).value,pv:($('#c-priv')||{}).checked?1:0,t:(cd.querySelector('[data-sel-tema].activo')||{getAttribute:function(){return ''}}).getAttribute('data-sel-tema'),f:{}};F.forEach(function(id){var x=document.getElementById(id);if(x)o.f[id]=x.value});
   (typeof BODA_K!=='undefined'?BODA_K:[]).forEach(function(k){var x=document.getElementById('c-b'+k[0]);if(x&&x.value)o.f['c-b'+k[0]]=x.value});localStorage.setItem(KB,JSON.stringify(o))}catch(_){}}
- var b0=null;try{b0=JSON.parse(localStorage.getItem(KB)||'null')}catch(_){}var evh=/ev=/.test(location.hash);
+ var b0=null;try{b0=JSON.parse(localStorage.getItem(KB)||'null')}catch(_){}if(b0&&b0.oc in EV_DIA&&evFalta(b0.oc)>60)b0=null; /* v55: un borrador de una fiesta que ya pasó no regresa */var evh=/ev=/.test(location.hash);
  if(b0&&!evh){try{if(b0.oc){var ro=document.getElementById('oc-'+b0.oc);if(ro&&!ro.checked)ro.click()}if(b0.tp){var rt=document.getElementById('tp-'+b0.tp);if(rt&&!rt.checked)rt.click()}for(var id in b0.f){var x=document.getElementById(id);if(x){x.value=b0.f[id];x.dispatchEvent(new Event('input',{bubbles:true}))}}
    if(b0.pv){var pv=$('#c-priv');if(pv&&!pv.checked)pv.click()}if(b0.t){var bt=cd.querySelector('[data-sel-tema="'+b0.t+'"]');if(bt)bt.click()}}catch(_){}
   var av=document.createElement('p');av.className='wz-bor';av.innerHTML='💾 Recuperamos lo que llevabas. <a href="#" data-wz-borra>Empezar de nuevo</a>';cab.parentNode.insertBefore(av,cab.nextSibling)}
@@ -5203,13 +5216,13 @@ function crearWizard(){var cd=$('#crear');if(!cd||cd.getAttribute('data-wzon'))r
 function pantallaCrear(){
   document.title='Crea tu árbol de regalos y deseos | UltraOfertas';
   app.innerHTML='<section class="hero"><div class="nieve" id="nv"></div><div class="wrap grid2">'+
-  '<div><h1 class="h-crear">Tu árbol de regalos <em>y deseos</em></h1>'+'<div class="escena" id="esc">'+escenaSVG(muestra(12))+'</div>'+'<a class="btn btn-oro cta-crear" href="#crear" data-ir-crear>🎄 Crear mi árbol gratis</a>'+actividadHTML()+'<p class="lead">Crea tu árbol gratis y compártelo: tus amigos y familia te dejan mensajes secretos que solo tú lees cuando se abre en Navidad, Año Nuevo, Reyes, tu cumpleaños, el Día del Amor y la Amistad, Día de las Madres o la fecha que elijas. Elige entre más de 25 diseños con música. Y si alguien quiere regalarte algo, verá tu lista de deseos.</p></div>'+
+  '<div><h1 class="h-crear">Tu árbol de regalos <em>y deseos</em></h1>'+'<div class="escena" id="esc">'+escenaSVG(muestra(12))+'</div>'+'<a class="btn btn-oro cta-crear" href="#crear" data-ir-crear>'+(EV_CREAR[EV_ORDEN[0]]?EVENTOS[EV_ORDEN[0]].e+' Crear mi árbol '+EV_CREAR[EV_ORDEN[0]]:'🎁 Crear mi árbol gratis')+'</a>'+actividadHTML()+'<p class="lead">Crea tu árbol gratis y compártelo: tus amigos y familia te dejan mensajes secretos que solo tú lees cuando se abre en '+evLista()+', tu cumpleaños o la fecha que elijas. Elige entre más de 25 diseños con música. Y si alguien quiere regalarte algo, verá tu lista de deseos.</p></div>'+
   '<div class="tarjeta" id="crear"><h2 style="font-size:26px">Crea tu árbol</h2>'+
   '<span style="font-weight:800;font-size:14.5px;display:block;margin-bottom:6px">¿Para quién es?</span>'+
   '<div class="ocs ev8 tipos">'+TIPOS.map(function(t,i){return '<input type="radio" name="tipo" id="tp-'+t[0]+'" value="'+t[0]+'"'+(i===0?' checked':'')+'><label for="tp-'+t[0]+'">'+t[1]+'<small>'+t[2]+'</small></label>'}).join('')+'</div>'+
   '<label class="campo" style="margin-top:12px"><span id="c-nombre-l">¿De quién es el árbol?</span><input id="c-nombre" maxlength="40" placeholder="Ej. Ana"></label>'+
   '<div id="c-ev-w"><span style="font-weight:800;font-size:14.5px;display:block;margin-bottom:6px">1. ¿Qué celebras?</span>'+
-  '<div class="ocs ev8 ev9">'+EV_ORDEN.map(function(k,i){var e=EVENTOS[k];return '<input type="radio" name="oc" id="oc-'+k+'" value="'+k+'"'+(i===0?' checked':'')+'><label for="oc-'+k+'">'+e.e+' '+e.n+'<small>'+e.f+'</small></label>'}).join('')+'</div><input type="radio" name="oc" id="oc-memoria" value="memoria" hidden></div>'+
+  '<div class="ocs ev8 ev9">'+EV_ORDEN.map(function(k,i){var e=EVENTOS[k];return '<input type="radio" name="oc" id="oc-'+k+'" value="'+k+'"'+(i===0?' checked':'')+'><label for="oc-'+k+'">'+e.e+' '+e.n+'<small>'+evCuando(k,i)+'</small></label>'}).join('')+'</div><input type="radio" name="oc" id="oc-memoria" value="memoria" hidden></div>'+
   bodaCamposHTML()+'<label class="campo oculto" id="c-fecha-w" style="margin-top:12px"><span id="c-fecha-l">¿Qué día se abre?</span><input type="date" id="c-fecha"></label>'+
   '<label class="campo oculto" id="c-hora-w"><span>¿A qué hora se abre?</span><input type="time" id="c-hora" value="00:00"></label><a href="#" id="c-otra" style="display:inline-block;margin:10px 0 2px;font-weight:800;font-size:14px;color:var(--pino)">⏰ Elegir otra fecha u hora</a>'+
   '<label class="c-priv-l"><input type="checkbox" id="c-priv"> <span><b>🔒 Hacerlo privado</b><br><small>Solo entra quien tenga la contraseña que tú elijas. Ideal para tu bebé, tu familia y amigos cercanos.</small></span></label><label class="campo oculto" id="c-pw-w"><span>Contraseña para entrar</span><input id="c-pw" maxlength="40" autocomplete="off" placeholder="Mínimo 6 letras o números"></label><label class="campo oculto" id="c-rol-w"><span>¿Quién eres?</span>'+rolSel('c-rol','')+'</label>'+
@@ -5544,7 +5557,7 @@ var c1="#2f8f68",c2="#e2483f",c3="#f0b630",c4="#3f78e0",c5="#9156db",c6="#ec6fa6
 new Chart(document.getElementById("uoa1"),{type:"line",data:{labels:S.dias,datasets:[{label:"Árboles",data:S.serie.arboles,borderColor:c1,backgroundColor:c1+"33",fill:true,tension:.35},{label:"Mensajes",data:S.serie.mensajes,borderColor:c2,tension:.35},{label:"Deseos",data:S.serie.deseos,borderColor:c3,tension:.35},{label:"Intercambios",data:S.serie.intercambios,borderColor:c5,tension:.35}]},options:{responsive:true,interaction:{mode:"index",intersect:false},scales:{y:{beginAtZero:true,ticks:{precision:0}}}}});
 var k=S.kpi;new Chart(document.getElementById("uoa2"),{type:"bar",data:{labels:["Visitas","Mensajes","Deseos","Clics tienda","Clics tarjeta"],datasets:[{data:[k.visitas,k.mensajes,k.deseos,k.clics,k.clics_tarjeta],backgroundColor:[c4,c2,c3,c1,c5],borderRadius:6}]},options:{indexAxis:"y",plugins:{legend:{display:false}},scales:{x:{beginAtZero:true,ticks:{precision:0}}}}});
 new Chart(document.getElementById("uoa3"),{type:"bar",data:{labels:S.dias,datasets:[{label:"Clics a tiendas",data:S.serie.clics_tienda,backgroundColor:c1,borderRadius:4},{label:"Clics a tarjetas",data:S.serie.clics_tarjeta,backgroundColor:c5,borderRadius:4},{label:"Búsquedas",data:S.serie.busquedas,type:"line",borderColor:c3,tension:.35}]},options:{scales:{x:{stacked:true},y:{stacked:true,beginAtZero:true,ticks:{precision:0}}}}});
-var oc={navidad:"Navidad",anionuevo:"Año Nuevo",reyes:"Reyes",cumple:"Cumpleaños",amor:"Amor y Amistad",mama:"Día de las Madres",grad:"Graduación",fecha:"Otra fecha"};new Chart(document.getElementById("uoa4"),{type:"doughnut",data:{labels:S.ocasion.map(function(x){return oc[x.k]||x.k}),datasets:[{data:S.ocasion.map(function(x){return +x.n}),backgroundColor:[c1,c5,c3,c4]}]},options:{plugins:{legend:{position:"bottom"}}}});
+var oc={navidad:"Navidad",anionuevo:"Año Nuevo",reyes:"Reyes",cumple:"Cumpleaños",amor:"Amor y Amistad",mama:"Día de las Madres",nino:"Día del Niño",papa:"Día del Padre",grad:"Graduación",fecha:"Otra fecha"};new Chart(document.getElementById("uoa4"),{type:"doughnut",data:{labels:S.ocasion.map(function(x){return oc[x.k]||x.k}),datasets:[{data:S.ocasion.map(function(x){return +x.n}),backgroundColor:[c1,c5,c3,c4]}]},options:{plugins:{legend:{position:"bottom"}}}});
 var hs=[];for(var i=0;i<24;i++){hs.push(0)}S.hora.forEach(function(x){hs[+x.h]=+x.n});new Chart(document.getElementById("uoa5"),{type:"bar",data:{labels:hs.map(function(_,i){return i+"h"}),datasets:[{label:"Mensajes",data:hs,backgroundColor:c2,borderRadius:4}]},options:{plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,ticks:{precision:0}}}}});
 var tn={clasico:"Clásico",nevado:"Nevado",dorado:"Dorado",rosa:"Rosa",reyes:"Reyes"};new Chart(document.getElementById("uoa6"),{type:"doughnut",data:{labels:S.tema.map(function(x){return tn[x.k]||x.k}),datasets:[{data:S.tema.map(function(x){return +x.n}),backgroundColor:[c1,"#9fd3c7",c3,c6,c5]}]},options:{plugins:{legend:{position:"bottom"}}}});
 })();</script></div>';
