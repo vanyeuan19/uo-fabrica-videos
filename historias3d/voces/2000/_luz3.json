@@ -1,0 +1,69 @@
+{
+ "_ref": [
+  "banco",
+  "luz"
+ ],
+ "0105": {
+  "mos": 4.065,
+  "viva": 5.56,
+  "texto": 1.0,
+  "oye": " Trae un papelito. Dice, para luz.",
+  "dur": 3.41
+ },
+ "0206": {
+  "mos": 4.201,
+  "viva": 5.72,
+  "texto": 1.0,
+  "oye": " Abuelito, los cajones no se descomponen.",
+  "dur": 2.84
+ },
+ "0305": {
+  "mos": 3.661,
+  "viva": 4.98,
+  "texto": 1.0,
+  "oye": " Se puso roja maestra.",
+  "dur": 1.77
+ },
+ "0405": {
+  "mos": 2.443,
+  "viva": 5.31,
+  "texto": 1.0,
+  "oye": " Abuelito, ¿tú conocías este lugar?",
+  "dur": 3.16
+ },
+ "0509": {
+  "mos": 2.291,
+  "viva": 6.09,
+  "texto": 1.0,
+  "oye": " Pues la buscamos.",
+  "dur": 1.63
+ },
+ "0704": {
+  "mos": 2.851,
+  "viva": 4.94,
+  "texto": 1.0,
+  "oye": " y no le dijo a mi abuelito.",
+  "dur": 1.85
+ },
+ "0805": {
+  "mos": 3.281,
+  "viva": 5.79,
+  "texto": 1.0,
+  "oye": " ¡No! Pero suena bonito.",
+  "dur": 2.58
+ },
+ "1002": {
+  "mos": 3.538,
+  "viva": 4.88,
+  "texto": 1.0,
+  "oye": " No la asusten. No es mala. No más le gusta lo que brilla.",
+  "dur": 4.01
+ },
+ "1110": {
+  "mos": 3.089,
+  "viva": 4.91,
+  "texto": 1.0,
+  "oye": " ¿Por qué no se mueve?",
+  "dur": 1.17
+ }
+}
