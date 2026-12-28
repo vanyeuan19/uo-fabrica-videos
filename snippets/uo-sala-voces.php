@@ -1,5 +1,5 @@
 /**
- * UO-SALA-VOCES v1.0.1 (28 dic 2026) · Banco de voces: Sergio oye las voces propias y puede oír las voces propias. La voz de cada video la elige Claude.
+ * UO-SALA-VOCES v1.0.1 (28 dic 2026) · Banco de voces: catálogo para oír las voces propias. La voz de cada video la elige Claude; Sergio solo marca «No» si una no le gusta.
  * Sergio (28 dic, 13:48, voz): «quiero que me llenes el repositorio de muchísimas voces para no siempre estar usando las de luz… que tengamos una variedad de voces para cualquier tipo de video».
  * Página: /sala-voces/ (solo administradores). Las voces se crean solas en el repo uo-fabrica-videos, carpeta historias3d/banco (LEEME.md); aquí se traen indice.json y las muestras oir/<id>.mp3 cada hora.
  * Respuestas: opción uosalav_dec y copia en la biblioteca, areas/videos/voces-aprobadas.json. Aquí nada se publica.
