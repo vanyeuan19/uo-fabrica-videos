@@ -1,0 +1,76 @@
+{
+    "id": 31983,
+    "marca": "UltraOfertas",
+    "modelo": "Suéter Térmico Ajustado",
+    "antes": 700,
+    "precio": 513,
+    "color": "#ff3d7f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/ultraofertas.mx\/wp-content\/uploads\/2026\/12\/df06edc1ded459dc385d982ad5214296d1ef6ee544d0deeaa7afaa23f6e0067b_thumbnail_900x.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas abrigo sin volumen extra?",
+            "voz": "¿Buscas una capa base cálida para los días fríos?",
+            "sub": "¿Buscas una capa base cálida para los días fríos?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_0.jpg",
+            "rotulo": "Suéter Térmico Ajustado",
+            "detalle": "Cuello alto para protegerte del frío",
+            "voz": "Este suéter térmico de cuello alto para mujer es ideal para mantenerte abrigada sin volumen excesivo.",
+            "sub": "Este suéter térmico de cuello alto para mujer es ideal para mantenerte abrigada sin volumen excesivo."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_0.jpg",
+            "specs": [
+                [
+                    "",
+                    "Diseño de cuello alto",
+                    "Mayor protección contra el viento y el frío"
+                ],
+                [
+                    "",
+                    "Corte ajustado",
+                    "Ideal para usar debajo de otras prendas"
+                ],
+                [
+                    "",
+                    "Prenda versátil",
+                    "Perfecta para la temporada de frío"
+                ]
+            ],
+            "voz": "Tiene cuello alto para mayor protección. Su corte es ajustado para usar debajo de otras prendas. Es muy versátil para el frío.",
+            "sub": "Tiene cuello alto para mayor protección. Su corte es ajustado para usar debajo de otras prendas. Es muy versátil para el frío."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Diario",
+                "Abrigo",
+                "Calle"
+            ],
+            "voz": "Conviene comprarlo porque abriga bien, se combina fácilmente y se adapta a tus actividades diarias.",
+            "sub": "Conviene comprarlo porque abriga bien, se combina fácilmente y se adapta a tus actividades diarias."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba setecientos pesos. Hoy está en quinientos trece pesos. Te ahorras ciento ochenta y siete.",
+            "sub": "Antes $700. Hoy $513. Te ahorras $187."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
