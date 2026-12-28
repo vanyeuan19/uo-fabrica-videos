@@ -1,5 +1,5 @@
 /**
- * UO-MONITOR5 v1.2 (28 dic 2026) · Toda oferta publicada entra al monitor y su precio se mantiene al día
+ * UO-MONITOR5 v1.3 (28 dic 2026) · Toda oferta publicada entra al monitor y su precio se mantiene al día
  * Sergio: «que las ofertas que publicamos automáticamente y las del formulario se añadan al monitor, que se siga el historial
  * de todo lo que publicamos y que los precios se actualicen si cambian».
  * - Alta: cada entrada publicada recibe su clave de producto (_uom5_k) y queda en uopm_tracked_asins (discovered_via 'oferta'). 'no' = no se puede seguir.
@@ -81,10 +81,10 @@ function uom5_precios($n = 250, $seg = 20) {
     global $wpdb; $t0 = microtime(true); $ah = current_time('mysql'); $o = array('miradas' => 0, 'cambios' => 0, 'suben' => 0, 'bajan' => 0, 'por_confirmar' => 0, 'cupon' => 0, 'raras' => 0, 'agotadas' => 0);
     $pm = $wpdb->postmeta; $fa = function_exists('uo_amz_fallos') ? uo_amz_fallos() : array();
     $rs = (array) $wpdb->get_results("SELECT p.ID, p.post_date d, k.meta_value k, t.last_price p, t.last_checked_at c, t.last_in_stock st, t.api_list_price li, t.active act, s.meta_value s, o.meta_value o, u.meta_value cu, g.meta_value ag FROM {$wpdb->posts} p JOIN $pm k ON k.post_id=p.ID AND k.meta_key='_uom5_k' AND k.meta_value<>'no' JOIN " . uom5_t() . " t ON t.asin=k.meta_value LEFT JOIN $pm s ON s.post_id=p.ID AND s.meta_key='rehub_offer_product_price' LEFT JOIN $pm o ON o.post_id=p.ID AND o.meta_key='rehub_offer_product_price_old' LEFT JOIN $pm u ON u.post_id=p.ID AND u.meta_key='rehub_offer_product_coupon' LEFT JOIN $pm g ON g.post_id=p.ID AND g.meta_key='_uom5_ag' WHERE p.post_type='post' AND p.post_status='publish' ORDER BY p.ID DESC");
-    $ya = array(); $hoy = strtotime($ah);
+    $ya = array(); $hoy = strtotime($ah); $sl = uom5_sinleer();
     foreach ($rs as $r) { if (isset($ya[$r->ID])) { continue; } $ya[$r->ID] = 1; if ($o['cambios'] >= $n || microtime(true) - $t0 > $seg) { $o['corte'] = 1; break; } $o['miradas']++; $r->p = (float) $r->p; $fres = $hoy - strtotime((string) $r->c) < 30 * HOUR_IN_SECONDS;
-        /* disponible o no: sin existencias, Amazon no la devolvió 3 veces, o la página falló 3 veces en la PC */
-        $no = ($fres && (int) $r->st === 0 && $r->p > 0) || (!$fres && isset($fa[$r->k]) && $fa[$r->k][0] >= 3) || !(int) $r->act; if ($no) { $o['agotadas']++; }
+        /* disponible o no: sin existencias, Amazon no la devolvió 3 veces, o se dio de baja. Que la PC no sepa leer una página no quiere decir que esté agotada (uom5_sin) */
+        $no = ($fres && (int) $r->st === 0 && $r->p > 0) || (!$fres && isset($fa[$r->k]) && $fa[$r->k][0] >= 3) || (!(int) $r->act && !isset($sl[$r->k])); if ($no) { $o['agotadas']++; }
         if ($no !== ((string) $r->ag === '1')) { $no ? update_post_meta($r->ID, '_uom5_ag', '1') : delete_post_meta($r->ID, '_uom5_ag'); if (function_exists('wpsc_delete_post_cache')) { @wpsc_delete_post_cache($r->ID); } }
         if ($no || !$fres || $r->p <= 0 || get_option('uom5_precio_off')) { continue; }
         $s = uoprecio_num($r->s); if ($s <= 0 || abs($r->p - $s) < max(1, 0.005 * $s)) { continue; } $edad = $hoy - strtotime($r->d);
@@ -110,7 +110,9 @@ add_filter('option_uopm_alertas', function ($v) { if (!empty($GLOBALS['uom5_call
 
 /* ---------- PC de casa: una ficha publicada por vuelta (lo usa el 854) ---------- */
 function uom5_pc() { global $wpdb; if (!uom5_on() || get_option('uom5_pc_off')) { return array(); } return (array) $wpdb->get_results("SELECT t.asin k, t.source_url u FROM " . uom5_t() . " t WHERE t.marketplace='casa' AND t.discovered_via='oferta' AND t.active=1 AND t.post_id>0 AND t.asin NOT LIKE 'ml\\_%' AND t.source_url NOT REGEXP 'shein|temu|elektra|mercadolibre' AND t.last_checked_at<DATE_SUB('" . current_time('mysql') . "', INTERVAL 20 HOUR) ORDER BY t.post_id DESC LIMIT 60"); }
-function uom5_pc_falla($k) { global $wpdb; $r = $wpdb->get_row($wpdb->prepare("SELECT id FROM " . uom5_t() . " WHERE asin=%s AND discovered_via='oferta' AND marketplace='casa' LIMIT 1", $k)); if (!$r) { return false; } $f = get_option('uom5_pcf', array()); $f = is_array($f) ? $f : array(); $f[$k] = ($f[$k] ?? 0) + 1; if ($f[$k] >= 3) { $wpdb->update(uom5_t(), array('active' => 0), array('id' => $r->id)); unset($f[$k]); } update_option('uom5_pcf', $f, false); return true; }
+/* páginas que la PC no pudo leer 3 veces: se dejan en paz 7 días y luego se reintentan */
+function uom5_sinleer() { global $wpdb; $l = get_option('uom5_sin', array()); $l = is_array($l) ? $l : array(); $c = 0; foreach ($l as $k => $t) { if (time() - (int) $t > 7 * DAY_IN_SECONDS) { $wpdb->update(uom5_t(), array('active' => 1), array('asin' => $k, 'discovered_via' => 'oferta')); unset($l[$k]); $c = 1; } } if ($c) { update_option('uom5_sin', $l, false); } return $l; }
+function uom5_pc_falla($k) { global $wpdb; $r = $wpdb->get_row($wpdb->prepare("SELECT id FROM " . uom5_t() . " WHERE asin=%s AND discovered_via='oferta' AND marketplace='casa' LIMIT 1", $k)); if (!$r) { return false; } $f = get_option('uom5_pcf', array()); $f = is_array($f) ? $f : array(); $f[$k] = ($f[$k] ?? 0) + 1; if ($f[$k] >= 3) { $wpdb->update(uom5_t(), array('active' => 0), array('id' => $r->id)); unset($f[$k]); $l = uom5_sinleer(); $l[$k] = time(); update_option('uom5_sin', $l, false); } update_option('uom5_pcf', $f, false); return true; }
 
 /* ---------- ficha: cuándo se vio el precio ---------- */
 function uom5_nota($id) {
@@ -132,6 +134,6 @@ add_action('wp_ajax_uom5', function () {
     if (!current_user_can('manage_options')) { wp_send_json(array('ok' => false), 403); } $op = sanitize_key($_GET['op'] ?? 'estado'); global $wpdb;
     if ($op === 'altas') { wp_send_json(uom5_altas(200, 20)); } if ($op === 'precios') { wp_send_json(uom5_precios()); }
     if ($op === 'revierte') { $id = (int) ($_GET['p'] ?? 0); $j = json_decode((string) get_post_meta($id, '_uom5_orig', true), true); if (!$j) { wp_send_json(array('ok' => false)); } update_post_meta($id, 'rehub_offer_product_price', $j['p']); update_post_meta($id, 'rehub_main_product_price', number_format(uoprecio_num($j['p']), 2, '.', '')); update_post_meta($id, 'rehub_offer_product_price_old', $j['o']); delete_post_meta($id, '_uom5_orig'); clean_post_cache($id); wp_send_json(array('ok' => true)); }
-    wp_send_json(array('ok' => true, 'on' => uom5_on(), 'ult' => get_option('uom5_ult'), 'dias' => get_option('uom5_dias'), 'err' => get_option('uom5_err'), 'pc_fallos' => get_option('uom5_pcf'), 'seguidas' => $wpdb->get_results("SELECT IF(m.meta_value='no','no',IF(t.marketplace='casa',t.store,t.marketplace)) t, COUNT(*) ofertas, COUNT(DISTINCT m.meta_value) productos, SUM(t.last_checked_at>DATE_SUB('" . current_time('mysql') . "', INTERVAL 24 HOUR)) leidas24 FROM {$wpdb->postmeta} m LEFT JOIN " . uom5_t() . " t ON t.asin=m.meta_value WHERE m.meta_key='_uom5_k' GROUP BY 1 ORDER BY 2 DESC"), 'motivos' => $wpdb->get_results("SELECT meta_value m, COUNT(*) n FROM {$wpdb->postmeta} WHERE meta_key='_uom5_no' GROUP BY 1 ORDER BY 2 DESC LIMIT 20")));
+    wp_send_json(array('ok' => true, 'on' => uom5_on(), 'ult' => get_option('uom5_ult'), 'dias' => get_option('uom5_dias'), 'err' => get_option('uom5_err'), 'pc_fallos' => get_option('uom5_pcf'), 'sin_leer' => count(uom5_sinleer()), 'seguidas' => $wpdb->get_results("SELECT IF(m.meta_value='no','no',IF(t.marketplace='casa',t.store,t.marketplace)) t, COUNT(*) ofertas, COUNT(DISTINCT m.meta_value) productos, SUM(t.last_checked_at>DATE_SUB('" . current_time('mysql') . "', INTERVAL 24 HOUR)) leidas24 FROM {$wpdb->postmeta} m LEFT JOIN " . uom5_t() . " t ON t.asin=m.meta_value WHERE m.meta_key='_uom5_k' GROUP BY 1 ORDER BY 2 DESC"), 'motivos' => $wpdb->get_results("SELECT meta_value m, COUNT(*) n FROM {$wpdb->postmeta} WHERE meta_key='_uom5_no' GROUP BY 1 ORDER BY 2 DESC LIMIT 20")));
 });
 }
