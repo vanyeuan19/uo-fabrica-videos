@@ -1,0 +1,31 @@
+{
+    "estilo": "H",
+    "col": "#b0164f",
+    "w": [
+        "RE",
+        "GA",
+        "LOS"
+    ],
+    "wf": "REGALOS",
+    "sec": "Moda y belleza",
+    "g": "Regalos para él con más de 45% menos",
+    "tit": [
+        {
+            "e": "BUEN DESCUENTO",
+            "t": "Encuentra rebajas superiores al cuarenta por ciento"
+        },
+        {
+            "e": "RELOJES CON ESTILO",
+            "t": "Marcas destacadas con precios especiales hoy"
+        },
+        {
+            "e": "ACCESORIOS",
+            "t": "Opciones ideales para el fin de semana"
+        }
+    ],
+    "imgs": [
+        "p1.jpg",
+        "p2.jpg",
+        "p3.jpg"
+    ]
+}
