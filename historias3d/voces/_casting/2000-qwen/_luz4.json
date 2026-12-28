@@ -1,0 +1,69 @@
+{
+ "_ref": [
+  "banco",
+  "luz"
+ ],
+ "0107": {
+  "mos": 3.911,
+  "viva": 5.01,
+  "texto": 1.0,
+  "oye": " ¡Abrela antes de la feria!  ¿Abrir qué, abuelito?",
+  "dur": 3.98
+ },
+ "0207": {
+  "mos": 3.223,
+  "viva": 5.14,
+  "texto": 1.0,
+  "oye": " ¡Ay! ¡Se fue la luz! ¡Qué bueno que tengo mi lámpara!",
+  "dur": 4.38
+ },
+ "0307": {
+  "mos": 1.737,
+  "viva": 5.03,
+  "texto": 1.0,
+  "oye": " ¡Es cierto! ¡Un caballito!  Canela, ¿qué miras?",
+  "dur": 4.53
+ },
+ "0407": {
+  "mos": 2.845,
+  "viva": 4.73,
+  "texto": 1.0,
+  "oye": " ¡Pero si lo estoy viendo!",
+  "dur": 1.44
+ },
+ "0511": {
+  "mos": 4.298,
+  "viva": 4.36,
+  "texto": 1.0,
+  "oye": " Abuelito, aquí hay otro papelito, dice, yo sé dónde se perdió la estrella.",
+  "dur": 5.71
+ },
+ "0706": {
+  "mos": 2.987,
+  "viva": 5.31,
+  "texto": 1.0,
+  "oye": " Maestra, mi abuelito cree que fue su culpa.",
+  "dur": 3.2
+ },
+ "0807": {
+  "mos": 2.982,
+  "viva": 4.61,
+  "texto": 1.0,
+  "oye": " Alguien está juntando cosas que brillan.",
+  "dur": 2.59
+ },
+ "1004": {
+  "mos": 2.832,
+  "viva": 5.89,
+  "texto": 1.0,
+  "oye": " ¡Un cambio! ¡Mi lámpara!",
+  "dur": 2.27
+ },
+ "1203": {
+  "mos": 4.351,
+  "viva": 5.07,
+  "texto": 1.0,
+  "oye": " Abuelito, ¿cuándo fue la última vez que te subiste?",
+  "dur": 3.23
+ }
+}
