@@ -38,12 +38,14 @@ for j,(t,cs) in enumerate(pz['e']):
 lo=logo();url=nota(pz['u'],900,64,'crema','tinta',1);cf=letras(pz['c'],900,'amarillo',ns=range(150,69,-6),maxl=2);can=nota('Únete gratis: ultraofertas.mx/canales',900,46,'tinta','crema',1);ry=rayos(TONO[fondo[4]]);pie=nota(pz.get('p','Publicidad: podemos recibir una comisión.'),1000,34,'crema','tinta',1) if pz.get('p','x') else None
 subs=[]
 for j,x in enumerate(voz):
-    t=(g['g'][k=='b'] if j==0 else g['p'][j-1]);ws=t.split();L=[];l=''
-    for w in ws:
-        if l and len(l+' '+w)>31:L.append(l);l=w
-        else:l=(l+' '+w).strip()
-        if re.search(r'[.!?]$',w) and len(l)>8:L.append(l);l=''
-    l and L.append(l);t0=ini[j]+.28;to=sum(len(q)+3 for q in L);a=t0
+    t=(g['g'][k=='b'] if j==0 else g['p'][j-1]);L=[]
+    for o in re.findall(r'.+?[.!?](?=\s|$)|.+$',t):
+        o=o.strip();n_=math.ceil(len(o)/31);mx=len(o)/n_+3;l=''
+        for w in o.split():
+            if l and len(l+' '+w)>mx and n_>1:L.append(l);l=w;n_-=1
+            else:l=(l+' '+w).strip()
+        L.append(l)
+    t0=ini[j]+.28;to=sum(len(q)+3 for q in L);a=t0
     for q in L:b=a+T(x)*(len(q)+3)/to;subs.append([a,b,q]);a=b
     subs[-1][1]+=.2
 cp={}
@@ -81,6 +83,9 @@ fr=HJ[fondo[0]][20:20+H,20:20+W].copy();pega(fr,es,540,960,1,4,.3,.25);pega(fr,i
 if solo:sys.exit()
 N=int(D*SR);m=musica(D)[:N]*.28;m=np.pad(m,(0,N-len(m)));vz=np.zeros(N,np.float32)
 def put(b,x,a,q=1.):i=int(a*SR);x=x[:max(0,N-i)];b[i:i+len(x)]+=x*q
+def fuerte(x): # la voz pareja y al frente: mismo nivel en todas las frases y picos suavizados
+    r=np.sqrt(np.mean(x[np.abs(x)>.02]**2));return np.tanh(x*(.34/r)*1.15)*.9
+voz=[fuerte(x) for x in voz];ci=[fuerte(x) for x in ci]
 for j,x in enumerate(voz):put(vz,x,ini[j]+.28)
 put(vz,ci[0],ini[4]+.35);put(vz,ci[1],ini[4]+.35+T(ci[0])+.25);env=np.convolve(np.abs(vz[::50]),np.ones(180)/180,'same');du=1-.55*np.clip(np.repeat(env,50)[:N]/.03,0,1);du=np.pad(du,(0,N-len(du)),mode='edge');mz=m*du+vz*.95
 for j,a in enumerate(ini):
