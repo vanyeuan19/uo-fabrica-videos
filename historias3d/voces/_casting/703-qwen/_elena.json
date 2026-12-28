@@ -1,0 +1,62 @@
+{
+ "_ref": [
+  "banco",
+  "elena"
+ ],
+ "01": {
+  "mos": 3.565,
+  "viva": 5.51,
+  "texto": 1.0,
+  "oye": " Deja de buscar ofertas una por una.",
+  "dur": 2.03
+ },
+ "02": {
+  "mos": 3.417,
+  "viva": 5.41,
+  "texto": 1.0,
+  "oye": " Mejor que ellas te busquen a ti.  Mira qué fácil.",
+  "dur": 3.28
+ },
+ "03": {
+  "mos": 4.087,
+  "viva": 5.13,
+  "texto": 0.804,
+  "oye": " Paso 1. Entra a ultraoferta.mx, diagonal, canales.",
+  "dur": 5.23
+ },
+ "04": {
+  "mos": 3.714,
+  "viva": 4.95,
+  "texto": 0.95,
+  "oye": " Paso 2. Elige WhatsApp o Telegram, el que más uses.",
+  "dur": 3.48
+ },
+ "05": {
+  "mos": 4.07,
+  "viva": 6.02,
+  "texto": 1.0,
+  "oye": " Paso tres. Tóca unirme. Y ya quedó.",
+  "dur": 2.63
+ },
+ "06": {
+  "mos": 3.481,
+  "viva": 3.47,
+  "texto": 1.0,
+  "oye": " Ahora las ofertas y los cupones te llegan solitos al celular.",
+  "dur": 3.28
+ },
+ "07": {
+  "mos": 3.27,
+  "viva": 4.35,
+  "texto": 1.0,
+  "oye": " Nosotros las buscamos todos los días y te avisamos gratis.",
+  "dur": 3.38
+ },
+ "08": {
+  "mos": 3.462,
+  "viva": 5.33,
+  "texto": 1.0,
+  "oye": " Somos ultra ofertas.  ¿Qué esperas?  Únete gratis.",
+  "dur": 3.76
+ }
+}
