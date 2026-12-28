@@ -1,0 +1,125 @@
+{
+    "plantilla": "largo",
+    "id": 32221,
+    "modelo": "Xiaomi POCO M8s 8+256",
+    "antes": 23563,
+    "precio": 6126.2,
+    "color": "#FFD400",
+    "tts": "edge",
+    "voz_edge": "es-MX-JorgeNeural",
+    "pie": "#Publicidad · Contiene enlaces de afiliado. Precio publicado el 28 Dic 2026; puede cambiar. · Imágenes: Mercado Libre",
+    "segs": [
+        {
+            "tipo": "gancho",
+            "titulo": "¡Batería para más de dos días y pantalla gigante!",
+            "voz": "¿Un celular con batería para más de dos días y pantalla de casi siete pulgadas, con setenta y cuatro por ciento de descuento? Es el Xiaomi POCO M ocho ese, y hoy está en Mercado Libre. Quédate, porque te digo por qué vale cada peso, y algo de su batería que casi nadie sabe.",
+            "sub": "Xiaomi POCO M8s: batería para más de 2 días y pantalla de 6.9″, con 74% de descuento en Mercado Libre. Quédate: te digo por qué vale cada peso.",
+            "img": "img_0.jpg",
+            "pexels": "5636838 8466352"
+        },
+        {
+            "tipo": "foto",
+            "rotulo": "POCO M8s 5G",
+            "detalle": "8 GB + 256 GB · 6.9″ · 144 Hz",
+            "voz": "Es un celular cinco G con ocho gigas de RAM y doscientos cincuenta y seis de almacenamiento. Su pantalla es de seis punto nueve pulgadas, Full HD más, de ciento cuarenta y cuatro hercios.",
+            "sub": "Celular 5G con 8 GB de RAM y 256 GB. Pantalla de 6.9″ FHD+ a 144 Hz: redes, videos y juegos se ven suavecitos.",
+            "img": "img_1.jpg",
+            "pexels": "3796622"
+        },
+        {
+            "tipo": "numero",
+            "detalle": "silicio-carbono · hasta 2.3 días de uso, según POCO",
+            "kicker": "BATERÍA",
+            "numero": "7,000 mAh",
+            "voz": "Su estrella: una batería de siete mil miliamperios, con tecnología de silicio y carbono. Según las pruebas de POCO, te dura hasta dos punto tres días de uso. Y cuando se acaba, carga a treinta y tres watts.",
+            "sub": "Batería de 7,000 mAh de silicio-carbono: hasta 2.3 días de uso según las pruebas de POCO. Carga rápida de 33 W.",
+            "img": "img_0.jpg"
+        },
+        {
+            "tipo": "sabias",
+            "numero": "2.2 M",
+            "dato": "de unidades enviadas del primer POCO, el F1 de 2018",
+            "voz": "¿Sabías que POCO nació en dos mil dieciocho como una marca de Xiaomi, con un solo teléfono, el POCO F uno? Fue tan popular que se enviaron más de dos punto dos millones de unidades. Desde dos mil veinte es una marca independiente.",
+            "sub": "¿Sabías que POCO nació en 2018 con el POCO F1, que superó los 2.2 millones de unidades enviadas? Desde 2020 es una marca independiente."
+        },
+        {
+            "tipo": "specs",
+            "voz": "Lo técnico, en sencillo. Trae un procesador Snapdragon seis ese Gen tres, de seis nanómetros y ocho núcleos. Según POCO, pasa de seiscientos veinte mil puntos en AnTuTu. Y si te falta espacio para fotos, le pones una memoria microSD de hasta dos teras.",
+            "sub": "Snapdragon 6s Gen 3 de 6 nm y 8 núcleos. Más de 620,000 puntos en AnTuTu según POCO. Memoria ampliable con microSD de hasta 2 TB.",
+            "specs": [
+                [
+                    "",
+                    "Snapdragon 6s Gen 3",
+                    "6 nm · 8 núcleos hasta 2.3 GHz"
+                ],
+                [
+                    "",
+                    "620,000+",
+                    "puntos en AnTuTu, según POCO"
+                ],
+                [
+                    "",
+                    "Hasta 2 TB",
+                    "con tarjeta microSD"
+                ]
+            ],
+            "img": "img_0.jpg",
+            "pexels": "5377697"
+        },
+        {
+            "tipo": "lista",
+            "kicker": "LO QUE CASI NADIE SABE",
+            "icono": "🤫",
+            "voz": "Ahora, lo que casi nadie sabe. Uno: cuando le queda solo uno por ciento de batería, entra en un modo especial y todavía te da hasta cincuenta y nueve minutos de llamadas. Dos: tiene carga inversa de dieciocho watts, así que le pasas pila a otro celular o a tus audífonos. Y tres: con Wet Touch dos punto cero, la pantalla responde aunque tengas los dedos mojados.",
+            "sub": "1: con 1% de batería, hasta 59 min de llamadas. 2: carga inversa de 18 W, sirve de power bank. 3: Wet Touch 2.0, responde con dedos mojados.",
+            "items": [
+                "Con 1% de batería aún te da hasta 59 min de llamadas",
+                "Sirve de power bank: carga inversa de 18 W",
+                "Funciona con dedos mojados (Wet Touch 2.0)"
+            ],
+            "pexels": "34815130 26793258"
+        },
+        {
+            "tipo": "numero",
+            "detalle": "contra polvo y salpicaduras",
+            "kicker": "RESISTENCIA",
+            "numero": "IP64",
+            "voz": "Y para el día a día, tiene certificación IP sesenta y cuatro, contra polvo y salpicaduras. Además, su bocina sube hasta doscientos por ciento de volumen, para que no te pierdas ninguna llamada.",
+            "sub": "Certificación IP64 contra polvo y salpicaduras. Y su bocina sube el volumen hasta 200%.",
+            "img": "img_1.jpg",
+            "pexels": "9667860"
+        },
+        {
+            "tipo": "foto",
+            "rotulo": "Ideal para",
+            "detalle": "Estudiantes · trabajo en la calle · regalo de Reyes",
+            "voz": "¿Para quién es ideal? Para quien pasa todo el día fuera de casa y no quiere andar buscando enchufe. Para estudiantes que ven clases y videos en pantalla grande. Y para un regalo de Reyes que de verdad se usa diario.",
+            "sub": "Ideal para quien pasa el día fuera de casa, estudiantes que ven clases y videos en pantalla grande, y como regalo de Reyes.",
+            "img": "img_0.jpg"
+        },
+        {
+            "tipo": "lista",
+            "kicker": "POR QUÉ VALE LA PENA",
+            "icono": "✓",
+            "voz": "¿Por qué vale la pena? Porque su batería de siete mil te dura días. Porque su pantalla de seis punto nueve pulgadas a ciento cuarenta y cuatro hercios se ve increíble. Y porque resiste polvo y salpicaduras, y hasta carga otros aparatos. Por lo que cuesta hoy, es una gran compra.",
+            "sub": "Batería de 7,000 mAh, pantalla de 6.9″ a 144 Hz, 8 GB + 256 GB, IP64 y carga inversa. Por lo que cuesta hoy, es una gran compra.",
+            "items": [
+                "Batería de 7,000 mAh para días",
+                "Pantalla de 6.9″ a 144 Hz",
+                "8 GB de RAM y 256 GB",
+                "IP64 y carga inversa"
+            ]
+        },
+        {
+            "tipo": "precio",
+            "voz": "Normalmente cuesta 23,563 pesos, y hoy lo encontramos en 6,126. Te ahorras 17,437 pesos.",
+            "sub": "Antes $23,563. Hoy $6,126. Te ahorras $17,437."
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Cargas tu celular una o dos veces al día?",
+            "voz": "En Ultra Ofertas buscamos todos los días las mejores ofertas de México y las compartimos en nuestra comunidad. Únete gratis a nuestros canales en ultraofertas punto eme equis diagonal canales, y encuentra ahí el enlace de este celular antes de que se acabe. Y cuéntame en los comentarios: ¿tú cargas tu celular una o dos veces al día?",
+            "sub": "En UltraOfertas buscamos cada día las mejores ofertas de México. Únete gratis en ultraofertas.mx/canales y encuentra el enlace. ¿Lo cargas una o dos veces al día?"
+        }
+    ]
+}
