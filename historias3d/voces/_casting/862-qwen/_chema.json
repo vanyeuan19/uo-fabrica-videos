@@ -1,0 +1,48 @@
+{
+ "_ref": [
+  "banco",
+  "chema"
+ ],
+ "01": {
+  "mos": 4.285,
+  "viva": 6.43,
+  "texto": 1.0,
+  "oye": " esa maleta trae planes. ¿Y yo sospechas?",
+  "dur": 3.17
+ },
+ "02": {
+  "mos": 4.131,
+  "viva": 4.56,
+  "texto": 1.0,
+  "oye": " Nadie convocó al comité naranja.",
+  "dur": 2.04
+ },
+ "03": {
+  "mos": 3.949,
+  "viva": 6.39,
+  "texto": 1.0,
+  "oye": " A ver, empacaron mi ratón de gala.",
+  "dur": 2.3
+ },
+ "04": {
+  "mos": 4.163,
+  "viva": 4.53,
+  "texto": 1.0,
+  "oye": " y mis croquetas de etiqueta.",
+  "dur": 1.48
+ },
+ "05": {
+  "mos": 4.04,
+  "viva": 4.93,
+  "texto": 1.0,
+  "oye": " Perfecto. Voy con ustedes.",
+  "dur": 2.31
+ },
+ "06": {
+  "mos": 4.357,
+  "viva": 6.42,
+  "texto": 1.0,
+  "oye": " Llevo poco equipaje, pura personalidad.",
+  "dur": 3.34
+ }
+}
