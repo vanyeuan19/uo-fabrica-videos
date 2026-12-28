@@ -26,7 +26,7 @@ jobs:
       - run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libxkbcommon0 libsm6 libice6 libcairo2-dev pkg-config >/dev/null
           pip install -q "bpy==5.3.1" numpy OpenEXR opencv-python-headless pycairo scipy scikit-image
-          cd historias3d/corto-anime; read ESC MU PL RID < pedido.txt; mkdir -p sal
+          cd historias3d/corto-anime; read ESC MU PL RID < pedido.txt || true; mkdir -p sal
           python3 parte.py sal ${{ matrix.p }} 20 $ESC $MU $PL | grep -E "CUADRO|Error"; ls sal | wc -l
       - uses: actions/upload-artifact@v4
         with:
@@ -46,7 +46,7 @@ jobs:
             historias3d/voces/cierre
             v4/cierre
       - id: q
-        run: read ESC MU PL RID < historias3d/corto-anime/pedido.txt; echo "rid=$RID" >> "$GITHUB_OUTPUT"
+        run: read ESC MU PL RID < historias3d/corto-anime/pedido.txt || true; echo "rid=$RID" >> "$GITHUB_OUTPUT"
       - if: steps.q.outputs.rid != ''
         uses: actions/download-artifact@v4
         with:
