@@ -153,8 +153,11 @@ function uopr_ilus_tema($pid, $cat) {
     $ia = uobp3_ia($d);
     if (!is_array($ia) || empty($ia['escena'])) { $ia = uobp3_ia($d, true); }
     if (!is_array($ia) || empty($ia['escena'])) { return ''; }
+    /* 28 dic 2026: la escena decía «magazine cover» y la IA pintaba títulos inventados («Pronuct Testing»). Se pide la foto sola, sin letras. */
+    $ia['escena'] = trim((string) preg_replace(array('~\b(a |an |the )?(magazine|book|editorial) cover( photo| shot| image)?( of)?~i', '~\b(headline|masthead|title|caption|text overlay)s?\b~i'), array('Clean studio photo of', ''), (string) $ia['escena'])) . ' Plain photograph with absolutely no text, no letters, no words, no logos, no magazine title.';
     $GLOBALS['uobp3_err'] = array();
     $f = (string) uobp3_ilus($d, $ia);
+    if (!empty($GLOBALS['uopr_otra']) && $f !== '' && is_file($f)) { @unlink($f); $f = (string) uobp3_ilus($d, $ia); }
     if ($f === '' && !empty($GLOBALS['uobp3_err'])) { uopr_log('sin ilustracion ' . $pid . ' · ' . implode(' / ', $GLOBALS['uobp3_err'])); }
     return ($f !== '' && file_exists($f)) ? $f : '';
 }
@@ -294,6 +297,7 @@ add_action('wp_ajax_uopr', function () {
     $op = isset($_REQUEST['op']) ? sanitize_key($_REQUEST['op']) : 'estado';
     @set_time_limit(120);
     if ($op === 'hacer' && !empty($_REQUEST['nueva'])) { delete_post_meta((int) $_REQUEST['id'], '_uopr_copia'); }
+    if ($op === 'hacer' && !empty($_REQUEST['otrafoto'])) { $GLOBALS['uopr_otra'] = 1; }
     if ($op === 'hacer') { wp_send_json(uopr_pedir((int) $_REQUEST['id'], !isset($_REQUEST['aplicar']) || $_REQUEST['aplicar'] !== '0')); }
     if ($op === 'runs') { list($cc, $j) = uoed_gh('GET', '/actions/workflows/' . (isset($_REQUEST['wf']) ? sanitize_file_name($_REQUEST['wf']) : 'portada.yml') . '/runs?per_page=5'); $o = array(); foreach ((array) (isset($j['workflow_runs']) ? $j['workflow_runs'] : array()) as $r) { $o[] = array($r['id'], $r['status'], $r['conclusion'], $r['created_at']); } wp_send_json(array($cc, $o)); }
     if ($op === 'jobs') { list($cc, $j) = uoed_gh('GET', '/actions/runs/' . (int) $_REQUEST['run'] . '/jobs'); $o = array(); foreach ((array) (isset($j['jobs']) ? $j['jobs'] : array()) as $jb) { foreach ((array) $jb['steps'] as $s) { $o[] = $s['name'] . ':' . $s['conclusion']; } } wp_send_json(array($cc, $o)); }
