@@ -1,0 +1,90 @@
+{
+    "plantilla": "top4",
+    "color": "#ffe600",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precios al momento de publicar; pueden cambiar.",
+    "tts": "gemini",
+    "voz_edge": "es-MX-JorgeNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "titulo": "TOP 5",
+            "detalle": "Audio · Gran Barata",
+            "voz": "Las 5 mejores ofertas en audífonos y bocinas de esta Gran Barata. Quédate hasta la número uno.",
+            "sub": "Las 5 mejores ofertas en audífonos y bocinas de esta Gran Barata. Quédate hasta la número 1",
+            "kicker": "GRAN BARATA"
+        },
+        {
+            "tipo": "item",
+            "n": 5,
+            "img": "img_0.jpg",
+            "nombre": "Soundcore by Anker Boom Go 3i",
+            "antes": 1699,
+            "precio": 949,
+            "pct": 44,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-Z4YZ",
+            "voz": "Número 5: Soundcore by Anker Boom Go 3i, de 1,699 a 949 pesos.",
+            "sub": "Número 5: Soundcore by Anker Boom Go 3i, de $1,699 a $949"
+        },
+        {
+            "tipo": "item",
+            "n": 4,
+            "img": "img_1.jpg",
+            "nombre": "Marshall Middleton Bocina Portátil Bluetooth",
+            "antes": 7999,
+            "precio": 3509.42,
+            "pct": 56,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-Z4SW",
+            "voz": "Número 4: Marshall Middleton Bocina Portátil Bluetooth, de 7,999 a 3,509 pesos.",
+            "sub": "Número 4: Marshall Middleton Bocina Portátil Bluetooth, de $7,999 a $3,509"
+        },
+        {
+            "tipo": "item",
+            "n": 3,
+            "img": "img_2.jpg",
+            "nombre": "Audífonos Inalámbricos Soundcore P31i Negros",
+            "antes": 1199,
+            "precio": 599,
+            "pct": 50,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-ZB49",
+            "voz": "Número 3: Audífonos Inalámbricos Soundcore P31i Negros, de 1,199 a 599 pesos.",
+            "sub": "Número 3: Audífonos Inalámbricos Soundcore P31i Negros, de $1,199 a $599"
+        },
+        {
+            "tipo": "item",
+            "n": 2,
+            "img": "img_3.jpg",
+            "nombre": "Soundcore Anker C50i Audífonos Oído Abierto",
+            "antes": 1499,
+            "precio": 649,
+            "pct": 57,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-ZAZ6",
+            "voz": "Número 2: Soundcore Anker C50i Audífonos Oído Abierto, de 1,499 a 649 pesos.",
+            "sub": "Número 2: Soundcore Anker C50i Audífonos Oído Abierto, de $1,499 a $649"
+        },
+        {
+            "tipo": "item",
+            "n": 1,
+            "img": "img_4.jpg",
+            "nombre": "Audífonos Alámbricos Diadema 3.5mm Plegables…",
+            "antes": 800,
+            "precio": 200,
+            "pct": 75,
+            "tienda": "Mercado Libre",
+            "codigo": "ULTRA-Z31M",
+            "voz": "Número 1: Audífonos Alámbricos Diadema 3.5mm, de 800 a 200 pesos.",
+            "sub": "Número 1: Audífonos Alámbricos Diadema 3.5mm Plegables…, de $800 a $200"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Cuál te llevas? Del 1 al 5",
+            "voz": "Los enlaces están en ultraofertas punto eme equis. ¿Cuál te llevas? Comenta su número.",
+            "sub": "Los enlaces están en ultraofertas.mx. ¿Cuál te llevas? Comenta su número"
+        }
+    ],
+    "voz": "Fenrir",
+    "audio_unico": "voz_completa.wav"
+}
