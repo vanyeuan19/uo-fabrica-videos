@@ -1,0 +1,111 @@
+{
+ "_ref": [
+  "banco",
+  "narradora"
+ ],
+ "401": {
+  "mos": 4.075,
+  "viva": 4.57,
+  "texto": 1.0,
+  "oye": " ¿La pirámide más grande del mundo?",
+  "dur": 1.79
+ },
+ "402": {
+  "mos": 4.329,
+  "viva": 5.77,
+  "texto": 1.0,
+  "oye": " No está en Egipto.",
+  "dur": 1.25
+ },
+ "403": {
+  "mos": 4.003,
+  "viva": 4.69,
+  "texto": 1.0,
+  "oye": " Está en México y parece un cerro.",
+  "dur": 3.01
+ },
+ "404": {
+  "mos": 4.418,
+  "viva": 4.09,
+  "texto": 1.0,
+  "oye": " Es la de Cholula en Puebla.",
+  "dur": 1.84
+ },
+ "405": {
+  "mos": 4.414,
+  "viva": 3.31,
+  "texto": 1.0,
+  "oye": " No es la más alta. Es la más grandota.",
+  "dur": 3.25
+ },
+ "406": {
+  "mos": 4.393,
+  "viva": 4.04,
+  "texto": 1.0,
+  "oye": " Tiene casi el doble de volumen que la famosa de Guiza.",
+  "dur": 2.84
+ },
+ "407": {
+  "mos": 4.389,
+  "viva": 4.22,
+  "texto": 0.976,
+  "oye": " Su nombre, Nahuatl, quiere decir, cerro hecho a mano.",
+  "dur": 4.07
+ },
+ "408": {
+  "mos": 4.265,
+  "viva": 4.83,
+  "texto": 1.0,
+  "oye": " y se hizo con ladrillos de adobe.",
+  "dur": 1.79
+ },
+ "409": {
+  "mos": 4.277,
+  "viva": 4.93,
+  "texto": 0.915,
+  "oye": " Y adentro, 8 kilómetros de túneles.",
+  "dur": 3.26
+ },
+ "410": {
+  "mos": 4.317,
+  "viva": 2.91,
+  "texto": 1.0,
+  "oye": " Los abrieron los arqueólogos para ver qué escondía.",
+  "dur": 2.91
+ },
+ "411": {
+  "mos": 4.379,
+  "viva": 4.58,
+  "texto": 1.0,
+  "oye": " Yo subí con mi mochila bien preparada.",
+  "dur": 2.07
+ },
+ "412": {
+  "mos": 4.399,
+  "viva": 3.92,
+  "texto": 1.0,
+  "oye": " Traía hasta el sillón.",
+  "dur": 1.32
+ },
+ "413": {
+  "mos": 4.311,
+  "viva": 5.53,
+  "texto": 1.0,
+  "oye": " Tú ya la conocías.",
+  "dur": 1.21
+ },
+ "414": {
+  "mos": 4.39,
+  "viva": 4.15,
+  "texto": 1.0,
+  "oye": " Uno, claro, y ya subí.",
+  "dur": 1.97
+ },
+ "415": {
+  "mos": 4.171,
+  "viva": 4.18,
+  "texto": 0.913,
+  "oye": " 2. Yo juraba que era un cerro.",
+  "dur": 2.07
+ }
+}
