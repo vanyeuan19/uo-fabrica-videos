@@ -1,0 +1,117 @@
+{
+ "id": "513",
+ "personajes": {
+  "chema": {
+   "banco": "chema",
+   "voz": "Mexican farmer around 66 from a small town, native rural Mexican accent, natural husky warm voice, talks like a real grandfather, a bit worried, friendly.",
+   "muestra": "¡Buenas noches, muchachos! ¡Qué bueno que los encuentro! Ando manejando desde bien temprano, con mis naranjas... ¿y ustedes qué hacen aquí, con este frío?",
+   "viveza": 4.8,
+   "frases": {
+    "301": "¿El lugar más silencioso del mundo?",
+    "302": "No es el desierto... ni tu casa a las tres de la mañana.",
+    "303": "¡Es un cuarto, en Minneapolis!",
+    "304": "Sus paredes se tragan casi todo el sonido.",
+    "305": "Hay tan poquito ruido... ¡que el medidor marca bajo cero!",
+    "306": "¡Casi menos veinticinco decibeles!",
+    "307": "¿Y sabes qué se oye ahí adentro?",
+    "308": "¡A ti! Tu corazón... ¡tu panza!... ¡y hasta tus ojos, cuando parpadeas!",
+    "309": "En mi casa hay taladro, perro y licuadora...",
+    "310": "¡mi silencio lo traigo puesto!",
+    "311": "¿Tú aguantarías ahí una hora?",
+    "312": "Uno: ¡ahí me duermo!",
+    "313": "Dos: ¡a los cinco minutos ya estoy cantando!"
+   },
+   "tono": {
+    "301": "curious, whispering playfully",
+    "302": "amused, teasing",
+    "303": "surprised, revealing",
+    "304": "mysterious, impressed",
+    "305": "building suspense, then amazed",
+    "306": "amazed",
+    "307": "secretive",
+    "308": "playful, discovering, funny",
+    "309": "tired, comic complaint",
+    "310": "proud, funny",
+    "311": "challenging, friendly",
+    "312": "sleepy, happy",
+    "313": "laughing, energetic"
+   }
+  },
+  "narradora": {
+   "banco": "narradora",
+   "voz": "Mexican woman around 30, native Mexico City accent, relaxed natural human voice, chatting with a close friend at home, easy smile, normal conversational pace. Not a narrator, not an announcer.",
+   "muestra": "Oye, ¿te acuerdas de la casa de mi abuelita? Pues fíjate que ayer pasé por ahí, ¡y seguía igualita! Hasta la puerta azul... me dio mucho gusto, la verdad.",
+   "viveza": 4.5,
+   "frases": {
+    "401": "¿La pirámide más grande del mundo?",
+    "402": "¡No está en Egipto!",
+    "403": "Está en México... ¡y parece un cerro!",
+    "404": "Es la de Cholula, en Puebla.",
+    "405": "No es la más alta... ¡es la más grandota!",
+    "406": "Tiene casi el doble de volumen que la famosa de Guiza.",
+    "407": "Su nombre en náhuatl quiere decir: cerro hecho a mano.",
+    "408": "¡Y se hizo con ladrillos de adobe!",
+    "409": "¿Y adentro? ¡Ocho kilómetros de túneles!",
+    "410": "Los abrieron los arqueólogos, para ver qué escondía.",
+    "411": "Yo subí con mi mochila bien preparada...",
+    "412": "¡traía hasta el sillón!",
+    "413": "¿Tú ya la conocías?",
+    "414": "Uno: ¡claro, y ya subí!",
+    "415": "Dos: ¡yo juraba que era un cerro!"
+   },
+   "tono": {
+    "401": "intriguing",
+    "402": "surprised, playful",
+    "403": "proud, amazed",
+    "404": "warm, proud",
+    "405": "playful clarification",
+    "406": "impressed",
+    "407": "tender, proud",
+    "408": "amazed",
+    "409": "secretive, then amazed",
+    "410": "curious, storytelling",
+    "411": "confident, comic",
+    "412": "laughing",
+    "413": "friendly, curious",
+    "414": "proud",
+    "415": "laughing, surprised"
+   }
+  },
+  "luz": {
+   "banco": "luz",
+   "voz": "A cute cheerful high-pitched cartoon character voice for a little girl in an animated family film, native Mexican accent, bright, joyful, excited.",
+   "muestra": "¡Miren, miren! ¡La estrella está brillando otra vez, y viene directo a mi casa!",
+   "viveza": 5.0,
+   "frases": {
+    "501": "¿Dónde sopla el viento más fuerte?",
+    "502": "¡No es en un huracán!",
+    "503": "En la Tierra, la ráfaga récord fue de unos cuatrocientos kilómetros por hora.",
+    "504": "¿Mucho? ¡Eso es una brisita!",
+    "505": "En Neptuno, el viento pasa de los dos mil.",
+    "506": "¡Cinco veces más!",
+    "507": "¡Allá corre más rápido que el sonido!",
+    "508": "Y solo una nave lo ha visitado: la Voyager dos.",
+    "509": "Yo con la secadora de mi mamá...",
+    "510": "¡ya soy un huracán!",
+    "511": "¿Tú saldrías a caminar a Neptuno?",
+    "512": "Uno: ¡agárrenme, que vuelo!",
+    "513": "Dos: ¡mejor me quedo en mi casa!"
+   },
+   "tono": {
+    "501": "curious, excited",
+    "502": "playful",
+    "503": "impressed, explaining",
+    "504": "teasing, laughing",
+    "505": "amazed",
+    "506": "astonished",
+    "507": "amazed, energetic",
+    "508": "secretive, wonder",
+    "509": "mischievous",
+    "510": "joyful shout",
+    "511": "curious, daring",
+    "512": "excited, laughing",
+    "513": "funny, firm"
+   }
+  }
+ }
+}
