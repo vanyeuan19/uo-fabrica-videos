@@ -1,5 +1,5 @@
 /**
- * UO-MONITOR5 v1.1 (28 dic 2026) · Toda oferta publicada entra al monitor y su precio se mantiene al día
+ * UO-MONITOR5 v1.2 (28 dic 2026) · Toda oferta publicada entra al monitor y su precio se mantiene al día
  * Sergio: «que las ofertas que publicamos automáticamente y las del formulario se añadan al monitor, que se siga el historial
  * de todo lo que publicamos y que los precios se actualicen si cambian».
  * - Alta: cada entrada publicada recibe su clave de producto (_uom5_k) y queda en uopm_tracked_asins (discovered_via 'oferta'). 'no' = no se puede seguir.
@@ -97,7 +97,8 @@ function uom5_precios($n = 250, $seg = 20) {
 }
 function uom5_vuelta() {
     if (!uom5_on() || get_option('uo_pausa_trabajos') || get_transient('uom5_lock')) { return; } if (function_exists('sys_getloadavg') && sys_getloadavg()[0] > (float) get_option('uo_carga_max', 8)) { return; } set_transient('uom5_lock', 1, 300);
-    try { $r = array('altas' => uom5_altas(), 'precios' => uom5_precios(), 'cuando' => current_time('mysql')); update_option('uom5_ult', $r, false); $d = current_time('Y-m-d'); $s = get_option('uom5_dias', array()); $s = is_array($s) ? $s : array(); foreach (array('cambios', 'suben', 'bajan') as $k) { $s[$d][$k] = ($s[$d][$k] ?? 0) + $r['precios'][$k]; } update_option('uom5_dias', array_slice($s, -60, null, true), false); }
+    try { if (function_exists('uomon4_elektra')) { global $wpdb; $u = (string) $wpdb->get_var("SELECT source_url FROM " . uom5_t() . " WHERE discovered_via='oferta' AND active=1 AND store='Elektra' AND last_checked_at<DATE_SUB('" . current_time('mysql') . "', INTERVAL 12 HOUR) ORDER BY RAND() LIMIT 1"); if ($u !== '') { uomon4_elektra($u); } } /* catálogo público de Elektra: una por vuelta */
+        $r = array('altas' => uom5_altas(), 'precios' => uom5_precios(), 'cuando' => current_time('mysql')); update_option('uom5_ult', $r, false); $d = current_time('Y-m-d'); $s = get_option('uom5_dias', array()); $s = is_array($s) ? $s : array(); foreach (array('cambios', 'suben', 'bajan') as $k) { $s[$d][$k] = ($s[$d][$k] ?? 0) + $r['precios'][$k]; } update_option('uom5_dias', array_slice($s, -60, null, true), false); }
     catch (Throwable $e) { update_option('uom5_err', $e->getMessage(), false); } delete_transient('uom5_lock');
 }
 add_action('uopm_check_prices_event', 'uom5_vuelta', 10050);
