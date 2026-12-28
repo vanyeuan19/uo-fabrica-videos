@@ -168,6 +168,7 @@ function uoapps_contenido($app, $csrf) {
             foreach ($x[5] as $n => $v) { echo '<div><b>' . number_format((int) $v) . '</b><span>' . esc_html($n) . '</span></div>'; }
             echo '</div>' . uoapps_barras($x[6], $x[2]) . '<p class="s">30 días de ' . esc_html($x[7]) . ' · últimos 7 días: <b>' . $a7 . '</b> (' . ($var >= 0 ? '+' : '') . $var . ' % vs. semana anterior)</p><p><a class="bt" href="' . esc_url($panel) . '">Panel</a> <a class="bt o" target="_blank" rel="noopener" href="' . esc_url($x[3]) . '">Ver app</a></p></div>';
         }
+        echo '<div class="c"><h2>🛒 Tienda</h2><p class="s">Pedidos, envíos, vendedores, dinero y devoluciones. Se entra con tu usuario de la tienda.</p><p><a class="bt" target="_blank" rel="noopener" href="https://tienda.ultraofertas.mx/panel-tienda/">Panel</a> <a class="bt o" target="_blank" rel="noopener" href="https://tienda.ultraofertas.mx/">Ver tienda</a></p></div>';
         echo '<div class="c"><h2>👶 Pasitos</h2><p class="s">Vive en su propio sistema; sus cifras se suman aquí más adelante.</p><p><a class="bt o" target="_blank" rel="noopener" href="https://pasitos.ultraofertas.mx/">Ver app</a></p></div></div>';
         echo '<div class="c" style="margin-top:14px"><h2>Bitácora</h2><table><tr><th>Fecha</th><th>Qué</th><th>Detalle</th></tr>';
         foreach (array_slice(array_reverse((array) get_option('uoapps_bit', array())), 0, 25) as $b) { echo '<tr><td>' . esc_html(wp_date('d M H:i', (int) $b['t'])) . '</td><td>' . esc_html($b['tipo']) . '</td><td>' . esc_html($b['d']) . '</td></tr>'; }
