@@ -112,7 +112,7 @@ add_filter('the_content', function ($h) {
     if (!$id || (int) get_the_ID() !== (int) $id) { return $h; }
     if (is_page(2184)) { return uoryd_faq($h); }
     if (is_page(2153)) { return uoryd_nosotros($h); }
-    if (is_singular('post') && strpos($h, 'uoryd-mas') === false) { return $h . uoryd_enlaces($id); }
+    if (is_singular('post') && strpos($h, 'uoryd-mas') === false) { return $h . uoryd_corta($id) . uoryd_enlaces($id); }
     if (is_singular('blog') && stripos($h, 'En resumen') === false && stripos($h, 'En corto') === false && has_excerpt($id)) {
         $x = trim(wp_strip_all_tags(get_post_field('post_excerpt', $id)));
         if (mb_strlen($x) >= 60) { return '<div class="uob-resumen"><strong>En resumen</strong><p>' . esc_html($x) . '</p></div>' . $h; }
@@ -129,6 +129,31 @@ function uoryd_mismo($id) {
     if (count((array) $q) < 2) { return array(); }
     $n = (int) $q[0]->ID !== (int) $id; $x = $n ? $q[0] : $q[1]; $f = uoryd_txt(substr($x->post_date, 0, 10), substr($x->post_date, 0, 10));
     return array(array(get_permalink((int) $x->ID), $n ? 'Publicación más reciente de este producto (' . $f . ')' : 'Publicación anterior de este producto (' . $f . ')'));
+}
+
+/* 28 dic 2026: las fichas con menos de 100 palabras llevan un resumen con sus propios datos (precio, tienda, fecha) y ofertas parecidas
+   de hoy. No describe el producto: eso no se inventa. Apagar sólo esto: uoryd_corta_off = 1. */
+function uoryd_corta($id) {
+    if (get_option('uoryd_corta_off')) { return ''; }
+    $t = preg_replace(array('~<!--.*?-->~s', '~\[/?[a-zA-Z_][^\]]*\]~'), ' ', (string) get_post_field('post_content', $id));
+    $t = trim((string) preg_replace('~\s+~u', ' ', html_entity_decode(wp_strip_all_tags(str_replace('<', ' <', (string) $t)), ENT_QUOTES, 'UTF-8')));
+    if ($t !== '' && count(explode(' ', $t)) >= 100) { return ''; }
+    $n = html_entity_decode(get_the_title($id), ENT_QUOTES, 'UTF-8'); if (preg_match('~prueba~iu', $n)) { return ''; }
+    $num = function ($k) use ($id) { $v = trim(html_entity_decode((string) get_post_meta($id, $k, true), ENT_QUOTES, 'UTF-8')); return preg_match('~^\$?\s?(\d{1,3}(?:,\d{3})+|\d+)(\.\d{1,2})?(?:\s?MXN)?$~i', $v, $m) ? (float) str_replace(',', '', $m[1] . ($m[2] ?? '')) : 0; };
+    $f = function ($v) { return '$' . number_format($v, floor($v) == $v ? 0 : 2); };
+    $p = $num('rehub_offer_product_price'); $a = $num('rehub_offer_product_price_old'); $d = get_post_time('Y-m-d', false, $id); $dias = (int) ((time() - get_post_time('U', true, $id)) / DAY_IN_SECONDS); $fin = get_post_meta($id, 're_post_expired', true) === '1';
+    $s = get_the_terms($id, 'dealstore'); $s = $s && !is_wp_error($s) ? html_entity_decode($s[0]->name, ENT_QUOTES, 'UTF-8') : '';
+    $fe = uoryd_txt($d, $d); $o = '';
+    if (preg_match('~cup[oó]n|c[oó]digo|\d\s?%|bonifica|descuento~iu', $n)) {
+        $o = '<h2>¿Sigue vigente esta promoción?</h2><p>La publicamos el ' . esc_html($fe) . ($s ? ' para ' . esc_html($s) : '') . '. ' . ($fin ? 'Ya terminó.' : ($dias > 20 ? 'No tenemos confirmado que siga activa: compruébalo en la tienda antes de comprar.' : 'La tienda puede cerrarla antes: confirma el descuento en el carrito.')) . ' Los que sí tenemos vigentes hoy están en <a href="' . esc_url(home_url('/cupones/')) . '">la lista de cupones</a>.</p>';
+    } elseif ($p >= 20) {
+        $o = '<h2>¿Cuánto cuesta?</h2><p>La publicamos el ' . esc_html($fe) . ' a ' . $f($p) . ($s ? ' en ' . esc_html($s) : '') . '.' . ($a > $p * 1.02 && $a < $p * 10 ? ' El precio anterior que marcaba la tienda era de ' . $f($a) . ': ' . $f(round($a - $p, 2)) . ' menos, un ' . round(100 * (1 - $p / $a)) . ' %.' : '')
+            . ($fin ? ' Esta oferta ya terminó.' : ($dias > 30 ? ' Ya pasó tiempo desde entonces y el precio pudo cambiar: revísalo en la tienda.' : ' El precio puede cambiar en cualquier momento: confírmalo en la tienda.')) . '</p>';
+    } else { return ''; }
+    $c = get_the_category($id); $l = '';
+    if ($c && function_exists('uocx_posts')) { $k = 'uoryd_par_' . $c[0]->term_id; $q = get_transient($k); if (!is_array($q)) { $q = uocx_posts(array('cat' => $c[0]->term_id, 'date_query' => array(array('after' => '21 days ago'))), 6); set_transient($k, $q, HOUR_IN_SECONDS); }
+        $u = get_permalink($id); $i = 0; foreach ($q as $x) { if ($x['u'] === $u || $i >= 4) { continue; } $i++; $l .= '<li><a href="' . esc_url($x['u']) . '">' . esc_html($x['n']) . '</a>, ' . $f((float) $x['p']) . ($x['t'] ? ' en ' . esc_html($x['t']) : '') . '</li>'; } }
+    return '<section class="uoryd-corta">' . $o . ($l ? '<h2>Ofertas recientes de ' . esc_html($c[0]->name) . '</h2><ul>' . $l . '</ul>' : '') . '</section>';
 }
 
 function uoryd_enlaces($id) {

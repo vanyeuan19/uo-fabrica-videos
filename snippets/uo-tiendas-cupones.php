@@ -1,6 +1,9 @@
 /* UO-SEO · Páginas de cupones por tienda v1 (24 dic 2026, pedido de Sergio).
    La página de la tienda (/tiendasafiliadas/x/) es la principal; la de cashback (/shops/x/) la señala como canónica y la enlaza.
    Datos en uotda_datos(): cada promoción trae su fuente, el día en que se revisó y hasta cuándo se muestra. Al vencer desaparece sola.
+   v3 (28 dic 2026, sí de Sergio): las demás tiendas dejan el texto de plantilla, igual en 45 páginas y con promesas que no se cumplían, y
+   dicen lo que hay hoy: cuántas ofertas, qué cupones vigentes y si dan cashback. Amazon, Mercado Libre, Walmart y AliExpress conservan su
+   texto debajo. Apagar sólo esto: uotda_gen_off = 1.
    v2 (28 dic 2026, SEO diario): Elektra y Sephora revisadas en su propia página, Intercompras nueva, preguntas con vencimiento,
    enlaces entre páginas de cupones y las que no tienen ofertas (Huawei, Intercompras) entran al sitemap.
    'fin' = 1 cuando 'v' es la fecha que publica la tienda; si no, 'v' es sólo cuándo hay que volver a revisarla y no se enseña.
@@ -71,6 +74,60 @@ function uotda_ofertas($b) {
     $i = 0; foreach ($ids as $id) { if (get_post_meta($id, 're_post_expired', true) === '1' || $i >= 6) { continue; } $i++; $p = get_post_meta($id, 'rehub_offer_product_price', true); $h .= '<li><a href="' . esc_url(get_permalink($id)) . '">' . esc_html(html_entity_decode(get_the_title($id), ENT_QUOTES, 'UTF-8')) . '</a>' . ($p ? ' <b>' . esc_html($p) . '</b>' : '') . '</li>'; }
     set_transient($k, $h, HOUR_IN_SECONDS); return $h;
 }
+/* ---------- Tiendas sin página de cupones propia ---------- */
+function uotda_g_term() { if (get_option('uotda_off') || get_option('uotda_gen_off') || is_admin() || !is_tax('dealstore')) { return null; } $q = get_queried_object(); return $q && strpos($q->slug, 'ultraofertas') !== 0 && !isset(uotda_datos()[$q->slug]) ? $q : null; }
+function uotda_g($q) {
+    static $m = array(); if (isset($m[$q->slug])) { return $m[$q->slug]; }
+    $n = array('taf-mexico' => 'TAF México', 'xiaomi-mexico' => 'Xiaomi México', 'apple-mexico' => 'Apple México', 'best-buy-mexico' => 'Best Buy México', 'beauty-creations-mexico' => 'Beauty Creations México', 'arome-mexico' => 'Arome México', 'aliexpress' => 'AliExpress', 'ebay' => 'eBay', 'iherb-com' => 'iHerb', 'laroche' => 'La Roche-Posay', 'mac-cosmetics' => 'MAC Cosmetics', 'amazon_' => 'Amazon México')[$q->slug] ?? html_entity_decode($q->name, ENT_QUOTES, 'UTF-8');
+    /* marcas que se venden en otras tiendas: palabra exacta en el título de la oferta */
+    $b = array('vichy' => 'Vichy', 'honor' => 'Honor', 'xiaomi-mexico' => 'Xiaomi', 'apple-mexico' => 'Apple', 'lenovo' => 'Lenovo', 'gopro' => 'GoPro', 'puma' => 'Puma', 'radioshack' => 'RadioShack', 'samsung' => 'Samsung', 'panasonic' => 'Panasonic', 'adidas' => 'Adidas', 'nike' => 'Nike', 'steren' => 'Steren', 'laroche' => 'La Roche')[$q->slug] ?? '';
+    $k = 'uotda_g3_' . $q->slug; $r = get_transient($k);
+    if (!is_array($r)) {
+        global $wpdb; $r = array('c' => (int) $q->count, 'u' => '', 'm' => array());
+        if ($q->count > 0) { $p = get_posts(array('post_type' => 'post', 'post_status' => 'publish', 'numberposts' => 1, 'fields' => 'ids', 'tax_query' => array(array('taxonomy' => 'dealstore', 'field' => 'term_id', 'terms' => $q->term_id)))); $r['u'] = $p ? get_post_time('Y-m-d', false, $p[0]) : ''; }
+        if ($b !== '') { $ya = $q->count > 0 ? (array) get_objects_in_term($q->term_id, 'dealstore') : array();
+            foreach ((array) $wpdb->get_results($wpdb->prepare("SELECT ID, post_title FROM {$wpdb->posts} WHERE post_type = 'post' AND post_status = 'publish' AND post_title LIKE %s AND post_date > %s ORDER BY post_date DESC LIMIT 60", '%' . $wpdb->esc_like($b) . '%', wp_date('Y-m-d', time() - 60 * DAY_IN_SECONDS))) as $p) {
+                if (count($r['m']) >= 6) { break; } $ti = html_entity_decode($p->post_title, ENT_QUOTES, 'UTF-8');
+                if (in_array((string) $p->ID, array_map('strval', $ya), true) || !preg_match('~\b(?:' . preg_quote($b, '~') . '|' . preg_quote(mb_strtoupper($b), '~') . ')\b~u', $ti) || preg_match('~\b(?:para|compatible|compatibles|tipo|funda|case|mica|apple home|homekit)\b~iu', $ti) || get_post_meta($p->ID, 're_post_expired', true) === '1') { continue; }
+                $t = get_the_terms($p->ID, 'dealstore'); $r['m'][] = array((int) $p->ID, $ti, trim((string) get_post_meta($p->ID, 'rehub_offer_product_price', true)), $t && !is_wp_error($t) ? html_entity_decode($t[0]->name, ENT_QUOTES, 'UTF-8') : ''); } }
+        set_transient($k, $r, HOUR_IN_SECONDS);
+    }
+    $r['n'] = $n; $r['b'] = $b; $r['cu'] = array(); $z = array_unique(array(sanitize_title($n), sanitize_title($q->name), $q->slug));
+    foreach (function_exists('uocu_lista') ? uocu_lista() : array() as $x) { if (in_array(sanitize_title($x['tienda']), $z, true) && stripos((string) $x['codigo'], 'banc') === false) { $r['cu'][] = $x; } }
+    $kk = function_exists('uoti_key') ? uoti_key($q->slug) : $q->slug; $T = function_exists('uoti_todas') ? uoti_todas() : array(); $r['cb'] = $T['cb'][$kk] ?? null; $r['sim'] = array(); $ca = $T['ti'][$kk]['c'] ?? '';
+    if ($ca !== '') { foreach ($T['ti'] as $j => $x) { if ($j !== $kk && $x['c'] === $ca && $x['of'] > 0 && count($r['sim']) < 5) { $r['sim'][] = array($x['n'], $x['u']); } } }
+    return $m[$q->slug] = $r;
+}
+function uotda_g_cash($x) { if (!$x || !empty($x['fijo'])) { return null; } return $x['s'] ? 0 : ($x['p'] ? 'hasta ' . rtrim(rtrim(number_format($x['p'], 1), '0'), '.') . ' %' : $x['m']); }
+function uotda_g_html($q) {
+    $r = uotda_g($q); $n = esc_html($r['n']); $c = $r['c']; $nc = count($r['cu']); $e = 'esc_html';
+    if ($c > 0) { $o = 'Tenemos ' . ($c === 1 ? '1 oferta publicada' : number_format($c) . ' ofertas publicadas') . ' de ' . $n . ($r['u'] ? '; la más reciente es del ' . uotda_fecha($r['u']) : '') . '.' . ($r['u'] && strtotime($r['u']) < time() - 45 * DAY_IN_SECONDS ? ' Ya tiene tiempo: confirma el precio en la tienda antes de comprar.' : ''); }
+    else { $o = 'Hoy no tenemos ofertas publicadas de la tienda ' . $n . '.' . ($r['m'] ? ' Sí hay productos ' . $e($r['b']) . ' con descuento en otras tiendas: aquí están los más recientes.' : ' Cuando publiquemos una, saldrá aquí con su precio.'); }
+    $o = '<div class="uotda"><p class="uotda-i">' . $o . ($nc ? ' También encontramos ' . ($nc === 1 ? '1 cupón o promoción vigente' : $nc . ' cupones o promociones vigentes') . '.' : '') . '</p>';
+    if ($nc) { $o .= '<h2>Cupones de ' . $n . ' vigentes</h2><ul class="uotda-o">'; foreach (array_slice($r['cu'], 0, 6) as $x) { $v = (string) ($x['vence'] ?? ''); $o .= '<li><strong>' . $e($x['titulo']) . '</strong>' . ($x['codigo'] !== '' ? ' <code>' . $e($x['codigo']) . '</code>' : '') . ($v !== '' && $x['uid'][0] !== 't' ? ' · vence el ' . uotda_fecha(substr($v, 0, 10)) : '') . '</li>'; } $o .= '</ul><p><a href="' . esc_url(home_url('/cupones/')) . '">Ver condiciones y todos los cupones</a></p>'; }
+    if ($r['m']) { $o .= '<h2>Ofertas de productos ' . $e($r['b']) . ' en otras tiendas</h2><ul class="uotda-o">'; foreach ($r['m'] as $x) { $o .= '<li><a href="' . esc_url(get_permalink($x[0])) . '">' . $e($x[1]) . '</a>' . ($x[2] !== '' ? ' <b>' . $e(preg_match('~^\$?(\d+)(\.\d+)?$~', $x[2], $y) ? '$' . number_format((float) ($y[1] . ($y[2] ?? '')), empty($y[2]) ? 0 : 2) : $x[2]) . '</b>' : '') . ($x[3] !== '' ? ' en ' . $e($x[3]) : '') . '</li>'; } $o .= '</ul>'; }
+    $k = uotda_g_cash($r['cb']);
+    $o .= '<h2>Preguntas sobre ' . $n . '</h2><h3>¿Hay cupones de ' . $n . ' hoy?</h3><p>' . ($nc ? 'Sí, encontramos ' . $nc . '. Confirma el descuento en el carrito antes de pagar: la tienda puede cambiarlo sin aviso.' : 'No encontramos ninguno vigente hoy. La lista de <a href="' . esc_url(home_url('/cupones/')) . '">cupones vigentes</a> se revisa cada día.') . '</p>';
+    if ($k !== null) { $o .= '<h3>¿' . $n . ' da cashback?</h3><p>' . ($k ? 'Sí, ' . $e($k) . ($r['cb']['x'] ? ', sólo para clientes nuevos' : '') . '. Se activa desde <a href="' . esc_url($r['cb']['id'] ? get_permalink($r['cb']['id']) : home_url('/tiendas-con-cashback/')) . '">la página de cashback de ' . $n . '</a>.' : 'Por ahora no. Mira <a href="' . esc_url(home_url('/tiendas-con-cashback/')) . '">las tiendas que sí dan cashback</a>.') . '</p>'; }
+    $o .= '<h3>¿Cómo sé si el precio de verdad es bueno?</h3><p>Compáralo con el de otras tiendas y revisa <a href="' . esc_url(home_url('/ofertas/')) . '">el historial de precios</a>. Si está mucho más barato de lo normal, puede ser <a href="' . esc_url(home_url('/faq-error-de-precio/')) . '">un error de precio</a>.</p>';
+    if ($r['sim']) { $l = array(); foreach ($r['sim'] as $x) { $l[] = '<a href="' . esc_url($x[1]) . '">' . $e($x[0]) . '</a>'; } $o .= '<h2>Tiendas parecidas con ofertas</h2><p>' . implode(' · ', $l) . '</p>'; }
+    return $o . '<p class="uotda-n">Si compras desde nuestros enlaces podemos recibir una comisión, sin costo extra para ti.</p></div>';
+}
+function uotda_g_plantilla($t) { return trim(wp_strip_all_tags((string) $t)) === '' || strpos((string) $t, 'Buscas las mejores ofertas de') !== false || strpos((string) $t, 'uotda-vacia') !== false; }
+add_filter('term_description', function ($t, $id = 0, $tax = '') { static $ya = 0; $q = uotda_g_term(); if (!$q || $ya || ($tax && $tax !== 'dealstore') || !did_action('wp_body_open')) { return $t; } $ya = 1;
+    $h = uotda_g_html($q); if (uotda_g_plantilla($t)) { return $h; }
+    return $h . strtr($t, array('Del 13 al 16 de noviembre de 2026, el evento' => 'En 2026 fue del 13 al 17 de noviembre. Es el evento', 'Del 25 de mayo al 2 de junio de 2026, organizado' => 'En 2026 fue del 25 de mayo al 2 de junio, organizado'));
+}, 98, 3);
+function uotda_g_meta() {
+    $q = uotda_g_term(); if (!$q || is_paged()) { return null; } $r = uotda_g($q); $n = $r['n']; $nc = count($r['cu']); $c = $r['c']; $pl = uotda_g_plantilla($q->description); if (!$pl) { return null; }
+    $t = $nc ? 'Cupones ' . $n . ' ' . uotda_mes() . ': ' . $nc . ($nc === 1 ? ' vigente' : ' vigentes') . ($c ? ' y ofertas' : '') : ($c || $r['m'] ? 'Ofertas de ' . $n . ': precios y descuentos recientes' : $n . ': ofertas, cupones y tiendas parecidas');
+    $k = uotda_g_cash($r['cb']);
+    $d = ($c ? ($c === 1 ? '1 oferta publicada' : number_format($c) . ' ofertas publicadas') . ' de ' . $n : ($r['m'] ? 'Productos ' . $r['b'] . ' con descuento en otras tiendas' : 'Hoy no hay ofertas publicadas de ' . $n)) . ($nc ? ($c || $r['m'] ? ' y ' : ', pero sí ') . $nc . ($nc === 1 ? ' cupón vigente' : ' cupones vigentes') : '') . '. ' . ($k ? 'Cashback de ' . $k . '. ' : '') . 'Precios, cupones y cómo saber si el descuento es real.';
+    return array('t' => $t, 'd' => $d);
+}
+add_filter('wpseo_title', function ($t) { $m = uotda_g_meta(); return $m ? $m['t'] : $t; }, 29);
+add_filter('wpseo_metadesc', function ($t) { $m = uotda_g_meta(); return $m ? $m['d'] : $t; }, 29);
+add_action('wp_head', function () { if (!uotda_g_term()) { return; } echo '<style>.uotda{font-size:16px;line-height:1.6}.uotda h2{font-size:21px;margin:22px 0 10px}.uotda h3{font-size:17px;margin:14px 0 4px}.uotda-o{list-style:none!important;margin:0!important;padding:0!important}.uotda-o li{border-bottom:1px solid #e3e6ef;padding:9px 0!important;margin:0!important}.uotda-o li:before{display:none}.uotda code{background:#fff3d6;border:1px dashed #c98a00;border-radius:6px;padding:1px 8px;font-size:15px;color:#3a2a00}.uotda-n{font-size:14px;color:#555;margin-top:18px}</style>'; });
 add_filter('term_description', function ($t, $id = 0, $tax = '') { static $ya = 0; $d = uotda_actual(); if (!$d || $ya || ($tax && $tax !== 'dealstore')) { return $t; } if (!did_action('wp_body_open')) { return $t; } $ya = 1; return uotda_html($d); }, 99, 3);
 function uotda_mes() { return wp_date('F Y', time(), new DateTimeZone('America/Mexico_City')); }
 add_filter('wpseo_title', function ($t) { $d = uotda_actual(); return $d && !is_paged() ? 'Cupones ' . $d['n'] . ' ' . uotda_mes() . (uotda_vigentes($d) ? ': descuentos vigentes' : ': cómo usarlos') : $t; }, 30);

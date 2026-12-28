@@ -1,3 +1,5 @@
+/* v6 (28 dic, sí de Sergio: «hazlo»): cuando un producto de Amazon está publicado varias veces, Google cuenta sólo la ficha más reciente
+   (canónica) y las anteriores salen del sitemap. No se borra ni se redirige nada. Apagar sólo esto: uoseo_rep_off = 1. */
 /* v5 (28 dic, SEO diario): el título para Google se recorta a 65 letras (sólo en Google; el de la página no cambia) y la descripción
    automática de las fichas empieza con el precio y la tienda, que es lo que la gente busca. Apagar sólo esto: uoseo_v5_off = 1. */
 /* v3 (27 dic, Sergio: «corrige todo»): la descripción de menos de 70 letras se cambia por la del texto de la ficha; descripción propia
@@ -108,6 +110,23 @@ function uoseo_shop_meta() {
 }
 foreach (array('wpseo_title', 'wpseo_opengraph_title', 'wpseo_twitter_title') as $x) { add_filter($x, function ($v) { $m = uoseo_shop_meta(); return $m ? $m['t'] : $v; }, 25); }
 foreach (array('wpseo_metadesc', 'wpseo_opengraph_desc', 'wpseo_twitter_description') as $x) { add_filter($x, function ($v) { $m = uoseo_shop_meta(); return $m ? $m['d'] : $v; }, 25); }
+/* ficha repetida => ficha que cuenta: la más reciente que no esté caducada (si todas lo están, la más reciente). Se rehace cada hora */
+function uoseo_repetidas() {
+    if (get_option('uoseo_basico_off') || get_option('uoseo_rep_off')) { return array(); }
+    static $m = null; if ($m !== null) { return $m; } $m = get_transient('uoseo_rep'); if (is_array($m)) { return $m; }
+    global $wpdb; $g = array(); $m = array(); $no = array_flip(uoseo_ocultas()['fichas']);
+    $q = $wpdb->get_results("SELECT p.ID i, m.meta_value a, IFNULL((SELECT e.meta_value FROM {$wpdb->postmeta} e WHERE e.post_id = p.ID AND e.meta_key = 're_post_expired' LIMIT 1), '') x FROM {$wpdb->postmeta} m JOIN {$wpdb->posts} p ON p.ID = m.post_id WHERE m.meta_key = '_uo_asin' AND m.meta_value LIKE 'B0%' AND p.post_status = 'publish' AND p.post_type = 'post' AND p.post_password = '' ORDER BY p.post_date DESC, p.ID DESC");
+    foreach ((array) $q as $r) { if (preg_match('~^B0[A-Z0-9]{8}$~', $r->a) && !isset($no[(int) $r->i])) { $g[$r->a][(int) $r->i] = $r->x === '1'; } }
+    foreach ($g as $l) { if (count($l) < 2) { continue; } $v = array_search(false, $l, true); $v = $v === false ? array_key_first($l) : $v; foreach ($l as $i => $x) { if ($i !== $v) { $m[$i] = $v; } } }
+    set_transient('uoseo_rep', $m, HOUR_IN_SECONDS); return $m;
+}
+add_filter('wpseo_canonical', function ($c) {
+    if (!is_singular('post')) { return $c; } $m = uoseo_repetidas(); $i = (int) get_queried_object_id(); if (!isset($m[$i]) || get_post_status($m[$i]) !== 'publish') { return $c; }
+    $u = get_permalink($m[$i]); return $u ? $u : $c;
+}, 25);
+add_filter('wpseo_exclude_from_sitemap_by_post_ids', function ($x) { return array_merge((array) $x, array_keys(uoseo_repetidas())); }, 25);
+/* El índice /shops/ manda a /tiendas-con-cashback/: no se ofrece a Google como página propia */
+add_filter('wpseo_sitemap_post_type_archive_link', function ($l, $t) { return $t === 'cbtrkr_shop' && !get_option('uoseo_basico_off') ? false : $l; }, 10, 2);
 function uoseo_desc_paginas() {
     return array(
         'navidad' => 'Compras de Navidad y fin de año: regalos para la familia, rebajas de temporada y ofertas nuevas cada día en UltraOfertas México.',
