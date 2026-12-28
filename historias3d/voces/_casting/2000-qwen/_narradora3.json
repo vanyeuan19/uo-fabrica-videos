@@ -1,0 +1,62 @@
+{
+ "_ref": [
+  "banco",
+  "narradora"
+ ],
+ "0306": {
+  "mos": 4.428,
+  "viva": 4.21,
+  "texto": 1.0,
+  "oye": " es el sol.  Oye, mira, la llave tiene un caballito grabado.",
+  "dur": 4.3
+ },
+ "0605": {
+  "mos": 4.264,
+  "viva": 5.43,
+  "texto": 1.0,
+  "oye": " Estrella? ¿Para qué?",
+  "dur": 1.78
+ },
+ "0702": {
+  "mos": 4.318,
+  "viva": 4.13,
+  "texto": 1.0,
+  "oye": " Un día quise tocar la estrella, me estiré y se cayó.",
+  "dur": 3.27
+ },
+ "0802": {
+  "mos": 3.999,
+  "viva": 4.01,
+  "texto": 0.985,
+  "oye": " ¿De verdad estamos siguiendo una burra?",
+  "dur": 2.07
+ },
+ "0904": {
+  "mos": 4.423,
+  "viva": 4.33,
+  "texto": 1.0,
+  "oye": " Yo tiré la estrella. Perdóneme.",
+  "dur": 2.43
+ },
+ "1108": {
+  "mos": 4.424,
+  "viva": 4.81,
+  "texto": 1.0,
+  "oye": " Ya casi amanece.",
+  "dur": 1.27
+ },
+ "p3": {
+  "mos": 4.12,
+  "viva": 3.2,
+  "texto": 1.0,
+  "oye": " Por eso no le tienes que andar cambiando la pila.",
+  "dur": 2.21
+ },
+ "k3": {
+  "mos": 4.456,
+  "viva": 5.0,
+  "texto": 1.0,
+  "oye": " Tu primo, cantando.",
+  "dur": 1.81
+ }
+}
