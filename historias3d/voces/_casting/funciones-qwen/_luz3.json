@@ -1,0 +1,76 @@
+{
+ "_ref": [
+  "banco",
+  "luz"
+ ],
+ "tarjetasa": {
+  "mos": 3.296,
+  "viva": 4.51,
+  "texto": 1.0,
+  "oye": " ¿Y si mandas algo más bonito que un mensaje?",
+  "dur": 2.81
+ },
+ "tarjetasb": {
+  "mos": 3.419,
+  "viva": 4.19,
+  "texto": 1.0,
+  "oye": " ¡Sorprende a alguien con una tarjeta animada!",
+  "dur": 2.79
+ },
+ "tarjetas1": {
+  "mos": 3.43,
+  "viva": 4.87,
+  "texto": 1.0,
+  "oye": " Elige qué celebras y el diseño que más te guste.",
+  "dur": 3.66
+ },
+ "tarjetas2": {
+  "mos": 3.719,
+  "viva": 4.26,
+  "texto": 1.0,
+  "oye": " Escribe tu mensaje y mándala por WhatsApp.",
+  "dur": 3.44
+ },
+ "tarjetas3": {
+  "mos": 3.759,
+  "viva": 5.57,
+  "texto": 1.0,
+  "oye": " Se abre como un sobre con animación y música y es gratis.",
+  "dur": 4.5
+ },
+ "mislinksa": {
+  "mos": 2.812,
+  "viva": 4.68,
+  "texto": 1.0,
+  "oye": " Compartes códigos de invitación, ponlos en un solo enlace.",
+  "dur": 4.91
+ },
+ "mislinksb": {
+  "mos": 2.985,
+  "viva": 4.85,
+  "texto": 1.0,
+  "oye": " Junta todos tus códigos en una sola página.",
+  "dur": 3.22
+ },
+ "mislinks1": {
+  "mos": 4.095,
+  "viva": 4.73,
+  "texto": 1.0,
+  "oye": " Crea tu página gratis con tus códigos de invitación.",
+  "dur": 3.43
+ },
+ "mislinks2": {
+  "mos": 3.979,
+  "viva": 4.82,
+  "texto": 0.982,
+  "oye": " Pone el enlace en tu perfil y listo.",
+  "dur": 3.02
+ },
+ "mislinks3": {
+  "mos": 3.898,
+  "viva": 4.77,
+  "texto": 1.0,
+  "oye": " Y si te vas a registrar en una app, busca primero si hay código.",
+  "dur": 4.0
+ }
+}
