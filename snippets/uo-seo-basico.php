@@ -62,10 +62,12 @@ function uoseo_desc_segura($id) {
     return $t . (get_post_type($id) === 'post' ? ': precio, descuento y en qué tienda comprarlo. Revísalo en UltraOfertas México.' : '. Léelo completo en el blog de UltraOfertas México.');
 }
 add_filter('wpseo_title', function ($t) {
-    if (get_option('uoseo_basico_off') || !is_singular(array('post', 'blog')) || mb_strlen(html_entity_decode((string) $t, ENT_QUOTES, 'UTF-8')) <= 62) { return $t; }
+    if (get_option('uoseo_basico_off') || !(is_singular(array('post', 'blog')) || is_category()) || mb_strlen(html_entity_decode((string) $t, ENT_QUOTES, 'UTF-8')) <= 62) { return $t; }
     $c = preg_replace('~\s*(?:-|–|\||&#8211;|&#45;)\s*UltraOfertas México\s*$~u', '', (string) $t); $c = $c ? $c : $t;
-    return get_option('uoseo_v5_off') ? $c : uoseo_titulo_corto($c, is_singular('blog') ? 70 : 65);
+    return get_option('uoseo_v5_off') || is_category() ? $c : uoseo_titulo_corto($c, is_singular('blog') ? 70 : 65);
 }, 20);
+/* Al compartir una tienda salía «Elektra Archives»: el texto de fábrica del complemento, en inglés */
+foreach (array('wpseo_opengraph_title', 'wpseo_twitter_title') as $x) { add_filter($x, function ($t) { return !get_option('uoseo_basico_off') && is_tax('dealstore') && preg_match('~^(.+?) Archives\b~u', (string) $t, $m) ? 'Ofertas y cupones de ' . $m[1] : $t; }, 20); }
 add_action('init', function () { if (!wp_next_scheduled('uoseo_vigia_ev')) { wp_schedule_event(strtotime('tomorrow 13:20 UTC'), 'daily', 'uoseo_vigia_ev'); } });
 add_action('uoseo_vigia_ev', 'uoseo_vigia');
 function uoseo_vigia() {
