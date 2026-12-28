@@ -52,7 +52,7 @@ add_action('template_redirect', function () {
 });
 
 /* ---------- Proveedor ---------- */
-function uog_costo($o) { $c = $o->get_meta('_uog_compra'); if (is_array($c) && isset($c['costo']) && $c['costo'] !== '') { return array((float) $c['costo'], true, true); } $t = 0; $ok = true; foreach ($o->get_items() as $i) { $x = (float) get_post_meta($i->get_product_id(), '_uot_costo', true); if ($x <= 0) { $ok = false; } $t += $x * $i->get_quantity() + uog_flete($i->get_product_id()); } return array($t, false, $ok); }
+function uog_costo($o) { $c = $o->get_meta('_uog_compra'); if (is_array($c) && isset($c['costo']) && $c['costo'] !== '') { return array((float) $c['costo'], true, true); } $t = 0; $ok = true; foreach ($o->get_items() as $i) { $x = (float) get_post_meta($i->get_product_id(), '_uot_costo', true); if ($x <= 0) { $ok = false; } $t += $x * $i->get_quantity() + uog_flete($i->get_product_id()); } if (function_exists('uop_env_costo')) { $t += uop_env_costo($o); } return array($t, false, $ok); }
 /* Lo que de verdad te queda de un pedido. De un vendedor, tu comisión; de los tuyos, venta menos costo y menos Mercado Pago. */
 function uog_ganancia($o) {
     global $wpdb; $tot = (float) $o->get_total() - (float) $o->get_total_refunded(); $mp = uog_mp($tot);

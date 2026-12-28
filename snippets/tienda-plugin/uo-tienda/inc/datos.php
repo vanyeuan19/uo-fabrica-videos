@@ -33,7 +33,7 @@ function uot_precio_html($p) {
 function uot_card($p, $lazy = true) {
     $c = get_the_terms($p->get_id(), 'product_cat'); $v = (int) $p->get_total_sales(); $e = $p->get_stock_quantity();
     $h = '<article class="ut-card"><a href="' . esc_url($p->get_permalink()) . '"><span class="ut-foto">' . uot_foto($p, 'woocommerce_thumbnail', $lazy) . '</span>';
-    $h .= '<span class="ut-tx">' . ($c && !is_wp_error($c) ? '<small>' . esc_html($c[0]->name) . '</small>' : '') . '<strong>' . esc_html($p->get_name()) . '</strong>' . uot_precio_html($p);
+    $h .= '<span class="ut-tx">' . ($c && !is_wp_error($c) ? '<small>' . esc_html($c[0]->name) . '</small>' : '') . '<strong>' . esc_html($p->get_name()) . '</strong>' . uot_precio_html($p) . (function_exists('uop_env_de') && uop_env_de($p->get_id()) ? '<small>Más envío</small>' : '');
     if ($v >= 10) { $h .= '<em>+' . (int) $v . ' vendidos</em>'; } elseif ($e !== null && $e > 0 && $e <= 5) { $h .= '<em>Quedan ' . (int) $e . '</em>'; }
     $h .= '</span></a>';
     if ($p->is_type('simple') && $p->is_purchasable() && $p->is_in_stock()) { $h .= '<a class="ut-mas add_to_cart_button ajax_add_to_cart" href="' . esc_url($p->add_to_cart_url()) . '" data-product_id="' . $p->get_id() . '" data-quantity="1" rel="nofollow" aria-label="' . esc_attr('Agregar ' . $p->get_name() . ' al carrito') . '">Agregar</a>'; }

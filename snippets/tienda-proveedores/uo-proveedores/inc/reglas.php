@@ -4,7 +4,7 @@ if (!defined('ABSPATH')) { return; }
 function uop_termina9($n) { $n = (int) ceil($n); return uop_cfg('termina9') ? $n + (9 - $n % 10) : $n; }
 /* $costo y $flete en pesos. $mx: sale de una bodega en México. Devuelve [precio, flete con comisión de plataforma, desglose] */
 function uop_precio($costo, $flete, $mx = true, $prov = 'ae') {
-    $c = uop_cfg(); $costo = (float) $costo; $flete = max(0, (float) $flete); $pct = $prov === 'dropi' ? $c['dropi_pct'] / 100 : 0; $or = $prov === 'dropi' ? 'mx_sin' : 'asia_mx'; $C = $mx ? $costo : $costo * (1 + $c['imp_fuera'] / 100);
+    $c = uop_cfg(); $costo = (float) $costo; $flete = $prov === 'dropi' && uop_env_on() ? 0.0 : max(0, (float) $flete); /* con envío aparte, el precio no lo lleva */ $pct = $prov === 'dropi' ? $c['dropi_pct'] / 100 : 0; $or = $prov === 'dropi' ? 'mx_sin' : 'asia_mx'; $C = $mx ? $costo : $costo * (1 + $c['imp_fuera'] / 100);
     $calc = function ($margen) use ($C, $flete, $pct, $or) { $E = $flete; $d = null; for ($i = 0; $i < 12; $i++) { $d = function_exists('uotx_calcula') ? uotx_calcula($C, $E, $or, false, $margen) : array('precio_publico' => uop_termina9(($C + $E) * 1.5)); $n = round($flete + $pct * max(0, $d['precio_publico'] - $flete), 2); if (abs($n - $E) < .5) { break; } $E = $n; } return array((float) $d['precio_publico'], $E, $d); };
     $r = $calc(null); if ($c['modo'] !== 'rangos') { return $r; }
     $m = 0; foreach ($c['rangos'] as $x) { if (!$x[0] || $C <= $x[0]) { $m = $x; break; } } if (!$m) { $m = array(0, 60, 0); }

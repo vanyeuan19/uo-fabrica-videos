@@ -75,7 +75,7 @@ add_action('wp', function () {
 });
 add_action('woocommerce_single_product_summary', function () {
     global $product; if (!$product) { return; } $dias = trim((string) get_option('uot_dias_envio', ''));
-    echo '<ul class="ut-dat"><li>' . uot_icon('M3 7h11v9H3zM14 10h4l3 3v3h-7M7 18h.01M17 18h.01', '#0B7A4B', 24) . '<span><b>Sale de una bodega en México</b>' . ($dias !== '' ? 'Llega en ' . esc_html($dias) . '. ' : '') . (get_post_meta($product->get_id(), '_uop_flete', true) !== '' ? 'El envío ya va incluido en el precio.' : 'El costo de envío se calcula en el carrito.') . '</span></li>';
+    echo '<ul class="ut-dat"><li>' . uot_icon('M3 7h11v9H3zM14 10h4l3 3v3h-7M7 18h.01M17 18h.01', '#0B7A4B', 24) . '<span><b>Sale de una bodega en México</b>' . ($dias !== '' ? 'Llega en ' . esc_html($dias) . '. ' : '') . (function_exists('uop_env_txt') && ($et = uop_env_txt($product->get_id())) !== '' ? esc_html($et) : (get_post_meta($product->get_id(), '_uop_flete', true) !== '' ? 'El envío ya va incluido en el precio.' : 'El costo de envío se calcula en el carrito.')) . '</span></li>';
     echo '<li>' . uot_icon('M4 9h11a5 5 0 0 1 0 10H8M4 9l4-4M4 9l4 4', '#0B7A4B', 24) . '<span><b>30 días para pedir tu devolución</b><a href="' . esc_url(uot_url('envios-y-devoluciones')) . '">Cómo funciona</a></span></li>';
     echo '<li>' . uot_icon('M3 6h18v12H3zM3 10h18M7 15h4', '#0B7A4B', 24) . '<span><b>' . (uot_cobro_listo() ? 'Pago con Mercado Pago' : 'Los pagos están por abrir') . '</b><a href="' . esc_url(uot_url('medios-de-pago')) . '">Ver medios de pago</a></span></li></ul>';
 }, 32);
@@ -87,7 +87,7 @@ add_action('woocommerce_after_single_product', function () {
 }, 20);
 
 /* ---------- Carrito y pago: decir la verdad mientras no haya cobro ---------- */
-function uotc_aviso_pago() { return uot_cobro_listo() ? '' : '<div class="ut-aviso ut-pagoaviso"><b>Todavía no recibimos pagos.</b> Estamos terminando de conectar Mercado Pago. Puedes armar tu carrito: se queda guardado en este navegador. El costo de envío todavía no está sumado; lo verás antes de pagar.</div>'; }
+function uotc_aviso_pago() { return uot_cobro_listo() ? '' : '<div class="ut-aviso ut-pagoaviso"><b>Todavía no recibimos pagos.</b> Estamos terminando de conectar Mercado Pago. Puedes armar tu carrito: se queda guardado en este navegador. El costo de envío lo ves antes de pagar.</div>'; }
 add_filter('the_content', function ($c) { return (function_exists('is_cart') && (is_cart() || is_checkout()) && in_the_loop() && is_main_query()) ? uotc_aviso_pago() . $c : $c; }, 5);
 
 /* El dueño de la tienda ve y usa la ficha igual que un cliente (Dokan le quitaba el botón por ser «su» producto). */
