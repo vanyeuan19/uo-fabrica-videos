@@ -123,7 +123,7 @@ Si el video no trae ya la invitación hablada: `python3 ../v4/final.py ../salida
 Reparto del trabajo: **Muse** hace los clips, **DeepSeek** los diálogos y títulos, **Codex** los guiones de historias, **Claude** revisa, arma con voz y programa. Ids 851 en adelante.
 1. Elige una oferta viva (`ofertas.json`), de preferencia Mercado Libre o SHEIN, con foto limpia. Pon la foto en `cine/ref/` (Muse no puede abrir las del sitio).
 2. Encarga a Muse 3 clips en la biblioteca (modelos: tareas 69 y 70) y a DeepSeek los diálogos (modelo: tarea 72).
-3. Voces: `reparto<id>.json` (modelos: 854, 855) y su nombre en `pedido-voces.txt`; push. Tardan de 10 a 25 min. Solo voces del banco: luz, chema, narradora. Revisa `voces/<id>/_*.json`: que «oye» diga lo mismo que el guion.
+3. Voces: `reparto<id>.json` (modelos: 854, 855) y su nombre en `pedido-voces.txt`; push. Tardan de 10 a 25 min. Voces del banco: las eliges tú según el video (ver «Qué voz lleva cada video»). Revisa `voces/<id>/_*.json`: que «oye» diga lo mismo que el guion.
 4. Arma: `python3 producto/armar_clips.py producto/receta<id>.json <carpeta de clips> ../salida-3d/<id>.mp4` (modelo: `receta852.json`; la receta se explica al inicio del programa). Mira una hoja de cuadros: nada deforme, letreros inventados ni producto distinto a la foto.
 5. Portada `<id>-historia.jpg` (1080×1920), textos `assets/campana/s<id>.json` (modelos: s851 con producto, s852 sin producto), `publicar.py <id>` y push.
 Personajes fijos: el gato naranja (voz chema) y Luz (diseño 2 de Muse, voz luz). La Luz de anime quedó descartada.
@@ -155,3 +155,13 @@ Sergio pidió que esa sección esté siempre llena. Se hace todo con archivos de
 - `reparto513.json` trae los tres guiones; `tiempos_rec.py <id>` junta las frases, pone tiempos, cortes y efectos (`fx_rec.json`) y el cierre del banco. Marca con `silencedetect` dónde pausa la voz dentro de una frase larga, para que el dibujo cambie ahí.
 - Si GitHub tiene la fila llena (20 trabajos a la vez), se arma en la nube de la sesión: `cap.py <id> video a b parte.mp4`, `sonido.py`, `armar.py`. Unos 15 a 20 min por video.
 - La imagen de historia sale de `poster`: que no caiga a media transición. Agrega cada video nuevo a `sala/cola.json` y su imagen a `sala/p/`.
+
+## Qué voz lleva cada video (28 dic 2026)
+Sergio: «yo no quiero elegir las voces, quiero que tú las elijas conforme mejor se adapten a cada video». No le preguntes ni le mandes listas para escoger.
+- El catálogo está en `banco/indice.json` (nombre, grupo, cómo es, tono): niños, jóvenes, mujeres, hombres, mayores, locución, personajes y otros acentos. Se crean solas; cómo agregar más, en `banco/LEEME.md`.
+- Elige por el video: quién habla (edad, carácter, región), el tema y el ánimo. En un reparto pon `"banco":"<id>"`. Para un narrador puedes pedir ayuda: `python3 voces/_banco/elige.py "<guion>" <id del video>`.
+- **Varía:** no repitas narrador en dos videos seguidos ni uses siempre luz, chema y narradora. En un diálogo, voces que se distingan (diferencia de tono `hz` de 25 % o más, o distinta edad).
+- **Personaje fijo, voz fija:** Luz siempre `luz`, su abuelo siempre `chema`, el gato naranja siempre `chema`. Un personaje nuevo que vuelva a salir conserva la suya; apúntala aquí.
+- El cierre lo dice la misma voz que narró o un personaje: si no es luz, chema o narradora, agrega su frase de cierre al reparto.
+- Antes de usar una voz nueva por primera vez, revisa su ficha: `texto` de .95 o más, `viva` de 3.5 o más y que no sea casi igual a otra del mismo video (`parecida`).
+- Si Sergio dice que una no le gusta, no se usa más: apúntalo aquí.

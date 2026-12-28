@@ -14,6 +14,20 @@ import numpy as np
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BANCO = os.path.join(RAIZ, 'historias3d', 'voces', '_banco')
+sys.path.insert(0, BANCO)
+
+
+def cual(texto, clave):
+    """La voz del banco que mejor le queda al tema (28 dic 2026). Si algo falla, la narradora."""
+    try:
+        from elige import elige
+        v = elige(texto, clave)
+        json.load(open(os.path.join(BANCO, 'banco.json'), encoding='utf-8'))[v]
+    except Exception as e:
+        print('sin elegir voz:', e); v = 'narradora'
+    print('voz elegida:', v, flush=True)
+    return v
+
 LIMITE = int(os.environ.get('VOZ_LIMITE_S', '3600'))   # si no acaba en este tiempo, sigue Microsoft
 T0 = time.time()
 
@@ -93,7 +107,7 @@ def reel(trab):
     c = json.load(open(ruta, encoding='utf-8'))
     if c.get('tts') != 'edge' or c.get('audio_unico'):
         print('no hace falta: tts =', c.get('tts')); return
-    v = Voz('narradora')
+    nom = cual(' '.join(str(x.get('voz', '')) for x in c['segs']), trab); v = Voz(nom)
     for i, s in enumerate(c['segs']):
         print('segmento', i, s['voz'][:90], flush=True)
         r = v.dice(s['voz'])
@@ -101,7 +115,7 @@ def reel(trab):
             raise SystemExit('el segmento %d no salio bien o se acabo el tiempo: sigue Microsoft' % i)
         s['audio'] = 'libre_%d.wav' % i
         sf.write(os.path.join(base, s['audio']), nivel(r[0]), r[1], subtype='PCM_16')
-    c['tts'] = 'libre'; c['voz'] = 'narradora'
+    c['tts'] = 'libre'; c['voz'] = nom
     json.dump(c, open(ruta, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print('voz libre lista en %d s' % (time.time() - T0))
 
@@ -109,7 +123,7 @@ def reel(trab):
 def historia(i):
     import soundfile as sf
     q = json.load(open(os.path.join(RAIZ, 'historias3d', 'cola.json'), encoding='utf-8'))['voces'][str(i)]
-    v = Voz('narradora'); partes = []; sr = 24000
+    v = Voz(q.get('banco') or cual(q['texto'], i)); partes = []; sr = 24000
     frases = [f.strip() for f in re.findall(r'[^.!?…]+[.!?…]+["»”]?|[^.!?…]+$', re.sub(r'\s+', ' ', q['texto'])) if f.strip()]
     juntas = []
     for f in frases:   # frases de 6 a 24 palabras: mas naturales que una a una

@@ -5,3 +5,4 @@ Voces propias, inventadas con palabras (Qwen3-TTS VoiceDesign, licencia Apache 2
 - Para usarla en un video: `"banco":"<id>"` en el personaje del reparto, igual que luz y chema.
 - Si una no gusta: borra su wav de `voces/_banco`, cambia `que` o pon `"semilla": 50` y haz push; sale otra.
 - No tocar luz, chema ni narradora: Sergio ya las aprobó.
+- La voz de cada video la elige Claude, no Sergio: reglas en `../GUIA.md`, «Qué voz lleva cada video».
