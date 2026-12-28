@@ -235,6 +235,17 @@
    "v": 1
   },
   {
+   "id": "513",
+   "titulo": "El lugar más silencioso del mundo",
+   "estilo": "historia-3d",
+   "estado": "Programado para el 30 de diciembre, 14:30",
+   "seg": 45,
+   "ancho": 0,
+   "mp4": "repo:salida-3d/513.mp4",
+   "img": "sala/p/513.jpg",
+   "v": 1
+  },
+  {
    "id": "856",
    "titulo": "González Camarena y la tele a color",
    "estilo": "biografia-3d",

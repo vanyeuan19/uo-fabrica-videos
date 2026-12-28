@@ -16,5 +16,5 @@ subprocess.run(['ffmpeg','-y','-loglevel','error','-f','f32le','-ar',str(SR),'-a
 s=open(f'ep{e}.js').read();s=re.sub(r'/\*G\*/.*?/\*G\*/',lambda _:'/*G*/'+json.dumps(G,ensure_ascii=False)+'/*G*/',s,flags=re.S);s=re.sub(r'/\*F\*/.*?/\*F\*/',f'/*F*/{FIN}/*F*/',s);
 tm=lambda q:round((FIN if q=='F' else G[int(q)][0])+0,2)
 cor=[0]+[round(G[i][0]-.14,2) for i in C['cortes']]+[FIN];s=re.sub(r'/\*C\*/.*?/\*C\*/',f'/*C*/{json.dumps(cor)}/*C*/',s);open(f'ep{e}.js','w').write(s)
-fx=[[n,round(tm(i)+d,2),*q] for n,i,d,*q in C['fx']]+[['whoosh',c,3000,.22] for c in cor[1:]]+[['ding',FIN+.1,.15]]
+fx=[[n,round(tm(i)+d,2),*((round(tm(q[0])+.2,2),*q[1:]) if n in('motor','aspira') else q)] for n,i,d,*q in C['fx']]+[['whoosh',c,3000,.22] for c in cor[1:]]+[['ding',FIN+.1,.15]]
 json.dump({'D':D,'fx':fx,'poster':round(tm(C['poster'][0])+C['poster'][1],2)},open(f'ep{e}.json','w'));print(e,'D',D,'FIN',FIN,cor);[print(i,*g) for i,g in enumerate(G)]
