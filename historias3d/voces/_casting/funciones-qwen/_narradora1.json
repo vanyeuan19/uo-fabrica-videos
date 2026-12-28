@@ -1,0 +1,111 @@
+{
+ "_ref": [
+  "banco",
+  "narradora"
+ ],
+ "cashbacka": {
+  "mos": 4.051,
+  "viva": 4.29,
+  "texto": 1.0,
+  "oye": " ¿Sabías que algunas compras te regresan una parte?",
+  "dur": 2.55
+ },
+ "cashbackb": {
+  "mos": 4.111,
+  "viva": 4.05,
+  "texto": 1.0,
+  "oye": " Si de todos modos ibas a comprar, que te regresen algo.",
+  "dur": 3.68
+ },
+ "cashback1": {
+  "mos": 4.222,
+  "viva": 4.73,
+  "texto": 0.982,
+  "oye": " Entra con tu cuenta, elige la tienda y compre como siempre en su página.",
+  "dur": 4.22
+ },
+ "cashback2": {
+  "mos": 4.177,
+  "viva": 3.72,
+  "texto": 1.0,
+  "oye": " Cuando la tienda confirma tu compra, recibes una parte en puntos.  Puede tardar semanas.",
+  "dur": 5.61
+ },
+ "cashback3": {
+  "mos": 4.408,
+  "viva": 4.28,
+  "texto": 1.0,
+  "oye": " No todas las tiendas participan.  Amazon y Mercado Libre no dan cashback.",
+  "dur": 4.6
+ },
+ "listaa": {
+  "mos": 4.326,
+  "viva": 4.5,
+  "texto": 1.0,
+  "oye": " ¿Quién quedó de comprar la leche?  Mejor hagan una sola lista.",
+  "dur": 3.67
+ },
+ "listab": {
+  "mos": 4.347,
+  "viva": 4.51,
+  "texto": 1.0,
+  "oye": " Una lista del súper para toda la familia.",
+  "dur": 2.68
+ },
+ "lista1": {
+  "mos": 4.433,
+  "viva": 3.92,
+  "texto": 1.0,
+  "oye": " Escribe lo que falta o empieza con una plantilla.",
+  "dur": 3.12
+ },
+ "lista2": {
+  "mos": 4.269,
+  "viva": 4.06,
+  "texto": 1.0,
+  "oye": " Compártela por WhatsApp. Todos agregan y tachan al momento.",
+  "dur": 3.84
+ },
+ "lista3": {
+  "mos": 4.209,
+  "viva": 4.03,
+  "texto": 1.0,
+  "oye": " Es gratis y la abres desde el celular.",
+  "dur": 2.38
+ },
+ "canalesa": {
+  "mos": 3.992,
+  "viva": 4.76,
+  "texto": 1.0,
+  "oye": " Hay ofertas que duran muy poquito, tú como te enteras.",
+  "dur": 3.28
+ },
+ "canalesb": {
+  "mos": 4.276,
+  "viva": 4.85,
+  "texto": 1.0,
+  "oye": " ¿Dónde ves las ofertas cuando salen?",
+  "dur": 2.05
+ },
+ "canales1": {
+  "mos": 4.39,
+  "viva": 3.67,
+  "texto": 1.0,
+  "oye": " Tenemos un canal de Telegram y otro de WhatsApp.",
+  "dur": 2.89
+ },
+ "canales2": {
+  "mos": 4.45,
+  "viva": 3.66,
+  "texto": 1.0,
+  "oye": " es gratis, nadie ve tu número y te sales cuando quieras.",
+  "dur": 3.92
+ },
+ "canales3": {
+  "mos": 4.43,
+  "viva": 4.57,
+  "texto": 1.0,
+  "oye": " Elige el que más uses y ahí te llegan.",
+  "dur": 2.43
+ }
+}
