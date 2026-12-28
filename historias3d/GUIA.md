@@ -150,3 +150,8 @@ Sergio pidió que esa sección esté siempre llena. Se hace todo con archivos de
 - **Cada video nuevo** (5xx, 8xx) con historia: ponlo AL FINAL de su serie en `historias/indice.py` (título de 4 a 8 palabras) y deja su portada en `historias/portadas/<id>.jpg` (480x720, recorte del video SIN letras ni subtítulos).
 - PENDIENTE del sí de Sergio, NO hacerlo todavía: que la tarea diaria de historias 3D agregue además una historia para leer al día (dos fuentes serias, dibujo original con `historias/arte.py`).
 - Al final: `python3 historias/indice.py`, push, y a la hora comprueba que https://ultraofertas.mx/historias/leer/<clave>/ abra.
+
+## Voz por frases con el banco (28 dic 2026, 513 a 515)
+- `reparto513.json` trae los tres guiones; `tiempos_rec.py <id>` junta las frases, pone tiempos, cortes y efectos (`fx_rec.json`) y el cierre del banco. Marca con `silencedetect` dónde pausa la voz dentro de una frase larga, para que el dibujo cambie ahí.
+- Si GitHub tiene la fila llena (20 trabajos a la vez), se arma en la nube de la sesión: `cap.py <id> video a b parte.mp4`, `sonido.py`, `armar.py`. Unos 15 a 20 min por video.
+- La imagen de historia sale de `poster`: que no caiga a media transición. Agrega cada video nuevo a `sala/cola.json` y su imagen a `sala/p/`.
