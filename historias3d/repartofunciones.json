@@ -1,0 +1,235 @@
+{
+ "id": "funciones",
+ "personajes": {
+  "luz1": {
+   "banco": "luz",
+   "voz": "A cute cheerful high-pitched cartoon character voice for a little girl in an animated family film, native Mexican accent, bright, joyful, excited.",
+   "muestra": "¡Miren, miren! ¡La estrella está brillando otra vez, y viene directo a mi casa!",
+   "viveza": 5.0,
+   "frases": {
+    "cuponesa": "¿Vas a pagar sin buscar cupón? ¡Espérame tantito!",
+    "cuponesb": "¡Antes de pagar, busca tu cupón!",
+    "cupones1": "Juntamos los cupones vigentes de muchas tiendas en un solo lugar.",
+    "cupones2": "Busca tu tienda, copia el código, y pégalo al pagar.",
+    "cupones3": "Y cuando un cupón se vence, lo quitamos.",
+    "regaloa": "¿No sabes qué regalar? ¡Yo te ayudo!",
+    "regalob": "¿Qué le regalo? ¡Siempre es la misma duda!",
+    "regalo1": "Responde cinco preguntas: para quién es, qué le gusta, y cuánto quieres gastar.",
+    "regalo2": "Te salen ideas de regalos, para que tú elijas.",
+    "regalo3": "Es rapidísimo, ¡y no cuesta nada!"
+   },
+   "tono": {
+    "cuponesa": "joyful, warm",
+    "cuponesb": "joyful, warm",
+    "cupones1": "friendly, clear, natural",
+    "cupones2": "friendly, clear, natural",
+    "cupones3": "friendly, clear, natural",
+    "regaloa": "joyful, warm",
+    "regalob": "joyful, warm",
+    "regalo1": "friendly, clear, natural",
+    "regalo2": "friendly, clear, natural",
+    "regalo3": "friendly, clear, natural"
+   }
+  },
+  "luz2": {
+   "banco": "luz",
+   "voz": "A cute cheerful high-pitched cartoon character voice for a little girl in an animated family film, native Mexican accent, bright, joyful, excited.",
+   "muestra": "¡Miren, miren! ¡La estrella está brillando otra vez, y viene directo a mi casa!",
+   "viveza": 5.0,
+   "frases": {
+    "historiasa": "¿Tienes un minuto? ¡Te cuento una historia!",
+    "historiasb": "¡Historias cortitas, para ver en tu celular!",
+    "historias1": "Hay inventos, récords, y cosas que no sabías.",
+    "historias2": "Vienen por series, y puedes seguir donde te quedaste.",
+    "historias3": "¡Y verlas es gratis!",
+    "paratia": "¿Y si primero vieras las ofertas que te gustan?",
+    "paratib": "¡Que tus ofertas se parezcan a ti!",
+    "parati1": "Entra a la portada, y acepta ver ofertas según tus gustos.",
+    "parati2": "Te ponemos primero las categorías y las tiendas que más abres.",
+    "parati3": "No vendemos tus datos, y lo puedes apagar cuando quieras."
+   },
+   "tono": {
+    "historiasa": "joyful, warm",
+    "historiasb": "joyful, warm",
+    "historias1": "friendly, clear, natural",
+    "historias2": "friendly, clear, natural",
+    "historias3": "friendly, clear, natural",
+    "paratia": "joyful, warm",
+    "paratib": "joyful, warm",
+    "parati1": "friendly, clear, natural",
+    "parati2": "friendly, clear, natural",
+    "parati3": "friendly, clear, natural"
+   }
+  },
+  "luz3": {
+   "banco": "luz",
+   "voz": "A cute cheerful high-pitched cartoon character voice for a little girl in an animated family film, native Mexican accent, bright, joyful, excited.",
+   "muestra": "¡Miren, miren! ¡La estrella está brillando otra vez, y viene directo a mi casa!",
+   "viveza": 5.0,
+   "frases": {
+    "tarjetasa": "¿Y si mandas algo más bonito que un mensaje?",
+    "tarjetasb": "¡Sorprende a alguien con una tarjeta animada!",
+    "tarjetas1": "Elige qué celebras, y el diseño que más te guste.",
+    "tarjetas2": "Escribe tu mensaje, y mándala por WhatsApp.",
+    "tarjetas3": "Se abre como un sobre, con animación y música. ¡Y es gratis!",
+    "mislinksa": "¿Compartes códigos de invitación? ¡Ponlos en un solo enlace!",
+    "mislinksb": "¡Junta todos tus códigos en una sola página!",
+    "mislinks1": "Crea tu página gratis, con tus códigos de invitación.",
+    "mislinks2": "Pon el enlace en tu perfil, ¡y listo!",
+    "mislinks3": "Y si te vas a registrar en una app, busca primero si hay código."
+   },
+   "tono": {
+    "tarjetasa": "joyful, warm",
+    "tarjetasb": "joyful, warm",
+    "tarjetas1": "friendly, clear, natural",
+    "tarjetas2": "friendly, clear, natural",
+    "tarjetas3": "friendly, clear, natural",
+    "mislinksa": "joyful, warm",
+    "mislinksb": "joyful, warm",
+    "mislinks1": "friendly, clear, natural",
+    "mislinks2": "friendly, clear, natural",
+    "mislinks3": "friendly, clear, natural"
+   }
+  },
+  "chema1": {
+   "banco": "chema",
+   "voz": "Mexican farmer around 66 from a small town, native rural Mexican accent, natural husky warm voice, talks like a real grandfather, a bit worried, friendly.",
+   "muestra": "¡Buenas noches, muchachos! ¡Qué bueno que los encuentro! Ando manejando desde bien temprano, con mis naranjas... ¿y ustedes qué hacen aquí, con este frío?",
+   "viveza": 4.8,
+   "frases": {
+    "alertasa": "¿Esperas a que baje de precio? Nosotros lo vigilamos por ti.",
+    "alertasb": "Ya no andes revisando el precio a cada rato.",
+    "alertas1": "Pega el enlace del producto, y escribe cuánto quieres pagar.",
+    "alertas2": "Revisamos el precio varias veces al día, en la mayoría de las tiendas.",
+    "alertas3": "Cuando llegue a tu precio, te avisamos por Telegram o por correo.",
+    "bloga": "¿Cuál pantalla te conviene? Eso también te lo explicamos.",
+    "blogb": "Antes de comprar, échale una leída.",
+    "blog1": "En el blog hay guías para elegir mejor, explicadas bien fácil.",
+    "blog2": "También noticias de ahorro, promociones bancarias, y viajes.",
+    "blog3": "Busca tu tema, y lo lees en unos minutos.",
+    "puntosa": "¿Te gusta compartir ofertas? Aquí sí cuenta.",
+    "puntosb": "Comparte una oferta, y sube de nivel.",
+    "puntos1": "Ganas puntos por publicar ofertas, comentar, o avisar que una ya terminó.",
+    "puntos2": "También por entrar cada día.",
+    "puntos3": "No tienes que comprar nada. Los puntos son para subir de nivel."
+   },
+   "tono": {
+    "alertasa": "friendly, clear, natural",
+    "alertasb": "friendly, clear, natural",
+    "alertas1": "friendly, clear, natural",
+    "alertas2": "friendly, clear, natural",
+    "alertas3": "friendly, clear, natural",
+    "bloga": "friendly, clear, natural",
+    "blogb": "friendly, clear, natural",
+    "blog1": "friendly, clear, natural",
+    "blog2": "friendly, clear, natural",
+    "blog3": "friendly, clear, natural",
+    "puntosa": "friendly, clear, natural",
+    "puntosb": "friendly, clear, natural",
+    "puntos1": "friendly, clear, natural",
+    "puntos2": "friendly, clear, natural",
+    "puntos3": "friendly, clear, natural"
+   }
+  },
+  "chema2": {
+   "banco": "chema",
+   "voz": "Mexican farmer around 66 from a small town, native rural Mexican accent, natural husky warm voice, talks like a real grandfather, a bit worried, friendly.",
+   "muestra": "¡Buenas noches, muchachos! ¡Qué bueno que los encuentro! Ando manejando desde bien temprano, con mis naranjas... ¿y ustedes qué hacen aquí, con este frío?",
+   "viveza": 4.8,
+   "frases": {
+    "monitora": "¿Será buena esa rebaja? Vamos a revisarla.",
+    "monitorb": "Miles de precios vigilados, en una sola página.",
+    "monitor1": "Vigilamos los precios de las tiendas más conocidas, todos los días.",
+    "monitor2": "Busca un producto, o pega su enlace.",
+    "monitor3": "Ahí ves las rebajas de hoy, y los precios más bajos que hemos registrado.",
+    "usaa": "¿Tienes familia en Estados Unidos? Pásale este dato.",
+    "usab": "Comprar en Estados Unidos, pero en español.",
+    "usa1": "Hicimos una página para buscar en varias tiendas de allá, en español.",
+    "usa2": "Hay ideas por temporada, y los precios vienen en dólares.",
+    "usa3": "Y la compra la haces directo con la tienda."
+   },
+   "tono": {
+    "monitora": "friendly, clear, natural",
+    "monitorb": "friendly, clear, natural",
+    "monitor1": "friendly, clear, natural",
+    "monitor2": "friendly, clear, natural",
+    "monitor3": "friendly, clear, natural",
+    "usaa": "friendly, clear, natural",
+    "usab": "friendly, clear, natural",
+    "usa1": "friendly, clear, natural",
+    "usa2": "friendly, clear, natural",
+    "usa3": "friendly, clear, natural"
+   }
+  },
+  "narradora1": {
+   "banco": "narradora",
+   "voz": "Mexican woman around 30, native Mexico City accent, relaxed natural human voice, chatting with a close friend at home, easy smile, normal conversational pace. Not a narrator, not an announcer.",
+   "muestra": "Oye, ¿te acuerdas de la casa de mi abuelita? Pues fíjate que ayer pasé por ahí, ¡y seguía igualita! Hasta la puerta azul... me dio mucho gusto, la verdad.",
+   "viveza": 4.5,
+   "frases": {
+    "cashbacka": "¿Sabías que algunas compras te regresan una parte?",
+    "cashbackb": "Si de todos modos ibas a comprar, que te regresen algo.",
+    "cashback1": "Entra con tu cuenta, elige la tienda, y compra como siempre, en su página.",
+    "cashback2": "Cuando la tienda confirma tu compra, recibes una parte en puntos. Puede tardar semanas.",
+    "cashback3": "No todas las tiendas participan. Amazon y Mercado Libre no dan cashback.",
+    "listaa": "¿Quién quedó de comprar la leche? Mejor hagan una sola lista.",
+    "listab": "Una lista del súper, para toda la familia.",
+    "lista1": "Escribe lo que falta, o empieza con una plantilla.",
+    "lista2": "Compártela por WhatsApp. Todos agregan y tachan al momento.",
+    "lista3": "Es gratis, y la abres desde el celular.",
+    "canalesa": "Hay ofertas que duran muy poquito. ¿Tú cómo te enteras?",
+    "canalesb": "¿Dónde ves las ofertas cuando salen?",
+    "canales1": "Tenemos un canal de Telegram, y otro de WhatsApp.",
+    "canales2": "Es gratis, nadie ve tu número, y te sales cuando quieras.",
+    "canales3": "Elige el que más uses, y ahí te llegan."
+   },
+   "tono": {
+    "cashbacka": "friendly, clear, natural",
+    "cashbackb": "friendly, clear, natural",
+    "cashback1": "friendly, clear, natural",
+    "cashback2": "friendly, clear, natural",
+    "cashback3": "friendly, clear, natural",
+    "listaa": "friendly, clear, natural",
+    "listab": "friendly, clear, natural",
+    "lista1": "friendly, clear, natural",
+    "lista2": "friendly, clear, natural",
+    "lista3": "friendly, clear, natural",
+    "canalesa": "friendly, clear, natural",
+    "canalesb": "friendly, clear, natural",
+    "canales1": "friendly, clear, natural",
+    "canales2": "friendly, clear, natural",
+    "canales3": "friendly, clear, natural"
+   }
+  },
+  "narradora2": {
+   "banco": "narradora",
+   "voz": "Mexican woman around 30, native Mexico City accent, relaxed natural human voice, chatting with a close friend at home, easy smile, normal conversational pace. Not a narrator, not an announcer.",
+   "muestra": "Oye, ¿te acuerdas de la casa de mi abuelita? Pues fíjate que ayer pasé por ahí, ¡y seguía igualita! Hasta la puerta azul... me dio mucho gusto, la verdad.",
+   "viveza": 4.5,
+   "frases": {
+    "boletina": "¿No quieres andar buscando ofertas? Que te lleguen al correo.",
+    "boletinb": "Un correo con ofertas, solo cuando hay algo nuevo.",
+    "boletin1": "Tú eliges qué recibir: cupones, promociones bancarias, u ofertas nuevas.",
+    "boletin2": "Son dos correos al día, como máximo. Si no hay novedades, no te escribimos.",
+    "boletin3": "Y te das de baja cuando quieras.",
+    "viajesa": "¿Ya tienes viaje, pero no sabes qué hacer allá?",
+    "viajesb": "¿Qué se puede hacer en tu próximo viaje?",
+    "viajes1": "Busca tu destino, y te salen tours, excursiones y actividades.",
+    "viajes2": "Ordénalos como quieras, y pon tu precio máximo.",
+    "viajes3": "Así comparas con calma, antes de reservar."
+   },
+   "tono": {
+    "boletina": "friendly, clear, natural",
+    "boletinb": "friendly, clear, natural",
+    "boletin1": "friendly, clear, natural",
+    "boletin2": "friendly, clear, natural",
+    "boletin3": "friendly, clear, natural",
+    "viajesa": "friendly, clear, natural",
+    "viajesb": "friendly, clear, natural",
+    "viajes1": "friendly, clear, natural",
+    "viajes2": "friendly, clear, natural",
+    "viajes3": "friendly, clear, natural"
+   }
+  }
+ }
+}
