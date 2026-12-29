@@ -36,22 +36,33 @@ class Q:
     def cuadro(s, t): a, b = s.cam, s.cam2 or s.cam; k = sm(-.3, s.dur+.3, t); q = [tuple(AR(x, float)*(1-k)+AR(y, float)*k) for x, y in zip(a[:2], b[:2])]; return q[0], q[1], a[2]*(1-k)+b[2]*k, .004*ruido(t)
     def estilo(s, t): return s.est
 # ---------- el guajolote ----------
-def guajolote(p, g, pose, e=1., idx=120):
+nm_ = G.nm
+def guajolote(p, g, pose, e=1., idx=120, alas=False):
     """Licenciado. pose(t) -> dict(giro, sube, ladea, ojo, alto): solo mueve cuello y cabeza"""
-    R = AR3(g); p = V(*p); W = lambda v: p+(np.asarray(v, float)*e)@R.T; ro = lambda t: np.vstack([np.c_[R*e, p], [0, 0, 0, 1]])
+    fp = p if callable(p) else (lambda t, a=V(*p): a); fg = g if callable(g) else (lambda t: g)
+    def ma_(t): q = pose(t); return AR3(fg(t))@rotx(q.get('cuerpo', 0))@roty(q.get('rueda', 0)), V(*fp(t))
+    def W(t, v): R, p = ma_(t); return p+(np.asarray(v, float)*e)@R.T
+    def ro(t): R, p = ma_(t); return np.vstack([np.c_[R*e, p], [0, 0, 0, 1]])
+    def pa_(t, l): q = pose(t).get('paso'); return V(0, 0, 0) if q is None else V(0, -.08*cos(q+(0 if l > 0 else pi)), max(0, sin(q+(0 if l > 0 else pi)))*.05)
     c1, c2, cl = '#8a5140', '#c07a48', '#fff0cf'
     v, F, n = G.esc_(lambda X, Y, Z: G.su(G.su(G.el(X, Y, Z, (0, .04, .40), (.21, .27, .22)), G.el(X, Y, Z, (0, -.12, .47), (.15, .15, .17)), .10), G.el(X, Y, Z, (0, .26, .46), (.12, .14, .10)), .08), (-.4, .4, -.5, .6, .05, .8), 70); G.malla('gcu', v, F, n, mat(c1), idx, ro)
     for l in (-1, 1):
-        v, F, n = G.esc_(lambda X, Y, Z: G.el(X, Y, Z, (l*.20, .06, .40), (.05, .20, .13)), (-.4, .4, -.4, .5, .1, .7), 50); G.malla('gala', v, F, n, mat(c2), idx+1, ro); tubo('gpata', lambda t, l=l: (W([(l*.08, .02, .22), (l*.08, .03, .12), (l*.08, .0, .02)]), np.full(3, .016*e)), mat('#f08a4a'), 8, idx+2, 'personas')
-        for a in (-.6, 0, .6): tubo('gdedo', lambda t, l=l, a=a: (W([(l*.08, .0, .02), (l*.08+.09*sin(a), -.09*cos(a), .012)]), AR([.015, .008])*e), mat('#f08a4a'), 8, idx+2, 'personas')
+        v, F, n = G.esc_(lambda X, Y, Z: G.el(X, Y, Z, (l*.20, .06, .40), (.05, .20, .13)), (-.4, .4, -.4, .5, .1, .7), 50); G.malla('gala', v, F, n, mat(c2), idx+1, ro); tubo('gpata', lambda t, l=l: (W(t, V(0, 0, 0)+AR([(l*.08, .02, .22), (l*.08, .03, .12), (l*.08, .0, .02)])+pa_(t, l)*AR([0, .5, 1])[:, None]), np.full(3, .016*e)), mat('#f08a4a'), 8, idx+2, 'personas')
+        for a in (-.6, 0, .6): tubo('gdedo', lambda t, l=l, a=a: (W(t, AR([(l*.08, .0, .02), (l*.08+.09*sin(a), -.09*cos(a), .012)])+pa_(t, l)), AR([.015, .008])*e), mat('#f08a4a'), 8, idx+2, 'personas')
+    for l in (-1, 1) if alas else ():   # alas abiertas: plumas en abanico
+        for i in range(9):
+            for j, (u0, u1, k_) in enumerate(((.0, .72, c2), (.72, 1., cl))):
+                def pl(t, l=l, i=i, u0=u0, u1=u1):
+                    ab = pose(t).get('abre', 0); a = (-.25+1.35*i/8)*ab+.9*(1-ab); d = V(l*cos(a), sin(a), .0); d = nm_(d+V(0, 0, pose(t).get('alza', .1)*ab*1.)); la = nm_(np.cross(d, (0, 0, 1))); L_ = (.30+.36*ab)*(1-.05*i); b = V(l*.19, .02+.03*i, .47); u = np.linspace(u0, u1, 5); w = .062*np.sqrt(np.clip(1-((u-.6)/.45)**2, .03, 1)); return W(t, np.stack([b+d*L_*u[:, None]+la*w[:, None]*s_-V(0, 0, .10)*(u[:, None]**2)*ab+V(0, 0, .006*i) for s_ in (-1, 1)], 1).reshape(-1, 3))
+                din('gpluma', pl, mat(k_), [(r*2, r*2+1, r*2+3, r*2+2) for r in range(4)], idx+1, 'personas')
     for i in range(13):   # cola de abanico: tres franjas por pluma
         a = -1.25+2.5*i/12; d = V(sin(a), .30, cos(a)); d /= np.linalg.norm(d); b = V(0, .30, .42); lat = np.cross(d, (0, 1, 0)); lat /= np.linalg.norm(lat)
         for j, (u0, u1, k) in enumerate(((.05, .62, c2), (.62, .78, '#2a1a34'), (.78, .97, cl))):
             u = np.linspace(u0, u1, 8); w = .075*np.sqrt(np.clip(1-((u-.55)/.46)**2, .02, 1))*(.35+.9*u); q = np.stack([b+d*.50*u[:, None]+lat*w[:, None]*s_+V(0, .012*(i % 2), 0) for s_ in (-1, 1)], 1).reshape(-1, 3); G.malla('gcola', q, [(r*2, r*2+1, r*2+3, r*2+2) for r in range(7)], None, mat(k), idx+3+j, ro)
     def cz(t):
         q = dict(giro=0, sube=0, ladea=0, ojo=.55, alto=0, ade=0); q.update(pose(t)); C = V(q['ade']*sin(q['giro']), -.27-q['ade'], .82+q['alto']); return q, C
-    def mc(t): q, C = cz(t); M = np.eye(4); M[:3, :3] = R@AR3(q['giro'])@rotx(q['sube'])@roty(q['ladea'])*e; M[:3, 3] = W(C); return M
-    tubo('gcuello', lambda t: (W(suaviza([V(0, -.16, .50), V(0, -.27, .60), V(0, -.27, .72)*.5+cz(t)[1]*.5-V(0, 0, .02), cz(t)[1]+V(0, .01, .0)], 12)), np.linspace(.085, .048, 12)*e), mat('#7fb8d6'), 14, idx+7, 'personas')
+    def mc(t): q, C = cz(t); M = np.eye(4); R = ma_(t)[0]; M[:3, :3] = R@AR3(q['giro'])@rotx(q['sube'])@roty(q['ladea'])*e; M[:3, 3] = W(t, C); return M
+    tubo('gcuello', lambda t: (W(t, suaviza([V(0, -.16, .50), V(0, -.27, .60), V(0, -.27, .72)*.5+cz(t)[1]*.5-V(0, 0, .02), cz(t)[1]+V(0, .01, .0)], 12)), np.linspace(.085, .048, 12)*e), mat('#7fb8d6'), 14, idx+7, 'personas')
     v, F, n = G.esc_(lambda X, Y, Z: G.su(G.el(X, Y, Z, (0, 0, 0), (.075, .088, .078)), G.el(X, Y, Z, (0, -.06, -.02), (.05, .05, .042)), .03), (-.15, .15, -.2, .15, -.15, .15), 50); G.malla('gcab', v, F, n, mat('#9fd0e6'), idx+8, mc)
     G.malla('gpico', anillos(bez((0, -.09, -.01), (0, -.14, 0), (0, -.18, -.01), (0, -.20, -.055), 9), AR([.036, .036, .034, .030, .026, .021, .015, .010, .003]), k=10, eje=(1, 0, 0)), caras(9, 10), None, mat('#ffb63a'), idx+9, mc)
     G.malla('gmoco', anillos(bez((.0, -.09, .05), (.02, -.17, .06), (.058, -.19, .0), (.052, -.165, -.10), 10), AR([.014, .02, .022, .023, .023, .022, .021, .020, .017, .006]), k=10, eje=(1, 0, 0)), caras(10, 10), None, mat('#ff3b4a'), idx+10, mc)
@@ -161,3 +172,116 @@ def arranca(g):
     for k, v in P.PL.items(): 
         if k in D_: v.dur = D_[k]
     if g['__name__'] == '__main__': P.corre(int(sys.argv[1]), sys.argv[2], *map(int, sys.argv[3:8]))
+# ---------- escenarios de la serie ----------
+def quieto(dz): return lambda t: 0
+def disco3(c, r, nor, m, idx, n=36, grupo='fondo'):
+    nor = nm_(V(*nor)); u = nm_(np.cross(nor, (0, 0, 1.) if abs(nor[2]) < .9 else (1., 0, 0))); w = np.cross(nor, u); a = np.arange(n)*2*pi/n; return obj('disco', V(*c)+r*(np.cos(a)[:, None]*u+np.sin(a)[:, None]*w), [tuple(range(n))], m, idx, False, grupo=grupo)
+def torre_reloj(p, e=1., hora=11, idx=150, luz=1.1, mins=0):
+    """torre de Cielo Alto; la cara del reloj mira a -Y. hora puede ser función de t"""
+    x, y, z = p; m, q = mat('#9a80b4'), mat('#a34a7a'); caja('tbase', (x, y, z+3.0*e), (2.3*e, 2.3*e, 6*e), m, idx); caja('tcorn', (x, y, z+6.1*e), (2.7*e, 2.7*e, .28*e), q, idx+1); caja('tcab', (x, y, z+7.4*e), (2.35*e, 2.35*e, 2.4*e), m, idx+2); caja('tcor2', (x, y, z+8.7*e), (2.8*e, 2.8*e, .26*e), q, idx+1); torno('ttecho', [(1.75*e, 0), (1.35*e, .5*e), (.6*e, 1.6*e), (.12*e, 2.3*e), (.03*e, 2.9*e)], (x, y, z+8.8*e), mat('#2fb7b0'), 8, idx+3)
+    caja('tpta', (x, y-1.16*e, z+1.0*e), (.95*e, .08*e, 2.0*e), mat('#5b2350'), idx+4); yf = y-1.19*e; c = (x, yf, z+7.4*e); disco3((x, yf, c[2]), 1.02*e, (0, -1, 0), q, idx+4, 40); disco3((x, yf-.03*e, c[2]), .90*e, (0, -1, 0), mat('#ffe9b0', luz=luz), idx+5, 40)
+    for i in range(12): a = i*pi/6; r = .76*e; b = .035*e if i % 3 else .06*e; caja('tmarca', (x+r*sin(a), yf-.05*e, c[2]+r*cos(a)), (b, .02*e, b*2.2), mat('#3a1f4a'), idx+6)
+    h = hora if callable(hora) else (lambda t: hora)
+    def ag(L_, w, f, k): din('taguja', lambda t: V(x, yf-(.06+.015*k)*e, c[2])+AR([(q_*cos(f(t))+r_*sin(f(t)), 0, -q_*sin(f(t))+r_*cos(f(t))) for q_, r_ in ((-w, -.12*e), (w, -.12*e), (w*.5, L_), (-w*.5, L_))]), mat('#3a1f4a'), [(0, 1, 2, 3)], idx+7, 'fondo')
+    ag(.46*e, .055*e, lambda t: h(t)*pi/6, 0); ag(.70*e, .038*e, lambda t: h(t)*2*pi, 1)
+    return c
+def losas(x0, x1, y0, y1, n=160, z=-.045, col='#6f5694', piso='#8a6fa8', sem=4):
+    caja('piso', ((x0+x1)/2, (y0+y1)/2, z-.255), (x1-x0+30, y1-y0+30, .5), mat(piso), 33); r = np.random.default_rng(sem); v = []; f = []
+    for i in range(n): x, y, e = r.uniform(x0, x1), r.uniform(y0, y1), r.uniform(.10, .24); k = len(v); v += [(x+e*1.3*cos(a), y+e*sin(a), z) for a in np.arange(7)*2*pi/7]; f.append(tuple(range(k, k+7)))
+    obj('laja', v, f, mat(col), 34, False)
+def plaza(hora=11, luces=True, mins=0):
+    """la plaza vista desde -Y: torre al fondo, casas en herradura, papel picado"""
+    losas(-7, 7, -5, 9); C = ('#e8826a', '#4aa3b8', '#f0b25a', '#e0608f', '#fbe3bd', '#9a6fd0')
+    for i, (x, y, r, w, h) in enumerate(((-6.6, 9.5, .25, 4, 4.2), (6.6, 9.5, -.25, 4, 3.8), (-8.4, 5.2, 1.2, 4, 3.6), (8.4, 5.2, -1.2, 4, 4.4), (-9.2, .8, 1.5, 4, 4.0), (9.2, .8, -1.5, 4, 3.5), (-3.3, 12.4, 0, 3.4, 3.4), (3.5, 12.4, 0, 3.6, 4.2))): N.casa((x, y, -.1), (w, 3, h), C[i % 6], r, luz=(i % 3 != 1) if luces else None)
+    c = torre_reloj((0, 9.2, 0), 1., hora); [farol((x, y, -.05), 2.2) for x, y in ((-3.4, 5.4), (3.4, 5.4), (-5.2, 1.4), (5.2, 1.4))]
+    N.picado((-6.8, 8, 4.3), (-1.1, 8.0, 5.6), 11, sem=1); N.picado((1.1, 8.0, 5.6), (6.8, 8, 4.3), 11, sem=3); return c
+def gente(L, idx=300):
+    """lista de (ropa, pose(t))"""
+    return [Gente(p, idx+50*i, **r) for i, (r, p) in enumerate(L)]
+def poste_(v): return lambda t, v=v: E0(t, **(v(t) if callable(v) else v))
+CASA = {**CERCA, 'gan': 1.62, 'sombra': '#6a4a8a', 'media': '#c88a9a', 'claro': '#ffe2b0', 'niebla': (60, 400, 0), 'rimk': .2, 'pielt': (.90, 1.20, 1.5)}
+def cuarto(abierta=False):
+    """casa del abuelo por dentro: pared del fondo en y=2.2, puerta a la derecha, ventana a la izquierda"""
+    W_ = mat('#d98a6a'); caja('pared', (-2.1, 2.3, 1.5), (3.6, .1, 3.4), W_, 31); caja('pared', (2.65, 2.3, 1.5), (1.5, .1, 3.4), W_, 31); caja('pared', (.80, 2.3, 2.75), (2.3, .1, .9), W_, 31); caja('pared', (.03, 2.3, 1.2), (.70, .1, 2.4), W_, 31); caja('pared', (1.70, 2.3, 1.2), (.52, .1, 2.4), W_, 31); [caja('jamba', (x, 2.24, 1.15), (.09, .14, 2.3), mat('#5a3040'), 35) for x in (.40, 1.42)]; caja('dintel', (.91, 2.24, 2.32), (1.12, .14, .10), mat('#5a3040'), 35); abierta or [caja('puerta', (.91, 2.27, 1.15), (.96, .06, 2.3), mat('#17857f'), 37), caja('perilla', (1.28, 2.21, 1.1), (.06, .06, .06), mat('#f0b25a'), 38)]+[caja('tabla', (.91, 2.23, z), (.80, .03, .06), mat('#0f6a66'), 38) for z in (.45, 1.15, 1.85)]; caja('lado', (-3.0, 0, 1.5), (.1, 6, 3.4), mat('#c4705a'), 32); caja('lado', (3.3, 0, 1.5), (.1, 6, 3.4), mat('#c4705a'), 32); caja('techo', (0, 0, 3.2), (7, 6, .1), mat('#7a4a5a'), 33); caja('piso', (0, 0, -.05), (7, 6, .1), mat('#8a5a6a'), 34)
+    [caja('viga', (x, 0, 3.05), (.16, 6, .2), mat('#5a3040'), 35) for x in (-2, -.6, .8, 2.2)]; caja('marco', (-1.35, 2.22, 1.75), (1.05, .08, 1.05), mat('#17a59c'), 36); caja('cielo', (-1.35, 2.17, 1.75), (.88, .04, .88), mat('#2a2a7a', luz=.8), 37); caja('cruz', (-1.35, 2.14, 1.75), (.05, .03, .88), mat('#17a59c'), 36); caja('cruz', (-1.35, 2.14, 1.75), (.88, .03, .05), mat('#17a59c'), 36)
+    caja('repisa', (-2.0, 2.12, 1.05), (.9, .28, .05), mat('#7a4a3a'), 38); [torno('jarro', [(.05*k, 0), (.09*k, .06*k), (.10*k, .14*k), (.06*k, .20*k), (.07*k, .24*k)], (x, 2.1, 1.08), mat(c), 16, 39) for x, k, c in ((-2.3, 1.1, '#4aa3b8'), (-2.0, .8, '#f0b25a'), (-1.75, 1.3, '#e0608f'))]
+    N.picado((-2.9, 2.0, 2.9), (3.2, 2.0, 2.9), 13, sem=2)
+def mesa(p=(0, .6, 0), w=1.5):
+    x, y, z = p; caja('mesa', (x, y, z+.72), (w, .75, .06), mat('#a8623a'), 41); [caja('pata', (x+a*(w/2-.08), y+b*.3, z+.35), (.07, .07, .70), mat('#7a4228'), 42) for a in (-1, 1) for b in (-1, 1)]
+def lampara(p, on=None, idx=64):
+    """farol de mesa; on(t) apaga el foco"""
+    x, y, z = p; torno('lamb', [(.09, 0), (.09, .03), (.06, .05)], p, mat('#3a2a5e'), 14, idx); o = torno('lamv', [(.06, .05), (.085, .12), (.085, .20), (.05, .28)], p, mat('#ffc45a', luz=1.8), 14, idx+1); torno('lamt', [(.07, .28), (.05, .33), (.012, .38)], p, mat('#3a2a5e'), 14, idx); return o
+# ---------- piezas rígidas que se mueven juntas ----------
+def rig(n, v, F, m, idx, M, suave=False, uv=None): o = obj(n, v, F, m, idx, suave, grupo='personas', uv=uv); G.MOV.append((o, M)); return o
+CJ = [(3, 2, 1, 0), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)]
+def rcaja(n, c, s, m, idx, M, rot=0): x, y, z = [q/2 for q in s]; v = AR([[a*x, b*y, d*z] for d in (-1, 1) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))]); return rig(n, v@AR3(rot).T+AR(c), CJ, m, idx, M)
+def rtubo(n, P_, r, m, idx, M, k=10): P_ = AR(P_, float); return rig(n, anillos(P_, np.broadcast_to(r, len(P_)), k=k), caras(len(P_), k), m, idx, M, True)
+def bolas(L, n=1):
+    """muchas bolitas en una malla: (x, y, z, r)"""
+    v, F = N.ico(n); vs = []; fs = []; k = 0
+    for x, y, z, r in L: vs.append(v*r+AR([x, y, z])); fs.append(F+k); k += len(v)
+    return np.vstack(vs), np.vstack(fs)
+def Mt(p, g=0, inc=0, rol=0): M = np.eye(4); M[:3, :3] = AR3(g)@roty(inc)@rotx(rol); M[:3, 3] = p; return M
+def letrero(txt, W_=512, H_=160, col='#fff1d0', fondo='#c4246f', borra=0.):
+    import cairo; s = cairo.ImageSurface(cairo.FORMAT_ARGB32, W_, H_); c = cairo.Context(s); rgb = lambda h: [int(h[i:i+2], 16)/255 for i in (1, 3, 5)]; c.set_source_rgb(*rgb(fondo)); c.paint(); c.select_font_face('DejaVu Serif', cairo.FONT_SLANT_ITALIC, cairo.FONT_WEIGHT_BOLD); c.set_font_size(H_*.72); e = c.text_extents(txt); c.move_to((W_-e.width)/2-e.x_bearing, H_*.74); c.set_source_rgb(*rgb(col)); c.show_text(txt)
+    if borra: c.set_source_rgb(*rgb(fondo)); R = random.Random(3); [(c.arc(W_*R.uniform(borra, 1), H_*R.uniform(.05, .95), R.uniform(10, 34), 0, 7), c.fill()) for _ in range(70)]
+    return np.frombuffer(s.get_data(), np.uint8).reshape(H_, W_, 4)[..., [2, 1, 0, 3]].copy()
+def trajinera(M, idx=170, vela=None, arco=True, media=0, letra='Lupita', borra=.53):
+    """la Lupita. M(t) matriz; vela(t) 0 a 1 cuánto se infla (None = sin vela). media: 1 proa, -1 popa, 0 entera"""
+    x = np.linspace(-2.1, 2.1, 22); x = x if not media else x[x*media > -.1]; u = np.abs(x)/2.1; zb = .55*u**3; zt = .40+.62*u**3; w = .74*(1-.22*u**4); v = np.stack([np.stack([x, s_*w*k, z], -1) for s_, k, z in ((-1, 1, zt), (-1, .90, zb), (1, .90, zb), (1, 1, zt), (1, .88, zt), (1, .80, zb+.08), (-1, .80, zb+.08), (-1, .88, zt))], 1).reshape(-1, 3); rig('casco_', v, caras(len(x), 8), mat('#c4506f'), idx, M)
+    for s_ in (-1, 1): rtubo('borda', np.stack([x, s_*w*.95, zt+.01], -1), .045, mat('#e8b04a'), idx+1, M); rtubo('franja', np.stack([x, s_*w*.965, zb+(zt-zb)*.42], -1), .028, mat('#17a59c'), idx+2, M)
+    for q in (-1.15, 0, 1.15): 
+        if not media or q*media > 0: rcaja('banca', (q, 0, .34), (.26, 1.22, .05), mat('#8a5a4a'), idx+3, M)
+    if media != -1 and letra:
+        im = imagen('nom'+letra+str(borra), letrero(letra, borra=borra)); 
+        q = AR([(-.62, -.762, .10), (.62, -.762, .10), (.62, -.772, .40), (-.62, -.772, .40)]); q = q if not media else q+V(.75, .02, .02); rig('nombre', q, [(0, 1, 2, 3)], mat(img=im), idx+4, M, uv=[(0, 0), (1, 0), (1, 1), (0, 1)])
+    if arco and media != -1:
+        a = np.linspace(0, pi, 20); P_ = np.stack([np.full(20, 1.62), .62*np.cos(a), .75+1.25*np.sin(a)**.8], -1); P_ = np.vstack([[(1.62, .62, .55)], P_, [(1.62, -.62, .55)]]); rtubo('arco', P_, .05, mat('#7a4a5a'), idx+5, M); R = random.Random(5); C = ('#d98a5a', '#b06a8a', '#c8a06a')
+        for j in range(3): v, F = bolas([(1.62+R.uniform(-.09, .09), p[1]+R.uniform(-.07, .07), p[2]+R.uniform(-.07, .07), R.uniform(.05, .095)) for i, p in enumerate(P_[1:-1]) for _ in range(2) if (i+_) % 3 == j]); rig('flor', v, F, mat(C[j]), idx+6, M)
+    if vela is not None:
+        rtubo('mastil', [(-.25, 0, .3), (-.25, 0, 1.6), (-.25, 0, 3.0)], .045, mat('#7a4a5a'), idx+5, M); rtubo('verga', [(-.25, -.95, 2.9), (-.25, 0, 2.95), (-.25, .95, 2.9)], .03, mat('#7a4a5a'), idx+5, M); C = ('#ff3d86', '#ffb52e', '#17c2b2', '#a24fe0'); q = 12; r_ = 5
+        for k in range(4):
+            def f(t, k=k):
+                h = vela(t); y = np.linspace(-.92, .92, q); z = np.linspace(2.88-.45*k, 2.88-.45*(k+1)+.02, r_); Y, Zz = np.meshgrid(y, z); e = np.sin(pi*(Y+.92)/1.84)*np.sin(pi*np.clip((2.95-Zz)/2.0, 0, 1))**.7; X_ = -.25+(.75*h+.05*sin(5*t)+.06*np.sin(6*t+3*Y+2*Zz)*(1.3-h))*e; p = np.stack([X_, Y, Zz], -1).reshape(-1, 3); m = M(t); return p@m[:3, :3].T+m[:3, 3]
+            din('vela', f, mat(C[k]), [(i*q+j, i*q+j+1, (i+1)*q+j+1, (i+1)*q+j) for i in range(r_-1) for j in range(q-1) if not (i in (1, 2) and j in (1, 4, 6, 9))], idx+8, 'personas')
+def en(M, p): return tuple(M[:3, :3]@V(*p)+M[:3, 3])
+def nubecitas(x0=-9, x1=9, y0=-3, y1=16, z=-1.15, paso=1.45, sem=3, hueco=None, lejos=True):
+    m = mat('#ffffff'); hu = lambda x, y: (hueco(x, y) if hueco else 0)+.55*float(sm(1.0, -2.5, y)); L = N.mar(m, x0, x1, y0, y1, z, paso, sem, hueco=hu); lejos and N.mar(m, -90, 90, y1+4, 420, -9, 11, 5, crece=.0032); return L
+def hilo(f, r=.012, idx=74, col='#2fe0b0', luz=.6): tubo('hilo', lambda t: (lambda P_: (P_, np.full(len(P_), r)))(f(t)), mat(col, luz=luz), 6, idx, 'ondas')
+def remo(per, t, l=1): pass
+# ---------- dentro de la nube y el pueblo de abajo ----------
+NUBE = {**BASE, 'trazo': '#4a3a8a', 'pielt': (.92, 1.15, 1.32), 'sombra': '#9a8ad0', 'media': '#d8ccf4', 'claro': '#fffaf0', 'rimc': '#ffffff', 'rimk': .35, 'gan': 1.22, 'sol': None, 'niebla': (7, 34, .92), 'nieblac': '#eee6ff', 'estrellas': 0, 'cirros': None, 'cielo': [(-1, '#cabff0'), (-.2, '#e6dcfc'), (.3, '#f6f0ff'), (1, '#ffffff')], 'pal': {20: ('#cdc2ee', '#f1eaff', '#ffffff', '#ddd2f6')}, 'suaves': (20, 70), 'sin_rim': (20, 70), 'corte': (.12, .16), 'corte2': (.60, .66)}
+BAJO = {**BASE, 'trazo': '#0c1626', 'pielt': (.92, 1.16, 1.42), 'sombra': '#4c6684', 'media': '#8aa6b0', 'claro': '#ffe6b8', 'rimc': '#a8f0e0', 'rimk': .30, 'gan': 1.55, 'sol': None, 'niebla': (12, 110, .72), 'nieblac': '#4d6c78', 'estrellas': 0, 'cirros': None, 'cielo': [(-1, '#3e5a66'), (-.05, '#5f828a'), (.10, '#6f949a'), (.40, '#48646f'), (1, '#33495a')], 'pal': {20: ('#3c5464', '#5a7884', '#86a4a8', '#4c6874')}, 'suaves': (20, 70, 76), 'sin_rim': (20, 70, 76), 'corte': (.12, .16), 'corte2': (.60, .66)}
+def lluvia(caja_, n=260, vel=11., largo=.42, r=.006, idx=76, luz=.55):
+    R = np.random.default_rng(6); a, b = AR(caja_[0], float), AR(caja_[1], float); p0 = R.uniform(0, 1, (n, 3)); d = V(-.07, 0, -1)*largo; w = V(r, 0, 0)
+    def fn(t): z = (p0[:, 2]-t*vel/(b-a)[2]) % 1; q = a+np.stack([p0[:, 0], p0[:, 1], z], -1)*(b-a); return np.stack([q-w, q+w, q+d+w, q+d-w], 1).reshape(-1, 3)
+    return din('lluvia', fn, mat('#cfeaf0', luz=luz), [(i*4, i*4+1, i*4+2, i*4+3) for i in range(n)], idx, 'ondas')
+def tapa(z=16, x=90, y0=-20, y1=200, paso=11, sem=4, m=None, hueco=None):
+    """el techo de nubes visto desde abajo"""
+    L = N.mar(m or mat('#ffffff'), -x, x, y0, y1, z, paso, sem, crece=.003)
+    for o in L: s_ = o.scale; o.scale = (s_[0], s_[1], -s_[2]*.8); o.location.z = z+(hueco(o.location.x, o.location.y) if hueco else 0)
+    return L
+CAB = ('#8fa3a8', '#a8a0b0', '#9ab0a0', '#b0a898', '#8898b0')
+def casa_b(p, w=2.4, h=2.2, d=2.2, rot=0, c=0, idx=31, luz=True):
+    """casa de abajo: techo de dos aguas y el farol arriba"""
+    p = V(*p); R = AR3(rot); caja('casa', p+V(0, 0, h/2), (w, d, h), mat(CAB[c % 5]), idx, rot); e = .22; q = AR([(-w/2-e, -d/2-e, h), (w/2+e, -d/2-e, h), (w/2+e, d/2+e, h), (-w/2-e, d/2+e, h), (-w/2-e, 0, h+.42*d), (w/2+e, 0, h+.42*d)])@R.T+p; obj('techo', q, [(0, 1, 5, 4), (2, 3, 4, 5), (0, 4, 3), (1, 2, 5), (3, 2, 1, 0)], mat('#5a6a86'), idx+1, False)
+    for s_ in (-1, 1): caja('vent', p+R@V(s_*w*.27, -d/2-.02, h*.55), (w*.18, .05, h*.28), mat('#ffca5c', luz=1.2) if luz and (c+s_) % 3 else mat('#33405e'), idx+2, rot)
+    caja('pta', p+R@V(0, -d/2-.02, h*.33), (w*.20, .05, h*.66), mat('#4a4058'), idx+3, rot); t = p+R@V(0, 0, h+.42*d); caja('palo', t+V(0, 0, .18), (.06, .06, .4), mat('#3a3a5a'), idx+4); v, F = bolas([(0, 0, 0, .17)], 2); obj('farolt', v+t+V(0, 0, .50), F, mat('#ffd27a', luz=1.7), 65); torno('tapita', [(.16, 0), (.10, .08), (.01, .14)], t+V(0, 0, .60), mat('#3a3a5a'), 10, idx+4)
+def hongo(p, e=1., c='#cfe0e0', idx=47, luz=0, m=None):
+    p = V(*p); obj('tallo', anillos(bez(p, p+V(.02, 0, .12)*e, p+V(-.02, 0, .22)*e, p+V(0, 0, .32)*e, 7), np.linspace(.055, .040, 7)*e, k=9), caras(7, 9), mat('#e6ddd0'), idx); torno('sombr', [(.03*e, -.02*e), (.19*e, -.05*e), (.215*e, 0), (.18*e, .09*e), (.10*e, .15*e), (.01*e, .17*e)], p+V(0, 0, .32*e), m or mat(c, luz=luz), 16, idx+1)
+def pozo(p, e=1., idx=48):
+    x, y, z = p; torno('brocal', [(.62*e, 0), (.62*e, .62*e), (.72*e, .64*e), (.72*e, .74*e), (.50*e, .74*e), (.50*e, .1*e), (.01, .08*e)], p, mat('#8a96a8'), 18, idx); [caja('poste', (x+s_*.62*e, y, z+1.15*e), (.09*e, .09*e, 1.0*e), mat('#5a4a5a'), idx+1) for s_ in (-1, 1)]; obj('tejadito', V(*p)+e*AR([(-.85, -.5, 1.6), (.85, -.5, 1.6), (.85, .5, 1.6), (-.85, .5, 1.6), (-.85, 0, 2.05), (.85, 0, 2.05)]), [(0, 1, 5, 4), (2, 3, 4, 5), (0, 4, 3), (1, 2, 5), (3, 2, 1, 0)], mat('#5a6a86'), idx+2, False)
+def valle(casas=True, sem=3, y0=6, calle=1.9, n=6, charcos=True):
+    """calle del pueblo de abajo, vista hacia +Y"""
+    caja('piso', (0, 20, -.30), (80, 90, .5), mat('#4a665e'), 33); caja('camino', (0, 16, -.045), (calle*1.7, 60, .02), mat('#6a7a7c'), 34); R = random.Random(sem)
+    if casas:
+        for l in (-1, 1):
+            for i in range(n): casa_b((l*(calle+1.5+R.uniform(0, .5)), y0-4+i*3.7+R.uniform(-.3, .3), -.05), R.uniform(2.2, 2.9), R.uniform(1.9, 2.7), 2.4, -l*pi/2*0+R.uniform(-.1, .1), i+(l > 0)*2)
+        for i in range(26): x, y = R.uniform(-16, 16), R.uniform(16, 46); abs(x) > 4 and casa_b((x, y, R.uniform(-.1, .4)), R.uniform(2, 2.8), R.uniform(1.8, 2.6), 2.2, R.uniform(-.4, .4), i)
+    for i in range(34): l = R.choice((-1, 1)); hongo((l*(calle*.88+R.uniform(0, .35)), R.uniform(-1.5, 16), -.05), R.uniform(.5, 1.3), ('#d8e4e0', '#c8c0dc', '#e8d8c0')[i % 3])
+    if charcos:
+        for i in range(12): x, y, e = R.uniform(-1.2, 1.2), R.uniform(-1, 12), R.uniform(.18, .5); a = np.arange(16)*2*pi/16; obj('charco', np.stack([x+e*1.5*np.cos(a), y+e*.7*np.sin(a), np.full(16, -.028)], -1), [tuple(range(16))], mat('#a8c4c8'), 35, False)
+FAN = '#dfe0ff'
+def fantasma(pose, idx=400, **r): return Gente(pose, idx, fantasma=FAN, **r)
+def conchita(per, f, e=.2, idx=82, col='#f4f0ff'):
+    q = G.torno_v([(.02, 0), (.10, .25), (.30, .60), (.26, .78), (.10, .95), (.01, 1.1)], 14)[:, [2, 1, 0]]; G.malla('conchita', q, caras(6, 14), None, mat(col, luz=.6), idx, f)

@@ -28,7 +28,7 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libxkbcommon0 libsm6 libice6 libcairo2-dev pkg-config >/dev/null
           pip install -q "bpy==5.3.1" numpy OpenEXR opencv-python-headless pycairo scipy scikit-image
           cd historias3d/serie-ballena; read CAP ESC MU PL RID < pedido.txt || true; [ "$PL" = - ] && PL=; mkdir -p sal; S="$PWD/sal"; cd c$CAP
-          python3 parte.py "$S" ${{ matrix.p }} 20 $ESC $MU $PL | grep -E "CUADRO|Error"; ls "$S" | wc -l
+          python3 ../comun/parte.py "$S" ${{ matrix.p }} 20 $ESC $MU $PL | grep -E "CUADRO|Error"; ls "$S" | wc -l
       - uses: actions/upload-artifact@v4
         with:
           name: f${{ matrix.p }}
@@ -45,6 +45,7 @@ jobs:
             historias3d/corto-anime
             historias3d/serie-ballena
             historias3d/voces/b01
+            historias3d/voces/bal
             historias3d/voces/cierre
             v4/cierre
       - id: q
@@ -69,6 +70,6 @@ jobs:
           retention-days: 5
       - run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; pip install -q numpy pillow opencv-python-headless scipy; read CAP X < historias3d/serie-ballena/pedido.txt
-          mkdir -p salida-3d; python3 historias3d/serie-ballena/c$CAP/montaje.py "$PWD/cuadros" "$PWD/salida-3d/b$CAP.mp4"
+          mkdir -p salida-3d; R="$PWD"; (cd historias3d/serie-ballena/c$CAP; python3 ../comun/montaje.py "$R/cuadros" "$R/salida-3d/b$CAP.mp4")
           git config user.name Claude && git config user.email claude@ultraofertas.mx
           git add --sparse -f salida-3d/b$CAP.mp4 && git commit -qm "Ballena, capítulo $CAP" && for i in 1 2 3 4 5 6 7 8; do git pull -q --rebase && git push -q && break; sleep $((RANDOM%6+3)); done
