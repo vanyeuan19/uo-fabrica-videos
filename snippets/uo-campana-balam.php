@@ -24,8 +24,8 @@ function uocb_banner($n) {
 }
 add_action('template_redirect', function () {
     $v = isset($_GET['verbalam']) && current_user_can('manage_options'); if (!$v && get_option('uocb_banner') !== '1') { return; }
-    if (parse_url((string) ($_SERVER['REQUEST_URI'] ?? ''), PHP_URL_PATH) !== '/') { return; }
+    if (parse_url((string) ($_SERVER['REQUEST_URI'] ?? ''), PHP_URL_PATH) !== '/' || strtolower((string) ($_SERVER['HTTP_HOST'] ?? '')) !== 'ultraofertas.mx') { return; }
     if ($v) { nocache_headers(); }
     ob_start(function ($h) use ($v) { $m = 'aria-label="Lo más destacado">'; $i = strpos($h, $m); if ($i === false || strpos($h, 'class="bcb"') !== false) { return $h; } $i += strlen($m); $n = (int) wp_date('z') % 2; return substr($h, 0, $i) . uocb_banner($n) . ($v ? uocb_banner(1 - $n) : '') . substr($h, $i); });
-}, 0);
+}, -9997); /* antes que la portada (837), que termina en su propio gancho */
 }
