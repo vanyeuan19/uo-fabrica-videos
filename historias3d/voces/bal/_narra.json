@@ -1,0 +1,90 @@
+{
+ "_ref": [
+  "banco",
+  "amparo"
+ ],
+ "0201": {
+  "mos": 4.17,
+  "viva": 3.5,
+  "texto": 0.921,
+  "oye": " Son las 11 de la mañana y sigue siendo de noche.",
+  "dur": 3.66
+ },
+ "0301": {
+  "mos": 4.286,
+  "viva": 4.53,
+  "texto": 1.0,
+  "oye": " Esa noche, Alba salió a buscar a una ballena.",
+  "dur": 3.3
+ },
+ "0401": {
+  "mos": 4.326,
+  "viva": 4.6,
+  "texto": 1.0,
+  "oye": " Nadie sabe que hay dentro de una nube.  Alba, ahora sí.",
+  "dur": 4.29
+ },
+ "0501": {
+  "mos": 4.001,
+  "viva": 3.68,
+  "texto": 1.0,
+  "oye": " debajo de las nubes donde nadie se había asomado, vivía alguien.",
+  "dur": 4.73
+ },
+ "0601": {
+  "mos": 4.106,
+  "viva": 4.77,
+  "texto": 1.0,
+  "oye": " Había dos caracoles, uno arriba y otro abajo.",
+  "dur": 3.89
+ },
+ "0701": {
+  "mos": 4.209,
+  "viva": 4.48,
+  "texto": 0.883,
+  "oye": " Un secreto pesa más cuando se guarda 60 años.",
+  "dur": 3.56
+ },
+ "0801": {
+  "mos": 4.4,
+  "viva": 3.57,
+  "texto": 1.0,
+  "oye": " La ballena no se fue, estaba cuidando algo.",
+  "dur": 3.53
+ },
+ "0901": {
+  "mos": 4.326,
+  "viva": 4.73,
+  "texto": 0.966,
+  "oye": " Doña Ingracia, por fin, atrapó al sol.",
+  "dur": 3.23
+ },
+ "1001": {
+  "mos": 4.25,
+  "viva": 4.17,
+  "texto": 1.0,
+  "oye": " Dos pueblos y un solo sol.",
+  "dur": 2.33
+ },
+ "1101": {
+  "mos": 4.033,
+  "viva": 4.46,
+  "texto": 1.0,
+  "oye": " A veces lo que se rompe se puede bordar.",
+  "dur": 2.44
+ },
+ "1201": {
+  "mos": 4.348,
+  "viva": 4.0,
+  "texto": 1.0,
+  "oye": " Ese día pasó algo que nadie había visto nunca.",
+  "dur": 3.37
+ },
+ "1211": {
+  "mos": 4.239,
+  "viva": 4.16,
+  "texto": 1.0,
+  "oye": " Dicen que en este pueblo, el sol no sale solo, y es cierto, lo traen entre todos.",
+  "dur": 6.26
+ }
+}
