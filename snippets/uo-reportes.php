@@ -32,7 +32,7 @@ function uorp_lee($id) { global $wpdb; return $wpdb->get_row($wpdb->prepare('SEL
 function uorp_ruta($u) {
     $u = (string) $u; $h = wp_parse_url($u, PHP_URL_HOST); if ($h && !in_array($h, array('ultraofertas.mx', 'www.ultraofertas.mx'), true)) { return ''; } $p = (string) wp_parse_url($u, PHP_URL_PATH); if ($p === '' || $p[0] !== '/') { return ''; }
     parse_str((string) wp_parse_url($u, PHP_URL_QUERY), $q); $k = array(); foreach (array('ver', 'pr') as $x) { if (isset($q[$x]) && is_string($q[$x]) && preg_match('/^[\w:.\-|]{1,60}$/', $q[$x])) { $k[$x] = $q[$x]; } }
-    $p = sanitize_text_field(rawurldecode($p)); return mb_substr(preg_replace(array('/[\w.\-]+@[\w\-]+\.\w+/', '~[A-Za-z0-9_\-]{40,}~'), '…', $p) . ($k ? '?' . http_build_query($k) : ''), 0, 200);
+    $p = sanitize_text_field(rawurldecode($p)); return mb_substr(preg_replace(array('/[\w.\-]+@[\w\-]+\.\w+/', '~[A-Za-z0-9_]{32,}~'), '…', $p) . ($k ? '?' . http_build_query($k) : ''), 0, 200);
 }
 function uorp_aparato($app, $an) {
     $a = (string) ($_SERVER['HTTP_USER_AGENT'] ?? ''); $q = preg_match('/iPhone/', $a) ? 'iPhone' : (preg_match('/iPad/', $a) ? 'iPad' : (preg_match('/Android/', $a) ? (strpos($a, 'Mobile') !== false ? 'Celular Android' : 'Tableta Android') : (preg_match('/Windows/', $a) ? 'Computadora con Windows' : (preg_match('/Macintosh/', $a) ? 'Mac' : (preg_match('/CrOS|Linux/', $a) ? 'Computadora' : 'Otro aparato')))));
@@ -219,7 +219,7 @@ J; }
 
 /* ---------- fallas que el sitio nota solo ---------- */
 function uorp_vigila() { return uorp_on() && !get_option('uorp_fallas_off') && get_option('uorp_v') === '1'; }
-function uorp_limpio($t) { $t = str_replace(array(ABSPATH, home_url()), '', strtok((string) $t, "\n")); $t = preg_replace(array('/[\w.+\-]+@[\w\-]+\.\w+/', '/\?[^\s:)]*/', '/\d{7,}/', '~[A-Za-z0-9_\-]{36,}~', '/([\'"])(?:(?!\1).){40,}\1/'), '…', $t); return mb_substr(trim(sanitize_text_field($t)), 0, 220); }
+function uorp_limpio($t) { $t = str_replace(array(ABSPATH, home_url()), '', strtok((string) $t, "\n")); $t = preg_replace(array('/[\w.+\-]+@[\w\-]+\.\w+/', '/\?[^\s:)]*/', '/\d{7,}/', '~[A-Za-z0-9_]{32,}~', '/([\'"])(?:(?!\1).){40,}\1/'), '…', $t); return mb_substr(trim(sanitize_text_field($t)), 0, 220); }
 function uorp_bot() { return (bool) preg_match('/bot|crawl|spider|slurp|facebookexternalhit|curl|python|wget|headless|lighthouse|monitor|preview|^$/i', (string) ($_SERVER['HTTP_USER_AGENT'] ?? '')); }
 /* clase 4 enlace roto · 5 servidor · j JavaScript. Cada persona cuenta una vez al día por falla (las de servidor, cada 10 minutos) */
 function uorp_falla($cl, $que, $donde, $grupo = '') {
