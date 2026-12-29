@@ -523,7 +523,8 @@
             "wa": "ok",
             "wah": "ok",
             "youtube UltraOfertasMX": "ERROR Automatic publishing to YouTube is not available on the Free plan right now. Use notification scheduling (Notify Me) ins",
-            "tiktok ultraofertas.mx": "sent https://tiktok.com/@ultraofertas.mx/video/7724550225200827700"
+            "tiktok ultraofertas.mx": "sent https://tiktok.com/@ultraofertas.mx/video/7724550225200827700",
+            "youtube ProductosTop by UltraOfertas": "ERROR Automatic publishing to YouTube is not available on the Free plan right now. Use notification scheduling (Notify Me) ins"
         },
         "703": {
             "tg": "ok",
@@ -589,7 +590,7 @@
             "wa": "ok",
             "wah": "ok",
             "youtube ProductosTop by UltraOfertas": "ERROR Automatic publishing to YouTube is not available on the Free plan right now. Use notification scheduling (Notify Me) ins",
-            "tiktok ultraofertas.mx": "sending "
+            "tiktok ultraofertas.mx": "sent https://tiktok.com/@ultraofertas.mx/video/7724862491406175506"
         },
         "300": {
             "youtube UltraOfertasMX": "ERROR You have already scheduled the maximum number of posts YouTube allows in a day (1). Please consider scheduling this post",
@@ -972,9 +973,16 @@
             "n": 1,
             "ok": 1,
             "t": "2026-12-30 11:30"
+        },
+        "863": {
+            "k": "9058d29c810b2534ef8c29d6fc924beb",
+            "n": 1,
+            "ok": 1,
+            "t": "2026-12-30 20:45"
         }
     },
     "registro": [
+        "2026-12-29 18:05 · #863 programado",
         "2026-12-29 18:00 · #862 programado",
         "2026-12-28 18:11 · #861 programado",
         "2026-12-28 18:06 · #860 programado",
@@ -998,7 +1006,6 @@
         "2026-12-28 02:51 · #513 programado",
         "2026-12-27 20:11 · #512 programado",
         "2026-12-27 19:51 · #511 programado",
-        "2026-12-27 19:37 · #512 voz: lista",
-        "2026-12-27 19:32 · #512 voz: ERROR voz: gemini-2.5-flash-preview-tts: 429 | gemini-3.1-flash-tts-preview: 429 | gemini-2.5-pro-preview-tts: 429"
+        "2026-12-27 19:37 · #512 voz: lista"
     ]
 }
