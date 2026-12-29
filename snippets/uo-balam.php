@@ -1,5 +1,5 @@
 /**
- * UO-BALAM v4.1 (29 dic 2026) · El asistente Balam: ventana nueva y datos del monitor actual.
+ * UO-BALAM v4.1.1 (29 dic 2026) · El asistente Balam: ventana nueva y datos del monitor actual.
  * Sergio, 29 dic 03:00: «no me gusta el diseño cuando se abre… más de acuerdo al Balam y al diseño que tenemos ahorita en el sitio» y «no sé si está tomando los datos actualizados».
  * Antes (fragmento 93, apagado y guardado): comparaba con el primer precio que vio el sitio hace meses y no miraba el monitor nuevo ni los cupones.
  * Ahora: mejores precios y ofertas nuevas de uomon3_lista (852), cupones vigentes de uocu_lista (846) y buscador con uomon3_busca. Mercado Libre sale con uoep_ml (882).
@@ -16,7 +16,7 @@ function uobal_dir() { $u = wp_upload_dir(); return array($u['basedir'] . '/bala
 /* una tarjeta del monitor en lo mínimo que pinta Balam */
 function uobal_item($x) {
     $u = (string) ($x['u'] ?? ''); if ($u === '' || (float) ($x['p'] ?? 0) <= 0 || empty($x['i'])) { return null; }
-    if (strpos($u, 'mercadolibre.com.mx') !== false && function_exists('uoep_ml')) { $l = uoep_ml($u); if ($l !== '') { $u = $l; } elseif (function_exists('uoep_pide') && ($k = uoep_idml($u)) !== '') { uoep_pide($k, $u); } }
+    if (strpos($u, 'mercadolibre.com.mx') !== false && function_exists('uoep_ml')) { $l = uoep_ml($u); if ($l !== '') { $u = $l; } elseif (function_exists('uoep_pide') && ($k = uoep_idml($u)) !== '') { uoep_pide($k, $u); return null; } } /* Sergio: Mercado Libre siempre con meli.la; se pide y sale en la siguiente búsqueda */
     if (preg_match('~//[^/]*shein\.com~i', $u) && strpos($u, 'onelink') === false && function_exists('uoep_shein') && ($l = uoep_shein($u)) !== '') { $u = $l; }
     $n = (string) ($x['n'] ?? ''); $n = preg_match('/^(Bajó|Antes|Precio|Calificación)/u', $n) ? $n : '';
     return array('t' => html_entity_decode((string) $x['t'], ENT_QUOTES, 'UTF-8'), 'u' => $u, 'i' => (string) $x['i'], 'p' => round((float) $x['p'], 2), 'a' => round((float) ($x['a'] ?? 0), 2), 'd' => (int) ($x['d'] ?? 0), 's' => (string) ($x['s'] ?? ''), 'n' => $n, 'e' => empty($x['ext']) ? 0 : 1, 'k' => (string) ($x['ck'] ?? ''));
@@ -54,10 +54,10 @@ add_action('uobal_ev', function () { if (!get_option('uo_pausa_trabajos')) { uob
 add_action('init', function () { if (!wp_next_scheduled('uobal_ev')) { wp_schedule_event(time() + 60, 'uobal_30', 'uobal_ev'); } });
 /* ---------- preguntas con palabras normales ---------- */
 function uobal_regalos() { return array(
-    'mama' => array('mamá', array('perfume mujer', 'bolsa', 'freidora de aire', 'secadora')), 'papa' => array('papá', array('reloj', 'herramienta', 'bocina', 'cartera')), 'novia' => array('novia', array('perfume mujer', 'bolsa', 'audífonos', 'collar')), 'esposa' => array('esposa', array('perfume mujer', 'bolsa', 'reloj mujer')),
+    'mama' => array('mamá', array('perfume mujer', 'bolsa mujer', 'freidora de aire', 'secadora')), 'papa' => array('papá', array('reloj', 'herramienta', 'bocina', 'cartera')), 'novia' => array('novia', array('perfume mujer', 'bolsa mujer', 'audífonos', 'collar')), 'esposa' => array('esposa', array('perfume mujer', 'bolsa mujer', 'reloj mujer')),
     'novio' => array('novio', array('reloj', 'audífonos', 'tenis', 'perfume hombre')), 'esposo' => array('esposo', array('reloj', 'bocina', 'perfume hombre')), 'nino' => array('niño', array('lego', 'hot wheels', 'nerf', 'balón')), 'nina' => array('niña', array('muñeca', 'barbie', 'lego', 'mochila')), 'bebe' => array('bebé', array('juguete bebé', 'peluche', 'pañales')),
     'hijo' => array('hijo', array('lego', 'audífonos', 'tenis')), 'hija' => array('hija', array('muñeca', 'lego', 'mochila')), 'abuela' => array('abuela', array('cobija', 'cafetera', 'pantuflas')), 'abuelo' => array('abuelo', array('cobija', 'bocina', 'pantuflas')), 'amiga' => array('amiga', array('perfume mujer', 'termo', 'audífonos')), 'amigo' => array('amigo', array('audífonos', 'termo', 'bocina')),
-    'hermana' => array('hermana', array('audífonos', 'bolsa', 'maquillaje')), 'hermano' => array('hermano', array('audífonos', 'tenis', 'bocina')), 'maestra' => array('maestra', array('termo', 'agenda', 'bolsa')), 'maestro' => array('maestro', array('termo', 'agenda', 'cartera')), 'perro' => array('perro', array('juguete perro', 'cama perro')), 'gato' => array('gato', array('rascador', 'cama gato'))); }
+    'hermana' => array('hermana', array('audífonos', 'bolsa mujer', 'maquillaje')), 'hermano' => array('hermano', array('audífonos', 'tenis', 'bocina')), 'maestra' => array('maestra', array('termo', 'agenda', 'bolsa')), 'maestro' => array('maestro', array('termo', 'agenda', 'cartera')), 'perro' => array('perro', array('juguete perro', 'cama perro')), 'gato' => array('gato', array('rascador', 'cama gato'))); }
 function uobal_cifra($n, $mil) { $n = (float) str_replace(array(',', ' '), '', $n); return $mil !== '' ? $n * 1000 : $n; }
 function uobal_lee($txt) { /* q: búsquedas (varias = cualquiera), min, max, tienda, para */
     $t = ' ' . trim(preg_replace('/\s+/', ' ', preg_replace('/[^a-z0-9$.,\- ]+/', ' ', mb_strtolower(remove_accents($txt))))) . ' '; $o = array('q' => array(), 'min' => 0, 'max' => 0, 'tienda' => '', 'para' => '', 'txt' => ''); $N = '\$? ?(\d[\d,]*(?:\.\d+)?) ?(mil\b)?(?: ?(?:pesos|varos|mxn))?';
@@ -74,7 +74,7 @@ function uobal_lee($txt) { /* q: búsquedas (varias = cualquiera), min, max, tie
     $h = array(); if ($o['para'] !== '') { $h[] = $o['para'] === 'regalar' ? 'Ideas para regalar' : ($w ? '«' . $wt . '» para tu ' . $o['para'] : 'Ideas para tu ' . $o['para']); } if ($o['min']) { $h[] = 'desde $' . number_format($o['min']); } if ($o['max']) { $h[] = 'hasta $' . number_format($o['max']); } if ($o['tienda'] !== '') { $h[] = 'en ' . $o['tienda']; } if ($h && $o['para'] === '' && $w) { array_unshift($h, '«' . $wt . '»'); } $o['txt'] = implode(' ', $h); return $o;
 }
 function uobal_pal($q) { return array_values(array_filter(array_map(function ($x) { return mb_strlen($x) > 4 ? preg_replace('/(es|s)$/u', '', $x) : $x; }, preg_split('/\s+/u', mb_strtolower($q))), 'strlen')); }
-function uobal_va($y, $w, $o) { $n = strtolower(remove_accents($y['t'])); foreach ($w as $z) { if (!preg_match('/\b' . preg_quote(strtolower(remove_accents($z)), '/') . '/', $n)) { return false; } } return (!$o['max'] || $y['p'] <= $o['max']) && (!$o['min'] || $y['p'] >= $o['min']) && ($o['tienda'] === '' || mb_strtolower($y['s']) === mb_strtolower($o['tienda'])); }
+function uobal_va($y, $w, $o) { $n = strtolower(remove_accents($y['t'])); if (preg_match('/\b(perros?|gatos?|mascotas?)\b/', $n) && !preg_match('/perr|gat|mascot/', strtolower(remove_accents(implode(' ', $o['q']) . ' ' . $o['para'])))) { return false; } foreach ($w as $z) { if (!preg_match('/\b' . preg_quote(strtolower(remove_accents($z)), '/') . '/', $n)) { return false; } } return (!$o['max'] || $y['p'] <= $o['max']) && (!$o['min'] || $y['p'] >= $o['min']) && ($o['tienda'] === '' || mb_strtolower($y['s']) === mb_strtolower($o['tienda'])); }
 function uobal_pregunta() { return mb_substr(trim(sanitize_text_field(wp_unslash((string) ($_GET['q'] ?? '')))), 0, 120); }
 function uobal_local($o) { /* lo publicado y lo que vigila el monitor */
     $r = array(); $ya = array(); $n = count($o['q']); $tope = $n > 1 ? 4 : 10;
@@ -86,22 +86,22 @@ function uobal_local($o) { /* lo publicado y lo que vigila el monitor */
 }
 /* directo de las tiendas, con las mismas API del bot: Amazon (tarjeta con la hora del precio) y AliExpress. Mercado Libre y Walmart no dan búsqueda por API. */
 function uobal_tiendas($o) {
-    $r = array(); $q = array_slice($o['q'], 0, count($o['q']) > 1 ? 2 : 1); $s = $o['tienda']; if (get_option('uobal_api_off')) { return $r; }
-    foreach ($q as $b) { $w = uobal_pal($b); $n = 0; $max = count($q) > 1 ? 3 : 6;
+    $r = array(); $q = array_slice($o['q'], 0, count($o['q']) > 1 ? 2 : 1); $s = $o['tienda']; if (get_option('uobal_api_off')) { return $r; } $t0 = microtime(true); $corta = function () { return 6; }; add_filter('http_request_timeout', $corta, 99);
+    foreach ($q as $b) { if (microtime(true) - $t0 > 6) { break; } $w = uobal_pal($b); $n = 0; $max = count($q) > 1 ? 3 : 6;
         if (($s === '' || $s === 'Amazon') && function_exists('ru_amazon_search_items') && !get_option('uocod_amazon_off')) {
             try { $a = ru_amazon_search_items($b, 10); } catch (\Throwable $e) { $a = array(); }
             foreach (is_array($a) ? $a : array() as $it) { if ($n >= $max || !preg_match('~/(?:dp|gp/product)/([A-Z0-9]{10})~i', (string) ($it['url'] ?? ''), $m)) { continue; } $u = 'https://www.amazon.com.mx/dp/' . strtoupper($m[1]); $l = function_exists('uoamz_normaliza') ? (string) uoamz_normaliza($u) : ''; if ($l === '') { continue; }
                 $y = uobal_item(array('t' => wp_strip_all_tags((string) $it['title']), 'u' => $l, 'i' => (string) ($it['image'] ?? ''), 'p' => (float) preg_replace('/[^0-9.]/', '', str_replace(',', '', (string) ($it['price'] ?? ''))), 's' => 'Amazon', 'n' => 'Precio de Amazon a las ' . wp_date('H:i') . '; puede cambiar', 'ext' => 1, 'ck' => $u)); if ($y && uobal_va($y, array(), $o)) { $r[] = $y; $n++; } } }
-        if (($s === '' || $s === 'AliExpress') && class_exists('UOPM_Aliexpress_Adapter') && function_exists('uomon3_enlace')) { $c = 0;
+        if (($s === '' && count($q) === 1 && microtime(true) - $t0 < 5 || $s === 'AliExpress') && class_exists('UOPM_Aliexpress_Adapter') && function_exists('uomon3_enlace')) { $c = 0;
             try { $ad = new UOPM_Aliexpress_Adapter(); $a = $ad->discover($b, 'LAST_VOLUME_DESC', 30); } catch (\Throwable $e) { $a = array(); }
             foreach (is_array($a) ? $a : array() as $it) { if ($c >= ($s === '' ? 3 : 8)) { break; } if (empty($it['price']) || strtoupper((string) ($it['currency'] ?? 'MXN')) !== 'MXN' || !empty($it['rating']) && (float) $it['rating'] < 90 || function_exists('uoali2_feo') && uoali2_feo((string) ($it['title'] ?? ''))) { continue; } $l = uomon3_enlace((string) ($it['url'] ?? '')); if ($l === '') { continue; }
                 $id = (string) ($it['product_id'] ?? ''); $y = uobal_item(array('t' => (string) $it['title'], 'u' => $l, 'i' => (string) ($it['image'] ?? ''), 'p' => (float) $it['price'], 's' => 'AliExpress', 'n' => 'Precio de AliExpress a las ' . wp_date('H:i') . '; puede cambiar', 'ext' => 1, 'ck' => $id !== '' ? 'https://es.aliexpress.com/item/' . $id . '.html' : '')); if ($y && uobal_va($y, $w, $o)) { $r[] = $y; $c++; } } } }
-    return array_slice($r, 0, 9);
+    remove_filter('http_request_timeout', $corta, 99); return array_slice($r, 0, 9);
 }
 function uobal_ip() { return (string) ($_SERVER['HTTP_CF_CONNECTING_IP'] ?? $_SERVER['REMOTE_ADDR'] ?? ''); }
 function uobal_tope($k, $n, $seg) { return !function_exists('uorg_tope') || uorg_tope('bal' . $k, $n, $seg); }
 /* ---------- lectura con modelos gratuitos ---------- */
-function uobal_ia_modelos() { return array(array('g', 'gemini-3.1-flash-lite'), array('g', 'gemini-flash-lite-latest'), array('c', '@cf/meta/llama-3.3-70b-instruct-fp8-fast'), array('c', '@cf/meta/llama-4-scout-17b-16e-instruct')); }
+function uobal_ia_modelos() { return array(array('g', 'gemini-flash-lite-latest'), array('g', 'gemini-3.1-flash-lite'), array('c', '@cf/meta/llama-3.3-70b-instruct-fp8-fast'), array('c', '@cf/meta/llama-4-scout-17b-16e-instruct')); }
 function uobal_ia($txt, $o) { /* devuelve la lectura mejorada o null; nunca lanza error */
     if (get_option('uobal_ia_off') || get_option('uo_pausa_trabajos') || count(preg_split('/\s+/u', trim($txt))) < 3 || preg_match('/@|\d{6,}/', str_replace(array(' ', ',', '-'), '', $txt))) { return null; } /* sin correos ni teléfonos */
     $k = 'uobal_ia_' . md5(mb_strtolower($txt)); $j = get_transient($k); if ($j === 'no') { return null; }
