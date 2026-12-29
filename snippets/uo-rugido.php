@@ -1,5 +1,5 @@
 /**
- * UO-RUGIDO v1.1.3 (29 dic 2026) · Votos «El rugido de Balam» en las ofertas publicadas y en las del monitor.
+ * UO-RUGIDO v1.1.4 (29 dic 2026) · Votos «El rugido de Balam» en las ofertas publicadas y en las del monitor.
  * Sergio (29 dic, 09:36): «usa el de Balam. Pero que no robe tanto espacio en cada tarjeta… en todos lados en donde aparezca cualquier oferta». Diseño elegido: https://claude.ai/artifact/8cHxdwb1h7UNujJV61fZRR
  * v1.1 (Sergio, 29 dic 09:50: «no me gustó eso de solo la carita porque no se entiende»; 09:52, sobre el diseño: «Así me gustaba, pero donde dice miau y gur que tenga las caritas correspondientes»):
  *   en las tarjetas, barrita con texto («¿Ruge o no?», «Ruge 312», «Miau 9») que al tocarla se abre ahí mismo en «Miau» y «¡Grrr!»; en el detalle, los dos botones con su carita.
@@ -117,7 +117,7 @@ function clavepr(h){try{return new URL(h,location.href).searchParams.get("pr")||
 function cada(s,f){D.querySelectorAll(s).forEach(function(e){if(e.dataset.rug)return;e.dataset.rug="1";f(e)})}
 function busca(){
 cada(".o[data-id]",function(o){var a=o.querySelector(".ac"),t=o.querySelector(".tx");if(t&&/^\d+$/.test(o.dataset.id)){var b=boton("p"+o.dataset.id);t.appendChild(b)}});
-cada(".uom2-card",function(o){var h=o.querySelector('a[href*="pr="]'),k=h&&clavepr(h.href),n=o.querySelector("a[href]"),z=o.querySelector(".uom2-body");if(!k)k=slug(n?n.href:o.href||"");if(k&&z){var g=z.querySelector(".uom2-btn"),b=boton(k);b.style.marginBottom="8px";z.insertBefore(b,g||null)}});
+cada(".uom2-card",function(o){var h=o.querySelector('a[href*="pr="]'),k=o.dataset.k||h&&clavepr(h.href),n=o.querySelector("a[href]"),z=o.querySelector(".uom2-body");if(!k)k=slug(n?n.href:o.href||"");if(k&&z){var g=z.querySelector(".uom2-btn"),b=boton(k);b.style.marginBottom="8px";z.insertBefore(b,g||null)}});
 cada("li.dc[data-id]",function(o){var t=o.querySelector(".dt");if(t)t.appendChild(boton("p"+o.dataset.id))});
 cada("#uo-grid .uo-card",function(o){var k=slug(o.href||""),i=o.querySelector(".uo-info");if(k&&i)i.appendChild(boton(k))});
 cada("#uocat .up>a",function(o){var k=slug(o.href);if(k)o.appendChild(boton(k))});

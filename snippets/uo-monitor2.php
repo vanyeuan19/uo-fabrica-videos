@@ -80,7 +80,7 @@ function uomon2_post_card($pid) {
     if ($p <= 0) { return null; }
     $d = ($a > $p) ? (int) round(100 - $p * 100 / $a) : 0;
     $lg = function_exists('uofi_logo_de') ? uofi_logo_de($pid) : null;
-    return array('t' => get_the_title($pid), 'u' => get_permalink($pid), 'i' => $img, 'p' => $p, 'a' => $a > $p ? $a : 0, 'd' => $d,
+    return array('pid' => (int) $pid, 't' => get_the_title($pid), 'u' => get_permalink($pid), 'i' => $img, 'p' => $p, 'a' => $a > $p ? $a : 0, 'd' => $d,
         's' => $lg ? $lg['n'] : '', 'l' => $lg ? $lg['i'] : '', 'x' => '', 'v' => (int) get_post_meta($pid, 'rehub_views', true),
         'f' => get_post_time('U', true, $pid), 'n' => trim((string) get_post_meta($pid, '_notice_custom', true)));
 }
@@ -202,14 +202,35 @@ function uomon2_buscar($q) {
     return $r;
 }
 
+/* 29 dic (Sergio, 10:02): misma tarjeta en portada y monitor; abajo guardar, avísame y compartir, y «Copiar cupón» solo si la oferta trae cupón */
+function uomon2_llaves($items) {
+    global $wpdb; $sl = array(); foreach ($items as $i => $k) { $items[$i] += array('pid' => 0, 'kv' => '', 'kg' => '', 'cu' => ''); if (empty($k['pid']) && empty($k['ext']) && preg_match('~^https://ultraofertas\.mx/([a-z0-9\-]{8,200})/$~', (string) $k['u'], $m)) { $sl[$m[1]] = $i; $items[$i]['sl'] = $m[1]; } }
+    if ($sl) { $in = implode(',', array_map(function ($x) { return "'" . esc_sql($x) . "'"; }, array_keys($sl))); $ids = array(); foreach ((array) $wpdb->get_results("SELECT ID, post_name FROM {$wpdb->posts} WHERE post_type='post' AND post_status='publish' AND post_name IN ($in)") as $f) { $ids[$f->post_name] = (int) $f->ID; } foreach ($items as $i => $k) { if (isset($k['sl'], $ids[$k['sl']])) { $items[$i]['pid'] = $ids[$k['sl']]; } } }
+    $p = array_filter(array_column($items, 'pid')); if ($p) { update_meta_cache('post', array_values(array_unique($p))); }
+    foreach ($items as $i => $k) { $c = (string) ($k['ck'] ?? ''); if ($c === '' && preg_match('/[?&]producto=([A-Za-z0-9_\-]{6,40})/', (string) $k['u'], $m)) { $c = $m[1]; }
+        if ($k['pid']) { if ($c === '') { $c = (string) get_post_meta($k['pid'], '_uom5_k', true); $c = $c === 'no' ? '' : $c; } $u = trim((string) get_post_meta($k['pid'], 'rehub_offer_product_coupon', true)); $items[$i]['cu'] = strlen($u) <= 30 ? $u : ''; }
+        $items[$i]['kv'] = $c; $items[$i]['kg'] = $k['pid'] ? (string) $k['pid'] : $c; }
+    return $items;
+}
+function uomon2_fila_botones($k) {
+    static $js = false; $i = function ($d) { return '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24">' . $d . '</svg>'; }; $al = $k['kv'] !== '' && function_exists('uomon4_pantalla') && uomon4_on() ? home_url('/ofertas/?ver=alertas&pr=' . rawurlencode($k['kv'])) : '';
+    $h = ($k['cu'] !== '' ? '<button type="button" class="uom2-cu" data-cu="' . esc_attr($k['cu']) . '">Copiar cupón</button>' : '') . '<div class="uom2-ac">' . ($k['kg'] !== '' ? '<button type="button" data-a="g" aria-label="Guardar oferta" aria-pressed="false">' . $i('<path d="M6 3.500h12V21l-6-4.500L6 21z"/>') . '<span>Guardar</span></button>' : '') . ($al !== '' ? '<a rel="nofollow" href="' . esc_url($al) . '" aria-label="Historial de precio y aviso si baja">' . $i('<path d="M6.500 16.500V11a5.500 5.500 0 0 1 11 0v5.500l1.500 1.500H5zM10 20.500h4"/>') . '<span>Avísame</span></a>' : '') . '<button type="button" data-a="c" aria-label="Compartir oferta">' . $i('<path d="M12 15V3M7.500 7L12 3l4.500 4M5 12v8h14v-8"/>') . '<span>Compartir</span></button></div>';
+    if (!$js) { $js = true; add_action('wp_footer', 'uomon2_botones_js', 20); } return $h;
+}
+function uomon2_botones_js() { ?>
+<style>.uom2-ac{display:flex;padding:0 6px 6px;margin-top:-4px}.uom2-ac :is(a,button){flex:1;min-width:0;height:48px;margin:0;padding:0;border:0!important;background:none!important;box-shadow:none!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#5C6883!important;font:400 11px/1 inherit;font-family:inherit;font-size:11px!important;letter-spacing:0;text-transform:none;text-decoration:none!important;cursor:pointer}.uom2-ac svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.uom2-ac [aria-pressed=true]{color:#12234A!important}.uom2-ac [aria-pressed=true] svg{fill:#FFC72E}.uom2-ac :focus-visible,.uom2-cu:focus-visible{outline:3px solid #2A56C6;outline-offset:-2px;border-radius:12px}.uom2-cu{display:block;width:calc(100% - 24px);min-height:38px;margin:-4px 12px 8px;padding:0 8px;border:1.5px dashed #B9C4DD!important;border-radius:14px;background:#F4F5F9!important;color:#12234A!important;font-family:inherit;font-size:13.5px;font-weight:600;letter-spacing:0;text-transform:none;box-shadow:none;cursor:pointer}</style>
+<script data-no-optimize="1">(function(){var D=document;function L(){try{return JSON.parse(localStorage.getItem("uomv_g"))||{}}catch(e){return{}}}function pinta(){var g=L();D.querySelectorAll(".uom2-card[data-g] [data-a=g]").forEach(function(b){b.setAttribute("aria-pressed",!!g[b.closest(".uom2-card").dataset.g])})}
+function carta(c){var N=function(t,k,x){var e=D.createElement(t);if(k)e.className=k;if(x!=null)e.textContent=x;return e},q=function(s){return c.querySelector(s)},al=q(".uom2-ac a"),u=/^\d+$/.test(c.dataset.g)?q(".uom2-in").href:al?al.href:q(".uom2-in").href,o=N("article","o"),a=N("a","im"),i=N("img"),t=N("div","tx"),n=N("a","no",q(".uom2-t").textContent),p=N("span","pr"),v=N("a","vo","Ver oferta"),of=q(".uom2-off"),s=q(".uom2-pr s"),w=q(".uom2-ac").cloneNode(true),l=q(".uom2-store img"),z=q(".uom2-cu");o.dataset.id=c.dataset.g;a.href=n.href=v.href=u;a.tabIndex=-1;a.setAttribute("aria-hidden","true");i.src=q(".uom2-img img").src;i.width=i.height=300;i.loading="lazy";i.alt=n.textContent;a.append(i);if(of)a.append(N("b","",of.textContent.replace("-","−")));p.append(N("strong","",q(".uom2-pr b").textContent));if(s)p.append(N("s","",s.textContent));t.append(N("span","ti",l?l.alt:q(".uom2-store").textContent),n,p);w.className="ac";o.append(a,t,v);if(z){z=z.cloneNode(true);z.className="cu";o.append(z)}o.append(w);return o.outerHTML}
+D.addEventListener("click",function(e){var z=e.target.closest(".uom2-cu");if(z){var v=z.dataset.cu,k=function(){z.textContent="Copiado: "+v;setTimeout(function(){z.textContent="Copiar cupón"},2500)};navigator.clipboard?navigator.clipboard.writeText(v).then(k,function(){prompt("Copia el cupón:",v)}):prompt("Copia el cupón:",v);return}var b=e.target.closest(".uom2-ac button");if(!b)return;var c=b.closest(".uom2-card"),i=c.dataset.g;if(b.dataset.a==="g"){var g=L();if(g[i])delete g[i];else g[i]={t:Date.now(),h:carta(c)};try{localStorage.setItem("uomv_g",JSON.stringify(g))}catch(x){}pinta()}else{var al=c.querySelector(".uom2-ac a"),u=/^\d+$/.test(i)?c.querySelector(".uom2-in").href:al?al.href:location.href,t=c.querySelector(".uom2-t").textContent+" a "+c.querySelector(".uom2-pr b").textContent;navigator.share?navigator.share({title:t,url:u}).catch(function(){}):open("https://wa.me/?text="+encodeURIComponent(t+" "+u))}});pinta()})();</script>
+<?php }
+
 function uomon2_cards($items, $vacio) {
     if (!$items) { return '<div class="uom2-vacio">' . $vacio . '</div>'; }
-    $h = '<div class="uom2-grid">';
-    $num = 0; $tot = count($items);
+    $h = '<div class="uom2-grid">'; $num = 0; $items = uomon2_llaves($items); $tot = count($items);
     foreach ($items as $k) {
         $ext = !empty($k['ext']);
         $his = !empty($k['ck']) && function_exists('uomon4_pantalla') && uomon4_on(); /* 28 dic: gráfica del precio y alerta desde la tarjeta */
-        $h .= ($his ? '<div class="uom2-card"' : '<a class="uom2-card"') . ($num++ >= 48 ? ' hidden' : '') . ($his ? '><a class="uom2-in"' : '') . ' href="' . esc_url($k['u']) . '"' . ($ext ? ' target="_blank" rel="nofollow sponsored noopener"' : '') . '>';
+        $h .= '<div class="uom2-card" data-k="' . esc_attr($k['kv']) . '" data-g="' . esc_attr($k['kg']) . '"' . ($num++ >= 48 ? ' hidden' : '') . '><a class="uom2-in"' . ' href="' . esc_url($k['u']) . '"' . ($ext ? ' target="_blank" rel="nofollow sponsored noopener"' : '') . '>';
         $h .= '<div class="uom2-img"><img loading="lazy" src="' . esc_url($k['i']) . '" alt="' . esc_attr($k['t']) . '">';
         if ($k['d'] >= 5) { $h .= '<span class="uom2-off">-' . (int) $k['d'] . '%</span>'; }
         if ($k['x'] !== '') { $h .= '<span class="uom2-tag">' . esc_html($k['x']) . '</span>'; }
@@ -218,7 +239,7 @@ function uomon2_cards($items, $vacio) {
         $h .= '<div class="uom2-t">' . esc_html($k['t']) . '</div>';
         if ($k['n'] !== '') { $h .= '<div class="uom2-n">' . esc_html($k['n']) . '</div>'; }
         $h .= '<div class="uom2-pr">' . ($k['p'] > 0 ? '<b>' . uomon2_money($k['p']) . '</b>' : '<b class="uom2-cons">Ver precio</b>') . ($k['a'] > 0 ? '<s>' . uomon2_money($k['a']) . '</s>' : '') . '</div>';
-        $h .= '<span class="uom2-btn">' . esc_html($k['b'] ?? ($ext ? 'Ver tour' : 'Ver oferta')) . '</span></div></a>' . ($his ? '<a class="uom2-his" rel="nofollow" href="' . esc_url(home_url('/ofertas/?ver=alertas&pr=' . rawurlencode($k['ck']))) . '">Historial y alerta</a></div>' : '');
+        $h .= '<span class="uom2-btn">' . esc_html($k['b'] ?? ($ext ? 'Ver tour' : 'Ver oferta')) . '</span></div></a>' . uomon2_fila_botones($k) . '</div>';
     }
     return $h . '</div>' . ($tot > 48 ? '<button type="button" class="uom2-mas" onclick="var c=this.previousElementSibling.querySelectorAll(\'.uom2-card[hidden]\');for(var i=0;i<48&&i<c.length;i++)c[i].hidden=false;if(c.length<=48)this.remove()">Ver más ofertas</button>' : '');
 }
