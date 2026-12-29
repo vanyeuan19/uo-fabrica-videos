@@ -282,5 +282,57 @@
     "fun": "icono"
    }
   }
+ },
+ "gratis": {
+  "id": 9712,
+  "ini": "2027-01-02",
+  "hora": "18:50",
+  "ban": [
+   "/gratis/",
+   "Cosas gratis en México",
+   "Comida, películas, juegos, cursos y más.",
+   "Ver lo gratis"
+  ],
+  "dias": {
+   "0": {
+    "tg": "🎁 Cosas gratis en México, en un solo lugar\n\nJuntamos comida, regalos de cumpleaños, películas, juegos, cursos y libros que no se pagan. En cada uno te decimos qué piden y cuándo termina.\n\n👉 https://ultraofertas.mx/gratis/?utm_source=telegram&utm_medium=canal&utm_campaign=fun_gratis\n\nÚnete gratis a nuestros canales: https://ultraofertas.mx/canales\n\nPublicidad: podemos recibir una comisión si compras.",
+    "fb": "🎁 Cosas gratis en México, en un solo lugar\n\nJuntamos comida, regalos de cumpleaños, películas, juegos, cursos y libros que no se pagan. En cada uno te decimos qué piden y cuándo termina.\n\n¿Qué te gustaría encontrar gratis?\n\n👉 https://ultraofertas.mx/gratis/?utm_source=facebook&utm_medium=pagina&utm_campaign=fun_gratis\n\nPublicidad: podemos recibir una comisión si compras.\n\n#Gratis #AhorroMéxico #UltraOfertas",
+    "wa": "🎁 *Cosas gratis en México, en un solo lugar*\n\nJuntamos comida, regalos de cumpleaños, películas, juegos, cursos y libros que no se pagan. En cada uno te decimos qué piden y cuándo termina.\n\n👉 https://ultraofertas.mx/gratis/?utm_source=whatsapp&utm_medium=canal&utm_campaign=fun_gratis\n\nPublicidad: podemos recibir una comisión si compras.",
+    "ig": "🎁 Cosas gratis en México, en un solo lugar\n\nJuntamos comida, regalos de cumpleaños, películas, juegos, cursos y libros que no se pagan. En cada uno te decimos qué piden y cuándo termina.\n\n¿Qué te gustaría encontrar gratis? 👇\n\n✍️ ultraofertas.mx/gratis\nÚnete gratis: ultraofertas.mx/canales\n\nPublicidad: podemos recibir una comisión si compras.\n\n#Gratis #AhorroMéxico #UltraOfertas",
+    "th": "🎁 Cosas gratis en México, en un solo lugar\n\nComida, películas, juegos, cursos y libros que no se pagan, con lo que piden y cuándo terminan.\n\nhttps://ultraofertas.mx/gratis/?utm_source=threads&utm_medium=canal&utm_campaign=fun_gratis\n\nPublicidad",
+    "tt": "Cosas gratis en México, en un solo lugar 🎁 Comida, películas, juegos, cursos y libros que no se pagan, con lo que piden y cuándo terminan. ultraofertas.mx/gratis Publicidad. #Gratis #AhorroMéxico #UltraOfertas",
+    "dia": 0,
+    "media": "gratis1",
+    "story": "gratis1h",
+    "url": "https://ultraofertas.mx/gratis/",
+    "fun": "gratis"
+   },
+   "10": {
+    "tg": "🎂 ¿Cumples años? Mira quién te regala algo\n\nVarias marcas de donas, café, helado y postres dan algo en tu cumpleaños. Casi todas piden que te registres antes, así que revísalo con tiempo.\n\n👉 https://ultraofertas.mx/gratis/cumple/?utm_source=telegram&utm_medium=canal&utm_campaign=fun_gratis\n\nÚnete gratis a nuestros canales: https://ultraofertas.mx/canales\n\nPublicidad: podemos recibir una comisión si compras.",
+    "fb": "🎂 ¿Cumples años? Mira quién te regala algo\n\nVarias marcas de donas, café, helado y postres dan algo en tu cumpleaños. Casi todas piden que te registres antes, así que revísalo con tiempo.\n\n¿En qué mes cumples?\n\n👉 https://ultraofertas.mx/gratis/cumple/?utm_source=facebook&utm_medium=pagina&utm_campaign=fun_gratis\n\nPublicidad: podemos recibir una comisión si compras.\n\n#Cumpleaños #Gratis #AhorroMéxico",
+    "wa": "🎂 *¿Cumples años? Mira quién te regala algo*\n\nVarias marcas de donas, café, helado y postres dan algo en tu cumpleaños. Casi todas piden que te registres antes, así que revísalo con tiempo.\n\n👉 https://ultraofertas.mx/gratis/cumple/?utm_source=whatsapp&utm_medium=canal&utm_campaign=fun_gratis\n\nPublicidad: podemos recibir una comisión si compras.",
+    "ig": "🎂 ¿Cumples años? Mira quién te regala algo\n\nVarias marcas de donas, café, helado y postres dan algo en tu cumpleaños. Casi todas piden que te registres antes, así que revísalo con tiempo.\n\n¿En qué mes cumples? 👇\n\n✍️ ultraofertas.mx/gratis\nÚnete gratis: ultraofertas.mx/canales\n\nPublicidad: podemos recibir una comisión si compras.\n\n#Cumpleaños #Gratis #AhorroMéxico",
+    "th": "🎂 ¿Cumples años? Mira quién te regala algo\n\nVarias marcas dan algo en tu cumpleaños. Casi todas piden registrarte antes.\n\nhttps://ultraofertas.mx/gratis/cumple/?utm_source=threads&utm_medium=canal&utm_campaign=fun_gratis\n\nPublicidad",
+    "tt": "¿Cumples años? Mira quién te regala algo 🎂 Varias marcas dan algo en tu cumpleaños. Casi todas piden registrarte antes. ultraofertas.mx/gratis Publicidad. #Cumpleaños #Gratis #AhorroMéxico",
+    "dia": 0,
+    "media": "gratis2",
+    "story": "gratis2h",
+    "url": "https://ultraofertas.mx/gratis/cumple/",
+    "fun": "gratis"
+   },
+   "20": {
+    "tg": "🔔 Que no se te pase lo gratis\n\nLos juegos y las apps gratis duran pocos días. Entra con tu cuenta y toca «Avísame»: te mandamos como máximo un aviso al día. Y si sabes de algo gratis, compártelo.\n\n👉 https://ultraofertas.mx/gratis/?utm_source=telegram&utm_medium=canal&utm_campaign=fun_gratis\n\nÚnete gratis a nuestros canales: https://ultraofertas.mx/canales\n\nPublicidad: podemos recibir una comisión si compras.",
+    "fb": "🔔 Que no se te pase lo gratis\n\nLos juegos y las apps gratis duran pocos días. Entra con tu cuenta y toca «Avísame»: te mandamos como máximo un aviso al día. Y si sabes de algo gratis, compártelo.\n\n¿Qué fue lo último que conseguiste gratis?\n\n👉 https://ultraofertas.mx/gratis/?utm_source=facebook&utm_medium=pagina&utm_campaign=fun_gratis\n\nPublicidad: podemos recibir una comisión si compras.\n\n#Gratis #Avisos #UltraOfertas",
+    "wa": "🔔 *Que no se te pase lo gratis*\n\nLos juegos y las apps gratis duran pocos días. Entra con tu cuenta y toca «Avísame»: te mandamos como máximo un aviso al día. Y si sabes de algo gratis, compártelo.\n\n👉 https://ultraofertas.mx/gratis/?utm_source=whatsapp&utm_medium=canal&utm_campaign=fun_gratis\n\nPublicidad: podemos recibir una comisión si compras.",
+    "ig": "🔔 Que no se te pase lo gratis\n\nLos juegos y las apps gratis duran pocos días. Entra con tu cuenta y toca «Avísame»: te mandamos como máximo un aviso al día. Y si sabes de algo gratis, compártelo.\n\n¿Qué fue lo último que conseguiste gratis? 👇\n\n✍️ ultraofertas.mx/gratis\nÚnete gratis: ultraofertas.mx/canales\n\nPublicidad: podemos recibir una comisión si compras.\n\n#Gratis #Avisos #UltraOfertas",
+    "th": "🔔 Que no se te pase lo gratis\n\nLos juegos y las apps gratis duran pocos días. Activa el aviso, máximo uno al día.\n\nhttps://ultraofertas.mx/gratis/?utm_source=threads&utm_medium=canal&utm_campaign=fun_gratis\n\nPublicidad",
+    "tt": "Que no se te pase lo gratis 🔔 Los juegos y las apps gratis duran pocos días. Activa el aviso, máximo uno al día. ultraofertas.mx/gratis Publicidad. #Gratis #Avisos #UltraOfertas",
+    "dia": 0,
+    "media": "gratis3",
+    "story": "gratis3h",
+    "url": "https://ultraofertas.mx/gratis/",
+    "fun": "gratis"
+   }
+  }
  }
 }
