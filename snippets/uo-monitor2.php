@@ -208,7 +208,7 @@ function uomon2_llaves($items) {
     if ($sl) { $in = implode(',', array_map(function ($x) { return "'" . esc_sql($x) . "'"; }, array_keys($sl))); $ids = array(); foreach ((array) $wpdb->get_results("SELECT ID, post_name FROM {$wpdb->posts} WHERE post_type='post' AND post_status='publish' AND post_name IN ($in)") as $f) { $ids[$f->post_name] = (int) $f->ID; } foreach ($items as $i => $k) { if (isset($k['sl'], $ids[$k['sl']])) { $items[$i]['pid'] = $ids[$k['sl']]; } } }
     $p = array_filter(array_column($items, 'pid')); if ($p) { update_meta_cache('post', array_values(array_unique($p))); }
     foreach ($items as $i => $k) { $c = (string) ($k['ck'] ?? ''); if ($c === '' && preg_match('/[?&]producto=([A-Za-z0-9_\-]{6,40})/', (string) $k['u'], $m)) { $c = $m[1]; }
-        if ($k['pid']) { if ($c === '') { $c = (string) get_post_meta($k['pid'], '_uom5_k', true); $c = $c === 'no' ? '' : $c; } $u = trim((string) get_post_meta($k['pid'], 'rehub_offer_product_coupon', true)); $items[$i]['cu'] = strlen($u) <= 30 ? $u : ''; }
+        if ($k['pid']) { if ($c === '') { $c = (string) get_post_meta($k['pid'], '_uom5_k', true); $c = $c === 'no' ? '' : $c; } $items[$i]['cu'] = function_exists('uodt_cupon') ? uodt_cupon(get_post_meta($k['pid'], 'rehub_offer_product_coupon', true)) : ''; }
         $items[$i]['kv'] = $c; $items[$i]['kg'] = $k['pid'] ? (string) $k['pid'] : $c; }
     return $items;
 }

@@ -21,7 +21,7 @@ function uomv_ofertas($tax, $slugs, $n, $max = 0) {
         if (!$i || $pr <= 0 || ($max && $pr > $max) || get_post_meta($p->ID, 're_post_expired', true) === '1') { continue; }
         $t = wp_get_post_terms($p->ID, 'dealstore', array('fields' => 'names')); $t = is_array($t) && $t ? $t[0] : ''; if (strpos($t, 'UltraOfertas') === 0) { continue; }
         $im = wp_get_attachment_image_url($i, 'medium') ?: get_the_post_thumbnail_url($p->ID, 'full'); if (!$im) { continue; }
-        $o[] = array('id' => $p->ID, 'cu' => trim((string) get_post_meta($p->ID, 'rehub_offer_product_coupon', true)), 'k' => (string) get_post_meta($p->ID, '_uom5_k', true), 'n' => html_entity_decode(get_the_title($p), ENT_QUOTES, 'UTF-8'), 'u' => get_permalink($p), 'i' => $im, 'g' => (string) (wp_get_attachment_image_url($i, 'large') ?: $im), 't' => $t === 'Aliexpress' ? 'AliExpress' : $t, 'p' => $pr, 'a' => $an > $pr ? $an : 0, 'd' => $an > $pr ? (int) floor((1 - $pr / $an) * 100) : 0, 'h' => (int) get_post_time('U', true, $p));
+        $o[] = array('id' => $p->ID, 'cu' => function_exists('uodt_cupon') ? uodt_cupon(get_post_meta($p->ID, 'rehub_offer_product_coupon', true)) : '', 'k' => (string) get_post_meta($p->ID, '_uom5_k', true), 'n' => html_entity_decode(get_the_title($p), ENT_QUOTES, 'UTF-8'), 'u' => get_permalink($p), 'i' => $im, 'g' => (string) (wp_get_attachment_image_url($i, 'large') ?: $im), 't' => $t === 'Aliexpress' ? 'AliExpress' : $t, 'p' => $pr, 'a' => $an > $pr ? $an : 0, 'd' => $an > $pr ? (int) floor((1 - $pr / $an) * 100) : 0, 'h' => (int) get_post_time('U', true, $p));
     }
     return $o;
 }
