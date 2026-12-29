@@ -248,6 +248,7 @@ function uomon2_render() {
     status_header(200); nocache_headers();
     get_header();
     $base = home_url('/ofertas/');
+    if ($ver === 'alertas' && $q4 !== '' && $res === null && function_exists('uofp_on') && uofp_on()) { echo '<div class="uom2 uofp-p" style="max-width:1152px;margin:0 auto;padding:0 16px">' . uofp_pinta($q4) . '</div>'; get_footer(); exit; } /* 29 dic: página propia del producto (UO-FICHA-PRECIO) */
     $tabs = array('destacadas' => array('🔥', 'Destacadas'), 'errores' => array('🚨', 'Errores de precio'), 'minimos' => array('📉', 'Mínimos históricos'), 'alertas' => array('🔔', 'Alertas'), 'tiendas' => array('🏬', 'Por tienda'), 'viajes' => array('✈️', 'Viajes'));
     ?>
 <style>
