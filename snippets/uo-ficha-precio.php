@@ -1,5 +1,5 @@
 /**
- * UO-FICHA-PRECIO v1.1.1 (29 dic 2026) · Página de un producto del monitor: «Historial y alerta» (/ofertas/?ver=alertas&pr=…)
+ * UO-FICHA-PRECIO v1.1.2 (29 dic 2026) · Página de un producto del monitor: «Historial y alerta» (/ofertas/?ver=alertas&pr=…)
  * Sergio, 29 dic 08:07: «En el monitor de ofertas, cuando se le pica algún producto en historial y alerta, se ve así. ¿Puedes mejorarlo todo esa sección, por favor?»
  * Solo pinta. Claves, enlaces, calificación, alta de alertas y avisos siguen siendo del 854. La llama el 652 cuando la dirección trae «pr».
  * - Amazon: sin historial ni precio de hace más de un día (sus reglas).
@@ -92,7 +92,7 @@ function uofp_pinta($q) {
     $o .= '<div class="ac"><a href="#avisame">' . uofp_ic('camp') . 'Avísame</a>' . ($of ? '<button type="button" data-g="' . $of . '" data-w="' . esc_attr(wp_create_nonce('wishnonce')) . '">' . uofp_ic('cora') . '<span>Guardar</span></button>' : '') . '<button type="button" data-c="' . esc_url(uofp_url($r->asin)) . '" data-t="' . esc_attr(wp_trim_words($r->title, 14, '…')) . '">' . uofp_ic('sube') . '<span>Compartir</span></button></div></div></section>';
     $o .= uofp_historial($r, $h, $p) . '<div class="la">' . uofp_mias($r) . uofp_alerta($r->asin, $r, $esc ? 0 : $p, $h);
     if ($x = uomon4_otras($r)) { $o .= '<section class="c ot"><h2>El mismo modelo en otras tiendas</h2><ul>'; foreach ($x as $y) { $o .= '<li><span><b>' . esc_html(uomon4_m($y['p'])) . ' en ' . esc_html($y['n']) . '</b>' . esc_html(wp_trim_words($y['t'], 12, '…')) . '</span><a target="_blank" rel="nofollow sponsored noopener" href="' . esc_url($y['l']) . '">Ver</a></li>'; } $o .= '</ul></section>'; }
-    return $o . '</div></div><section class="sm" data-k="' . esc_attr($r->asin) . '"></section>' . uofp_pie() . '</div>' . uofp_js($r);
+    return $o . '</div></div><section class="sm" data-k="' . esc_attr($r->asin) . '"></section>' . (function_exists('uodu_bloque') ? uodu_bloque($r->asin) : '') . uofp_pie() . '</div>' . uofp_js($r);
 }
 function uofp_pie() { /* 29 dic 08:49, Sergio: «se ve raro como puro texto» */
     $u = get_current_user_id(); $n = 0; if ($u) { global $wpdb; $n = (int) $wpdb->get_var($wpdb->prepare("SELECT COUNT(*) FROM " . uomon4_t() . " WHERE channel IN ('uo_web','uo_mail') AND usr=%d AND confirmed=1 AND unsubscribed=0", $u)); }
