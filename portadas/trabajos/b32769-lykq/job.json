@@ -1,0 +1,30 @@
+{
+    "estilo": "G",
+    "col": "#b0164f",
+    "w": [
+        "MAQUI",
+        "LLAJE"
+    ],
+    "wf": "MAQUILLAJE",
+    "sec": "Moda y belleza",
+    "g": "Maquillaje y cuidado de piel por menos de $200",
+    "tit": [
+        {
+            "e": "Menos de doscientos",
+            "t": "Maquillaje económico que sí funciona"
+        },
+        {
+            "e": "Cuidado facial",
+            "t": "Limpiador facial para empezar el año"
+        },
+        {
+            "e": "Kit de regalo",
+            "t": "Cómo armar un kit con Eucerin"
+        }
+    ],
+    "imgs": [
+        "p1.jpg",
+        "p2.jpg",
+        "p3.jpg"
+    ]
+}
