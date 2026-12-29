@@ -78,6 +78,7 @@ add_action('wp_footer', function () { if (!uodt_va()) { return; } ?>
 <style id="uodt-css">body.dtn{--dt:#12234A;--dg:#5C6883;--dl:#E6E9F1;--df:#F4F5F9;--dy:#FFC72E;--da:#2A56C6}
 body.dtn .uopb-fab,body.dtn .ru-cta-wrap,body.dtn .uo-tira,body.dtn .float-posts-nav{display:none!important}
 body.dtn .uo-offer,body.dtn .uo-offer :is(h1,h2,h3,h4,button,input){font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif!important}
+body.dtn .uo-mobile-sticky{transition:transform .2s}body.dtn.dt-arr .uo-mobile-sticky{transform:translateY(260px)!important}
 body.dtn .rh-post-wrapper{display:flex!important;flex-direction:column;gap:14px}body.dtn .rh-post-wrapper>*{order:3;margin:0!important;min-width:0}body.dtn .rh-post-wrapper>article{order:1}body.dtn .rh-post-wrapper>#comments{order:2}body.dtn .rh-post-wrapper>.dt-pi{order:5}body.dtn .rh-post-wrapper>.clearfix{display:none}
 body.dtn .rh_post_layout_big_offer{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}body.dtn .rh_post_layout_big_offer>.clearfix{display:none}body.dtn .rh_post_layout_big_offer>*{margin-top:0!important;margin-bottom:0!important}
 body.dtn .uo-offer{margin-top:6px!important}body.dtn .uo-offer .uo-deal{padding:14px 18px 16px!important}
@@ -120,6 +121,8 @@ body.dtn .dt-pi{padding:16px 18px!important}body.dtn .dt-pi>*{margin:0!important
 function L(){try{return JSON.parse(localStorage.getItem("uomv_g"))||{}}catch(e){return{}}}
 if(a){var i=a.dataset.id,b=a.querySelector("[data-a=g]"),p=function(){var y=!!L()[i];b.setAttribute("aria-pressed",y);b.lastChild.textContent=y?"Guardada":"Guardar"};p();
 a.addEventListener("click",function(e){var x=e.target.closest("button");if(!x)return;if(x===b){var g=L(),t=Q("#dt-gu");if(g[i])delete g[i];else g[i]={t:Date.now(),h:t?t.innerHTML:""};try{localStorage.setItem("uomv_g",JSON.stringify(g))}catch(z){}p()}else{var u=a.dataset.u,n=a.dataset.t;navigator.share?navigator.share({title:n,url:u}).catch(function(){}):open("https://wa.me/?text="+encodeURIComponent(n+" "+u))}})}
+/* el anuncio fijo no se encima al botón: entra cuando el botón ya quedó arriba */
+var z=Q(".uo-cta-zone"),B=D.body;if(z&&"IntersectionObserver" in window)new IntersectionObserver(function(e){B.classList.toggle("dt-arr",e[e.length-1].isIntersecting)}).observe(z);
 /* reseña: lo primero abierto, lo demás plegado. Lo que lleve un anuncio dentro no se pliega */
 var c=Q(".uo-the-content"),h=c?[].slice.call(c.querySelectorAll("h2")).filter(function(x){return !x.closest(".uobk,.uocre-cta,.uoryd-mas,.ru-faq-item,.uo-ad-wrap")}):[];
 h.forEach(function(t,n){if(n<1||/pros y contras/i.test(t.textContent))return;var k=[],s=t.nextSibling;while(s&&!(s.nodeType===1&&(s.tagName==="H2"||s.matches(".uocre-cta,.uoryd-mas,.uo-ad-wrap,.ru-cta-wrap,.uobk"))||s.nodeType===1&&s.querySelector("h2"))){k.push(s);s=s.nextSibling}if(!k.some(function(x){return x.textContent.trim()})||k.some(function(x){return x.nodeType===1&&(x.matches("ins,.uo-ad-wrap")||x.querySelector("ins,.uo-ad-wrap"))}))return;var d=D.createElement("details"),m=D.createElement("summary");d.className="dt-de2";t.parentNode.insertBefore(d,t);m.appendChild(t);d.appendChild(m);k.forEach(function(x){d.appendChild(x)})});
