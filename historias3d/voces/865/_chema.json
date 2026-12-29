@@ -1,0 +1,27 @@
+{
+ "_ref": [
+  "banco",
+  "chema"
+ ],
+ "01": {
+  "mos": 4.416,
+  "viva": 4.94,
+  "texto": 1.0,
+  "oye": " ¿Y estos dinosaurios? ¿Qué hacen en mi panza?",
+  "dur": 3.38
+ },
+ "04": {
+  "mos": 4.271,
+  "viva": 4.94,
+  "texto": 1.0,
+  "oye": " ¿Y cuántos lleva?",
+  "dur": 1.01
+ },
+ "06": {
+  "mos": 3.754,
+  "viva": 4.9,
+  "texto": 1.0,
+  "oye": " pues que pida ayuda, porque voy por la segunda.",
+  "dur": 3.01
+ }
+}
