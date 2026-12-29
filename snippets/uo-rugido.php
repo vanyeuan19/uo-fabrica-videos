@@ -1,0 +1,135 @@
+/**
+ * UO-RUGIDO v1.0 (29 dic 2026) · Votos «El rugido de Balam» en las ofertas publicadas y en las del monitor.
+ * Sergio (29 dic, 09:36): «usa el de Balam. Pero que no robe tanto espacio en cada tarjeta… en todos lados en donde aparezca cualquier oferta». Diseño elegido: https://claude.ai/artifact/8cHxdwb1h7UNujJV61fZRR
+ * En las tarjetas: solo la carita y el número (tocar = rugir). En el detalle: «¡Grrr, buena!» y «Miau, floja».
+ * Un voto por persona y producto. Una oferta publicada y su producto del monitor comparten votos (meta _uom5_k). Votar da 1 punto de comunidad, hasta 10 al día (no valen dinero).
+ * Los totales salen de uploads/rugido/t.json, que se rehace con cada voto: abrir páginas no carga el servidor. Reemplaza a la vista el voto viejo del tema (no se importan sus números ni se borran).
+ * uorug_lista($usuario, $n, $desde) da los rugidos de una persona (Actividad, 888). Apagar: uorug_off=1. Estado: admin-ajax.php?action=uorug_estado
+ */
+if (!function_exists('uorug_on')) {
+function uorug_on() { return !get_option('uorug_off'); }
+function uorug_t() { return $GLOBALS['wpdb']->prefix . 'uo_rugidos'; }
+function uorug_dir() { $u = wp_upload_dir(); return array($u['basedir'] . '/rugido', set_url_scheme($u['baseurl'] . '/rugido', 'https')); }
+function uorug_monta() {
+    if (get_option('uorug_v') === '1') { return; } global $wpdb; require_once ABSPATH . 'wp-admin/includes/upgrade.php';
+    dbDelta('CREATE TABLE ' . uorug_t() . " (\n id bigint unsigned NOT NULL AUTO_INCREMENT,\n clave varchar(40) NOT NULL,\n quien varchar(40) NOT NULL,\n usuario bigint unsigned NOT NULL DEFAULT 0,\n v tinyint NOT NULL DEFAULT 0,\n post bigint unsigned NOT NULL DEFAULT 0,\n red char(16) NOT NULL DEFAULT '',\n creado int unsigned NOT NULL DEFAULT 0,\n act int unsigned NOT NULL DEFAULT 0,\n PRIMARY KEY  (id),\n UNIQUE KEY uno (clave,quien),\n KEY usuario (usuario,act),\n KEY red (red,act)\n) " . $wpdb->get_charset_collate() . ';');
+    list($d) = uorug_dir(); wp_mkdir_p($d); if (!is_file($d . '/t.json')) { uorug_guarda(); } update_option('uorug_v', '1', true);
+}
+add_action('admin_init', 'uorug_monta');
+/* p32716, s:direccion-de-la-oferta o clave del monitor -> array(clave común, id de la oferta) */
+function uorug_clave($k) {
+    $k = trim((string) $k); $id = 0;
+    if (preg_match('/^p(\d{1,10})$/', $k, $m)) { $id = (int) $m[1]; }
+    elseif (preg_match('/^s:([a-z0-9\-]{2,200})$/', $k, $m)) { $p = get_page_by_path($m[1], OBJECT, 'post'); $id = $p ? (int) $p->ID : 0; }
+    elseif (preg_match('/^[A-Za-z0-9_\-]{6,40}$/', $k) && function_exists('uomon4_fila') && uomon4_fila($k)) {
+        global $wpdb; return array($k, (int) $wpdb->get_var($wpdb->prepare("SELECT m.post_id FROM {$wpdb->postmeta} m JOIN {$wpdb->posts} p ON p.ID=m.post_id AND p.post_status='publish' WHERE m.meta_key='_uom5_k' AND m.meta_value=%s ORDER BY p.post_date DESC LIMIT 1", $k)));
+    }
+    if (!$id || get_post_type($id) !== 'post' || get_post_status($id) !== 'publish') { return array('', 0); }
+    $c = (string) get_post_meta($id, '_uom5_k', true); return array($c !== '' && $c !== 'no' && strlen($c) <= 40 ? $c : 'p' . $id, $id);
+}
+function uorug_dato($c, $post) { /* título, imagen, tienda y enlace de hoy */
+    if ($post && get_post_status($post) === 'publish') {
+        return array('t' => html_entity_decode(wp_strip_all_tags(get_the_title($post)), ENT_QUOTES, 'UTF-8'), 'i' => (string) get_the_post_thumbnail_url($post, 'medium'), 'u' => get_permalink($post), 's' => function_exists('uodes_tienda') ? uodes_tienda($post) : '', 'p' => 0);
+    }
+    $r = function_exists('uomon4_fila') && $c !== '' && $c[0] !== 'p' ? uomon4_fila($c) : null; if (!$r) { return null; }
+    return array('t' => wp_trim_words(html_entity_decode((string) $r->title, ENT_QUOTES, 'UTF-8'), 18, '…'), 'i' => (string) $r->thumbnail_url, 'u' => home_url('/ofertas/?ver=alertas&pr=' . rawurlencode($c)), 's' => (string) uomon4_nombre($r), 'p' => 0);
+}
+function uorug_guarda() {
+    global $wpdb; $t = uorug_t(); $m = array(); $P = array(); $S = array(); $top = array(); $x90 = time() - 90 * DAY_IN_SECONDS; $x14 = time() - 14 * DAY_IN_SECONDS;
+    foreach ((array) $wpdb->get_results("SELECT clave c, SUM(v=1) u, SUM(v=-1) d, SUM(v=1 AND act>$x14) r, MAX(post) p FROM $t WHERE v<>0 AND act>$x90 GROUP BY clave ORDER BY MAX(act) DESC LIMIT 3000") as $f) { $m[$f->c] = array((int) $f->u, (int) $f->d); if ($f->c[0] === 'p' && ctype_digit(substr($f->c, 1))) { $P[(int) substr($f->c, 1)] = $f->c; } if ($f->r >= 3 && $f->u > 2 * $f->d) { $top[] = array((int) $f->r - (int) $f->d, $f->c, (int) $f->p, (int) $f->u); } }
+    foreach (array_chunk(array_keys($m), 500) as $l) { $in = implode(',', array_map(function ($c) { return "'" . esc_sql($c) . "'"; }, $l)); foreach ((array) $wpdb->get_results("SELECT m.post_id i, m.meta_value c, p.post_name s FROM {$wpdb->postmeta} m JOIN {$wpdb->posts} p ON p.ID=m.post_id AND p.post_status='publish' WHERE m.meta_key='_uom5_k' AND m.meta_value IN ($in)") as $f) { $P[(int) $f->i] = $f->c; $S[$f->s] = (int) $f->i; } }
+    foreach (array_keys($P) as $i) { $n = (string) get_post_field('post_name', $i); if ($n !== '') { $S[$n] = $i; } }
+    rsort($top); $T = array(); foreach ($top as $x) { if (count($T) >= 10) { break; } if ($x[2] && (string) get_post_meta($x[2], 're_post_expired', true) === '1') { continue; } $d = uorug_dato($x[1], $x[2]); if ($d && $d['i'] !== '') { $T[] = array('k' => $x[1], 't' => $d['t'], 'i' => $d['i'], 'u' => $d['u'], 's' => $d['s'], 'n' => $x[3]); } }
+    list($d) = uorug_dir(); $f = $d . '/t.json'; return @file_put_contents($f . '.tmp', wp_json_encode(array('ts' => time(), 'm' => (object) $m, 'p' => (object) $P, 's' => (object) $S, 'top' => count($T) >= 4 ? $T : array()), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)) !== false && @rename($f . '.tmp', $f);
+}
+function uorug_red() { return substr(hash_hmac('sha256', (string) ($_SERVER['REMOTE_ADDR'] ?? ''), wp_salt()), 0, 16); }
+function uorug_quien($crea = false) {
+    $u = get_current_user_id(); if ($u) { return 'u' . $u; } $c = (string) ($_COOKIE['uorug'] ?? ''); if (preg_match('/^[a-f0-9]{24}$/', $c)) { return 'v' . $c; } if (!$crea) { return ''; }
+    $c = bin2hex(random_bytes(12)); setcookie('uorug', $c, array('expires' => time() + YEAR_IN_SECONDS, 'path' => '/', 'secure' => true, 'httponly' => true, 'samesite' => 'Lax')); return 'v' . $c;
+}
+function uorug_vota() {
+    nocache_headers(); $no = function ($m) { wp_send_json(array('ok' => false, 'm' => $m)); };
+    if (!uorug_on() || ($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST' || ($_SERVER['HTTP_X_UO_RUGIDO'] ?? '') !== '1' || (function_exists('uoclic_robot') && uoclic_robot('voto'))) { $no('No se pudo votar.'); }
+    $v = (int) ($_POST['v'] ?? 0); $v = $v > 0 ? 1 : ($v < 0 ? -1 : 0); list($c, $post) = uorug_clave(wp_unslash((string) ($_POST['k'] ?? ''))); if ($c === '') { $no('Esta oferta ya no está.'); }
+    global $wpdb; $t = uorug_t(); $q = uorug_quien(true); $u = get_current_user_id(); $red = uorug_red(); $h = time();
+    $f = $wpdb->get_row($wpdb->prepare("SELECT id, v FROM $t WHERE clave=%s AND quien=%s", $c, $q));
+    if (!$f) {
+        if ((int) $wpdb->get_var($wpdb->prepare("SELECT COUNT(*) FROM $t WHERE red=%s AND act>%d", $red, $h - DAY_IN_SECONDS)) >= ($u ? 200 : 60)) { $no('Llegaste al límite de votos de hoy. Mañana puedes seguir.'); }
+        if (!$u && (int) $wpdb->get_var($wpdb->prepare("SELECT COUNT(*) FROM $t WHERE red=%s AND clave=%s AND usuario=0", $red, $c)) >= 3) { $no('Ya hay varios votos desde esta conexión.'); }
+        if ($v) { $wpdb->query($wpdb->prepare("INSERT IGNORE INTO $t (clave,quien,usuario,v,post,red,creado,act) VALUES (%s,%s,%d,%d,%d,%s,%d,%d)", $c, $q, $u, $v, $post, $red, $h, $h)); $f = (object) array('id' => (int) $wpdb->insert_id, 'v' => 0); }
+    } elseif ((int) $f->v !== $v) { $wpdb->update($t, array('v' => $v, 'act' => $h, 'post' => $post), array('id' => $f->id)); }
+    $pt = 0; if ($u && $v && $f && $f->id && function_exists('uopt_da') && uopt_cuenta('uorug', $u, uopt_dia0()) < 10 && uopt_da('uorug', $u, 1, '%plural% por votar una oferta', (int) $f->id)) { $pt = 1; }
+    uorug_guarda(); $n = $wpdb->get_row($wpdb->prepare("SELECT SUM(v=1) u, SUM(v=-1) d FROM $t WHERE clave=%s", $c));
+    wp_send_json(array('ok' => true, 'c' => $c, 'n' => array((int) ($n->u ?? 0), (int) ($n->d ?? 0)), 'v' => $v, 'pt' => $pt, 'cta' => $u ? 1 : 0));
+}
+add_action('wp_ajax_uorug', 'uorug_vota'); add_action('wp_ajax_nopriv_uorug', 'uorug_vota');
+add_action('wp_ajax_uorug_yo', function () { nocache_headers(); global $wpdb; $o = array(); foreach ((array) $wpdb->get_results($wpdb->prepare('SELECT clave, v FROM ' . uorug_t() . ' WHERE usuario=%d AND v<>0 ORDER BY act DESC LIMIT 400', get_current_user_id())) as $f) { $o[$f->clave] = (int) $f->v; } wp_send_json(array('ok' => true, 'v' => (object) $o)); });
+add_action('wp_ajax_uorug_estado', function () { if (!current_user_can('manage_options')) { wp_send_json(array('ok' => false), 403); } uorug_monta(); global $wpdb; $t = uorug_t(); wp_send_json(array('ok' => true, 'on' => uorug_on(), 'votos' => $wpdb->get_row("SELECT SUM(v=1) rugidos, SUM(v=-1) miaus, COUNT(DISTINCT quien) personas FROM $t"), 'archivo' => uorug_guarda())); });
+add_filter('mycred_all_references', function ($r) { $r['uorug'] = 'Votar ofertas'; return $r; });
+function uorug_lista($u, $n = 20, $desde = 0) {
+    global $wpdb; $o = array(); if (!uorug_on() || !$u) { return $o; }
+    foreach ((array) $wpdb->get_results($wpdb->prepare('SELECT clave, post, act FROM ' . uorug_t() . ' WHERE usuario=%d AND v=1 ORDER BY act DESC LIMIT %d,%d', $u, max(0, (int) $desde), max(1, min(100, (int) $n)))) as $f) { $d = uorug_dato($f->clave, (int) $f->post); if ($d) { $o[] = array('k' => $f->clave, 'ts' => (int) $f->act) + $d; } }
+    return $o;
+}
+/* ---------- a la vista ---------- */
+function uorug_pinta() {
+    static $ya = false; if ($ya || !uorug_on() || is_admin() || is_feed() || get_option('uorug_v') !== '1') { return; } $ya = true; list(, $b) = uorug_dir(); $bal = content_url('/uploads/balam/');
+    $pid = is_singular('post') && get_post_type() === 'post' ? (int) get_queried_object_id() : 0;
+    ?>
+<style id="uorug-css">
+.rug{display:inline-flex!important;align-items:center;justify-content:center;gap:5px;height:44px;min-width:44px;margin:0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;cursor:pointer;font:700 14px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif!important;color:#12234A!important;letter-spacing:0!important;text-transform:none!important;-webkit-tap-highlight-color:transparent}
+.rug span{display:inline-flex;align-items:center;gap:6px;height:32px;min-width:32px;box-sizing:border-box;padding:0 3px;border-radius:16px;background:#EEF1F7;transition:background .15s,color .15s}.rug b{font:inherit;font-weight:700;padding-right:7px}.rug b:empty{display:none}
+.rug img{width:26px!important;height:26px!important;max-width:none!important;margin:0!important;border-radius:50%;object-fit:cover;background:#12234A;display:block;filter:saturate(.35);opacity:.8}
+.rug[aria-pressed=true] span{background:#12234A;color:#FFC72E}.rug[aria-pressed=true] img,.rug:hover img{filter:none;opacity:1}.rug:focus-visible{outline:3px solid #2A56C6!important;outline-offset:-4px;border-radius:22px}
+.rug.ya img{animation:rugsalta .5s ease-out}@keyframes rugsalta{30%{transform:scale(1.45) rotate(-9deg)}60%{transform:scale(1.1) rotate(7deg)}}
+.rug.enc{position:absolute!important;right:4px;top:4px;z-index:3}.rug.enc span{background:#fff;box-shadow:0 1px 5px rgba(18,35,74,.22)}.rug.enc[aria-pressed=true] span{background:#12234A}.rug.aba{top:auto;bottom:4px}
+.uo-vote{display:none!important}
+#rugd{box-sizing:border-box;margin:14px 0;padding:12px;border-radius:22px;background:#fff;box-shadow:0 1px 2px rgba(24,40,84,.06),0 6px 18px rgba(24,40,84,.08);color:#12234A;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+#rugd .p{position:relative;height:104px;padding:0 120px 0 16px;border-radius:16px;background:#12234A;color:#fff;display:flex;flex-direction:column;justify-content:center;overflow:hidden;transition:background .2s}#rugd .p.m{background:#4A587A}#rugd .p strong{font-size:22px;line-height:1.1;font-weight:700;letter-spacing:-.02em;color:#fff}#rugd .p small{margin-top:5px;font-size:14px;line-height:1.35;color:#E4EAF8}#rugd .p img{position:absolute;right:-4px;bottom:2px;height:98px;width:auto;max-width:none;margin:0}
+#rugd .bs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}#rugd .bs button{height:48px;margin:0;padding:0 8px;border:0;border-radius:15px;font:700 16px/1.1 inherit;font-family:inherit;color:#12234A;background:#EEF1F7;cursor:pointer;box-shadow:none;text-transform:none;letter-spacing:0}#rugd .bs .r{background:#FFF1C9}#rugd .bs button[aria-pressed=true]{background:#4A587A;color:#fff}#rugd .bs .r[aria-pressed=true]{background:#FFC72E;color:#12234A}#rugd button:focus-visible{outline:3px solid #2A56C6;outline-offset:2px}
+#rugt{position:fixed;left:50%;bottom:calc(100px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:2147482600;max-width:min(360px,calc(100vw - 32px));box-sizing:border-box;padding:11px 16px;border-radius:16px;background:#12234A;color:#fff;font:500 14.500px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;box-shadow:0 8px 28px rgba(18,35,74,.35)}#rugt[hidden]{display:none}#rugt a{color:#FFC72E;font-weight:700;text-decoration:none;white-space:nowrap}
+#rugs{margin:22px 0 8px}#rugs h2{margin:0 0 10px;font-size:22px;line-height:1.2;color:#12234A}#rugs .l{display:flex;gap:12px;overflow-x:auto;padding:2px 2px 12px;scrollbar-width:none}#rugs .l::-webkit-scrollbar{display:none}#rugs .c{position:relative;flex:none;width:148px;border-radius:20px;background:#fff;box-shadow:0 1px 2px rgba(24,40,84,.06),0 6px 18px rgba(24,40,84,.07);overflow:hidden}#rugs .c a{display:block;padding:10px 10px 12px;color:#12234A;text-decoration:none}#rugs .c a>img{display:block;width:100%;height:112px;object-fit:contain}#rugs small{display:block;margin-top:8px;font-size:12.500px;color:#5C6883}#rugs .c a>span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;line-height:1.3}
+@media(prefers-reduced-motion:reduce){.rug.ya img{animation:none}}
+</style>
+<script data-no-optimize="1" data-cfasync="false">(function(){
+var J=<?php echo wp_json_encode($b . '/t.json', JSON_UNESCAPED_SLASHES); ?>,B=<?php echo wp_json_encode($bal, JSON_UNESCAPED_SLASHES); ?>,PID=<?php echo $pid; ?>,A="/wp-admin/admin-ajax.php",D=document,T={m:{},p:{},s:{},top:[]},Y={},L=[],tm=0;
+try{Y=JSON.parse(localStorage.getItem("uorug"))||{}}catch(z){}
+function guarda(){try{localStorage.setItem("uorug",JSON.stringify(Y))}catch(z){}}
+function canon(k){if(k.slice(0,2)==="s:"){var i=T.s[k.slice(2)];if(!i)return k;k="p"+i}return k.charAt(0)==="p"&&T.p[k.slice(1)]||k}
+function mio(k){return Y[k]||Y[canon(k)]||0}function num(k){return T.m[canon(k)]||[0,0]}
+function corto(n){return n<1?"":n<1000?String(n):(n/1000).toFixed(n<10000?1:0)+"k"}
+function aviso(t,h){var e=D.getElementById("rugt");if(!e){e=D.createElement("div");e.id="rugt";e.setAttribute("role","status");D.body.appendChild(e)}e.textContent=t;if(h){e.appendChild(D.createTextNode(" "));var a=D.createElement("a");a.href=h[1];a.textContent=h[0];e.appendChild(a)}e.hidden=false;clearTimeout(tm);tm=setTimeout(function(){e.hidden=true},4200)}
+function pinta(b){var k=b.dataset.rk,n=num(k)[0],v=mio(k);b.setAttribute("aria-pressed",v===1);b.setAttribute("aria-label",(v===1?"Quitar tu rugido":"Rugir por esta oferta")+(n?", "+n+(n===1?" rugido":" rugidos"):""));b.querySelector("b").textContent=corto(n)}
+function todo(){L=L.filter(function(b){return b.isConnected});L.forEach(pinta);grande()}
+function suma(k,de,a){var c=canon(k),n=(T.m[c]||[0,0]).slice();if(de===1)n[0]--;if(de===-1)n[1]--;if(a===1)n[0]++;if(a===-1)n[1]++;T.m[c]=[Math.max(0,n[0]),Math.max(0,n[1])]}
+function vota(k,v){var c=canon(k),de=mio(k);if(de===v)v=0;suma(k,de,v);delete Y[k];if(v)Y[c]=v;else delete Y[c];guarda();todo();
+fetch(A,{method:"POST",credentials:"same-origin",headers:{"X-UO-Rugido":"1"},body:new URLSearchParams({action:"uorug",k:k,v:v})}).then(function(r){return r.json()}).then(function(j){if(!j.ok)throw j.m||"";T.m[j.c]=j.n;if(k.charAt(0)==="p")T.p[k.slice(1)]=j.c;if(j.c!==c){delete Y[c];if(v)Y[j.c]=v;if(k.slice(0,2)==="s:"&&v)Y[k]=v;guarda()}todo();if(v)aviso((v>0?"¡Grrr! Guardada en Mis rugidos.":"Miau. Gracias por avisar.")+(j.pt?" Ganaste 1 punto.":""),v>0?(j.cta?["Ver","/actividad/?ver=rugidos"]:["Entrar para no perderla","/entrar/"]):null)}).catch(function(e){suma(k,v,de);if(de)Y[c]=de;else{delete Y[c];delete Y[k]}guarda();todo();aviso(typeof e==="string"&&e?e:"No se pudo votar. Inténtalo otra vez.")});return v}
+function boton(k,x){var b=D.createElement("button");b.type="button";b.className="rug"+(x?" "+x:"");b.dataset.rk=k;b.innerHTML='<span><img src="'+B+'b-cara.webp" alt="" width="26" height="26" loading="lazy"><b></b></span>';b.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();if(vota(k,1)===1){b.classList.remove("ya");void b.offsetWidth;b.classList.add("ya")}});L.push(b);pinta(b);return b}
+function slug(h){try{var u=new URL(h,location.href);if(u.hostname!=="ultraofertas.mx")return"";var m=u.pathname.match(/^\/([a-z0-9\-]{12,200})\/$/);return m?"s:"+m[1]:""}catch(z){return""}}
+function clavepr(h){try{return new URL(h,location.href).searchParams.get("pr")||""}catch(z){return""}}
+function cada(s,f){D.querySelectorAll(s).forEach(function(e){if(e.dataset.rug)return;e.dataset.rug="1";f(e)})}
+function busca(){
+cada(".o[data-id]",function(o){var a=o.querySelector(".ac");if(a&&/^\d+$/.test(o.dataset.id)&&a.children.length)a.insertBefore(boton("p"+o.dataset.id),a.children[1]||null)});
+cada(".uom2-card",function(o){var h=o.querySelector('a[href*="pr="]'),k=h&&clavepr(h.href);if(k){if(getComputedStyle(o).position==="static")o.style.position="relative";o.appendChild(boton(k,"enc"))}});
+cada("#uo-grid .uo-card",function(o){var k=slug(o.href||""),i=o.querySelector(".uo-img");if(k&&i){i.style.position="relative";i.appendChild(boton(k,"enc aba"))}});
+cada("#uocat .up>a",function(o){var k=slug(o.href);if(k){o.style.position="relative";o.appendChild(boton(k,"enc"))}});
+cada("article .post_thumbs_wrap",function(o){var i=o.querySelector("[data-post_id]"),k=i?"p"+i.getAttribute("data-post_id"):"",a=o.closest("article").querySelector('h3 a,h2 a,a.img-centered-flex');if(!k&&a)k=slug(a.href);if(k){o.innerHTML="";o.appendChild(boton(k))}});
+}
+function kd(){if(PID)return"p"+PID;return D.getElementById("uofp")?clavepr(location.href):""}
+function grande(){var e=D.getElementById("rugd"),k=kd();if(!k)return;if(!e){var z=PID?D.querySelector(".uo-cta-zone"):D.querySelector("#uofp section.pd");if(!z)return;e=D.createElement("section");e.id="rugd";e.setAttribute("aria-label","Vota esta oferta");e.innerHTML='<div class="p"><strong></strong><small aria-live="polite"></small><img alt="" height="98"></div><div class="bs"><button type="button">Miau, floja</button><button type="button" class="r">¡Grrr, buena!</button></div>';z.insertAdjacentElement("afterend",e);var bb=e.querySelectorAll("button");bb[0].onclick=function(){vota(k,-1)};bb[1].onclick=function(){vota(k,1)}}
+var v=mio(k),n=num(k),p=e.querySelector(".p"),q=e.querySelectorAll("button"),i=e.querySelector("img"),f=B+(v===1?"b-guino":v===-1?"b-triste":"b-front")+".webp";p.classList.toggle("m",v===-1);e.querySelector("strong").textContent=v===1?"¡Grrr!":v===-1?"Miau…":"¿Ruge o no?";e.querySelector("small").textContent=n[0]?n[0]+(n[0]===1?" rugido":" rugidos")+(n[1]?" y "+n[1]+(n[1]===1?" miau":" miaus"):""):n[1]?n[1]+(n[1]===1?" miau":" miaus"):"Sé el primero en votar esta oferta.";if(i.src!==f)i.src=f;q[0].setAttribute("aria-pressed",v===-1);q[1].setAttribute("aria-pressed",v===1)}
+function tira(){var h=D.getElementById("ofertas"),m=D.querySelector(".uom2-card");if(!T.top||!T.top.length||D.getElementById("rugs"))return;var z=location.pathname==="/"&&h?h:location.pathname==="/ofertas/"&&!location.search&&m?m.parentElement:null;if(!z)return;var s=D.createElement("section");s.id="rugs";s.innerHTML='<h2>Las que más rugen</h2><div class="l"></div>';var l=s.querySelector(".l");T.top.forEach(function(o){var c=D.createElement("div"),a=D.createElement("a"),i=D.createElement("img"),t=D.createElement("small"),n=D.createElement("span");c.className="c";a.href=o.u;i.src=o.i;i.alt="";i.loading="lazy";t.textContent=o.s;n.textContent=o.t;a.append(i,t,n);c.append(a,boton(o.k,"enc"));l.appendChild(c)});z.parentElement.insertBefore(s,z)}
+var w=0;function luego(){clearTimeout(w);w=setTimeout(busca,120)}
+busca();grande();new MutationObserver(luego).observe(D.body,{childList:true,subtree:true});
+fetch(J+"?v="+Math.floor(Date.now()/6e4)).then(function(r){return r.json()}).then(function(j){T=j;["m","p","s"].forEach(function(x){if(!T[x])T[x]={}});todo();tira()}).catch(function(){});
+var ses=0;try{ses=sessionStorage.getItem("uorug_s")}catch(z){}if(!ses&&(D.body.classList.contains("logged-in")||D.querySelector('a[href*="logout"],a[href*="/salir"],[data-salir]')))fetch(A+"?action=uorug_yo",{credentials:"same-origin",cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(!j.ok)return;Y=j.v||{};guarda();try{sessionStorage.setItem("uorug_s","1")}catch(z){}todo()}).catch(function(){});
+})();</script>
+    <?php
+}
+add_action('wp_footer', 'uorug_pinta', 28);
+add_action('template_redirect', function () { /* la portada tiene plantilla propia, sin wp_footer */
+    if (!uorug_on() || is_admin() || is_feed() || ($_SERVER['REQUEST_METHOD'] ?? '') !== 'GET' || strtolower((string) ($_SERVER['HTTP_HOST'] ?? '')) !== 'ultraofertas.mx' || trim((string) parse_url((string) ($_SERVER['REQUEST_URI'] ?? ''), PHP_URL_PATH), '/') !== '' || isset($_GET['clasico'])) { return; }
+    ob_start(); uorug_pinta(); $w = (string) ob_get_clean(); if ($w === '') { return; }
+    ob_start(function ($h) use ($w) { $i = strripos($h, '</body>'); return $i === false || strpos($h, 'id="uorug-css"') !== false ? $h : substr($h, 0, $i) . $w . substr($h, $i); });
+}, -9998);
+}
