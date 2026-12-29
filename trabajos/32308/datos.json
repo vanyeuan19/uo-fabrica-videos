@@ -1,0 +1,78 @@
+{
+    "id": 32308,
+    "marca": "DJI",
+    "modelo": "Osmo Pocket 3 Pack Creadores",
+    "antes": 14399,
+    "precio": 8669,
+    "color": "#3fb6ff",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/31farjTGBOL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51DTOWqvTGL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51dqxvqJvQL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas vídeos ultraestables en 4K?",
+            "voz": "¿Quieres grabar vídeos ultraestables en cuatro K con una cámara de bolsillo?",
+            "sub": "¿Quieres grabar vídeos ultraestables en 4K con una cámara de bolsillo?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Osmo Pocket 3 Pack Creadores",
+            "detalle": "Sensor de 1 pulgada y vídeo en 4K",
+            "voz": "Descubre el DJI Osmo Pocket 3 Pack para Creadores, ideal para quienes buscan máxima portabilidad y calidad en cada toma.",
+            "sub": "Descubre el DJI Osmo Pocket 3 Pack para Creadores, ideal para quienes buscan máxima portabilidad y calidad en cada toma."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Vídeo 4K",
+                    "Sensor de 1 pulgada y 120 fps"
+                ],
+                [
+                    "",
+                    "Estabilización",
+                    "Mecánica avanzada de tres ejes"
+                ],
+                [
+                    "",
+                    "Accesorios",
+                    "Incluye DJI Mic 2 y minitrípode"
+                ]
+            ],
+            "voz": "Graba en cuatro K a ciento veinte cuadros. Disfruta estabilización mecánica de tres ejes y llévate el transmisor DJI Mic Dos y el minitrípode.",
+            "sub": "Graba en 4K a 120 fps. Disfruta estabilización mecánica de 3 ejes y llévate el transmisor DJI Mic 2 y el minitrípode."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Viajes",
+                "Vlogs",
+                "Exteriores"
+            ],
+            "voz": "Cómpralo ya en UltraOfertas punto MX para llevar tus vídeos al siguiente nivel con calidad profesional y audio impecable.",
+            "sub": "Cómpralo ya en UltraOfertas.mx para llevar tus vídeos al siguiente nivel con calidad profesional y audio impecable."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba catorce mil trescientos noventa y nueve pesos. Hoy está en ocho mil seiscientos sesenta y nueve pesos. Te ahorras cinco mil setecientos treinta.",
+            "sub": "Antes $14,399. Hoy $8,669. Te ahorras $5,730."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
