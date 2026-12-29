@@ -7,7 +7,7 @@ def boca(k, t):
 hab = lambda k, t: V_[k][1]-.05 <= t <= V_[k][1]+len(BO.get(k, []))/12
 def par(t, s=0., c=2.7): return .06 if (t+s) % c < .13 else 1.
 MUD = {'cielo': NOCHE['cielo']}
-CERCA = {**NOCHE, 'gan': 1.62, 'piel': 1.12, 'sombra': '#7068ba', 'media': '#bcaae4', 'claro': '#fff0dc', 'rimc': '#8fe6ff', 'rimk': .42, 'sol': None, 'niebla': (45, 420, .66), 'corte': (.12, .16), 'corte2': (.60, .66), 'suaves': (20, 70), 'sin_rim': (20, 70)}
+CERCA = {**NOCHE, 'gan': 1.62, 'piel': 1.12, 'pielt': (.90, 1.22, 1.55), 'sombra': '#7068ba', 'media': '#bcaae4', 'claro': '#fff0dc', 'rimc': '#8fe6ff', 'rimk': .42, 'sol': None, 'niebla': (45, 420, .66), 'corte': (.12, .16), 'corte2': (.60, .66), 'suaves': (20, 70), 'sin_rim': (20, 70)}
 CALLE = {**CERCA, 'niebla': (14, 60, .55)}
 def farol(p, h=1.9, col='#ffc45a', idx=64):
     x, y, z = p; tubo('poste', lambda t: (AR([(x, y, z), (x, y, z+h*.5), (x, y, z+h)]), np.full(3, .035)), mat('#3a2a5e'), 8, idx, 'fondo'); caja('luzf', (x, y, z+h+.16), (.20, .20, .28), mat(col, luz=1.7), idx+1); torno('tapa', [(.17, 0), (.15, .05), (.03, .14), (.01, .18)], (x, y, z+h+.30), mat('#3a2a5e'), 12, idx+2)
@@ -143,7 +143,7 @@ class C14(QN):   # el soplido ridículo
     def estilo(s, t): return {**CERCA, 'suaves': (20, 70, 71), 'sin_rim': (20, 70, 71)}
 class C15(Q):   # el guajolote, ofendido
     dur = 1.75; luz = (.5, -.62, .58); conc = None
-    def monta(s): mirador(); guajolote((0, -.6, .05), .25, lambda t: dict(giro=.95-1.15*sm(.18, .34, t), alto=.05*sm(.18, .34, t), ade=-.03*sm(.18, .34, t), sube=-.10*sm(.3, .5, t), ladea=.10*sm(1.0, 1.15, t)), 1.05)
+    def monta(s): mirador(); guajolote((0, -.6, .05), .25, lambda t: dict(giro=.95-1.75*sm(.18, .34, t), alto=.05*sm(.18, .34, t), ade=-.03*sm(.18, .34, t), sube=-.10*sm(.3, .5, t), ladea=.10*sm(1.0, 1.15, t)), 1.05)
     def cuadro(s, t): k = sm(.15, .3, t); return (0, -2.75+.35*k, .74), (0, 0, .74), 50, 0
 class C16(QN):   # «con la panza, mija»
     dur = 4.5; cam = ((-.05, -3.0, .98), (.02, 0, 1.02), 50); cam2 = ((-.05, -2.6, .96), (.0, 0, .99), 50)
@@ -201,7 +201,7 @@ class C26:   # la vecina
     def estilo(s, t): return {**CALLE, 'emk': 1., 'rayos': 0}
 class C27(Q):   # «se le pegaron las cobijas»
     dur = 3.125; cam = ((-.12, -3.3, 1.08), (.06, 0, 1.22), 50); cam2 = ((-.10, -3.1, 1.08), (.06, 0, 1.22), 50); conc = None
-    def pa(s, t): w = sin(12*t)*(t < 2.7); k = sm(0, .25, t); return C0(t, giro=-.95, cab=(-.05, -.10+.05*sin(7*t)*hab('11', t), .04*w), mD=(-.30-.05*w*k, -.16, 1.62*k+.9*(1-k)), rD=((-.1+.4*w, 0, 1), (0, .9, 0)), mI=(.31, -.10, .84), boca=boca('11', t)*1.05, sonrisa=1.1*(1-sm(2.8, 3.05, t)), ceja=.7, ojo=.08 if 1.2 < t < 2.3 else 1, codo=(1., .2, -.3))
+    def pa(s, t): w = sin(12*t)*(t < 2.7); k = sm(0, .25, t); return C0(t, giro=-.95, cab=(-.05, -.10+.05*sin(7*t)*hab('11', t), .04*w), mD=(-.34-.05*w*k, -.16-.26*k, 1.46*k+.9*(1-k)), rD=((-.1+.4*w, 0, 1), (0, .9, 0)), mI=(.31, -.10, .84), boca=boca('11', t)*1.05, sonrisa=1.1*(1-sm(2.8, 3.05, t)), ceja=.7, ojo=.08 if 1.2 < t < 2.3 else 1, codo=(1., .2, -.3))
     def pn(s, t): return A0(t, pos=(-.40, .25, .06), giro=.8, cab=(.1, -.2, 0), ceja=.6, sonrisa=.1)
 class C28(Q):   # «en cuarenta años…»
     dur = 3.625; cam = ((-.18, -3.0, 1.12), (.05, 0, 1.20), 50); cam2 = ((-.12, -2.45, 1.14), (.06, 0, 1.22), 50); conc = None
@@ -220,7 +220,7 @@ class C31(C19):   # otro caracol, desde abajo
     dur = 4.5
     def monta(s):
         C19.monta(s); s.n.pose = lambda t: dict(pos=(-.42, .15, .06), giro=pi+.12, cab=(.0, .16+.20*sm(1.6, 1.9, t), 0), mD=(-.10, -.23, .62), mI=(.10, -.23, .62), rD=((.2, -.6, .5), (-.8, -.3, .2)), rI=((-.2, -.6, .5), (.8, -.3, .2)), viento=.45, dv=(1, .3, .1)); s.a.pose = lambda t: dict(pos=(.38, .02, .06), giro=pi-.10, cab=(0, .02+.22*sm(1.5, 1.7, t), 0), mD=(-.30, -.12, .86), mI=(.33, -.06, .82), viento=.4, dv=(1, .3, 0))
-    def cuadro(s, t): k = sm(0, 4.6, t); return (.1, -5.2+.6*k, 1.7+.45*k), (0, 6, .9-.9*k), 36, 0
+    def cuadro(s, t): k = sm(0, 4.6, t); return (.1, -5.2+.6*k, 1.7+.45*k), (0, 6, 2.0-.55*k), 36, 0
     def estilo(s, t): k = abajo(t); return {**NOCHE, 'sol': None, 'niebla': (30, 420, .85), 'brillos': [((2, 62, -20), (30, 26, 13), '#ffa040', 1.9*k), ((-26, 110, -22), (26, 30, 12), '#ff7a5a', .55*k)]}
 class C32(QN):   # «¿quién está tocando?»
     dur = 3.0; luz = (.2, -.70, -.12); cam = ((.30, -1.8, 1.02), (-.24, 0, 1.0), 52); cam2 = ((.24, -1.6, 1.02), (-.24, 0, 1.01), 52); est = {**CERCA, 'claro': '#ffc078', 'media': '#a684c8', 'niebla': (45, 420, .6)}

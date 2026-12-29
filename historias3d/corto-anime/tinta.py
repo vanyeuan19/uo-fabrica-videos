@@ -44,6 +44,7 @@ def rayos(m, cx, cy, n=26, largo=.55):
 def dibuja(p, E, cam, tm=0, semilla=0):
     """E = estilo del plano. pal: id -> (sombra, medio, luz) o None = color propio"""
     h, w = p['z'].shape; e = h/1920; ci, sol, D = cielo(E, w, h, cam); L, n, idd, z, c = p['luz'], p['nor'], np.round(p['id']), np.minimum(p['z'], 1e4), p['col']; c = c*np.where(np.isin(idd, (50, 51, 56, 57, 100, 101, 106)), E.get('piel', 1.22), np.where((idd >= 10) & (idd <= 12), E.get('ball', 1.7), 1))[..., None].astype(np.float32); R, f = cam
+    if 'pielt' in E: q_ = np.isin(idd, (50, 51, 56, 100, 101, 106)); c = c.copy(); c[q_] *= np.array(E['pielt'], np.float32)
     nb_ = ((idd == 20) | ((idd >= 10) & (idd <= 16))).astype(np.float32); q_ = 4.5*e; L = np.where(nb_ > .5, g2(L*nb_, q_)/np.maximum(g2(nb_, q_), .02), L)
     s1 = sm(*E.get('corte', (.10, .16)), L)[..., None]; s2 = sm(*E.get('corte2', (.62, .68)), L)[..., None]; up = np.clip(n[..., 2:3]*.5+.5, 0, 1)
     som, med, luz = H(E['sombra']), H(E['media']), H(E['claro']); x = c*(som*(.72+.55*up)*(1-s1)+med*s1*(1-s2)+luz*s2)*E.get('gan', 1.5)
