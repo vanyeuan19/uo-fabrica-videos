@@ -1,0 +1,97 @@
+{
+ "_ref": [
+  "banco",
+  "beatriz"
+ ],
+ "0202": {
+  "mos": 4.374,
+  "viva": 3.58,
+  "texto": 0.943,
+  "oye": " Son las 11 de la mañana y no se ve ni la nariz.  ¿Alguien me lo explica?",
+  "dur": 5.07
+ },
+ "0204": {
+  "mos": 4.214,
+  "viva": 4.1,
+  "texto": 1.0,
+  "oye": " Pues ese es el problema.  Todo este pueblo depende de que un animal tenga ganas.",
+  "dur": 4.83
+ },
+ "0205": {
+  "mos": 4.06,
+  "viva": 4.05,
+  "texto": 1.0,
+  "oye": " Cuando vuelva, la amarramos a la torre, sola la misma hora, todos los días, sin  rogarle a nadie.",
+  "dur": 6.98
+ },
+ "0207": {
+  "mos": 4.346,
+  "viva": 5.43,
+  "texto": 1.0,
+  "oye": " Tampoco es tuya, criatura.  ¿Tú qué propones?",
+  "dur": 3.18
+ },
+ "0209": {
+  "mos": 3.693,
+  "viva": 4.14,
+  "texto": 1.0,
+  "oye": " ¿Preguntarle a la ballena?",
+  "dur": 1.82
+ },
+ "0902": {
+  "mos": 4.257,
+  "viva": 4.2,
+  "texto": 1.0,
+  "oye": " Con cuidado, que nadie la lastime, amarren la fuerte y con cuidado.",
+  "dur": 5.35
+ },
+ "0905": {
+  "mos": 4.291,
+  "viva": 3.0,
+  "texto": 1.0,
+  "oye": " Mañana, mañana lo ajusto.",
+  "dur": 2.76
+ },
+ "1006": {
+  "mos": 4.212,
+  "viva": 4.68,
+  "texto": 1.0,
+  "oye": " Si la soltamos, no vuelve.",
+  "dur": 1.66
+ },
+ "1102": {
+  "mos": 3.568,
+  "viva": 3.16,
+  "texto": 1.0,
+  "oye": " Mi reloj.",
+  "dur": 0.8
+ },
+ "1103": {
+  "mos": 4.353,
+  "viva": 5.01,
+  "texto": 1.0,
+  "oye": " No se queden viendo.  ¡Corten!",
+  "dur": 2.24
+ },
+ "1106": {
+  "mos": 4.426,
+  "viva": 4.75,
+  "texto": 1.0,
+  "oye": " Más chiquita la puntada. Así, con cariño pero derecha.",
+  "dur": 4.37
+ },
+ "1204": {
+  "mos": 4.348,
+  "viva": 5.78,
+  "texto": 1.0,
+  "oye": " ¿Qué es eso?",
+  "dur": 0.9
+ },
+ "1208": {
+  "mos": 4.132,
+  "viva": 5.95,
+  "texto": 1.0,
+  "oye": " Llegas tarde.",
+  "dur": 0.97
+ }
+}
