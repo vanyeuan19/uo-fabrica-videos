@@ -52,10 +52,10 @@ class C7(PE):   # jalan en direcciones contrarias; la torre cruje
     def gen(s):
         s.tir = lambda t: .5+.5*sin(4.2*t); L = []
         for l, W_ in ((-1, VEC), (1, ABA)):
-            for i in range(3): L.append((W_[i], (lambda t, l=l, i=i: E0(t, pos=(l*(1.25+.85*i)+.13*sin(4.2*t), 1.0+.5*(i % 2)-.4*i, 0), giro=-l*pi/2, incl=-.30, ceja=-.9, boca=.3+.4*abs(sin(6*t+i)), mD=(-.08, -.42, .98), mI=(.08, -.46, 1.04), rD=((0, -1, .1), (0, .2, 1)), rI=((0, -1, .1), (0, .2, 1)), paso=.5, zanc=.16))))
+            for i in range(3): L.append((W_[i], (lambda t, l=l, i=i: E0(t, pos=(l*(.62+.56*i)+.13*sin(4.2*t), 1.0+.5*(i % 2)-.4*i, 0), giro=-l*pi/2, incl=-.30, ceja=-.9, boca=.3+.4*abs(sin(6*t+i)), mD=(-.08, -.42, .98), mI=(.08, -.46, 1.04), rD=((0, -1, .1), (0, .2, 1)), rI=((0, -1, .1), (0, .2, 1)), paso=.5, zanc=.16))))
         G_ = gente(L, 300)
-        cuerda(lambda t: (-4.2, .7, 1.0), lambda t: (4.2, .7, 1.0), .045, 96, -.08); s.tt = [o for o in GR.get('fondo', []) if o.name.startswith('t')]; [cuerda(lambda t, l=l: (l*1.5+.13*sin(4.2*t), .95, 1.02), lambda t, l=l: s.b.pt(t, np.array([.30+.12*l]), np.array([-.20]))[0], .035, 97, .3) for l in (-1, 1)]
-    def cam(s, t): g = .012*ruido(20*t); return (.0+g, -7.6+.4*sm(0, 3, t), 2.1+g), (.0, 4, 3.05), 58, .02*sin(4.2*t)
+        cuerda(lambda t: (-4.2, .7, 1.0), lambda t: (4.2, .7, 1.0), .045, 96, -.08); s.tt = [o for o in GR.get('fondo', []) if o.name.startswith('t')]; [cuerda(lambda t, l=l: (l*.9+.13*sin(4.2*t), .95, 1.02), lambda t, l=l: s.b.pt(t, np.array([.30+.12*l]), np.array([-.20]))[0], .035, 97, .3) for l in (-1, 1)]
+    def cam(s, t): g = .012*ruido(20*t); return (.0+g, -8.0+.5*sm(0, 3, t), 2.1+g), (.0, 4, 2.9), 66, .02*sin(4.2*t)
 class C8(PE):   # «¡si la soltamos, no vuelve!»
     def gen(s): Gente(lambda t: EN(t, '1006', pos=(0, .1, 0), giro=.2, incl=.05, cab=(.05, .02+.05*sin(7*t), 0), ceja=-.5, ojo=1.1, sonrisa=-.3, mD=(-.30, -.30, 1.06), mI=(.30, -.30, 1.06), rD=((-.3, -.7, .5), (0, .6, .7)), rI=((.3, -.7, .5), (0, .6, .7))), 60, **ENG); gente([VV(3, -1.05, 1.3, .4, ceja=-.6), VV(2, 1.05, 1.5, -.1, ceja=-.6)])
     def cam(s, t): return (.05, -2.25, 1.38), (.0, 0, 1.38), 50, 0
@@ -72,7 +72,7 @@ class TO(PE):
 class C10(TO):   # Bruno subió a la torre: todos se callan
     def pb(s, t): q = TO.pb(s, t); k = sm(.2, 1.0, t); q.update(mD=(-.17-.12*k, -.27+.1*k, .67+.42*k), mI=(.17+.12*k, -.27+.1*k, .67+.42*k)); return q
     def mas(s): gente([(W_[i], (lambda t, x=x, y=y, j=j: (lambda k: E0(t, pos=(x, y, 0), giro=pi+(1-k)*(.9 if x < 0 else -.9), cab=(0, .30*k, 0), boca=0))(sm(.3+.12*j, .7+.12*j, t)))) for j, (W_, i, x, y) in enumerate(((VEC, 0, -2.1, 1.6), (VEC, 1, -1.25, .5), (VEC, 3, -.45, 1.4), (ABA, 0, .5, .7), (ABA, 1, 1.3, 1.5), (ABA, 3, 2.1, .6)))], 400)
-    def cam(s, t): k = sm(.2, 2.8, t); return (.2, -6.6+1.2*k, 1.7+.5*k), (.0, 9, 4.5+.5*k), 60, 0
+    def cam(s, t): k = sm(.2, 2.8, t); return (.2, -9.6+1.2*k, 1.9+.4*k), (.0, 9, 4.2+.2*k), 66, 0
 class C11(PE):   # «¡tócalo, Bruno! ¡Nos toca!»
     def gen(s): gente([(ABA[2], poste_(lambda t: dict(pos=(0, .1, 0), giro=-.1, cab=(0, .22, 0), boca=boca('1008', t), ceja=.6, ojo=1.1, mD=(-.13, -.34, 1.36), mI=(.13, -.34, 1.36), rD=((.3, -.2, 1), (1, 0, 0)), rI=((-.3, -.2, 1), (-1, 0, 0))))), AA(1, -.95, 1.1, .1, cab=(0, .25, 0), ceja=.6), AA(0, .95, 1.2, -.1, cab=(0, .25, 0), ceja=.6), AA(3, 1.8, 2.0, -.1, cab=(0, .25, 0))])
     def cam(s, t): return (.05, -2.5, 1.55), (.0, 0, 1.45), 50, 0
@@ -119,9 +119,9 @@ class C18(C10):   # las dos notas se acomodan: es la misma canción
     dos = (0, 0)
     def pb(s, t): return BR(t, pos=TB, giro=0, incl=-.05, cab=(0, .06, 0), viento=.9, **SOPN(t))
     def e_(s, t): return .42+.9*sm(.8, 2.6, t)
-    def mas(s): toca(s.B_); s.A_ = nina(lambda t: ALB(t, pos=(-.55, -.6, 0), giro=pi-.5, incl=-.05, cab=(0, .22, 0), viento=.9, **SOPN(t))); toca(s.A_, 84); gente([(W_[i], (lambda t, x=x, y=y: E0(t, pos=(x, y, 0), giro=pi, cab=(0, .30, 0)))) for W_, i, x, y in ((VEC, 1, -2.0, 1.6), (VEC, 3, -1.2, 2.2), (ABA, 0, .7, 1.8), (ABA, 1, 1.6, 1.3), (ABA, 3, 2.3, 2.1))], 400)
-    def cam(s, t): k = sm(0, 2.75, t); return (.1, -5.6-.4*k, 1.45), (.1, 9, 4.75), 62, 0
-    def post(s, x, t, p): return ondas(ondas(x, .36, .84, t, '#5cffd0'), .5, .36, t+.3, '#ffd25e')
+    def mas(s): toca(s.B_); s.A_ = nina(lambda t: ALB(t, pos=(-.42, -.9, 0), giro=pi-.5, incl=-.05, cab=(0, .22, 0), viento=.9, **SOPN(t))); toca(s.A_, 84); gente([(W_[i], (lambda t, x=x, y=y: E0(t, pos=(x, y, 0), giro=pi, cab=(0, .30, 0)))) for W_, i, x, y in ((VEC, 1, -2.0, 1.6), (VEC, 3, -1.2, 2.2), (ABA, 0, .7, 1.8), (ABA, 1, 1.6, 1.3), (ABA, 3, 2.3, 2.1))], 400)
+    def cam(s, t): k = sm(0, 2.75, t); return (.1, -8.6-.4*k, 1.7), (.1, 9, 4.3), 66, 0
+    def post(s, x, t, p): return ondas(ondas(x, .34, .86, t, '#5cffd0'), .5, .36, t+.3, '#ffd25e')
 class C19(PE):   # la ballena abre el ojo
     def e_(s, t): return .5+1.0*sm(.9, 2.2, t)
     def monta(s): PE.monta(s); s.b.ojo = lambda t: (.10+.95*sm(.7, 1.2, t)*(1-.95*math.exp(-((t-1.75)/.07)**2)), .02+.05*sin(2*t), -.05)

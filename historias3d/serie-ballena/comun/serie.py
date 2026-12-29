@@ -385,7 +385,7 @@ class Chispa:
             def Ma(t, l=l): a_ = s.po(t).get('aleta', .2*sin(2*t)); return M(t)@Mt((l*.48, -.02, -.16), 0, -l*(-.35+a_), 0)
             rig('chaleta', al, F if l > 0 else F[:, ::-1], PIEL, idx+10, Ma, True); co = v*V(.30, .16, .035); co[:, 0] += .24; co[:, 1] += .55*np.clip(co[:, 0], 0, 1)**1.3; co[:, 0] *= l; s_ = lambda t: M(t)@Mt((0, 1.45, .13), 0, 0, 0)@np.block([[rotx(s.po(t).get('cola', .3*sin(2.4*t))), np.zeros((3, 1))], [np.zeros((1, 3)), 1]]); rig('chcola', co, F if l > 0 else F[:, ::-1], PIEL, idx+10, s_, True)
             if estrella and l == estrella:   # estrella chueca bordada en la aleta
-                w = np.arange(10)*2*pi/10+pi/2+.18; r = np.where(np.arange(10) % 2, .035, .092)*(1+.10*np.sin(np.arange(10)*2.3)); P_ = np.stack([l*(.36+r*np.cos(w)), .10+r*np.sin(w), np.full(10, .040)], -1); s.es = rtubo('chestrella', np.vstack([P_, P_[:1]]), .012, mat('#5cffd0', luz=1.2), idx+12, Ma, 6)
+                w = np.arange(10)*2*pi/10+pi/2+.18; r = np.where(np.arange(10) % 2, .035, .092)*(1+.10*np.sin(np.arange(10)*2.3)); P_ = np.stack([l*(.36+r*np.cos(w)), .10+r*np.sin(w), np.full(10, .040)], -1); s.es = rtubo('chestrella', np.vstack([P_, P_[:1]]), .015, mat('#5cffd0', luz=1.2), idx+12, Ma, 6)
 def chm(p, g=0, sube=0, rol=0, e=1.):
     """matriz para la Chispa: giro, cabeceo (sube>0 levanta la nariz), ladeo, escala"""
     m = np.eye(4); m[:3, :3] = AR3(g)@rotx(-sube)@roty(rol)*e; m[:3, 3] = p; return m
@@ -419,3 +419,5 @@ def cuerda(f, g, r=.05, idx=95, cae=.0, n=16, col='#ecd09a'):
     def c(t): a, b = V(*f(t)), V(*g(t)); u = np.linspace(0, 1, n)[:, None]; return a+(b-a)*u-V(0, 0, 1)*cae*4*u*(1-u), np.full(n, r)
     return tubo('cuerda', c, mat(col), 8, idx, 'personas')
 TARDE = {**DIA, 'trazo': '#3a1a3a', 'pielt': (1., 1.08, 1.16), 'gan': 1.34, 'sombra': '#a07ac0', 'media': '#ffd0a0', 'claro': '#fff0d0', 'niebla': (30, 260, .45), 'nieblac': '#ffd9a0', 'corte': (.12, .16), 'suaves': (20, 70), 'sin_rim': (20, 70), 'pal': {20: ('#c088b8', '#ffc08a', '#fff0d0', '#f09a90')}, 'cielo': [(-.3, '#ffe2a8'), (.0, '#ffcf80'), (.12, '#ffb56a'), (.32, '#f08a70'), (.62, '#8a7ac0'), (1, '#4a6ab8')], 'cirros': None}
+_bor = getattr(T, '_bor', T.bordes); T._bor = _bor
+T.bordes = lambda p, suaves=(20,), e=1.: _bor(p, tuple(suaves)+(74, 75, 512), e)   # los hilos brillan: sin contorno negro

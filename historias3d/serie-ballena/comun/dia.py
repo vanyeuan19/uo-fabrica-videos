@@ -20,3 +20,32 @@ class PD:
     def cuadro(s, t): ola(s.b.m, 1.3, s.e_(t)); ola(s.b.ma, 5, s.e_(t)*.7); return s.cam(t)
     def estilo(s, t): return {**TARDE, 'sol': SOLQ(s.fd)}
 VV = lambda i, x, y, g=0, **k: (VEC[i], poste_(lambda t, k=k: {**dict(pos=(x, y, 0), giro=g, ojo=par(t, i*.7), cab=(0, .02+.02*sin(1.3*t+i), .03*sin(.9*t+i))), **{q: (v(t) if callable(v) else v) for q, v in k.items()}}))
+def cae_torre(n0, pivote=(1.15, 9.2, 0)):
+    """junta los objetos de la torre; devuelve f(ángulo) que la inclina hacia +X"""
+    from mathutils import Matrix; L = [(o, o.matrix_world.copy()) for o in bpy.data.objects if o.type == 'MESH' and o.name.split('.')[0] in ('tbase', 'tcorn', 'tcab', 'tcor2', 'ttecho', 'tpta', 'disco', 'tmarca', 'taguja', 'talon', 'tarco')]; A = Matrix.Translation(pivote)
+    def f(a):
+        R = A@Matrix.Rotation(a, 4, 'Y')@A.inverted()
+        for o, m in L: o.matrix_world = R@m
+    return f
+def tijeras(M, abre=lambda t: .3, e=1., idx=560):
+    """tijeras de relojera: el eje en el origen, puntas hacia +X"""
+    AC_ = mat('#d8e0f0'); RO = mat('#c4246f')
+    for l in (-1, 1):
+        Q = lambda t, l=l: M(t)@np.block([[AR3(l*abre(t)), np.zeros((3, 1))], [np.zeros((1, 3)), 1]]); v = AR([(-.10, -.014*l, z) for z in (-.006, .006)]+[(-.10, .014*l, z) for z in (-.006, .006)]+[(.10, .020*l, z) for z in (-.005, .005)]+[(.34, 0, 0)]+[(.10, -.004*l, z) for z in (-.005, .005)])*e; v[:, 2] += .008*l*e
+        rig('hoja', v, [(0, 2, 4, 6, 7), (1, 8, 6, 5, 3), (2, 3, 5, 4), (4, 5, 6), (0, 7, 8, 1), (7, 6, 8), (0, 1, 3, 2)], AC_, idx, Q); a = np.linspace(0, 2*pi, 19); rtubo('ojot', np.stack([-.17+.075*np.cos(a), -.045*l+.055*np.sin(a), 0*a+.008*l], -1)*e, .015*e, RO, idx+1, Q, 8)
+def sombra_b(f, al, largo=1.9, dire=(0, -1), idx=36, col='#8a6a7a'):
+    """sombra de Bruno en el piso; al(t) 0..1 levanta el brazo izquierdo"""
+    d = V(*dire, 0); d = d/np.linalg.norm(d); u = V(-d[1], d[0], 0); m = mat(col); el = lambda x, y, a, b, n=26: AR([(x+a*cos(q), y+b*sin(q)) for q in np.arange(n)*2*pi/n])
+    def bra(t, l): k = al(t) if l > 0 else 0; a = -1.25+2.35*k; p = AR([l*.11, .58]); q = p+AR([l*cos(a), sin(a)])*.34; n = AR([-sin(a)*l, cos(a)]); return np.vstack([p-n*.045, p+n*.045, q+n*.03, q+AR([l*cos(a), sin(a)])*.03, q-n*.03])
+    P_ = [lambda t: AR([(-.10, 0), (-.03, 0), (-.03, .32), (.03, .32), (.03, 0), (.10, 0), (.10, .36), (-.10, .36)]), lambda t: AR([(-.20, .30), (.20, .30), (.12, .60), (.05, .67), (-.05, .67), (-.12, .60)]), lambda t: el(0, .80, .150, .145), lambda t: bra(t, -1), lambda t: bra(t, 1)]
+    for j, L in enumerate(P_): din('sombra', lambda t, L=L, j=j: (lambda q: V(*f(t))+q[:, :1]*u*1.25+q[:, 1:]*largo*d+V(0, 0, .010+.0006*j))(L(t)), m, [tuple(range(len(L(0))))], idx, 'fondo')
+def reloj_sol(p=(0, 0, 0), e=1., idx=62):
+    x, y, z = p; torno('pie', [(.16*e, 0), (.16*e, .06*e), (.06*e, .12*e), (.05*e, .62*e), (.12*e, .70*e)], p, mat('#a08ab8'), 18, idx); torno('cara', [(.30*e, .70*e), (.32*e, .74*e), (.30*e, .78*e), (.01, .78*e)], p, mat('#f0dca8'), 30, idx+1); obj('gnomon', V(*p)+e*AR([(0, .10, .78), (0, -.16, .78), (0, .10, 1.02), (.018, .10, .78), (.018, -.16, .78), (.018, .10, 1.02)]), [(0, 1, 2), (5, 4, 3), (0, 3, 4, 1), (1, 4, 5, 2), (2, 5, 3, 0)], mat('#c4246f'), idx+2, False)
+    for i in range(8): a = pi+(i-3.5)*.38; caja('raya', (x+.24*e*sin(a), y+.24*e*cos(a), z+.782*e), (.02*e, .07*e, .006), mat('#5b2350'), idx+3, -a)
+OCASO = [{**TARDE}, {**TARDE, 'sombra': '#6a4aa0', 'media': '#e8786a', 'claro': '#ffc890', 'nieblac': '#ff9a6a', 'cielo': [(-.3, '#ff9a4a'), (.0, '#ff8a3a'), (.12, '#ff6a4a'), (.32, '#e04a7a'), (.62, '#6a3a9a'), (1, '#2a2a7a')], 'pal': {20: ('#7a3a9a', '#ff7a5a', '#ffd08a', '#d04a8a')}},
+    {**TARDE, 'sombra': '#5a4ab0', 'media': '#f08ac0', 'claro': '#ffd0e0', 'nieblac': '#ff9ad0', 'cielo': [(-.3, '#ffb0c0'), (.0, '#ff90b8'), (.12, '#f070c8'), (.32, '#b060e0'), (.62, '#5a4ac8'), (1, '#20307a')], 'pal': {20: ('#6a4ab8', '#f080c8', '#ffd8e8', '#a860d8')}},
+    {**TARDE, 'sombra': '#3a5ab0', 'media': '#8ab8e0', 'claro': '#f0ffe8', 'nieblac': '#90e8d8', 'cielo': [(-.3, '#fff0b0'), (.0, '#c8f8c0'), (.10, '#70e8d0'), (.30, '#50a8f0'), (.58, '#7a5ae0'), (1, '#2a2080')], 'pal': {20: ('#4a5ac0', '#70c8e0', '#f4ffe0', '#8a70e0')}}]
+def ocaso(u):
+    """u 0..3: tarde, naranja, rosa, y un color sin nombre"""
+    i = min(2, int(u)); return mezcla(OCASO[i], OCASO[i+1], float(np.clip(u-i, 0, 1)))
+VIVO = {**TARDE, 'trazo': '#3a2a3a', 'niebla': (16, 120, .45), 'nieblac': '#ffe8b0', 'sombra': '#7a8ab0', 'media': '#f0d8a0', 'claro': '#fff6d8', 'cielo': [(-1, '#ffe8b0'), (0, '#ffe0a0'), (.3, '#ffd0a0'), (1, '#d0a8c8')], 'pal': {20: ('#a890c0', '#ffd0a0', '#fff6dc', '#e0a8b0')}, 'suaves': (20, 70, 76), 'sin_rim': (20, 70, 76)}
