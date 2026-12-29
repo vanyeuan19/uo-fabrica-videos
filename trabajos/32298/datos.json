@@ -1,0 +1,78 @@
+{
+    "id": 32298,
+    "marca": "Oster",
+    "modelo": "Perfect Brew Máxima",
+    "antes": 15449,
+    "precio": 8865.19,
+    "color": "#22e584",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41GqnzXsieL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41J5YogIXIL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51B14qf0XpL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Quieres café como de cafetería?",
+            "voz": "¿Quieres café de cafetería directo en tu casa?",
+            "sub": "¿Quieres café de cafetería directo en tu casa?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Perfect Brew Máxima",
+            "detalle": "cafetera con molinillo y 15 bar",
+            "voz": "Es la cafetera Oster Perfect Brew Máxima, ideal para los amantes del café de especialidad.",
+            "sub": "Es la cafetera Oster Perfect Brew Máxima, ideal para los amantes del café de especialidad."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Doble thermoblock",
+                    "prepara espresso y espuma al mismo tiempo"
+                ],
+                [
+                    "",
+                    "Molinillo integrado",
+                    "con treinta configuraciones y anti-estática"
+                ],
+                [
+                    "",
+                    "Bomba italiana",
+                    "de quince bares con portafiltro de cincuenta y ocho milímetros"
+                ]
+            ],
+            "voz": "Tiene doble thermoblock para espumar y extraer a la vez. Incluye molinillo con treinta ajustes. Y una bomba italiana de quince bares.",
+            "sub": "Tiene doble thermoblock para espumar y extraer a la vez. Incluye molinillo con 30 ajustes. Y una bomba italiana de 15 bares."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Cocina",
+                "Espresso",
+                "Café"
+            ],
+            "voz": "Cómprala en UltraOfertas punto mx para elevar tu rutina matutina con resultados profesionales.",
+            "sub": "Cómprala en UltraOfertas.mx para elevar tu rutina matutina con resultados profesionales."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba quince mil cuatrocientos cuarenta y nueve pesos. Hoy está en ocho mil ochocientos sesenta y cinco pesos. Te ahorras seis mil quinientos ochenta y cuatro.",
+            "sub": "Antes $15,449. Hoy $8,865. Te ahorras $6,584."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
