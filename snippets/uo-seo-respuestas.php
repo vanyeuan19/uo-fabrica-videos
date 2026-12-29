@@ -9,6 +9,8 @@
  *     recalcula cada madrugada. Nunca se escriben cifras a mano fuera de lo medido.
  *  5. Regla automatica: cada ficha enlaza a su tienda, su categoria y las guias; cada articulo del blog sin «En resumen»
  *     lo recibe de su extracto. Vigia diario: op=estado.
+ *  6. (29 dic) Categorias: lo que hay hoy en cada una (cuantas ofertas, tiendas, precio de la mitad) y fechas pasadas en pasado.
+ *     Cupones terminados: arriba, los vigentes de la misma tienda. Apagar solo esto: uoryd_cat_off = 1 / uoryd_cup_off = 1.
  * Escotilla: opcion uoryd_off = 1.
  */
 if (!defined('ABSPATH')) { return; }
@@ -112,7 +114,7 @@ add_filter('the_content', function ($h) {
     if (!$id || (int) get_the_ID() !== (int) $id) { return $h; }
     if (is_page(2184)) { return uoryd_faq($h); }
     if (is_page(2153)) { return uoryd_nosotros($h); }
-    if (is_singular('post') && strpos($h, 'uoryd-mas') === false) { return $h . uoryd_corta($id) . uoryd_enlaces($id); }
+    if (is_singular('post') && strpos($h, 'uoryd-mas') === false) { $cu = uoryd_cupon($id); return $cu . $h . ($cu === '' ? uoryd_corta($id) : '') . uoryd_enlaces($id); }
     if (is_singular('blog') && stripos($h, 'En resumen') === false && stripos($h, 'En corto') === false && has_excerpt($id)) {
         $x = trim(wp_strip_all_tags(get_post_field('post_excerpt', $id)));
         if (mb_strlen($x) >= 60) { return '<div class="uob-resumen"><strong>En resumen</strong><p>' . esc_html($x) . '</p></div>' . $h; }
@@ -155,6 +157,87 @@ function uoryd_corta($id) {
         $u = get_permalink($id); $i = 0; foreach ($q as $x) { if ($x['u'] === $u || $i >= 4) { continue; } $i++; $l .= '<li><a href="' . esc_url($x['u']) . '">' . esc_html($x['n']) . '</a>, ' . $f((float) $x['p']) . ($x['t'] ? ' en ' . esc_html($x['t']) : '') . '</li>'; } }
     return '<section class="uoryd-corta">' . $o . ($l ? '<h2>Ofertas recientes de ' . esc_html($c[0]->name) . '</h2><ul>' . $l . '</ul>' : '') . '</section>';
 }
+
+/* ---------- 6. Cupones terminados y categorias (29 dic 2026) ---------- */
+/* Fichas que son un cupon y ya terminaron (o tienen mas de 20 dias sin confirmar): la gente llega de Google buscando uno que sirva. */
+function uoryd_cupon_info($id) {
+    if (uoryd_off() || get_option('uoryd_cup_off') || get_post_type($id) !== 'post') { return null; }
+    $n = html_entity_decode(get_the_title($id), ENT_QUOTES, 'UTF-8');
+    if (!preg_match('~^[^\p{L}\d]*(?:mercado libre[^:]*:|[\p{L} ]{3,25}:)?\s*(?:cup[oó]n)~iu', $n)) { return null; }
+    $fin = get_post_meta($id, 're_post_expired', true) === '1'; $dias = (int) ((time() - get_post_time('U', true, $id)) / DAY_IN_SECONDS);
+    if (!$fin && $dias <= 20) { return null; }
+    $t = get_the_terms($id, 'dealstore'); $t = $t && !is_wp_error($t) ? $t[0] : null; $d = get_post_time('Y-m-d', false, $id); $l = array();
+    if ($t && function_exists('uocu_lista')) { $z = array($t->slug, sanitize_title(html_entity_decode($t->name, ENT_QUOTES, 'UTF-8')));
+        foreach (uocu_lista() as $x) { if (in_array(sanitize_title($x['tienda']), $z, true) && stripos((string) $x['codigo'], 'banc') === false) { $l[] = $x; } }
+        usort($l, function ($a, $b) { return ($b['codigo'] !== '') - ($a['codigo'] !== ''); }); }
+    return array('fin' => $fin, 'f' => uoryd_txt($d, $d), 's' => $t ? str_replace('Aliexpress', 'AliExpress', html_entity_decode($t->name, ENT_QUOTES, 'UTF-8')) : '', 'u' => $t ? get_term_link($t) : '', 'l' => $l);
+}
+function uoryd_cupon($id) {
+    $i = uoryd_cupon_info($id); if (!$i) { return ''; } $n = count($i['l']); $s = esc_html($i['s']);
+    $o = '<section class="uoryd-cupon" style="margin:0 0 20px;padding:16px 18px;border:1px solid #e3e8e3;border-radius:12px"><h2 style="margin-top:0">¿Sigue vigente este cupón?</h2><p>' . ($i['fin'] ? 'No, ya terminó. Lo publicamos el ' . esc_html($i['f']) . '.' : 'No lo tenemos confirmado: lo publicamos el ' . esc_html($i['f']) . '. Compruébalo en la tienda antes de comprar.');
+    if ($n) { $o .= ' Hoy tenemos ' . ($n === 1 ? '1 cupón o promoción vigente' : $n . ' cupones y promociones vigentes') . ' de ' . $s . ($n > 6 ? '; estos son algunos' : '') . ':</p><ul>';
+        foreach (array_slice($i['l'], 0, 6) as $x) { $v = substr((string) ($x['vence'] ?? ''), 0, 10); $o .= '<li>' . esc_html($x['titulo']) . ($x['codigo'] !== '' ? ': <strong>' . esc_html($x['codigo']) . '</strong>' : '') . (preg_match('~^\d{4}-\d\d-\d\d$~', $v) ? ', vence el ' . esc_html(uoryd_txt($v, $v)) : '') . '</li>'; }
+        $o .= '</ul><p><a href="' . esc_url(home_url('/cupones/')) . '">Ver condiciones y todos los cupones</a>' . ($i['u'] && !is_wp_error($i['u']) ? ' · <a href="' . esc_url($i['u']) . '">Ofertas de ' . $s . '</a>' : '') . '</p>'; }
+    else { $o .= ' Los que sí tenemos vigentes hoy están en <a href="' . esc_url(home_url('/cupones/')) . '">la lista de cupones</a>.</p>'; }
+    return $o . '</section>';
+}
+/* Lo publicado en la categoria (y sus subcategorias) en 30 dias, o en 90 si hay menos de 5. Se guarda 3 horas. */
+function uoryd_cat($t) {
+    static $m = array(); $k = 'uoryd_cat2_' . (int) $t->term_id; if (isset($m[$k])) { return $m[$k]; } $r = get_transient($k); if (is_array($r)) { return $m[$k] = $r; }
+    global $wpdb; $r = array('n' => 0, 'd' => 30, 'u' => '', 'med' => 0, 's' => array(), 'sub' => array());
+    $ids = array_map('intval', array_merge(array($t->term_id), (array) get_term_children($t->term_id, 'category')));
+    $de = "FROM {$wpdb->posts} p JOIN {$wpdb->term_relationships} r ON r.object_id = p.ID JOIN {$wpdb->term_taxonomy} x ON x.term_taxonomy_id = r.term_taxonomy_id AND x.taxonomy = 'category' AND x.term_id IN (" . implode(',', $ids) . ") WHERE p.post_type = 'post' AND p.post_status = 'publish' AND p.post_password = ''";
+    $r['u'] = substr((string) $wpdb->get_var("SELECT MAX(p.post_date) $de"), 0, 10);
+    $rep = function_exists('uoseo_repetidas') ? uoseo_repetidas() : array();
+    foreach (array(30, 90) as $dd) {
+    $r['d'] = $dd; $q = (array) $wpdb->get_results($wpdb->prepare("SELECT DISTINCT p.ID i, (SELECT v.meta_value FROM {$wpdb->postmeta} v WHERE v.post_id = p.ID AND v.meta_key = 'rehub_offer_product_price' LIMIT 1) p, (SELECT e.meta_value FROM {$wpdb->postmeta} e WHERE e.post_id = p.ID AND e.meta_key = 're_post_expired' LIMIT 1) x $de AND p.post_date > %s", wp_date('Y-m-d H:i:s', time() - $dd * DAY_IN_SECONDS)));
+    $v = array(); $si = array();
+    foreach ($q as $z) { if ((string) $z->x === '1' || isset($rep[(int) $z->i])) { continue; } $si[] = (int) $z->i; if (preg_match('~^\$?\s?(\d{1,3}(?:,\d{3})+|\d+)(\.\d{1,2})?$~', trim((string) $z->p), $y)) { $f = (float) str_replace(',', '', $y[1] . ($y[2] ?? '')); if ($f >= 10) { $v[] = $f; } } }
+    if (count($si) >= 5) { break; }
+    }
+    $r['n'] = count($si); if (count($v) >= 8) { sort($v); $r['med'] = (int) ceil($v[(int) floor(count($v) / 2)]); }
+    if ($si) { foreach ((array) $wpdb->get_results("SELECT x.term_id i, COUNT(*) c FROM {$wpdb->term_relationships} r JOIN {$wpdb->term_taxonomy} x ON x.term_taxonomy_id = r.term_taxonomy_id AND x.taxonomy = 'dealstore' WHERE r.object_id IN (" . implode(',', $si) . ") GROUP BY 1 ORDER BY 2 DESC LIMIT 4") as $z) { $s = get_term((int) $z->i, 'dealstore'); if ($s && !is_wp_error($s)) { $r['s'][] = array(str_replace('Aliexpress', 'AliExpress', html_entity_decode($s->name, ENT_QUOTES, 'UTF-8')), get_term_link($s), (int) $z->c); } } }
+    $h = (array) get_terms(array('taxonomy' => 'category', 'parent' => $t->term_id, 'hide_empty' => true, 'orderby' => 'count', 'order' => 'DESC', 'number' => 10));
+    if (!$h && $t->parent) { $h = (array) get_terms(array('taxonomy' => 'category', 'parent' => $t->parent, 'hide_empty' => true, 'exclude' => array($t->term_id), 'orderby' => 'count', 'order' => 'DESC', 'number' => 8)); $r['her'] = 1; }
+    foreach ($h as $z) { if (is_object($z)) { $r['sub'][] = array(html_entity_decode($z->name, ENT_QUOTES, 'UTF-8'), get_term_link($z)); } }
+    set_transient($k, $r, 3 * HOUR_IN_SECONDS); return $m[$k] = $r;
+}
+function uoryd_cat_term() { if (uoryd_off() || get_option('uoryd_cat_off') || is_admin() || !is_category()) { return null; } $q = get_queried_object(); return $q instanceof WP_Term ? $q : null; }
+function uoryd_lista($l) { $u = array_pop($l); return $l ? implode(', ', $l) . (preg_match('~^(?:<a[^>]*>)?h?i(?!e)~i', $u) ? ' e ' : ' y ') . $u : (string) $u; }
+function uoryd_cat_txt($t, $r, $link) {
+    $n = html_entity_decode($t->name, ENT_QUOTES, 'UTF-8'); $e = function ($x) use ($link) { return $link ? esc_html($x) : $x; };
+    if (!$r['n']) { return $r['u'] ? 'No hemos publicado ofertas nuevas de ' . $e($n) . ' en los últimos ' . $r['d'] . ' días. La más reciente es del ' . $e(uoryd_txt($r['u'], $r['u'])) . ': confirma el precio en la tienda.' : ''; }
+    $s = array(); foreach ($r['s'] as $x) { $s[] = $link ? (is_wp_error($x[1]) ? $e($x[0]) : '<a href="' . esc_url($x[1]) . '">' . $e($x[0]) . '</a>') . ($r['n'] > 2 ? ' (' . number_format($x[2]) . ')' : '') : $x[0]; }
+    return 'En los últimos ' . $r['d'] . ' días publicamos ' . ($r['n'] === 1 ? '1 oferta' : number_format($r['n']) . ' ofertas') . ' de ' . $e($n) . ($s ? ($link && array_sum(array_column($r['s'], 2)) < $r['n'] ? ', sobre todo de ' : ' de ') . uoryd_lista($s) : '') . '.' . ($r['med'] ? ' La mitad cuesta $' . number_format($r['med']) . ' o menos.' : '') . ($link && $r['u'] ? ' La más reciente es del ' . $e(uoryd_txt($r['u'], $r['u'])) . '.' : '');
+}
+/* Textos guardados con fechas de 2026 que ya pasaron. No cambia lo guardado, solo lo que se muestra. */
+function uoryd_pasado($h) {
+    return strtr((string) $h, array('Del 13 al 16 de noviembre de 2026' => 'En 2026 fue del 13 al 17 de noviembre', 'Del 25 de mayo al 2 de junio de 2026' => 'En 2026 fue del 25 de mayo al 2 de junio', 'A mediados de junio de 2026' => 'En 2026 fue a mediados de junio',
+        'El Buen Fin 2026' => 'El Buen Fin', 'Hot Sale México 2026' => 'Hot Sale México', 'Amazon Prime Day 2026' => 'Amazon Prime Day', 'Cupones verificados' => 'Cupones vigentes'));
+}
+add_filter('term_description', function ($h, $id = 0, $tax = '') {
+    if (uoryd_off() || get_option('uoryd_cat_off') || is_admin() || !did_action('wp_body_open')) { return $h; }
+    if (is_tax('dealstore')) { return uoryd_pasado($h); }
+    static $ya = 0; $t = uoryd_cat_term(); if (!$t || $ya || is_paged() || ((int) $id && (int) $id !== (int) $t->term_id)) { return $h; } $ya = 1;
+    $r = uoryd_cat($t); $x = uoryd_cat_txt($t, $r, true); $l = array(); foreach ($r['sub'] as $s) { if (!is_wp_error($s[1])) { $l[] = '<a href="' . esc_url($s[1]) . '">' . esc_html($s[0]) . '</a>'; } }
+    $h = preg_replace('~(Fechas clave de ofertas [^<]{3,80}?) 2026~u', '$1', uoryd_pasado($h)) ?? $h;
+    return ($x !== '' || $l ? '<div class="uoryd-cat" style="font-size:16px;line-height:1.6;margin:0 0 14px">' . ($x !== '' ? '<p style="margin:0 0 8px">' . $x . '</p>' : '') . ($l ? '<p style="margin:0">' . (empty($r['her']) ? 'Más específico: ' : 'Categorías parecidas: ') . implode(' · ', $l) . '</p>' : '') . '</div>' : '') . $h;
+}, 101, 3);
+/* Descripcion para Google de cada categoria con sus datos de hoy (antes la misma frase en todas) y el año al dia en los titulos */
+foreach (array('wpseo_metadesc', 'wpseo_opengraph_desc', 'wpseo_twitter_description') as $x) { add_filter($x, function ($d) {
+    if (is_singular('post')) { $i = uoryd_cupon_info(get_queried_object_id()); if (!$i || !$i['fin']) { return $d; } $n = count($i['l']); return 'Este cupón' . ($i['s'] ? ' de ' . $i['s'] : '') . ' es del ' . $i['f'] . ' y ya terminó. ' . ($n > 1 ? 'Mira los ' . $n . ' cupones y promociones vigentes hoy, con sus condiciones.' : 'Mira los cupones que sí están vigentes hoy.'); }
+    $t = uoryd_cat_term(); if (!$t) { return is_tax('dealstore') && !uoryd_off() ? str_replace('2026', current_time('Y'), (string) $d) : $d; }
+    $r = uoryd_cat($t); if ($r['n'] < 3) { return 'Ofertas de ' . html_entity_decode($t->name, ENT_QUOTES, 'UTF-8') . ' en México: precios, cupones y tiendas donde las encontramos.' . ($r['u'] ? ' La más reciente es del ' . uoryd_txt($r['u'], $r['u']) . '.' : ''); }
+    while (mb_strlen($c = uoryd_cat_txt($t, $r, false)) > 158 && $r['s']) { array_pop($r['s']); } return $c . (mb_strlen($c) < 105 ? ' Compara precios y cupones antes de comprar.' : '');
+}, 32); }
+foreach (array('wpseo_title', 'wpseo_opengraph_title', 'wpseo_twitter_title') as $x) { add_filter($x, function ($t) { return !uoryd_off() && !get_option('uoryd_cat_off') && (is_front_page() || is_category() || is_tax('dealstore')) ? preg_replace('~\b2026\b~', current_time('Y'), (string) $t) : $t; }, 28); }
+/* Texto guardado de algunas fichas viejas: fotos sin texto alternativo y un segundo titular principal */
+add_filter('the_content', function ($h) {
+    if (uoryd_off() || is_admin() || !is_singular('post')) { return $h; } $id = (int) get_queried_object_id(); if ((int) get_the_ID() !== $id) { return $h; }
+    if (stripos($h, '<h1') !== false) { $h = preg_replace('~<(/?)h1\b~i', '<$1h2', $h) ?? $h; }
+    if (stripos($h, '<img') === false) { return $h; } $a = esc_attr(html_entity_decode(wp_strip_all_tags(get_the_title($id)), ENT_QUOTES, 'UTF-8'));
+    return preg_replace_callback('~<img\b[^>]*>~i', function ($m) use ($a) { if (preg_match('~\balt=(["\'])\s*\S.*?\1~s', $m[0])) { return $m[0]; } $x = preg_replace('~\salt=(["\'])\s*\1~', '', $m[0]); return '<img alt="' . $a . '"' . substr($x, 4); }, $h) ?? $h;
+}, 5);
 
 function uoryd_enlaces($id) {
     $l = array();
