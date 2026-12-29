@@ -1,0 +1,667 @@
+{
+ "2": {
+  "titulo": "La red de Doña Engracia",
+  "frases": [
+   [
+    "0201",
+    "narra",
+    "Son las once de la mañana. Y sigue siendo de noche."
+   ],
+   [
+    "0202",
+    "engracia",
+    "Son las once de la mañana y no se ve ni la nariz. ¿Alguien me lo explica?"
+   ],
+   [
+    "0203",
+    "abuelo",
+    "Se habrá distraído. Es ballena, no empleada."
+   ],
+   [
+    "0204",
+    "engracia",
+    "¡Pues ese es el problema! Todo este pueblo depende de que un animal tenga ganas."
+   ],
+   [
+    "0205",
+    "engracia",
+    "Cuando vuelva, la amarramos a la torre. Sol a la misma hora, todos los días, sin rogarle a nadie."
+   ],
+   [
+    "0206",
+    "alba",
+    "¡No puede amarrarla! ¡No es suya!"
+   ],
+   [
+    "0207",
+    "engracia",
+    "Tampoco es tuya, criatura. ¿Tú qué propones?"
+   ],
+   [
+    "0208",
+    "alba",
+    "…Ir a preguntarle."
+   ],
+   [
+    "0209",
+    "engracia",
+    "¿Preguntarle? ¿A la ballena?"
+   ],
+   [
+    "0210",
+    "alba",
+    "Usted lleva una hora hablando de ella y nadie le ha preguntado nada."
+   ],
+   [
+    "0211",
+    "alba",
+    "Había otro caracol. Tú lo oíste."
+   ],
+   [
+    "0212",
+    "abuelo",
+    "Era el viento."
+   ],
+   [
+    "0213",
+    "alba",
+    "Abuelo, tú me enseñaste a distinguir el viento."
+   ],
+   [
+    "0214",
+    "alba",
+    "Tú no viste nada, Licenciado."
+   ]
+  ]
+ },
+ "3": {
+  "titulo": "La trajinera que volaba",
+  "frases": [
+   [
+    "0301",
+    "narra",
+    "Esa noche, Alba salió a buscar a una ballena."
+   ],
+   [
+    "0302",
+    "alba",
+    "Lup... Lupita. Mucho gusto, Lupita. ¿Usted todavía flota?"
+   ],
+   [
+    "0303",
+    "alba",
+    "¡Flota! Más o menos, pero flota."
+   ],
+   [
+    "0304",
+    "alba",
+    "¡Licenciado! ¡Somos marineros!"
+   ],
+   [
+    "0305",
+    "alba",
+    "¡Comadre! ¡Comadre, soy yo! ¡La del ruidito feo!"
+   ],
+   [
+    "0306",
+    "alba",
+    "¿Qué tienes? ¿Te pesa el sol?"
+   ],
+   [
+    "0307",
+    "alba",
+    "No te perdiste. No sabes a quién hacerle caso."
+   ],
+   [
+    "0308",
+    "alba",
+    "¡Licenciado, agárrese de algo!"
+   ]
+  ]
+ },
+ "4": {
+  "titulo": "Dentro de la nube",
+  "frases": [
+   [
+    "0401",
+    "narra",
+    "Nadie sabe qué hay dentro de una nube. Alba, ahora sí."
+   ],
+   [
+    "0402",
+    "alba",
+    "¿Licenciado? Tiene las patas para arriba. No... Yo tengo las patas para arriba."
+   ],
+   [
+    "0403",
+    "alba",
+    "¿Hola?"
+   ],
+   [
+    "0404",
+    "eco",
+    "¿Hola?"
+   ],
+   [
+    "0405",
+    "alba",
+    "¿Hay alguien?"
+   ],
+   [
+    "0406",
+    "eco",
+    "Hay alguien."
+   ],
+   [
+    "0407",
+    "alba",
+    "Son las llamadas. Todas las veces que alguien la llamó… se quedaron aquí."
+   ],
+   [
+    "0408",
+    "alba",
+    "Abuelo… ¿por qué vienes subiendo?"
+   ],
+   [
+    "0409",
+    "alba",
+    "¡No, no, no, aguanta, aguanta…!"
+   ],
+   [
+    "0410",
+    "alba",
+    "¿Usted planea? ¿Y no dijo nada?"
+   ],
+   [
+    "0411",
+    "alba",
+    "Hay casas. Licenciado… hay casas."
+   ]
+  ]
+ },
+ "5": {
+  "titulo": "El pueblo de abajo",
+  "frases": [
+   [
+    "0501",
+    "narra",
+    "Debajo de las nubes, donde nadie se había asomado, vivía alguien."
+   ],
+   [
+    "0502",
+    "bruno",
+    "Te caíste del techo."
+   ],
+   [
+    "0503",
+    "alba",
+    "¿Cuál techo?"
+   ],
+   [
+    "0504",
+    "alba",
+    "Eso no es el techo. Eso es… el piso."
+   ],
+   [
+    "0505",
+    "bruno",
+    "Soy Bruno. ¿Y tu guajolote?"
+   ],
+   [
+    "0506",
+    "alba",
+    "Es licenciado."
+   ],
+   [
+    "0507",
+    "bruno",
+    "Mucho gusto."
+   ],
+   [
+    "0508",
+    "alba",
+    "¿A qué hora se quita la lluvia?"
+   ],
+   [
+    "0509",
+    "bruno",
+    "¿Se quita?"
+   ],
+   [
+    "0510",
+    "bruno",
+    "¿Y eso qué es? Lo que traes pegado a los pies."
+   ],
+   [
+    "0511",
+    "alba",
+    "Es mi sombra."
+   ],
+   [
+    "0512",
+    "bruno",
+    "¿Muerde?"
+   ],
+   [
+    "0513",
+    "bruno",
+    "Mi abuela dice que de niña lo vio. Un farol tan grande que alcanzaba para todos. Nadie le cree."
+   ],
+   [
+    "0514",
+    "alba",
+    "Yo le creo."
+   ],
+   [
+    "0515",
+    "bruno",
+    "¿Tú lo has visto?"
+   ],
+   [
+    "0516",
+    "alba",
+    "…Todos los días."
+   ]
+  ]
+ },
+ "6": {
+  "titulo": "El otro caracol",
+  "frases": [
+   [
+    "0601",
+    "narra",
+    "Había dos caracoles. Uno arriba, y otro abajo."
+   ],
+   [
+    "0602",
+    "bruno",
+    "Lo encontré en el pozo seco. Soplé nada más para ver."
+   ],
+   [
+    "0603",
+    "alba",
+    "¿Y qué pasó?"
+   ],
+   [
+    "0604",
+    "bruno",
+    "Se movió el techo."
+   ],
+   [
+    "0605",
+    "bruno",
+    "Duró lo que tardas en decirlo. Desde entonces soplo todas las noches."
+   ],
+   [
+    "0606",
+    "alba",
+    "Eras tú. Por tu culpa mi pueblo está a oscuras."
+   ],
+   [
+    "0607",
+    "bruno",
+    "¿Cuánto llevan?"
+   ],
+   [
+    "0608",
+    "alba",
+    "¡Dos días!"
+   ],
+   [
+    "0609",
+    "alba",
+    "…Dos días."
+   ],
+   [
+    "0610",
+    "bruno",
+    "Es mi pueblo. ¿Por qué trae bordado mi pueblo?"
+   ],
+   [
+    "0611",
+    "alba",
+    "Porque venía. Antes también venía con ustedes."
+   ],
+   [
+    "0612",
+    "bruno",
+    "¿Y por qué dejó de venir?"
+   ],
+   [
+    "0613",
+    "alba",
+    "Creo que sé quién sabe."
+   ]
+  ]
+ },
+ "7": {
+  "titulo": "Lo que callaba el abuelo",
+  "frases": [
+   [
+    "0701",
+    "narra",
+    "Un secreto pesa más cuando se guarda sesenta años."
+   ],
+   [
+    "0702",
+    "abuelo",
+    "¡Ay, Diosito, que sí sea como en mis tiempos!"
+   ],
+   [
+    "0703",
+    "alba",
+    "Era el viento, ¿no?"
+   ],
+   [
+    "0704",
+    "abuelo",
+    "Yo nací aquí, mija. En esa casa."
+   ],
+   [
+    "0705",
+    "abuelo",
+    "Había dos. Uno la llamaba para arriba y otro para abajo. Un día de cada quien. Pero yo quería ver el sol diario. Así que agarré uno, subí… y el otro lo eché al pozo, para que nadie me la quitara."
+   ],
+   [
+    "0706",
+    "alba",
+    "Tenías ocho años."
+   ],
+   [
+    "0707",
+    "abuelo",
+    "Tuve ocho años un año. Me quedé callado los otros sesenta."
+   ],
+   [
+    "0708",
+    "abuelo",
+    "Déjame a mí. Este perdón no es tuyo."
+   ],
+   [
+    "0709",
+    "abuelo",
+    "No vengo a que me disculpes. Vengo a devolverte lo que es tuyo."
+   ],
+   [
+    "0710",
+    "bruno",
+    "¿Y si ahora yo me lo quedo todo?"
+   ],
+   [
+    "0711",
+    "abuelo",
+    "Entonces vas a dormir tan mal como yo."
+   ]
+  ]
+ },
+ "8": {
+  "titulo": "La Chispa",
+  "frases": [
+   [
+    "0801",
+    "narra",
+    "La ballena no se fue. Estaba cuidando algo."
+   ],
+   [
+    "0802",
+    "alba",
+    "Aquí duerme."
+   ],
+   [
+    "0803",
+    "bruno",
+    "¿Y eso?"
+   ],
+   [
+    "0804",
+    "alba",
+    "¡Tuvo una bebé!"
+   ],
+   [
+    "0805",
+    "bruno",
+    "¡Chispa!"
+   ],
+   [
+    "0806",
+    "abuelo",
+    "Con razón andaba tan cansada la comadre. Trae el sol arriba, la llaman de abajo y además tiene una niña que cuidar."
+   ],
+   [
+    "0807",
+    "alba",
+    "No nos dejó. No le alcanza."
+   ],
+   [
+    "0808",
+    "alba",
+    "Otra vez. ¡Háganlo otra vez!"
+   ],
+   [
+    "0809",
+    "alba",
+    "Bruno… cuando el sol se va de mi pueblo, ¿a dónde se va?"
+   ],
+   [
+    "0810",
+    "bruno",
+    "¿Yo qué voy a saber?"
+   ],
+   [
+    "0811",
+    "alba",
+    "¡Nadie sabe! Ella lo guarda. Se lo lleva a dormir, todas las noches. ¿Y si en vez de guardarlo… se los pasa a ustedes?"
+   ],
+   [
+    "0812",
+    "abuelo",
+    "Engracia."
+   ]
+  ]
+ },
+ "9": {
+  "titulo": "Amarrada",
+  "frases": [
+   [
+    "0901",
+    "narra",
+    "Doña Engracia, por fin, atrapó al sol."
+   ],
+   [
+    "0902",
+    "engracia",
+    "¡Con cuidado! ¡Que nadie la lastime! ¡Amárrenla fuerte y con cuidado!"
+   ],
+   [
+    "0903",
+    "vecino",
+    "¡Tenemos sol!"
+   ],
+   [
+    "0904",
+    "vecina",
+    "Oiga, Doña Engracia… ¿y cómo se apaga?"
+   ],
+   [
+    "0905",
+    "engracia",
+    "Mañana… mañana lo ajusto."
+   ],
+   [
+    "0906",
+    "alba",
+    "Vamos por ella."
+   ],
+   [
+    "0907",
+    "bruno",
+    "¿Cómo? No tenemos barco."
+   ],
+   [
+    "0908",
+    "abuelo",
+    "Yo a mi edad no me subo a…"
+   ],
+   [
+    "0909",
+    "abuelo",
+    "¡Aaaaaay!"
+   ]
+  ]
+ },
+ "10": {
+  "titulo": "Dos pueblos gritando",
+  "frases": [
+   [
+    "1001",
+    "narra",
+    "Dos pueblos, y un solo sol."
+   ],
+   [
+    "1002",
+    "bruno",
+    "Es… es muchísimo."
+   ],
+   [
+    "1003",
+    "abajo",
+    "¡Entonces era cierto! ¡Lo tenían ustedes!"
+   ],
+   [
+    "1004",
+    "vecino",
+    "¿Y estos quiénes son?"
+   ],
+   [
+    "1005",
+    "abajo",
+    "¡Los que vivimos debajo de su piso!"
+   ],
+   [
+    "1006",
+    "engracia",
+    "¡Si la soltamos, no vuelve!"
+   ],
+   [
+    "1007",
+    "alba",
+    "¡Si no la suelta, tampoco! ¡Mírela! ¡Eso no es volver, es no poder irse!"
+   ],
+   [
+    "1008",
+    "abajo",
+    "¡Tócalo, Bruno! ¡Nos toca!"
+   ],
+   [
+    "1009",
+    "bruno",
+    "Alba. Toma."
+   ],
+   [
+    "1010",
+    "bruno",
+    "Con la panza. ¿No?"
+   ]
+  ]
+ },
+ "11": {
+  "titulo": "El hilo",
+  "frases": [
+   [
+    "1101",
+    "narra",
+    "A veces, lo que se rompe se puede bordar."
+   ],
+   [
+    "1102",
+    "engracia",
+    "¡Mi reloj…!"
+   ],
+   [
+    "1103",
+    "engracia",
+    "¡No se queden viendo! ¡Corten!"
+   ],
+   [
+    "1104",
+    "abuelo",
+    "Sin hilo no lo puede cargar."
+   ],
+   [
+    "1105",
+    "alba",
+    "Hilo sí tenemos."
+   ],
+   [
+    "1106",
+    "engracia",
+    "Más chiquita la puntada. Así. Con cariño, pero derecha."
+   ],
+   [
+    "1107",
+    "alba",
+    "Para que te acuerdes de hoy."
+   ]
+  ]
+ },
+ "12": {
+  "titulo": "El primer atardecer",
+  "frases": [
+   [
+    "1201",
+    "narra",
+    "Ese día pasó algo que nadie había visto nunca."
+   ],
+   [
+    "1202",
+    "vecino",
+    "¿Se lo lleva?"
+   ],
+   [
+    "1203",
+    "alba",
+    "Espérense. Miren."
+   ],
+   [
+    "1204",
+    "engracia",
+    "¿Qué es eso?"
+   ],
+   [
+    "1205",
+    "abuelo",
+    "No sé, Engracia. Nunca había pasado."
+   ],
+   [
+    "1206",
+    "alba",
+    "Cuando aquí se mete, allá sale."
+   ],
+   [
+    "1207",
+    "bruno",
+    "No muerde."
+   ],
+   [
+    "1208",
+    "engracia",
+    "Llegas tarde."
+   ],
+   [
+    "1209",
+    "alba",
+    "El sol todavía no sale. Entonces llego temprano."
+   ],
+   [
+    "1210",
+    "abuelo",
+    "¡Muy buenos días, comadres!"
+   ],
+   [
+    "1211",
+    "narra",
+    "Dicen que en este pueblo, el sol no sale solo. Y es cierto. Lo traen entre todos."
+   ]
+  ]
+ }
+}
