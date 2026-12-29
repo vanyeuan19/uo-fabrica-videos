@@ -688,6 +688,17 @@
    "v": 1
   },
   {
+   "id": "b11",
+   "titulo": "La ballena que trae el sol, capítulo 11: El hilo",
+   "estilo": "anime-cine",
+   "estado": "Por aprobar: no se publica sin tu OK",
+   "seg": 61,
+   "ancho": 0,
+   "mp4": "repo:salida-3d/b11.mp4",
+   "img": "sala/p/b11.jpg",
+   "v": 1
+  },
+  {
    "id": "b12",
    "titulo": "La ballena que trae el sol, capítulo 12: El primer atardecer",
    "estilo": "anime-cine",
