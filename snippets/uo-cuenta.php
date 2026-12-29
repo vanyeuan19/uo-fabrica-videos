@@ -37,14 +37,14 @@ function uocu_nombre($u) { $w = get_userdata($u); return $w ? trim($w->display_n
 function uocu_n($u) {
     static $c = array(); if (isset($c[$u])) { return $c[$u]; }
     $n = array('avisos' => function_exists('bp_notifications_get_unread_notification_count') ? (int) bp_notifications_get_unread_notification_count($u) : 0, 'mensajes' => function_exists('messages_get_unread_count') ? (int) messages_get_unread_count($u) : 0, 'sol' => 0);
-    if (function_exists('bp_friend_get_total_requests_count')) { $n['sol'] = (int) bp_friend_get_total_requests_count($u); } $n['todo'] = max($n['avisos'], $n['mensajes'] + $n['sol']); return $c[$u] = $n;
+    if (function_exists('bp_friend_get_total_requests_count')) { $n['sol'] = (int) bp_friend_get_total_requests_count($u); } $n['mod'] = function_exists('uomr_total') ? uomr_total($u) : 0; $n['todo'] = max($n['avisos'], $n['mensajes'] + $n['sol']) + $n['mod']; return $c[$u] = $n;
 }
 function uocu_nivel($u) { $p = function_exists('mycred_get_users_balance') ? (float) mycred_get_users_balance($u) : 0; $n = ''; if (function_exists('uopt_niveles')) { foreach (uopt_niveles() as $k => $v) { if ($p >= $v) { $n = $k; } } } return array($n, $p); }
 
 /* ---------- botón de la barra y hoja de la cuenta ---------- */
 function uocu_boton() {
     $u = get_current_user_id(); $n = uocu_n($u); $c = preg_split('/\s+/', uocu_nombre($u))[0]; $c = mb_strlen($c) > 11 ? mb_substr($c, 0, 10) . '…' : $c;
-    return '<button type="button" class="sa uocub" data-uocu aria-haspopup="dialog" aria-label="Tu cuenta' . ($n['todo'] ? ', ' . $n['todo'] . ' avisos sin leer' : '') . '"><img src="' . esc_url(uocu_foto($u, 50)) . '" alt="" width="32" height="32" data-no-lazy="1"><b>' . esc_html($c) . '</b>' . ($n['todo'] ? '<i>' . min(99, $n['todo']) . '</i>' : '') . '</button>';
+    return '<button type="button" class="sa uocub" data-uocu aria-haspopup="dialog" aria-label="Tu cuenta' . ($n['todo'] ? ', ' . $n['todo'] . ($n['mod'] ? ' cosas por ver' : ' avisos sin leer') : '') . '"><img src="' . esc_url(uocu_foto($u, 50)) . '" alt="" width="32" height="32" data-no-lazy="1"><b>' . esc_html($c) . '</b>' . ($n['todo'] ? '<i>' . min(99, $n['todo']) . '</i>' : '') . '</button>';
 }
 function uocu_hoja() {
     static $ya = 0; if ($ya++ || !is_user_logged_in() || !uocu_on()) { return ''; } $u = get_current_user_id(); $b = uocu_url($u); $n = uocu_n($u); list($nv, $pt) = uocu_nivel($u); $s = function_exists('uorec_saldo') ? (float) uorec_saldo($u) : null; $H = 'home_url';
@@ -57,12 +57,13 @@ function uocu_hoja() {
     if (current_user_can('manage_options')) { /* solo administradores; los accesos que Sergio pidió (89, 483, 560, 566) y que se perdieron con la hoja nueva */
         $A = array(array('graf', 'Monitor de precios', $H('/panel-precios/')), array('cash', 'Finanzas de afiliados', $H('/finanzas-afiliados/')), array('ami', 'Monitorear clientes', admin_url('admin.php?page=uog-dashboard')));
         if (function_exists('uoenl_puede') && uoenl_puede() && !get_option('uoenl_off')) { $A[] = array('lapiz', 'Publicar enlace', admin_url('tools.php?page=uo-enlace')); }
+        if (function_exists('uomr_cuentas')) { $M = uomr_cuentas($u); if ($M) { array_unshift($A, array('sobre', 'Comentarios por aprobar', $H('/moderar/'), $M['com'][2])); } foreach ($M as $k => $q) { if ($k !== 'com' && $k !== 'sal' && $q[2]) { $A[] = array('act', $q[0], $q[1], $q[2]); } } }
         if (function_exists('uocola_url') && !get_option('uocola_off')) { $A[] = array('sobre', 'Cola para compartir', uocola_url()); }
         if (!get_option('uocvoz_off')) { $A[] = array('camp', 'Voz de Claude', admin_url('admin-ajax.php?action=uocvoz')); }
-        array_push($A, array('act', 'Sala de videos', $H('/sala-videos/')), array('aju', 'Panel del sitio', admin_url()));
+        array_push($A, array('act', 'Sala de videos', $H('/sala-videos/'), $M['sal'][2] ?? 0), array('aju', 'Panel del sitio', admin_url()));
         if ($u === (int) get_option('uoapps_dueno', 1)) { array_splice($A, -1, 0, array(array('can', 'Centro de mando', 'https://admin.ultraofertas.mx/'))); } /* solo la cuenta de Sergio */
         $G = array_merge(array_slice($G, 0, 1), array('Solo administradores' => $A), array_slice($G, 1));
-    }
+    } elseif (function_exists('uomr_puede') && uomr_puede($u)) { $G = array_merge(array_slice($G, 0, 1), array('Moderación' => array(array('sobre', 'Comentarios por aprobar', $H('/moderar/'), $n['mod']))), array_slice($G, 1)); }
     $o = '<dialog id="uocu" tabindex="-1" aria-label="Tu cuenta"><div class="cx"><button type="button" data-cx aria-label="Cerrar">' . uocu_ic('x', 24) . '</button></div><a class="yo" href="' . esc_url($b) . '"><img src="' . esc_url(uocu_foto($u)) . '" alt="" width="72" height="72" data-no-lazy="1"><span><b>' . esc_html(uocu_nombre($u)) . '</b><small>' . ($nv !== '' ? 'Nivel ' . esc_html($nv) . ', ' : '') . number_format($pt) . ' puntos</small>' . ($s !== null && $s > 0 ? '<small>Cashback: ' . (function_exists('uocc_d') ? uocc_d($s) : number_format($s)) . '</small>' : '') . '</span></a>';
     foreach ($G as $t => $L) { $o .= ($t !== '' ? '<h3>' . $t . '</h3>' : '') . '<ul>'; foreach ($L as $q) { $o .= '<li><a href="' . esc_url($q[2]) . '">' . uocu_ic($q[0]) . '<span>' . $q[1] . '</span>' . (!empty($q[3]) ? '<i>' . min(99, (int) $q[3]) . '</i>' : '') . '</a></li>'; } $o .= '</ul>'; }
     return $o . '<a class="sa1" href="' . esc_url(wp_logout_url(home_url('/'))) . '">' . uocu_ic('sal') . 'Cerrar sesión</a></dialog><script data-no-optimize="1">(function(){var d=document,g=d.getElementById("uocu");if(!g)return;d.addEventListener("click",function(e){var t=e.target;if(t.closest&&t.closest("[data-uocu]")){e.preventDefault();g.showModal();g.focus();g.scrollTop=0;return}if(t.closest&&t.closest("[data-cx]"))return g.close();if(t===g){var r=g.getBoundingClientRect();if(e.clientY<r.top||e.clientX<r.left||e.clientX>r.right||e.clientY>r.bottom)g.close();return}var a=t.closest&&t.closest("#uocu a");if(a)g.close()})})()</script>';

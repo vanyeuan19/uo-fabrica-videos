@@ -60,7 +60,7 @@ function uoop_ajax() {
     }
     if ($op === 'texto' && $m && ($p === 'pagado' || $m->texto !== '')) {
         list($t, $x) = uoop_revisa((string) wp_unslash($_POST['t'] ?? '')); if ($x !== '') { uoop_sal(array('ok' => 0, 'x' => $x)); }
-        if ($t !== $m->texto || $m->estado === 'no') { $wpdb->update($T, array('texto' => $t, 'estado' => $t === '' ? '' : 'pend', 'motivo' => '', 'reportes' => '', 'cambiada' => $ya), array('id' => $m->id)); } uoop_sal(array('ok' => 1, 'h' => uoop_mio($id)));
+        if ($t !== $m->texto || $m->estado === 'no') { $wpdb->update($T, array('texto' => $t, 'estado' => $t === '' ? '' : 'pend', 'motivo' => '', 'reportes' => '', 'cambiada' => $ya), array('id' => $m->id)); if ($t !== '') { do_action('uomr_nuevo', 'o', (int) $m->id); } } uoop_sal(array('ok' => 1, 'h' => uoop_mio($id)));
     }
     uoop_sal(array('ok' => 0, 'x' => 'No se guardó. Inténtalo otra vez.'));
 }
