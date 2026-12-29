@@ -1,0 +1,27 @@
+{
+    "estilo": "F",
+    "col": "#c0392b",
+    "w": [
+        "PANTAL",
+        "LAS"
+    ],
+    "wf": "PANTALLAS",
+    "sec": "Noticias de ahorro",
+    "g": "¿Qué pantalla comprar? Solo 3 de 49 sacaron Excelente",
+    "tit": [
+        {
+            "e": "Calificación alta",
+            "t": "Solo tres pantallas salieron excelentes"
+        },
+        {
+            "e": "Evaluación estricta",
+            "t": "Profeco analizó cuarenta y nueve modelos"
+        },
+        {
+            "e": "Problemas comunes",
+            "t": "Algunos equipos presentaron fallas detectadas"
+        }
+    ],
+    "imgs": [],
+    "foto": "foto.jpg"
+}
