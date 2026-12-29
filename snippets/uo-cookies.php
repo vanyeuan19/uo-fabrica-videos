@@ -44,8 +44,8 @@ JS;
 /* quita el aviso viejo que viene dentro del pie: estilos, código, caja e icono */
 function uock_quita($h) {
     while (($p = strpos($h, 'id="cookies-floating-banner" class="cookies-banner-hidden"')) !== false) {
-        $a = strrpos(substr($h, 0, $p), 'ESTILOS DEL BANNER'); $a = $a === false ? false : strrpos(substr($h, 0, $a), '<style'); $z = strpos($h, 'id="cookies-reopen-icon"', $p); $z = $z === false ? false : strpos($h, '</button>', $z);
-        if ($a === false || $z === false || $z - $a > 30000) { return array($h, false); } $h = substr($h, 0, $a) . substr($h, $z + 9);
+        $a = strrpos(substr($h, 0, $p), '<style'); $z = strpos($h, 'id="cookies-reopen-icon"', $p); $z = $z === false ? false : strpos($h, '</button>', $z);
+        if ($a === false || $z === false || $z - $a > 30000 || strpos(substr($h, $a, 3000), '#cookies-floating-banner') === false) { return array($h, false); } $h = substr($h, 0, $a) . substr($h, $z + 9);
     } return array($h, true);
 }
 add_action('template_redirect', function () {
