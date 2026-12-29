@@ -9,16 +9,16 @@ C={
  ban=['/ofertas/','¿Tienes una duda?','Escríbela en la oferta. Balam te contesta si tiene el dato.','Ver ofertas'],
  dias={0:('comentarios1','¿Tienes una duda de una oferta? Pregúntala ahí mismo','En cada oferta hay una parte que se llama «Dudas y comentarios». Escribe tu pregunta y, si Balam tiene el dato, te contesta al momento. Si no lo tiene no inventa, y otra persona te puede ayudar.','Escríbela en «Dudas y comentarios». Si Balam tiene el dato, te contesta al momento.','¿Qué le preguntas siempre a una tienda antes de comprar?'),
        3:('comentarios2','¿Ya lo compraste? Cuéntanos qué tal salió','Tu comentario le ayuda a otra persona a decidir. Con tu cuenta ganas 10 puntos por cada comentario aprobado, hasta 5 al día. Revisamos cada uno antes de publicarlo. Son puntos de la comunidad, no dinero.','Con tu cuenta ganas 10 puntos por comentario aprobado, hasta 5 al día. Son puntos de la comunidad, no dinero.','¿Cuál fue tu mejor compra del año?')}),
-'discusiones':dict(id=9761,ini='2027-01-27',ruta='RUTA_DISC',dv='ultraofertas.mx',h='#Comunidad #AhorroMéxico #UltraOfertas',e='🗣️',
+'discusiones':dict(id=9761,ini='2027-01-27',ruta='RUTA_DISC',dv='ultraofertas.mx/discusiones',h='#Comunidad #AhorroMéxico #UltraOfertas',e='🗣️',
  ban=['/RUTA_DISC','Platícalo con la comunidad','Pregunta, recomienda y cuenta tu experiencia.','Entrar'],
- dias={0:('discusiones1','Antes de comprar, platícalo con la comunidad','Abrimos «Discusiones»: un lugar para preguntar qué conviene, recomendar tiendas y contar cómo te fue con una compra.','Abrimos «Discusiones»: pregunta qué conviene, recomienda tiendas y cuenta cómo te fue.','¿Qué le preguntarías a la comunidad?'),
-       3:('discusiones2','¿Y tú, qué opinas?','Alguien está por comprar lo que tú ya probaste. Entra a «Discusiones» y cuéntale cómo te fue.','Alguien está por comprar lo que tú ya probaste. Cuéntale cómo te fue en «Discusiones».','¿Qué compra recomendarías con los ojos cerrados?')}),
+ dias={0:('discusiones1','Antes de comprar, platícalo con la comunidad','Abrimos «Discusiones». Pregunta dónde está más barato, pide una recomendación o cuenta cómo te fue con una tienda. Balam también busca y contesta cuando encuentra algo.','Abrimos «Discusiones»: pregunta qué conviene, recomienda tiendas y cuenta cómo te fue.','¿Qué le preguntarías a la comunidad?'),
+       3:('discusiones2','¿Y tú, qué opinas?','Alguien está por comprar lo que tú ya probaste. Entra a «Discusiones» y cuéntale cómo te fue. Con tu cuenta ganas 10 puntos por cada tema aprobado, hasta 3 al día. Revisamos todo antes de publicarlo. Son puntos de la comunidad, no dinero.','Alguien está por comprar lo que tú ya probaste. Cuéntale cómo te fue en «Discusiones».','¿Qué compra recomendarías con los ojos cerrados?')}),
 'opiniones':dict(id=9781,ini='2027-02-03',ruta='cupones/',dv='ultraofertas.mx/cupones',h='#Cupones #AhorroMéxico #UltraOfertas',e='🎟️',
  ban=['/cupones/','¿Te funcionó el cupón?','Dinos sí o no y ayuda al que sigue.','Ver cupones'],
  dias={0:('opiniones1','¿Te funcionó el cupón? Dinos sí o no','Debajo de cada cupón puedes contestar con un toque, sin cuenta. Los que fallan bajan en la lista, para que nadie pierda tiempo con ellos.','Contesta con un toque, sin cuenta. Los que fallan bajan en la lista.','¿Qué cupón sí te ha funcionado?'),
        3:('opiniones2','Tu «sí» o tu «no» le ayuda al que sigue','Contesta en los cupones y también en las tiendas con cashback donde compraste con tu cuenta. Así la siguiente persona sabe qué esperar.','Contesta en los cupones y en las tiendas con cashback donde compraste. Así la siguiente persona sabe qué esperar.','¿Buscas cupón antes de pagar?')}),
 }
-def arma(ruta_disc='comunidad/'):
+def arma(ruta_disc='discusiones/'):
     bal=json.load(open('balam.json'));O={'balam':dict(id=9701,ini='2027-01-04',hora='18:50',ban=None,dias=bal['dias'])}
     for k,c in C.items():
         r=c['ruta'].replace('RUTA_DISC',ruta_disc);base=B+r;U=lambda x,md='canal':f'{base}?utm_source={x}&utm_medium={md}&utm_campaign=fun_{k}';dd={}
