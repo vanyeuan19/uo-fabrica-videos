@@ -183,8 +183,8 @@ function uoryd_cupon($id) {
 }
 /* Lo publicado en la categoria (y sus subcategorias) en 30 dias, o en 90 si hay menos de 5. Se guarda 3 horas. */
 function uoryd_cat($t) {
-    static $m = array(); $k = 'uoryd_cat2_' . (int) $t->term_id; if (isset($m[$k])) { return $m[$k]; } $r = get_transient($k); if (is_array($r)) { return $m[$k] = $r; }
-    global $wpdb; $r = array('n' => 0, 'd' => 30, 'u' => '', 'med' => 0, 's' => array(), 'sub' => array());
+    static $m = array(); $k = 'uoryd_cat3_' . (int) $t->term_id; if (isset($m[$k])) { return $m[$k]; } $r = get_transient($k); if (is_array($r)) { return $m[$k] = $r; }
+    global $wpdb; $r = array('n' => 0, 'd' => 30, 'u' => '', 'med' => 0, 's' => array());
     $ids = array_map('intval', array_merge(array($t->term_id), (array) get_term_children($t->term_id, 'category')));
     $de = "FROM {$wpdb->posts} p JOIN {$wpdb->term_relationships} r ON r.object_id = p.ID JOIN {$wpdb->term_taxonomy} x ON x.term_taxonomy_id = r.term_taxonomy_id AND x.taxonomy = 'category' AND x.term_id IN (" . implode(',', $ids) . ") WHERE p.post_type = 'post' AND p.post_status = 'publish' AND p.post_password = ''";
     $r['u'] = substr((string) $wpdb->get_var("SELECT MAX(p.post_date) $de"), 0, 10);
@@ -197,9 +197,6 @@ function uoryd_cat($t) {
     }
     $r['n'] = count($si); if (count($v) >= 8) { sort($v); $r['med'] = (int) ceil($v[(int) floor(count($v) / 2)]); }
     if ($si) { foreach ((array) $wpdb->get_results("SELECT x.term_id i, COUNT(*) c FROM {$wpdb->term_relationships} r JOIN {$wpdb->term_taxonomy} x ON x.term_taxonomy_id = r.term_taxonomy_id AND x.taxonomy = 'dealstore' WHERE r.object_id IN (" . implode(',', $si) . ") GROUP BY 1 ORDER BY 2 DESC LIMIT 4") as $z) { $s = get_term((int) $z->i, 'dealstore'); if ($s && !is_wp_error($s)) { $r['s'][] = array(str_replace('Aliexpress', 'AliExpress', html_entity_decode($s->name, ENT_QUOTES, 'UTF-8')), get_term_link($s), (int) $z->c); } } }
-    $h = (array) get_terms(array('taxonomy' => 'category', 'parent' => $t->term_id, 'hide_empty' => true, 'orderby' => 'count', 'order' => 'DESC', 'number' => 10));
-    if (!$h && $t->parent) { $h = (array) get_terms(array('taxonomy' => 'category', 'parent' => $t->parent, 'hide_empty' => true, 'exclude' => array($t->term_id), 'orderby' => 'count', 'order' => 'DESC', 'number' => 8)); $r['her'] = 1; }
-    foreach ($h as $z) { if (is_object($z)) { $r['sub'][] = array(html_entity_decode($z->name, ENT_QUOTES, 'UTF-8'), get_term_link($z)); } }
     set_transient($k, $r, 3 * HOUR_IN_SECONDS); return $m[$k] = $r;
 }
 function uoryd_cat_term() { if (uoryd_off() || get_option('uoryd_cat_off') || is_admin() || !is_category()) { return null; } $q = get_queried_object(); return $q instanceof WP_Term ? $q : null; }
@@ -224,9 +221,8 @@ add_filter('term_description', function ($h, $id = 0, $tax = '') {
 /* El resumen va bajo el titular (el h1 lo pone el 808 en ese mismo sitio): el texto largo de la categoria se ve despues de las ofertas */
 add_filter('single_cat_title', function ($h) {
     if (strpos((string) $h, '<h1') !== 0 || is_paged() || !($t = uoryd_cat_term())) { return $h; }
-    $r = uoryd_cat($t); $x = uoryd_cat_txt($t, $r, true); $l = array(); foreach ($r['sub'] as $s) { if (!is_wp_error($s[1])) { $l[] = '<a href="' . esc_url($s[1]) . '">' . esc_html($s[0]) . '</a>'; } }
-    if ($x === '' && !$l) { return $h; }
-    return $h . '<div class="uoryd-cat" style="font-size:15px;font-weight:400;line-height:1.55;margin:8px 0 0;text-transform:none;letter-spacing:0">' . ($x !== '' ? '<p style="margin:0 0 6px">' . $x . '</p>' : '') . ($l ? '<p style="margin:0">' . (empty($r['her']) ? 'Más específico: ' : 'Categorías parecidas: ') . implode(' · ', $l) . '</p>' : '') . '</div>';
+    $x = uoryd_cat_txt($t, uoryd_cat($t), true); if ($x === '') { return $h; }
+    return $h . '<p class="uoryd-cat" style="font-size:15px;font-weight:400;line-height:1.55;margin:8px 0 0;text-transform:none;letter-spacing:0">' . str_replace('<a ', '<a style="color:#1d4ed8;text-decoration:underline" ', $x) . '</p>';
 }, 100);
 /* Descripcion para Google de cada categoria con sus datos de hoy (antes la misma frase en todas) y el año al dia en los titulos */
 foreach (array('wpseo_metadesc', 'wpseo_opengraph_desc', 'wpseo_twitter_description') as $x) { add_filter($x, function ($d) {
