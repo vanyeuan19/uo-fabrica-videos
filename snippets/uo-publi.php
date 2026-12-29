@@ -42,6 +42,7 @@ function uopu_css() {
 /* tipo de página: '' = sin anuncios (trámites, cuenta, páginas para marcas) */
 function uopu_tipo() {
     static $t = null; if ($t !== null) { return $t; }
+    if (apply_filters('uopu_sin', false)) { return $t = ''; } /* otra parte puede pedir una página sin anuncios (29 dic, /reportar/) */
     if (is_404() || is_page(array('collab', 'colaboracion', 'anunciantes', 'afiliados', 'finanzas-afiliados', 'canales', 'publicar', 'add-deal', 'agregar-cupon', 'publica-un-blog-post', 'editar', 'editar-blog-posts', 'editar-cupones', 'editar-ofertas', 'mi-cuenta', 'mi-cashback', 'canjear-puntos', 'wishlist', 'carrito', 'finalizar-compra', 'donacion-exitosa', 'donacion-fallida', 'eliminar-datos', 'contacto', 'retroalimentacion', 'trabaja-con-nosotros', 'cookies', 'privacidad', 'terminos', 'reglas'))) { return $t = ''; }
     return $t = is_singular('post') ? 'oferta' : (is_singular('blog') ? 'blog' : (is_singular() ? 'pagina' : 'lista'));
 }
