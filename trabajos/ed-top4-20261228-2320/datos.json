@@ -1,0 +1,90 @@
+{
+    "plantilla": "top4",
+    "color": "#ffe600",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precios al momento de publicar; pueden cambiar.",
+    "tts": "gemini",
+    "voz_edge": "es-MX-DaliaNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "titulo": "TOP 5",
+            "detalle": "Cómputo · Gran Barata",
+            "voz": "Las 5 mejores ofertas en cómputo de esta Gran Barata. Quédate hasta la número uno.",
+            "sub": "Las 5 mejores ofertas en cómputo de esta Gran Barata. Quédate hasta la número 1",
+            "kicker": "GRAN BARATA"
+        },
+        {
+            "tipo": "item",
+            "n": 5,
+            "img": "img_0.jpg",
+            "nombre": "ASUS TUF Gaming A15 Ryzen 7",
+            "antes": 29999,
+            "precio": 19199,
+            "pct": 36,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-ZMKJ",
+            "voz": "Número 5: ASUS TUF Gaming A15 Ryzen 7, de 29,999 a 19,199 pesos.",
+            "sub": "Número 5: ASUS TUF Gaming A15 Ryzen 7, de $29,999 a $19,199"
+        },
+        {
+            "tipo": "item",
+            "n": 4,
+            "img": "img_1.jpg",
+            "nombre": "Logitech G G512 X 98 Teclado",
+            "antes": 4999,
+            "precio": 3366.37,
+            "pct": 33,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-ZDT3",
+            "voz": "Número 4: Logitech G G512 X 98 Teclado, de 4,999 a 3,366 pesos.",
+            "sub": "Número 4: Logitech G G512 X 98 Teclado, de $4,999 a $3,366"
+        },
+        {
+            "tipo": "item",
+            "n": 3,
+            "img": "img_2.jpg",
+            "nombre": "Logitech G RS50 System Volante Direct",
+            "antes": 13899,
+            "precio": 8618.35,
+            "pct": 38,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-ZMT3",
+            "voz": "Número 3: Logitech G RS50 System Volante Direct, de 13,899 a 8,618 pesos.",
+            "sub": "Número 3: Logitech G RS50 System Volante Direct, de $13,899 a $8,618"
+        },
+        {
+            "tipo": "item",
+            "n": 2,
+            "img": "img_3.jpg",
+            "nombre": "ASUS Vivobook 14 Core 5 8GB",
+            "antes": 18999,
+            "precio": 9786.72,
+            "pct": 48,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-ZHFP",
+            "voz": "Número 2: ASUS Vivobook 14 Core 5 8GB, de 18,999 a 9,787 pesos.",
+            "sub": "Número 2: ASUS Vivobook 14 Core 5 8GB, de $18,999 a $9,787"
+        },
+        {
+            "tipo": "item",
+            "n": 1,
+            "img": "img_4.jpg",
+            "nombre": "Monitor LG 27\" Full HD IPS",
+            "antes": 3999,
+            "precio": 1959,
+            "pct": 51,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-ZABT",
+            "voz": "Número 1: Monitor LG 27\" Full HD IPS, de 3,999 a 1,959 pesos.",
+            "sub": "Número 1: Monitor LG 27\" Full HD IPS, de $3,999 a $1,959"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Cuál te llevas? Del 1 al 5",
+            "voz": "Los enlaces están en ultraofertas punto eme equis. ¿Cuál te llevas? Comenta su número.",
+            "sub": "Los enlaces están en ultraofertas.mx. ¿Cuál te llevas? Comenta su número"
+        }
+    ],
+    "voz": "Kore",
+    "audio_unico": "voz_completa.wav"
+}
