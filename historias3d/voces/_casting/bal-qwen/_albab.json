@@ -1,0 +1,97 @@
+{
+ "_ref": [
+  "banco",
+  "luz"
+ ],
+ "0802": {
+  "mos": 3.49,
+  "viva": 5.25,
+  "texto": 1.0,
+  "oye": " Aquí duerme.",
+  "dur": 0.91
+ },
+ "0804": {
+  "mos": 2.05,
+  "viva": 3.59,
+  "texto": 1.0,
+  "oye": " Tuvo una bebé.",
+  "dur": 1.59
+ },
+ "0807": {
+  "mos": 3.847,
+  "viva": 5.21,
+  "texto": 1.0,
+  "oye": " No nos dejó, no le alcanza.",
+  "dur": 2.3
+ },
+ "0808": {
+  "mos": 2.805,
+  "viva": 5.1,
+  "texto": 1.0,
+  "oye": " Otra vez. Háganlo otra vez.",
+  "dur": 2.38
+ },
+ "0809": {
+  "mos": 2.979,
+  "viva": 4.84,
+  "texto": 1.0,
+  "oye": " Bruno, cuando el sol se va de mi pueblo, ¿a dónde se va?",
+  "dur": 3.99
+ },
+ "0811": {
+  "mos": 2.725,
+  "viva": 4.73,
+  "texto": 1.0,
+  "oye": " Nadie sabe, ella lo guarda. Se lo lleva a dormir todas las noches.  Y si en vez de guardarlo, se los pasa a ustedes.",
+  "dur": 7.88
+ },
+ "0906": {
+  "mos": 2.521,
+  "viva": 5.43,
+  "texto": 1.0,
+  "oye": " ¡Vamos por ella!",
+  "dur": 1.09
+ },
+ "1007": {
+  "mos": 2.421,
+  "viva": 5.92,
+  "texto": 1.0,
+  "oye": " Si no la suelta, tampoco. Mírela.  Eso no es volver, es no poderirse.",
+  "dur": 5.98
+ },
+ "1105": {
+  "mos": 3.835,
+  "viva": 5.72,
+  "texto": 0.88,
+  "oye": " Y lo sí tenemos.",
+  "dur": 1.41
+ },
+ "1107": {
+  "mos": 2.637,
+  "viva": 5.71,
+  "texto": 1.0,
+  "oye": " para que te acuerdes de hoy.",
+  "dur": 1.77
+ },
+ "1203": {
+  "mos": 2.493,
+  "viva": 5.73,
+  "texto": 1.0,
+  "oye": " Espérense. Miren.",
+  "dur": 1.92
+ },
+ "1206": {
+  "mos": 2.964,
+  "viva": 5.06,
+  "texto": 1.0,
+  "oye": " Cuando aquí se mete, allá sale.",
+  "dur": 2.48
+ },
+ "1209": {
+  "mos": 3.705,
+  "viva": 4.71,
+  "texto": 1.0,
+  "oye": " El sol todavía no sale, entonces llego temprano.",
+  "dur": 3.52
+ }
+}
