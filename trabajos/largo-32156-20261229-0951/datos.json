@@ -1,0 +1,127 @@
+{
+    "plantilla": "largo",
+    "id": 32156,
+    "modelo": "Epson Lifestudio Pop EF61",
+    "antes": 14499,
+    "precio": 6766.92,
+    "color": "#FFD400",
+    "tts": "gemini",
+    "voz_edge": "es-MX-DaliaNeural",
+    "pie": "#Publicidad · Contiene enlaces de afiliado. Precio publicado el 27 Dic 2026; puede cambiar. · Imágenes: Amazon",
+    "segs": [
+        {
+            "tipo": "gancho",
+            "titulo": "¡Una pantalla de 150 pulgadas en tu pared!",
+            "voz": "¿Y si tu pared se convierte en una pantalla de hasta ciento cincuenta pulgadas, con sonido Bose y Google TV, y hoy con cincuenta y tres por ciento de descuento? Es el proyector Epson Lifestudio Pop E F sesenta y uno, y está en Amazon. Quédate, porque te digo por qué vale cada peso, y algo que casi nadie sabe de Epson.",
+            "sub": "Epson Lifestudio Pop EF61: pantalla de hasta 150″, sonido Bose y Google TV, con 53% de descuento en Amazon. Quédate: te digo por qué vale cada peso.",
+            "img": "img_0.jpg",
+            "pexels": "19193293 855120"
+        },
+        {
+            "tipo": "foto",
+            "rotulo": "Lifestudio Pop EF61",
+            "detalle": "Full HD 1080p · 30″ a 150″ · 1.6 kg",
+            "voz": "Es un proyector Full HD, de mil ochenta pixeles, que proyecta desde treinta hasta ciento cincuenta pulgadas. Pesa apenas un kilo y seiscientos gramos, así que lo llevas de la sala a la recámara, o al patio para una noche de película.",
+            "sub": "Proyector Full HD 1080p, de 30 a 150 pulgadas. Pesa solo 1.6 kg: de la sala a la recámara o al patio.",
+            "img": "img_1.jpg",
+            "pexels": "7677686"
+        },
+        {
+            "tipo": "numero",
+            "detalle": "3LCD con luz RGB-LED · colores naturales",
+            "kicker": "BRILLO",
+            "numero": "700 lm",
+            "voz": "Su brillo es de setecientos lúmenes, con la tecnología tres LCD de Epson y luz R G B LED. Eso quiere decir colores vivos y naturales, sin el famoso efecto arcoíris. Y es compatible con HDR diez, para que tus series se vean con más detalle.",
+            "sub": "700 lúmenes con 3LCD y luz RGB-LED: colores vivos, naturales y sin efecto arcoíris. Compatible con HDR10.",
+            "img": "img_0.jpg"
+        },
+        {
+            "tipo": "sabias",
+            "numero": "1989",
+            "dato": "año del primer proyector LCD de Epson, el VPJ-700",
+            "voz": "¿Sabías que Epson empezó haciendo relojes? De ahí aprendió a usar el cristal líquido, y en mil novecientos ochenta y nueve lanzó su primer proyector LCD, el V P J setecientos. Para dos mil veinte ya había vendido más de treinta millones de proyectores.",
+            "sub": "¿Sabías que Epson empezó con relojes? Así aprendió el cristal líquido y en 1989 lanzó su primer proyector LCD, el VPJ-700. En 2020 ya sumaba 30 millones de proyectores vendidos."
+        },
+        {
+            "tipo": "specs",
+            "voz": "Lo técnico, en sencillo. Trae Google TV integrado, con más de diez mil apps, como Netflix y YouTube, y controlas todo con tu voz. Su sonido estéreo está afinado por Bose, con Dolby Audio. Y tiene wifi seis, Chromecast y entrada HDMI con eARC.",
+            "sub": "Google TV con más de 10,000 apps y control por voz. Sonido estéreo por Bose con Dolby Audio. Wi-Fi 6, Chromecast y HDMI eARC.",
+            "specs": [
+                [
+                    "",
+                    "Google TV",
+                    "Netflix, YouTube y más de 10,000 apps"
+                ],
+                [
+                    "",
+                    "Sound by Bose",
+                    "estéreo 5 W + 5 W con Dolby Audio"
+                ],
+                [
+                    "",
+                    "Wi-Fi 6 y HDMI eARC",
+                    "Chromecast y Bluetooth 5.2"
+                ]
+            ],
+            "img": "img_0.jpg",
+            "pexels": "3752640"
+        },
+        {
+            "tipo": "lista",
+            "kicker": "LO QUE CASI NADIE SABE",
+            "icono": "🤫",
+            "voz": "Ahora, lo que casi nadie sabe. Uno: se acomoda solo. Enfoca, endereza la imagen, la ajusta a tu pantalla y hasta esquiva obstáculos como un cuadro en la pared. Dos: lo puedes usar como bocina Bluetooth, para poner música sin proyectar. Y tres: su fuente de luz dura hasta veinte mil horas. Según Epson, eso son unos diez años de uso.",
+            "sub": "1: se ajusta solo, enfoca y esquiva obstáculos. 2: funciona como bocina Bluetooth. 3: su luz dura hasta 20,000 horas, unos 10 años según Epson.",
+            "items": [
+                "Se acomoda solo: enfoque, ajuste a la pantalla y esquiva obstáculos",
+                "Sirve como bocina Bluetooth",
+                "Su luz dura hasta 20,000 horas"
+            ],
+            "pexels": "34645273"
+        },
+        {
+            "tipo": "numero",
+            "detalle": "en modo normal · 20 dB en modo económico",
+            "kicker": "SILENCIOSO",
+            "numero": "24 dB",
+            "voz": "Y es muy silencioso: hace apenas veinticuatro decibeles en modo normal, y veinte en modo económico. Además tiene la certificación de confort visual de TÜV Rheinland, para maratones de series más cómodos.",
+            "sub": "Muy silencioso: 24 dB en modo normal y 20 dB en económico. Certificado de confort visual TÜV Rheinland.",
+            "img": "img_1.jpg"
+        },
+        {
+            "tipo": "foto",
+            "rotulo": "Ideal para",
+            "detalle": "Noches de película · partidos · videojuegos",
+            "voz": "¿Para quién es ideal? Para las noches de película en familia, con palomitas y pantalla gigante. Para ver los partidos con los amigos como en el estadio. Y para jugar videojuegos en grande, conectando tu consola por HDMI.",
+            "sub": "Ideal para noches de película en familia, partidos con los amigos y videojuegos en pantalla gigante.",
+            "img": "img_2.jpg",
+            "pexels": "854958"
+        },
+        {
+            "tipo": "lista",
+            "kicker": "POR QUÉ VALE LA PENA",
+            "icono": "✓",
+            "voz": "¿Por qué vale la pena? Porque te da una pantalla de hasta ciento cincuenta pulgadas en Full HD. Porque ya trae Google TV, sin aparatos extra. Porque suena con calidad Bose. Y porque se acomoda solo, en segundos. Por lo que cuesta hoy, es una gran compra.",
+            "sub": "Pantalla de hasta 150″ Full HD, Google TV integrado, sonido por Bose y ajuste automático. Por lo que cuesta hoy, es una gran compra.",
+            "items": [
+                "Pantalla de hasta 150″ en Full HD",
+                "Google TV integrado",
+                "Sonido por Bose",
+                "Se ajusta solo en segundos"
+            ]
+        },
+        {
+            "tipo": "precio",
+            "voz": "Normalmente cuesta 14,499 pesos, y hoy lo encontramos en 6,767. Te ahorras 7,732 pesos.",
+            "sub": "Antes $14,499. Hoy $6,767. Te ahorras $7,732."
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Película, partido o videojuego?",
+            "voz": "En Ultra Ofertas buscamos todos los días las mejores ofertas de México y las compartimos en nuestra comunidad. Únete gratis a nuestros canales en ultraofertas punto eme equis diagonal canales, y encuentra ahí el enlace de este proyector antes de que se acabe. Y cuéntame en los comentarios: ¿qué verías primero en ciento cincuenta pulgadas, una película, un partido o un videojuego?",
+            "sub": "En UltraOfertas buscamos cada día las mejores ofertas de México. Únete gratis en ultraofertas.mx/canales y encuentra el enlace. ¿Película, partido o videojuego?"
+        }
+    ],
+    "voz": "Kore",
+    "audio_unico": "voz_completa.wav"
+}
