@@ -1,5 +1,5 @@
 /**
- * UO-PUBLI v1.2 (29 dic 2026) · Publicidad a los lados y abajo, con anuncio propio cuando Google no manda nada.
+ * UO-PUBLI v1.2.1 (29 dic 2026) · Publicidad a los lados y abajo, con anuncio propio cuando Google no manda nada.
  * Sergio, 29 dic 14:12-14:15: «a nosotros en los lados nos falta la publicidad… ni en la parte de abajo», «corrígelo todo».
  * - Portada: pone los dos laterales (computadora, desde 1630 px) y el de abajo. Resto del sitio: usa los espacios del plugin UltraOfertas Ad Manager.
  * - Si AdSense responde «unfilled» o no contesta, sale un anuncio propio (Anúnciate, canales, cashback). Nunca queda un hueco vacío.
@@ -37,7 +37,7 @@ function uopu_css() {
     . '.uopu-l .uopu-c,.uopu-pie .uopu-p{display:none}.uopu-v .uopu-c{display:block!important}.uopu-v ins{display:none!important}.uopu-l>.uopu-x{display:none}'
     . '.uopu-pie{clear:both;margin:26px 20px 0;text-align:center}.uopu-pie small{display:block;text-align:center;font-size:11.5px;color:#5C6883;margin-bottom:6px}.uopu-pie .uopu-p{max-width:1200px;margin:0 auto}.uopu-pie.uopu-in{margin:28px auto;padding:0 20px;max-width:1240px}'
     . 'ins.uopu-f{display:inline-block;width:320px;height:100px}@media(max-width:359px){ins.uopu-f{width:300px}}@media(min-width:800px){ins.uopu-f{width:728px;height:90px}}ins.uopu-m{display:inline-block;width:300px;height:250px}@media(min-width:800px){ins.uopu-m{width:336px;height:280px}}'
-    . 'html body .uo-ad-wrap:is(.uo-in-content,.uo-after-content) .uo-pub-label{text-align:center!important;font-size:11px!important;letter-spacing:0!important;text-transform:none!important;color:#5C6883!important;margin-bottom:6px!important}html body .uo-ad-wrap:is(.uo-in-content,.uo-after-content) .uo-rep-link{text-align:center!important}</style>';
+    . 'html body .uo-ad-wrap:is(.uo-in-content,.uo-after-content) .uo-pub-label{text-align:center!important;font-size:11px!important;letter-spacing:0!important;text-transform:none!important;color:#5C6883!important;margin-bottom:6px!important}@media(max-width:1023px){html.uoancla :is(#uesn,body>nav,#balam-widget){translate:0 calc(-1*var(--uoancla,0px))!important;transition:translate .2s}}html body .uo-ad-wrap:is(.uo-in-content,.uo-after-content) .uo-rep-link{text-align:center!important}</style>';
 }
 /* tipo de página: '' = sin anuncios (trámites, cuenta, páginas para marcas) */
 function uopu_tipo() {
@@ -66,6 +66,8 @@ function uopu_partes($in, $g) {
     $p = '<div class="uopu-pie' . $c . '" data-uo-pos="footer_banner"><small>Publicidad</small>' . ($g ? uopu_uni('9229385654', 'uopu-f') : '') . str_replace('class="uopu-c', 'class="uopu-c uopu-p', uopu_casa('pie')) . '</div>';
     return array($h, $p);
 }
+/* anuncio ancla de Google (lo enciende Sergio en AdSense): el menú de abajo y Balam suben lo que mida, para que no se encimen */
+function uopu_ancla() { return '<script id="uopu-a">(function(){var D=document,R=D.documentElement,o=null,q=0;function mide(){q=0;var a=D.querySelector("ins.adsbygoogle[data-anchor-status]"),h=0;if(a&&a.getAttribute("data-anchor-status")!=="dismissed"){var r=a.getBoundingClientRect();if(r.height&&r.bottom>innerHeight-4)h=Math.max(0,Math.round(innerHeight-r.top))}if(h>innerHeight*.4)h=0;R.classList.toggle("uoancla",h>0);R.style.setProperty("--uoancla",h+"px");if(a&&a!==o){o=a;new MutationObserver(pide).observe(a,{attributes:true})}}function pide(){if(!q)q=setTimeout(mide,350)}new MutationObserver(function(l){l.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeName==="INS")pide()})})}).observe(D.body,{childList:true});addEventListener("resize",pide)})()</script>'; }
 function uopu_js($in) {
     return '<script id="uopu-j">var uopuIn=' . ($in ? 1 : 0) . ';' . <<<'J'
 (function(){var D=document,W=window,I=W.uopuIn,X=[].slice.call(D.querySelectorAll(".uopu-l")),P=D.querySelector(".uopu-pie"),V=I?null:P.parentElement,c=V&&V.querySelector(".ac0"),y=0,A=[],R=D.documentElement;
@@ -89,12 +91,12 @@ J;
 /* portada: los administradores no cargan Google aquí (evita clics propios) */
 add_action('uomv_inicio_fin', function () {
     if (!uopu_on() || !function_exists('uomv_pub') || !uomv_pub()) { return; }
-    list($h, $p) = uopu_partes(false, !current_user_can('manage_options')); echo uopu_css() . $h . $p . uopu_js(false);
+    list($h, $p) = uopu_partes(false, !current_user_can('manage_options')); echo uopu_css() . $h . $p . uopu_js(false) . uopu_ancla();
 }, 5);
 /* resto del sitio: el de abajo va antes del pie de página */
 add_action('wp_footer', function () {
     if (!uopu_on() || !did_action('wp_body_open') || did_action('uomv_inicio_fin') || (function_exists('uoes_on') && !uoes_on())) { return; }
     if (uopu_tipo() === '') { echo uopu_css(); return; }
-    list($h, $p) = uopu_partes(true, true); echo uopu_css() . $p . $h . '<script>(function(p,f){if(p&&f)f.parentNode.insertBefore(p,f)})(document.querySelector(".uopu-pie"),document.getElementById("uesf"))</script>' . uopu_js(true);
+    list($h, $p) = uopu_partes(true, true); echo uopu_css() . $p . $h . '<script>(function(p,f){if(p&&f)f.parentNode.insertBefore(p,f)})(document.querySelector(".uopu-pie"),document.getElementById("uesf"))</script>' . uopu_js(true) . uopu_ancla();
 }, 999);
 }
