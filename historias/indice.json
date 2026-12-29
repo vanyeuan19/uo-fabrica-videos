@@ -1167,7 +1167,8 @@
     "855": "El perrito que lo vio todo",
     "702": "El duelo que se quedó sin pila",
     "857": "El inspector de platos",
-    "860": "El gato que exigía nombres"
+    "860": "El gato que exigía nombres",
+    "862": "La maleta sospechosa"
    }
   ],
   "luz": [
@@ -1179,7 +1180,8 @@
     "852": "Luz y el colibrí",
     "858": "La silla callada",
     "602": "¿Y si los Reyes no la encuentran?",
-    "861": "La mochila gigante"
+    "861": "La mochila gigante",
+    "863": "El hotel de las tazas"
    }
   ],
   "cortos-anime": [
@@ -1250,6 +1252,8 @@
   "858": "528d8465fc",
   "860": "ea7f9f8909",
   "861": "57163393d2",
+  "862": "22feb941ec",
+  "863": "82d3c78342",
   "881": "e666c4fcb8",
   "882": "0ccecdf254",
   "883": "57a71772a8",

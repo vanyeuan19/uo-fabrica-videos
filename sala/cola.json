@@ -600,6 +600,28 @@
    "v": 1
   },
   {
+   "id": "862",
+   "titulo": "El gato y la maleta sospechosa",
+   "estilo": "recortes",
+   "estado": "Programado para el 30 de diciembre, 11:30",
+   "seg": 25,
+   "ancho": 0,
+   "mp4": "repo:salida-3d/862.mp4",
+   "img": "sala/p/862.jpg",
+   "v": 1
+  },
+  {
+   "id": "863",
+   "titulo": "Luz y el hotel de las tazas",
+   "estilo": "recortes",
+   "estado": "Programado para el 30 de diciembre, 20:45",
+   "seg": 28,
+   "ancho": 0,
+   "mp4": "repo:salida-3d/863.mp4",
+   "img": "sala/p/863.jpg",
+   "v": 1
+  },
+  {
    "id": "bcompleta",
    "titulo": "La ballena que trae el sol, película completa",
    "estilo": "anime-cine",

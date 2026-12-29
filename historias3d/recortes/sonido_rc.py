@@ -7,7 +7,9 @@ def leer(f):
     k=np.where(np.abs(x)>.012)[0];x=x[max(0,k[0]-900):k[-1]+2600];r=np.sqrt(np.mean(x[np.abs(x)>.02]**2));return x*(.15/r)
 # ini: cuándo entra la primera voz; hue: silencio después de cada una; cor: (voz con la que empieza cada escena, adelanto); pulso y acordes de la música
 R={'860':dict(ini=1.25,hue=[.35,.6,.35,.6,.35,.6,.25],cor=[(1,.2),(2,.45),(3,.2),(4,.45),(5,.2),(6,.3)],cierre=('c12','c21'),bpm=112,A=[(45,57,60,64),(50,57,62,65),(43,55,59,62),(48,55,60,64)],M=[69,None,72,None,71,69,None,None,74,None,72,None,71,None,67,None]),
-   '861':dict(ini=1.0,hue=[.3,.6,.4,.6,.45,.7,.25],cor=[(2,.45),(3,.25),(4,.4),(5,.3),(6,.3)],cierre=('l13','l21'),bpm=100,A=[(41,57,60,65),(43,58,62,67),(48,55,60,64),(41,57,60,65)],M=[77,None,76,77,None,72,None,None,74,None,72,74,None,70,69,None])}[ID]
+   '861':dict(ini=1.0,hue=[.3,.6,.4,.6,.45,.7,.25],cor=[(2,.45),(3,.25),(4,.4),(5,.3),(6,.3)],cierre=('l13','l21'),bpm=100,A=[(41,57,60,65),(43,58,62,67),(48,55,60,64),(41,57,60,65)],M=[77,None,76,77,None,72,None,None,74,None,72,74,None,70,69,None]),
+   '862':dict(ini=1.2,hue=[.4,.5,.3,.55,.35,.6,.25],cor=[(1,.25),(2,.3),(3,.2),(4,.35),(5,.25),(6,.35)],cierre=('c11','c21'),bpm=106,A=[(38,57,62,65),(43,58,62,67),(45,57,61,64),(38,57,62,65)],M=[74,None,None,73,74,None,77,None,76,None,74,None,69,None,None,None]),
+   '863':dict(ini=1.1,hue=[.45,.4,.55,.35,.6,.7,.25],cor=[(1,.25),(2,.25),(3,.3),(4,.25),(5,.35),(6,.35)],cierre=('l12','l21'),bpm=96,A=[(48,55,60,64),(45,57,60,64),(41,57,60,65),(43,55,59,62)],M=[72,None,76,None,79,None,76,None,77,None,76,74,None,71,None,None])}[ID]
 v=[leer(f'voces/{ID}/0{i}.wav') for i in range(1,7)]+[leer(f'voces/cierre/{k}.wav') for k in R['cierre']];d=[len(x)/SR for x in v];a=[R['ini']]
 for i in range(7):a.append(a[-1]+d[i]+R['hue'][i])
 D=round(a[7]+d[7]+1.0,3);s=[0]+[round(a[i]-k,3) for i,k in R['cor']];T=dict(D=D,a=[round(x,3) for x in a],d=[round(x,3) for x in d],s=s);json.dump(T,open(AQ+f'/tiempos{ID}.json','w'));print(T)
@@ -28,6 +30,19 @@ if ID=='860':
     for j in range(7):put(fx,pluck(700+90*j),s[2]+.35+.07*j,.12)
     for q in(0,.55,1.1):put(fx,grillo(),s[4]+.30+q,.16,.4)
     put(fx,clanc(1500,.5),a[5]+d[5]+.02,.16)
+elif ID=='862':
+    put(fx,pum(),.22,.7);[put(fx,pluck(f),.75+.12*j,.14) for j,f in enumerate((523,494,466))]
+    for j in range(3):put(fx,pum(),s[1]+.28+.16*j,.45)
+    for q in(.0,.12,.24):put(fx,lp(rng.normal(size=1500),2500)*np.exp(-np.arange(1500)/500),s[2]+.45+q,.25)
+    put(fx,pluck(988),a[2]+d[2]*.55,.25);put(fx,pluck(1175),a[3]+d[3]*.35,.25)
+    [put(fx,pum(),s[4]+k,.45) for k in(.12,.75)];put(fx,ding(1175,.9),a[5]+d[5]*.52,.3);put(fx,pum(),a[5]+d[5]*.52,.5)
+elif ID=='863':
+    [put(fx,pluck(f),.35+.14*j,.15) for j,f in enumerate((659,622,587))]
+    put(fx,pum(),s[1]+.2,.5);[put(fx,pluck(f),s[1]+.45+.09*j,.16) for j,f in enumerate((784,988,1175))]
+    for q in(.12,.62):put(fx,pluck(1047),a[2]+d[2]*q,.25);put(fx,pum(),a[2]+d[2]*q,.35)
+    put(fx,ding(1318),s[3]+.25,.32);put(fx,ding(1318),s[3]+.62,.24)
+    for q in(.02,.30,.62):put(fx,pluck(880+300*q),a[4]+d[4]*q,.25);put(fx,pum(),a[4]+d[4]*q,.3)
+    [put(fx,pluck(f),a[5]+d[5]*.42+.13*j,.22) for j,f in enumerate((784,880,988,1175,1318))]
 else:
     put(fx,pum(),.03,.6);[put(fx,pum(),.35+.33*j,.3) for j in range(2)]
     for q in(.16,.44,.72):put(fx,pluck(880+500*q),a[2]+d[2]*q,.25);put(fx,pum(),a[2]+d[2]*q,.35)
