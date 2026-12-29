@@ -1,0 +1,56 @@
+{
+    "plantilla": "duelo",
+    "color": "#3fb6ff",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precios al momento de publicar; pueden cambiar.",
+    "tts": "gemini",
+    "voz_edge": "es-MX-JorgeNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "titulo": "DUELO",
+            "detalle": "¿Cuál es mejor oferta?",
+            "voz": "Duelo de ofertas. ¿Cuál te llevas?",
+            "sub": "Duelo de ofertas. ¿Cuál te llevas?"
+        },
+        {
+            "tipo": "item",
+            "lado": 1,
+            "img": "img_0.jpg",
+            "nombre": "Philips Altavoz Bluetooth para Fiesta 260W",
+            "antes": 6699,
+            "precio": 3699,
+            "pct": 45,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-ZY7Y",
+            "voz": "Opción 1: Philips Altavoz Bluetooth para Fiesta 260W, a 3,699 pesos, con 45 por ciento de descuento.",
+            "sub": "Opción 1: Philips Altavoz Bluetooth para Fiesta 260W, a $3,699 (-45%)"
+        },
+        {
+            "tipo": "item",
+            "lado": 2,
+            "img": "img_1.jpg",
+            "nombre": "Sony ULT Field 1",
+            "antes": 2699,
+            "precio": 1709.05,
+            "pct": 37,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-ZSP7",
+            "voz": "Opción 2: Sony ULT Field 1, a 1,709 pesos, con 37 por ciento de descuento.",
+            "sub": "Opción 2: Sony ULT Field 1, a $1,709 (-37%)"
+        },
+        {
+            "tipo": "voto",
+            "titulo": "¿1 o 2?",
+            "voz": "Vota en comentarios: uno o dos.",
+            "sub": "Vota en comentarios: 1 o 2"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "Comenta 1 o 2",
+            "voz": "Los enlaces están en ultraofertas punto eme equis.",
+            "sub": "Los enlaces están en ultraofertas.mx"
+        }
+    ],
+    "voz": "Fenrir",
+    "audio_unico": "voz_completa.wav"
+}
