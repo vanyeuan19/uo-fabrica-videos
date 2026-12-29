@@ -20,7 +20,7 @@ add_filter('option_uocamp_media', function ($m) {
 });
 function uocb_banner($n) {
     $d = uocb_dir(); $b = $n ? array('/ofertas/', '¿Ruge o no?<br>Tú votas', 'Dinos qué ofertas te gustan y cuáles no.', 'Votar ofertas', 'front.webp', 205, -14, 4) : array('/?balam=', '¿Buscas algo? Pregúntale a Balam', 'Escríbele como hablas. Es gratis.', 'Preguntar', 'guino.webp', 172, 8, -14);
-    return '<a class="bcb" style="color:#fff;background:radial-gradient(circle at 88% 60%,#2B6BFF 0,#1B3F9E 34%,#12234A 66%)" href="' . esc_url(home_url($b[0])) . '"><strong>' . $b[1] . '</strong><p>' . $b[2] . '</p><em style="background:#FFC72E;color:#12234A">' . $b[3] . '</em><img src="' . esc_url($d . $b[4]) . '" alt="" width="' . $b[5] . '" style="position:absolute;z-index:-1;height:auto;width:' . $b[5] . 'px;right:' . $b[6] . 'px;bottom:' . $b[7] . 'px"></a>';
+    return '<a class="bcb" style="color:#fff;background:radial-gradient(circle at 88% 60%,#2B6BFF 0,#1B3F9E 34%,#12234A 66%)" href="' . esc_url(home_url($b[0])) . '"><strong>' . $b[1] . '</strong><p>' . $b[2] . '</p><em style="background:#FFC72E;color:#12234A">' . $b[3] . '</em><img src="' . esc_url($d . $b[4]) . '" alt="" width="' . $b[5] . '" style="position:absolute;z-index:-1;height:auto;width:min(' . $b[5] . 'px,' . ($n ? 48 : 42) . 'cqw);right:' . $b[6] . 'px;bottom:' . $b[7] . 'px"></a>';
 }
 add_action('template_redirect', function () {
     $v = isset($_GET['verbalam']) && current_user_can('manage_options'); if (!$v && get_option('uocb_banner') !== '1') { return; }
