@@ -24,13 +24,16 @@ function uomas_vigente($id) {
 /* Reserva: con facebook.pend el 474 lo da por tomado. Se quita justo antes de publicarlo. */
 function uomas_reserva($id) { $p = uofab_pub_lista(); if (empty($p[$id]['res'])) { $p[$id] = array('t' => time(), 'res' => array('facebook' => array('pend' => 'reserva'))); uofab_pub_guarda($p); } }
 function uomas_suelta($id) { $p = uofab_pub_lista(); if (($p[$id]['res']['facebook']['pend'] ?? '') === 'reserva') { unset($p[$id]); uofab_pub_guarda($p); } }
-/* Enlace de SHEIN: siempre digidip directo al producto (el sitio lo envolvía dos veces) y con su tienda puesta */
+/* Enlace de SHEIN: desde el 29 dic 2026 el directo de Sergio (uoep_shein); si está apagado, digidip al producto. Y con su tienda puesta */
 function uomas_shein_enlace($id) {
     global $wpdb; $d = (int) get_post_meta($id, '_uopm_ext_deal_id', true); if (!$d) { return false; }
     $u = (string) $wpdb->get_var($wpdb->prepare("SELECT url FROM {$wpdb->prefix}uopm_ext_deals WHERE id = %d", $d));
     if (!preg_match('~^https://([a-z]+\.)?shein\.com(\.mx)?/~i', $u) || !preg_match('~-p-(\d{5,})~', $u, $m)) { return false; }
-    $af = 'https://ultraofertas-mx.digidip.net/visit?url=' . rawurlencode('https://www.shein.com.mx/x-p-' . $m[1] . '.html');
+    $dg = 'https://ultraofertas-mx.digidip.net/visit?url=' . rawurlencode('https://www.shein.com.mx/x-p-' . $m[1] . '.html');
+    $af = function_exists('uoep_shein') ? uoep_shein($u) : ''; if ($af === '') { $af = $dg; }
     foreach (array('rehub_offer_product_url', '_uopm_product_url_orig', '_uopm_product_url_aff') as $k) { if (get_post_meta($id, $k, true) !== $af) { update_post_meta($id, $k, $af); } }
+    $co = (string) get_post_field('post_content', $id, 'raw'); $cn = (string) preg_replace('~https?://[^\s"\'<>]*(?:digidip|uorec_ir)[^\s"\'<>]*shein[^\s"\'<>]*~i', esc_url($af), $co);
+    if ($cn !== '' && $cn !== $co) { $wpdb->update($wpdb->posts, array('post_content' => $cn), array('ID' => $id)); clean_post_cache($id); }
     if (!has_term('shein', 'dealstore', $id) && ($t = get_term_by('slug', 'shein', 'dealstore'))) { wp_set_object_terms($id, (int) $t->term_id, 'dealstore'); }
     return true;
 }
