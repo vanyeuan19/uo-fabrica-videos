@@ -1,0 +1,27 @@
+{
+ "_ref": [
+  "banco",
+  "patricia"
+ ],
+ "1003": {
+  "mos": 4.228,
+  "viva": 6.34,
+  "texto": 0.985,
+  "oye": " Entonces será cierto, lo tenían ustedes.",
+  "dur": 2.93
+ },
+ "1005": {
+  "mos": 4.263,
+  "viva": 4.63,
+  "texto": 1.0,
+  "oye": " los que vivimos debajo de su piso.",
+  "dur": 1.86
+ },
+ "1008": {
+  "mos": 4.371,
+  "viva": 6.91,
+  "texto": 1.0,
+  "oye": " ¡Tócalo, Bruno! ¡Nos toca!",
+  "dur": 2.02
+ }
+}
