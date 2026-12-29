@@ -93,7 +93,7 @@ function uopt_medallas_html($u, $yo) {
 /* historial propio, en frases */
 function uopt_hist($u, $de = 0, $n = 15) {
     global $wpdb; $R = $wpdb->get_results($wpdb->prepare("SELECT * FROM {$wpdb->prefix}myCRED_log WHERE user_id=%d AND ctype='mycred_default' ORDER BY time DESC,id DESC LIMIT %d,%d", $u, $de, $n + 1)); $mas = count($R) > $n; $o = '';
-    $T = array('registration' => 'Creaste tu cuenta', 'site_visit' => 'Entraste al sitio', 'publishing_content' => 'Publicaste una oferta', 'approved_comment' => 'Comentario aprobado', 'uopt_racha' => 'Racha de días seguidos', 'uopt_aviso' => 'Avisaste que una oferta terminó', 'uopt_invita' => 'Invitación', 'ref_overall_post_likes' => 'A alguien le gustó tu oferta', 'badge_plus_reward' => 'Ganaste una medalla');
+    $T = array('registration' => 'Creaste tu cuenta', 'site_visit' => 'Entraste al sitio', 'publishing_content' => 'Publicaste una oferta', 'approved_comment' => 'Comentario aprobado', 'uopt_racha' => 'Racha de días seguidos', 'uopt_aviso' => 'Avisaste que una oferta terminó', 'uopt_invita' => 'Invitación', 'ref_overall_post_likes' => 'A alguien le gustó tu oferta', 'badge_plus_reward' => 'Ganaste una medalla', 'uorug' => 'Votaste una oferta');
     foreach (array_slice($R, 0, $n) as $x) {
         $c = (float) $x->creds; $t = $c >= 0 && isset($T[$x->ref]) ? $T[$x->ref] : trim((string) preg_replace(array('/%\w+%/', '/\s+/'), array('', ' '), wp_strip_all_tags((string) $x->entry))); if (strpos($t, 'por ') === 0) { $t = 'Puntos ' . $t; } if ($t === '') { $t = 'Ajuste de puntos'; }
         $s = $c >= 0 && in_array($x->ref, array('publishing_content', 'badge_plus_reward', 'ref_overall_post_likes'), true) ? get_the_title((int) $x->ref_id) : ''; if (strpos((string) $x->entry, 'x2') !== false) { $s = trim($s . ($s !== '' ? '. ' : '') . 'Valió doble'); }
@@ -116,7 +116,7 @@ function uopt_pagina() {
     $A = array(
         array($w['oferta'], 'Publica una oferta', 'Cuando el equipo la aprueba. Hasta 5 al día.', '/add-deal/', 'Publicar', $u && !$eq && $n('publishing_content') ? 'Hoy llevas ' . min(5, $n('publishing_content')) . ' de 5' : ''),
         array($w['com'], 'Comenta algo útil', 'Cuando se aprueba. Hasta ' . $w['com_dia'] . ' al día.', '', '', $n('approved_comment') ? 'Hoy llevas ' . min($w['com_dia'], $n('approved_comment')) . ' de ' . $w['com_dia'] : ''),
-        array($v['aviso'], 'Avisa que una oferta terminó', 'Con el botón que está al final de cada oferta, si lo confirmamos. Hasta ' . $v['aviso_dia'] . ' al día.', '', '', $n('uopt_aviso') ? 'Hoy llevas ' . $n('uopt_aviso') . ' de ' . $v['aviso_dia'] : ''),
+        array(1, 'Vota las ofertas', 'Toca a Balam para rugir por las buenas, o «Miau» si está floja. Hasta 10 al día.', '', '', $n('uorug') ? 'Hoy llevas ' . min(10, $n('uorug')) . ' de 10' : ''), array($v['aviso'], 'Avisa que una oferta terminó', 'Con el botón que está al final de cada oferta, si lo confirmamos. Hasta ' . $v['aviso_dia'] . ' al día.', '', '', $n('uopt_aviso') ? 'Hoy llevas ' . $n('uopt_aviso') . ' de ' . $v['aviso_dia'] : ''),
         array($w['dia'], 'Entra cada día', 'Una vez al día. Se suma solo.', '', '', $n('site_visit') ? 'Hoy ya los ganaste' : ''),
         array($v['racha7'], 'Entra 7 días seguidos', 'Extra por tu racha.', '', '', ''), array($v['racha30'], 'Entra 30 días seguidos', 'Extra por tu racha.', '', '', ''),
         array($w['gusta'], 'Que a alguien le guste tu oferta', 'Por cada persona. Si además la comentan, ganas ' . $w['com_autor'] . '.', '', '', ''),
