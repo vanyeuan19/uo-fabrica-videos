@@ -561,9 +561,11 @@
         "511": {
             "tg": "ok",
             "fb": "ok",
-            "ig": "en proceso",
-            "th": "en proceso",
-            "igh": "en proceso"
+            "ig": "ok",
+            "th": "ok",
+            "igh": "ok",
+            "youtube UltraOfertasMX": "ERROR Automatic publishing to YouTube is not available on the Free plan right now. Use notification scheduling (Notify Me) ins",
+            "tiktok ultraofertas.mx": "ERROR "
         },
         "300": {
             "youtube UltraOfertasMX": "ERROR You have already scheduled the maximum number of posts YouTube allows in a day (1). Please consider scheduling this post",
