@@ -92,20 +92,34 @@ def escudo():
     for x,c in ((176,'#E8463A'),(216,'#FFC72E'),(256,'#19B8A0'),(296,'#FFC72E'),(336,'#E8463A')): p+=el(x,344 if x in(216,256,296) else 326,19,58,c)
     return p+ci(256,222,128,'#FFC72E',O)+ci(256,222,90,'#fff',O)+li('M210 224L244 260L306 190','#12A26B',27)+''.join(rot(ci(256,113,9,N),i*36+18,256,222) for i in range(10))
 
-M=[('yumkaax',maiz,('#7FE3B0','#118A5C'),0),('ekchuah',cacao,('#FFE3A3','#E79A22'),0),('ixchel',luna,('#8E7BF2','#3B2A9C'),1),('chaac',rayo,('#4FC3EE','#125CA8'),1),('kukulkan',serp,('#FFE08A','#EE9A1B'),1),
-('garra',garra,('#2B4A8F','#0D1B3D'),0),('caracol',caracol,('#45C9E8','#1465B8'),1),('palabra',palabra,('#FFC06B','#F0731F'),0),('codice',codice,('#F27C6B','#B02A3A'),1),('ceiba',ceiba,('#BDEBFF','#4CA8E0'),0),
-('observatorio',observa,('#4A5FC4','#1A2466'),0),('colibri',colibri,('#FFD1E0','#F27CA6'),0),('soles',sol,('#5CC8F2','#1C7FCB'),0),('rueda',rueda,('#3FC7A5','#0C7A68'),1),('escudo',escudo,('#6D8FEA','#2A4BB0'),0)]
+def cupon():
+    t=pa('M112 150H400C410 150 418 158 418 168V212A30 30 0 0 0 418 272V316C418 326 410 334 400 334H112C102 334 94 326 94 316V272A30 30 0 0 0 94 212V168C94 158 102 150 112 150Z','#FFF6DC')+pa('M330 156V328','none',f'stroke="{N}" stroke-width="8" stroke-dasharray="4 19" stroke-linecap="round"')
+    return rot(t+ci(214,242,62,'#12A26B',O)+li('M184 244L206 266L246 218','#fff',21)+li('M360 206V278','#F0731F',15),-11)
+def pino():
+    a=pa('M232 344H280V392H232Z','#A8602F')+pa('M256 236L370 356H142Z','#1E9A5B')+pa('M256 162L350 276H162Z','#2DB56C')+pa('M256 98L326 196H186Z','#45CB82')
+    a+=ci(214,262,13,'#E8463A',O.replace('11','7'))+ci(300,254,13,'#FFC72E',O.replace('11','7'))+ci(256,316,13,'#38D0FF',O.replace('11','7'))+ci(196,334,13,'#FFC72E',O.replace('11','7'))+ci(318,336,13,'#E8463A',O.replace('11','7'))
+    e='';p=[]
+    for i in range(10):
+        q=-math.pi/2+i*math.pi/5;R=42 if i%2==0 else 18;p.append(f'{256+R*math.cos(q):.1f} {90+R*math.sin(q):.1f}')
+    return a+pa('M'+'L'.join(p)+'Z','#FFC72E')
+
+M=[('yumkaax',maiz,('#7FE3B0','#118A5C')),('ekchuah',cacao,('#FFE3A3','#E79A22')),('ixchel',luna,('#8E7BF2','#3B2A9C')),('chaac',rayo,('#4FC3EE','#125CA8')),('kukulkan',serp,('#FFE08A','#EE9A1B')),
+('garra',garra,('#2B4A8F','#0D1B3D')),('palabra',palabra,('#FFC06B','#F0731F')),('codice',codice,('#F27C6B','#B02A3A')),('ceiba',ceiba,('#BDEBFF','#4CA8E0')),('cupon',cupon,('#9FE8C8','#1B9C6E')),
+('observatorio',observa,('#4A5FC4','#1A2466')),('escudo',escudo,('#6D8FEA','#2A4BB0')),('caracol',caracol,('#45C9E8','#1465B8')),('colibri',colibri,('#FFD1E0','#F27CA6')),('soles',sol,('#5CC8F2','#1C7FCB')),
+('rueda',rueda,('#3FC7A5','#0C7A68')),('pino',pino,('#FF9A8A','#C8323F'))]
+FIJO={'yumkaax':0,'ekchuah':1,'ixchel':2,'chaac':2,'kukulkan':2}
 def marco(c,oro):
-    R=('#FFF3C4','#FFC72E','#C98500') if oro else ('#FFFFFF','#DCE5F5','#93A4C8')
-    d=f'<defs><linearGradient id="r" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{R[0]}"/><stop offset=".5" stop-color="{R[1]}"/><stop offset="1" stop-color="{R[2]}"/></linearGradient><radialGradient id="e" cx=".5" cy=".3" r=".85"><stop offset="0" stop-color="{c[0]}"/><stop offset="1" stop-color="{c[1]}"/></radialGradient><clipPath id="k"><rect x="58" y="42" width="396" height="396" rx="122"/></clipPath></defs>'
+    R=(('#FFD9B8','#D98A4E','#8F4A1C'),('#FFFFFF','#CFDAEE','#8092BA'),('#FFF3C4','#FFC72E','#C98500'))[oro]
+    d=f'<defs><linearGradient id="r" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{R[0]}"/><stop offset=".5" stop-color="{R[1]}"/><stop offset="1" stop-color="{R[2]}"/></linearGradient><radialGradient id="e" cx=".5" cy=".3" r=".85"><stop offset="0" stop-color="{c[0]}"/><stop offset="1" stop-color="{c[1]}"/></radialGradient><clipPath id="k"><rect x="68" y="52" width="376" height="376" rx="114"/></clipPath></defs>'
     # base de tres pies, como los cartuchos de los días mayas
-    b=''.join(f'<rect x="{x}" y="404" width="78" height="88" rx="36" fill="url(#r)" stroke="{N}" stroke-width="12"/>' for x in (120,217,314))
-    b+=f'<rect x="22" y="6" width="468" height="468" rx="156" fill="{N}"/><rect x="34" y="18" width="444" height="444" rx="144" fill="url(#r)"/><rect x="58" y="42" width="396" height="396" rx="122" fill="url(#e)" stroke="{N}" stroke-width="8"/>'
+    b=''.join(f'<rect x="{x}" y="404" width="78" height="88" rx="36" fill="{"url(#r)" if q in ((1,),(0,2),(0,1,2))[oro] else "#5B6C95"}" stroke="{N}" stroke-width="12"/>' for q,x in enumerate((120,217,314)))
+    b+=f'<rect x="22" y="6" width="468" height="468" rx="156" fill="{N}"/><rect x="34" y="18" width="444" height="444" rx="144" fill="url(#r)"/><rect x="68" y="52" width="376" height="376" rx="114" fill="url(#e)" stroke="{N}" stroke-width="8"/>'
     g='<g clip-path="url(#k)"><path d="M58 42H454V150C380 196 150 196 58 250Z" fill="#fff" opacity=".13"/>'
     for a in (0,90,180,270): g+=f'<g transform="rotate({a} 256 240)"><path d="M84 150V122Q84 68 138 68H168M110 150V130Q110 94 146 94H168" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".32"/></g>'
-    return d+b+g+'</g>'
+    b2=(star(92,64,30)+star(424,414,24)) if oro==2 else (star(92,64,20) if oro==1 else '')
+    return d+b+g+'</g>'+b2
 def medalla(f,c,oro):
-    esc={'luna':1.04,'rayo':1.04,'serp':.93,'palabra':1.02,'codice':1.0,'observa':1.0,'colibri':1.03,'sol':1.06,'rueda':1.06,'caracol':.95,'cacao':1.0}.get(f.__name__,1.12)
+    esc={'luna':1.04,'rayo':1.04,'serp':.93,'palabra':1.02,'codice':1.0,'observa':1.0,'colibri':1.03,'sol':1.06,'rueda':1.06,'caracol':.95,'cacao':1.0,'cupon':1.04,'pino':1.03}.get(f.__name__,1.12)
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">{marco(c,oro)}<g transform="translate(256 240) scale({esc}) translate(-256 -240)">{f()}</g></svg>'
 
 # ---------- niveles: medallón redondo con Balam y su número maya
@@ -123,25 +137,36 @@ def nivel(i,c,rim,rayos,img,box):
     s+=f'<g clip-path="url(#k)"><image href="{b64(img)}" x="{x}" y="{y}" width="{w}" height="{h}"/></g>'
     # placa con el número maya
     s+=f'<rect x="150" y="384" width="212" height="84" rx="42" fill="url(#r)" stroke="{N}" stroke-width="12"/>'
-    if i<5:
-        for j in range(i): s+=ci(256+(j-(i-1)/2)*42,426,14.5,N)
-    else: s+=f'<rect x="184" y="412" width="144" height="28" rx="14" fill="{N}"/>'
-    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">{d}<g transform="translate(256 268) scale({.98 if i==1 else .88 if i<5 else .86}) translate(-256 -240)">{s}</g></svg>'
+    b,pt=divmod(i,5);h=b*17+(20 if pt else 0);y=426-h/2+(2 if pt else 0)
+    if pt:
+        rr=13.5 if not b else 9.5
+        for q in range(pt): s+=ci(256+(q-(pt-1)/2)*(40 if not b else 30),426 if not b else 412,rr,N)
+    for q in range(b): s+=f'<rect x="190" y="{(414 if b==1 and not pt else 430 if pt else 404+q*25)}" width="132" height="{24 if b==1 and not pt else 18}" rx="9" fill="{N}"/>'
+    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">{d}<g transform="translate(256 268) scale({.98 if i==1 else .88 if i<9 else .85}) translate(-256 -240)">{s}</g></svg>'
 PL=('#FFF3C4','#FFC72E','#C98500')
-L=[('novato',1,('#D7F5E9','#4DBE97'),('#fff','#CDEBDF','#7FB8A2'),[],'f',(134,124,244,243)),
-('cazaofertas',2,('#FFE0AE','#F28A2A'),('#FFE9CF','#F0A35C','#A85514'),[(5,246,38,['#F28A2A','#FFC72E'])],'h',(104,118,300,302)),
-('experto',3,('#A9E6FF','#1C7FCB'),('#F2F7FF','#BFD0EE','#7187B8'),[(7,250,36,['#1AA7D6','#fff'])],'f',(100,84,420,419)),
-('maestro',4,('#D9C9FF','#6A45C9'),PL,[(9,254,34,['#8B6BE8','#FFC72E'])],'balam',(120,70,272,325)),
-('leyenda',5,('#FFF6D2','#F5A300'),PL,[(11,286,42,['#12A26B','#E8463A','#1AA7D6']),(10,236,30,['#FFC72E'])],'balam',(68,64,380,455))]
-
+PZ=('#fff','#CDEBDF','#7FB8A2');BR=('#FFD9B8','#D98A4E','#8F4A1C');PT=('#FFFFFF','#CFDAEE','#8092BA')
+FU=('f',(134,124,244,243));HE=('h',(104,118,300,302));CA=('f',(100,84,420,419));GU=('balam',(120,70,272,325));GG=('balam',(68,64,380,455))
+def Lv(n,i,c,rim,ray,p): return (n,i,c,rim,ray,p[0],p[1])
+L=[Lv('novato',1,('#D7F5E9','#4DBE97'),PZ,[],FU),
+Lv('rastreador',2,('#DDF3B0','#7DB52E'),PZ,[(1,236,40,['#7DB52E'])],HE),
+Lv('explorador',3,('#A9F0EE','#159C9C'),BR,[(3,240,40,['#19B8A0','#FFC72E'])],GU),
+Lv('cazaofertas',4,('#FFE0AE','#F28A2A'),BR,[(5,246,38,['#F28A2A','#FFC72E'])],CA),
+Lv('conocedor',5,('#FFC9C0','#D8453B'),BR,[(7,248,36,['#E8463A','#fff'])],FU),
+Lv('experto',6,('#A9E6FF','#1C7FCB'),PT,[(7,250,36,['#1AA7D6','#fff'])],GG),
+Lv('estratega',7,('#C6D2FF','#3A50C8'),PT,[(9,252,34,['#4A6BE8','#12A26B'])],HE),
+Lv('maestro',8,('#D9C9FF','#6A45C9'),PL,[(9,254,34,['#8B6BE8','#FFC72E'])],GU),
+Lv('guardian',9,('#FFC7DE','#B32E72'),PL,[(11,262,34,['#F2457C','#FFC72E','#8B6BE8'])],CA),
+Lv('leyenda',10,('#FFF6D2','#F5A300'),PL,[(11,286,42,['#12A26B','#E8463A','#1AA7D6']),(10,236,30,['#FFC72E'])],GG)]
 if __name__=='__main__':
     import os
-    for n,f,c,o in M: open(f'out/{n}.svg','w').write(medalla(f,c,o))
-    for n,i,c,r,ra,im,bx in L: open(f'out/nivel-{n}.svg','w').write(nivel(i,c,r,ra,im,bx))
-    for f in [x[0] for x in M]+['nivel-'+x[0] for x in L]:
-        subprocess.run(['rsvg-convert','-w','512','-h','512',f'out/{f}.svg','-o',f'out/{f}.png'],check=True)
-    W=Image.new('RGB',(5*270,5*250),'#F1F4FA')
-    al=[x[0] for x in M]+['nivel-'+x[0] for x in L]
+    al=[]
+    for n,f,c in M:
+        for q in ([FIJO[n]] if n in FIJO else (0,1,2)):
+            k=n if n in FIJO else f'{n}-{q+1}';open(f'out/{k}.svg','w').write(medalla(f,c,q));al.append(k)
+    for n,i,c,r_,ra,im,bx in L: open(f'out/nivel-{n}.svg','w').write(nivel(i,c,r_,ra,im,bx));al.append('nivel-'+n)
+    for f in al: subprocess.run(['rsvg-convert','-w','512','-h','512',f'out/{f}.svg','-o',f'out/{f}.png'],check=True)
+    open('lista.txt','w').write('\n'.join(al))
+    W=Image.new('RGB',(8*170,7*180),'#F1F4FA')
     for i,f in enumerate(al):
-        im=Image.open(f'out/{f}.png').convert('RGBA');a=im.resize((190,190),Image.LANCZOS);b=im.resize((48,48),Image.LANCZOS);x=(i%5)*270+6;y=(i//5)*250+30;W.paste(a,(x,y),a);W.paste(b,(x+202,y+70),b)
+        im=Image.open(f'out/{f}.png').convert('RGBA');a=im.resize((160,160),Image.LANCZOS);W.paste(a,((i%8)*170+5,(i//8)*180+8),a)
     W.save('hoja.png')
