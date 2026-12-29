@@ -1,5 +1,5 @@
 /**
- * UO-REGISTRO v1.0.5 (28 dic 2026, pedido de Sergio) · Bienvenida, entrar o crear cuenta sin contraseña y primeros pasos. Todo gratis: nada de SMS ni WhatsApp de pago.
+ * UO-REGISTRO v1.0.6 (29 dic 2026, pedido de Sergio) · Bienvenida, entrar o crear cuenta sin contraseña y primeros pasos. Todo gratis: nada de SMS ni WhatsApp de pago.
  * - Entrar: Google, Facebook (Nextend), código de 6 cifras por correo, llave de acceso (Face ID, huella o PIN) y, si ligó su celular con el bot de Telegram, código a ese Telegram.
  * - Toda cuenta nueva sale verificada: el código llega al correo o viene de Google/Facebook. Las de antes no cambian. El equipo (edit_others_posts) no entra con código, solo con contraseña o llave.
  * - Del celular solo se guarda una huella irreversible y las 2 últimas cifras. La cara nunca sale del teléfono: aquí solo llega una firma.
@@ -8,6 +8,10 @@
  */
 if (!function_exists('uorg_on')) {
 function uorg_on() { return !get_option('uorg_off'); }
+/* Sergio, 29 dic: los registros de BuddyPress que nunca confirmaron su correo se borran solos a los 30 días. Se cuelga de la limpieza diaria de WordPress. Solo esa tabla: no toca cuentas. Apagar: uorg_limpia_off=1 */
+function uorg_limpia() { if (get_option('uorg_limpia_off')) { return 0; } global $wpdb; $t = $wpdb->prefix . 'signups'; if ($wpdb->get_var($wpdb->prepare('SHOW TABLES LIKE %s', $wpdb->esc_like($t))) !== $t) { return 0; }
+    $n = (int) $wpdb->query("DELETE FROM $t WHERE active=0 AND registered > '2000-01-01' AND registered < UTC_TIMESTAMP() - INTERVAL 30 DAY"); if ($n) { update_option('uorg_limpia_ult', array(time(), $n), false); } return $n; }
+add_action('delete_expired_transients', 'uorg_limpia', 20);
 function uorg_mt() { return $GLOBALS['wpdb']->prefix . 'uo_registro_m'; }
 function uorg_equipo($u) { return user_can($u, 'edit_others_posts'); }
 function uorg_ip() { return substr(hash_hmac('sha256', (string) ($_SERVER['HTTP_CF_CONNECTING_IP'] ?? $_SERVER['REMOTE_ADDR'] ?? ''), wp_salt()), 0, 24); }
