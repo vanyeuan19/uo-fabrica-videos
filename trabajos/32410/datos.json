@@ -1,0 +1,78 @@
+{
+    "id": 32410,
+    "marca": "Logitech G",
+    "modelo": "RS50 System Volante",
+    "antes": 13899,
+    "precio": 8167.03,
+    "color": "#22e584",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/31PMM20SMgL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51-MuIs3wDL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41y0UUfDoKL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas realismo en tus carreras?",
+            "voz": "¿Quieres sentir cada curva como si estuvieras en la pista?",
+            "sub": "¿Quieres sentir cada curva como si estuvieras en la pista?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "RS50 System Volante",
+            "detalle": "Simulador Direct Drive Xbox y PC",
+            "voz": "Este sistema de volante direct drive de Logitech G es ideal para jugadores de simracing en Xbox y PC.",
+            "sub": "Este sistema de volante direct drive de Logitech G es ideal para jugadores de simracing en Xbox y PC."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Motor Direct Drive",
+                    "Ocho N m con respuesta TRUEFORCE ultrarrealista"
+                ],
+                [
+                    "",
+                    "Volante de 11 pulgadas",
+                    "Aro redondo con agarre de cuero de silicona"
+                ],
+                [
+                    "",
+                    "Controles integrados",
+                    "Trece botones y paletas de cambio ajustables"
+                ]
+            ],
+            "voz": "Disfruta un motor de ocho N m con respuesta ultrarrealista. Un volante de once pulgadas con cuero de silicona y trece botones accesibles.",
+            "sub": "Disfruta un motor de 8 N·m con respuesta ultrarrealista. Un volante de 11 pulgadas con cuero de silicona y 13 botones accesibles."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Xbox",
+                "PC",
+                "Simracing"
+            ],
+            "voz": "Cómpralo ya en UltraOfertas para llevar tu experiencia de manejo al máximo nivel con total precisión.",
+            "sub": "Cómpralo ya en UltraOfertas para llevar tu experiencia de manejo al máximo nivel con total precisión."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba trece mil ochocientos noventa y nueve pesos. Hoy está en ocho mil ciento sesenta y siete pesos. Te ahorras cinco mil setecientos treinta y dos.",
+            "sub": "Antes $13,899. Hoy $8,167. Te ahorras $5,732."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
