@@ -576,6 +576,17 @@
    "mp4": "repo:salida-3d/861.mp4",
    "img": "sala/p/861.jpg",
    "v": 1
+  },
+  {
+   "id": "b01",
+   "titulo": "La ballena que trae el sol, capítulo 1: El día que no amaneció",
+   "estilo": "anime-cine",
+   "estado": "Por aprobar: no se publica sin tu OK",
+   "seg": 104,
+   "ancho": 0,
+   "mp4": "repo:salida-3d/b01.mp4",
+   "img": "sala/p/b01.jpg",
+   "v": 1
   }
  ]
 }
