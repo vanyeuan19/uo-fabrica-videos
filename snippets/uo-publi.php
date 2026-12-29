@@ -13,14 +13,14 @@ function uopu_on() { return !get_option('uopu_off') && !is_admin() && !is_feed()
 function uopu_casa($l) {
     $im = function ($f, $w, $h) { return '<img class="uqg" src="' . esc_url(content_url('/uploads/balam/' . $f . '.webp')) . '" width="' . $w . '" height="' . $h . '" alt="" loading="lazy" decoding="async">'; };
     if ($l === 'der') {
-        $m = get_transient('uopu_nuevas');
+        $m = get_transient('uopu_nuevas2');
         if (!is_string($m)) {
             $m = ''; $n = 0;
             foreach (get_posts(array('numberposts' => 9, 'meta_key' => '_thumbnail_id', 'suppress_filters' => false)) as $p) {
                 $f = get_the_post_thumbnail_url($p, 'thumbnail'); if (!$f || $n > 2) { continue; } $n++;
                 $m .= '<span class="uqm"><img src="' . esc_url($f) . '" width="150" height="150" alt="" loading="lazy" decoding="async"><b>' . esc_html(wp_trim_words(wp_strip_all_tags(get_the_title($p)), 5, '')) . '</b></span>';
             }
-            set_transient('uopu_nuevas', $m, 600);
+            set_transient('uopu_nuevas2', $m, 600);
         }
         return '<a class="uopu-c am" href="' . esc_url(home_url('/canales/')) . '"><b class="uqt">Las ofertas te llegan solas</b>' . $im('b-hero', 300, 200) . '<span class="uqf"><u>UltraOfertas</u><i>' . $m . '</i></span><span class="uqv"></span><span class="uqp">Gratis por WhatsApp y Telegram</span><em class="uqk">Unirme gratis</em></a>';
     }
