@@ -1,0 +1,118 @@
+{
+ "_ref": [
+  "banco",
+  "chema"
+ ],
+ "0203": {
+  "mos": 4.415,
+  "viva": 5.27,
+  "texto": 1.0,
+  "oye": " se habrá distraído. Es ballena, no empleada.",
+  "dur": 3.55
+ },
+ "0212": {
+  "mos": 4.021,
+  "viva": 5.25,
+  "texto": 1.0,
+  "oye": " Era el viento.",
+  "dur": 0.94
+ },
+ "0702": {
+  "mos": 4.228,
+  "viva": 6.0,
+  "texto": 1.0,
+  "oye": " ¡Ay, Diosito! ¡Que sí sea como en mis tiempos!",
+  "dur": 2.86
+ },
+ "0704": {
+  "mos": 4.461,
+  "viva": 5.73,
+  "texto": 0.958,
+  "oye": " Yo nací aquí, mi hija, en esa casa.",
+  "dur": 2.64
+ },
+ "0705": {
+  "mos": 4.134,
+  "viva": 5.29,
+  "texto": 1.0,
+  "oye": " Había dos. Uno la llamaba para arriba y otro para abajo, un día de cada quien.  Pero yo quería ver el sol diario, así que agarré uno, subí y el otro lo eché al pozo para que nadie me la quitará.",
+  "dur": 14.02
+ },
+ "0707": {
+  "mos": 4.229,
+  "viva": 4.83,
+  "texto": 1.0,
+  "oye": " Tuve ocho años, un año, me quedé callado los otros sesenta.",
+  "dur": 3.77
+ },
+ "0708": {
+  "mos": 4.302,
+  "viva": 5.08,
+  "texto": 1.0,
+  "oye": " Déjame a mí. Este perdón no es tuyo.",
+  "dur": 2.95
+ },
+ "0709": {
+  "mos": 4.196,
+  "viva": 5.57,
+  "texto": 1.0,
+  "oye": " No vengo a que me disculpes. Vengo a devolverte lo que es tuyo.",
+  "dur": 3.91
+ },
+ "0711": {
+  "mos": 4.237,
+  "viva": 4.88,
+  "texto": 1.0,
+  "oye": " Entonces vas a dormir tan mal como yo.",
+  "dur": 2.47
+ },
+ "0806": {
+  "mos": 4.031,
+  "viva": 4.35,
+  "texto": 1.0,
+  "oye": " Con razón andaba tan cansada la comadre, trae el sol arriba, la llaman de abajo y además tiene una niña que cuidar.",
+  "dur": 6.92
+ },
+ "0812": {
+  "mos": 3.941,
+  "viva": 4.74,
+  "texto": 1.0,
+  "oye": " en Gracia.",
+  "dur": 0.76
+ },
+ "0908": {
+  "mos": 4.398,
+  "viva": 4.85,
+  "texto": 1.0,
+  "oye": " Yo a mi edad no me subo a...",
+  "dur": 2.04
+ },
+ "0909": {
+  "mos": 3.445,
+  "viva": 5.13,
+  "texto": 0.444,
+  "oye": " ¡Ay!",
+  "dur": 1.21
+ },
+ "1104": {
+  "mos": 4.049,
+  "viva": 4.42,
+  "texto": 1.0,
+  "oye": " Sin hilo no lo puede cargar.",
+  "dur": 1.46
+ },
+ "1205": {
+  "mos": 4.309,
+  "viva": 4.86,
+  "texto": 1.0,
+  "oye": " No sé, en gracia. Nunca había pasado.",
+  "dur": 2.76
+ },
+ "1210": {
+  "mos": 4.333,
+  "viva": 5.22,
+  "texto": 1.0,
+  "oye": " ¡Muy buenos días, comadres!",
+  "dur": 1.71
+ }
+}
