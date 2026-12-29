@@ -21,7 +21,7 @@ function uoma_liga($c) { return get_post_type($c->comment_post_ID) === 'uodi' &&
 
 /* texto y destino de cada aviso, siempre a partir de lo que hay hoy; null si ya no existe */
 function uoma_texto($tipo, $id) {
-    $id = (int) $id;
+    $id = (int) $id; $x = apply_filters('uoma_texto', null, $tipo, $id); if (is_array($x)) { return $x; } /* 29 dic: remates (906) y folletos (905) */
     if (in_array($tipo, array('pub', 'resp', 'util', 'ofcom'), true)) { $c = get_comment($id); if (!$c || $c->comment_approved !== '1') { return null; } $d = uoma_donde($c); $x = uoma_corta($c->comment_content, 90);
         if ($tipo === 'pub') { $b = get_comments(array('parent' => $id, 'status' => 'approve', 'count' => true, 'meta_key' => 'uodu_b', 'meta_value' => '1')); return array('Tu comentario ya está publicado', ($b ? 'Balam te contestó. ' : '') . 'En: ' . $d, uoma_liga($c)); }
         if ($tipo === 'resp') { $p = $c->comment_parent ? 1 : 0; return array(uoma_quien($c) . ($p ? ' te respondió' : ' respondió en tu discusión'), $x, uoma_liga($c)); }

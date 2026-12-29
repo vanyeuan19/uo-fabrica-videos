@@ -204,7 +204,7 @@ function uocamp_plan_serie() {
     }
     return $out;
 }
-function uocamp_plan() { $ok = get_option('uocamp_ok2') === '1'; $okn = get_option('uocamp_ok_nav') === '1'; return array_filter(uocamp_plan0() + uocamp_plan_ene() + uocamp_plan_starlink() + uocamp_plan_nav() + uocamp_plan_fiestas() + uocamp_plan_serie() + uocamp_plan_fun() + (function_exists('uocb_plan') ? uocb_plan() : array()), function ($p) use ($ok, $okn) { return (empty($p['ap']) || $ok) && (empty($p['apn']) || $okn); }); }
+function uocamp_plan() { $ok = get_option('uocamp_ok2') === '1'; $okn = get_option('uocamp_ok_nav') === '1'; return array_filter(uocamp_plan0() + uocamp_plan_ene() + uocamp_plan_starlink() + uocamp_plan_nav() + uocamp_plan_fiestas() + uocamp_plan_serie() + uocamp_plan_fun() + (function_exists('uocb_plan') ? uocb_plan() : array()) + (function_exists('uofl_plan') ? uofl_plan() : array()), function ($p) use ($ok, $okn) { return (empty($p['ap']) || $ok) && (empty($p['apn']) || $okn); }); }
 /* Texto por red: si no hay uno propio, sale del de Telegram (Instagram sin enlace clicable, Threads ≤ 500) */
 function uocamp_texto($p, $red) {
     if (!empty($p[$red])) { return $p[$red]; }
@@ -315,6 +315,7 @@ function uocamp_paso($forzar = 0) {
         if ($forzar !== $id && ($t > $ahora || $ahora - $t > 8 * HOUR_IN_SECONDS)) { continue; }
         $redes = array('tg', 'fb', 'ig', 'th'); if (!empty($p['historia'])) { $redes[] = 'igh'; } if ((uocamp_escupon($id) || uocamp_esfun($id)) && get_option('uocamp_sin_fb')) { $redes = array_diff($redes, array('fb')); }
         if (uocamp_esfun($id) && !uocamp_fun_viva($id, $p)) { continue; }
+        if (isset($p['redes'])) { $redes = array_intersect($redes, (array) $p['redes']); } /* 29 dic: folletos (905), solo canales de Telegram y WhatsApp */
         foreach ($redes as $red) {
             $x = isset($e[$id][$red]) ? $e[$id][$red] : null;
             if ($x && (isset($x['ok']) || isset($x['err']))) { continue; }
