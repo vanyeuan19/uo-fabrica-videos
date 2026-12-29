@@ -1,5 +1,5 @@
 /**
- * UO-PUBLI v1.2.1 (29 dic 2026) · Publicidad a los lados y abajo, con anuncio propio cuando Google no manda nada.
+ * UO-PUBLI v1.2.2 (29 dic 2026) · Publicidad a los lados y abajo, con anuncio propio cuando Google no manda nada.
  * Sergio, 29 dic 14:12-14:15: «a nosotros en los lados nos falta la publicidad… ni en la parte de abajo», «corrígelo todo».
  * - Portada: pone los dos laterales (computadora, desde 1630 px) y el de abajo. Resto del sitio: usa los espacios del plugin UltraOfertas Ad Manager.
  * - Si AdSense responde «unfilled» o no contesta, sale un anuncio propio (Anúnciate, canales, cashback). Nunca queda un hueco vacío.
@@ -37,7 +37,7 @@ function uopu_css() {
     . '.uopu-l .uopu-c,.uopu-pie .uopu-p{display:none}.uopu-v .uopu-c{display:block!important}.uopu-v ins{display:none!important}.uopu-l>.uopu-x{display:none}'
     . '.uopu-pie{clear:both;margin:26px 20px 0;text-align:center}.uopu-pie small{display:block;text-align:center;font-size:11.5px;color:#5C6883;margin-bottom:6px}.uopu-pie .uopu-p{max-width:1200px;margin:0 auto}.uopu-pie.uopu-in{margin:28px auto;padding:0 20px;max-width:1240px}'
     . 'ins.uopu-f{display:inline-block;width:320px;height:100px}@media(max-width:359px){ins.uopu-f{width:300px}}@media(min-width:800px){ins.uopu-f{width:728px;height:90px}}ins.uopu-m{display:inline-block;width:300px;height:250px}@media(min-width:800px){ins.uopu-m{width:336px;height:280px}}'
-    . 'html body .uo-ad-wrap:is(.uo-in-content,.uo-after-content) .uo-pub-label{text-align:center!important;font-size:11px!important;letter-spacing:0!important;text-transform:none!important;color:#5C6883!important;margin-bottom:6px!important}@media(max-width:1023px){html.uoancla :is(#uesn,body>nav,#balam-widget){translate:0 calc(-1*var(--uoancla,0px))!important;transition:translate .2s}}html body .uo-ad-wrap:is(.uo-in-content,.uo-after-content) .uo-rep-link{text-align:center!important}</style>';
+    . 'html body .uo-ad-wrap:is(.uo-in-content,.uo-after-content) .uo-pub-label{text-align:center!important;font-size:11px!important;letter-spacing:0!important;text-transform:none!important;color:#5C6883!important;margin-bottom:6px!important}@media(max-width:1023px){html.uoancla :is(#uesn,nav[aria-label=Principal],#balam-widget){translate:0 calc(-1*var(--uoancla,0px))!important;transition:translate .2s}}html body .uo-ad-wrap:is(.uo-in-content,.uo-after-content) .uo-rep-link{text-align:center!important}</style>';
 }
 /* tipo de página: '' = sin anuncios (trámites, cuenta, páginas para marcas) */
 function uopu_tipo() {
