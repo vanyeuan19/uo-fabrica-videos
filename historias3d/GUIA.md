@@ -175,3 +175,8 @@ Lo más rápido cuando Muse solo entrega imágenes: unos 20 min por video y sin 
 - `gato/ofendido.png` pierde la cola y las patas al recortar: usarlo solo hasta el 80 % de su alto.
 - Muse genera 4 imágenes por vuelta: encargarle tareas de 4, no de 6 u 8.
 - Para que Luz ande sola, jardín o andador; nunca una calle con carril.
+
+## Obras largas y series: se aprueban una sola vez (Sergio, 29 dic 2026)
+- A la Sala va **la obra completa**, en un solo video. Sus capítulos o clips se cortan después, ya aprobada. Si ya están en `sala/cola.json`, llevan `"de":"<id de la obra>"` y la Sala no los enseña.
+- Antes de armar algo de más de un minuto en un estilo nuevo, enseñar una **escena de prueba de 20 a 30 segundos con acercamientos y diálogo**. Un paisaje bonito no prueba que las caras funcionen.
+- «La ballena que trae el sol» no se aprobó: «No me gusta la calidad de los dibujos, se ven raros como si un niño pequeño los hubiera hecho; necesitamos mejor calidad profesional tipo studio, y algunas voces sonaban agringadas».

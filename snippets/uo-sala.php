@@ -1,8 +1,9 @@
 /**
- * UO-SALA v1.0.2 (28 dic 2026) · Sala de videos: Sergio ve los estilos y dice «Aprobado» o «No aprobado».
+ * UO-SALA v1.1.0 (29 dic 2026) · Sala de videos: Sergio ve los estilos y dice «Aprobado» o «No aprobado».
  * Sergio (28 dic, 00:37, voz): «crear una sección donde subas todos los que ya me tienes listos y yo te voy dando ahí si aprobado o no aprobado para que tú sepas si armamos ese tipo de videos».
  * Página: /sala-videos/ (solo administradores). Aprobar es el visto bueno al ESTILO: aquí nada se publica, ni se detiene lo programado.
  * Videos: se agregan en el repo uo-fabrica-videos, archivo sala/cola.json (cada hora, al abrir la página o con op=traer). El sitio no acepta archivos de nadie más.
+ * Obra completa, una sola calificación (Sergio, 29 dic, 16:08: «para qué los quiero volver a ver si ya vi todo el video completo… yo pueda calificar solo una vez»): un capítulo o clip lleva "de":"<id de la obra>" en la cola y no se enseña mientras la obra esté; la respuesta de la obra vale para todos.
  * Respuestas: opción uosala_dec y copia en la biblioteca, areas/videos/estilos-aprobados.json, para que las tareas la lean.
  * admin-ajax action=uosala: op=estado (lectura), op=traer, op=decidir. Solo administradores y con la cabecera X-UO-Sala. Apagar: uosala_off=1.
  */
@@ -25,13 +26,15 @@ function uosala_traer() {
     if (!is_array($j) || empty($j['videos']) || !is_array($j['videos'])) { return array('ok' => false, 'error' => 'no se pudo leer sala/cola.json'); }
     list($dir, $url, $ub, $uu) = uosala_dir(); wp_mkdir_p($dir); $es = array(); $vs = array(); $falta = array();
     foreach ((array) ($j['estilos'] ?? array()) as $k => $e) { $k = sanitize_key($k); if ($k !== '') { $es[$k] = array('n' => sanitize_text_field($e['n'] ?? $k), 'd' => sanitize_text_field($e['d'] ?? '')); } }
+    $ids = array_map(function ($v) { return sanitize_key($v['id'] ?? ''); }, $j['videos']); $par = array();
     foreach ($j['videos'] as $v) {
-        $id = sanitize_key($v['id'] ?? ''); $ar = (string) ($v['mp4'] ?? ''); if ($id === '' || !preg_match('#^(sitio:|repo:)([A-Za-z0-9_\-/]+(?:\.[A-Za-z0-9_\-]+)*\.mp4)$#', $ar, $m) || strpos($ar, '..') !== false) { $falta[] = $id ?: '?'; continue; }
+        $id = sanitize_key($v['id'] ?? ''); $de = sanitize_key($v['de'] ?? ''); if ($de !== '' && $de !== $id && in_array($de, $ids, true)) { $par[$de][] = $id; continue; } $ar = (string) ($v['mp4'] ?? ''); if ($id === '' || !preg_match('#^(sitio:|repo:)([A-Za-z0-9_\-/]+(?:\.[A-Za-z0-9_\-]+)*\.mp4)$#', $ar, $m) || strpos($ar, '..') !== false) { $falta[] = $id ?: '?'; continue; }
         if ($m[1] === 'sitio:') { $f = $ub . '/' . $m[2]; $u = $uu . '/' . $m[2]; if (!is_file($f)) { $falta[] = $id; continue; } }
         else { $h = substr(md5($m[2] . '|' . (string) ($v['v'] ?? 1)), 0, 6); $f = "$dir/$id-$h.mp4"; $u = "$url/$id-$h.mp4"; if (!uosala_baja($m[2], $f, 'ftyp')) { $falta[] = $id; continue; } }
         $p = ''; $im = (string) ($v['img'] ?? ''); if ($im !== '' && preg_match('#^[A-Za-z0-9_\-/]+\.jpg$#', $im)) { $h = substr(md5($im . '|' . (string) ($v['v'] ?? 1)), 0, 6); if (uosala_baja($im, "$dir/$id-$h.jpg", "\xFF\xD8")) { $p = "$url/$id-$h.jpg"; } }
         $vs[$id] = array('t' => sanitize_text_field($v['titulo'] ?? $id), 'e' => sanitize_key($v['estilo'] ?? 'otros'), 'x' => sanitize_text_field($v['estado'] ?? ''), 's' => (int) ($v['seg'] ?? 0), 'a' => !empty($v['ancho']) ? 1 : 0, 'v' => $u, 'p' => $p);
     }
+    foreach ($par as $k => $l) { if (isset($vs[$k])) { $vs[$k]['par'] = $l; } }
     if ($vs) { update_option('uosala_cola', array('estilos' => $es, 'videos' => $vs, 'cuando' => wp_date('Y-m-d H:i')), false); uosala_copia(); }
     set_transient('uosala_hecho', 1, 10 * MINUTE_IN_SECONDS);
     return array('ok' => true, 'videos' => count($vs), 'faltan' => $falta);
@@ -41,7 +44,7 @@ function uosala_resumen() {
     $d = uosala_datos(); $q = uosala_dec(); $o = array();
     foreach ($d['videos'] as $id => $v) {
         $k = $v['e']; if (!isset($o[$k])) { $o[$k] = array('estilo' => $d['estilos'][$k]['n'] ?? $k, 'estado' => 'sin ver', 'videos' => array()); }
-        $o[$k]['videos'][] = array('id' => (string) $id, 'titulo' => $v['t'], 'respuesta' => $q[$id]['d'] ?? '', 'nota' => $q[$id]['n'] ?? '', 'cuando' => $q[$id]['t'] ?? '');
+        $o[$k]['videos'][] = array('id' => (string) $id, 'titulo' => $v['t'], 'respuesta' => $q[$id]['d'] ?? '', 'nota' => $q[$id]['n'] ?? '', 'cuando' => $q[$id]['t'] ?? '') + (empty($v['par']) ? array() : array('vale_para' => $v['par']));
     }
     foreach ($o as $k => $x) { $r = array_column($x['videos'], 'respuesta'); $s = in_array('si', $r, true); $n = in_array('no', $r, true); $o[$k]['estado'] = $s && $n ? 'mixto' : ($s ? 'aprobado' : ($n ? 'no aprobado' : 'sin ver')); }
     return $o;
@@ -86,7 +89,7 @@ main{max-width:1080px;margin:0 auto;padding:18px 18px 70px}.int{margin:0 0 6px;m
 .m{background:#111;position:relative}.m video{display:block;width:100%;aspect-ratio:9/16;max-height:72vh;object-fit:contain;background:#111}.v.a .m video{aspect-ratio:16/9}
 .c{padding:14px 16px 16px}h3{font-size:18px;line-height:1.3;margin:0}.x{margin:4px 0 14px;color:#5b5b61;font-size:15px}.b{display:grid;grid-template-columns:1fr 1fr;gap:10px}.b button{min-height:54px;border-radius:14px;border:0;font-weight:600;background:#ececf0}.b button:active{transform:scale(.98)}.b [data-d=si][aria-pressed=true]{background:#137a40;color:#fff}.b [data-d=no][aria-pressed=true]{background:#c0271a;color:#fff}
 textarea{width:100%;margin-top:10px;min-height:52px;border:1px solid #cfcfd6;border-radius:12px;padding:12px;font-size:16px;background:#fff;resize:vertical}.g{min-height:22px;font-size:15px;color:#5b5b61;margin:6px 0 0}.g.mal{color:#c0271a}:focus-visible{outline:3px solid #2b6cff;outline-offset:2px}.vac{padding:40px 0}[hidden]{display:none!important}.tab{display:flex;gap:8px;overflow-x:auto;padding:10px 0 4px;scrollbar-width:none}.tab button{min-height:44px;padding:0 16px;border:0;border-radius:22px;background:#e3e3e8;white-space:nowrap;font-weight:600}.tab button[aria-pressed=true]{background:#1d1d1f;color:#fff}#av{position:fixed;left:16px;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));max-width:440px;margin:0 auto;background:#1d1d1f;color:#fff;border-radius:16px;padding:8px 8px 8px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;z-index:9}#av button{min-height:44px;border:0;border-radius:12px;padding:0 16px;background:#fff;color:#1d1d1f;font-weight:600}
-</style></head><body><header><h1>Sala de videos</h1><span id="cuenta"></span></header><main><p class="int">Mira cada video y dime si te gusta el estilo. «Aprobado» quiere decir que puedo armar más videos así. Aquí nada se publica ni se detiene lo que ya está programado. También puedes oír el <a href="/sala-voces/">banco de voces</a>.</p><div class="tab" role="group" aria-label="Qué videos ver"><button type="button" data-ver="" aria-pressed="true">Por ver</button><button type="button" data-ver="si" aria-pressed="false">Aprobados</button><button type="button" data-ver="no" aria-pressed="false">No aprobados</button></div><p class="vac" id="nada" hidden></p><div id="av" role="status" hidden><span></span><button type="button">Deshacer</button></div><?php
+</style></head><body><header><h1>Sala de videos</h1><span id="cuenta"></span></header><main><p class="int">Mira cada video y dime si te gusta el estilo. «Aprobado» quiere decir que puedo armar más videos así. Las series y películas se ven completas y se califican una sola vez. Aquí nada se publica ni se detiene lo que ya está programado. También puedes oír el <a href="/sala-voces/">banco de voces</a>.</p><div class="tab" role="group" aria-label="Qué videos ver"><button type="button" data-ver="" aria-pressed="true">Por ver</button><button type="button" data-ver="si" aria-pressed="false">Aprobados</button><button type="button" data-ver="no" aria-pressed="false">No aprobados</button></div><p class="vac" id="nada" hidden></p><div id="av" role="status" hidden><span></span><button type="button">Deshacer</button></div><?php
     if (!$g) { echo '<p class="vac">Todavía no hay videos cargados. Vuelve a abrir la página en unos minutos.</p>'; }
     foreach (array_unique(array_merge(array_keys($d['estilos']), array_keys($g))) as $k) {
         if (empty($g[$k])) { continue; } $e = $d['estilos'][$k] ?? array('n' => $k, 'd' => ''); $st = $rs[$k]['estado'];
