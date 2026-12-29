@@ -94,6 +94,28 @@
    "v": 3
   },
   {
+   "id": "f_balam_a",
+   "titulo": "¿Buscas algo en oferta? Pregúntale a Balam",
+   "estilo": "recortes",
+   "estado": "Por aprobar: no se publica sin tu OK",
+   "seg": 25,
+   "ancho": 0,
+   "mp4": "repo:salida-3d/f_balam_a.mp4",
+   "img": "sala/p/f_balam_a.jpg",
+   "v": 1
+  },
+  {
+   "id": "f_balam_b",
+   "titulo": "Ya no busques página por página: pregúntale a Balam",
+   "estilo": "recortes",
+   "estado": "Por aprobar: no se publica sin tu OK",
+   "seg": 26,
+   "ancho": 0,
+   "mp4": "repo:salida-3d/f_balam_b.mp4",
+   "img": "sala/p/f_balam_b.jpg",
+   "v": 1
+  },
+  {
    "id": "2001",
    "titulo": "La llave azul 1: La llave",
    "estilo": "serie-3d",
