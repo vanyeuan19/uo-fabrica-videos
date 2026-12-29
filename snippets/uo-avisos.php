@@ -44,15 +44,17 @@ function uoav_esta($frase, $txt) { /* todas las palabras de la frase, en singula
     $w = array_filter(explode(' ', trim(uoav_norma($frase))), function ($x) { return $x !== '' && !in_array($x, array('de', 'la', 'el', 'los', 'las', 'para', 'con', 'y', 'en', 'un', 'una'), true); }); if (!$w) { return false; }
     foreach ($w as $x) { $r = strlen($x) > 3 ? preg_replace('/(es|s|e)$/', '', $x) : $x; if (strlen($r) < 3) { $r = $x; } if (!preg_match('/ ' . preg_quote($r, '/') . '(e|es|s)? /', $txt)) { return false; } } return true;
 }
+function uoav_igual($w, $L) { $n = substr_count(trim(uoav_norma($w)), ' '); foreach ($L as $q) { if (substr_count(trim($q), ' ') === $n && uoav_esta($w, $q)) { return true; } } return false; }
 function uoav_datos($id) {
     $c = array(); foreach ((array) wp_get_post_terms($id, 'category', array('fields' => 'ids')) as $t) { if (is_numeric($t)) { $c[] = (int) $t; foreach (get_ancestors((int) $t, 'category', 'taxonomy') as $a) { $c[] = (int) $a; } } }
     $s = wp_get_post_terms($id, 'dealstore', array('fields' => 'slugs')); $g = wp_get_post_terms($id, 'post_tag', array('fields' => 'names')); $d = function_exists('uopushimg_datos') ? uopushimg_datos($id) : array('desc' => 0, 'precio' => 0);
-    return array('id' => (int) $id, 't' => uoav_norma(get_the_title($id)), 'g' => array_map('uoav_norma', is_array($g) ? $g : array()), 'c' => array_values(array_unique($c)), 's' => is_array($s) ? array_map('strval', $s) : array(), 'd' => (int) $d['desc'], 'p' => (float) $d['precio']);
+    $q = array(); foreach (array_unique($c) as $t) { $x = get_term($t, 'category'); if ($x && !is_wp_error($x)) { $q[] = uoav_norma($x->name); } }
+    return array('q' => $q, 'id' => (int) $id, 't' => uoav_norma(get_the_title($id)), 'g' => array_map('uoav_norma', is_array($g) ? $g : array()), 'c' => array_values(array_unique($c)), 's' => is_array($s) ? array_map('strval', $s) : array(), 'd' => (int) $d['desc'], 'p' => (float) $d['precio']);
 }
 function uoav_toca($d, $o) { /* '' = no; si no, el motivo */
     foreach ($d['no'] as $w) { if (uoav_esta($w, $o['t'])) { return ''; } }
     if ($d['tie'] && !array_intersect($d['tie'], $o['s'])) { return ''; } if ($d['min'] && $o['d'] < $d['min']) { return ''; }
-    foreach ($d['pal'] as $w) { if (uoav_esta($w, $o['t']) || in_array(uoav_norma($w), $o['g'], true)) { return 'Tu aviso: ' . $w; } }
+    foreach ($d['pal'] as $w) { if (uoav_esta($w, $o['t']) || in_array(uoav_norma($w), $o['g'], true) || uoav_igual($w, $o['q'])) { return 'Tu aviso: ' . $w; } }
     $C = uoav_cats(); foreach ($d['cat'] as $c) { if (in_array($c, $o['c'], true)) { return 'Tu aviso: ' . ($C[$c][0] ?? 'categoría'); } }
     if (!$d['pal'] && !$d['cat'] && ($d['tie'] || $d['min'])) { $T = uoav_tiendas(); foreach ($d['tie'] as $s) { if (in_array($s, $o['s'], true)) { return 'Tu aviso: ' . ($T[$s][0] ?? 'tienda'); } } return 'Tu aviso: ' . $d['min'] . '% o más'; }
     return '';
@@ -154,7 +156,7 @@ add_action('template_redirect', function () {
     $f = uoav_fila(uoav_clave()); if (!$f && $u && ($t = uoav_ficha()) && ($f = uoav_fila('t' . (int) $t->id))) { $wpdb->update(uoav_t(), array('clave' => 'u' . $u), array('id' => $f->id)); } /* eligió sin cuenta y luego entró */
     $d = uoav_de($f); $C = uoav_canales(); if (!$f) { if ($C['disp']) { $d['noche'] = 0; } else { $d['modo'] = 'mejores'; } } /* lo que de verdad pasa hoy, o la sugerencia para quien empieza */ $ic = 'uoav_ic'; list($n, $m) = $d['modo'] === 'mis' ? uoav_cuantas($d) : array(0, array()); $log = $f ? json_decode((string) $f->log, true) : array();
     $B = function ($k, $v, $i, $t, $s, $on) use ($e, $ic) { return '<label class="bo"><input type="radio" name="' . $k . '" value="' . $v . '"' . ($on ? ' checked' : '') . '><span><i>' . $ic($i) . '</i><b>' . $e($t) . '</b><small>' . $e($s) . '</small></span></label>'; };
-    get_header(); echo '<div class="uoav" id="uoav"><header><div><h1>Tus avisos</h1><p>Elige qué te interesa y por dónde te llega.</p></div><img src="' . esc_url(content_url('/uploads/uo-balam/b-guino.webp')) . '" alt="" width="120" height="120" onerror="this.remove()"></header>' . $av;
+    get_header(); echo '<div class="uoav" id="uoav"><header><div><h1>Tus avisos</h1><p>Elige qué te interesa y por dónde te llega.</p></div><img src="' . esc_url(content_url('/uploads/balam/b-guino.webp')) . '" alt="" width="120" height="120" onerror="this.remove()"></header>' . $av;
     /* 1. este dispositivo */
     echo '<section class="dis" data-e=""><i class="g">' . $ic('camp') . '</i><div><b data-es>Revisando este dispositivo…</b><p data-m role="status"></p></div><button type="button" class="b1" data-si hidden>Activar</button><button type="button" class="b2" data-no hidden>Apagar</button><ol class="ios" hidden><li><i>' . $ic('comp') . '</i>Toca Compartir</li><li><i>' . $ic('mas') . '</i>Agregar a inicio</li><li><i>' . $ic('tel') . '</i>Ábrela desde ahí</li></ol></section>';
     /* 2. qué */
