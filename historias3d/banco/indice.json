@@ -679,8 +679,8 @@
   "dur": 7.7,
   "toma": 4,
   "parecida": [
-   "colombiano",
-   0.81
+   "extraterrestre",
+   0.855
   ]
  },
  {
@@ -1599,6 +1599,24 @@
   "parecida": [
    "oso",
    0.891
+  ]
+ },
+ {
+  "id": "extraterrestre",
+  "nombre": "Zip",
+  "grupo": "Personajes",
+  "tipo": "libre",
+  "es": "extraterrestre curioso",
+  "muestra": "Saludos, terrícolas. Vengo de muy lejos a preguntar una cosa. ¿Por qué ponen piña en la pizza? Mi planeta necesita saber.",
+  "hz": 115,
+  "viva": 4.37,
+  "texto": 0.989,
+  "mos": 4.26,
+  "dur": 8.6,
+  "toma": 3,
+  "parecida": [
+   "ricardo",
+   0.855
   ]
  },
  {
