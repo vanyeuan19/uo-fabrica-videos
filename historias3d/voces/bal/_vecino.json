@@ -1,0 +1,27 @@
+{
+ "_ref": [
+  "banco",
+  "memo"
+ ],
+ "0903": {
+  "mos": 3.964,
+  "viva": 5.24,
+  "texto": 1.0,
+  "oye": " ¡TENEMOS SÓL!",
+  "dur": 1.07
+ },
+ "1004": {
+  "mos": 3.861,
+  "viva": 5.96,
+  "texto": 1.0,
+  "oye": " ¿Y estos quienes son?",
+  "dur": 1.18
+ },
+ "1202": {
+  "mos": 3.94,
+  "viva": 5.63,
+  "texto": 1.0,
+  "oye": " ¿Se lo lleva?",
+  "dur": 0.73
+ }
+}
