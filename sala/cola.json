@@ -589,6 +589,72 @@
    "v": 1
   },
   {
+   "id": "b02",
+   "titulo": "La ballena que trae el sol, capítulo 2: La red de Doña Engracia",
+   "estilo": "anime-cine",
+   "estado": "Por aprobar: no se publica sin tu OK",
+   "seg": 82,
+   "ancho": 0,
+   "mp4": "repo:salida-3d/b02.mp4",
+   "img": "sala/p/b02.jpg",
+   "v": 1
+  },
+  {
+   "id": "b03",
+   "titulo": "La ballena que trae el sol, capítulo 3: La trajinera que volaba",
+   "estilo": "anime-cine",
+   "estado": "Por aprobar: no se publica sin tu OK",
+   "seg": 66,
+   "ancho": 0,
+   "mp4": "repo:salida-3d/b03.mp4",
+   "img": "sala/p/b03.jpg",
+   "v": 1
+  },
+  {
+   "id": "b04",
+   "titulo": "La ballena que trae el sol, capítulo 4: Dentro de la nube",
+   "estilo": "anime-cine",
+   "estado": "Por aprobar: no se publica sin tu OK",
+   "seg": 61,
+   "ancho": 0,
+   "mp4": "repo:salida-3d/b04.mp4",
+   "img": "sala/p/b04.jpg",
+   "v": 1
+  },
+  {
+   "id": "b05",
+   "titulo": "La ballena que trae el sol, capítulo 5: El pueblo de abajo",
+   "estilo": "anime-cine",
+   "estado": "Por aprobar: no se publica sin tu OK",
+   "seg": 59,
+   "ancho": 0,
+   "mp4": "repo:salida-3d/b05.mp4",
+   "img": "sala/p/b05.jpg",
+   "v": 1
+  },
+  {
+   "id": "b06",
+   "titulo": "La ballena que trae el sol, capítulo 6: El otro caracol",
+   "estilo": "anime-cine",
+   "estado": "Por aprobar: no se publica sin tu OK",
+   "seg": 64,
+   "ancho": 0,
+   "mp4": "repo:salida-3d/b06.mp4",
+   "img": "sala/p/b06.jpg",
+   "v": 1
+  },
+  {
+   "id": "b07",
+   "titulo": "La ballena que trae el sol, capítulo 7: Lo que callaba el abuelo",
+   "estilo": "anime-cine",
+   "estado": "Por aprobar: no se publica sin tu OK",
+   "seg": 69,
+   "ancho": 0,
+   "mp4": "repo:salida-3d/b07.mp4",
+   "img": "sala/p/b07.jpg",
+   "v": 1
+  },
+  {
    "id": "b08",
    "titulo": "La ballena que trae el sol, capítulo 8: La Chispa",
    "estilo": "anime-cine",
@@ -619,6 +685,17 @@
    "ancho": 0,
    "mp4": "repo:salida-3d/b10.mp4",
    "img": "sala/p/b10.jpg",
+   "v": 1
+  },
+  {
+   "id": "b12",
+   "titulo": "La ballena que trae el sol, capítulo 12: El primer atardecer",
+   "estilo": "anime-cine",
+   "estado": "Por aprobar: no se publica sin tu OK",
+   "seg": 72,
+   "ancho": 0,
+   "mp4": "repo:salida-3d/b12.mp4",
+   "img": "sala/p/b12.jpg",
    "v": 1
   }
  ]

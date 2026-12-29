@@ -23,7 +23,7 @@ class C3(PT):   # Chispa, debajo, atorada
     def cam(s, t): k = sm(0, 2.25, t); return (.4, -3.2+.5*k, 1.6), (1.1, 4, 1.9), 52, .01*ruido(9*t)
 class C4(PT):   # se le va el color; saca las tijeras
     def a(s, t): return .22+.02*t
-    def gen(s): k = lambda t: sm(.9, 1.3, t); s.E_ = eng(lambda t: EN(t, pos=(0, .1, 0), giro=.25, cab=(.20*(1-k(t)), -.05, 0), ceja=.9-1.5*k(t), ojo=1.15-.2*k(t), sonrisa=-.4, mD=tuple(V(-.12, -.22, .80)*(1-k(t))+V(-.20, -.34, 1.14)*k(t)), rD=((.2, -.4, .9), (-.6, -.5, .1)), mI=(.14, -.20, .84))); tijeras(lambda t: (lambda c: Mt((0, 0, 0))@np.block([[AR([[.12, 0, -.99], [0, 1, 0], [.99, 0, .12]]), c[:, None]], [np.zeros((1, 3)), 1]]))((s.E_.brazo(t, -1, 0), s.E_.ma[-1][0]+V(.0, -.05, .22))[1]) if t > .95 else Mt((0, 0, -9)), lambda t: .30*sm(1.4, 1.6, t)*(1-sm(1.75, 1.85, t))+.10, 1.15)
+    def gen(s): k = lambda t: sm(.9, 1.3, t); s.E_ = eng(lambda t: EN(t, pos=(0, .1, 0), giro=.25, cab=(.20*(1-k(t)), -.05, 0), ceja=.9-1.5*k(t), ojo=1.15-.2*k(t), sonrisa=-.4, mD=tuple(V(-.12, -.22, .80)*(1-k(t))+V(-.27, -.34, 1.10)*k(t)), rD=((.2, -.4, .9), (-.6, -.5, .1)), mI=(.14, -.20, .84))); tijeras(lambda t: (lambda c: Mt((0, 0, 0))@np.block([[AR([[.12, 0, -.99], [0, 1, 0], [.99, 0, .12]]), c[:, None]], [np.zeros((1, 3)), 1]]))((s.E_.brazo(t, -1, 0), s.E_.ma[-1][0]+V(.0, -.05, .15))[1]) if t > .95 else Mt((0, 0, -9)), lambda t: .30*sm(1.4, 1.6, t)*(1-sm(1.75, 1.85, t))+.10, .80)
     def cam(s, t): return (.05, -2.3+.08*t, 1.36), (.0, 0, 1.36), 50, 0
 class C5:   # una cuerda, otra
     luz = (-.42, -.72, .55); T1 = .55
