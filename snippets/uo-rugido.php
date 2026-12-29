@@ -1,5 +1,5 @@
 /**
- * UO-RUGIDO v1.0.2 (29 dic 2026) · Votos «El rugido de Balam» en las ofertas publicadas y en las del monitor.
+ * UO-RUGIDO v1.0.3 (29 dic 2026) · Votos «El rugido de Balam» en las ofertas publicadas y en las del monitor.
  * Sergio (29 dic, 09:36): «usa el de Balam. Pero que no robe tanto espacio en cada tarjeta… en todos lados en donde aparezca cualquier oferta». Diseño elegido: https://claude.ai/artifact/8cHxdwb1h7UNujJV61fZRR
  * En las tarjetas: solo la carita y el número (tocar = rugir). En el detalle: «¡Grrr, buena!» y «Miau, floja».
  * Un voto por persona y producto. Una oferta publicada y su producto del monitor comparten votos (meta _uom5_k). Votar da 1 punto de comunidad, hasta 10 al día (no valen dinero).
@@ -114,7 +114,8 @@ function clavepr(h){try{return new URL(h,location.href).searchParams.get("pr")||
 function cada(s,f){D.querySelectorAll(s).forEach(function(e){if(e.dataset.rug)return;e.dataset.rug="1";f(e)})}
 function busca(){
 cada(".o[data-id]",function(o){var a=o.querySelector(".ac");if(a&&/^\d+$/.test(o.dataset.id)&&a.children.length)a.insertBefore(boton("p"+o.dataset.id),a.children[1]||null)});
-cada(".uom2-card",function(o){var h=o.querySelector('a[href*="pr="]'),k=h&&clavepr(h.href),n=o.querySelector('a[href]');if(!k&&n)k=slug(n.href);if(k){if(getComputedStyle(o).position==="static")o.style.position="relative";o.appendChild(boton(k,"enc"))}});
+cada(".uom2-card",function(o){var h=o.querySelector('a[href*="pr="]'),k=h&&clavepr(h.href),n=o.querySelector('a[href]');if(!k)k=slug(n?n.href:o.href||"");if(k){if(getComputedStyle(o).position==="static")o.style.position="relative";o.appendChild(boton(k,"enc"))}});
+cada("li.dc[data-id]",function(o){if(getComputedStyle(o).position==="static")o.style.position="relative";o.appendChild(boton("p"+o.dataset.id,"enc"))});
 cada("#uo-grid .uo-card",function(o){var k=slug(o.href||""),i=o.querySelector(".uo-img");if(k&&i){i.style.position="relative";i.appendChild(boton(k,"enc aba"))}});
 cada("#uocat .up>a",function(o){var k=slug(o.href);if(k){o.style.position="relative";o.appendChild(boton(k,"enc"))}});
 cada("article .post_thumbs_wrap",function(o){var i=o.querySelector("[data-post_id]"),k=i?"p"+i.getAttribute("data-post_id"):"",a=o.closest("article").querySelector('h3 a,h2 a,a.img-centered-flex');if(!k&&a)k=slug(a.href);if(k){o.innerHTML="";o.appendChild(boton(k))}});
