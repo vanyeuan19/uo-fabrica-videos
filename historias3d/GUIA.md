@@ -175,6 +175,9 @@ Lo más rápido cuando Muse solo entrega imágenes: unos 20 min por video y sin 
 - `gato/ofendido.png` pierde la cola y las patas al recortar: usarlo solo hasta el 80 % de su alto.
 - Muse genera 4 imágenes por vuelta: encargarle tareas de 4, no de 6 u 8.
 - Para que Luz ande sola, jardín o andador; nunca una calle con carril.
+- **29 dic (862 y 863):** el gato ya tiene 8 poses (se suman perfil, pata, echado y olfatea; recortadas con `rembg`, modelo isnet-general-use). Para recortar un producto con foto limpia sirve el mismo modelo. Modelos nuevos con letreros, lista, pase de abordar y taza con cara: `video862.py` y `video863.py`.
+- En `video<id>.py foto`, sube al personaje (y≈1090) para que la pastilla de la portada no le tape la cara.
+- **YouTube por Buffer:** desde el 26 dic contesta que el plan gratis ya no publica solo en YouTube. No es «espera turno»; en `estado.json` sale el mensaje completo.
 
 ## Obras largas y series: se aprueban una sola vez (Sergio, 29 dic 2026)
 - A la Sala va **la obra completa**, en un solo video. Sus capítulos o clips se cortan después, ya aprobada. Si ya están en `sala/cola.json`, llevan `"de":"<id de la obra>"` y la Sala no los enseña.
