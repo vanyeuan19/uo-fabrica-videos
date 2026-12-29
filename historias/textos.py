@@ -276,3 +276,17 @@ h('ajolote',MX,'El animal que decidió no crecer','Vive en México y siempre par
  'Su nombre viene del náhuatl. Cuenta la leyenda que el dios Xólotl se transformó en ajolote para esconderse.',
  'En libertad solo vive en lo que queda de los lagos de la Ciudad de México, y quedan muy pocos. Cuidar los canales de Xochimilco es cuidarlo a él.'],
  'Un adulto que nunca deja de parecer bebé',[('National Geographic','https://www.nationalgeographic.com/animals/amphibians/facts/axolotl'),('Wikipedia',W+'Axolotl')])
+h('rompecabezas',JU,'El rompecabezas nació para aprender el mapa','Las primeras piezas no eran paisajes ni gatitos: eran países',[
+ 'Imagina que te toca estudiar geografía y te entregan una caja con Europa hecha pedazos. Así empezó uno de los juegos más tranquilos del mundo.',
+ 'En la década de 1760, en Londres, el grabador John Spilsbury pegó mapas sobre tablas delgadas de madera y las cortó siguiendo las fronteras. Cada pieza era un país o un condado.',
+ 'Les decía «mapas diseccionados», y eran para que los niños los volvieran a armar. Para acomodar bien cada pieza tenías que saber qué país iba junto a cuál. Jugando, te aprendías el mapa.',
+ 'La idea quizá no fue solo suya: una maestra francesa que vivía en Londres, madame de Beaumont, ya ofrecía mapas cortados en su escuela. Él fue quien los convirtió en negocio.',
+ 'Había hasta versión económica: el mismo mapa, pero sin el mar, costaba menos. Y aquellas piezas no se enganchaban entre sí. Un estornudo, y adiós Europa.'],
+ 'Cada pieza era un país o un condado',[('Biblioteca Bodleiana, Universidad de Oxford','https://blogs.bodleian.ox.ac.uk/maps/2025/04/11/piecing-the-map-together/'),('History Today','https://www.historytoday.com/archive/months-past/inventor-jigsaw-puzzle-dies'),('Wikipedia',W+'John_Spilsbury_(cartographer)')])
+h('pez-circulos',NA,'El pez que dibuja círculos en la arena','Mide como tu mano y su obra, dos metros',[
+ 'En 1995, unos buzos encontraron algo rarísimo en el fondo del mar, al sur de Japón: un círculo enorme en la arena, con rayos parejitos, como dibujado con compás.',
+ 'Le pusieron «círculo misterioso». Pasaron 16 años sin que nadie supiera quién los hacía.',
+ 'En 2011 por fin cacharon al artista: un pez globo de unos 12 centímetros. El macho trabaja solo, nadando y moviendo las aletas para abrir surcos en la arena. Tarda de siete a nueve días en terminar un círculo de unos dos metros.',
+ 'Al final decora las crestas con pedacitos de concha y coral. ¿Para qué tanto esfuerzo? Es su nido, y también su carta de amor: si a la hembra le gusta, deja ahí los huevos, justo en el centro.',
+ 'Él se queda unos seis días cuidándolos. Y nunca vuelve a usar el mismo círculo: para la próxima, empieza otro desde cero.'],
+ 'Un pez de 12 centímetros, un círculo de 2 metros',[('Scientific Reports (Nature)','https://www.nature.com/articles/srep02106'),('Agencia de Turismo de Japón','https://www.mlit.go.jp/tagengo-db/en/R4-00486.html'),('Alert Diver','https://world.dan.org/alert-diver/article/japans-little-fish-with-a-big-heart/')])

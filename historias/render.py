@@ -2,7 +2,7 @@ import sys,os,importlib
 from playwright.sync_api import sync_playwright
 from PIL import Image
 D={}
-for m in ('dibujos1','dibujos2'):
+for m in ('dibujos1','dibujos2','dibujos3'):
     try: D.update(importlib.import_module(m).D)
     except ModuleNotFoundError: pass
 q=sys.argv[1:] or list(D); os.makedirs('/tmp/art',exist_ok=True); os.makedirs('img',exist_ok=True)
