@@ -121,6 +121,7 @@ function uopt_pagina() {
         array($w['dia'], 'Entra cada día', 'Una vez al día. Se suma solo.', '', '', $n('site_visit') ? 'Hoy ya los ganaste' : ''),
         array($v['racha7'], 'Entra 7 días seguidos', 'Extra por tu racha.', '', '', ''), array($v['racha30'], 'Entra 30 días seguidos', 'Extra por tu racha.', '', '', ''),
         array($w['gusta'], 'Que a alguien le guste tu oferta', 'Por cada persona. Si además la comentan, ganas ' . $w['com_autor'] . '.', '', '', ''),
+        array(function_exists('uoic_puntos') ? uoic_puntos() : 0, 'Ponla en tu pantalla de inicio', 'Una sola vez, al abrirla desde el icono con tu cuenta.', '#icono', 'Ver cómo', $u && get_user_meta($u, 'uoic_dia', true) ? 'Ya la tienes' : ''),
         array($v['invita'], 'Invita a alguien', 'Ganan los dos cuando esa persona entra 3 días distintos. Hasta ' . $v['invita_mes'] . ' al mes.', $u ? '#invitar' : '', 'Invitar', $n('uopt_invita', 'm') ? 'Este mes llevas ' . $n('uopt_invita', 'm') . ' de ' . $v['invita_mes'] : ''),
         array($w['alta'], 'Crea tu cuenta', 'Una sola vez.', '', '', $u ? 'Ya los ganaste' : ''));
     $o .= '<section class="pa" role="tabpanel" id="p-ganar" aria-labelledby="t-ganar"><h2>Cómo se ganan</h2><ul class="ac">'; foreach ($A as $x) { $o .= '<li><b>+' . (int) $x[0] . '</b><span>' . $e($x[1]) . '<small>' . $e($x[2]) . '</small>' . ($x[5] !== '' ? '<em>' . $e($x[5]) . '</em>' : '') . '</span>' . ($x[3] !== '' ? '<a href="' . ($x[3][0] === '#' ? $x[3] : $H($x[3])) . '">' . $x[4] . '</a>' : '') . '</li>'; } $o .= '</ul>';
