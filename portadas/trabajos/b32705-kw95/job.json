@@ -1,0 +1,30 @@
+{
+    "estilo": "F",
+    "col": "#3f7d12",
+    "w": [
+        "JUGUE",
+        "TES"
+    ],
+    "wf": "JUGUETES",
+    "sec": "Por menos de…",
+    "g": "Juguetes por menos de $300 para Reyes",
+    "tit": [
+        {
+            "e": "REYES MAGOS",
+            "t": "Opciones por menos de trescientos pesos"
+        },
+        {
+            "e": "PARA CREAR",
+            "t": "Diversión para imaginar y construir"
+        },
+        {
+            "e": "PRESUPUESTO",
+            "t": "Cómo hacer rendir tu dinero hoy"
+        }
+    ],
+    "imgs": [
+        "p1.jpg",
+        "p2.jpg",
+        "p3.jpg"
+    ]
+}
