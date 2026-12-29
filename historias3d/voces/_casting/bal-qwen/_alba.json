@@ -1,0 +1,272 @@
+{
+ "_ref": [
+  "banco",
+  "luz"
+ ],
+ "0206": {
+  "mos": 2.646,
+  "viva": 6.63,
+  "texto": 1.0,
+  "oye": " No puede amarrarla. No es suya.",
+  "dur": 2.62
+ },
+ "0208": {
+  "mos": 3.933,
+  "viva": 6.8,
+  "texto": 1.0,
+  "oye": " Ir a preguntarle.",
+  "dur": 1.13
+ },
+ "0210": {
+  "mos": 2.54,
+  "viva": 4.76,
+  "texto": 1.0,
+  "oye": " Usted lleva una hora hablando de ella y nadie le ha preguntado nada.",
+  "dur": 4.16
+ },
+ "0211": {
+  "mos": 3.539,
+  "viva": 5.38,
+  "texto": 1.0,
+  "oye": " Había otro caracol, tú lo oiste.",
+  "dur": 2.72
+ },
+ "0213": {
+  "mos": 4.141,
+  "viva": 4.9,
+  "texto": 1.0,
+  "oye": " Abuelo, tú me enseñaste a distinguir el viento.",
+  "dur": 3.46
+ },
+ "0214": {
+  "mos": 3.193,
+  "viva": 5.28,
+  "texto": 1.0,
+  "oye": " Tú no viste nada, licenciado.",
+  "dur": 2.21
+ },
+ "0302": {
+  "mos": 3.919,
+  "viva": 4.1,
+  "texto": 1.0,
+  "oye": " Lup Lupita  Mucho gusto Lupita  ¿Usted todavía flota?",
+  "dur": 5.17
+ },
+ "0303": {
+  "mos": 2.723,
+  "viva": 6.19,
+  "texto": 1.0,
+  "oye": " Flota, más o menos, pero flota.",
+  "dur": 2.87
+ },
+ "0304": {
+  "mos": 3.829,
+  "viva": 6.56,
+  "texto": 1.0,
+  "oye": " Licenciado, somos marineros.",
+  "dur": 2.55
+ },
+ "0305": {
+  "mos": 1.686,
+  "viva": 4.46,
+  "texto": 1.0,
+  "oye": " ¡Comadre! ¡Comadre, soy yo! ¡La del ruidito feo!",
+  "dur": 9.34
+ },
+ "0306": {
+  "mos": 3.221,
+  "viva": 5.87,
+  "texto": 1.0,
+  "oye": " ¿Qué tienes? ¿Te pesa el sol?",
+  "dur": 2.17
+ },
+ "0307": {
+  "mos": 4.151,
+  "viva": 4.91,
+  "texto": 1.0,
+  "oye": " No te perdiste, no sabes a quién hacerle caso.",
+  "dur": 3.19
+ },
+ "0308": {
+  "mos": 3.584,
+  "viva": 5.16,
+  "texto": 1.0,
+  "oye": " Licenciado. Agárrese de algo.",
+  "dur": 3.02
+ },
+ "0402": {
+  "mos": 2.721,
+  "viva": 4.93,
+  "texto": 1.0,
+  "oye": " ¿Licenciado? ¡Tiene las patas para arriba!  ¡No! ¡Yo tengo las patas para arriba!",
+  "dur": 6.33
+ },
+ "0403": {
+  "mos": 3.504,
+  "viva": 4.47,
+  "texto": 1.0,
+  "oye": " ¡Hola!",
+  "dur": 0.65
+ },
+ "0404": {
+  "mos": 3.504,
+  "viva": 4.47,
+  "texto": 1.0,
+  "oye": " ¡Hola!",
+  "dur": 0.65
+ },
+ "0405": {
+  "mos": 2.239,
+  "viva": 4.78,
+  "texto": 0.947,
+  "oye": " ¿Ay alguien?",
+  "dur": 0.72
+ },
+ "0406": {
+  "mos": 3.647,
+  "viva": 4.48,
+  "texto": 0.947,
+  "oye": " ¡Ay, alguien!",
+  "dur": 1.03
+ },
+ "0407": {
+  "mos": 3.883,
+  "viva": 5.19,
+  "texto": 1.0,
+  "oye": " son las llamadas. Todas las veces que alguien la llamó, se quedaron aquí.",
+  "dur": 4.38
+ },
+ "0408": {
+  "mos": 3.327,
+  "viva": 5.33,
+  "texto": 0.962,
+  "oye": " ¿Avuelo?  ¿Por qué vienes subiendo?",
+  "dur": 2.45
+ },
+ "0409": {
+  "mos": 1.827,
+  "viva": 5.34,
+  "texto": 1.0,
+  "oye": " ¡No, no, no! ¡Aguanta, aguanta!",
+  "dur": 2.45
+ },
+ "0410": {
+  "mos": 3.243,
+  "viva": 5.11,
+  "texto": 1.0,
+  "oye": " ¿Usted planea? ¿Y no dijo nada?",
+  "dur": 2.64
+ },
+ "0411": {
+  "mos": 2.696,
+  "viva": 5.13,
+  "texto": 1.0,
+  "oye": " Hay casas.  Licenciado, hay casas.",
+  "dur": 3.6
+ },
+ "0503": {
+  "mos": 3.757,
+  "viva": 5.57,
+  "texto": 0.947,
+  "oye": " ¿Cuál te echo?",
+  "dur": 0.84
+ },
+ "0504": {
+  "mos": 3.652,
+  "viva": 4.99,
+  "texto": 1.0,
+  "oye": " Eso no es el techo. Eso es el piso.",
+  "dur": 4.04
+ },
+ "0506": {
+  "mos": 3.902,
+  "viva": 5.44,
+  "texto": 1.0,
+  "oye": " es licenciado.",
+  "dur": 1.26
+ },
+ "0508": {
+  "mos": 3.249,
+  "viva": 4.63,
+  "texto": 1.0,
+  "oye": " ¿A qué hora se quita la lluvia?",
+  "dur": 1.65
+ },
+ "0511": {
+  "mos": 4.054,
+  "viva": 4.9,
+  "texto": 1.0,
+  "oye": " Es Mi Sombra",
+  "dur": 1.0
+ },
+ "0514": {
+  "mos": 4.269,
+  "viva": 6.27,
+  "texto": 1.0,
+  "oye": " Yo le creo.",
+  "dur": 0.92
+ },
+ "0516": {
+  "mos": 2.998,
+  "viva": 6.25,
+  "texto": 1.0,
+  "oye": " Todos los días.",
+  "dur": 1.22
+ },
+ "0603": {
+  "mos": 3.149,
+  "viva": 5.05,
+  "texto": 1.0,
+  "oye": " ¿Y qué pasó?",
+  "dur": 1.12
+ },
+ "0606": {
+  "mos": 3.421,
+  "viva": 4.07,
+  "texto": 0.986,
+  "oye": " ¡Eras tú! ¡Por tu culpa mi pueblo está oscuras!",
+  "dur": 4.02
+ },
+ "0608": {
+  "mos": 2.193,
+  "viva": 4.66,
+  "texto": 1.0,
+  "oye": " ¡Dos días!",
+  "dur": 1.23
+ },
+ "0609": {
+  "mos": 3.913,
+  "viva": 5.42,
+  "texto": 1.0,
+  "oye": " Dos días.",
+  "dur": 0.94
+ },
+ "0611": {
+  "mos": 2.395,
+  "viva": 5.38,
+  "texto": 1.0,
+  "oye": " Porque venía. Antes también venía con ustedes.",
+  "dur": 3.36
+ },
+ "0613": {
+  "mos": 3.792,
+  "viva": 5.5,
+  "texto": 1.0,
+  "oye": " Creo que sé quién sabe.",
+  "dur": 1.46
+ },
+ "0703": {
+  "mos": 3.325,
+  "viva": 4.77,
+  "texto": 0.963,
+  "oye": " ¿Era el viento o no?",
+  "dur": 1.35
+ },
+ "0706": {
+  "mos": 4.333,
+  "viva": 6.21,
+  "texto": 1.0,
+  "oye": " tenías ocho años.",
+  "dur": 1.7
+ }
+}
