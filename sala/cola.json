@@ -587,6 +587,39 @@
    "mp4": "repo:salida-3d/b01.mp4",
    "img": "sala/p/b01.jpg",
    "v": 1
+  },
+  {
+   "id": "b08",
+   "titulo": "La ballena que trae el sol, capítulo 8: La Chispa",
+   "estilo": "anime-cine",
+   "estado": "Por aprobar: no se publica sin tu OK",
+   "seg": 62,
+   "ancho": 0,
+   "mp4": "repo:salida-3d/b08.mp4",
+   "img": "sala/p/b08.jpg",
+   "v": 1
+  },
+  {
+   "id": "b09",
+   "titulo": "La ballena que trae el sol, capítulo 9: Amarrada",
+   "estilo": "anime-cine",
+   "estado": "Por aprobar: no se publica sin tu OK",
+   "seg": 54,
+   "ancho": 0,
+   "mp4": "repo:salida-3d/b09.mp4",
+   "img": "sala/p/b09.jpg",
+   "v": 1
+  },
+  {
+   "id": "b10",
+   "titulo": "La ballena que trae el sol, capítulo 10: Dos pueblos gritando",
+   "estilo": "anime-cine",
+   "estado": "Por aprobar: no se publica sin tu OK",
+   "seg": 59,
+   "ancho": 0,
+   "mp4": "repo:salida-3d/b10.mp4",
+   "img": "sala/p/b10.jpg",
+   "v": 1
   }
  ]
 }
