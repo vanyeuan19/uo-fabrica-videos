@@ -1,0 +1,78 @@
+{
+    "id": 32561,
+    "marca": "ANCEL",
+    "modelo": "Arrancador BS200",
+    "antes": 7675.51,
+    "precio": 3297.45,
+    "color": "#ff8a1f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41ZduAZfgaL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51PPoI9wYAL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51lniod-OvL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Batería muerta en tu viaje?",
+            "voz": "¿Cansado de que tu auto te deje tirado en el camino por culpa de la batería?",
+            "sub": "¿Cansado de que tu auto te deje tirado en el camino por culpa de la batería?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Arrancador BS200",
+            "detalle": "Corriente de setecientos amperes",
+            "voz": "Conoce el arrancador de supercondensadores ANCEL, el protector definitivo para vehículos de expedición y camiones.",
+            "sub": "Conoce el arrancador de supercondensadores ANCEL, el protector definitivo para vehículos de expedición y camiones."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Setecientos amperes",
+                    "Potencia sólida para arranques pesados"
+                ],
+                [
+                    "",
+                    "Operación automática",
+                    "Sin batería interna y sin recarga previa"
+                ],
+                [
+                    "",
+                    "Monitoreo inteligente",
+                    "Control total desde la aplicación móvil"
+                ]
+            ],
+            "voz": "Ofrece setecientos amperes de potencia sólida. Funciona de forma automática sin batería interna. Y lo controlas todo desde la aplicación móvil.",
+            "sub": "Ofrece 700 A de potencia sólida. Funciona de forma automática sin batería interna. Y lo controlas todo desde la aplicación móvil."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Viajes",
+                "Camping",
+                "Todoterreno"
+            ],
+            "voz": "Cómpralo ahora en UltraOfertas para mantener tu vehículo siempre protegido contra climas extremos y fallas imprevistas.",
+            "sub": "Cómpralo ahora en UltraOfertas para mantener tu vehículo siempre protegido contra climas extremos y fallas imprevistas."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba siete mil seiscientos setenta y seis pesos. Hoy está en tres mil doscientos noventa y siete pesos. Te ahorras cuatro mil trescientos setenta y ocho.",
+            "sub": "Antes $7,676. Hoy $3,297. Te ahorras $4,378."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
