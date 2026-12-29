@@ -131,7 +131,7 @@ add_filter('do_shortcode_tag', function ($h, $tag) {
 /* mismo retiro de siempre, dicho en pesos y sin confundirlo con los puntos de nivel */
 function uocc_canje_txt($h) {
     if (!is_user_logged_in()) { return str_replace('Inicia sesión para canjear tus puntos por tarjetas de regalo.', 'Entra para retirar tu cashback en tarjetas de regalo.', $h); }
-    $s = (float) uorec_saldo(get_current_user_id()); $h = (string) preg_replace('~Tu saldo: <strong>[^<]*</strong>~', 'Tienes <strong>' . uocc_d($s) . '</strong> de cashback <small>(' . uocc_n($s) . ' puntos de cashback)</small>', $h);
+    $s = (float) uorec_saldo(get_current_user_id()); $h = (string) preg_replace_callback('~Tu saldo: <strong>[^<]*</strong>~', function () use ($s) { return 'Tienes <strong>' . uocc_d($s) . '</strong> de cashback <small>(' . uocc_n($s) . ' puntos de cashback)</small>'; }, $h);
     $h = str_replace(array('Te faltan puntos', 'Se descontarán tus puntos.', '¿Canjear una tarjeta', "textContent = 'Canjear'"), array('Te falta saldo', 'Se descuenta de tu cashback.', '¿Retirar una tarjeta', "textContent = 'Retirar'"), $h); $h = (string) preg_replace(array('~(<button[^>]*uorec-btn-canjear[^>]*>\s*)Canjear(\s*</button>)~', '~(uorec-tarjeta-costo">[\d.,]+ puntos)(</div>)~'), array('$1Retirar$2', '$1 de cashback$2'), $h);
     return $h . (function_exists('uopt_donde') ? '<p style="margin:16px 4px 0;color:#4A5674">Los puntos de nivel no se retiran. Sirven para subir de nivel y están en <a href="' . uocc_url('mis-puntos') . '" style="color:#1F4FD8;text-decoration:underline">Mis puntos</a>.</p>' : '');
 }
