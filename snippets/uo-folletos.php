@@ -1,5 +1,5 @@
 /**
- * UO-FOLLETOS v1.0.0 (29 dic 2026) · /folletos/: folletos y cuponeras de supermercados, con vigencia y botón al sitio oficial.
+ * UO-FOLLETOS v1.0.1 (29 dic 2026) · /folletos/: folletos y cuponeras de supermercados, con vigencia y botón al sitio oficial.
  * Sergio (29 dic, 12:26): «lo de los folletos y cuponeras de los supermercados me gustaría mucho agregarlos… o mandarles el boletín o las notificaciones de cuándo están disponibles».
  * - No se copian páginas ni imágenes de los folletos: se enlaza al sitio de la tienda y se resume con palabras propias.
  * - Fechas: solo las vistas en la portada o leídas de la propia tienda. Si cambia el folleto y no se leen fechas, se borran las viejas.
@@ -34,12 +34,13 @@ function uofl_hoy() { return wp_date('Y-m-d', null, uofl_z()); }
 function uofl_d($k = null) { $D = get_option('uofl_d', array()); $D = is_array($D) ? $D : array(); return $k === null ? $D : (array) ($D[$k] ?? array()); }
 function uofl_pon($k, $c) { $D = uofl_d(); $D[$k] = array_merge((array) ($D[$k] ?? array()), $c); update_option('uofl_d', $D, false); }
 function uofl_e($k) { $C = uofl_cat(); if (!isset($C[$k])) { return null; } $d = uofl_d($k); $e = $C[$k]; if (!empty($d['u'])) { $e['u'] = $d['u']; } return $e + array('i' => (string) ($d['i'] ?? ''), 'v' => (string) ($d['v'] ?? ''), 'x' => (string) ($d['x'] ?? ''), 'nu' => (string) ($d['n'] ?? ''), 'r' => (string) ($d['r'] ?? '')); }
+function uofl_del($i, $v) { return 'Del ' . (substr($i, 0, 7) === substr($v, 0, 7) ? (int) substr($i, 8) : uofl_f($i)) . ' al ' . uofl_f($v); }
 function uofl_f($f) { return wp_date('j \d\e F', strtotime($f . ' 12:00 UTC')); }
 /* texto de la vigencia y si está por terminar, vencido o vigente */
 function uofl_vig($e) {
     $h = uofl_hoy(); $i = $e['i']; $v = $e['v']; $l = !empty($e['lug']) ? ' ' . $e['lug'] : ''; if ($v === '') { return array($e['f'], ''); }
-    if ($v < $h) { return array('El último que vimos terminó el ' . uofl_f($v) . $l . '. Ábrelo para ver si ya hay otro.', 'fin'); } if ($i !== '' && $i > $h) { return array('Del ' . uofl_f($i) . ' al ' . uofl_f($v) . $l, 'va'); }
-    $n = (int) round((strtotime($v) - strtotime($h)) / DAY_IN_SECONDS); return $n < 2 ? array('Termina ' . ($n ? 'mañana, ' : 'hoy, ') . uofl_f($v) . $l, 'ya') : array(($i !== '' ? 'Del ' . uofl_f($i) . ' al ' : 'Hasta el ') . uofl_f($v) . $l, 'va');
+    if ($v < $h) { return array('El último que vimos terminó el ' . uofl_f($v) . $l . '. Ábrelo para ver si ya hay otro.', 'fin'); } if ($i !== '' && $i > $h) { return array(uofl_del($i, $v) . $l, 'va'); }
+    $n = (int) round((strtotime($v) - strtotime($h)) / DAY_IN_SECONDS); return $n < 2 ? array('Termina ' . ($n ? 'mañana, ' : 'hoy, ') . uofl_f($v) . $l, 'ya') : array(($i !== '' ? uofl_del($i, $v) : 'Hasta el ' . uofl_f($v)) . $l, 'va');
 }
 function uofl_sigue($u = 0) { $u = $u ?: get_current_user_id(); return $u ? array_filter(explode(',', (string) get_user_meta($u, 'uofl_av', true))) : array(); }
 function uofl_nuevo($e) { return $e['nu'] !== '' && $e['nu'] >= wp_date('Y-m-d', time() - 3 * DAY_IN_SECONDS, uofl_z()); }
