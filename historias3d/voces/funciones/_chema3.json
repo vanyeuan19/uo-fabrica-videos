@@ -1,0 +1,41 @@
+{
+ "_ref": [
+  "banco",
+  "chema"
+ ],
+ "balama": {
+  "mos": 4.217,
+  "viva": 5.52,
+  "texto": 0.986,
+  "oye": " Buscas algo en oferta? Pregúntale a Balaam.",
+  "dur": 3.19
+ },
+ "balamb": {
+  "mos": 4.392,
+  "viva": 6.07,
+  "texto": 0.988,
+  "oye": " Ya no busques página por página.  Pregúntale a Balaam.",
+  "dur": 3.9
+ },
+ "balam1": {
+  "mos": 4.331,
+  "viva": 5.11,
+  "texto": 1.0,
+  "oye": " Escríbele cómo hablas. Por ejemplo, cobijas para mi suegra.",
+  "dur": 4.37
+ },
+ "balam2": {
+  "mos": 4.321,
+  "viva": 4.04,
+  "texto": 1.0,
+  "oye": " También dile cuánto quieres gastar y busca con ese límite.",
+  "dur": 3.91
+ },
+ "balam3": {
+  "mos": 4.453,
+  "viva": 5.98,
+  "texto": 1.0,
+  "oye": " Toca su carita en la esquina de la página y es gratis.",
+  "dur": 3.83
+ }
+}
