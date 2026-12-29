@@ -107,7 +107,7 @@ class Persona:
             tubo('h_pierna', lambda t, l=l: (s.P(t), (np.linspace(0, 1, 8)[:, None]*(s.W((l*x*1.1, .0, z0+.12))-(s.o+V(0, 0, s.p['baja'])+s.R@(V(l*x*1.15, .01, .03)+s.paso(l))))+(s.o+V(0, 0, s.p['baja'])+s.R@(V(l*x*1.15, .01, .03)+s.paso(l))), np.linspace(r1, r0, 8)))[1], m, 14, s.i+7, 'personas')
             tubo('h_pie', lambda t, l=l: (s.P(t), (s.o+V(0, 0, s.p['baja'])+(np.array([(l*x*1.15, .055-.17*u*(1.25 if s.v else 1), .032-.008*u) for u in np.linspace(0, 1, 10)])+s.paso(l))@s.R.T, redondo(10, .036 if not s.v else .046, .3, .35), redondo(10, .03, .3, .35)))[1], mat(zap), 14, s.i+8, 'personas', eje=(1, 0, 0))
     def brazo(s, t, l, manga):
-        p = s.P(t); D = s.D; a = s.W((l*D['an'], .0, D['ho'])); c = s.W(p['mI' if l > 0 else 'mD']); h = s.Rt@V(l*.6, .25, -.9) if 'codo' not in p else s.Rt@V(l*p['codo'][0], *p['codo'][1:]); e, c = ik(a, c, D['l1'], D['l2'], h); C = suaviza([a, (a+e)/2, e, (e+c)/2, c], 16); s.ma = getattr(s, 'ma', {}); s.ma[l] = (c, nm(c-e)); k = 1 if not s.v else 1.45
+        p = s.P(t); D = s.D; a = s.W((l*D['an'], .0, D['ho'])); c = s.W(p['mI' if l > 0 else 'mD']); h = s.Rt@V(l*.6, .25, -.9) if 'codo' not in p else s.Rt@V(l*p['codo'][0], *p['codo'][1:]); e, c = ik(a, c, D['l1'], D['l2'], h); C = suaviza([a, (a+e)/2, e, (e+c)/2, c], 16); s.ma = getattr(s, 'ma', {}); s.ma[l] = (c, nm(c-e)); k = getattr(s, 'kb', 1 if not s.v else 1.45)
         if manga: n = 9 if not s.v else 15; Q = C[:n]; r = np.linspace(.050, .068, n)*k if not s.v else np.interp(np.linspace(0, 1, n), [0, .3, 1], [.055, .078, .064]); return Q, r
         return C, np.linspace(.034, .024, 16)*k
     def mm(s, t, l):
