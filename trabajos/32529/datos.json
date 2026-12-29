@@ -1,0 +1,78 @@
+{
+    "id": 32529,
+    "marca": "Turtle Beach",
+    "modelo": "Recon 70",
+    "antes": 1049,
+    "precio": 359,
+    "color": "#ff8a1f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/31eKlnu1voL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/218fN9N-F7L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31vCbJIFP5L._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas audio pro para tu Nintendo?",
+            "voz": "Mejora el sonido de tus partidas en tu consola Nintendo con estos audífonos oficiales.",
+            "sub": "Mejora el sonido de tus partidas en tu consola Nintendo con estos audífonos oficiales."
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Recon 70",
+            "detalle": "Con licencia oficial de Nintendo",
+            "voz": "Son audífonos ligeros de diadema ideales para jugadores de Nintendo Switch y Switch OLED.",
+            "sub": "Son audífonos ligeros de diadema ideales para jugadores de Nintendo Switch y Switch OLED."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Altavoces de 40 mm",
+                    "Sonido claro con agudos nítidos y bajos graves"
+                ],
+                [
+                    "",
+                    "Comodidad ligera",
+                    "Diseño cómodo para largas horas de juego"
+                ],
+                [
+                    "",
+                    "Micrófono abatible",
+                    "Se voltea hacia arriba para silenciar fácilmente"
+                ]
+            ],
+            "voz": "Tienen altavoces de cuarenta milímetros para un sonido claro. Ofrecen comodidad ligera para jugar horas. Su micrófono se voltea para silenciar.",
+            "sub": "Tienen altavoces de 40 mm para un sonido claro. Ofrecen comodidad ligera para jugar horas. Su micrófono se voltea para silenciar."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Nintendo Switch",
+                "Switch OLED",
+                "Switch Lite"
+            ],
+            "voz": "Cómpralos en UltraOfertas para disfrutar cada partida con licencia oficial y máxima comodidad sin gastar de más.",
+            "sub": "Cómpralos en UltraOfertas para disfrutar cada partida con licencia oficial y máxima comodidad sin gastar de más."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba mil cuarenta y nueve pesos. Hoy está en trescientos cincuenta y nueve pesos. Te ahorras seiscientos noventa.",
+            "sub": "Antes $1,049. Hoy $359. Te ahorras $690."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
