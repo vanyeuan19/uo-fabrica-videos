@@ -1,5 +1,5 @@
 /**
- * UO-BALAM v3.2 (29 dic 2026) · El asistente Balam: ventana nueva y datos del monitor actual.
+ * UO-BALAM v3.3 (29 dic 2026) · El asistente Balam: ventana nueva y datos del monitor actual.
  * Sergio, 29 dic 03:00: «no me gusta el diseño cuando se abre… más de acuerdo al Balam y al diseño que tenemos ahorita en el sitio» y «no sé si está tomando los datos actualizados».
  * Antes (fragmento 93, apagado y guardado): comparaba con el primer precio que vio el sitio hace meses y no miraba el monitor nuevo ni los cupones.
  * Ahora: mejores precios y ofertas nuevas de uomon3_lista (852), cupones vigentes de uocu_lista (846) y buscador con uomon3_busca. Mercado Libre sale con uoep_ml (882).
@@ -62,6 +62,7 @@ add_action('wp_footer', function () {
 <div class="bc" id="bpc"><?php foreach ($ch as $c) { echo '<button type="button">' . esc_html($c) . '</button>'; } ?></div>
 <div class="bg" role="group" aria-label="Qué quieres ver"><button type="button" data-v="mejores" aria-pressed="true">Mejores precios</button><button type="button" data-v="nuevas" aria-pressed="false">Nuevas</button><button type="button" data-v="cupones" aria-pressed="false">Cupones</button></div>
 <div class="bl" id="bpl"></div>
+<p class="bz">Publicidad: ganamos una comisión si compras desde estos enlaces.</p>
 <nav class="bn" aria-label="Atajos de Balam"><a href="/ofertas/"><?php echo uobal_ic('mon'); ?>Monitor</a><a href="/cupones/"><?php echo uobal_ic('cup'); ?>Cupones</a><a href="/wishlist/"><?php echo uobal_ic('cor'); ?>Mis deseos</a></nav>
 </section>
 <button type="button" class="bt" id="bt" aria-label="Abrir a Balam, tu cazador de ofertas" aria-expanded="false" aria-controls="bp"><img src="<?php echo esc_url($b . '/b-cara.webp'); ?>" alt="" width="58" height="58"></button>
@@ -87,7 +88,7 @@ body #balam-widget#balam-widget{transform:none!important}#balam-widget *{box-siz
 #balam-widget .bi{flex:1;min-width:0;display:flex;flex-direction:column}#balam-widget .bi .ti{font-size:12px;color:var(--g)}#balam-widget .bi .no{font-size:14px;font-weight:500;line-height:1.28;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}#balam-widget .bi .pr{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 7px;margin-top:2px}#balam-widget .bi .pr b{font-size:16.5px;font-weight:700}#balam-widget .bi s{font-size:12.5px;color:var(--g)}#balam-widget .bi em{font-style:normal;font-size:12.5px;font-weight:700;color:var(--r)}#balam-widget .bi .nt{font-size:11.5px;color:var(--g)}
 #balam-widget .cd{flex:none;max-width:124px;height:40px;padding:0 9px;border-radius:11px;border:1.5px dashed #B9C4DD;background:var(--f);font-size:12.5px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#balam-widget .cd.ok{border-style:solid;border-color:#0B7A5B;color:#0B7A5B}#balam-widget .bi a.no:hover{text-decoration:underline}
 #balam-widget .bv{padding:20px 14px;text-align:center;font-size:14.5px;color:var(--g)}#balam-widget .bv a,#balam-widget .mas{color:var(--a);font-weight:600}#balam-widget .mas{display:block;text-align:center;padding:10px;font-size:14px}#balam-widget .es{height:82px;margin-bottom:8px;border-radius:16px;background:linear-gradient(90deg,#fff,#EEF1F7,#fff);background-size:200% 100%;animation:bbes 1.2s linear infinite}@keyframes bbes{to{background-position:-200% 0}}
-#balam-widget .bn{flex:none;display:grid;grid-template-columns:repeat(3,1fr);background:#fff;border-top:1px solid var(--l)}#balam-widget .bn a{height:50px;display:flex;align-items:center;justify-content:center;gap:7px;font-size:13px;font-weight:600}
+#balam-widget .bz{flex:none;margin:0;padding:5px 14px 6px;text-align:center;font-size:11px;line-height:1.3;color:var(--g)}#balam-widget .bn{flex:none;display:grid;grid-template-columns:repeat(3,1fr);background:#fff;border-top:1px solid var(--l)}#balam-widget .bn a{height:50px;display:flex;align-items:center;justify-content:center;gap:7px;font-size:13px;font-weight:600}
 @media(max-width:600px){#balam-widget{right:14px}#balam-widget .bt{width:56px;height:56px}#balam-widget .bt img{width:52px;height:52px}#balam-widget .bb{display:none}#balam-widget[data-open=true]{left:10px!important;right:10px!important;width:auto!important}#balam-widget .bp{position:relative;width:100%;max-height:calc(100vh - 176px);max-height:calc(100dvh - 176px - env(safe-area-inset-bottom))}#balam-widget .bh{height:100px;padding-top:15px}#balam-widget .bh img{height:92px}}
 @media(max-height:560px){#balam-widget .bc,#balam-widget .bn{display:none}}
 @media(prefers-reduced-motion:reduce){#balam-widget *{animation:none!important;transition:none!important}}
