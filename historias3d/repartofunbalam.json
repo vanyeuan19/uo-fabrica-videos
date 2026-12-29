@@ -1,0 +1,25 @@
+{
+ "id": "funciones",
+ "personajes": {
+  "chema3": {
+   "banco": "chema",
+   "voz": "Mexican farmer around 66 from a small town, native rural Mexican accent, natural husky warm voice, talks like a real grandfather, a bit worried, friendly.",
+   "muestra": "¡Buenas noches, muchachos! ¡Qué bueno que los encuentro! Ando manejando desde bien temprano, con mis naranjas... ¿y ustedes qué hacen aquí, con este frío?",
+   "viveza": 4.8,
+   "frases": {
+    "balama": "¿Buscas algo en oferta? ¡Pregúntale a Balám!",
+    "balamb": "Ya no busques página por página. Pregúntale a Balám.",
+    "balam1": "Escríbele como hablas. Por ejemplo: cobijas para mi suegra.",
+    "balam2": "También dile cuánto quieres gastar, y busca con ese límite.",
+    "balam3": "Toca su carita, en la esquina de la página. ¡Y es gratis!"
+   },
+   "tono": {
+    "balama": "joyful, warm",
+    "balamb": "joyful, warm",
+    "balam1": "friendly, clear, natural",
+    "balam2": "friendly, clear, natural",
+    "balam3": "friendly, clear, natural"
+   }
+  }
+ }
+}

@@ -1,5 +1,5 @@
 """Dibujos propios de papel recortado para las campañas de funciones."""
-import math
+import math,os
 from papel import *
 def R(c,x,y,w,h,col,r=20,g=0):
     c.save();c.translate(x+w/2,y+h/2);c.rotate(math.radians(g));c.new_path();a,b=-w/2,-h/2
@@ -78,5 +78,8 @@ def calendario(c):
     R(c,110,140,580,560,'crema',24);R(c,110,140,580,140,'rosa',24);[R(c,x,95,52,110,'noche',20) for x in(220,528)];TX(c,'VENCIDO',400,252,92,'blanco')
     for i in range(12):R(c,160+(i%4)*125,325+(i//4)*118,100,86,'gris' if i!=6 else 'amarillo',12)
     L(c,[(200,360),(600,660)],44,'rosa');L(c,[(600,360),(200,660)],44,'rosa')
+def balam(c):pass
 def pieza(n,z=760):
+    if n=='balam': # el personaje del sitio, recortado
+        a=cv2.imread(os.path.join(os.path.dirname(os.path.abspath(__file__)),'balam.png'),-1).astype(np.uint8);q=z/max(a.shape[:2]);return Pieza(cv2.resize(a,None,fx=q,fy=q,interpolation=cv2.INTER_LANCZOS4),15,'blanco')
     s,c=lienzo(800,800);globals()[n](c);a=puntos(arr(s),11,.13);return Pieza(cv2.resize(a,(z,z),interpolation=cv2.INTER_AREA),15,'blanco')
