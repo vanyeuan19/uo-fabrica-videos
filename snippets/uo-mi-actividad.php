@@ -53,11 +53,15 @@ function uoma_avisa($u, $tipo, $id, $otra = false) { /* se manda al final de la 
     $u = (int) $u; $id = (int) $id; if (!uoma_on() || !$u || !$id || $u === (int) get_current_user_id() || !get_userdata($u)) { return; }
     if (!isset($GLOBALS['uoma_q'])) { $GLOBALS['uoma_q'] = array(); add_action('shutdown', 'uoma_reparte', 5); } $GLOBALS['uoma_q'][$u][$tipo . '_' . $id] = $otra ? 1 : 0;
 }
+function uoma_campana($u, $a, $id) { /* sin el envío propio del complemento de push (class.events.php, buddy_notifications): se cae con componentes nuevos y duplicaría el nuestro */
+    global $wp_filter; $g = null; $h = 'bp_notification_after_save'; if (isset($wp_filter[$h])) { $g = clone $wp_filter[$h]; foreach ($wp_filter[$h]->callbacks as $pr => $L) { foreach ($L as $x) { $f = $x['function']; if (is_array($f) && (is_object($f[0]) ? get_class($f[0]) : $f[0]) === 'smpush_events' || is_string($f) && strpos($f, 'smpush_events') === 0) { remove_action($h, $f, $pr); } } } }
+    try { bp_notifications_add_notification(array('user_id' => $u, 'item_id' => $id, 'secondary_item_id' => 0, 'component_name' => 'uoma', 'component_action' => $a, 'date_notified' => bp_core_current_time(), 'is_new' => 1)); } catch (Throwable $e) { update_option('uoma_error', wp_date('c') . ' ' . $e->getMessage(), false); } if ($g) { $wp_filter[$h] = $g; }
+}
 function uoma_reparte() {
     $Q = $GLOBALS['uoma_q'] ?? array(); $GLOBALS['uoma_q'] = array();
     foreach ($Q as $u => $L) { $m = array();
         foreach ($L as $a => $otra) { list($t, $id) = explode('_', $a); if ($t === 'ofcom' && isset($L['resp_' . $id])) { continue; } if (!uoma_texto($t, (int) $id)) { continue; }
-            if (function_exists('bp_notifications_add_notification')) { $ya = BP_Notifications_Notification::get(array('user_id' => $u, 'component_name' => 'uoma', 'component_action' => $a, 'is_new' => $otra ? 1 : 'both')); if ($ya) { if (!$otra) { continue; } } else { bp_notifications_add_notification(array('user_id' => $u, 'item_id' => (int) $id, 'secondary_item_id' => 0, 'component_name' => 'uoma', 'component_action' => $a, 'date_notified' => bp_core_current_time(), 'is_new' => 1)); } }
+            if (function_exists('bp_notifications_add_notification')) { $ya = BP_Notifications_Notification::get(array('user_id' => $u, 'component_name' => 'uoma', 'component_action' => $a, 'is_new' => $otra ? 1 : 'both')); if ($ya) { if (!$otra) { continue; } } else { uoma_campana($u, $a, (int) $id); } }
             $m[] = $a; }
         if ($m) { uoma_push($u, $m); } }
 }
