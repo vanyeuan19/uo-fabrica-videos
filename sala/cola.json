@@ -578,6 +578,17 @@
    "v": 1
   },
   {
+   "id": "bcompleta",
+   "titulo": "La ballena que trae el sol, película completa",
+   "estilo": "anime-cine",
+   "estado": "Por aprobar: no se publica sin tu OK",
+   "seg": 812,
+   "ancho": 0,
+   "mp4": "repo:salida-3d/bcompleta.mp4",
+   "img": "sala/p/bcompleta.jpg",
+   "v": 1
+  },
+  {
    "id": "b01",
    "titulo": "La ballena que trae el sol, capítulo 1: El día que no amaneció",
    "estilo": "anime-cine",
