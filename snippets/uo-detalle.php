@@ -152,7 +152,7 @@ body.dtn .dt-pi{padding:16px 18px!important}body.dtn .dt-pi>*{margin:0!important
 @media(max-width:940px){body.dtn:has(.dt-co) .uo-deal-img{--dh:156px}}
 @media(max-width:380px){body.dtn{--dh:190px}body.dtn .uo-offer .uo-price-now{font-size:29px!important}}
 /* 29 dic 10:54, Sergio: en el celular, lo de arriba centrado y los botones parejos */
-@media(max-width:940px){body.dtn .uo-offer .uo-deal-info .dt-ac{padding:0!important}body.dtn .uo-deal-info .dt-ti,body.dtn .uo-deal-info .uo-price-row{justify-content:center!important}body.dtn .uo-offer .uo-deal-info :is(h1.uo-title,.dt-an,.dt-ve,.dt-vi){text-align:center!important}body.dtn .uo-offer .uo-deal-info h1.uo-title{text-wrap:balance}}
+@media(max-width:940px){body.dtn .uo-offer .uo-deal-info .dt-ac{padding:0!important}body.dtn .uo-deal-info .dt-ti,body.dtn .uo-deal-info .uo-price-row{justify-content:center!important}body.dtn .uo-offer .uo-deal-info :is(h1.uo-title,.dt-an,.dt-ve,.dt-vi){text-align:center!important}body.dtn .uo-offer .uo-deal-info h1.uo-title{text-wrap:balance}body.dtn #rugd .p{align-items:center!important;flex-direction:column;gap:2px;text-align:center}body.dtn #balam-widget #bal-bt{transition:opacity .2s,transform .2s}body.dtn.dt-arr #balam-widget #bal-bt:not(:focus-visible){opacity:0!important;transform:scale(.8)!important;pointer-events:none!important}}/* con el botón de la oferta a la vista, Balam se esconde para no tapar Compartir */
 </style>
 <script data-no-optimize="1">(function(){var D=document,Q=function(s){return D.querySelector(s)},a=Q(".dt-ac");
 function L(){try{return JSON.parse(localStorage.getItem("uomv_g"))||{}}catch(e){return{}}}
