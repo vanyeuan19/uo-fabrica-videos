@@ -1,0 +1,56 @@
+{
+    "plantilla": "duelo",
+    "color": "#3fb6ff",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precios al momento de publicar; pueden cambiar.",
+    "tts": "gemini",
+    "voz_edge": "es-MX-JorgeNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "titulo": "DUELO",
+            "detalle": "¿Cuál es mejor oferta?",
+            "voz": "Duelo de ofertas. ¿Cuál te llevas?",
+            "sub": "Duelo de ofertas. ¿Cuál te llevas?"
+        },
+        {
+            "tipo": "item",
+            "lado": 1,
+            "img": "img_0.jpg",
+            "nombre": "Burberry Touch Eau De Toilette For",
+            "antes": 1506.84,
+            "precio": 559.3,
+            "pct": 63,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-ZTD8",
+            "voz": "Opción 1: Burberry Touch Eau De Toilette For, a 559 pesos, con 63 por ciento de descuento.",
+            "sub": "Opción 1: Burberry Touch Eau De Toilette For, a $559 (-63%)"
+        },
+        {
+            "tipo": "item",
+            "lado": 2,
+            "img": "img_1.jpg",
+            "nombre": "Jo Milano Game of Spades Platinum",
+            "antes": 2240,
+            "precio": 1388.5,
+            "pct": 38,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-ZFXR",
+            "voz": "Opción 2: Jo Milano Game of Spades Platinum, a 1,389 pesos, con 38 por ciento de descuento.",
+            "sub": "Opción 2: Jo Milano Game of Spades Platinum, a $1,389 (-38%)"
+        },
+        {
+            "tipo": "voto",
+            "titulo": "¿1 o 2?",
+            "voz": "Vota en comentarios: uno o dos.",
+            "sub": "Vota en comentarios: 1 o 2"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "Comenta 1 o 2",
+            "voz": "Los enlaces están en ultraofertas punto eme equis.",
+            "sub": "Los enlaces están en ultraofertas.mx"
+        }
+    ],
+    "voz": "Fenrir",
+    "audio_unico": "voz_completa.wav"
+}
