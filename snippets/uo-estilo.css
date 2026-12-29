@@ -117,3 +117,5 @@ body.ues .uo-mobile-sticky{bottom:calc(92px + env(safe-area-inset-bottom))!impor
 @media(min-width:1024px) and (max-width:1279px){#uesh .sa{display:none}}
 /* 29 dic 2026 (Sergio): en computadora, barra blanca, fondo gris neutro y tarjetas blancas. El celular no cambia */
 @media(min-width:1024px){html body.ues.ues.ues.ues{background:#F1F2F4!important}body.ues{--f:#F1F2F4;--k:#fff;--s:0 0 0 1px #E4E6EB,0 2px 8px rgba(24,40,84,.05)}#uesh{background:#fff;border-bottom:1px solid #E9EBF0}#uesh form{background:#F2F3F6!important;box-shadow:none!important}}
+/* anuncio propio del pie: que no lo tape la barra fija de la oferta */
+body.ues .uo-footer-banner.uopu-v{margin-bottom:112px!important}
