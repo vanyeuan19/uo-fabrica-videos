@@ -1,0 +1,30 @@
+{
+    "estilo": "H",
+    "col": "#b0164f",
+    "w": [
+        "MAQUI",
+        "LLAJE"
+    ],
+    "wf": "MAQUILLAJE",
+    "sec": "Moda y belleza",
+    "g": "Maquillaje y cuidado de piel por menos de $200",
+    "tit": [
+        {
+            "e": "Menos de doscientos",
+            "t": "Encuentra maquillaje económico y funcional"
+        },
+        {
+            "e": "Cuidado facial",
+            "t": "Elige tu limpiador para empezar"
+        },
+        {
+            "e": "Kits de regalo",
+            "t": "Arma paquetes con estos productos"
+        }
+    ],
+    "imgs": [
+        "p1.jpg",
+        "p2.jpg",
+        "p3.jpg"
+    ]
+}
