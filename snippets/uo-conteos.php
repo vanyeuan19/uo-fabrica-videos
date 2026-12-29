@@ -1,5 +1,5 @@
 /**
- * UO-CONTEOS v1.0.0 (29 dic 2026) · Quién nos visita, en totales y sin guardar quién es nadie.
+ * UO-CONTEOS v1.0.1 (29 dic 2026) · Quién nos visita, en totales y sin guardar quién es nadie.
  * Sergio (29 dic, 11:11): «ármalo así… por ubicación, por tipo de dispositivo… con el fin de entregar cada día una mejor calidad… tenemos que ponerlo en el aviso de privacidad».
  * - Tabla uo_conteos: día, qué se cuenta, valor y cuántos. NUNCA IP, cuenta, código de visitante ni texto libre. Todo valor sale de una lista cerrada.
  * - Aparato, abierto desde el icono, de dónde llegó, hora, estado, y clics por tienda y categoría (sin salud, bebés ni niños: usa uogu_cats).
@@ -78,7 +78,7 @@ function uoco_panel() {
     /* cruces: solo se muestran con 5 clics o más */
     $cru = function ($t, $q, $fa, $fb) use ($o) { $l = array(); foreach ($o[$q] ?? array() as $a => $x) { foreach ($x as $b => $c) { if ($c >= 5 && $b !== 'nose') { $l[(string) $b][$a] = $c; } } } $h = '<section class="t"><h2>' . $t . '</h2>'; if (!$l) { return $h . '<p class="g">Aún hay muy pocos clics. Aparece cuando algo junta 5 o más.</p></section>'; } uasort($l, function ($x, $y) { return array_sum($y) <=> array_sum($x); }); $h .= '<table>'; foreach (array_slice($l, 0, 12, true) as $b => $x) { arsort($x); $p = array(); foreach (array_slice($x, 0, 3, true) as $a => $c) { $p[] = esc_html($fa($a)) . ' (' . $c . ')'; } $h .= '<tr><td><b>' . esc_html($fb($b)) . '</b></td><td style="text-align:left">' . implode(', ', $p) . '</td></tr>'; } return $h . '</table></section>'; };
     $id = function ($x) { return $x; }; $re = array();
-    if ($hs >= 60) { $re[] = 'Manda los avisos importantes entre las <b>' . esc_html(uoco_hh($mh) . ' y las ' . uoco_hh($mh + 2)) . '</b>: es cuando más personas van a las tiendas (hora de ' . esc_html(wp_timezone_string()) . ').'; }
+    if ($hs >= 60) { $re[] = 'Manda los avisos importantes entre las <b>' . esc_html(uoco_hh($mh) . ' y las ' . uoco_hh($mh + 2)) . '</b>: es cuando más personas van a las tiendas (hora de ' . esc_html(str_replace(array('America/', '_', 'Cancun'), array('', ' ', 'Cancún'), wp_timezone_string())) . ').'; }
     if ($V >= 100) { $x = array_key_first($v['ap']); $re[] = 'De cada 100 visitas, ' . round(100 * $v['ap'][$x] / $V) . ' son desde <b>' . esc_html($AP[$x]) . '</b>: revisa primero ahí cualquier cambio.';
         $m = ''; $mx = 0; foreach ($v['ca'] as $a => $x) { if ($x >= 30 && $a !== 'directo' && ($z = ($k['ca'][$a] ?? 0) / $x) > $mx) { $mx = $z; $m = $a; } } if ($m) { $re[] = 'La gente que llega por <b>' . esc_html($CA[$m]) . '</b> es la que más va a las tiendas (' . round(100 * $mx) . ' por cada 100 visitas): conviene publicar más ahí.'; }
         foreach ($v['ed'] as $a => $x) { if ((int) $a && $x >= 20) { $re[] = 'El estado con más visitas es <b>' . esc_html($es($a)) . '</b>. Busca ofertas con envío o sucursal ahí.'; break; } } $ic = (int) ($v['ic']['icono'] ?? 0); $re[] = $ic ? 'De cada 100 visitas, ' . round(100 * $ic / $V) . ' abren desde el icono de su pantalla.' : 'Todavía nadie abre desde el icono de su pantalla.'; }
