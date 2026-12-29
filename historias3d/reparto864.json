@@ -1,0 +1,27 @@
+{
+ "id": "864",
+ "personajes": {
+  "chema": {
+   "banco": "chema",
+   "voz": "Mexican farmer around 66 from a small town, native rural Mexican accent, natural husky warm voice, talks like a real grandfather, a bit worried, friendly.",
+   "muestra": "¡Buenas noches, muchachos! ¡Qué bueno que los encuentro! Ando manejando desde bien temprano, con mis naranjas... ¿y ustedes qué hacen aquí, con este frío?",
+   "viveza": 4.8,
+   "frases": {
+    "01": "¿Todos formaditos? ¡Esto es una provocación!",
+    "02": "¿Y mi desorden, quién lo autorizó a irse?",
+    "03": "Tranquilo, frasquito... esto es pura ciencia.",
+    "04": "¡Confirmado! La gravedad sigue trabajando.",
+    "05": "¿Y estos cajones? ¡Mi oficina, por fin!",
+    "06": "Horario de atención: después de mi siesta... o sea, nunca."
+   },
+   "tono": {
+    "01": "offended, dignified, comedic",
+    "02": "indignant, funny",
+    "03": "sly, calm, mischievous",
+    "04": "triumphant, comedic",
+    "05": "delighted, smug",
+    "06": "dry humor, lazy, proud"
+   }
+  }
+ }
+}
