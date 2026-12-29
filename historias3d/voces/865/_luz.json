@@ -1,0 +1,27 @@
+{
+ "_ref": [
+  "banco",
+  "luz"
+ ],
+ "02": {
+  "mos": 3.963,
+  "viva": 4.44,
+  "texto": 1.0,
+  "oye": " ¡Shhh!  Son los guardianes de tu siesta.",
+  "dur": 2.84
+ },
+ "03": {
+  "mos": 2.947,
+  "viva": 4.87,
+  "texto": 1.0,
+  "oye": " Este vigila tus lentes y este cuenta tus ronquidos.",
+  "dur": 3.55
+ },
+ "05": {
+  "mos": 2.831,
+  "viva": 4.73,
+  "texto": 1.0,
+  "oye": " ¡Uy! Ya se le acabaron los dedos abuelito.",
+  "dur": 3.85
+ }
+}
