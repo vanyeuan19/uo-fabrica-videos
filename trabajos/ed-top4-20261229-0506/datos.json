@@ -1,0 +1,90 @@
+{
+    "plantilla": "top4",
+    "color": "#ffe600",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precios al momento de publicar; pueden cambiar.",
+    "tts": "gemini",
+    "voz_edge": "es-MX-JorgeNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "titulo": "TOP 5",
+            "detalle": "Pantallas · Gran Barata",
+            "voz": "Las 5 mejores ofertas en pantallas de esta Gran Barata. Quédate hasta la número uno.",
+            "sub": "Las 5 mejores ofertas en pantallas de esta Gran Barata. Quédate hasta la número 1",
+            "kicker": "GRAN BARATA"
+        },
+        {
+            "tipo": "item",
+            "n": 5,
+            "img": "img_0.jpg",
+            "nombre": "Proyector Portátil 1080P Nativo 700 ANSI",
+            "antes": 2399,
+            "precio": 1679,
+            "pct": 30,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-ZDZ6",
+            "voz": "Número 5: Proyector Portátil 1080P Nativo 700 ANSI, de 2,399 a 1,679 pesos.",
+            "sub": "Número 5: Proyector Portátil 1080P Nativo 700 ANSI, de $2,399 a $1,679"
+        },
+        {
+            "tipo": "item",
+            "n": 4,
+            "img": "img_1.jpg",
+            "nombre": "Proyector Mini Portátil Nebula Capsule 3",
+            "antes": 13999,
+            "precio": 9308.98,
+            "pct": 34,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-ZHYZ",
+            "voz": "Número 4: Proyector Mini Portátil Nebula Capsule 3, de 13,999 a 9,309 pesos.",
+            "sub": "Número 4: Proyector Mini Portátil Nebula Capsule 3, de $13,999 a $9,309"
+        },
+        {
+            "tipo": "item",
+            "n": 3,
+            "img": "img_2.jpg",
+            "nombre": "Proyector Epson Lifestudio Pop EF61 Full",
+            "antes": 14499,
+            "precio": 6766.92,
+            "pct": 53,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-ZCWH",
+            "voz": "Número 3: Proyector Epson Lifestudio Pop EF61 Full, de 14,499 a 6,767 pesos.",
+            "sub": "Número 3: Proyector Epson Lifestudio Pop EF61 Full, de $14,499 a $6,767"
+        },
+        {
+            "tipo": "item",
+            "n": 2,
+            "img": "img_3.jpg",
+            "nombre": "Samsung Smart TV 65\" Crystal UHD",
+            "antes": 12999,
+            "precio": 8499,
+            "pct": 35,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-ZHSW",
+            "voz": "Número 2: Samsung Smart TV 65\" Crystal UHD, de 12,999 a 8,499 pesos.",
+            "sub": "Número 2: Samsung Smart TV 65\" Crystal UHD, de $12,999 a $8,499"
+        },
+        {
+            "tipo": "item",
+            "n": 1,
+            "img": "img_4.jpg",
+            "nombre": "Amazon Fire TV Stick 4K",
+            "antes": 1499,
+            "precio": 549,
+            "pct": 63,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-ZTJB",
+            "voz": "Número 1: Amazon Fire TV Stick 4K, de 1,499 a 549 pesos.",
+            "sub": "Número 1: Amazon Fire TV Stick 4K, de $1,499 a $549"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Cuál te llevas? Del 1 al 5",
+            "voz": "Los enlaces están en ultraofertas punto eme equis. ¿Cuál te llevas? Comenta su número.",
+            "sub": "Los enlaces están en ultraofertas.mx. ¿Cuál te llevas? Comenta su número"
+        }
+    ],
+    "voz": "Fenrir",
+    "audio_unico": "voz_completa.wav"
+}
