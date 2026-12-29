@@ -53,9 +53,10 @@ function uodt_parecidas($id) {
 add_filter('the_content', function ($c) {
     if (strpos($c, '[ru_') === false) { return $c; } global $shortcode_tags;
     $c = preg_replace_callback('/\[ru_audience\s[^\]]*\]/', function ($m) { return strpos($m[0], '&quot;') === false ? $m[0] : preg_replace(array('/(?:&quot;|")\s+who_not=(?:&quot;|")+/', '/(?:&quot;)+"?\s*\]$/'), array('" who_not="', '"]'), $m[0]); }, $c);
+    $c = preg_replace_callback('/\[ru_audience\](.*?)\[\/ru_audience\]/s', function ($m) { return strpos($m[1], '[ru_') === false ? $m[0] : $m[1]; }, $c);
     $c = preg_replace_callback('/\[(ru_[a-z_]+)\](.*?)\[\/\1\]/s', function ($m) use ($shortcode_tags) { if (isset($shortcode_tags[$m[1]])) { return $m[0]; } $t = trim(preg_replace('/^(ideal para|no es para)\s*:\s*/iu', '', trim(wp_strip_all_tags($m[2])))); return $t === '' ? '' : "\x01" . (preg_match('/(^ru_|_)(no|not|notideal|notarget|avoid|bad|negative|es)$|not_|_no_|notideal|notarget/', $m[1]) ? 'n' : 's') . "\x02" . mb_strtoupper(mb_substr($t, 0, 1)) . mb_substr($t, 1) . "\x03"; }, $c);
-    if (strpos($c, "\x01") !== false) { foreach (array('s' => 'Te conviene si…', 'n' => 'Mejor busca otra opción si…') as $k => $h) { $c = preg_replace_callback("/(?:\x01$k\x02[^\x03]*\x03\\s*)+/", function ($m) use ($h) { preg_match_all("/\x02([^\x03]*)\x03/", $m[0], $q); return '<h3>' . $h . '</h3>' . (count($q[1]) > 1 ? '<ul><li>' . implode('</li><li>', $q[1]) . '</li></ul>' : '<p>' . $q[1][0] . '</p>'); }, $c); }
-        $c = preg_replace('/\[ru_audience\](.*?)\[\/ru_audience\]/s', '$1', $c); }
+    if (strpos($c, "\x01") !== false) { foreach (array('s' => 'Para quién sí', 'n' => 'Para quién no') as $k => $h) { $c = preg_replace_callback("/(?:\x01$k\x02[^\x03]*\x03\\s*)+/", function ($m) use ($h) { preg_match_all("/\x02([^\x03]*)\x03/", $m[0], $q); return '<h3>' . $h . '</h3>' . (count($q[1]) > 1 ? '<ul><li>' . implode('</li><li>', $q[1]) . '</li></ul>' : '<p>' . $q[1][0] . '</p>'); }, $c); }
+    }
     return preg_replace_callback('/\[\/?(ru_[a-z_]+)[^\]]*\]/', function ($m) use ($shortcode_tags) { return isset($shortcode_tags[$m[1]]) ? $m[0] : ''; }, $c);
 }, 4);
 /* Cupones viejos (Sergio, 29 dic 10:50: «si están muy viejos y ya están expirados, ¿para qué lo tenemos?»): cada día se quitan los de fecha pasada, los de ofertas vencidas, los de más de 30 días y los mal leídos. El valor queda guardado en _uo_cupon_viejo. Apagar: uodt_cup_off=1 */
