@@ -1,5 +1,5 @@
 /**
- * UO-PUBLI v1.0.1 (29 dic 2026) · Publicidad a los lados y abajo, con anuncio propio cuando Google no manda nada.
+ * UO-PUBLI v1.0.2 (29 dic 2026) · Publicidad a los lados y abajo, con anuncio propio cuando Google no manda nada.
  * Sergio, 29 dic 14:12-14:15: «a nosotros en los lados nos falta la publicidad… ni en la parte de abajo», «corrígelo todo».
  * - Portada: pone los dos laterales (computadora, desde 1630 px) y el de abajo. Resto del sitio: usa los espacios del plugin UltraOfertas Ad Manager.
  * - Si AdSense responde «unfilled» o no contesta, sale un anuncio propio (Anúnciate, canales, cashback). Nunca queda un hueco vacío.
@@ -34,9 +34,9 @@ add_action('uomv_inicio_fin', function () {
     foreach (array('i' => array('izq', '5485581760'), 'd' => array('der', '8666847092')) as $k => $x) { echo '<aside class="uopu-l ' . $k . '" aria-label="Publicidad"><div><small>Publicidad</small>' . uopu_ins($x[1], 'width:160px;height:600px') . uopu_casa($x[0]) . '</div></aside>'; }
     echo '<div class="uopu-pie"><small>Publicidad</small>' . uopu_ins('9229385654') . str_replace('class="uopu-c', 'class="uopu-c uopu-p', uopu_casa('pie')) . '</div>';
     echo <<<'J'
-<script id="uopu-j">(function(){var D=document,W=window,L=[].slice.call(D.querySelectorAll(".uopu-l>div")),P=D.querySelector(".uopu-pie"),V=P.parentElement,c=V.querySelector(".cc"),y=0,A=[];
+<script id="uopu-j">(function(){var D=document,W=window,L=[].slice.call(D.querySelectorAll(".uopu-l>div")),P=D.querySelector(".uopu-pie"),V=P.parentElement,c=V.querySelector(".ac0"),y=0,A=[];
 if(getComputedStyle(V).position==="static")V.style.position="relative";
-function mide(){if(!V.offsetHeight){D.documentElement.style.setProperty("--uoblanco","0px");return}var t=c&&c.offsetHeight?c.offsetTop+c.offsetHeight+22:0;V.style.setProperty("--uopu",t+"px");D.documentElement.style.setProperty("--uoblanco",Math.round(V.getBoundingClientRect().top+scrollY+t-22)+"px")}
+function mide(){if(!V.offsetHeight){D.documentElement.style.setProperty("--uoblanco","0px");return}var t=c&&c.offsetHeight?c.offsetTop+c.offsetHeight+14:0;V.style.setProperty("--uopu",t+"px");D.documentElement.style.setProperty("--uoblanco",Math.round(V.getBoundingClientRect().top+scrollY+t-14)+"px")}
 mide();addEventListener("resize",mide);addEventListener("load",mide);addEventListener("hashchange",function(){setTimeout(mide,60)});if(W.ResizeObserver&&c){var o=new ResizeObserver(mide);o.observe(V)}
 function propio(b){b.classList.add("uopu-v")}
 function vigila(b){var i=b.querySelector("ins");if(!i)return propio(b);var f=0,m=new MutationObserver(ve);function ve(){var s=i.getAttribute("data-ad-status");if(s==="unfilled"||s==="unfill-optimized")propio(b);else if(s==="filled"){b.classList.remove("uopu-v");m.disconnect()}}m.observe(i,{attributes:true,attributeFilter:["data-ad-status"]});setTimeout(function(){if(!i.getAttribute("data-ad-status"))propio(b)},6000);A.push(b)}
