@@ -1,0 +1,167 @@
+{
+ "_ref": [
+  "banco",
+  "emiliano"
+ ],
+ "0502": {
+  "mos": 4.018,
+  "viva": 4.84,
+  "texto": 1.0,
+  "oye": " te caíste del techo.",
+  "dur": 1.12
+ },
+ "0505": {
+  "mos": 3.646,
+  "viva": 6.08,
+  "texto": 1.0,
+  "oye": " Soy Bruno. ¿Y tu guajolote?",
+  "dur": 2.17
+ },
+ "0507": {
+  "mos": 3.807,
+  "viva": 5.08,
+  "texto": 1.0,
+  "oye": " Mucho gusto.",
+  "dur": 0.67
+ },
+ "0509": {
+  "mos": 4.028,
+  "viva": 5.73,
+  "texto": 1.0,
+  "oye": " ¡Se quita!",
+  "dur": 0.66
+ },
+ "0510": {
+  "mos": 4.079,
+  "viva": 4.77,
+  "texto": 1.0,
+  "oye": " Y eso que es lo que traes pegado a los pies.",
+  "dur": 2.4
+ },
+ "0512": {
+  "mos": 3.605,
+  "viva": 5.23,
+  "texto": 1.0,
+  "oye": " ¿Muerde?",
+  "dur": 0.56
+ },
+ "0513": {
+  "mos": 4.151,
+  "viva": 4.79,
+  "texto": 1.0,
+  "oye": " Mi abuela dice que de niña lo vio.  Un farol tan grande que alcanzaba para todos.  Nadie le cree.",
+  "dur": 6.02
+ },
+ "0515": {
+  "mos": 3.494,
+  "viva": 4.61,
+  "texto": 1.0,
+  "oye": " ¿Tú lo has visto?",
+  "dur": 0.86
+ },
+ "0602": {
+  "mos": 3.942,
+  "viva": 4.88,
+  "texto": 1.0,
+  "oye": " lo encontré en el pozo seco.  Soplé nada más para ver.",
+  "dur": 3.12
+ },
+ "0604": {
+  "mos": 3.917,
+  "viva": 5.12,
+  "texto": 1.0,
+  "oye": " Se movió el techo.",
+  "dur": 1.12
+ },
+ "0605": {
+  "mos": 3.843,
+  "viva": 4.44,
+  "texto": 1.0,
+  "oye": " Duró lo que tardas en decirlo. Desde entonces, soplo todas las noches.",
+  "dur": 4.83
+ },
+ "0607": {
+  "mos": 3.669,
+  "viva": 6.26,
+  "texto": 1.0,
+  "oye": " ¿Cuánto llevan?",
+  "dur": 0.76
+ },
+ "0610": {
+  "mos": 3.826,
+  "viva": 5.7,
+  "texto": 1.0,
+  "oye": " Es mi pueblo. ¿Por qué trae bordado mi pueblo?",
+  "dur": 2.96
+ },
+ "0612": {
+  "mos": 3.232,
+  "viva": 7.08,
+  "texto": 1.0,
+  "oye": " ¿Y por qué dejó de venir?",
+  "dur": 1.7
+ },
+ "0710": {
+  "mos": 3.568,
+  "viva": 3.02,
+  "texto": 1.0,
+  "oye": " ¿Y si ahora yo me lo quedo todo?",
+  "dur": 1.9
+ },
+ "0803": {
+  "mos": 3.601,
+  "viva": 5.92,
+  "texto": 1.0,
+  "oye": " ¿Y eso?",
+  "dur": 0.49
+ },
+ "0805": {
+  "mos": 4.25,
+  "viva": 1.25,
+  "texto": 1.0,
+  "oye": " Chispa!",
+  "dur": 0.75
+ },
+ "0810": {
+  "mos": 4.407,
+  "viva": 4.11,
+  "texto": 1.0,
+  "oye": " ¿Yo qué voy a saber?",
+  "dur": 1.12
+ },
+ "0907": {
+  "mos": 3.62,
+  "viva": 4.9,
+  "texto": 1.0,
+  "oye": " ¿Cómo? No tenemos barco.",
+  "dur": 2.17
+ },
+ "1002": {
+  "mos": 3.815,
+  "viva": 5.04,
+  "texto": 1.0,
+  "oye": " Es, es muchísimo.",
+  "dur": 1.29
+ },
+ "1009": {
+  "mos": 3.859,
+  "viva": 5.2,
+  "texto": 1.0,
+  "oye": " ¡Alba! ¡Toma!",
+  "dur": 1.43
+ },
+ "1010": {
+  "mos": 3.718,
+  "viva": 8.27,
+  "texto": 1.0,
+  "oye": " Con la panza, ¿no?",
+  "dur": 1.7
+ },
+ "1207": {
+  "mos": 3.996,
+  "viva": 4.9,
+  "texto": 1.0,
+  "oye": " No muerde.",
+  "dur": 0.78
+ }
+}
