@@ -1,5 +1,5 @@
 /**
- * UO-CUENTA v1.3 (29 dic 2026, pedido de Sergio) · Menú de usuario con foto y nombre, perfil con el diseño nuevo y página de avisos.
+ * UO-CUENTA v1.3.1 (29 dic 2026, pedido de Sergio) · Menú de usuario con foto y nombre, perfil con el diseño nuevo y página de avisos.
  * «ya inicié sesión y arriba me sigue saliendo entrar… debe salir mi foto de perfil y nombre… cambiar la foto… amigos… configurar las notificaciones del plugin de smiolabs»
  * - Barra: foto y nombre en lugar de los puntos; al tocar se abre la hoja con todo lo de la cuenta (BuddyPress, myCred, cashback, publicar, avisos, seguridad).
  * - Páginas guardadas: al iniciar sesión se pone la galleta uo_yo=1 (no da acceso a nada). Si una página guardada por el navegador salió como visitante, se vuelve a pedir una vez.
@@ -53,7 +53,8 @@ function uocu_hoja() {
         if (function_exists('uoenl_puede') && uoenl_puede() && !get_option('uoenl_off')) { $A[] = array('lapiz', 'Publicar enlace', admin_url('tools.php?page=uo-enlace')); }
         if (function_exists('uocola_url') && !get_option('uocola_off')) { $A[] = array('sobre', 'Cola para compartir', uocola_url()); }
         if (!get_option('uocvoz_off')) { $A[] = array('camp', 'Voz de Claude', admin_url('admin-ajax.php?action=uocvoz')); }
-        array_push($A, array('act', 'Sala de videos', $H('/sala-videos/')), array('can', 'Centro de mando', 'https://admin.ultraofertas.mx/'), array('aju', 'Panel del sitio', admin_url()));
+        array_push($A, array('act', 'Sala de videos', $H('/sala-videos/')), array('aju', 'Panel del sitio', admin_url()));
+        if ($u === (int) get_option('uoapps_dueno', 1)) { array_splice($A, -1, 0, array(array('can', 'Centro de mando', 'https://admin.ultraofertas.mx/'))); } /* solo la cuenta de Sergio */
         $G = array_merge(array_slice($G, 0, 1), array('Solo administradores' => $A), array_slice($G, 1));
     }
     if (function_exists('uopt_on') && uopt_on()) { array_splice($G['Puntos y premios'], 3, 0, array(array('copa', 'Gana puntos', $H('/gana-puntos/')))); }

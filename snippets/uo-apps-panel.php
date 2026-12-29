@@ -4,6 +4,9 @@
    - 22 dic (Sergio): NO dentro del WP admin. Vive aparte en https://admin.ultraofertas.mx/ y se entra con el mismo
      usuario y contraseña de ultraofertas.mx + el código de Google Authenticator (el 2FA de Wordfence que ya usa).
      Solo el usuario dueño (opción uoapps_dueno, por omisión 1). Sesión propia de 12 h (galleta solo de ese subdominio).
+   - 29 dic (Sergio): si ya tiene abierta su sesión de administrador en ultraofertas.mx, entra directo, sin contraseña ni código.
+     Pase de un solo uso (60 s, atado al navegador). El acceso se cae al cerrar esa sesión. Sin sesión: contraseña + código, y solo el dueño.
+     Escotilla del pase: uoadm_pase_off = 1.
    - Tarjetas: botón «Reportar esta tarjeta»; con 3 reportes de personas distintas se oculta sola (opción uotj_ocultas).
    - No muestra mensajes privados: de las tarjetas solo ocasión, fecha y vistas; de las listas, nombre y cantidad.
    Escotilla: uoapps_off = 1. */
@@ -80,7 +83,31 @@ function uoadm_sesion() {
     $s = get_transient('uoadm_s_' . substr(hash('sha256', $tk), 0, 40));
     if (!is_array($s) || ($s['ua'] ?? '') !== uoadm_ua() || (int) ($s['x'] ?? 0) < time()) { return null; }
     $u = get_userdata((int) $s['u']); if (!$u || !user_can($u, 'manage_options') || (int) $u->ID !== (int) get_option('uoapps_dueno', 1)) { return null; }
+    if (!empty($s['ws'])) { $W = get_user_meta((int) $u->ID, 'session_tokens', true); if (!is_array($W) || empty($W[$s['ws']]) || (int) ($W[$s['ws']]['expiration'] ?? 0) < time()) { return null; } }
     $s['tk'] = $tk; return $s;
+}
+function uoadm_abre($uid, $ws = '') {
+    $tk = wp_generate_password(48, false); $exp = time() + 12 * HOUR_IN_SECONDS;
+    set_transient('uoadm_s_' . substr(hash('sha256', $tk), 0, 40), array('u' => (int) $uid, 'ua' => uoadm_ua(), 'x' => $exp, 'csrf' => wp_generate_password(32, false), 'ip' => uoadm_ip(), 'ws' => $ws), 12 * HOUR_IN_SECONDS);
+    uoadm_galleta($tk, $exp);
+}
+/* Pase desde ultraofertas.mx: solo el dueño con su sesión abierta; los demás van al formulario. */
+function uoadm_pase() {
+    nocache_headers(); header('Referrer-Policy: no-referrer'); $b = 'https://' . UOADM_HOST; $e = (string) ($_GET['e'] ?? ''); $uid = get_current_user_id();
+    if (get_option('uoadm_pase_off') || !preg_match('~^[A-Za-z0-9]{32}$~', $e) || !$uid || $uid !== (int) get_option('uoapps_dueno', 1) || !current_user_can('manage_options') || wp_get_session_token() === '') { wp_redirect($b . '/?sin=1', 303); exit; }
+    $k = wp_generate_password(48, false);
+    set_transient('uoadm_k_' . substr(hash('sha256', $k), 0, 40), array('u' => $uid, 'e' => hash('sha256', $e), 'ua' => uoadm_ua(), 'ws' => hash('sha256', wp_get_session_token()), 'x' => time() + 60), 60);
+    wp_redirect($b . '/pase?k=' . $k, 303); exit;
+}
+add_action('wp_ajax_uoadm_pase', 'uoadm_pase'); add_action('wp_ajax_nopriv_uoadm_pase', 'uoadm_pase');
+function uoadm_canje() {
+    $k = (string) ($_GET['k'] ?? ''); $e = (string) ($_COOKIE['uoadm_st'] ?? ''); $t = 'uoadm_k_' . substr(hash('sha256', $k), 0, 40);
+    $d = strlen($k) === 48 && ctype_alnum($k) ? get_transient($t) : false; delete_transient($t);
+    setcookie('uoadm_st', '', array('expires' => 1, 'path' => '/', 'secure' => true, 'httponly' => true, 'samesite' => 'Lax'));
+    $ok = is_array($d) && (int) $d['x'] >= time() && $e !== '' && hash_equals($d['e'], hash('sha256', $e)) && $d['ua'] === uoadm_ua() && (int) $d['u'] === (int) get_option('uoapps_dueno', 1);
+    if ($ok) { uoadm_abre($d['u'], $d['ws']); uoapps_bit('entrada', 'Entrada con su sesión del sitio desde ' . uoadm_ip()); }
+    /* página intermedia, no redirección: así la galleta Strict viaja aunque se llegue desde un enlace de fuera */
+    uoadm_html('Centro de mando', '<div class="w"><div class="c">Abriendo… <a href="' . ($ok ? '/' : '/?sin=1') . '">Continuar</a></div></div><script>location.replace(' . ($ok ? '"/"' : '"/?sin=1"') . ')</script>');
 }
 function uoadm_galleta($tk, $exp) { setcookie('uoadm', $tk, array('expires' => $exp, 'path' => '/', 'secure' => true, 'httponly' => true, 'samesite' => 'Strict')); }
 function uoadm_headers() {
@@ -102,7 +129,7 @@ function uoadm_html($titulo, $cuerpo) {
 }
 function uoadm_login($err = '') {
     $f = wp_generate_password(24, false); set_transient('uoadm_lf_' . $f, 1, 15 * MINUTE_IN_SECONDS);
-    uoadm_html('Centro de mando · UltraOfertas', '<div class="w" style="max-width:420px;margin-top:8vh"><div class="c"><h2>🧭 Centro de mando</h2><p class="s">Entra con tu usuario y contraseña de ultraofertas.mx y el código de Google Authenticator.</p>'
+    uoadm_html('Centro de mando · UltraOfertas', '<div class="w" style="max-width:420px;margin-top:8vh"><div class="c"><h2>🧭 Centro de mando</h2><p class="s">No tienes abierta tu sesión de administrador en ultraofertas.mx. Ábrela allá y <a href="/">vuelve a entrar</a>, o entra aquí con tu usuario, contraseña y el código de Google Authenticator.</p>'
         . ($err !== '' ? '<div class="err">' . esc_html($err) . '</div>' : '')
         . '<form method="post" action="/entrar" autocomplete="on"><input type="hidden" name="f" value="' . esc_attr($f) . '"><label>Usuario o correo</label><input name="u" autocomplete="username" required><label>Contraseña</label><input name="p" type="password" autocomplete="current-password" required><label>Código de Google Authenticator</label><input name="c" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9a-fA-F ]{6,19}" required><button class="bt" style="width:100%">Entrar</button></form></div></div>');
 }
@@ -122,9 +149,7 @@ function uoadm_entrar() {
     if (!class_exists('\WordfenceLS\Controller_TOTP')) { $falla('No está disponible la verificación en dos pasos. Avísale a Claude.'); }
     $ok = \WordfenceLS\Controller_TOTP::shared()->validate_2fa($u, $code);
     if ($ok !== true) { $falla($ok === null ? 'Tu cuenta no tiene activado Google Authenticator.' : 'Usuario, contraseña o código incorrectos.'); }
-    $tk = wp_generate_password(48, false); $exp = time() + 12 * HOUR_IN_SECONDS;
-    set_transient('uoadm_s_' . substr(hash('sha256', $tk), 0, 40), array('u' => $u->ID, 'ua' => uoadm_ua(), 'x' => $exp, 'csrf' => wp_generate_password(32, false), 'ip' => $ip), 12 * HOUR_IN_SECONDS);
-    uoadm_galleta($tk, $exp); delete_transient($ki); uoapps_bit('entrada', 'Entrada desde ' . $ip);
+    uoadm_abre($u->ID); delete_transient($ki); uoapps_bit('entrada', 'Entrada desde ' . $ip);
     wp_redirect('/', 303); exit;
 }
 add_action('template_redirect', function () {
@@ -135,7 +160,12 @@ add_action('template_redirect', function () {
     $path = trim((string) parse_url((string) ($_SERVER['REQUEST_URI'] ?? '/'), PHP_URL_PATH), '/');
     if ($path === 'entrar' && $_SERVER['REQUEST_METHOD'] === 'POST') { uoadm_entrar(); }
     $s = uoadm_sesion();
-    if ($path === 'salir') { if ($s) { delete_transient('uoadm_s_' . substr(hash('sha256', $s['tk']), 0, 40)); } uoadm_galleta('', time() - 3600); wp_redirect('/', 303); exit; }
+    if ($path === 'salir') { if ($s) { delete_transient('uoadm_s_' . substr(hash('sha256', $s['tk']), 0, 40)); } uoadm_galleta('', time() - 3600); wp_redirect('/?sin=1', 303); exit; }
+    if (!$s && $path === 'pase') { uoadm_canje(); }
+    if (!$s && $_SERVER['REQUEST_METHOD'] === 'GET' && !isset($_GET['sin']) && !get_option('uoadm_pase_off')) {
+        $e = wp_generate_password(32, false); setcookie('uoadm_st', $e, array('expires' => time() + 300, 'path' => '/', 'secure' => true, 'httponly' => true, 'samesite' => 'Lax'));
+        wp_redirect('https://ultraofertas.mx/wp-admin/admin-ajax.php?action=uoadm_pase&e=' . $e, 303); exit;
+    }
     if (!$s) { uoadm_login(); }
     wp_set_current_user((int) $s['u']);
     if ($path === 'accion' && $_SERVER['REQUEST_METHOD'] === 'POST') { uoadm_accion($s); }
