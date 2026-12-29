@@ -1,0 +1,237 @@
+<!-- Widget flotante Balam · UltraOfertas.mx -->
+<!-- v2 (11 ago 2026): los mensajes salen de datos REALES publicados por el
+     snippet UO-SOCIAL · Motor de actividad real en window.UOACT.
+     Si no hay datos o no llegan al umbral, Balam usa frases de marca que no
+     afirman ningun numero. Nunca se inventa una cifra.
+     Respaldo del original: snippet 279 (apagado). -->
+<div id="balam-widget" data-open="false">
+  <!-- Burbuja de aviso -->
+  <div class="bw-toast" id="bw-toast">
+    <span class="bw-toast-txt" id="bw-toast-txt"></span>
+    <button class="bw-toast-x" id="bw-toast-x" aria-label="Cerrar">&times;</button>
+  </div>
+
+  <!-- Panel -->
+  <div class="bw-panel" id="bw-panel" role="dialog" aria-label="Balam">
+    <div class="bw-head">
+      <div class="bw-head-glow"></div>
+      <img class="bw-hero" id="bw-hero" src="https://ultraofertas.mx/wp-content/uploads/balam/balam-hero.png" alt="Balam">
+      <button class="bw-close" id="bw-close" aria-label="Cerrar panel">&times;</button>
+    </div>
+    <div class="bw-body">
+      <div class="bw-name">Balam <span class="bw-badge" id="bw-badge">🚨 alerta</span></div>
+      <p class="bw-msg" id="bw-msg"></p>
+      <div class="bw-tabs" id="bw-tabs">
+        <button class="bw-tab is-active" data-mood="alerta">🚨</button>
+        <button class="bw-tab" data-mood="caza">⚡</button>
+        <button class="bw-tab" data-mood="murio">🕊️</button>
+        <button class="bw-tab" data-mood="guino">😼</button>
+      </div>
+      <div class="bw-lista" id="bw-lista"></div>
+      <a class="bw-cta" href="#" id="bw-cta">Ver ofertas ardientes 🔥</a>
+    </div>
+  </div>
+
+  <!-- Lanzador -->
+  <button class="bw-launcher" id="bw-launcher" aria-label="Abrir a Balam">
+    <span class="bw-ring"></span>
+    <img class="bw-launcher-img" id="bw-launcher-img" src="https://ultraofertas.mx/wp-content/uploads/balam/balam-front.png" alt="Balam">
+    <span class="bw-dot" id="bw-dot"></span>
+  </button>
+</div>
+<style>
+  /* --- Widget Balam: todo con prefijo bw- y scope #balam-widget --- */
+  #balam-widget, #balam-widget * { box-sizing:border-box; }
+  #balam-widget {
+    position:fixed; right:22px; bottom:22px; z-index:99999;
+    font-family:'Segoe UI',system-ui,-apple-system,sans-serif;
+  }
+  @keyframes bwFloat { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
+  @keyframes bwRing  { 0%{transform:scale(.9);opacity:.7} 70%{transform:scale(1.5);opacity:0} 100%{opacity:0} }
+  @keyframes bwPop   { 0%{transform:translateY(10px) scale(.96);opacity:0} 100%{transform:translateY(0) scale(1);opacity:1} }
+
+  /* Lanzador */
+  #balam-widget .bw-launcher {
+    position:relative; width:76px; height:76px; border:none; cursor:pointer; padding:0;
+    border-radius:50%; background:radial-gradient(circle at 50% 38%, #12233f, #0a0f1a);
+    box-shadow:0 10px 30px -8px rgba(52,226,255,.7), 0 0 0 1px rgba(52,226,255,.35);
+    display:flex; align-items:center; justify-content:center; margin-left:auto;
+  }
+  #balam-widget .bw-launcher-img { width:66px; height:auto; animation:bwFloat 4s ease-in-out infinite; filter:drop-shadow(0 4px 8px rgba(0,0,0,.4)); }
+  #balam-widget .bw-ring { position:absolute; inset:0; border-radius:50%; border:2px solid #34e2ff; animation:bwRing 2.4s ease-out infinite; }
+  #balam-widget .bw-dot { position:absolute; top:4px; right:4px; width:16px; height:16px; border-radius:50%; background:#ff6b3d; border:2px solid #0a0f1a; box-shadow:0 0 10px #ff6b3d; }
+
+  /* Toast */
+  #balam-widget .bw-toast {
+    position:absolute; right:88px; bottom:14px; width:260px; display:none;
+    background:#0c1017; color:#e9eefb; border:1px solid rgba(255,107,61,.5);
+    border-radius:14px; padding:12px 34px 12px 14px; font-size:13.5px; line-height:1.45;
+    box-shadow:0 14px 40px -12px rgba(0,0,0,.7); animation:bwPop .3s ease both;
+  }
+  #balam-widget[data-open="false"] .bw-toast.is-show { display:block; }
+  #balam-widget .bw-toast-x { position:absolute; top:6px; right:8px; background:none; border:none; color:#8a97b5; font-size:18px; cursor:pointer; line-height:1; }
+
+  /* Panel */
+  #balam-widget .bw-panel {
+    position:absolute; right:0; bottom:92px; width:300px; display:none;
+    background:radial-gradient(400px 200px at 80% -20%, rgba(63,131,255,.25), transparent), #0a0d14;
+    border:1px solid rgba(63,131,255,.3); border-radius:20px; overflow:hidden;
+    box-shadow:0 24px 60px -16px rgba(0,0,0,.8); animation:bwPop .28s ease both;
+  }
+  #balam-widget[data-open="true"] .bw-panel { display:block; }
+  #balam-widget .bw-head { position:relative; height:150px; display:flex; align-items:center; justify-content:center; background:linear-gradient(180deg,#0e1626,#0a0d14); }
+  #balam-widget .bw-head-glow { position:absolute; width:180px; height:180px; border-radius:50%; background:radial-gradient(circle, rgba(52,226,255,.32), transparent 65%); }
+  #balam-widget .bw-hero { position:relative; z-index:2; height:130px; width:auto; filter:drop-shadow(0 10px 22px rgba(52,226,255,.5)); animation:bwFloat 4.5s ease-in-out infinite; }
+  #balam-widget .bw-close { position:absolute; top:10px; right:12px; z-index:3; background:rgba(0,0,0,.35); border:none; color:#cfd6e6; width:26px; height:26px; border-radius:50%; font-size:16px; cursor:pointer; line-height:1; }
+  #balam-widget .bw-body { padding:16px 18px 18px; }
+  #balam-widget .bw-name { font-family:'Space Grotesk',system-ui,sans-serif; font-weight:700; font-size:19px; color:#e9eefb; display:flex; align-items:center; gap:8px; }
+  #balam-widget .bw-badge { font-size:10.5px; font-weight:600; letter-spacing:.5px; color:#06080d; background:linear-gradient(140deg,#3f83ff,#34e2ff); padding:3px 8px; border-radius:999px; }
+  #balam-widget .bw-msg { font-size:14px; line-height:1.5; color:#c3cbe0; margin:12px 0 16px; min-height:62px; }
+  #balam-widget .bw-tabs { display:flex; gap:8px; margin-bottom:16px; }
+  #balam-widget .bw-tab { flex:1; background:#10151f; border:1px solid rgba(90,140,255,.2); border-radius:11px; padding:9px 0; font-size:18px; cursor:pointer; transition:.15s; }
+  #balam-widget .bw-tab:hover { border-color:rgba(52,226,255,.5); }
+  #balam-widget .bw-tab.is-active { background:rgba(52,226,255,.14); border-color:#34e2ff; box-shadow:0 0 14px -4px #34e2ff; }
+  #balam-widget .bw-cta { display:block; text-align:center; text-decoration:none; font-size:14px; font-weight:600; color:#06080d; background:linear-gradient(140deg,#3f83ff,#34e2ff); padding:12px; border-radius:12px; box-shadow:0 8px 24px -8px rgba(52,226,255,.6); }
+  @media (max-width:420px){ #balam-widget .bw-panel{ width:calc(100vw - 32px); } #balam-widget .bw-toast{ display:none!important; } }
+</style>
+<style>
+#balam-widget .bw-lista{margin:10px 0 12px;border-top:1px solid rgba(128,128,128,.3);padding-top:10px}
+#balam-widget .bw-lista-tit{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:rgba(195,203,224,.72);margin-bottom:7px}
+#balam-widget .bw-item{display:flex;gap:9px;align-items:center;padding:6px 4px;border-radius:6px;text-decoration:none;color:#e9eefb}
+#balam-widget .bw-item:hover{background:rgba(128,128,128,.16)}
+#balam-widget .bw-item-img{width:34px;height:34px;flex:none;border-radius:5px;object-fit:contain;background:rgba(128,128,128,.18)}
+#balam-widget .bw-item-txt{display:flex;flex-direction:column;min-width:0;line-height:1.25}
+#balam-widget .bw-item-txt b{font-size:11.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#balam-widget .bw-item-p{font-size:11px;margin-top:2px}
+#balam-widget .bw-item-p s{color:rgba(195,203,224,.6);margin-right:3px}
+#balam-widget .bw-item-p em{font-style:normal;font-weight:700;color:#9be15d}
+#balam-widget .bw-item-ir{margin-left:auto;padding-left:6px;opacity:.5;font-size:12px;flex:none}
+@media (max-width:600px){
+#balam-widget[data-open="true"] .bw-panel{display:flex;flex-direction:column;max-height:calc(100vh - 170px);overflow:hidden}
+#balam-widget .bw-head{height:118px;flex:none}
+#balam-widget .bw-hero{height:104px}
+#balam-widget .bw-body{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:13px 15px 15px}
+#balam-widget .bw-name{font-size:16px}
+#balam-widget .bw-msg{font-size:13px;line-height:1.45}
+#balam-widget .bw-lista{margin:8px 0 10px}
+#balam-widget .bw-item{padding:5px 3px}
+}
+#balam-widget .bw-item-p i{font-style:normal;background:#e04141;color:#fff;border-radius:3px;padding:1px 4px;margin-left:5px;font-size:10px}
+</style>
+<script>
+(function(){
+  var IMG  = "https://ultraofertas.mx/wp-content/uploads/balam/";
+  var LINK = "https://ultraofertas.mx/ofertas/";
+
+  // Datos reales publicados por el motor. Se leen tarde, nunca al cargar,
+  // porque el motor imprime su script en wp_footer y el orden no esta garantizado.
+  var MAX_EDAD = 10800; // 3 h: la pagina va cacheada, y un dato viejo no se publica
+  function D(){
+    var d = (window.UOACT && typeof window.UOACT === "object") ? window.UOACT : null;
+    if(!d) return null;
+    if(d.ts && (Math.floor(Date.now()/1000) - d.ts) > MAX_EDAD) return null; // rancio: mejor callar
+    return d;
+  }
+
+  var RESERVA = [
+    "🐆 Balam anda de caza. Asómate al monitor de precios.",
+    "⚡ Aquí se olfatean ofertas a velocidad Ultra. Ponte el radar.",
+    "🌙 Noche tranquila en la selva. Sigo vigilando."
+  ];
+  function toasts(){ var d = D(); return (d && d.frases && d.frases.length) ? d.frases : RESERVA; }
+
+  function msgAlerta(){
+    var d = D();
+    if (d && d.fuertes >= 5)  return "🚨 ¡RUGE LA ALARMA! " + d.fuertes + " presas con más del 30% de caída. Corre antes de que la tienda despierte.";
+    if (d && d.bajadas >= 10) return "📉 " + d.bajadas + " productos han bajado de precio. Los tengo fichados.";
+    return "🚨 Vigilo los precios sin descanso. En cuanto caiga una presa, lo sabrás aquí.";
+  }
+  function msgCaza(){
+    var d = D();
+    if (d && d.nuevas >= 5) return "⚡ Hoy han entrado " + d.nuevas + " ofertas nuevas al feed. Ponte el radar.";
+    return "⚡ ¡Bienvenido a la cacería, cazador! Aquí olfateamos ofertas a velocidad Ultra.";
+  }
+  var MOODS = {
+    alerta:{ img:"balam-hero.png",   badge:"🚨 alerta",     msg:msgAlerta },
+    caza:  { img:"balam-front.png",  badge:"⚡ a cazar",    msg:msgCaza },
+    murio: { img:"balam-triste.png", badge:"🕊️ murió",      msg:function(){ return "Se nos fue esta presa. La manada la devoró en segundos. Afila las garras: viene otra. 🕊️"; } },
+    guino: { img:"balam-guino.png",  badge:"😼 buena caza", msg:function(){ return "¡Buena caza! Atacaste antes de que la tienda despertara. La manada te lo agradece. 🔥"; } }
+  };
+
+  var w = document.getElementById("balam-widget");
+  if(!w) return;
+  var hero=document.getElementById("bw-hero"), launchImg=document.getElementById("bw-launcher-img"),
+      badge=document.getElementById("bw-badge"), msg=document.getElementById("bw-msg"),
+      cta=document.getElementById("bw-cta"), toast=document.getElementById("bw-toast"),
+      toastTxt=document.getElementById("bw-toast-txt"), dot=document.getElementById("bw-dot"),
+      lista=document.getElementById("bw-lista");
+
+  hero.src = IMG + MOODS.alerta.img;
+  launchImg.src = IMG + MOODS.caza.img;
+  cta.href = LINK;
+
+  function esc(s){ var e=document.createElement("span"); e.textContent = (s==null?"":String(s)); return e.innerHTML; }
+  function num(n){ return Number(n).toLocaleString("es-MX",{minimumFractionDigits:0,maximumFractionDigits:2}); }
+
+  function setMood(m){
+    var d = MOODS[m]; if(!d) return;
+    hero.src = IMG + d.img; badge.textContent = d.badge; msg.textContent = d.msg();
+    w.querySelectorAll(".bw-tab").forEach(function(t){ t.classList.toggle("is-active", t.dataset.mood===m); });
+  }
+
+  function pintaLista(){
+    if(!lista) return;
+    var d = D();
+    if(!d || !d.top || !d.top.length){ lista.style.display="none"; return; }
+    var h = '<div class="bw-lista-tit">Bajaron de precio</div>';
+    d.top.slice(0,4).forEach(function(p){
+      var destino = (p.url && p.url.length) ? p.url : LINK;
+      var fuera = (p.url && p.url.length) ? ' target="_blank" rel="nofollow sponsored noopener"' : '';
+      h += '<a class="bw-item" href="' + destino + '"' + fuera + '>'
+        + (p.img ? '<img class="bw-item-img" src="' + esc(p.img) + '" alt="" loading="lazy">' : '<span class="bw-item-img"></span>')
+        + '<span class="bw-item-txt"><b>' + esc(p.titulo) + '</b>'
+        + '<span class="bw-item-p"><s>$' + num(p.antes) + '</s> <em>$' + num(p.ahora) + '</em> <i>-' + p.pct + '%</i></span></span></a>';
+    });
+    lista.innerHTML = h; lista.style.display = "";
+  }
+
+  function abrir(){ w.setAttribute("data-open","true"); toast.classList.remove("is-show"); if(dot) dot.style.display="none"; pintaLista(); }
+  function cerrar(){ w.setAttribute("data-open","false"); }
+
+  document.getElementById("bw-launcher").addEventListener("click", function(){
+    w.getAttribute("data-open")==="true" ? cerrar() : abrir();
+  });
+  document.getElementById("bw-close").addEventListener("click", cerrar);
+  document.getElementById("bw-toast-x").addEventListener("click", function(e){ e.stopPropagation(); toast.classList.remove("is-show"); });
+  toast.addEventListener("click", abrir);
+  w.querySelectorAll(".bw-tab").forEach(function(t){
+    t.addEventListener("click", function(){ setMood(t.dataset.mood); });
+  });
+
+  // Burbujas periodicas mientras el panel esta cerrado
+  var i = 0, frases = null;
+  function ping(){
+    if(w.getAttribute("data-open")==="true") return;
+    if(!frases) frases = toasts();
+    toastTxt.textContent = frases[i % frases.length]; i++;
+    toast.classList.add("is-show");
+    setTimeout(function(){ toast.classList.remove("is-show"); }, 6000);
+  }
+
+  function refresca(cb){
+    fetch("/wp-admin/admin-ajax.php?action=uoact_fresco", {credentials:"same-origin"})
+      .then(function(r){ return r.json(); })
+      .then(function(j){ if(j && j.ts){ window.UOACT = j; frases = null; if(cb) cb(); } })
+      .catch(function(){});
+  }
+  function arranca(){
+    var d = (window.UOACT && typeof window.UOACT === "object") ? window.UOACT : null;
+    var rancio = !d || !d.ts || (Math.floor(Date.now()/1000) - d.ts) > MAX_EDAD;
+    if (rancio) { refresca(function(){ setMood("alerta"); pintaLista(); }); }
+    setMood("alerta"); pintaLista();
+  }
+  if(document.readyState === "loading"){ document.addEventListener("DOMContentLoaded", arranca); } else { arranca(); }
+  setTimeout(ping, 3000);
+  setInterval(ping, 18000);
+})();
+</script>
