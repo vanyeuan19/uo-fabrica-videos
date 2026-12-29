@@ -1,0 +1,3 @@
+Rangos de red de Mexico por estado, resumidos de "IP to City Lite" de DB-IP (https://db-ip.com), licencia CC BY 4.0.
+IP Geolocation by DB-IP. Version de origen: 2026-06. Sin datos de personas.
+Formato: mx4.bin = inicio uint32 BE + estado uint8; mx6.bin = primeros 64 bits BE + estado uint8. 0 = no es Mexico; 1-32 = orden de uoco_estados().
