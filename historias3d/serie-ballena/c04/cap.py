@@ -16,11 +16,12 @@ class C1:   # flotan en lo blanco
 class C2(C1):   # «yo tengo las patas para arriba»
     def pn(s, t): k = sm(2.0, 2.35, t); return ALB(t, '0402', pos=en(s.B(t), (.25, -.1, .10)), giro=.35-.35*k, cab=(.35*(1-k), -.24+.24*k, .05*sin(2*t)), ceja=.3+.5*k, ojo=1.1*par(t, .3), sonrisa=.1, mI=(.17, -.12, .60))
     def cuadro(s, t): k = sm(3.0, 3.75, t); return (.78, -3.5-.3*k, 1.38), (.78, 0, 1.38), 46, .04*sin(t)+pi*k
+R = random.Random(5)
 class C3(C1):   # «¿hola?»
     def mas(s): pass
     def B(s, t): return Mt((0, 26, -1+.5*sin(.6*t)), .3, .04*sin(t), .03*sin(.7*t))
     def monta(s):
-        bruma(60, 5, (8, 60), 24, (-14, 14), (2, 6)); trajinera(s.B); s.n = Persona('nina', lambda t: ALB(t, pos=en(s.B(t), (-.35, 0, .10)), giro=.1, boca=boca('0403', t), mD=(-.10, -.20, .97), mI=(.10, -.20, .97)), idx=200); guajolote(lambda t: en(s.B(t), (.6, 0, .10)), .2, LIC(giro=lambda t: .4*sin(t)), .95)
+        [N.nube((x*(1 if x > 0 else 1), y, z), q, i, mat('#ffffff')) for i, (x, y, z, q) in enumerate([(l*R.uniform(5.5, 24), R.uniform(12, 60), R.uniform(-14, 14), R.uniform(2, 4.5)) for l in (-1, 1) for _ in range(20)]+[(R.uniform(-9, 9), R.uniform(12, 24), l*R.uniform(7, 12), 3) for l in (-1, 1) for _ in range(5)]+[(R.uniform(-14, 14), R.uniform(46, 60), R.uniform(-10, 12), 5) for _ in range(14)])]; trajinera(s.B); s.n = Persona('nina', lambda t: ALB(t, pos=en(s.B(t), (-.35, 0, .10)), giro=.1, boca=boca('0403', t), mD=(-.10, -.20, .97), mI=(.10, -.20, .97)), idx=200); guajolote(lambda t: en(s.B(t), (.6, 0, .10)), .2, LIC(giro=lambda t: .4*sin(t)), .95)
     def cuadro(s, t): k = sm(0, D_[3], t); return (0, 0-2.5*k, 1), (0, 26, .3), 46, .02*sin(t)
     def estilo(s, t): return {**NUBE, 'niebla': (12, 70, .75)}
 class C4(C1):   # «¿hay alguien?» «hay alguien»
@@ -87,13 +88,13 @@ class C11(C1):   # colgada del rebozo que se deshila
     est = TORM; luz = (-.45, -.60, .65)
     def fx(s, t): return .16*sin(2.3*t)
     def monta(s):
-        bruma(26, 23, (5, 22)); trajinera(lambda t: Mt((1.35, .3, 2.55+.05*sin(7*t)), .25, .95+.05*sin(5*t)), media=-1, arco=False); s.z = lambda t: .15-.16*t-.05*(int(t*4)-t*4)
-        s.n = Persona('nina', lambda t: ALB(t, '0409', pos=(s.fx(t)-.05, 0, s.z(t)), giro=.15+.3*sin(2.3*t), cab=(.1, -.34, .10*sin(4*t)), mD=(-.05, -.10, 1.21), mI=(.06, -.10, 1.13), rD=((0, -.1, 1), (0, -.9, .1)), rI=((0, -.1, 1), (0, -.9, .1)), ceja=1., sonrisa=0, ojo=1.1, viento=1.0, dv=(.2, .3, .9), paso=5*t, zanc=.10, codo=(1, .1, -.2)), idx=200)
+        bruma(26, 23, (6, 22)); trajinera(lambda t: Mt((1.35, .3, 2.55+.05*sin(7*t)), .25, .95+.05*sin(5*t)), media=-1, arco=False); s.z = lambda t: .15-.16*t-.05*(int(t*4)-t*4)
+        s.n = Persona('nina', lambda t: ALB(t, '0409', pos=(s.fx(t)-.05, 0, s.z(t)), giro=.15+.3*sin(2.3*t), cab=(.1, -.34, .10*sin(4*t)), mD=(-.36, -.12, .92+.06*sin(5*t)), mI=(.23, -.08, 1.15), rD=((-.5, -.2, .8), (0, .9, .1)), rI=((0, -.1, 1), (0, -.9, .1)), ceja=1., sonrisa=0, ojo=1.1, viento=1.0, dv=(.2, .3, .9), paso=5*t, zanc=.10, codo=(1, .1, -.2)), idx=200)
         a0 = V(.62, .12, 2.25)
         def tela(t):
-            s.n.P(t); b = s.n.W((0, -.10, 1.13)); u = np.linspace(0, 1, 24)[:, None]; k = .55-.05*t; P_ = a0+(b-a0)*(k+(1.05-k)*u); w = .070*(1-.45*(1-u)); q = V(1, 0, 0); return np.stack([P_-q*w, P_+q*w*.6+V(0, .02, 0)*np.sin(9*u+6*t)], 1).reshape(-1, 3)
+            s.n.P(t); b = s.n.W((.23, -.08, 1.15)); u = np.linspace(0, 1, 24)[:, None]; k = .55-.05*t; P_ = a0+(b-a0)*(k+(1.05-k)*u); w = .070*(1-.45*(1-u)); q = V(1, 0, 0); return np.stack([P_-q*w, P_+q*w*.6+V(0, .02, 0)*np.sin(9*u+6*t)], 1).reshape(-1, 3)
         din('h_tela', tela, mat('#12b5a6'), [(i*2, i*2+1, i*2+3, i*2+2) for i in range(23)], 262, 'personas')
-        def f(t): s.n.P(t); b = s.n.W((0, -.10, 1.13)); u = np.linspace(0, 1, 90); k = .56-.05*t; P_ = a0+(b-a0)*(k*u)[:, None]; r = .055+.02*np.sin(9*u); return P_+np.stack([r*np.cos(46*u+16*t), r*np.sin(46*u+16*t), 0*u], -1)
+        def f(t): s.n.P(t); b = s.n.W((.23, -.08, 1.15)); u = np.linspace(0, 1, 90); k = .56-.05*t; P_ = a0+(b-a0)*(k*u)[:, None]; r = .055+.02*np.sin(9*u); return P_+np.stack([r*np.cos(46*u+16*t), r*np.sin(46*u+16*t), 0*u], -1)
         hilo(f, .010, luz=.7); guajolote(lambda t: (-.85, .5, -.10-.12*t+.05*sin(6*t)), .6, LIC(giro=.1, sube=-.35, ojo=1.0, abre=lambda t: .45+.35*sin(20*t), alza=.3), .9, alas=True)
     def cuadro(s, t): g = .015*ruido(8*t); return (.05+g, -4.1, .75), (.05, 0, 1.28-.10*t+g), 42, .05*sin(3*t)
 class C12(C1):   # abre las alas, con enorme dignidad
@@ -104,9 +105,9 @@ class C12(C1):   # abre las alas, con enorme dignidad
 class PLA(C1):
     est = TORM; luz = (.3, -.65, .6)
     def vuelo(s, x=0, y=0, z=0, g=0):
-        s.g = lambda t: g+.25*sin(1.5*t); s.pg = lambda t: (x+.12*sin(1.6*t), y, z+1.35+.08*sin(2.1*t)); guajolote(s.pg, s.g, LIC(giro=lambda t: .15*sin(1.1*t), abre=1, alza=lambda t: .24+.06*sin(3*t), ojo=.55, alto=.05, sube=-.05, rueda=lambda t: .10*sin(1.6*t)), 1.15, alas=True)
+        s.g = lambda t: g+.25*sin(1.5*t); s.pg = lambda t: (x+.12*sin(1.6*t), y, z+1.35+.08*sin(2.1*t)); guajolote(s.pg, s.g, LIC(giro=lambda t: .15*sin(1.1*t), abre=1, alza=lambda t: .24+.06*sin(3*t), ojo=.55, alto=.05, sube=-.05, rueda=lambda t: .10*sin(1.6*t), patas=.115), 1.15, alas=True)
         s.n = Persona('nina', s.pn, idx=200)
-    def pn(s, t, k=None): p = s.pg(t); return ALB(t, k, pos=(p[0], p[1]+.02, p[2]-1.18), giro=s.g(t), cab=(.05, -.30, 0), mD=(-.085, -.06, 1.20), mI=(.085, -.06, 1.20), rD=((0, -.1, 1), (0, -.9, .1)), rI=((0, -.1, 1), (0, -.9, .1)), viento=1.1, dv=(.1, .5, .8), codo=(1, .1, -.2), paso=3*t, zanc=.05)
+    def pn(s, t, k=None): p = s.pg(t); return ALB(t, k, pos=(p[0], p[1]+.02, p[2]-1.10), giro=s.g(t), cab=(.05, -.30, 0), mD=(-.225, -.05, 1.12), mI=(.225, -.05, 1.12), rD=((0, -.1, 1), (0, -.9, .1)), rI=((0, -.1, 1), (0, -.9, .1)), viento=1.1, dv=(.1, .5, .8), codo=(1, .1, -.2), paso=3*t, zanc=.05)
 class C13(PLA):   # «¿usted planea?»
     def monta(s): s.L = bruma(40, 27, (2, 20), 10, (-9, 9), (.8, 2.4)); s.z0 = [o.location.z for o in s.L]; s.vuelo()
     def pn(s, t): q = PLA.pn(s, t, '0410'); q.update(ceja=.6, sonrisa=.5+.4*sin(2*t), ojo=1.1); return q

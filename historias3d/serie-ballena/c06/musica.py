@@ -1,0 +1,7 @@
+lluvia(0, I[11], .45); lluvia(I[11], FIN+.1, 1.0); viento([(0, .15), (I[14], .5), (I[15], .2), (FIN, .2), (FIN+.1, 0), (TOTAL, 0)]); tictac(I[1], I[2], .75, .05)
+misterio(I[1], X(2, .6), .9); pon(fx, soplo(.6, 500, 2600, .4), X(2, .5), .6); pon(eco, camp(74, 2.4), X(2, 1.05), .13); acorde(X(2, 1.05), 2.0, .35, False); platica(I[3], Z(5)-.2, .7, c=1.5)
+subida(X(6, .75), 1.1, .5, (50, 57, 62, 66)); acorde(X(6, .75), 3.2, .85); pon(eco, coro([62, 66, 69, 74], 3.0, .5, .9), X(6, .8), .55); [pon(eco, camp(m, 1.8), X(6, 1.0+.3*i), .10) for i, m in enumerate((78, 81, 86, 81, 78))]; pon(fx, soplo(.8, 2200, 300, .5), X(6, 3.1), .7); triste(I[7], Z(7), .7)
+tension(X(8, .5), I[9]+.1, .55); CORTE.append((I[9]+.05, .55)); pon(eco, tepo(45), X(9, .6), .25); triste(X(10, .9), Z(12), .95)
+pon(fx, fil(rng.normal(size=int(2.0*SR)), 30, 220)*env(2.0, .5, .5), X(13, .2), 2.2); [pon(fx, np.sin(2*np.pi*h*tt(.07))*np.exp(-tt(.07)*50), X(13, a), .07, p) for a, h, p in [(.35+.08*i+rng.uniform(0, .05), rng.uniform(1800, 4200), rng.uniform(-.7, .7)) for i in range(19)]]; pon(eco, ballena(2.6, 45, 57, 50), X(13, .6), .4)
+acorde(X(14, .1), 4.4, .8, True); misterio(X(14, .3), Z(14), .9); pon(eco, ballena(2.6, 50, 57, 53), X(14, 1.5), .4); platica(I[15], Z(17), .6, c=1.5)
+pon(eco, reves(.7, [62, 69, 74]), I[18]-.7, .5); lejos(X(18, .1), 50, 1.8, .6); [pon(eco, camp(m, 1.8), X(18, a), .10) for a, m in ((.1, 86), (.5, 81), (.9, 77))]; tension(I[19], FIN, .6); pon(seco, tambor(1, 50), X(19, .1), .35)
