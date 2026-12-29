@@ -17,6 +17,9 @@ X['gratis3h']=(1920,S(ve,0,t('QUE NO SE <b>TE PASE</b>','Lo gratis se acaba ráp
 X['gratis1']=(1080,Q(ve,t('COSAS <b>GRATIS</b> EN MÉXICO','',10)+malla(400,A,225,18,100,32),112))
 X['gratis2']=(1080,Q(ve,t('¿CUMPLES <b>AÑOS?</b>','Mira qué marcas te regalan algo.',38)+fila(365,C,155,88,42,30),124))
 X['gratis3']=(1080,Q(ve,t('QUE NO SE <b>TE PASE</b>','Lo gratis se acaba rápido.',38)+fila(365,V,155,88,42,30),124))
+E=[('dona','Sube tu foto','Tus donas, tu helado o tu juego'),('cafe','Di si te lo dieron','Y en qué sucursal, si no quisieron'),('cumple','Comparte algo gratis','Si sabes de uno, mándalo')]
+X['gratis4h']=(1920,S(ve,0,t('¿TE LO <b>DIERON?</b>','Cuéntalo con foto. Le ahorras la vuelta a alguien más.')+fila(745,E,190,104,46,33)+cta('ultraofertas.mx/gratis')))
+X['gratis4']=(1080,Q(ve,t('¿TE LO <b>DIERON?</b>','Le ahorras la vuelta a alguien más.',38)+fila(365,E,155,88,42,30),124))
 if __name__=='__main__':
     from playwright.sync_api import sync_playwright
     with sync_playwright() as p:
