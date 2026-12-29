@@ -1,5 +1,5 @@
 /**
- * UO-AVISOS v1.0.1 (29 dic 2026, pedido de Sergio) · Página /avisos/ sencilla y avisos a la medida.
+ * UO-AVISOS v1.0.2 (29 dic 2026, pedido de Sergio) · Página /avisos/ sencilla y avisos a la medida.
  * «siento que hay mucho texto y es muy confuso… como Promodescuentos: por palabras, tiendas… que elija a dónde le llega»
  * - La gente elige: todas, las mejores (3 al día) o solo lo suyo (palabras, categorías, tiendas, descuento mínimo, palabras que no quiere).
  * - Por dónde: este dispositivo (Smart Notification), Telegram (bot, cuenta ligada) y un correo al día. SMS no: cuesta por mensaje.
@@ -25,14 +25,14 @@ function uoav_ficha() { /* registro de este dispositivo, por la galleta del comp
     global $wpdb; return $r = $wpdb->get_row($wpdb->prepare("SELECT id,userid,active FROM " . uoav_k() . " WHERE md5device_token=%s LIMIT 1", md5($c)));
 }
 function uoav_clave() { $u = get_current_user_id(); if ($u) { return 'u' . $u; } $f = uoav_ficha(); return $f ? 't' . (int) $f->id : ''; }
-function uoav_base() { return array('modo' => 'todas', 'pal' => array(), 'no' => array(), 'cat' => array(), 'tie' => array(), 'min' => 0, 'p' => 1, 't' => 0, 'm' => 0, 'noche' => 1); }
+function uoav_base() { return array('modo' => 'todas', 'pal' => array(), 'no' => array(), 'cat' => array(), 'tie' => array(), 'min' => 0, 'p' => 1, 't' => 0, 'm' => 0, 'noche' => 1, 'act' => 1); }
 function uoav_fila($k) { global $wpdb; return $k === '' ? null : $wpdb->get_row($wpdb->prepare("SELECT * FROM " . uoav_t() . " WHERE clave=%s", $k)); }
 function uoav_de($f) { $d = $f ? json_decode($f->datos, true) : null; return is_array($d) ? array_merge(uoav_base(), $d) : uoav_base(); }
 function uoav_limpia($d) {
     $b = uoav_base(); $o = $b; $o['modo'] = in_array($d['modo'] ?? '', array('mis', 'mejores', 'todas', 'nada'), true) ? $d['modo'] : 'todas';
     foreach (array('pal' => 20, 'no' => 10) as $k => $max) { $L = array(); foreach (array_slice((array) ($d[$k] ?? array()), 0, 40) as $w) { if (!is_string($w)) { continue; } $w = trim(preg_replace('/[^\p{L}\p{N} .\-]+/u', ' ', $w)); $w = mb_substr(trim(preg_replace('/\s+/u', ' ', $w)), 0, 40); if (mb_strlen($w) >= 2) { $L[mb_strtolower(remove_accents($w))] = $w; } } $o[$k] = array_slice(array_values($L), 0, $max); }
     $o['cat'] = array_values(array_intersect(array_map('intval', (array) ($d['cat'] ?? array())), array_keys(uoav_cats()))); $o['tie'] = array_values(array_intersect(array_map('strval', array_filter((array) ($d['tie'] ?? array()), 'is_scalar')), array_keys(uoav_tiendas())));
-    $o['min'] = in_array((int) ($d['min'] ?? 0), array(0, 20, 30, 50), true) ? (int) ($d['min'] ?? 0) : 0; foreach (array('p', 't', 'm', 'noche') as $k) { $o[$k] = empty($d[$k]) ? 0 : 1; }
+    $o['min'] = in_array((int) ($d['min'] ?? 0), array(0, 20, 30, 50), true) ? (int) ($d['min'] ?? 0) : 0; foreach (array('p', 't', 'm', 'noche') as $k) { $o[$k] = empty($d[$k]) ? 0 : 1; } $o['act'] = array_key_exists('act', (array) $d) && empty($d['act']) ? 0 : 1; /* Mi actividad */
     return $o;
 }
 function uoav_cats() { static $r = null; if ($r !== null) { return $r; } $r = get_transient('uoav_cats'); if (is_array($r)) { return $r; } $r = array(); foreach ((array) get_terms(array('taxonomy' => 'category', 'parent' => 0, 'hide_empty' => true, 'orderby' => 'count', 'order' => 'DESC')) as $t) { if ($t->count >= 10 && !in_array($t->slug, array('sin-categoria', 'otros'), true)) { $r[(int) $t->term_id] = array(html_entity_decode($t->name, ENT_QUOTES, 'UTF-8'), $t->slug); } } set_transient('uoav_cats', $r, 6 * HOUR_IN_SECONDS); return $r; }
@@ -170,6 +170,7 @@ add_action('template_redirect', function () {
     /* 3. por dónde */
     $S = function ($k, $i, $t, $s, $on) use ($e, $ic) { return '<label class="sw" data-c="' . $k . '"><i>' . $ic($i) . '</i><span><b>' . $e($t) . '</b><small>' . $s . '</small></span><input type="checkbox" role="switch" value="1"' . ($on ? ' checked' : '') . '><u></u></label>'; };
     echo '<section id="donde"><h2>¿Por dónde te avisamos?</h2>' . $S('p', 'tel', 'En mis dispositivos', 'Al momento', $d['p']) . $S('t', 'avion', 'Telegram', $C['tg'] ? 'Al momento, por mensaje privado' : 'Toca para ligarlo', $d['t'] && $C['tg']) . $S('m', 'sobre', 'Correo', $u && !$C['correo'] ? 'Falta confirmar tu correo' : 'Uno al día, a las 7 de la noche', $d['m'] && $C['correo']) . $S('noche', 'luna', 'No molestar de noche', 'De 10 a 8. Te los damos en la mañana', $d['noche']) . '<p class="no2" data-todas hidden>Con «Todas», por Telegram y correo solo van las mejores.</p><button type="button" class="b2 an" data-pr>Mandarme una prueba</button></section>';
+    if (function_exists('uoma_seccion')) { echo uoma_seccion($S('act', 'grupo', 'Avisarme', 'Si te contestan o se publica lo tuyo', $d['act'])); }
     if (is_array($log) && $log) { echo '<section id="ultimos"><h2>Lo último que te avisamos</h2><div class="mi">'; foreach (array_slice($log, 0, 8) as $q) { if (get_post_status((int) $q[0]) === 'publish') { echo uoav_mini((int) $q[0], (string) $q[2]); } } echo '</div></section>'; }
     /* 4. otros */
     $N = $u && function_exists('uocu_n') ? uocu_n($u) : array('avisos' => 0); $A = array(array('baja', 'Bajó de precio', 'Sigue un producto', home_url('/ofertas/?ver=alertas')), array('boleto', 'Boletín', 'Cupones y resumen', home_url('/boletin/')), array('chat', 'WhatsApp y Telegram', 'Nuestros canales', home_url('/canales/'))); if ($u && function_exists('uocu_url')) { array_unshift($A, array('grupo', 'Amigos y mensajes', $N['avisos'] ? $N['avisos'] . ' sin leer' : 'Nada nuevo', uocu_url($u, 'notifications/'))); }
@@ -196,7 +197,7 @@ function uoav_js() { return <<<'JS'
 (function(){var R=document.getElementById("uoav"),Q=function(s){return R.querySelector(s)},A=function(s){return[].slice.call(R.querySelectorAll(s))},D=UOAV.d,C=UOAV.c,B=null,K="uoav_d",tt,T=Q(".to"),enc=false,nt=0;
 function dice(m,h){T.textContent=m;if(h){var a=document.createElement("a");a.href=h;a.textContent="Entrar";T.appendChild(a)}T.hidden=false;clearTimeout(tt);tt=setTimeout(function(){T.hidden=true},h?6000:3000)}
 function P(op,x){var f=new URLSearchParams(x||{});f.set("op",op);return fetch(UOAV.a,{method:"POST",credentials:"same-origin",body:f}).then(function(r){return r.json()})}
-if(!UOAV.fila){try{var l=JSON.parse(localStorage.getItem(K)||"null");if(l&&l.modo){D=l}}catch(e){}}
+if(!UOAV.fila){try{var l=JSON.parse(localStorage.getItem(K)||"null");if(l&&l.modo){D=l;if(D.act===undefined)D.act=1}}catch(e){}}
 function chips(k){var c=Q('[data-ch="'+k+'"]');c.textContent="";D[k].forEach(function(w,i){var b=document.createElement("button");b.type="button";b.textContent=w+"  ✕";b.setAttribute("aria-label","Quitar "+w);b.onclick=function(){D[k].splice(i,1);chips(k);guarda()};c.appendChild(b)});if(k==="pal")A("[data-su] button").forEach(function(b){b.hidden=D.pal.indexOf(b.textContent.slice(2))>=0})}
 function resumen(n){var v=D.pal.length||D.cat.length||D.tie.length||D.min;Q("[data-n]").textContent=!v?"Elige una palabra, categoría o tienda para empezar.":n===0?"Esta semana no salió nada así. Te avisamos en cuanto salga.":n===1?"Esta semana te habría llegado 1 aviso:":"Esta semana te habrían llegado "+n+" avisos"+(n>4?", como estos:":":");if(!v||!n)Q("[data-h]").textContent=""}
 function pinta(){A("[name=modo]").forEach(function(i){i.checked=i.value===D.modo});A("[name=min]").forEach(function(i){i.checked=+i.value===+D.min});["cat","tie"].forEach(function(k){A('[data-l="'+k+'"] input').forEach(function(i){i.checked=D[k].map(String).indexOf(i.value)>=0})});A(".sw").forEach(function(l){var k=l.dataset.c;l.querySelector("input").checked=!!+D[k]&&(k!=="t"||C.tg)&&(k!=="m"||C.correo)});Q("[data-mis]").hidden=D.modo!=="mis";Q("[data-todas]").hidden=D.modo!=="todas"||!(+D.t||+D.m);chips("pal");chips("no")}
