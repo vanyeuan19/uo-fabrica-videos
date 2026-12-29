@@ -1,0 +1,76 @@
+{
+    "id": 32623,
+    "marca": "UltraOfertas.mx",
+    "modelo": "Bebé Reborn 40 cm",
+    "antes": 1495,
+    "precio": 398,
+    "color": "#ff3d7f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/ultraofertas.mx\/wp-content\/uploads\/2026\/12\/D_NQ_NP_719468-MLM122250971166_122026-O.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas un regalo muy realista?",
+            "voz": "¿Buscas un regalo muy realista para los niños?",
+            "sub": "¿Buscas un regalo muy realista para los niños?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_0.jpg",
+            "rotulo": "Bebé Reborn 40 cm",
+            "detalle": "Apariencia realista y tacto agradable",
+            "voz": "Esta muñeca bebé de cuarenta centímetros de silicona es ideal para juegos de rol y cuidado infantil.",
+            "sub": "Esta muñeca bebé de 40 cm de silicona es ideal para juegos de rol y cuidado infantil."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_0.jpg",
+            "specs": [
+                [
+                    "",
+                    "Tamaño práctico",
+                    "Mide cuarenta centímetros de largo"
+                ],
+                [
+                    "",
+                    "Material de silicona",
+                    "Diseño con acabados agradables"
+                ],
+                [
+                    "",
+                    "Juegos de rol",
+                    "Ideal para imitar el cuidado real"
+                ]
+            ],
+            "voz": "Mide cuarenta centímetros de longitud. Está fabricada en silicona. Es perfecta para juegos de rol y cuidado infantil.",
+            "sub": "Mide 40 cm de longitud. Está fabricada en silicona. Es perfecta para juegos de rol y cuidado infantil."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Juegos",
+                "Colección",
+                "Regalo"
+            ],
+            "voz": "Conviene comprarla porque ofrece un tamaño manejable y una experiencia visual cercana a la de un infante real.",
+            "sub": "Conviene comprarla porque ofrece un tamaño manejable y una experiencia visual cercana a la de un infante real."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba mil cuatrocientos noventa y cinco pesos. Hoy está en trescientos noventa y ocho pesos. Te ahorras mil noventa y siete.",
+            "sub": "Antes $1,495. Hoy $398. Te ahorras $1,097."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
