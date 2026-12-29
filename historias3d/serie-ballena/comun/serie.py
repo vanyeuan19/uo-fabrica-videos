@@ -401,3 +401,21 @@ def cueva(luzh=.0, sem=4, n=60, frente=True):
     for i in range(n): l = R.choice((-1, 1)); x = l*R.uniform(1.7, 9); y = R.uniform(-1.0, 22); hongo((x, y, -.1), R.uniform(.7, 1.9)*(1+.03*y), m=H_[i % 4])
     return H_
 def bolita(f, r=.16, idx=66, col='#ffe08a', luz=2.2): v, F = N.ico(3); return rig('bolita', v*r, F, mat(col, luz=luz), idx, lambda t: Mt(f(t)), True)
+# ---------- la ballena amarrada ----------
+def red_ballena(b, s0=.16, s1=.78, n=19, r=.20, idx=92, q0=-.36, q1=.36, abre=lambda t: 1.0):
+    """red en rombos pegada al lomo y los costados. q es la vuelta (0 lomo)"""
+    from ballena import NS, NK
+    S_ = np.linspace(0, 1, 70); m = mat('#ecd09a'); 
+    def pt(t, s_, q, k=1.035):
+        b.eje(t); w = np.clip(np.interp(s_, b.s, np.arange(NS)), 0, NS-1.001); i = w.astype(int); w = (w-i)[:, None]; g = (np.asarray(q) % 1)*NK; j = g.astype(int); g = (g-j)[:, None]; me = lambda A: A[i]*(1-w)+A[i+1]*w; L_ = (b.loc[i, j]*(1-g)+b.loc[i, j+1]*g)*(1-w)+(b.loc[i+1, j]*(1-g)+b.loc[i+1, j+1]*g)*w; L_ = L_*k*abre(t); return me(b.P)+me(b.S)*L_[:, :1]+me(b.U)*L_[:, 1:]
+    for d in (-1, 1):
+        for a in np.linspace(-.5, 1.0, n):
+            u = a+S_*.5; ok = (u >= 0) & (u <= 1); 
+            if ok.sum() < 4: continue
+            q = np.linspace(q0, q1, 70)*d; tubo('redb', lambda t, u=u[ok], q=q[ok]: (pt(t, s0+(s1-s0)*u, q), np.full(ok.sum() if len(u) == 0 else len(u), r)), m, 6, idx+(d > 0), 'ballena')
+    b.pt = pt; return b
+def cuerda(f, g, r=.05, idx=95, cae=.0, n=16, col='#ecd09a'):
+    """cuerda tensa entre f(t) y g(t)"""
+    def c(t): a, b = V(*f(t)), V(*g(t)); u = np.linspace(0, 1, n)[:, None]; return a+(b-a)*u-V(0, 0, 1)*cae*4*u*(1-u), np.full(n, r)
+    return tubo('cuerda', c, mat(col), 8, idx, 'personas')
+TARDE = {**DIA, 'trazo': '#3a1a3a', 'pielt': (1., 1.08, 1.16), 'gan': 1.34, 'sombra': '#a07ac0', 'media': '#ffd0a0', 'claro': '#fff0d0', 'niebla': (30, 260, .45), 'nieblac': '#ffd9a0', 'corte': (.12, .16), 'suaves': (20, 70), 'sin_rim': (20, 70), 'pal': {20: ('#c088b8', '#ffc08a', '#fff0d0', '#f09a90')}, 'cielo': [(-.3, '#ffe2a8'), (.0, '#ffcf80'), (.12, '#ffb56a'), (.32, '#f08a70'), (.62, '#8a7ac0'), (1, '#4a6ab8')], 'cirros': None}
