@@ -1,5 +1,5 @@
 /**
- * UO-BALAM v3.1 (29 dic 2026) · El asistente Balam: ventana nueva y datos del monitor actual.
+ * UO-BALAM v3.2 (29 dic 2026) · El asistente Balam: ventana nueva y datos del monitor actual.
  * Sergio, 29 dic 03:00: «no me gusta el diseño cuando se abre… más de acuerdo al Balam y al diseño que tenemos ahorita en el sitio» y «no sé si está tomando los datos actualizados».
  * Antes (fragmento 93, apagado y guardado): comparaba con el primer precio que vio el sitio hace meses y no miraba el monitor nuevo ni los cupones.
  * Ahora: mejores precios y ofertas nuevas de uomon3_lista (852), cupones vigentes de uocu_lista (846) y buscador con uomon3_busca. Mercado Libre sale con uoep_ml (882).
@@ -68,11 +68,11 @@ add_action('wp_footer', function () {
 </div>
 <style id="uobal-css">
 #balam-widget{--t:#12234A;--g:#5C6883;--l:#E6E9F1;--f:#F4F5F9;--y:#FFC72E;--r:#CF3A12;--a:#2A56C6;position:fixed;right:18px;bottom:22px;z-index:99990;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;color:var(--t);line-height:1.35;-webkit-font-smoothing:antialiased}
-#balam-widget *{box-sizing:border-box}#balam-widget [hidden]{display:none!important}#balam-widget svg{display:block;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+body #balam-widget#balam-widget{transform:none!important}#balam-widget *{box-sizing:border-box}#balam-widget [hidden]{display:none!important}#balam-widget svg{display:block;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 #balam-widget button,#balam-widget input{font:inherit;color:inherit;margin:0;border:0;background:none;box-shadow:none;letter-spacing:0;text-transform:none;min-height:0;width:auto}#balam-widget button{cursor:pointer;padding:0}#balam-widget a{color:inherit;text-decoration:none}
 #balam-widget :is(a,button,input):focus-visible{outline:3px solid var(--a);outline-offset:2px}
 #balam-widget .bt{width:62px;height:62px;border-radius:50%;margin-left:auto;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 50% 30%,#2B4C93,#12234A 72%);box-shadow:0 0 0 3px #fff,0 8px 22px rgba(18,35,74,.30);transition:transform .18s}#balam-widget .bt:hover{transform:scale(1.05)}#balam-widget .bt img{width:58px;height:58px;max-width:none;object-fit:contain;transform:translateY(5px)}
-#balam-widget[data-open=true]{z-index:1000002!important}#balam-widget[data-open=true] .bt{display:none}
+#balam-widget[data-open=true]{z-index:2147482500!important}#balam-widget[data-open=true] .bt{display:none}
 #balam-widget .bb{position:absolute;right:76px;bottom:8px;width:250px;display:flex;gap:4px;align-items:flex-start;background:#fff;border-radius:18px;padding:12px 6px 12px 16px;box-shadow:0 1px 2px rgba(24,40,84,.08),0 12px 36px rgba(24,40,84,.18)}#balam-widget .bbt{flex:1;text-align:left;font-size:14px;line-height:1.35;white-space:normal}#balam-widget .bbx{width:28px;height:28px;display:grid;place-items:center;color:var(--g)}#balam-widget .bbx svg{width:16px;height:16px}
 #balam-widget .bp{position:absolute;right:0;bottom:0;width:384px;max-height:min(660px,calc(100vh - 110px));display:flex;flex-direction:column;overflow:hidden;background:var(--f);border-radius:26px;box-shadow:0 2px 6px rgba(24,40,84,.10),0 24px 64px rgba(24,40,84,.30);animation:bbsube .22s ease-out}@keyframes bbsube{from{opacity:0;transform:translateY(14px)}}
 #balam-widget .bh{position:relative;flex:none;height:112px;padding:18px 20px;color:#fff;background:radial-gradient(120% 150% at 74% 110%,#3C74D8 0,#1D3C80 42%,#12234A 78%);display:flex;align-items:flex-start}#balam-widget .bh:after{content:"";position:absolute;inset:auto 0 0;height:16px;background:var(--f);border-radius:18px 18px 0 0}
