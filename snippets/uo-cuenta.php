@@ -1,5 +1,5 @@
 /**
- * UO-CUENTA v1.2.2 (28 dic 2026, pedido de Sergio) · Menú de usuario con foto y nombre, perfil con el diseño nuevo y página de avisos.
+ * UO-CUENTA v1.3 (29 dic 2026, pedido de Sergio) · Menú de usuario con foto y nombre, perfil con el diseño nuevo y página de avisos.
  * «ya inicié sesión y arriba me sigue saliendo entrar… debe salir mi foto de perfil y nombre… cambiar la foto… amigos… configurar las notificaciones del plugin de smiolabs»
  * - Barra: foto y nombre en lugar de los puntos; al tocar se abre la hoja con todo lo de la cuenta (BuddyPress, myCred, cashback, publicar, avisos, seguridad).
  * - Páginas guardadas: al iniciar sesión se pone la galleta uo_yo=1 (no da acceso a nada). Si una página guardada por el navegador salió como visitante, se vuelve a pedir una vez.
@@ -48,7 +48,14 @@ function uocu_hoja() {
         'Puntos y premios' => array(array('cash', 'Mi cashback', $H('/mi-cashback/')), array('regalo', 'Canjear puntos', $H('/canjear-puntos/')), array('estr', 'Puntos y recompensas', $b . 'puntos-y-recompensas/'), array('med', 'Mis medallas', $b . 'medallas/'), array('graf', 'Mis estadísticas', $b . 'estadisticas/')),
         'Mis cosas' => array(array('cora', 'Mi lista de deseos', $H('/wishlist/')), array('liston', 'Guardadas en este teléfono', $H('/#guardadas')), array('graf', 'Mis alertas de precio', $H('/ofertas/?ver=alertas')), array('bolsa', 'Mis ofertas', $H('/editar-ofertas/')), array('cup', 'Mis cupones', $H('/editar-cupones/')), array('hoja', 'Mis notas del blog', $H('/editar-blog-posts/'))),
         'Ajustes' => array(array('camp', 'Configurar avisos', $H('/avisos/#configurar')), array('sobre', 'Correos que recibo', $H('/boletin/')), array('can', 'Formas de entrar', $H('/primeros-pasos/#formas')), array('aju', 'Privacidad y cuenta', $b . 'settings/')));
-    if (current_user_can('manage_options')) { $G['Administración'] = array(array('aju', 'Panel del sitio', admin_url()), array('graf', 'Finanzas de afiliados', $H('/finanzas-afiliados/'))); }
+    if (current_user_can('manage_options')) { /* solo administradores; los accesos que Sergio pidió (89, 483, 560, 566) y que se perdieron con la hoja nueva */
+        $A = array(array('graf', 'Monitor de precios', $H('/panel-precios/')), array('cash', 'Finanzas de afiliados', $H('/finanzas-afiliados/')), array('ami', 'Monitorear clientes', admin_url('admin.php?page=uog-dashboard')));
+        if (function_exists('uoenl_puede') && uoenl_puede() && !get_option('uoenl_off')) { $A[] = array('lapiz', 'Publicar enlace', admin_url('tools.php?page=uo-enlace')); }
+        if (function_exists('uocola_url') && !get_option('uocola_off')) { $A[] = array('sobre', 'Cola para compartir', uocola_url()); }
+        if (!get_option('uocvoz_off')) { $A[] = array('camp', 'Voz de Claude', admin_url('admin-ajax.php?action=uocvoz')); }
+        array_push($A, array('act', 'Sala de videos', $H('/sala-videos/')), array('can', 'Centro de mando', 'https://admin.ultraofertas.mx/'), array('aju', 'Panel del sitio', admin_url()));
+        $G = array_merge(array_slice($G, 0, 1), array('Solo administradores' => $A), array_slice($G, 1));
+    }
     if (function_exists('uopt_on') && uopt_on()) { array_splice($G['Puntos y premios'], 3, 0, array(array('copa', 'Gana puntos', $H('/gana-puntos/')))); }
     $o = '<dialog id="uocu" tabindex="-1" aria-label="Tu cuenta"><div class="cx"><button type="button" data-cx aria-label="Cerrar">' . uocu_ic('x', 24) . '</button></div><a class="yo" href="' . esc_url($b) . '"><img src="' . esc_url(uocu_foto($u)) . '" alt="" width="72" height="72" data-no-lazy="1"><span><b>' . esc_html(uocu_nombre($u)) . '</b><small>' . ($nv !== '' ? 'Nivel ' . esc_html($nv) . ', ' : '') . number_format($pt) . ' puntos</small>' . ($s !== null && $s > 0 ? '<small>Cashback: ' . number_format($s) . '</small>' : '') . '</span></a>';
     foreach ($G as $t => $L) { $o .= ($t !== '' ? '<h3>' . $t . '</h3>' : '') . '<ul>'; foreach ($L as $q) { $o .= '<li><a href="' . esc_url($q[2]) . '">' . uocu_ic($q[0]) . '<span>' . $q[1] . '</span>' . (!empty($q[3]) ? '<i>' . min(99, (int) $q[3]) . '</i>' : '') . '</a></li>'; } $o .= '</ul>'; }
