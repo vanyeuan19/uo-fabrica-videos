@@ -1,0 +1,31 @@
+{
+    "estilo": "G",
+    "col": "#9a4a17",
+    "w": [
+        "MANTA",
+        "ELÉC",
+        "TRICA"
+    ],
+    "wf": "MANTA ELÉCTRICA",
+    "sec": "Hogar y cocina",
+    "g": "Para el frío de enero",
+    "tit": [
+        {
+            "e": "Ahorro invernal",
+            "t": "¿Qué conviene comprar sin calefacción?"
+        },
+        {
+            "e": "Calidez",
+            "t": "Calor directo en el sillón"
+        },
+        {
+            "e": "Café",
+            "t": "¿Vale la pena moler en casa?"
+        }
+    ],
+    "imgs": [
+        "p1.jpg",
+        "p2.jpg",
+        "p3.jpg"
+    ]
+}
