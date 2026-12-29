@@ -1,5 +1,5 @@
 /**
- * UO-MI-ACTIVIDAD v1.0.0 (29 dic 2026) · Avisos de lo que pasa con lo que cada quien publica, y sugerencia para activarlos.
+ * UO-MI-ACTIVIDAD v1.0.1 (29 dic 2026) · Avisos de lo que pasa con lo que cada quien publica, y sugerencia para activarlos.
  * Sergio (29 dic, 10:38): «las notificaciones push para los usuarios que vayan teniendo actividad… siempre se les debe hacer la sugerencia de activarlas… que ellos sepan todo lo que pasa con lo que publican».
  * - Eventos: tu comentario o tema se publicó, alguien te respondió, a alguien le sirvió, comentaron tu oferta, tu oferta enviada se publicó o no.
  * - Campana (BuddyPress, componente «uoma») siempre. Push solo a sus dispositivos con avisos, si no apagó «Mi actividad» en /avisos/ (dato «act» del 884, encendido por defecto).
@@ -40,7 +40,7 @@ add_filter('bp_notifications_get_registered_components', function ($c) { $c = (a
 add_filter('bp_notifications_get_notifications_for_user', function ($x, $item = 0, $sec = 0, $n = 1, $f = 'string', $a = '', $comp = '') {
     if ($comp !== 'uoma') { return $x; } $a = $a !== '' ? $a : (string) $x; $p = explode('_', (string) $a); $t = uoma_texto($p[0], (int) ($p[1] ?? 0)); $s = $t ? $t[0] . ': ' . str_replace("\n", ' ', $t[1]) : 'Este aviso ya no está disponible'; $u = $t ? uoma_ir($p[0], (int) $p[1]) : home_url('/avisos/');
     return $f === 'string' ? '<a href="' . esc_url($u) . '">' . esc_html($s) . '</a>' : array('text' => $s, 'link' => $u);
-}, 10, 7);
+}, 9999, 7); /* al final: otro filtro (tema) devuelve vacío para lo que no es suyo */
 function uoma_abrir() {
     nocache_headers(); $p = explode('_', sanitize_key((string) ($_GET['a'] ?? ''))); $t = uoma_texto($p[0], (int) ($p[1] ?? 0)); $u = get_current_user_id();
     if ($u && function_exists('bp_notifications_mark_notifications_by_type') && isset($p[1])) { bp_notifications_mark_notifications_by_type($u, 'uoma', $p[0] . '_' . (int) $p[1], false); }
