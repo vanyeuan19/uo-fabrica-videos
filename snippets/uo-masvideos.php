@@ -1,5 +1,5 @@
 /**
- * UO-MASVIDEOS v1.3 (26 dic 2026, tarde: TikTok llega al tope del día dejando lugar a las historias) · Más videos al día: ofertas en TikTok, Mercado Libre con botón en Facebook y SHEIN.
+ * UO-MASVIDEOS v1.4 (29 dic 2026; v1.3 del 26 dic, tarde: TikTok llega al tope del día dejando lugar a las historias) · Más videos al día: ofertas en TikTok, Mercado Libre con botón en Facebook y SHEIN.
  * Sergio (25 dic, 17:50 a 18:05): «hay que subir más videos en todas las redes», «lo de SHEIN prográmalo para que sea constante y diario», «junto con ML directo en fb».
  * 1) TikTok: cada video de ofertas que ya salió en Instagram (444 y 476) sale también en TikTok por Buffer. Uno cada 30 min, 7:00 a 23:59, tope 8 al día.
  * 2) Mercado Libre: cada madrugada pide a la fábrica (444) hasta 3 clips de ofertas con enlace meli.la. A su hora los sube la PC (827, Repartidor 1.9) con el producto puesto;
@@ -8,6 +8,7 @@
  * v1.2 (26 dic): los clips escogidos se RESERVAN (el 474 se los llevaba antes de su hora y salían sin botón), se aprovechan clips de Mercado Libre ya hechos y sin publicar,
  *    TikTok baja a 8 ofertas al día para dejar lugar a las historias (TikTok corta en 15 al día sumando todo), SHEIN sube a 4 clips al día y su enlace se deja directo antes de publicar.
  * Nada sale sin pasar el control de calidad (533), con la oferta publicada y con el mismo precio que dice el clip.
+ * v1.4 (29 dic): SHEIN sale con el enlace directo de Sergio (fragmento 882, uoep_shein), sin digidip.
  * Apagar todo: opción uomas_off=1. Solo una parte: uomas_tt_off, uomas_ml_off, uomas_sh_off. Estado: admin-ajax.php?action=uomas
  */
 if (!function_exists('uomas_paso')) {
@@ -32,6 +33,7 @@ function uomas_shein_enlace($id) {
     $dg = 'https://ultraofertas-mx.digidip.net/visit?url=' . rawurlencode('https://www.shein.com.mx/x-p-' . $m[1] . '.html');
     $af = function_exists('uoep_shein') ? uoep_shein($u) : ''; if ($af === '') { $af = $dg; }
     foreach (array('rehub_offer_product_url', '_uopm_product_url_orig', '_uopm_product_url_aff') as $k) { if (get_post_meta($id, $k, true) !== $af) { update_post_meta($id, $k, $af); } }
+    if ($af !== $dg) { $wpdb->query($wpdb->prepare("UPDATE {$wpdb->postmeta} SET meta_value = %s WHERE post_id = %d AND meta_key IN ('rehub_offer_product_url', '_uopm_product_url_orig', '_uopm_product_url_aff')", $af, $id)); wp_cache_delete($id, 'post_meta'); } /* al guardar, el sitio lo volvía a envolver con digidip */
     $co = (string) get_post_field('post_content', $id, 'raw'); $cn = (string) preg_replace('~https?://[^\s"\'<>]*(?:digidip|uorec_ir)[^\s"\'<>]*shein[^\s"\'<>]*~i', esc_url($af), $co);
     if ($cn !== '' && $cn !== $co) { $wpdb->update($wpdb->posts, array('post_content' => $cn), array('ID' => $id)); clean_post_cache($id); }
     if (!has_term('shein', 'dealstore', $id) && ($t = get_term_by('slug', 'shein', 'dealstore'))) { wp_set_object_terms($id, (int) $t->term_id, 'dealstore'); }
