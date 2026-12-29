@@ -1,0 +1,76 @@
+{
+    "id": 31859,
+    "marca": "UltraOfertas.mx",
+    "modelo": "Arrancador EnergyArk 8000A",
+    "antes": 1700,
+    "precio": 439.8,
+    "color": "#ff3d7f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/ultraofertas.mx\/wp-content\/uploads\/2026\/12\/D_NQ_NP_815535-MLA119115414447_102026-F.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Batería muerta en el camino?",
+            "voz": "¿Qué haces si tu auto no enciende a media calle?",
+            "sub": "¿Qué haces si tu auto no enciende a media calle?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_0.jpg",
+            "rotulo": "Arrancador EnergyArk 8000A",
+            "detalle": "Respaldo portátil para tu auto",
+            "voz": "Conoce este arrancador portátil diseñado especialmente para autos y camionetas en carretera.",
+            "sub": "Conoce este arrancador portátil diseñado especialmente para autos y camionetas en carretera."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_0.jpg",
+            "specs": [
+                [
+                    "",
+                    "Diseño portátil",
+                    "Ideal para llevar en la cajuela de tu auto"
+                ],
+                [
+                    "",
+                    "Para vehículos",
+                    "Diseñado para coches y camionetas"
+                ],
+                [
+                    "",
+                    "Fácil de usar",
+                    "Solución práctica en situaciones imprevistas"
+                ]
+            ],
+            "voz": "Llévalo fácil en la cajuela. Úsalo en coches y camionetas. Resuelve imprevistos en carretera.",
+            "sub": "Llévalo fácil en la cajuela. Úsalo en coches y camionetas. Resuelve imprevistos en carretera."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Autos",
+                "Camionetas",
+                "Carretera"
+            ],
+            "voz": "Cómpralo hoy para tener tranquilidad y respaldo ante cualquier fallo inesperado de batería.",
+            "sub": "Cómpralo hoy para tener tranquilidad y respaldo ante cualquier fallo inesperado de batería."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba mil setecientos pesos. Hoy está en cuatrocientos cuarenta pesos. Te ahorras mil doscientos sesenta.",
+            "sub": "Antes $1,700. Hoy $440. Te ahorras $1,260."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
