@@ -45,7 +45,7 @@ function uoco_recibe() {
 add_action('wp_ajax_uoco', 'uoco_recibe'); add_action('wp_ajax_nopriv_uoco', 'uoco_recibe');
 
 function uoco_js($p) { return '<script id="uoco" data-no-optimize="1">(function(){var U="' . esc_url_raw(admin_url('admin-ajax.php?action=uoco')) . '",P=' . (int) $p . <<<'JS'
-,n=navigator,w=window,a=n.userAgent;if(n.globalPrivacyControl||n.doNotTrack==="1"||w.doNotTrack==="1"||n.webdriver||!n.sendBeacon)return;
+,n=navigator,w=window,a=n.userAgent;if(n.globalPrivacyControl||n.doNotTrack==="1"||w.doNotTrack==="1"||n.webdriver||!n.sendBeacon||(w.uoCookiePrefs&&w.uoCookiePrefs.analytics===false))return;
 function g(s,k){try{return w[s].getItem(k)}catch(e){return null}}
 var d=/iPhone|iPad|iPod/.test(a)||(/Macintosh/.test(a)&&n.maxTouchPoints>1)?"iphone":/Android/.test(a)?"android":"compu",i=n.standalone===true||(w.matchMedia&&matchMedia("(display-mode:standalone)").matches)?1:0,V=g("sessionStorage","uo_visita");
 function canal(){var h="",q=location.search,s="";try{h=document.referrer?new URL(document.referrer).hostname:""}catch(e){}s=((q.match(/[?&]utm_source=([^&#]*)/)||[])[1]||"").toLowerCase()+" "+h.replace(/^(.*\.)?ultraofertas\.mx$/,"")+" ";
