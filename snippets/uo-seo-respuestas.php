@@ -236,11 +236,21 @@ foreach (array('wpseo_title', 'wpseo_opengraph_title', 'wpseo_twitter_title') as
 function uoryd_cupones_meta() {
     if (uoryd_off() || get_option('uoryd_cup_off') || !is_page('cupones') || !function_exists('uocu_lista')) { return null; }
     $l = uocu_lista(); $n = count($l); if ($n < 20) { return null; } $c = array(); foreach ($l as $x) { $c[$x['tienda']] = ($c[$x['tienda']] ?? 0) + 1; }
-    $t = array_values(array_filter(array('Mercado Libre', 'Walmart', 'Amazon', 'SHEIN', 'Elektra', 'Sephora'), function ($x) use ($c) { return !empty($c[$x]); }));
+    $t = array_values(array_filter(array('Mercado Libre', 'Walmart', 'Amazon', 'SHEIN'), function ($x) use ($c) { return !empty($c[$x]); }));
     return array('t' => 'Cupones de descuento vigentes hoy en México, ' . wp_date('F Y', time(), new DateTimeZone('America/Mexico_City')), 'd' => $n . ' cupones y promociones vigentes hoy' . ($t ? ' de ' . uoryd_lista(array_merge($t, array('más tiendas'))) : '') . '. Busca tu tienda, copia el código y revisa sus condiciones.');
 }
 foreach (array('wpseo_title', 'wpseo_opengraph_title', 'wpseo_twitter_title') as $x) { add_filter($x, function ($v) { $m = uoryd_cupones_meta(); return $m ? $m['t'] : $v; }, 33); }
 foreach (array('wpseo_metadesc', 'wpseo_opengraph_desc', 'wpseo_twitter_description') as $x) { add_filter($x, function ($v) { $m = uoryd_cupones_meta(); return $m ? $m['d'] : $v; }, 33); }
+/* Paginas armadas por codigo que salian sin descripcion ni canonica. /gana-puntos/ y /mis-puntos/ son la misma */
+add_action('wp_head', function () {
+    if (uoryd_off() || is_singular() || is_front_page()) { return; }
+    $p = trim((string) wp_parse_url((string) ($_SERVER['REQUEST_URI'] ?? ''), PHP_URL_PATH), '/');
+    $l = array('avisos' => array('avisos', 'Elige qué ofertas quieres que te avisemos: por palabra, categoría, tienda o descuento. Te llegan al celular, por Telegram o por correo, gratis.'),
+        'mis-puntos' => array('mis-puntos', 'Sube de nivel en UltraOfertas México: puntos por publicar ofertas, comentar, entrar cada día e invitar amigos. Es gratis y sin comprar nada.'),
+        'entrar' => array('entrar', 'Entra o crea tu cuenta gratis en UltraOfertas México para guardar ofertas, recibir avisos y participar en la comunidad.'));
+    $l['gana-puntos'] = $l['mis-puntos']; if (!isset($l[$p])) { return; }
+    echo '<link rel="canonical" href="' . esc_url(home_url('/' . $l[$p][0] . '/')) . '"><meta name="description" content="' . esc_attr($l[$p][1]) . '">' . "\n";
+}, 3);
 /* Texto guardado de algunas fichas viejas: fotos sin texto alternativo y un segundo titular principal */
 add_filter('the_content', function ($h) {
     if (uoryd_off() || is_admin() || !is_singular('post')) { return $h; } $id = (int) get_queried_object_id(); if ((int) get_the_ID() !== $id) { return $h; }
