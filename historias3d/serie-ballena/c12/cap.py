@@ -80,7 +80,12 @@ class C10(OR):   # «cuando aquí se mete, allá sale»
 class PL(VA):
     techo = False
     luz = (.45, .55, .55); al = lambda s, t: sm(1.6, 2.1, t)*(.8+.2*cos(6*(t-2.1))*(t > 2.1))
-    def gen(s): s.p = (0, .4, 0); sombra_b(lambda t: s.p, s.al, 1.9, (-.30, -1), col='#5a5a78'); bruno(s.pb)
+    def monta(s):
+        VA.monta(s)
+        for o in bpy.data.objects:
+            n = o.name.split('.')[0]
+            if n in ('piso', 'camino'): o.data.materials[0] = mat({'piso': '#a8c49a', 'camino': '#d8cca8'}[n])
+    def gen(s): s.p = (0, .4, 0); sombra_b(lambda t: s.p, s.al, 1.9, (-.30, -1), col='#7a7288'); bruno(s.pb)
     def pb(s, t): k = s.al(t); a = -1.25+2.35*k; return BR(t, pos=s.p, giro=-.2, cab=(-.05, -.32, 0), ceja=.7, ojo=1.1*par(t, 1), sonrisa=.2+.5*k, mI=(.105+.30*cos(a), -.10, .79+.30*sin(a)), rI=((cos(a), 0, sin(a)), (0, -1, 0)))
 class C11(PL):   # levanta un brazo; la sombra también
     luz = (.50, -.70, .32)
@@ -138,13 +143,13 @@ class C19(AM):   # la Chispa pasa junto al mirador; en la aleta, la estrella ver
 class C20:   # lo traen entre todos
     luz = (-.40, -.70, .50)
     def monta(s):
-        N.cerro((-23, 170, 22), 11.5, 40, mat('#d8a98f'), 5, mp=mat('#7cc49a')); N.pueblo((-23, 170, 22.3), 10.6, 24, .95, 4, ((-2.2, 1.2, 0), 1.05)); m = mat('#ffffff'); R = random.Random(4)
-        for i in range(90): x = R.uniform(-62, 62); y = R.uniform(140, 200); abs(x-16) > 10 and N.nube((x, y, R.uniform(-4, 4)), R.uniform(6, 11), i, m)
+        N.cerro((-27, 170, 22), 11.5, 24, mat('#d8a98f'), 5, mp=mat('#7cc49a')); N.pueblo((-27, 170, 22.3), 10.6, 24, .95, 4, ((-2.2, 1.2, 0), 1.05)); m = mat('#ffffff'); R = random.Random(4)
+        for i in range(90): x = R.uniform(-62, 62); y = R.uniform(140, 200); abs(x-12) > 14 and N.nube((x, y, R.uniform(-4, 4)), R.uniform(6, 11), i, m)
         caja('piso', (0, 200, -48), (400, 220, 2), mat('#8ab080'), 33); caja('fondo', (0, 262, -26), (500, 2, 48), mat('#ffe0a0', luz=.9), 34); L = []
         for i in range(60): x, y = R.uniform(-45, 50), R.uniform(125, 190); h = R.uniform(3, 5); caja('c', (x, y, -47+h/2), (4.6, 4.4, h), mat(CAB[i % 5]), 31, R.uniform(-.4, .4)); L.append((x, y, -45.8+h, .75))
-        a, F = bolas(L, 1); obj('luces', a, F, mat('#ffd27a', luz=2.), 65); D = D_[20]; s.w = lambda t: .62+1.35*t/D
-        s.ps = lambda t: V(16+17*cos(s.w(t)*1.6+.2), 128, 10+40*sin(s.w(t)*1.6+.2)); f = lambda x, t: (lambda a: AR([16+34*cos(a), 142, 8+38*sin(a)]))(s.w(t)*1.6+.55+(x-46)*.0185); s.b = ballena_b(f, None, aleta=lambda t: (-.1+.3*sin(1.8*t), .2), cola=lambda t: .3*sin(1.8*t)); bolita(s.ps, 6.0, luz=2.4)
-        s.c = Chispa(lambda t: (lambda a: chm((16+15*cos(a), 112, 6+30*sin(a)), -(a+pi/2)*0-.6*cos(a), .3*sin(a), .15*sin(2*t), 5.0))(s.w(t)*1.6-.75), lambda t: dict(ojo=1.1*par(t, .4), aleta=.4*sin(4*t), cola=.4*sin(4*t)), estrella=1); petalos(240, ((-40, 90, -40), (40, 140, 60)), 6, .6, viento=(4, 0))
+        a, F = bolas(L, 1); obj('luces', a, F, mat('#ffd27a', luz=2.), 65); D = D_[20]; s.w = lambda t: 1.55-1.85*t/D
+        s.ps = lambda t: V(4+14*cos(s.w(t)*1.6+.2), 128, 10+40*sin(s.w(t)*1.6+.2)); f = lambda x, t: (lambda a: AR([3+28*cos(a), 142, 8+38*sin(a)]))(s.w(t)*1.6+.55+(x-46)*.0185); s.b = ballena_b(f, None, aleta=lambda t: (-.1+.3*sin(1.8*t), .2), cola=lambda t: .3*sin(1.8*t)); bolita(s.ps, 6.0, luz=2.4)
+        s.c = Chispa(lambda t: (lambda a: chm((4+13*cos(a), 112, 6+30*sin(a)), -(a+pi/2)*0-.6*cos(a), .3*sin(a), .15*sin(2*t), 5.0))(s.w(t)*1.6-.75), lambda t: dict(ojo=1.1*par(t, .4), aleta=.4*sin(4*t), cola=.4*sin(4*t)), estrella=1); petalos(240, ((-40, 90, -40), (40, 140, 60)), 6, .6, viento=(4, 0))
     def cuadro(s, t): ola(s.b.m, 1.3, 1.35); ola(s.b.ma, 5, 1.2); k = sm(0, D_[20], t); return (0, -14-10*k, 8), (0, 150, 6), 47, 0
     def estilo(s, t): p = s.ps(t); E = mezcla({a: b for a, b in ALBA.items() if a != 'cirros'}, TARDE, .75); return {**E, 'sol': None, 'gan': 1.3, 'suaves': (20, 70), 'sin_rim': (20, 70), 'niebla': (150, 900, .4), 'emk': 1.2, 'brillos': [(tuple(p), (34, 60, 30), '#ffb84a', .8)]}
     def post(s, x, t, p): return x*(1-sm(D_[20]-.5, D_[20], t))
