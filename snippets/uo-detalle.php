@@ -129,6 +129,7 @@ body.dtn .dt-pi{padding:16px 18px!important}body.dtn .dt-pi>*{margin:0!important
 @media(min-width:941px){body.dtn .uo-offer .uo-deal{padding:24px!important}body.dtn .uo-deal-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr)!important;gap:28px!important;align-items:center}body.dtn{--dh:380px}body.dtn .uo-offer h1.uo-title{font-size:25px!important}body.dtn .uo-offer .uo-price-now{font-size:38px!important}body.dtn .uo-offer .uo-content,body.dtn .dt-pr,body.dtn .dt-pi{padding:26px 28px!important}body.dtn .dt-fi .o{flex-basis:196px}}
 @media(max-width:600px){body.dtn .dt-ac{padding-right:40px}}
 @media(max-width:940px){body.dtn .uo-deal-left{display:block!important}}
+@media(max-width:940px){body.dtn:has(.dt-co) .uo-deal-img{--dh:156px}}
 @media(max-width:380px){body.dtn{--dh:190px}body.dtn .uo-offer .uo-price-now{font-size:29px!important}}</style>
 <script data-no-optimize="1">(function(){var D=document,Q=function(s){return D.querySelector(s)},a=Q(".dt-ac");
 function L(){try{return JSON.parse(localStorage.getItem("uomv_g"))||{}}catch(e){return{}}}
