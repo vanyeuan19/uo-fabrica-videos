@@ -1,5 +1,5 @@
 /**
- * UO-PUBLI v1.0 (29 dic 2026) · Publicidad a los lados y abajo, con anuncio propio cuando Google no manda nada.
+ * UO-PUBLI v1.0.1 (29 dic 2026) · Publicidad a los lados y abajo, con anuncio propio cuando Google no manda nada.
  * Sergio, 29 dic 14:12-14:15: «a nosotros en los lados nos falta la publicidad… ni en la parte de abajo», «corrígelo todo».
  * - Portada: pone los dos laterales (computadora, desde 1630 px) y el de abajo. Resto del sitio: usa los espacios del plugin UltraOfertas Ad Manager.
  * - Si AdSense responde «unfilled» o no contesta, sale un anuncio propio (Anúnciate, canales, cashback). Nunca queda un hueco vacío.
@@ -24,7 +24,7 @@ function uopu_css() {
     . '.uopu-l{display:none}@media(min-width:1630px){.uopu-l{display:block;position:absolute;top:var(--uopu,0);bottom:0;width:160px}.uopu-l.i{left:-164px}.uopu-l.d{right:-164px}.uopu-l>div{text-align:center;position:sticky;top:96px;height:622px}.uopu-l small{display:block;height:18px;font-size:11.5px;line-height:14px;color:#5C6883;text-align:center}.uopu-l .uopu-c{height:600px}}@media(min-width:1910px){.uopu-l{width:300px}.uopu-l.i{left:-304px}.uopu-l.d{right:-304px}.uopu-l .uopu-c{padding:30px 26px}.uopu-l .uopu-c b{font-size:32px}.uopu-l .uopu-c span{font-size:18px}}'
     . '.uopu-l .uopu-c,.uopu-pie .uopu-p{display:none}.uopu-v .uopu-c{display:flex!important}.uopu-v ins{display:none!important}.uopu-pie{margin:26px 20px 0}.uopu-pie small{display:block;text-align:center;font-size:12px;color:#5C6883;margin-bottom:6px}'
     /* espacios del plugin en el resto del sitio */
-    . 'body .uo-ad-wrap.uopu-v{display:block!important}body .uo-ad-wrap.uopu-v :is(.uo-rep-link,.uo-pub-label){display:none!important}body .uo-ad-wrap.uopu-v:is(.uo-sky-left,.uo-sky-right){background:none!important;box-shadow:none!important;height:600px!important;max-height:none!important}@media(max-width:1559px){body .uo-ad-wrap.uopu-v:is(.uo-sky-left,.uo-sky-right){display:none!important}}@media(max-width:1023px){body .uo-ad-wrap.uopu-v:is(.uo-sky-left,.uo-sky-right){display:none!important}}</style>';
+    . 'html body .uo-ad-wrap.uopu-v.uopu-v.uopu-v.uopu-v{display:block!important}html body .uo-ad-wrap.uopu-v.uopu-v.uopu-v.uopu-v :is(.uo-rep-link,.uo-pub-label){display:none!important}html body .uo-ad-wrap.uopu-v.uopu-v.uopu-v.uopu-v:is(.uo-sky-left,.uo-sky-right){background:none!important;box-shadow:none!important;height:600px!important;max-height:none!important}@media(max-width:1559px){html body .uo-ad-wrap.uopu-v.uopu-v.uopu-v.uopu-v:is(.uo-sky-left,.uo-sky-right){display:none!important}}@media(max-width:1023px){html body .uo-ad-wrap.uopu-v.uopu-v.uopu-v.uopu-v:is(.uo-sky-left,.uo-sky-right){display:none!important}}</style>';
 }
 /* portada: laterales y pie. El pie sustituye al bloque .ad de siempre */
 function uopu_ins($s, $f = '') { return current_user_can('manage_options') ? '' : '<ins class="adsbygoogle" style="display:' . ($f !== '' ? 'inline-block;' . $f : 'block') . '" data-ad-client="ca-pub-5638837424556063" data-ad-slot="' . $s . '"' . ($f === '' ? ' data-ad-format="auto" data-full-width-responsive="true"' : '') . '></ins>'; }
@@ -37,7 +37,7 @@ add_action('uomv_inicio_fin', function () {
 <script id="uopu-j">(function(){var D=document,W=window,L=[].slice.call(D.querySelectorAll(".uopu-l>div")),P=D.querySelector(".uopu-pie"),V=P.parentElement,c=V.querySelector(".cc"),y=0,A=[];
 if(getComputedStyle(V).position==="static")V.style.position="relative";
 function mide(){if(!V.offsetHeight){D.documentElement.style.setProperty("--uoblanco","0px");return}var t=c&&c.offsetHeight?c.offsetTop+c.offsetHeight+22:0;V.style.setProperty("--uopu",t+"px");D.documentElement.style.setProperty("--uoblanco",Math.round(V.getBoundingClientRect().top+scrollY+t-22)+"px")}
-mide();addEventListener("resize",mide);addEventListener("load",mide);addEventListener("hashchange",function(){setTimeout(mide,60)});if(W.ResizeObserver&&c){var o=new ResizeObserver(mide);[].forEach.call(V.children,function(x){if(x.compareDocumentPosition(c)&4||x===c)o.observe(x)})}
+mide();addEventListener("resize",mide);addEventListener("load",mide);addEventListener("hashchange",function(){setTimeout(mide,60)});if(W.ResizeObserver&&c){var o=new ResizeObserver(mide);o.observe(V)}
 function propio(b){b.classList.add("uopu-v")}
 function vigila(b){var i=b.querySelector("ins");if(!i)return propio(b);var f=0,m=new MutationObserver(ve);function ve(){var s=i.getAttribute("data-ad-status");if(s==="unfilled"||s==="unfill-optimized")propio(b);else if(s==="filled"){b.classList.remove("uopu-v");m.disconnect()}}m.observe(i,{attributes:true,attributeFilter:["data-ad-status"]});setTimeout(function(){if(!i.getAttribute("data-ad-status"))propio(b)},6000);A.push(b)}
 function lib(){if(y)return;y=1;var j=D.createElement("script");j.async=true;j.crossOrigin="anonymous";j.src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5638837424556063";j.onerror=function(){A.forEach(propio)};D.head.appendChild(j)}
@@ -45,7 +45,7 @@ function pide(b){vigila(b);var i=b.querySelector("ins");if(!i)return;if(b!==P&&b
 /* un hueco se pide solo si se ve: los laterales no existen en pantallas chicas. En orden, porque push() llena el primer ins libre */
 var Q=L.filter(function(b){return b.offsetWidth>0});L.forEach(function(b){if(Q.indexOf(b)<0){var i=b.querySelector("ins");if(i)i.remove();propio(b)}});
 function ya(b){if(!("IntersectionObserver"in W))return pide(b);new IntersectionObserver(function(x,o){if(!x[0].isIntersecting)return;o.disconnect();var k=Q.concat(P),n=k.indexOf(b);if(b===P){k.forEach(function(z){if(!z._p){z._p=1;pide(z)}})}else if(!b._p){Q.forEach(function(z){if(!z._p){z._p=1;pide(z)}})}},{rootMargin:"500px"}).observe(b)}
-Q.concat(P).forEach(ya)})()</script>
+Q.concat(P).forEach(function(b){b.querySelector("ins")?ya(b):(b._p=1,propio(b))})})()</script>
 J;
 }, 5);
 /* resto del sitio: los espacios del plugin */
