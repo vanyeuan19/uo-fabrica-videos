@@ -1,0 +1,77 @@
+{
+    "plantilla": "top4",
+    "color": "#ff7a00",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precios y promociones al momento de publicar; pueden cambiar.",
+    "tts": "gemini",
+    "voz_edge": "es-MX-JorgeNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "kicker": "GRAN BARATA",
+            "titulo": "TU TARJETA",
+            "detalle": "te ahorra todavía más",
+            "voz": "Esta Gran Barata, tu tarjeta te puede ahorrar todavía más. Mira cuánto te queda cada oferta pagando con el banco correcto.",
+            "sub": "Esta Gran Barata tu tarjeta te ahorra todavía más. Mira cuánto te queda cada oferta"
+        },
+        {
+            "tipo": "item",
+            "n": 1,
+            "img": "img_0.jpg",
+            "nombre": "Samsung Galaxy S26 Ultra 512GB Negro",
+            "antes": 20559,
+            "precio": 20209,
+            "pct": 2,
+            "tienda": "Amazon + Kueski Pay",
+            "codigo": "Cupón KUESKI30",
+            "voz": "Samsung Galaxy S26 Ultra 512GB Negro ya está en oferta en 20,559 pesos. Con tarjeta Kueski Pay te descuentan 350 pesos más y te queda en 20,209.",
+            "sub": "Samsung Galaxy S26 Ultra 512GB Negro: $20,559 → $20,209 con Kueski Pay"
+        },
+        {
+            "tipo": "item",
+            "n": 2,
+            "img": "img_1.jpg",
+            "nombre": "Tayga Barra Z Curva Fitness Peso",
+            "antes": 2720,
+            "precio": 2370,
+            "pct": 13,
+            "tienda": "Amazon + Kueski Pay",
+            "codigo": "Cupón KUESKI30",
+            "voz": "Tayga Barra Z Curva Fitness Peso ya está en oferta en 2,720 pesos. Con tarjeta Kueski Pay te descuentan 350 pesos más y te queda en 2,370.",
+            "sub": "Tayga Barra Z Curva Fitness Peso: $2,720 → $2,370 con Kueski Pay"
+        },
+        {
+            "tipo": "item",
+            "n": 3,
+            "img": "img_2.jpg",
+            "nombre": "Oster Vaporizador Pedestal 1.8L",
+            "antes": 1199,
+            "precio": 849,
+            "pct": 29,
+            "tienda": "Amazon + Kueski Pay",
+            "codigo": "Cupón KUESKI30",
+            "voz": "Oster Vaporizador Pedestal 1.8L ya está en oferta en 1,199 pesos. Con tarjeta Kueski Pay te descuentan 350 pesos más y te queda en 849.",
+            "sub": "Oster Vaporizador Pedestal 1.8L: $1,199 → $849 con Kueski Pay"
+        },
+        {
+            "tipo": "item",
+            "n": 4,
+            "img": "img_3.jpg",
+            "nombre": "ANCEL Arrancador de Supercondensador 12V 700A",
+            "antes": 3297.45,
+            "precio": 2947.45,
+            "pct": 11,
+            "tienda": "Amazon + Kueski Pay",
+            "codigo": "Cupón KUESKI30",
+            "voz": "ANCEL Arrancador de Supercondensador 12V 700A ya está en oferta en 3,297 pesos. Con tarjeta Kueski Pay te descuentan 350 pesos más y te queda en 2,947.",
+            "sub": "ANCEL Arrancador de Supercondensador 12V 700A: $3,297 → $2,947 con Kueski Pay"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Con qué banco pagas?",
+            "voz": "Haz la cuenta con tu tarjeta en la calculadora bancaria de ultraofertas punto eme equis. Abre cualquier oferta y te dice cuánto pagas. ¿Con qué banco pagas? Coméntalo.",
+            "sub": "Calcula con tu tarjeta en ultraofertas.mx. ¿Con qué banco pagas?"
+        }
+    ],
+    "voz": "Fenrir",
+    "audio_unico": "voz_completa.wav"
+}
