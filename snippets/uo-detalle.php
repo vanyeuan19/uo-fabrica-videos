@@ -49,17 +49,26 @@ function uodt_parecidas($id) {
     $h = array(); foreach ($l as $q) { if ($x = uodt_carta($q)) { $h[] = uomv_carta($x); } } return count($h) >= 2 ? '<section class="dt-pa"><h2>Ofertas parecidas</h2><div class="dt-fi" tabindex="0" role="group" aria-label="Ofertas parecidas">' . implode('', $h) . '</div></section>' : '';
 }
 /* un código de verdad: sin espacios y que no sea una palabra suelta mal leída (DEL, CORRESPONDIENTE…) */
+/* Reseñas viejas con etiquetas que la IA inventó ([ru_ideal], [ru_target]…) o con comillas rotas: se veían como código. Se arreglan al mostrarlas; el texto guardado no cambia. */
+add_filter('the_content', function ($c) {
+    if (strpos($c, '[ru_') === false) { return $c; } global $shortcode_tags;
+    $c = preg_replace_callback('/\[ru_audience\s[^\]]*\]/', function ($m) { return strpos($m[0], '&quot;') === false ? $m[0] : preg_replace(array('/(?:&quot;|")\s+who_not=(?:&quot;|")+/', '/(?:&quot;)+"?\s*\]$/'), array('" who_not="', '"]'), $m[0]); }, $c);
+    $c = preg_replace_callback('/\[(ru_[a-z_]+)\](.*?)\[\/\1\]/s', function ($m) use ($shortcode_tags) { if (isset($shortcode_tags[$m[1]])) { return $m[0]; } $t = trim(preg_replace('/^(ideal para|no es para)\s*:\s*/iu', '', trim(wp_strip_all_tags($m[2])))); return $t === '' ? '' : "\x01" . (preg_match('/(^ru_|_)(no|not|notideal|notarget|avoid|bad|negative|es)$|not_|_no_|notideal|notarget/', $m[1]) ? 'n' : 's') . "\x02" . mb_strtoupper(mb_substr($t, 0, 1)) . mb_substr($t, 1) . "\x03"; }, $c);
+    if (strpos($c, "\x01") !== false) { foreach (array('s' => 'Te conviene si…', 'n' => 'Mejor busca otra opción si…') as $k => $h) { $c = preg_replace_callback("/(?:\x01$k\x02[^\x03]*\x03\\s*)+/", function ($m) use ($h) { preg_match_all("/\x02([^\x03]*)\x03/", $m[0], $q); return '<h3>' . $h . '</h3>' . (count($q[1]) > 1 ? '<ul><li>' . implode('</li><li>', $q[1]) . '</li></ul>' : '<p>' . $q[1][0] . '</p>'); }, $c); }
+        $c = preg_replace('/\[ru_audience\](.*?)\[\/ru_audience\]/s', '$1', $c); }
+    return preg_replace_callback('/\[\/?(ru_[a-z_]+)[^\]]*\]/', function ($m) use ($shortcode_tags) { return isset($shortcode_tags[$m[1]]) ? $m[0] : ''; }, $c);
+}, 4);
 /* Cupones viejos (Sergio, 29 dic 10:50: «si están muy viejos y ya están expirados, ¿para qué lo tenemos?»): cada día se quitan los de fecha pasada, los de ofertas vencidas, los de más de 30 días y los mal leídos. El valor queda guardado en _uo_cupon_viejo. Apagar: uodt_cup_off=1 */
 function uodt_cupon_limpia() {
     if (get_option('uodt_cup_off')) { return 0; } global $wpdb; $n = 0; $hoy = current_time('Y-m-d');
     foreach ((array) $wpdb->get_results("SELECT p.ID, DATE(p.post_date) d, m.meta_value c FROM {$wpdb->postmeta} m JOIN {$wpdb->posts} p ON p.ID=m.post_id WHERE m.meta_key='rehub_offer_product_coupon' AND m.meta_value<>'' AND p.post_type='post' AND p.post_status IN ('publish','draft') LIMIT 1500") as $r) {
-        $f = substr((string) get_post_meta($r->ID, 'rehub_offer_coupon_date', true), 0, 10); $f = preg_match('/^20\d\d-\d\d-\d\d$/', $f) ? $f : ''; if ($f >= $hoy && $f !== '' && uodt_cupon($r->c) !== '') { continue; }
+        $f = substr((string) get_post_meta($r->ID, 'rehub_offer_coupon_date', true), 0, 10); $f = preg_match('/^20\d\d-\d\d-\d\d$/', $f) ? $f : ''; if ($f >= $hoy && $f !== '' && uodt_cupon($r->c) !== '' || preg_match('/bancari/iu', $r->c)) { continue; }
         if (uodt_cupon($r->c) !== '' && $f === '' && get_post_meta($r->ID, 're_post_expired', true) !== '1' && strtotime($r->d) > time() - 30 * DAY_IN_SECONDS) { continue; }
         update_post_meta($r->ID, '_uo_cupon_viejo', $r->c); update_post_meta($r->ID, 'rehub_offer_product_coupon', ''); clean_post_cache($r->ID); $n++; }
     return $n;
 }
 add_action('uodt_cup', 'uodt_cupon_limpia'); add_action('init', function () { if (!wp_next_scheduled('uodt_cup')) { wp_schedule_event(strtotime('tomorrow 10:20'), 'daily', 'uodt_cup'); } });
-function uodt_cupon($c) { $c = trim((string) $c); if (!preg_match('/^[A-Za-z0-9_\-]{4,30}$/', $c) || preg_match('/^(correspondiente|cupon|codigo|descuento|oferta|promocion|aplica|tienda|envio|gratis|desde|hasta|para|pagina|producto|automatico|ninguno)$/i', $c)) { return ''; } return preg_match('/\d/', $c) || $c === strtoupper($c) ? $c : ''; }
+function uodt_cupon($c) { $c = trim((string) $c); if (!preg_match('/^[A-Za-z0-9_\-]{4,30}$/', $c) || preg_match('/bancari|banco|combinab|acumulab|vendedor/i', $c) /* BANCARIO es la marca de promos bancarias, no un código */ || preg_match('/^(correspondiente|cupon|codigo|descuento|oferta|promocion|aplica|tienda|envio|gratis|desde|hasta|para|pagina|producto|automatico|ninguno)$/i', $c)) { return ''; } return preg_match('/\d/', $c) || $c === strtoupper($c) ? $c : ''; }
 function uodt_arma($b) {
     $o = $b; $id = (int) get_queried_object_id(); $D = uodt_datos($id); $e = 'esc_html'; if (strpos($b, '<div class="uo-cta-zone') === false || strpos($b, '<div class="uo-price-row">') === false || strpos($b, '<h1 class="uo-title">') === false || strpos($b, '<div class="uo-card uo-content">') === false) { return $o; }
     $rel = uodt_saca($b, '<div class="related_articles'); uodt_saca($b, '<div class="uo-deal-top">'); uodt_saca($b, '<div class="uo-verif">'); $no = uodt_saca($b, '<div class="uom5n"'); uodt_saca($b, '<div class="uo-avail">'); uodt_saca($b, '<div class="uo-act-row">');
