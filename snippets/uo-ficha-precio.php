@@ -1,5 +1,5 @@
 /**
- * UO-FICHA-PRECIO v1.0.1 (29 dic 2026) · Página de un producto del monitor: «Historial y alerta» (/ofertas/?ver=alertas&pr=…)
+ * UO-FICHA-PRECIO v1.0.2 (29 dic 2026) · Página de un producto del monitor: «Historial y alerta» (/ofertas/?ver=alertas&pr=…)
  * Sergio, 29 dic 08:07: «En el monitor de ofertas, cuando se le pica algún producto en historial y alerta, se ve así. ¿Puedes mejorarlo todo esa sección, por favor?»
  * Solo pinta. Claves, enlaces, calificación, alta de alertas y avisos siguen siendo del 854. La llama el 652 cuando la dirección trae «pr».
  * - Amazon: sin historial ni precio de hace más de un día (sus reglas).
@@ -38,6 +38,8 @@ function uofp_historial($r, $h, $p) {
     $n = count($h); $f = 4 - $n; $o = '<section class="c hi"><h2>Historial de precio</h2>';
     if ($n < 2) { return $o . '<div class="po"><div class="pa" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div><p><b>' . ($n ? 'Lo seguimos desde el ' . esc_html(uofp_fecha($h[0]['d'])) : 'Empezamos a seguirlo') . '</b>Todavía hay un solo precio. Con 4 días distintos te diremos si está barato o caro.</p></div></section>'; }
     $v = array_map('floatval', array_column($h, 'p')); $a = min($v); $b = max($v); $m = array_sum($v) / $n; $t0 = strtotime($h[0]['d']); $tf = max($t0 + DAY_IN_SECONDS, strtotime(current_time('Y-m-d'))); $lo = $a; $hi = $b; if ($hi - $lo < .04 * $hi) { $z = .03 * $hi; $lo -= $z; $hi += $z; }
+    if ($b - $a < 1) { $k = ''; for ($i = 0; $i < 4; $i++) { $k .= '<i' . ($i < $n ? ' class="on"' : '') . '></i>'; }
+        return $o . '<div class="po">' . ($f > 0 ? '<div class="pa" aria-hidden="true">' . $k . '</div>' : '') . '<p><b>Sin cambios: ' . esc_html(uomon4_m($a)) . '</b>Es lo que ha costado los ' . $n . ' días que lo hemos revisado, desde el ' . esc_html(uofp_fecha($t0)) . '.' . ($f > 0 ? ' ' . ($f === 1 ? 'Con un día más' : 'Con ' . $f . ' días más') . ' te diremos si está barato o caro.' : '') . '</p></div></section>'; }
     $X = function ($t) use ($t0, $tf) { return 100 * ($t - $t0) / ($tf - $t0); }; $Y = function ($q) use ($lo, $hi) { return 10 + 80 * (1 - ($q - $lo) / ($hi - $lo)); }; $d = ''; $J = array();
     foreach ($h as $i => $x) { $px = round($X(strtotime($x['d'])), 2); $py = round($Y($v[$i]), 2); $d .= ($i ? 'H' . $px . 'V' . $py : 'M' . $px . ' ' . $py); $J[] = array($px, $py, uomon4_m($v[$i]), date_i18n('j M', strtotime($x['d']))); }
     $ul = end($v); if (abs($ul - $p) >= .01) { $d .= 'H100V' . round($Y(max($lo, min($hi, $p))), 2); } else { $d .= 'H100'; }
