@@ -1,0 +1,48 @@
+{
+ "_ref": [
+  "banco",
+  "chema"
+ ],
+ "01": {
+  "mos": 4.003,
+  "viva": 5.25,
+  "texto": 1.0,
+  "oye": " ¿Todos formaditos?  Esto es una provocación.",
+  "dur": 2.99
+ },
+ "02": {
+  "mos": 4.215,
+  "viva": 5.61,
+  "texto": 1.0,
+  "oye": " y mi desorden, quien lo autorizó a irse.",
+  "dur": 2.94
+ },
+ "03": {
+  "mos": 4.14,
+  "viva": 5.37,
+  "texto": 1.0,
+  "oye": " ¿Tranquilo, frasquito?  Esto es pura ciencia.",
+  "dur": 3.45
+ },
+ "04": {
+  "mos": 3.999,
+  "viva": 5.22,
+  "texto": 1.0,
+  "oye": " Confirmado, la gravedad sigue trabajando.",
+  "dur": 3.2
+ },
+ "05": {
+  "mos": 4.28,
+  "viva": 4.95,
+  "texto": 1.0,
+  "oye": " ¿Y estos cajones?  Mi oficina, por fin.",
+  "dur": 3.61
+ },
+ "06": {
+  "mos": 4.428,
+  "viva": 5.95,
+  "texto": 1.0,
+  "oye": " horario de atención, después de mi siesta, o sea, nunca.",
+  "dur": 4.74
+ }
+}
