@@ -966,9 +966,16 @@
             "n": 1,
             "ok": 1,
             "t": "2026-12-29 20:30"
+        },
+        "862": {
+            "k": "95f8e0522023a7b102061fb178c69413",
+            "n": 1,
+            "ok": 1,
+            "t": "2026-12-30 11:30"
         }
     },
     "registro": [
+        "2026-12-29 18:00 · #862 programado",
         "2026-12-28 18:11 · #861 programado",
         "2026-12-28 18:06 · #860 programado",
         "2026-12-28 18:00 · #860 programado",
@@ -992,7 +999,6 @@
         "2026-12-27 20:11 · #512 programado",
         "2026-12-27 19:51 · #511 programado",
         "2026-12-27 19:37 · #512 voz: lista",
-        "2026-12-27 19:32 · #512 voz: ERROR voz: gemini-2.5-flash-preview-tts: 429 | gemini-3.1-flash-tts-preview: 429 | gemini-2.5-pro-preview-tts: 429",
-        "2026-12-27 19:28 · #511 voz: lista"
+        "2026-12-27 19:32 · #512 voz: ERROR voz: gemini-2.5-flash-preview-tts: 429 | gemini-3.1-flash-tts-preview: 429 | gemini-2.5-pro-preview-tts: 429"
     ]
 }
