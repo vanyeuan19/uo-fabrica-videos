@@ -1,5 +1,5 @@
 /**
- * UO-FICHA-PRECIO v1.1 (29 dic 2026) · Página de un producto del monitor: «Historial y alerta» (/ofertas/?ver=alertas&pr=…)
+ * UO-FICHA-PRECIO v1.1.1 (29 dic 2026) · Página de un producto del monitor: «Historial y alerta» (/ofertas/?ver=alertas&pr=…)
  * Sergio, 29 dic 08:07: «En el monitor de ofertas, cuando se le pica algún producto en historial y alerta, se ve así. ¿Puedes mejorarlo todo esa sección, por favor?»
  * Solo pinta. Claves, enlaces, calificación, alta de alertas y avisos siguen siendo del 854. La llama el 652 cuando la dirección trae «pr».
  * - Amazon: sin historial ni precio de hace más de un día (sus reglas).
@@ -96,7 +96,7 @@ function uofp_pinta($q) {
 }
 function uofp_pie() { /* 29 dic 08:49, Sergio: «se ve raro como puro texto» */
     $u = get_current_user_id(); $n = 0; if ($u) { global $wpdb; $n = (int) $wpdb->get_var($wpdb->prepare("SELECT COUNT(*) FROM " . uomon4_t() . " WHERE channel IN ('uo_web','uo_mail') AND usr=%d AND confirmed=1 AND unsubscribed=0", $u)); }
-    $f = '<svg class="fl" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M9.500 6l6 6-6 6"/></svg>'; $d = !$u ? 'Entra a tu cuenta para verlas' : ($n ? ($n === 1 ? 'Tienes 1 activa' : 'Tienes ' . $n . ' activas') . ' por correo o aquí' : 'Aún no tienes por correo o aquí');
+    $f = '<svg class="fl" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M9.500 6l6 6-6 6"/></svg>'; $d = !$u ? 'Entra a tu cuenta para verlas' : ($n ? ($n === 1 ? 'Tienes 1 activa' : 'Tienes ' . $n . ' activas') . ' por correo o aquí' : 'Ninguna activa por correo o aquí');
     return '<nav class="c pi" aria-label="Más sobre tus alertas"><a href="' . esc_url($u ? home_url('/ofertas/?ver=alertas') : home_url('/entrar/?ir=' . rawurlencode('/ofertas/?ver=alertas'))) . '"><span class="ci">' . uofp_ic('camp') . '</span><span class="tx"><b>Mis alertas</b><span>' . esc_html($d) . '</span></span>' . $f . '</a><a href="https://t.me/UltraOfertasMXBot" target="_blank" rel="noopener"><span class="ci">' . uofp_ic('tg') . '</span><span class="tx"><b>Crear alertas desde Telegram</b><span>Manda al bot el enlace del producto y tu precio</span></span>' . $f . '</a></nav>';
 }
 function uofp_css() { return '<style id="uofp-css">
