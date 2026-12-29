@@ -1,0 +1,78 @@
+{
+    "id": 32303,
+    "marca": "ASUS",
+    "modelo": "ASUS Vivobook 14",
+    "antes": 18999,
+    "precio": 9786.72,
+    "color": "#ff3d7f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/414kXeMYR1L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41j4-SCkfjL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41V+7IiEeyL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas laptop ligera y potente?",
+            "voz": "¿Buscas una laptop rápida y ligera para llevar a todos lados?",
+            "sub": "¿Buscas una laptop rápida y ligera para llevar a todos lados?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "ASUS Vivobook 14",
+            "detalle": "Intel Core 5 con 8GB RAM y 512GB SSD",
+            "voz": "Conoce la asus vivobook catorce con procesador intel core cinco, perfecta para estudiantes y profesionistas que buscan movilidad y gran desempeño.",
+            "sub": "Conoce la ASUS Vivobook 14 con procesador Intel Core 5, perfecta para estudiantes y profesionistas que buscan movilidad y gran desempeño."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Pantalla de 14 pulgadas",
+                    "FHD de 1920 por 1080 con acabado antirreflejo"
+                ],
+                [
+                    "",
+                    "Rendimiento moderno",
+                    "Intel Core 5 con 8 GB de RAM y 512 GB SSD"
+                ],
+                [
+                    "",
+                    "Diseño resistente",
+                    "Solo 1.40 kg con certificación militar"
+                ]
+            ],
+            "voz": "Pesa solo uno punto cuarenta kilogramos. Cuenta con pantalla de catorce pulgadas con antireflejo y procesador intel core cinco con inteligencia artificial.",
+            "sub": "Pesa solo 1.40 kg. Cuenta con pantalla de 14 pulgadas con antireflejo y procesador Intel Core 5 con inteligencia artificial."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Estudio",
+                "Oficina",
+                "Viajes"
+            ],
+            "voz": "Cómprala en ultra ofertas para renovar tu equipo de trabajo con inteligencia artificial y máxima portabilidad.",
+            "sub": "Cómprala en UltraOfertas para renovar tu equipo de trabajo con inteligencia artificial y máxima portabilidad."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba dieciocho mil novecientos noventa y nueve pesos. Hoy está en nueve mil setecientos ochenta y siete pesos. Te ahorras nueve mil doscientos doce.",
+            "sub": "Antes $18,999. Hoy $9,787. Te ahorras $9,212."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "tts": "edge",
+    "voz_edge": "es-MX-JorgeNeural"
+}
