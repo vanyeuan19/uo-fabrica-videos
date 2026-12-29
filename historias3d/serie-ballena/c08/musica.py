@@ -1,0 +1,10 @@
+lluvia(0, I[2], .9); viento([(0, .4), (I[2], .12), (I[18], .12), (I[18]+.5, .6), (FIN, .3), (FIN+.1, 0), (TOTAL, 0)]); pasos(X(1, .1), Z(1), .5, .12); misterio(I[1], X(4, 1.2), 1.); subida(I[2]+.05, 1., .35)
+[pon(fe, ballena(3.4, 38, 41, 38), q, .28) for q in (X(2, .2), X(9, .4), X(9, 3.6))]; [pon(fx, soplo(.9, 300, 900, .5), q, .3) for q in (X(4, .1), X(4, 1.1))]
+[pon(eco, camp(m, 1.6), X(4, 1.2+a), .12) for a, m in ((0, 81), (.12, 86))]; platica(I[5], X(6, 1.0), .8, ACA, 1.0); pon(fx, soplo(.55, 500, 2400, .8), X(6, 1.1), .5); pon(fx, fil(rng.normal(size=int(.35*SR)), 900, 7000)*np.exp(-tt(.35)*12), X(6, 1.75), .7); glu(X(6, 1.76), 3, .15, 900)
+[pon(eco, camp(m, 1.8), X(6, 1.9+.09*i), .11, (-.5, .5)[i % 2]) for i, m in enumerate((74, 78, 81, 86, 83, 90, 86, 93))]; acorde(X(6, 1.9), 2.4, .8); alegre(I[7], Z(7), .7); triste(X(8, .1), Z(10), .8, ((46, 58, 62, 65), (43, 55, 58, 62), (50, 57, 60, 65), (45, 57, 61, 64)))
+def juego(a, b, c, ini, per, g=1.):
+    q = a+ini; i = 0
+    while q < b-.1: pon(eco, camp((81, 74)[i % 2], 1.4), q, .13*g); pon(fx, soplo(per/2*.9, *((500, 1800) if i % 2 == 0 else (1800, 500)), .5), q, .22*g); pon(eco, tepo((62, 57)[i % 2]), q, .18*g); q += per/2; i += 1
+juego(I[11], Z(11), 0, .2, 1.9); pon(eco, cuerdas([50, 57, 62, 66], 4.4, .8, .8, 1900), I[11], .30); [pon(seco, marimba(m), X(11, .2+.2375*i), .10, .3*(-1)**i) for i, m in enumerate((74, 78, 81, 78, 76, 79, 83, 79, 74, 78, 81, 86, 83, 81, 78, 76))]
+alegre(I[12], Z(13), .6); juego(I[13], Z(13), 0, .1, 2.2, .8); platica(X(14, .1), Z(15), .75, ACA, 1.3); subida(X(16, 1.2), 1.1, .5); alegre(X(16, 1.2), X(17, .5), .6); acorde(X(17, .3), Z(17)-X(17, .3)+.2, .8); pon(eco, coro([62, 66, 69, 74], Z(17)-I[17], .8, .9), I[17], .5); [pon(eco, camp(m, 2.), X(17, .8+.4*i), .11) for i, m in enumerate((86, 83, 81, 78, 74, 71, 69, 66, 62))]
+CORTE.append((X(18, .05), .45)); pon(fx, golpazo(3.0), X(18, .68), 1.3); pon(eco, camp(33, 3.5), X(18, .68), .5); pon(fx, fil(rng.normal(size=int(1.6*SR)), 60, 1200)*np.exp(-tt(1.6)*2.2), X(18, .68), 1.0); tension(X(18, .7), FIN, 1.); lejos(X(18, 1.4), 53, 1.6, .7); pon(seco, tambor(1, 46), X(19, .45), .5)

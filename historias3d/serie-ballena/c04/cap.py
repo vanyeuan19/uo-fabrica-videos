@@ -83,7 +83,6 @@ class C10(C1):   # trueno: la trajinera se parte
         if i in (0, 1): return T.impacto(x, '#1a1450', '#fffbe8', .5, .45, t)
         if i in (2, 3): return T.impacto(x, '#4a3aa8', '#fff6d0', .5, .45, t, True)
         return T.lineas(x, .5, .5, t, T.H('#ffffff'), 60, .36, .6*(1-sm(.6, 1.3, t))) if i > 3 else x
-TORM = {**NUBE, 'trazo': '#1c1450', 'sombra': '#5a50a8', 'media': '#9a90dc', 'claro': '#f4f0ff', 'niebla': (7, 40, .85), 'nieblac': '#7a70c0', 'cielo': [(-1, '#4a409a'), (-.1, '#6a60b8'), (.4, '#8a80d0'), (1, '#5a50a8')], 'pal': {20: ('#5a50a4', '#8a80cc', '#d4ccf8', '#6e64b8')}, 'gan': 1.4}
 class C11(C1):   # colgada del rebozo que se deshila
     est = TORM; luz = (-.45, -.60, .65)
     def fx(s, t): return .16*sin(2.3*t)

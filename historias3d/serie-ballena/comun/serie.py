@@ -341,3 +341,63 @@ def hoyo(x, cx, cy, a, b, col, k):
     """hueco brillante con orilla suave"""
     if k <= 0: return x
     h, w = x.shape[:2]; Y, X_ = np.mgrid[0:h, 0:w]; an = np.arctan2((Y/h-cy)/b, (X_/w-cx)/a); r_ = np.hypot((X_/w-cx)/a, (Y/h-cy)/b)/(1+.10*np.sin(5*an+1)+.06*np.sin(9*an)); m = np.clip((1.0-r_)/.10, 0, 1); g = np.exp(-np.maximum(0, r_-1)*2.4)*.55; q = np.maximum(m, g)[..., None]*min(1, k); return x*(1-q)+np.asarray(T.H(col))*q
+def cama(p=(0, .9, 0), idx=58):
+    x, y, z = p; M_ = mat('#7a4228'); caja('cama', (x, y, z+.28), (1.0, 1.9, .12), M_, idx); [caja('patac', (x+a*.44, y+b*.88, z+.22), (.09, .09, .44 if b < 0 else 1.0), M_, idx) for a in (-1, 1) for b in (-1, 1)]; caja('cabec', (x, y+.90, z+.72), (.9, .06, .40), M_, idx); caja('colchon', (x, y, z+.42), (.92, 1.78, .16), mat('#fff1da'), idx+1); q = N.ico(3); obj('almohada', q[0]*V(.34, .20, .09)+V(x, y+.62, z+.57), q[1], mat('#fbe3bd'), idx+1)
+    u = np.linspace(-1, 1, 15); w = np.linspace(-.92, .25, 13); v = [(x+a*(.50+.05*sin(6*b)), y+b, z+.52+.03*sin(5*a+3*b)-.16*max(0, abs(a)-.86)/.14+(.10*math.exp(-((b-.25)/.10)**2))) for b in w for a in u]; obj('cobija', v, [(i*15+j, i*15+j+1, (i+1)*15+j+1, (i+1)*15+j) for i in range(12) for j in range(14)], mat('#c4246f'), idx+2)
+def sombrilla(M, e=1., idx=94, col=('#e0453a', '#ffe9c0')):
+    """sombrilla abierta: mango en el origen de M, apunta a +Z"""
+    n = 24; a = np.arange(n+1)*2*pi/n; v = []; L = [(.02, 1.18), (.22, 1.13), (.42, 1.02), (.60, .84)]
+    for r, z in L: k = 1-.07*(np.abs(np.sin(a*4)) if r > .3 else 0); v.append(np.stack([r*k*np.cos(a), r*k*np.sin(a), np.full(n+1, z)+(.03*np.abs(np.sin(a*4)) if r > .5 else 0)], -1))
+    v = np.vstack(v)*e; k = n+1
+    for c in (0, 1): F = [(i*k+j, i*k+j+1, (i+1)*k+j+1, (i+1)*k+j) for i in range(3) for j in range(n) if (j//3) % 2 == c]; rig('sombrilla', v, F, mat(col[c]), idx+c, M)
+    rtubo('palo', [(0, 0, -.12*e), (0, 0, .5*e), (0, 0, 1.24*e)], .016*e, mat('#5a3040'), idx+2, M)
+SEP = {**BASE, 'trazo': '#3a2418', 'pielt': (1., 1.08, 1.12), 'sombra': '#a08468', 'media': '#d8bc90', 'claro': '#fff2d0', 'rimc': '#fff2d0', 'rimk': .2, 'gan': 1.45, 'sol': None, 'niebla': (9, 70, .75), 'nieblac': '#c8a87c', 'estrellas': 0, 'cirros': None, 'cielo': [(-1, '#a88a62'), (.05, '#d0b088'), (.4, '#a88a62'), (1, '#806444')], 'pal': {20: ('#8a6c4c', '#b89870', '#ecd8a8', '#a0825c')}, 'suaves': (20, 70, 76), 'sin_rim': (20, 70, 76), 'corte': (.12, .16), 'corte2': (.60, .66)}
+def sepia(x, k=.86):
+    """tinta de recuerdo"""
+    g = x@np.array([.30, .58, .12]); s_ = np.stack([g*1.10+.04, g*.90+.02, g*.66], -1); h, w = x.shape[:2]; Y, X_ = np.mgrid[0:h, 0:w]; v = np.clip(1.25-1.0*np.hypot((X_/w-.5)*1.1, (Y/h-.5)*1.0)**1.6*2.0, .35, 1)[..., None]; return (x*(1-k)+s_*k)*v+(1-v)*np.array([.10, .06, .03])
+TORM = {**NUBE, 'trazo': '#1c1450', 'sombra': '#5a50a8', 'media': '#9a90dc', 'claro': '#f4f0ff', 'niebla': (7, 40, .85), 'nieblac': '#7a70c0', 'cielo': [(-1, '#4a409a'), (-.1, '#6a60b8'), (.4, '#8a80d0'), (1, '#5a50a8')], 'pal': {20: ('#5a50a4', '#8a80cc', '#d4ccf8', '#6e64b8')}, 'gan': 1.4}
+# ---------- la Chispa ----------
+class Chispa:
+    """cría de ballena, lisa. M(t): matriz (mira a -Y, mide ~2.2 de largo con escala 1); pose(t) -> ojo, mira, aleta, cola, boca, estrella"""
+    def __init__(s, M, pose=lambda t: {}, idx=500, estrella=None):
+        s.M, s.po = M, pose; el = G.el; PIEL, PAN, INK = mat('#a9dcf2'), mat('#fff3fb'), mat('#140a30', luz=1.)
+        cu = lambda X, Y, Z: G.su(G.su(el(X, Y, Z, (0, -.22, .02), (.62, .74, .56)), el(X, Y, Z, (0, .48, .04), (.42, .72, .36)), .22), el(X, Y, Z, (0, 1.05, .12), (.15, .50, .13)), .16)
+        v, F, n = G.esc_(cu, (-.8, .8, -1.1, 1.7, -.7, .75), 110); G.malla('chcuerpo', v, F, n, PIEL, idx, M)
+        v, F, n = G.esc_(lambda X, Y, Z: np.maximum(cu(X, Y, Z)-.008, Z-(-.10-.10*np.clip((-Y-.2)/.7, 0, 1)+.16*np.clip((Y-.1)/.9, 0, 1))), (-.8, .8, -1.1, 1.5, -.7, .3), 110); G.malla('chpanza', v, F, n, PAN, idx+1, M)
+        for i in range(5):   # pliegues
+            x = -.26+.13*i; P_ = [V(x*(1-.25*u), -.80+.62*u, 0) for u in np.linspace(0, 1, 9)]
+            for q in P_: z = -.7; 
+            q = []
+            for p_ in P_:
+                zz = np.linspace(-.72, 0, 160); d = cu(np.full(160, p_[0]), np.full(160, p_[1]), zz); k = np.argmax(d < 0); q.append(V(p_[0], p_[1], zz[k]-.012))
+            rtubo('chpliegue', q, .008, mat('#b3a6dc'), idx+2, M, 6)
+        yf = lambda x, z: (lambda yy: yy[np.argmax(cu(np.full(300, x), yy, np.full(300, z)) < 0)])(np.linspace(-1.2, 0, 300))
+        q = [V(x, yf(x, z)-.006, z) for x in np.linspace(-.40, .40, 21) for z in (-.235+.42*x*x,)]; rtubo('chboca', q, np.r_[.004, np.full(19, .015), .004], INK, idx+3, M, 8)
+        def oj(l, r, e_, dx=0, dz=0, px=0):
+            x, z = l*.40, .045; y = yf(x, z); no = nm_(V(l*.72, -1, .10)); a = nm_(np.cross((0, 0, 1.), no)); b = np.cross(no, a); w = np.arange(30)*2*pi/30
+            def f(t):
+                p = s.po(t); o = p.get('ojo', 1); mi = p.get('mira', (0, 0)); m = M(t); c = V(x, y, z)+no*e_+a*(dx+px*mi[0])+b*((dz+px*mi[1])*o); L_ = c+np.cos(w)[:, None]*a*r[0]+np.sin(w)[:, None]*b*r[1]*max(.07, o); return L_@m[:3, :3].T+m[:3, 3]
+            return f
+        for l in (-1, 1):
+            for nm, r, e_, m_, i, dx, dz, px in (('n', (.150, .172), .034, INK, 4, 0, 0, 0), ('b', (.132, .154), .038, mat('#fff7ea'), 5, 0, 0, 0), ('i', (.112, .132), .042, mat('#ffb63a'), 6, 0, -.008, .03), ('p', (.080, .098), .046, INK, 7, 0, -.004, .035), ('l', (.032, .036), .050, mat('#ffffff', luz=1.2), 8, -.034, .045, .02), ('l2', (.014, .016), .050, mat('#ffffff', luz=1.2), 8, .030, -.045, .02)): din('cho'+nm, oj(l, r, e_, dx, dz, px), m_, [tuple(range(30))], idx+i, 'personas')
+            x, z = l*.47, -.13; y = yf(x, z); no = nm_(V(l*1.1, -1, -.05)); a = nm_(np.cross((0, 0, 1.), no)); b = np.cross(no, a); w = np.arange(20)*2*pi/20; rig('chrubor', V(x, y, z)+no*.012+np.cos(w)[:, None]*a*.055+np.sin(w)[:, None]*b*.030, [tuple(range(20))], mat('#f08ac0'), idx+9, M)
+            v, F = N.ico(3); al = v*V(.34, .155, .035); al[:, 0] += .30; al[:, 1] += .30*np.clip(al[:, 0], 0, 1)**1.6; al[:, 0] *= l
+            def Ma(t, l=l): a_ = s.po(t).get('aleta', .2*sin(2*t)); return M(t)@Mt((l*.48, -.02, -.16), 0, -l*(-.35+a_), 0)
+            rig('chaleta', al, F if l > 0 else F[:, ::-1], PIEL, idx+10, Ma, True); co = v*V(.30, .16, .035); co[:, 0] += .24; co[:, 1] += .55*np.clip(co[:, 0], 0, 1)**1.3; co[:, 0] *= l; s_ = lambda t: M(t)@Mt((0, 1.45, .13), 0, 0, 0)@np.block([[rotx(s.po(t).get('cola', .3*sin(2.4*t))), np.zeros((3, 1))], [np.zeros((1, 3)), 1]]); rig('chcola', co, F if l > 0 else F[:, ::-1], PIEL, idx+10, s_, True)
+            if estrella and l == estrella:   # estrella chueca bordada en la aleta
+                w = np.arange(10)*2*pi/10+pi/2+.18; r = np.where(np.arange(10) % 2, .035, .092)*(1+.10*np.sin(np.arange(10)*2.3)); P_ = np.stack([l*(.36+r*np.cos(w)), .10+r*np.sin(w), np.full(10, .040)], -1); s.es = rtubo('chestrella', np.vstack([P_, P_[:1]]), .012, mat('#5cffd0', luz=1.2), idx+12, Ma, 6)
+def chm(p, g=0, sube=0, rol=0, e=1.):
+    """matriz para la Chispa: giro, cabeceo (sube>0 levanta la nariz), ladeo, escala"""
+    m = np.eye(4); m[:3, :3] = AR3(g)@rotx(-sube)@roty(rol)*e; m[:3, 3] = p; return m
+CUE = {**BASE, 'trazo': '#0a0c30', 'pielt': (.92, 1.18, 1.5), 'sombra': '#2c3a90', 'media': '#5a7ad8', 'claro': '#c8e8ff', 'rimc': '#7ff0ff', 'rimk': .45, 'gan': 1.55, 'sol': None, 'niebla': (16, 120, .6), 'nieblac': '#1c3a8a', 'estrellas': 0, 'cirros': None, 'cielo': [(-1, '#101a58'), (0, '#1c3a8a'), (1, '#0c1040')], 'pal': {20: ('#141c60', '#24409a', '#4a86d8', '#1c2c80')}, 'suaves': (20, 70), 'sin_rim': (20, 70), 'corte': (.12, .16), 'corte2': (.60, .66), 'emk': 1.}
+def cueva(luzh=.0, sem=4, n=60, frente=True):
+    """cueva dentro de la panza de la nube; luzh = luz de los hongos (0 apagados). Devuelve los hongos"""
+    R = random.Random(sem); m = mat('#ffffff'); caja('piso', (0, 20, -.35), (120, 120, .5), mat('#4a5aa8'), 33)
+    for i in range(46): a = R.uniform(-2.5, 2.5); r = R.uniform(15, 24); N.nube((r*sin(a)*1.0, 14+r*cos(a)*1.5, R.uniform(-1, 20)), R.uniform(3, 6), i, m)
+    for i in range(26): N.nube((R.uniform(-22, 22), R.uniform(2, 46), R.uniform(17, 24)), R.uniform(4, 8), i, m)
+    for l in (-1, 1):   # raíces
+        for i in range(5): x = l*R.uniform(5.5, 13); y = R.uniform(4, 30); P_ = bez((x, y, 17), (x+R.uniform(-2, 2), y, 11), (x-l*2, y, 6), (x-l*R.uniform(0, 2), y, -.2), 20); obj('raiz', anillos(P_, np.linspace(.55, .16, 20)*R.uniform(.7, 1.3), k=10), caras(20, 10), mat('#5a4a8a'), 46)
+    cs = ('#7ff0ff', '#ffd27a', '#ff9ad0', '#a8ffb8'); H_ = [mat(c, luz=luzh or .16) for c in cs]
+    for i in range(n): l = R.choice((-1, 1)); x = l*R.uniform(1.7, 9); y = R.uniform(-1.0, 22); hongo((x, y, -.1), R.uniform(.7, 1.9)*(1+.03*y), m=H_[i % 4])
+    return H_
+def bolita(f, r=.16, idx=66, col='#ffe08a', luz=2.2): v, F = N.ico(3); return rig('bolita', v*r, F, mat(col, luz=luz), idx, lambda t: Mt(f(t)), True)
