@@ -189,3 +189,4 @@ Lo más rápido cuando Muse solo entrega imágenes: unos 20 min por video y sin 
 - **Ofertas de 10 a 25 segundos.** Precio en dos tiempos (antes y hoy) solo con lecturas de nuestro monitor, con las fechas a la vista y el precio comprobado en la tienda ese día. De Amazon no se usa historial.
 - **Portada distinta en cada video.** Al invitar, se enseña el canal en un teléfono dibujado y ultraofertas.mx/canales.
 - Formato «Precio al descubierto» en `v4/revelado/` (`hacer.py <id> hoja` y luego `hacer.py <id>`). Muestras 871, 872 y 873 en la Sala: no publicarlas ni hacer más hasta que Sergio las califique.
+- **Campaña de Reyes** en `v4/reyes/` (`hacer.py <874 a 877> hoja` y luego sin `hoja`): cuatro Reels para el 1, 3, 4 y 5 de enero, en la Sala, sin publicar hasta el sí de Sergio. Reyes, camellos, juguetes y teléfono dibujados en `escena.html`: sirven para otras temporadas. Nunca insinuar quién trae los regalos.

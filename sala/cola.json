@@ -87,6 +87,10 @@
   "cuento-balam": {
    "n": "El cuento de Balam",
    "d": "La historia de Balam en teatro de sombras con luz, contada por el abuelo Chema."
+  },
+  "reyes": {
+   "n": "Campaña de Reyes",
+   "d": "Dibujos propios de los Reyes Magos, la página de regalos y Balam. Salen el 1, 3, 4 y 5 de enero solo si los apruebas."
   }
  },
  "videos": [
@@ -861,6 +865,50 @@
    "img": "sala/p/balam-origen-h.jpg",
    "v": 1,
    "de": "balam-origen"
+  },
+  {
+   "id": "874",
+   "titulo": "¿Ya tienes tu cartita para los Reyes?",
+   "estilo": "reyes",
+   "estado": "Para el 1 de enero, sin publicar",
+   "seg": 17,
+   "ancho": 0,
+   "mp4": "repo:salida-3d/874.mp4",
+   "img": "sala/p/874.jpg",
+   "v": 1
+  },
+  {
+   "id": "875",
+   "titulo": "Hasta los Reyes Magos comparan precios",
+   "estilo": "reyes",
+   "estado": "Para el 3 de enero, sin publicar",
+   "seg": 14,
+   "ancho": 0,
+   "mp4": "repo:salida-3d/875.mp4",
+   "img": "sala/p/875.jpg",
+   "v": 1
+  },
+  {
+   "id": "876",
+   "titulo": "¡Espera! Revisa tres cosas antes de pedir",
+   "estilo": "reyes",
+   "estado": "Para el 4 de enero, sin publicar",
+   "seg": 16,
+   "ancho": 0,
+   "mp4": "repo:salida-3d/876.mp4",
+   "img": "sala/p/876.jpg",
+   "v": 1
+  },
+  {
+   "id": "877",
+   "titulo": "¡Los Reyes ya vienen en camino!",
+   "estilo": "reyes",
+   "estado": "Para el 5 de enero, sin publicar",
+   "seg": 16,
+   "ancho": 0,
+   "mp4": "repo:salida-3d/877.mp4",
+   "img": "sala/p/877.jpg",
+   "v": 1
   }
  ]
 }
