@@ -1,0 +1,45 @@
+{
+ "id": 7002,
+ "t": "2026-12-30 10:48",
+ "tienda": "Mercado Libre",
+ "voz": "c",
+ "gancho": "c02",
+ "cupones": [
+  {
+   "d": "$720",
+   "q": "de descuento",
+   "m": "Desde $6,000 · Solo hoy, 30 de dic",
+   "c": "TOPQUINCENA"
+  },
+  {
+   "d": "10%",
+   "q": "en productos participantes",
+   "m": "Desde $2,800, tope $350 · Solo hoy, 30 de dic",
+   "c": "OFFQUINCENA"
+  },
+  {
+   "d": "10%",
+   "q": "en productos participantes",
+   "m": "Desde $600, tope $75 · Solo hoy, 30 de dic",
+   "c": "BOOMQUINCENA"
+  },
+  {
+   "d": "13%",
+   "q": "en juguetes y bebés",
+   "m": "Desde $600, tope $180 · Solo hoy, 30 de dic",
+   "c": "TOYSMELI"
+  },
+  {
+   "d": "15%",
+   "q": "en alimento para mascotas",
+   "m": "Desde $2,500, tope $500 · Hasta el 31 de dic",
+   "c": "PETFOOD15"
+  },
+  {
+   "d": "10%",
+   "q": "en productos para auto",
+   "m": "Desde $1,199, tope $1,000 · Hasta el 31 de dic",
+   "c": "ENERAUTO"
+  }
+ ]
+}
