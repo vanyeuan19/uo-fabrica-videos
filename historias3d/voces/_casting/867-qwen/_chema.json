@@ -1,0 +1,27 @@
+{
+ "_ref": [
+  "banco",
+  "chema"
+ ],
+ "01": {
+  "mos": 4.32,
+  "viva": 5.14,
+  "texto": 1.0,
+  "oye": " ¿Y esa bolsita tan seria, jefa?",
+  "dur": 2.06
+ },
+ "04": {
+  "mos": 4.173,
+  "viva": 5.11,
+  "texto": 1.0,
+  "oye": " ¿Y no habrá vacante para un abuelo?",
+  "dur": 1.9
+ },
+ "06": {
+  "mos": 4.422,
+  "viva": 5.67,
+  "texto": 1.0,
+  "oye": " Uy, se ve que es de carácter duro.",
+  "dur": 2.75
+ }
+}
