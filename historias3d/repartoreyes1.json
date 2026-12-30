@@ -1,0 +1,50 @@
+{
+ "id": "reyes1",
+ "personajes": {
+  "fer": {
+   "banco": "fer",
+   "voz": "A cheerful young woman around 22, native Mexican accent, bright energetic natural voice, talking to her phone camera like to friends. Natural human recording, clean, no music.",
+   "muestra": "¡Hola, hola! A ver, les tengo que enseñar esto, porque no lo van a creer. ¿Listos? ¡Miren nada más qué cosa tan bonita!",
+   "viveza": 5.0,
+   "frases": {
+    "a01": "¿Ya tienes lista tu cartita para los Reyes Magos?",
+    "a02": "¡Aquí hay más de ciento cincuenta ideas!",
+    "a03": "Eliges la edad, eliges el precio, ¡y listo!",
+    "a04": "Y se actualizan solas, con el último precio que vimos.",
+    "a05": "Búscalas en ultraofertas punto eme equis. ¡Y únete gratis a nuestros canales!",
+    "d01": "¡Los Reyes Magos ya vienen en camino!",
+    "d02": "¿Falta un detalle? Todavía hay opciones.",
+    "d03": "Mira cuáles puedes recoger hoy en una sucursal.",
+    "d04": "Y esta noche, ¡no olvides dejar tus zapatos!",
+    "d05": "Últimas ideas en ultraofertas punto eme equis. ¡Únete gratis a nuestros canales!"
+   }
+  },
+  "gaby": {
+   "banco": "gaby",
+   "voz": "A very cheerful woman around 30, native Mexican accent, laughs while she talks, bright contagious voice. Natural human recording, clean, no music.",
+   "muestra": "¡Ja, ja, ja! No, no, espérame, es que me acordé y ya no puedo. ¡Se subió al camión equivocado y llegó hasta Puebla!",
+   "viveza": 5.0,
+   "frases": {
+    "b01": "¡Hasta los Reyes Magos comparan precios!",
+    "b02": "Hay ideas de hasta trescientos pesos,",
+    "b03": "de hasta quinientos,",
+    "b04": "y de hasta mil.",
+    "b05": "Tocas uno, y ves qué tienda lo tiene.",
+    "b06": "Están en ultraofertas punto eme equis. ¡Y en nuestros canales, gratis!"
+   }
+  },
+  "ricardo": {
+   "banco": "ricardo",
+   "voz": "A calm clear man around 35, native Mexican accent, medium baritone, explains patiently and simply. Natural human recording, clean, no music.",
+   "muestra": "Es más sencillo de lo que parece. Le das la vuelta, aprietas aquí, y listo. ¿Ya viste? Ni herramienta necesitas.",
+   "viveza": 5.0,
+   "frases": {
+    "c01": "¡Espera! Antes de pedir, revisa tres cosas.",
+    "c02": "Uno: pon tu código postal y mira qué día llega.",
+    "c03": "Dos: quién lo vende y quién lo envía.",
+    "c04": "Tres: si lo puedes recoger en una sucursal.",
+    "c05": "Encuentra más ideas en ultraofertas punto eme equis, y únete gratis a nuestros canales."
+   }
+  }
+ }
+}
