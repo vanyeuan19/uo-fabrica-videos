@@ -69,7 +69,7 @@ function calc(R,pre,en){
  function heroe(q){ /* q: ah, hoy, luego, final, meses, cup */
   var t=Math.max(1,S.precio),bar='<div class="br" aria-hidden="true"><i class="p1" style="flex-grow:'+(q.final/t)+'"></i>'+(q.ya?'<i class="p2" style="flex-grow:'+(q.ya/t)+'"></i>':'')+(q.luego?'<i class="p3" style="flex-grow:'+(q.luego/t)+'"></i>':'')+'</div>';
   return '<div class="k">'+q.k+'</div><div class="n">'+$m(q.ah)+'</div><div class="k">'+q.s+'</div>'+bar
-  +'<div class="ln"><span>Pagas hoy'+(q.ya?'<small><i style="background:var(--y)"></i>Ya con '+$m(q.ya)+' de descuento</small>':'')+'</span><b>'+$m(q.hoy)+'</b></div>'
+  +'<div class="ln"><span>'+(q.meses?'Total en la tienda':'Pagas hoy')+'(q.ya?'<small><i style="background:var(--y)"></i>Ya con '+$m(q.ya)+' de descuento</small>':'')+'</span><b>'+$m(q.hoy)+'</b></div>'
   +(q.meses?'<div class="ln"><span>'+q.meses+' pagos sin intereses de</span><b>'+$m(M.mensual(q.hoy,q.meses))+'</b></div>':'')
   +(q.luego?'<div class="ln"><span>Te regresan después<small><i style="background:#5FD3AE"></i>En tu estado de cuenta</small></span><b>'+$m(q.luego)+'</b></div>':'')
   +'<div class="ln f"><span>Al final te cuesta</span><b>'+$m(q.final)+'</b></div>';}
