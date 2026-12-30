@@ -46,16 +46,43 @@ function uopc_cuadro($d) {
     return '<div class="uopc-t" data-precio="' . esc_attr($d['precio']) . '" data-tienda="' . esc_attr($d['tienda']) . '" data-url="' . esc_attr($d['url']) . '"></div>';
 }
 function uopc_corto($tienda) { $GLOBALS['uopc_pinta'] = true; return '<div id="calculadora" class="uopc-aqui" data-tienda="' . esc_attr($tienda) . '" style="margin:18px 0"></div><noscript>Activa JavaScript para usar la calculadora.</noscript>'; }
-/* la portada tiene plantilla propia: solo el abridor, sin botón flotante (ahí está Balam). Sergio, 30 dic 02:26: «quiero que desde la portada puedan calcular» */
-function uopc_abridor() { return uopc_on() ? '<script id="uopb-fab">' . str_replace(array('__F__', '__S__', '__B__'), array('[]', wp_json_encode(uopc_archivo()), '0'), uopc_fab_js()) . '</script>' : ''; }
-/* junto al precio de cada oferta, mientras haya promos vigentes */
+/* ---------- botón flotante: solo en eventos grandes ----------
+ * Sergio, 30 dic 02:29: «esto del botón flotante solo lo pondría en eventos grandes, como Hot Sale… pero sin que tape a Balam».
+ * Fechas del calendario del 513 (uoev_catalogo y las confirmadas por la tarea). Una fecha estimada NO lo enciende: espera a que se confirme.
+ * Interruptor: Herramientas > Calculadora bancaria (opción uopc_boton: auto | siempre | nunca). Ver otro día (solo administradores): ?uopc_dia=2027-11-26 */
+function uopc_grandes() { return (array) apply_filters('uopc_grandes', array('hot-sale', 'el-buen-fin', 'black-friday', 'cyber-monday', 'amazon-prime-day', 'hot-fashion')); }
+function uopc_modo() { $m = (string) get_option('uopc_boton', 'auto'); return get_option('uopb_boton_off') || $m === 'nunca' ? 'nunca' : ($m === 'siempre' ? 'siempre' : 'auto'); }
+function uopc_sim() { $q = isset($_GET['uopc_dia']) ? (string) wp_unslash($_GET['uopc_dia']) : ''; return $q !== '' && preg_match('~^\d{4}-\d\d-\d\d$~', $q) && did_action('init') && current_user_can('manage_options') ? $q : ''; }
+function uopc_eventos($hoy) {
+    $o = array(); if (!function_exists('uoev_proxima') || !function_exists('uoev_catalogo') || (function_exists('uoev_off') && uoev_off())) { return $o; } $cat = uoev_catalogo();
+    foreach (uopc_grandes() as $s) { if (empty($cat[$s])) { continue; } $f = uoev_proxima($s, $hoy, $cat); if ($f) { $o[$s] = array($f[0], $f[1], (string) ($cat[$s]['c'] ?? $cat[$s]['n']), (string) $f[2]); } }
+    /* Black Friday y Cyber Monday van seguidos: el fin de semana de en medio también cuenta */
+    $bf = $o['black-friday'] ?? null; $cm = $o['cyber-monday'] ?? null; if ($bf && $cm && $cm[0] > $bf[1] && uoev_dif($bf[1], $cm[0]) <= 3) { $o['black-friday'][1] = uoev_mas($cm[0], -1); }
+    elseif ($cm && $hoy < $cm[0] && uoev_dif($hoy, $cm[0]) <= 2) { $o['cyber-monday'][0] = $hoy; }
+    uasort($o, function ($a, $b) { return strcmp($a[0], $b[0]); }); return $o;
+}
+function uopc_script($promos) {
+    $z = uopc_sim(); $h = $z ?: current_time('Y-m-d'); $m = uopc_modo(); $E = array(); foreach (uopc_eventos($h) as $x) { if ($x[3] !== 'estimada') { $E[] = array($x[0], $x[1], $x[2]); } }
+    $ya = $m === 'siempre'; if ($m === 'auto') { foreach ($E as $x) { if (uoev_mas($h, 1) >= $x[0] && $h <= $x[1]) { $ya = true; } } }
+    return ($ya ? '<style id="uopb-fab-css">' . uopc_fab_css() . '</style>' : '') . '<script id="uopb-fab">' . str_replace(array('__F__', '__S__', '__B__', '__E__', '__Z__'), array(wp_json_encode($promos), wp_json_encode(uopc_archivo()), wp_json_encode($ya ? $m : 'nunca'), wp_json_encode($ya ? $E : array()), wp_json_encode($z)), uopc_fab_js()) . '</script>';
+}
+function uopc_lista() { $f = array(); foreach (uopc_promos() as $p) { if ($p['k'] !== 'info') { $f[] = array($p['d'][0], $p['d'][1], $p['g'] ?? $p['id']); } } return $f; }
+/* la portada tiene plantilla propia. Sergio, 30 dic 02:26: «quiero que desde la portada puedan calcular» */
+function uopc_abridor() { return uopc_on() ? uopc_script(uopc_lista()) : ''; }
+/* «Calcula tu ahorro» junto al precio de cada oferta */
 function uopc_liga($id) {
-    if (!uopc_on() || get_option('uopc_liga_off')) { return ''; } $h = current_time('Y-m-d'); $ok = false; foreach (uopc_promos() as $p) { if ($p['k'] !== 'info' && $p['d'][0] <= $h) { $ok = true; break; } } if (!$ok) { return ''; }
-    $d = uopb_datos_post($id); if ($d['precio'] < 100 || $d['tienda'] === '' || $d['tienda'] === 'otra') { return ''; }
-    return '<style>body.dtn .uo-offer a.uopc-l{order:4;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:0!important;padding:0!important;font-size:14.5px;line-height:1.3;font-weight:600;color:#2A56C6!important;text-decoration:none!important}.uopc-l svg{width:21px;height:21px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}@media(max-width:940px){body.dtn .uo-offer a.uopc-l{align-self:center}}</style><a class="uopc-l" href="' . esc_url(home_url('/ofertas/#promos-bancarias')) . '" data-precio="' . esc_attr($d['precio']) . '" data-tienda="' . esc_attr($d['tienda']) . '" data-url="' . esc_attr($d['url']) . '"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.500" width="18" height="13" rx="3"/><path d="M3 9.700h18M9.700 15.700l4-3M10 13v.01M13.500 15.500v.01"/></svg>Calcula cuánto ahorras con tu tarjeta</a>';
+    if (!uopc_on() || get_option('uopc_liga_off')) { return ''; } $d = uopb_datos_post($id); if ($d['precio'] < 100) { return ''; }
+    return '<style>body.dtn .uo-offer a.uopc-l{order:4;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:8px 0 2px!important;padding:0 16px 0 13px!important;border-radius:22px;background:#E9EEFB!important;font-size:14.5px;line-height:1.2;font-weight:600;color:#1F3F91!important;text-decoration:none!important}body.dtn .uo-offer a.uopc-l:hover{background:#DDE6FA!important}.uopc-l:focus-visible{outline:3px solid #2A56C6!important;outline-offset:2px}.uopc-l svg{width:21px;height:21px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}@media(max-width:940px){body.dtn .uo-offer a.uopc-l{align-self:center}}</style><a class="uopc-l" href="' . esc_url(home_url('/ofertas/#promos-bancarias')) . '" data-precio="' . esc_attr($d['precio']) . '" data-tienda="' . esc_attr($d['tienda']) . '" data-url="' . esc_attr($d['url']) . '" aria-label="Calcula tu ahorro con tu tarjeta"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.500" width="18" height="13" rx="3"/><path d="M3 9.700h18M9.700 15.700l4-3M10 13v.01M13.500 15.500v.01"/></svg>Calcula tu ahorro</a>';
+}
+add_action('admin_menu', function () { add_management_page('Calculadora bancaria', 'Calculadora bancaria', 'manage_options', 'uopc', 'uopc_pantalla'); });
+function uopc_pantalla() {
+    if (!current_user_can('manage_options')) { return; } $L = array('auto' => 'Automático: solo en eventos grandes', 'siempre' => 'Siempre', 'nunca' => 'Nunca');
+    if (isset($_POST['uopc_boton'], $L[$_POST['uopc_boton']]) && check_admin_referer('uopc')) { update_option('uopc_boton', sanitize_key($_POST['uopc_boton'])); echo '<div class="notice notice-success"><p>Guardado. Los visitantes lo ven en un rato, cuando se renuevan las páginas guardadas.</p></div>'; }
+    $m = uopc_modo(); echo '<div class="wrap"><h1>Calculadora de promos bancarias</h1><h2>Botón flotante</h2><form method="post">'; wp_nonce_field('uopc'); foreach ($L as $k => $t) { echo '<p><label><input type="radio" name="uopc_boton" value="' . $k . '"' . checked($m, $k, false) . '> ' . esc_html($t) . '</label></p>'; } submit_button('Guardar'); echo '</form><h2>Próximos eventos grandes</h2><table class="widefat striped" style="max-width:720px"><tr><th>Evento</th><th>Del</th><th>Al</th><th>Botón</th></tr>';
+    foreach (uopc_eventos(current_time('Y-m-d')) as $x) { echo '<tr><td>' . esc_html($x[2]) . '</td><td>' . esc_html($x[0]) . '</td><td>' . esc_html($x[1]) . '</td><td>' . ($x[3] === 'estimada' ? 'Fecha aproximada: se enciende cuando se confirme' : 'Se enciende solo') . '</td></tr>'; }
+    echo '</table><p>En la portada, en cada oferta y en la guía de promos la calculadora está siempre, aunque el botón flotante esté apagado.</p></div>';
 }
 function uopc_pie() {
-    $f = array(); $h = current_time('Y-m-d'); foreach (uopc_promos() as $p) { if ($p['k'] !== 'info') { $f[] = array($p['d'][0], $p['d'][1], $p['g'] ?? $p['id']); } }
-    $s = uopc_archivo(); $b = $f && !get_option('uopb_boton_off'); echo ($b ? '<style id="uopb-fab-css">' . uopc_fab_css() . '</style>' : '') . '<script id="uopb-fab">' . str_replace(array('__F__', '__S__', '__B__'), array(wp_json_encode($f), wp_json_encode($s), $b ? '1' : '0'), uopc_fab_js()) . '</script>';
+    echo uopc_script(uopc_lista()); $s = uopc_archivo();
     if (!empty($GLOBALS['uopc_pinta'])) { echo '<script defer id="uopc-js" src="' . esc_url($s) . '"></script>'; }
 }

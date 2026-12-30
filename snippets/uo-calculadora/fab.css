@@ -1,4 +1,5 @@
 html body .uopb-fab.uopc-f{all:unset;box-sizing:border-box;position:fixed!important;z-index:8980;left:18px;bottom:22px;transform:none!important;display:flex;align-items:center;height:62px;padding:0;border-radius:31px;background:#fff;color:#12234A;box-shadow:0 1px 2px rgba(24,40,84,.08),0 8px 24px rgba(24,40,84,.2);cursor:pointer;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif}
+html body .uopb-fab.uopc-f.dr{left:auto;right:18px;flex-direction:row-reverse}
 .uopc-f:focus-visible{outline:3px solid #2A56C6!important;outline-offset:3px!important}
 .uopc-f i{position:relative;flex:none;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 30%,#2B4C93,#12234A 72%);box-shadow:inset 0 0 0 3px #fff}
 .uopc-f svg{width:30px;height:30px;display:block}
@@ -7,5 +8,5 @@ html body .uopb-fab.uopc-f{all:unset;box-sizing:border-box;position:fixed!import
 .uopc-f span small{display:block;font-size:12.5px;font-weight:500;color:#5C6883}
 .uopc-f.a span,.uopc-f:focus-visible span{max-width:200px;opacity:1;padding:0 22px 0 12px}
 @media(hover:hover){.uopc-f:hover span{max-width:200px;opacity:1;padding:0 22px 0 12px}}
-@media(max-width:1023px){html body .uopb-fab.uopc-f{left:12px;height:52px}.uopc-f i{width:52px;height:52px}.uopc-f svg{width:26px;height:26px}}
+@media(max-width:1023px){html body .uopb-fab.uopc-f{left:12px;height:52px;bottom:calc(98px + env(safe-area-inset-bottom))}html body .uopb-fab.uopc-f.dr{left:auto;right:12px}.uopc-f i{width:52px;height:52px}.uopc-f svg{width:26px;height:26px}}
 @media(prefers-reduced-motion:reduce){.uopc-f span{transition:none}}
