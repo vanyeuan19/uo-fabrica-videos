@@ -1,0 +1,78 @@
+{
+    "id": 32628,
+    "marca": "Eucerin",
+    "modelo": "DermoPure 150 ml",
+    "antes": 529.4,
+    "precio": 164.4,
+    "color": "#3fb6ff",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/312A2MAGEZL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41ByJ9agzWL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41y5eVBHQCL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Cansado de la piel grasa y con brillo?",
+            "voz": "¿Quieres despedirte del exceso de grasa y las espinillas de una vez por todas?",
+            "sub": "¿Quieres despedirte del exceso de grasa y las espinillas de una vez por todas?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "DermoPure 150 ml",
+            "detalle": "Gel limpiador facial anti-imperfecciones",
+            "voz": "Conoce este gel limpiador facial diseñado especialmente para personas con piel grasa y tendencia a las imperfecciones.",
+            "sub": "Conoce este gel limpiador facial diseñado especialmente para personas con piel grasa y tendencia a las imperfecciones."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Ácido salicílico al 2%",
+                    "penetra poros eliminando grasa"
+                ],
+                [
+                    "",
+                    "Complejo exfoliante",
+                    "ayuda a reducir las manchas"
+                ],
+                [
+                    "",
+                    "Limpieza profunda",
+                    "elimina maquillaje y brillo facial"
+                ]
+            ],
+            "voz": "Tiene dos por ciento de ácido salicílico. Incluye un complejo exfoliante que reduce manchas. Da una limpieza profunda que elimina el brillo.",
+            "sub": "Tiene 2% de ácido salicílico. Incluye un complejo exfoliante que reduce manchas. Da una limpieza profunda que elimina el brillo."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Rostro",
+                "Piel grasa",
+                "Espinnilas"
+            ],
+            "voz": "Cómpralo en UltraOfertas para mejorar la apariencia de tu piel y mantenerla fresca y libre de brillo todos los días.",
+            "sub": "Cómpralo en UltraOfertas para mejorar la apariencia de tu piel y mantenerla fresca y libre de brillo todos los días."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba quinientos veintinueve pesos. Hoy está en ciento sesenta y cuatro pesos. Te ahorras trescientos sesenta y cinco.",
+            "sub": "Antes $529. Hoy $164. Te ahorras $365."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
