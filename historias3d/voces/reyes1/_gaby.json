@@ -1,0 +1,48 @@
+{
+ "_ref": [
+  "banco",
+  "gaby"
+ ],
+ "b01": {
+  "mos": 3.88,
+  "viva": 4.86,
+  "texto": 1.0,
+  "oye": " Hasta los reyes magos comparan precios.",
+  "dur": 2.3
+ },
+ "b02": {
+  "mos": 3.336,
+  "viva": 4.66,
+  "texto": 0.741,
+  "oye": " ¡Hay ideas de hasta 300 pesos!",
+  "dur": 1.95
+ },
+ "b03": {
+  "mos": 3.477,
+  "viva": 5.95,
+  "texto": 0.519,
+  "oye": " de hasta 500.",
+  "dur": 1.06
+ },
+ "b04": {
+  "mos": 3.782,
+  "viva": 4.67,
+  "texto": 1.0,
+  "oye": " ¡Y de hasta mil!",
+  "dur": 1.0
+ },
+ "b05": {
+  "mos": 4.031,
+  "viva": 5.18,
+  "texto": 1.0,
+  "oye": " Tocas uno y ves que tienda lo tiene.",
+  "dur": 2.14
+ },
+ "b06": {
+  "mos": 2.945,
+  "viva": 5.15,
+  "texto": 0.86,
+  "oye": " están en ultraoferta.mx y en nuestros canales gratis.",
+  "dur": 4.44
+ }
+}
