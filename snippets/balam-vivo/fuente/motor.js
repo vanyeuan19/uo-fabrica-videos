@@ -26,7 +26,7 @@ pr=gl.createProgram();sh(gl.VERTEX_SHADER,VS);sh(gl.FRAGMENT_SHADER,FS);gl.linkP
 gl.enableVertexAttribArray(ap);gl.enableVertexAttribArray(au);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);
 var ix=[],i,j;for(j=0;j<NY;j++)for(i=0;i<NX;i++){var a=j*(NX+1)+i;ix.push(a,a+1,a+NX+1,a+1,a+NX+2,a+NX+1)}var bi=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,bi);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(ix),gl.STATIC_DRAW);
 function tex(im){var t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);[[10242,33071],[10243,33071],[10241,9729],[10240,9729]].forEach(function(p){gl.texParameteri(gl.TEXTURE_2D,p[0],p[1])});return t}
-R.trae=function(n){if(!T[n])T[n]=new Promise(function(ok,no){var im=new Image;im.onload=function(){G[n]=peso(POSES[n]);G[n].t=tex(im);G[n].d=new Float32Array(G[n].n*4);ok(1)};im.onerror=no;im.src=base+"b-"+n+(ext||".webp")});return T[n]};
+R.trae=function(n){if(!T[n])T[n]=new Promise(function(ok,no){var im=new Image;im.onload=function(){G[n]=peso(POSES[n]);G[n].t=tex(im);G[n].d=new Float32Array(G[n].n*4);ok(1)};im.onerror=no;im.src=base+"b-"+n+(ext==null?".webp":ext)});return T[n]};
 R.lista=function(n){return!!G[n]};
 R.limpia=function(){gl.viewport(0,0,cv.width,cv.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT)};
 /* q: pose, x,y (suelo, en px del lienzo), z px por unidad; f 1 mira a la derecha, -1 izquierda; h giro de cabeza, hy baja la cabeza, c cola, b brazo, by, p[] patas, l párpado 0-1, sx sy aplastar, r giro total, al, g brillo de manchas, k adorno */
