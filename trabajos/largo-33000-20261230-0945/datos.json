@@ -1,0 +1,127 @@
+{
+    "plantilla": "largo",
+    "id": 33000,
+    "modelo": "Logitech MX Mechanical Mini",
+    "antes": 3999,
+    "precio": 1369,
+    "color": "#FFD400",
+    "tts": "gemini",
+    "voz_edge": "es-MX-DaliaNeural",
+    "pie": "#Publicidad · Contiene enlaces de afiliado. Precio publicado el 29 Dic 2026; puede cambiar. · Imágenes: Amazon",
+    "segs": [
+        {
+            "tipo": "gancho",
+            "titulo": "¡El teclado que se ilumina solo!",
+            "voz": "¿Te imaginas escribir en un teclado mecánico de los buenos, que se ilumina solito cuando acercas las manos, y que hoy tiene más de sesenta por ciento de descuento? Es el Logitech M X Mechanical Mini, y está en Amazon. Quédate, porque te digo por qué vale cada peso, y algo que casi nadie sabe de Logitech.",
+            "sub": "Logitech MX Mechanical Mini: teclado mecánico que se ilumina solo, con más de 60% de descuento en Amazon. Quédate: te digo por qué vale cada peso.",
+            "img": "img_0.jpg",
+            "pexels": "8888815 5377700"
+        },
+        {
+            "tipo": "foto",
+            "rotulo": "MX Mechanical Mini",
+            "detalle": "Mecánico · perfil bajo · Tactile Quiet",
+            "voz": "Es un teclado mecánico compacto, de perfil bajo, con interruptores táctiles silenciosos. Sientes un golpecito en cada tecla, pero sin tanto ruido. Su luz se prende sola al acercar tus manos y se ajusta a la luz del cuarto. Y el de esta oferta viene en español, con su eñe.",
+            "sub": "Teclado mecánico compacto, de perfil bajo, con interruptores táctiles silenciosos. La luz se prende sola al acercar las manos. En español, con Ñ.",
+            "img": "img_1.jpg",
+            "pexels": "6738974"
+        },
+        {
+            "tipo": "numero",
+            "detalle": "con la luz apagada · 15 días con luz · USB-C",
+            "kicker": "BATERÍA",
+            "numero": "10 meses",
+            "voz": "Ahora, la batería. Con la luz encendida te dura hasta quince días, y con la luz apagada, ¡hasta diez meses! Se carga por U S B C, y según Logitech, con solo quince minutos de carga tienes para todo un día de trabajo.",
+            "sub": "Batería de hasta 15 días con luz y hasta 10 meses sin luz. Carga USB-C: 15 minutos te dan un día completo, según Logitech.",
+            "img": "img_0.jpg"
+        },
+        {
+            "tipo": "sabias",
+            "numero": "1981",
+            "dato": "año en que nació Logitech, en Apples, Suiza",
+            "voz": "¿Sabías que Logitech nació en mil novecientos ochenta y uno, en un pueblito de Suiza que se llama Apples? Su nombre viene de logiciel, que en francés quiere decir software. Y hoy envía más de tres millones y medio de productos cada semana.",
+            "sub": "¿Sabías que Logitech nació en 1981 en Apples, un pueblito de Suiza? Su nombre viene de «logiciel», software en francés. Hoy envía más de 3.5 millones de productos cada semana."
+        },
+        {
+            "tipo": "specs",
+            "voz": "Lo técnico, en sencillo. Se conecta hasta a tres equipos, por Bluetooth o con el receptor Logi Bolt, y cambias entre ellos con un botón. Funciona con Windows, Mac, Linux, iPad y Android. Y su placa superior es de aluminio: firme y elegante.",
+            "sub": "Hasta 3 equipos por Bluetooth o Logi Bolt, y cambias con un botón. Windows, Mac, Linux, iPad y Android. Placa superior de aluminio.",
+            "specs": [
+                [
+                    "",
+                    "3 equipos",
+                    "Bluetooth o receptor Logi Bolt"
+                ],
+                [
+                    "",
+                    "Multiplataforma",
+                    "Windows, Mac, Linux, iPad y Android"
+                ],
+                [
+                    "",
+                    "Aluminio",
+                    "placa superior firme y elegante"
+                ]
+            ],
+            "img": "img_0.jpg",
+            "pexels": "4258908"
+        },
+        {
+            "tipo": "lista",
+            "kicker": "LO QUE CASI NADIE SABE",
+            "icono": "🤫",
+            "voz": "Ahora, lo que casi nadie sabe. Uno: con la app Logi Options Plus cambias lo que hace cada tecla F N, y creas atajos de varias tareas con Smart Actions. Dos: con Logi Flow y un mouse M X, pasas el cursor de una computadora a otra, y hasta copias y pegas entre ellas. Y tres: el cuarenta y siete por ciento de su plástico es reciclado.",
+            "sub": "1: con Logi Options+ cambias las teclas Fn y creas Smart Actions. 2: con Logi Flow pasas el cursor y copias entre computadoras. 3: 47% de su plástico es reciclado.",
+            "items": [
+                "Con Logi Options+ cambias las teclas Fn y creas Smart Actions",
+                "Logi Flow: pasas el cursor y copias entre computadoras",
+                "47% de su plástico es reciclado"
+            ],
+            "pexels": "2110240"
+        },
+        {
+            "tipo": "numero",
+            "detalle": "31 cm de ancho · cabe en tu mochila",
+            "kicker": "LIGERO",
+            "numero": "612 g",
+            "voz": "Y es ligero: pesa seiscientos doce gramos y mide unos treinta y un centímetros de ancho. Cabe perfecto en tu mochila, para la oficina, la escuela o el café.",
+            "sub": "Pesa 612 g y mide unos 31 cm de ancho. Cabe en tu mochila: a la oficina, a la escuela o al café.",
+            "img": "img_2.jpg"
+        },
+        {
+            "tipo": "foto",
+            "rotulo": "Ideal para",
+            "detalle": "Home office · estudiantes · escritorio nuevo",
+            "voz": "¿Para quién es ideal? Para quien trabaja desde casa y escribe todo el día. Para estudiantes que entregan tareas y proyectos. Y para quien quiere arrancar el año nuevo con un escritorio más ordenado y bonito.",
+            "sub": "Ideal para home office, para estudiantes y para arrancar el año con un escritorio más bonito.",
+            "img": "img_2.jpg",
+            "pexels": "9655673"
+        },
+        {
+            "tipo": "lista",
+            "kicker": "POR QUÉ VALE LA PENA",
+            "icono": "✓",
+            "voz": "¿Por qué vale la pena? Porque escribes con sensación mecánica, pero silenciosa. Porque su batería dura hasta diez meses. Porque se conecta a tres equipos y cambias con un botón. Y porque se ilumina solo cuando lo necesitas. Por lo que cuesta hoy, es una gran compra.",
+            "sub": "Sensación mecánica y silenciosa, batería de hasta 10 meses, 3 equipos con un botón y luz automática. Por lo que cuesta hoy, es una gran compra.",
+            "items": [
+                "Sensación mecánica, pero silenciosa",
+                "Batería de hasta 10 meses",
+                "Tres equipos con un botón",
+                "Se ilumina solo"
+            ]
+        },
+        {
+            "tipo": "precio",
+            "voz": "Normalmente cuesta 3,999 pesos, y hoy lo encontramos en 1,369. Te ahorras 2,630 pesos.",
+            "sub": "Antes $3,999. Hoy $1,369. Te ahorras $2,630."
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Silencioso o clic clic?",
+            "voz": "En Ultra Ofertas buscamos todos los días las mejores ofertas de México y las compartimos en nuestra comunidad. Únete gratis a nuestros canales en ultraofertas punto eme equis diagonal canales, y encuentra ahí el enlace de este teclado antes de que se acabe. Y cuéntame en los comentarios: ¿tú prefieres teclas silenciosas, o teclas que suenan clic clic?",
+            "sub": "En UltraOfertas buscamos cada día las mejores ofertas de México. Únete gratis en ultraofertas.mx/canales y encuentra el enlace. ¿Silencioso o clic clic?"
+        }
+    ],
+    "voz": "Kore",
+    "audio_unico": "voz_completa.wav"
+}
