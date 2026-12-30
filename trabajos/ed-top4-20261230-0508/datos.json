@@ -1,0 +1,90 @@
+{
+    "plantilla": "top4",
+    "color": "#ffe600",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precios al momento de publicar; pueden cambiar.",
+    "tts": "gemini",
+    "voz_edge": "es-MX-JorgeNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "titulo": "TOP 5",
+            "detalle": "Cómputo · Gran Barata",
+            "voz": "Las 5 mejores ofertas en cómputo de esta Gran Barata. Quédate hasta la número uno.",
+            "sub": "Las 5 mejores ofertas en cómputo de esta Gran Barata. Quédate hasta la número 1",
+            "kicker": "GRAN BARATA"
+        },
+        {
+            "tipo": "item",
+            "n": 5,
+            "img": "img_0.jpg",
+            "nombre": "Logitech Lift Mouse Ergonómico Vertical Inal…",
+            "antes": 2199,
+            "precio": 1059,
+            "pct": 52,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-10AKJ",
+            "voz": "Número 5: Logitech Lift Mouse Ergonómico Vertical, de 2,199 a 1,059 pesos.",
+            "sub": "Número 5: Logitech Lift Mouse Ergonómico Vertical Inal…, de $2,199 a $1,059"
+        },
+        {
+            "tipo": "item",
+            "n": 4,
+            "img": "img_1.jpg",
+            "nombre": "Logitech Pebble Keys 2 K380s Teclado",
+            "antes": 1149,
+            "precio": 429,
+            "pct": 63,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-10AT3",
+            "voz": "Número 4: Logitech Pebble Keys 2 K380s Teclado, de 1,149 a 429 pesos.",
+            "sub": "Número 4: Logitech Pebble Keys 2 K380s Teclado, de $1,149 a $429"
+        },
+        {
+            "tipo": "item",
+            "n": 3,
+            "img": "img_2.jpg",
+            "nombre": "Logitech MX Mechanical Mini Teclado Inalámbr…",
+            "antes": 3999,
+            "precio": 1369,
+            "pct": 66,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-10785",
+            "voz": "Número 3: Logitech MX Mechanical Mini Teclado, de 3,999 a 1,369 pesos.",
+            "sub": "Número 3: Logitech MX Mechanical Mini Teclado Inalámbr…, de $3,999 a $1,369"
+        },
+        {
+            "tipo": "item",
+            "n": 2,
+            "img": "img_3.jpg",
+            "nombre": "Logitech G502 Hero Mouse Gamer Alámbrico",
+            "antes": 1899,
+            "precio": 629,
+            "pct": 67,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-105KJ",
+            "voz": "Número 2: Logitech G502 Hero Mouse Gamer Alámbrico, de 1,899 a 629 pesos.",
+            "sub": "Número 2: Logitech G502 Hero Mouse Gamer Alámbrico, de $1,899 a $629"
+        },
+        {
+            "tipo": "item",
+            "n": 1,
+            "img": "img_4.jpg",
+            "nombre": "Logitech MX Anywhere 3S Wireless Mouse",
+            "antes": 2199,
+            "precio": 679,
+            "pct": 69,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-106AK",
+            "voz": "Número 1: Logitech MX Anywhere 3S Wireless Mouse, de 2,199 a 679 pesos.",
+            "sub": "Número 1: Logitech MX Anywhere 3S Wireless Mouse, de $2,199 a $679"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Cuál te llevas? Del 1 al 5",
+            "voz": "Los enlaces están en ultraofertas punto eme equis. ¿Cuál te llevas? Comenta su número.",
+            "sub": "Los enlaces están en ultraofertas.mx. ¿Cuál te llevas? Comenta su número"
+        }
+    ],
+    "voz": "Fenrir",
+    "audio_unico": "voz_completa.wav"
+}
