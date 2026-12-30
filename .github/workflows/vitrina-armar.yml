@@ -1,0 +1,26 @@
+name: Vitrina armar
+# 30 dic 2026: junta los cuadros 3D ya dibujados y deja el mp4 en la rama de prueba. No publica nada.
+on:
+  push:
+    branches: [vitrina-prueba]
+    paths: ['v4/producto/escena.html','v4/producto/vitrina.py','v4/producto/*.json','v4/producto/corrida.txt']
+permissions: {contents: write, actions: read}
+concurrency: {group: vitrina-armar, cancel-in-progress: true}
+jobs:
+  armar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: v4}
+      - id: r
+        run: echo "n=$(tr -cd 0-9 < v4/producto/corrida.txt)" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v4
+        with: {path: v4/producto/cuadros, merge-multiple: true, run-id: '${{ steps.r.outputs.n }}', github-token: '${{ github.token }}'}
+      - run: |
+          test $(ls v4/producto/cuadros | wc -l) = 440
+          sudo apt-get update -qq && sudo apt-get install -y -qq libcairo2 ffmpeg
+          pip install -q --break-system-packages numpy opencv-python-headless pillow cairocffi playwright && python3 -m playwright install --with-deps chromium >/dev/null
+          python3 v4/producto/vitrina.py v4/producto/sony-ch520.json && ls -la salida-3d
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add --sparse -f salida-3d/vitrina-1.mp4 && git commit -qm "Vitrina 1 en 3D (prueba, sin publicar)" && git pull -q --rebase && git push
