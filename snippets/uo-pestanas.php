@@ -18,28 +18,30 @@ function uops_bajos() {
 }
 function uops_junta() {
     global $wpdb; $p = $wpdb->prefix; $T = array(); $C = array(); $O = array(); $S = array(); $tx = function ($v) { return html_entity_decode((string) $v, ENT_QUOTES, 'UTF-8'); };
-    $ids = array_map('intval', (array) $wpdb->get_col("SELECT ID FROM {$p}posts WHERE post_type='post' AND post_status='publish' AND post_date>DATE_SUB('" . current_time('mysql') . "', INTERVAL 21 DAY) ORDER BY post_date DESC LIMIT 2000"));
+    /* consultas directas y por partes: con las funciones de WordPress gastaba mucha memoria */
+    $ps = (array) $wpdb->get_results("SELECT ID i, post_title t, post_name s, post_date_gmt g, comment_count c FROM {$p}posts WHERE post_type='post' AND post_status='publish' AND post_date>DATE_SUB('" . current_time('mysql') . "', INTERVAL 21 DAY) ORDER BY post_date DESC LIMIT 2000");
     $bj = uops_bajos(); $rg = array(); $de = wp_date('Y-m-d', time() - 7 * DAY_IN_SECONDS);
     if (function_exists('uorug_t') && get_option('uorug_v') === '1') { foreach ((array) $wpdb->get_results('SELECT clave c, SUM(v=1) u, SUM(v=-1) d FROM ' . uorug_t() . ' WHERE v<>0 AND act>' . (time() - 30 * DAY_IN_SECONDS) . ' GROUP BY clave') as $x) { $rg[$x->c] = array((int) $x->u, (int) $x->d); } }
     /* personas distintas; más de 40 clics en un día desde la misma conexión es un robot */
     $cl = array(); foreach ((array) $wpdb->get_results($wpdb->prepare("SELECT post_id p, COUNT(DISTINCT visitante) n FROM {$p}uo_clics WHERE dia>=%s AND visitante NOT IN (SELECT visitante FROM (SELECT visitante FROM {$p}uo_clics WHERE dia>=%s GROUP BY visitante,dia HAVING COUNT(*)>40) z) GROUP BY post_id", $de, $de)) as $x) { $cl[(int) $x->p] = (int) $x->n; }
-    $base = wp_upload_dir(null, false)['baseurl'] . '/';
-    foreach (array_chunk($ids, 300) as $l) {
-        _prime_post_caches($l, true, true); $th = array_filter(array_map(function ($i) { return (int) get_post_meta($i, '_thumbnail_id', true); }, $l)); _prime_post_caches($th, false, true);
-        foreach ($l as $i) {
-            $q = get_post($i); $h = (int) get_post_meta($i, '_thumbnail_id', true); $pr = uomv_num(get_post_meta($i, 'rehub_offer_product_price', true)); $an = uomv_num(get_post_meta($i, 'rehub_offer_product_price_old', true)); if (!$h || $pr <= 0) { continue; }
-            $t = get_the_terms($i, 'dealstore'); $t = is_array($t) && $t ? $t[0] : null; if (!$t || strpos($t->name, 'UltraOfertas') === 0) { continue; }
-            $im = (string) (wp_get_attachment_image_url($h, 'medium') ?: wp_get_attachment_url($h)); if ($im === '') { continue; }
+    foreach (array_chunk($ps, 300) as $l) {
+        $in = implode(',', array_map('intval', array_column($l, 'i'))); $M = array(); $Q = array(); $G = array(); foreach ((array) $wpdb->get_results("SELECT post_id i, meta_key k, meta_value v FROM {$p}postmeta WHERE post_id IN ($in) AND meta_key IN ('_thumbnail_id','rehub_offer_product_price','rehub_offer_product_price_old','rehub_offer_product_coupon','_uom5_k','re_post_expired')") as $x) { $M[$x->i][$x->k] = $x->v; }
+        foreach ((array) $wpdb->get_results("SELECT r.object_id i, x.taxonomy x, x.term_id d, t.slug, t.name FROM {$p}term_relationships r JOIN {$p}term_taxonomy x ON x.term_taxonomy_id=r.term_taxonomy_id AND x.taxonomy IN ('dealstore','category') JOIN {$p}terms t ON t.term_id=x.term_id WHERE r.object_id IN ($in) ORDER BY t.name") as $x) { $Q[$x->i][$x->x][] = $x; }
+        $th = implode(',', array_filter(array_map(function ($m) { return (int) ($m['_thumbnail_id'] ?? 0); }, $M))); if ($th !== '') { foreach ((array) $wpdb->get_results("SELECT post_id i, meta_key k, meta_value v FROM {$p}postmeta WHERE post_id IN ($th) AND meta_key IN ('_wp_attached_file','_wp_attachment_metadata')") as $x) { if ($x->k === '_wp_attached_file') { $G[$x->i][0] = (string) $x->v; } else { $z = maybe_unserialize($x->v); $G[$x->i][1] = (string) ($z['sizes']['medium']['file'] ?? ''); } } }
+        foreach ($l as $q) {
+            $i = (int) $q->i; $m1 = $M[$i] ?? array(); $h = (int) ($m1['_thumbnail_id'] ?? 0); $pr = uomv_num($m1['rehub_offer_product_price'] ?? ''); $an = uomv_num($m1['rehub_offer_product_price_old'] ?? ''); if (!$h || $pr <= 0 || empty($G[$h][0])) { continue; }
+            $t = $Q[$i]['dealstore'][0] ?? null; if (!$t || strpos($t->name, 'UltraOfertas') === 0) { continue; }
+            $im = $G[$h][0]; if (!empty($G[$h][1])) { $im = (strpos($im, '/') !== false ? dirname($im) . '/' : '') . $G[$h][1]; }
             $ts = trim($t->slug, '_'); if (!isset($T[$ts])) { $T[$ts] = array(count($T), $t->slug === 'aliexpress' ? 'AliExpress' : $tx($t->name), 0); } $T[$ts][2]++;
-            $cs = array(); foreach ((array) get_the_terms($i, 'category') as $c) { if (!is_object($c)) { continue; } $r = function_exists('uogu_padre') ? uogu_padre($c->term_id) : $c; if ($r && $r->slug !== 'sin-categoria') { if (!isset($C[$r->slug])) { $C[$r->slug] = array(count($C), $tx($r->name), 0); } $cs[$C[$r->slug][0]] = 1; } } foreach ($cs as $k => $_) { foreach ($C as &$z) { if ($z[0] === $k) { $z[2]++; } } unset($z); }
-            $k = (string) get_post_meta($i, '_uom5_k', true); if ($k === 'no') { $k = ''; } $e = get_post_meta($i, 're_post_expired', true) === '1' ? 1 : 0; $ti = $tx($q->post_title); if (mb_strlen($ti) > 110) { $ti = mb_substr($ti, 0, 108) . '…'; }
-            $u = (int) get_post_time('U', true, $q); $O[] = array($i, $u, $ti, $q->post_name, strpos($im, $base) === 0 ? substr($im, strlen($base)) : (strpos(set_url_scheme($im, 'https'), set_url_scheme($base, 'https')) === 0 ? substr(set_url_scheme($im, 'https'), strlen(set_url_scheme($base, 'https'))) : $im), $T[$ts][0], array_keys($cs), round($pr, 2), $an > $pr ? round($an, 2) : 0, function_exists('uodt_cupon') ? (string) uodt_cupon(get_post_meta($i, 'rehub_offer_product_coupon', true)) : '', $k, $e);
-            if ($e) { continue; } $v = $rg[$k !== '' ? $k : 'p' . $i] ?? ($rg['p' . $i] ?? array(0, 0)); $co = (int) $q->comment_count; $n = $cl[$i] ?? 0; $b = $k !== '' && isset($bj[$k]) && $pr <= $bj[$k][0] * 1.001 && $pr <= $bj[$k][1] * .95 && $pr >= $bj[$k][1] * .2; if ($v[1] > $v[0]) { continue; } $ne = $v[0] - $v[1];
-            $s = $ne * 1000 + $co * 200 + min(50, $n) * 10 + ($b ? 15 : 0); if ($s < 15 && $n < 1) { continue; }
-            $S[] = array($s + max(0, 9 - (time() - $u) / 2 / DAY_IN_SECONDS), $i, $ne > 0 ? $ne . ($ne === 1 ? ' rugido' : ' rugidos') : ($co ? $co . ($co === 1 ? ' comentario' : ' comentarios') : ($n >= 2 ? 'La abrieron ' . $n . ' personas esta semana' : ($b ? 'Su precio más bajo que hemos visto' : 'La abrieron esta semana'))));
+            $cs = array(); foreach ($Q[$i]['category'] ?? array() as $c) { $r = function_exists('uogu_padre') ? uogu_padre((int) $c->d) : $c; if ($r && $r->slug !== 'sin-categoria') { if (!isset($C[$r->slug])) { $C[$r->slug] = array(count($C), $tx($r->name), 0); } $cs[$C[$r->slug][0]] = 1; } } foreach ($cs as $k => $_) { foreach ($C as &$z) { if ($z[0] === $k) { $z[2]++; } } unset($z); }
+            $k = (string) ($m1['_uom5_k'] ?? ''); if ($k === 'no') { $k = ''; } $e = ($m1['re_post_expired'] ?? '') === '1' ? 1 : 0; $ti = $tx($q->t); if (mb_strlen($ti) > 110) { $ti = mb_substr($ti, 0, 108) . '…'; }
+            $u = (int) strtotime($q->g . ' UTC'); $O[] = array($i, $u, $ti, $q->s, $im, $T[$ts][0], array_keys($cs), round($pr, 2), $an > $pr ? round($an, 2) : 0, function_exists('uodt_cupon') ? (string) uodt_cupon($m1['rehub_offer_product_coupon'] ?? '') : '', $k, $e);
+            if ($e) { continue; } $v = $rg[$k !== '' ? $k : 'p' . $i] ?? ($rg['p' . $i] ?? array(0, 0)); $co = (int) $q->c; $n = $cl[$i] ?? 0; $b = $k !== '' && isset($bj[$k]) && $pr <= $bj[$k][0] * 1.001 && $pr <= $bj[$k][1] * .95 && $pr >= $bj[$k][1] * .2; if ($v[1] > $v[0]) { continue; } $ne = $v[0] - $v[1];
+            $s = $ne * 1000 + $co * 200 + min(50, $n) * 10 + ($b ? 5 : 0); if (!$s) { continue; }
+            $S[] = array($s + max(0, 9 - (time() - $u) / 2 / DAY_IN_SECONDS), $i, $ne > 0 ? $ne . ($ne === 1 ? ' rugido' : ' rugidos') : ($co ? $co . ($co === 1 ? ' comentario' : ' comentarios') : ($n >= 2 ? 'La abrieron ' . $n . ' personas esta semana' : ($b ? 'Su precio más bajo que hemos visto' : 'La abrieron esta semana'))), $k);
         }
     }
-    usort($S, function ($a, $b) { return $b[0] <=> $a[0]; }); $m = array(); foreach (array_slice($S, 0, 96) as $x) { $m[] = array($x[1], $x[2]); }
+    usort($S, function ($a, $b) { return $b[0] <=> $a[0]; }); $m = array(); $ya = array(); foreach ($S as $x) { if ($x[3] !== '' && isset($ya[$x[3]])) { continue; } $ya[$x[3]] = 1; $m[] = array($x[1], $x[2]); if (count($m) >= 96) { break; } }
     $ll = function ($L) { $o = array(); foreach ($L as $s => $x) { $o[$x[0]] = array($s, $x[1], $x[2]); } return $o; };
     return array('ts' => time(), 'n' => count($O), 'ti' => $ll($T), 'ca' => $ll($C), 'm' => $m, 'o' => $O);
 }
