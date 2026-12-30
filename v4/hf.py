@@ -51,7 +51,7 @@ def tema_de(texto):
     return None
 
 
-def tomas_por_escena(c):
+def tomas_por_escena(c, trab=''):
     """Pone "pexels" a cada escena que no lo trae: tema de la propia escena o, si no, el del video completo."""
     segs = c.get('segs') or []
     if any(s.get('pexels') for s in segs):
@@ -59,7 +59,8 @@ def tomas_por_escena(c):
     txt_seg = lambda s: ' '.join(str(s.get(k) or '') for k in ('titulo', 'rotulo', 'detalle', 'kicker', 'voz', 'modelo'))
     general = (tema_de(' '.join([str(c.get('modelo') or ''), str(c.get('tema') or '')]))
                or tema_de(' '.join(txt_seg(s) for s in segs)) or COMPRAS)
-    for k, s in enumerate(segs):
+    giro = int(hashlib.md5(str(trab).encode()).hexdigest(), 16)  # 30 dic 2026: cada video empieza en otra toma del tema (antes siempre la misma laptop)
+    for k, s in enumerate(segs, giro):
         ids = tema_de(txt_seg(s)) or general
         s['pexels'] = '%s %s' % (ids[k % len(ids)], ids[(k + 1) % len(ids)])
 
@@ -135,10 +136,19 @@ def armar(c, plantilla, ambiente):
     def A(t, js):
         tw.append('tl.' + js.replace('@', str(round(t, 2))) + ';')
 
+    # 30 dic 2026 (Sergio: portadas repetidas en Facebook): la primera escena se ve completa desde el cuadro 0. Antes todo entraba
+    # con opacidad 0 y la portada que toma la red era la toma de archivo sola, igual en decenas de reels.
+    def de_portada(sel, t):
+        return sel.startswith('#s0_') and t < 1.6
+
     def IN(sel, t, y=50):
+        if de_portada(sel, t):
+            return A(0, 'fromTo("%s",{y:%d},{y:0,duration:0.4,ease:"power3.out"},@)' % (sel, y // 4))
         A(t, 'fromTo("%s",{opacity:0,y:%d},{opacity:1,y:0,duration:0.45,ease:"power3.out"},@)' % (sel, y))
 
     def POP(sel, t):
+        if de_portada(sel, t):
+            return A(0, 'fromTo("%s",{scale:0.94},{scale:1,duration:0.45,ease:"back.out(2)"},@)' % sel)
         A(t, 'fromTo("%s",{opacity:0,scale:0.6},{opacity:1,scale:1,duration:0.45,ease:"back.out(2)"},@)' % sel)
 
     def foto(img, cls='spot', ide=''):
@@ -335,7 +345,7 @@ def main(trab):
     c['img0'] = 'assets/img_0.jpg'
     shutil.move(audio, os.path.join(proy, 'assets', 'audio.wav'))
     if not os.environ.get('UO_SIN_TOMAS_TEMA'):
-        tomas_por_escena(c)
+        tomas_por_escena(c, trab)
     hechas = {}
     for k, s in enumerate(c['segs']):  # tomas de ambiente por escena: "pexels": "id1 id2" (la segunda es respaldo)
         if s.get('pexels'):

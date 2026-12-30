@@ -87,6 +87,7 @@ function uom5_precios($n = 250, $seg = 20) {
         $no = ($fres && (int) $r->st === 0 && $r->p > 0) || (!$fres && isset($fa[$r->k]) && $fa[$r->k][0] >= 3) || (!(int) $r->act && !isset($sl[$r->k])); if ($no) { $o['agotadas']++; }
         if ($no !== ((string) $r->ag === '1')) { $no ? update_post_meta($r->ID, '_uom5_ag', '1') : delete_post_meta($r->ID, '_uom5_ag'); if (function_exists('wpsc_delete_post_cache')) { @wpsc_delete_post_cache($r->ID); } }
         if ($no || !$fres || $r->p <= 0 || get_option('uom5_precio_off')) { continue; }
+        if (strpos((string) $r->k, 'ml_') === 0 && function_exists('uohist_cupon') && uohist_cupon('https://www.mercadolibre.com.mx/', $r->p)) { $o['raras']++; continue; } /* 30 dic: importe de un cupón leído como precio (706) */
         $s = uoprecio_num($r->s); if ($s <= 0 || abs($r->p - $s) < max(1, 0.005 * $s)) { continue; } $edad = $hoy - strtotime($r->d);
         if (trim((string) $r->cu) !== '' && $edad < 30 * DAY_IN_SECONDS) { $o['cupon']++; continue; }
         $x = $r->p / $s; if ($x > 6 || $x < 0.12) { $o['raras']++; continue; }
