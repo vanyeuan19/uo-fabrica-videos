@@ -1,0 +1,41 @@
+{
+ "_ref": [
+  "banco",
+  "ricardo"
+ ],
+ "r01": {
+  "mos": 4.007,
+  "viva": 5.23,
+  "texto": 1.0,
+  "oye": " ¿Cuánto crees que cuestan estos audífonos Sony?",
+  "dur": 2.01
+ },
+ "r02": {
+  "mos": 4.219,
+  "viva": 5.94,
+  "texto": 0.737,
+  "oye": " Hace una semana los vimos en 1099 pesos.",
+  "dur": 2.9
+ },
+ "r03": {
+  "mos": 3.993,
+  "viva": 5.24,
+  "texto": 0.222,
+  "oye": " Y hoy, 749.",
+  "dur": 2.47
+ },
+ "r04": {
+  "mos": 4.114,
+  "viva": 5.83,
+  "texto": 0.531,
+  "oye": " son 350 pesos menos.",
+  "dur": 2.04
+ },
+ "r05": {
+  "mos": 4.099,
+  "viva": 4.89,
+  "texto": 0.914,
+  "oye": " Si quieres que te avisemos de bajadas así, únete gratis en ultraoferta.mx, diagonal  canales.",
+  "dur": 5.7
+ }
+}
