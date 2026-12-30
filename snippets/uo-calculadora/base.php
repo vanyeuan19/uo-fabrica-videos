@@ -46,8 +46,16 @@ function uopc_cuadro($d) {
     return '<div class="uopc-t" data-precio="' . esc_attr($d['precio']) . '" data-tienda="' . esc_attr($d['tienda']) . '" data-url="' . esc_attr($d['url']) . '"></div>';
 }
 function uopc_corto($tienda) { $GLOBALS['uopc_pinta'] = true; return '<div id="calculadora" class="uopc-aqui" data-tienda="' . esc_attr($tienda) . '" style="margin:18px 0"></div><noscript>Activa JavaScript para usar la calculadora.</noscript>'; }
+/* la portada tiene plantilla propia: solo el abridor, sin botón flotante (ahí está Balam). Sergio, 30 dic 02:26: «quiero que desde la portada puedan calcular» */
+function uopc_abridor() { return uopc_on() ? '<script id="uopb-fab">' . str_replace(array('__F__', '__S__', '__B__'), array('[]', wp_json_encode(uopc_archivo()), '0'), uopc_fab_js()) . '</script>' : ''; }
+/* junto al precio de cada oferta, mientras haya promos vigentes */
+function uopc_liga($id) {
+    if (!uopc_on() || get_option('uopc_liga_off')) { return ''; } $h = current_time('Y-m-d'); $ok = false; foreach (uopc_promos() as $p) { if ($p['k'] !== 'info' && $p['d'][0] <= $h) { $ok = true; break; } } if (!$ok) { return ''; }
+    $d = uopb_datos_post($id); if ($d['precio'] < 100 || $d['tienda'] === '' || $d['tienda'] === 'otra') { return ''; }
+    return '<style>body.dtn .uo-offer a.uopc-l{order:4;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:0!important;padding:0!important;font-size:14.5px;line-height:1.3;font-weight:600;color:#2A56C6!important;text-decoration:none!important}.uopc-l svg{width:21px;height:21px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}@media(max-width:940px){body.dtn .uo-offer a.uopc-l{align-self:center}}</style><a class="uopc-l" href="' . esc_url(home_url('/ofertas/#promos-bancarias')) . '" data-precio="' . esc_attr($d['precio']) . '" data-tienda="' . esc_attr($d['tienda']) . '" data-url="' . esc_attr($d['url']) . '"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.500" width="18" height="13" rx="3"/><path d="M3 9.700h18M9.700 15.700l4-3M10 13v.01M13.500 15.500v.01"/></svg>Calcula cuánto ahorras con tu tarjeta</a>';
+}
 function uopc_pie() {
     $f = array(); $h = current_time('Y-m-d'); foreach (uopc_promos() as $p) { if ($p['k'] !== 'info') { $f[] = array($p['d'][0], $p['d'][1], $p['g'] ?? $p['id']); } }
-    $s = uopc_archivo(); if ($f && !get_option('uopb_boton_off')) { echo '<style id="uopb-fab-css">' . uopc_fab_css() . '</style><script id="uopb-fab">' . str_replace(array('__F__', '__S__'), array(wp_json_encode($f), wp_json_encode($s)), uopc_fab_js()) . '</script>'; }
+    $s = uopc_archivo(); $b = $f && !get_option('uopb_boton_off'); echo ($b ? '<style id="uopb-fab-css">' . uopc_fab_css() . '</style>' : '') . '<script id="uopb-fab">' . str_replace(array('__F__', '__S__', '__B__'), array(wp_json_encode($f), wp_json_encode($s), $b ? '1' : '0'), uopc_fab_js()) . '</script>';
     if (!empty($GLOBALS['uopc_pinta'])) { echo '<script defer id="uopc-js" src="' . esc_url($s) . '"></script>'; }
 }
