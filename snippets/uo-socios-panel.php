@@ -9,7 +9,7 @@ if (is_admin() && !function_exists('uosp_menu')) {
 function uosp_menu() { if (!function_exists('uoso_on') || !uoso_on()) { return; } remove_menu_page('uo-afiliados'); remove_all_actions('toplevel_page_uo-afiliados'); add_menu_page('Afiliados UltraOfertas', 'Afiliados UO', 'manage_options', 'uo-afiliados', 'uosp_pinta', 'dashicons-groups', 27); }
 add_action('admin_menu', 'uosp_menu', 999);
 function uosp_url($t = '', $x = array()) { return add_query_arg(array('page' => 'uo-afiliados') + ($t !== '' ? array('t' => $t) : array()) + $x, admin_url('admin.php')); }
-function uosp_nom($u) { $w = get_userdata((int) $u); return $w ? $w->display_name : 'Cuenta borrada ' . (int) $u; }
+function uosp_nom($u) { $w = get_userdata((int) $u); return $w ? $w->display_name . (in_array($w->display_name, array('', 'Miembro'), true) ? ' ' . (int) $u : '') : 'Cuenta borrada ' . (int) $u; }
 function uosp_f($op, $h, $b, $c = 'button') { return '<form method="post" class="sf"><input type="hidden" name="uosp" value="' . esc_attr($op) . '">' . wp_nonce_field('uosp', '_n', false, false) . $h . '<button class="' . $c . '">' . esc_html($b) . '</button></form>'; }
 function uosp_h($n, $v) { return '<input type="hidden" name="' . $n . '" value="' . esc_attr($v) . '">'; }
 
