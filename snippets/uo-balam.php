@@ -157,7 +157,7 @@ function uobal_dia() { nocache_headers(); if (!uobal_dueno()) { wp_send_json(arr
 add_action('wp_ajax_uobal_dia', 'uobal_dia');
 add_action('wp_ajax_uobal', function () { if (!current_user_can('manage_options')) { wp_send_json(array('ok' => false), 403); } $g = uobal_guarda(); $d = uobal_datos(); wp_send_json(array('ok' => true, 'guardado' => $g, 'mejores' => count($d['mejores']), 'nuevas' => count($d['nuevas']), 'cupones' => count($d['cupones']), 'hoy' => $d['hoy'], 'rev' => $d['rev'])); });
 /* Balam vivo: archivo del dibujo y gorro de temporada (solo fechas seguras del catálogo de eventos) */
-define('UOBAL_VIVO', 'vivo-73299ada.js');
+define('UOBAL_VIVO', 'vivo-f9da16bd.js');
 function uobal_vivo() { return get_option('uobal_vivo_off') ? '' : uobal_dir()[1] . '/' . UOBAL_VIVO; }
 function uobal_gorro() { $g = array(array('corona', '1226', '1231'), array('corona', '0101', '0106'), array('navidad', '1201', '1225')); $e = function_exists('uoev_proxima') && function_exists('uoev_catalogo') && isset(uoev_catalogo()['el-buen-fin']) ? uoev_proxima('el-buen-fin', current_time('Y-m-d')) : null; if ($e && ($e[2] ?? '') !== 'estimada' && strlen((string) $e[0]) === 10) { array_unshift($g, array('gorra', gmdate('md', strtotime($e[0] . ' 12:00 UTC')), gmdate('md', strtotime($e[1] . ' 12:00 UTC')))); } return $g; }
 /* para reconocer a quien entró: primer nombre, nivel y medallas que ya tiene */

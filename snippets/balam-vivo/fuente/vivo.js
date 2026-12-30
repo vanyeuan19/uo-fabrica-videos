@@ -43,9 +43,11 @@ function para(){vivo=false;if(raf)cancelAnimationFrame(raf);raf=0}
 var listo=null,abierto=false,quieto=false;
 function carga(){if(listo)return listo;mide();if(!W)return Promise.reject();try{R=BalamMotor(cv,o.base)}catch(z){R=null}if(!R)return listo=Promise.reject();listo=R.trae("hero").then(function(){img.style.visibility="hidden";cv.style.visibility="visible";ult=mov;(window.requestIdleCallback||setTimeout)(function(){["guino","triste","front"].forEach(function(n){R.trae(n).catch(function(){})})})});listo.catch(function(){});return listo}
 function despierta(){ult=mov;if(act==="duerme"){fila=[];haz("mira");anda()}else if(dormido)anda()}
+/* si todavía viene entrando, termina de entrar y luego lo hace */
+function va(n,r){if(act==="entra"&&mov-t0<dur)fila=[n].concat(r);else{fila=r;haz(n)}}
 function ev(n,d){if(quieto)return;if(n==="abre"){abierto=true;carga().then(function(){if(!abierto)return;ult=mov;cas=0;x=W+70;fila=d==="logro"?["marometa","alegre"]:["saluda","quieto"];haz("entra");anda();if(!hay("guino"))R.trae("guino")},function(){});return}
 if(n==="cierra"){abierto=false;para();return}if(!R||!hay("hero"))return;ult=mov;anda();
-if(n==="busca"){fila=["olfatea","olfatea","olfatea","olfatea"];haz("olfatea")}else if(n==="halla"){fila=["@casa"];haz(d>=40?"ruge":"alegre")}else if(n==="nada"){fila=["triste","@casa"];haz("rasca")}else if(n==="logro"){fila=["alegre"];haz("marometa")}else if(n==="toca"){if(mov-t0<.5&&act!=="quieto"&&act!=="camina")return;fila=["quieto"];haz(act==="duerme"?"bosteza":["risa","marometa","saluda"][Math.floor(Math.random()*3)])}else if(n==="ver"&&act!=="entra"&&act!=="saluda"){fila=["quieto"];haz(d==="cupones"?"alegre":"mira")}}
+if(n==="busca")va("olfatea",["olfatea","olfatea","olfatea","olfatea"]);else if(n==="halla")va(d>=40?"ruge":"alegre",["@casa"]);else if(n==="nada")va("rasca",["triste","@casa"]);else if(n==="logro")va("marometa",["alegre"]);else if(n==="toca"){if(act==="entra"||mov-t0<.5&&act!=="quieto"&&act!=="camina")return;fila=["quieto"];haz(act==="duerme"?"bosteza":["risa","marometa","saluda"][Math.floor(Math.random()*3)])}else if(n==="ver"&&act!=="entra"&&act!=="saluda"){fila=["quieto"];haz(d==="cupones"?"alegre":"mira")}}
 document.addEventListener("visibilitychange",function(){if(document.hidden)para();else if(abierto&&!quieto)anda()});
 cv.addEventListener("click",function(){ev("toca")});
 cv.addEventListener("webglcontextlost",function(e){e.preventDefault();para();R=null;cv.style.visibility="hidden";img.style.visibility=""});
