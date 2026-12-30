@@ -1,0 +1,76 @@
+{
+    "id": 33102,
+    "marca": "",
+    "modelo": "Espejo LED UltraOfertas",
+    "antes": 799,
+    "precio": 218.98,
+    "color": "#22e584",
+    "voz": "Kore",
+    "pie": "#Publicidad · Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/ultraofertas.mx\/wp-content\/uploads\/2026\/12\/D_NQ_NP_886665-MLA112438786920_062026-F.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Tu baño está muy oscuro?",
+            "voz": "¿Cansado de no verte bien al arreglarte en el baño?",
+            "sub": "¿Cansado de no verte bien al arreglarte en el baño?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_0.jpg",
+            "rotulo": "Espejo LED UltraOfertas",
+            "detalle": "Luz LED táctil y tres temperaturas",
+            "voz": "Espejo rectangular de pared con luz LED integrada y control táctil para iluminar tu baño sin obra.",
+            "sub": "Espejo rectangular de pared con luz LED integrada y control táctil para iluminar tu baño sin obra."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_0.jpg",
+            "specs": [
+                [
+                    "",
+                    "Luz LED integrada",
+                    "Tres opciones de luz fría cálida y blanca"
+                ],
+                [
+                    "",
+                    "Medidas ideales",
+                    "Tamaño de 52.5 por 37.5 cm en la pared"
+                ],
+                [
+                    "",
+                    "Control táctil",
+                    "Manejo directo al toque sin botones visibles"
+                ]
+            ],
+            "voz": "Tiene luz LED integrada con tres opciones de temperatura. Sus medidas son de 52.5 por 37.5 cm. Cuenta con control táctil sin botones visibles.",
+            "sub": "Tiene luz LED integrada con tres opciones de temperatura. Sus medidas son de 52.5 x 37.5 cm. Cuenta con control táctil sin botones visibles."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Baño",
+                "Pared",
+                "Iluminación"
+            ],
+            "voz": "Conviene comprarlo porque actualizas tu baño con luz integrada sin instalar apliques adicionales a los lados.",
+            "sub": "Conviene comprarlo porque actualizas tu baño con luz integrada sin instalar apliques adicionales a los lados."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba setecientos noventa y nueve pesos. Hoy está en doscientos diecinueve pesos. Te ahorras quinientos ochenta.",
+            "sub": "Antes $799. Hoy $219. Te ahorras $580."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
