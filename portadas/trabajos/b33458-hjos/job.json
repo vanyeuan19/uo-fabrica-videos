@@ -1,0 +1,29 @@
+{
+    "estilo": "D",
+    "col": "#2b50aa",
+    "w": [
+        "MOUSE"
+    ],
+    "wf": "MOUSE",
+    "sec": "Tecnología",
+    "g": "Cómo elegir un mouse",
+    "tit": [
+        {
+            "e": "ERGONÓMICO",
+            "t": "Elige según tu tipo de uso"
+        },
+        {
+            "e": "CONEXIÓN",
+            "t": "Decide entre alámbrico o inalámbrico"
+        },
+        {
+            "e": "TAMAÑO",
+            "t": "Considera la forma y portabilidad"
+        }
+    ],
+    "imgs": [
+        "p1.jpg",
+        "p2.jpg",
+        "p3.jpg"
+    ]
+}
