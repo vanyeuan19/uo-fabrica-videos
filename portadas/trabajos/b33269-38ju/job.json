@@ -1,0 +1,30 @@
+{
+    "estilo": "D",
+    "col": "#8a5a00",
+    "w": [
+        "JUGUE",
+        "TES"
+    ],
+    "wf": "JUGUETES",
+    "sec": "Regalos",
+    "g": "Reyes Magos con más de 40% menos",
+    "tit": [
+        {
+            "e": "DESCUENTOS",
+            "t": "Juguetes con gran rebaja"
+        },
+        {
+            "e": "COLECCIÓN",
+            "t": "Ideas para niños coleccionistas"
+        },
+        {
+            "e": "FECHAS",
+            "t": "Consejos para comprar temprano"
+        }
+    ],
+    "imgs": [
+        "p1.jpg",
+        "p2.jpg",
+        "p3.jpg"
+    ]
+}
