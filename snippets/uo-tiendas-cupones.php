@@ -13,10 +13,11 @@
    No se inventan códigos ni descuentos. Apagar: update_option('uotda_off', 1). */
 function uotda_datos() {
     return array(
-        'elektra' => array('n' => 'Elektra', 'shop' => 'elektra', 'busca' => 'elektra', 'rev' => '2026-12-28', 'cash' => 1,
+        'elektra' => array('n' => 'Elektra', 'shop' => 'elektra', 'busca' => 'elektra', 'rev' => '2026-12-30', 'cash' => 1,
             'promos' => array(
                 array('d' => '10 %', 't' => 'En tu primera compra con Préstamo Elektra', 'c' => 'En la app o en elektra.mx. Tope de $500. No participan algunos vendedores. Es una compra a crédito: revisa el costo total antes de aceptarla.', 'v' => '2026-12-31', 'fin' => 1, 'f' => 'https://www.elektra.mx/terminos-de-promociones'),
                 array('d' => '5 %', 't' => 'En tu primera compra en la app o en elektra.mx', 'c' => 'Pagando de contado, con un tope de $500. No aplica en motos ni con algunos vendedores.', 'v' => '2026-12-31', 'fin' => 1, 'f' => 'https://www.elektra.mx/terminos-de-promociones'),
+                array('d' => '10 %', 't' => 'Extra en productos participantes de smartbamboo', 'c' => 'De contado o con Préstamo Elektra, con envío a domicilio. Se ve en el carrito y no se junta con otras promociones.', 'v' => '2027-01-04', 'fin' => 1, 'f' => 'https://www.elektra.mx/terminos-de-promociones'),
                 array('d' => '15 %', 't' => 'En cómputo reacondicionado', 'c' => 'En equipos participantes de los vendedores laps y computecnectonic, con cualquier forma de pago. El descuento se ve en el carrito.', 'v' => '2027-01-04', 'fin' => 1, 'f' => 'https://www.elektra.mx/terminos-de-promociones'),
                 array('d' => 'Bono', 't' => 'Para tu siguiente compra, en línea blanca participante', 'c' => 'Sólo pagando con Préstamo Elektra, en tienda o en línea. Es una compra a crédito: revisa el costo total antes de aceptarla.', 'v' => '2027-01-04', 'fin' => 1, 'f' => 'https://www.elektra.mx/terminos-de-promociones'),
             ),
