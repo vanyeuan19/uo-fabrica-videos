@@ -1,0 +1,27 @@
+{
+ "id": "balamorigen",
+ "personajes": {
+  "chema": {
+   "banco": "chema",
+   "voz": "Mexican farmer around 66 from a small town, native rural Mexican accent, natural husky warm voice, talks like a real grandfather telling a bedtime story, amused, tender.",
+   "muestra": "¡Buenas noches, muchachos! ¡Qué bueno que los encuentro! Ando manejando desde bien temprano, con mis naranjas... ¿y ustedes qué hacen aquí, con este frío?",
+   "viveza": 4.8,
+   "frases": {
+    "o1": "Les cuento un cuento: el de Balám, un jaguar que no sabía cazar.",
+    "o2": "Si veía un venado... ¡lo saludaba!",
+    "o3": "Una noche siguió unas luces, y llegó a un mercado.",
+    "o4": "Una señora daba vueltas con la misma olla. ¿Ayer costaba menos?",
+    "o5": "Y Balám, que se acordaba de todo, le dijo: ¡sí, costaba menos!",
+    "o6": "Esa noche se encendieron sus manchas. ¡Ya sabía qué cazar: buenos precios!",
+    "o7": "Siguió el rastro hasta una selva de puras tiendas: el internet.",
+    "o8": "Ahí conoció a UltraOfertas, una comunidad que se comparte ofertas. ¡Y se quedó!",
+    "o9": "Eso es cuento. Lo cierto es que Balám es nuestro asistente, y te ayuda a buscar ofertas. ¡Es gratis!",
+    "o10": "Lo encuentras en la esquina de la página. Y únete a nuestros canales, en ultraofertas punto eme equis, diagonal canales."
+   },
+   "tono": {
+    "o1": "warm, amused, storyteller", "o2": "amused", "o3": "intrigued, soft", "o4": "curious", "o5": "joyful",
+    "o6": "excited, joyful", "o7": "amazed", "o8": "joyful, warm", "o9": "friendly, clear, natural", "o10": "friendly, clear, natural"
+   }
+  }
+ }
+}
