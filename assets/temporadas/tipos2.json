@@ -1,6 +1,6 @@
 {
 "san-valentin": {
-"no": "perro|gato|mascota|nin[oa]s?\\b|bebe|infantil|pared|desodorante|insecto|juguete|arbol de nav|telas|\\bropa\\b.{0,12}pedestal|vaporizador|smartwatch|lonchera|gamer|percoladora|industrial",
+"no": "perro|gato|mascota|nin[oa]s?\\b|bebe|infantil|pared|desodorante|insecto|juguete|arbol de nav|telas|\\bropa\\b.{0,12}pedestal|vaporizador|smartwatch|lonchera|gamer|percoladora|industrial|\\btenis\\b",
 "t": [
 [
 "perfume",
@@ -48,7 +48,7 @@
 ]
 },
 "dia-de-las-madres": {
-"no": "perro|gato|mascota|nin[oa]s?\\b|bebe|infantil|\\bhombre|caballero|juguete|industrial|gamer|barbie|refaccion|repuesto|vaso para licuadora|filtro|capsulas|correa|pila|playstation|hersey|umiio|percoladora|cafetera cubana",
+"no": "perro|gato|mascota|nin[oa]s?\\b|bebe|infantil|\\bhombre|caballero|juguete|industrial|gamer|barbie|refaccion|repuesto|vaso para licuadora|filtro|capsulas|correa|pila|playstation|hersey|umiio|percoladora|cafetera cubana|\\btenis\\b",
 "t": [
 [
 "cocina",
@@ -193,7 +193,7 @@
 ]
 },
 "hot-sale": {
-"no": "refaccion|repuesto|funda para|mica para|perro|gato|\\blibros?\\b|casquillo|juego de vasos|gaming mouse|movil para",
+"no": "refaccion|repuesto|funda para|mica para|perro|gato|\\blibros?\\b|casquillo|juego de vasos|gaming mouse|movil para|didactic|infantil|bloques",
 "s": 1,
 "t": [
 [
@@ -212,7 +212,7 @@
 ],
 [
 "electro",
-"freidora de aire|refrigerador|lavadora|secadora de ropa|microondas|aspiradora|cafetera|licuadora|minisplit|ventilador|estufa",
+"freidora de aire|refrigerador|\\blavadora|secadora de ropa|microondas|aspiradora|cafetera|licuadora|minisplit|ventilador|estufa",
 350,
 20000,
 16
@@ -241,7 +241,7 @@
 ]
 },
 "amazon-prime-day": {
-"no": "refaccion|repuesto|funda para|mica para|atx|gabinete|barra de dominadas|\\bbag\\b",
+"no": "refaccion|repuesto|funda para|mica para|atx|gabinete|barra de dominadas|\\bbag\\b|stanley|vapor",
 "s": 2,
 "t": [
 [
@@ -267,7 +267,7 @@
 ],
 [
 "belleza",
-"serum|crema|perfume|shampoo|protector solar|secadora|plancha|rasuradora|cepillo electrico",
+"serum|crema (facial|hidratante|corporal|para)|perfume|shampoo|protector solar|secadora (de|para) (cabello|pelo)|plancha (para|de) (cabello|pelo)|rasuradora|cepillo electrico",
 90,
 4000,
 12
@@ -301,7 +301,7 @@
 ],
 [
 "linea",
-"refrigerador|lavadora|lavasecadora|secadora de ropa|estufa|minisplit|aire acondicionado|microondas|parrilla de (gas|induccion)|lavavajillas|congelador|frigobar",
+"refrigerador|\\blavadora|lavasecadora|secadora de ropa|estufa|minisplit|aire acondicionado|microondas|parrilla de (gas|induccion)|lavavajillas|congelador|frigobar",
 1200,
 40000,
 18
@@ -433,7 +433,7 @@
 ]
 },
 "navidad": {
-"no": "perro|gato|mascota|refaccion|repuesto|funda para|mica para|sexual|pijama|playera|correa|inflable|arbol navid|juego de te\\b|contenedores|parfumee",
+"no": "perro|gato|mascota|refaccion|repuesto|funda para|mica para|sexual|pijama|playera|correa|inflable|arbol navid|juego de te\\b|contenedores|parfumee|\\btenis\\b|industrial",
 "t": [
 [
 "ella",
@@ -482,7 +482,7 @@
 ]
 },
 "dia-de-la-independencia": {
-"no": "perro|gato|mascota|juguete|nin[oa]s?\\b|infantil|refaccion|repuesto|gamer|bebe|for men|percarbonato|pecera|audifonos|dientes|jabon|adhesivo|ninja|quencher|horno|escritorio|\\busb\\b|\\bdj\\b",
+"no": "perro|gato|mascota|juguete|nin[oa]s?\\b|infantil|refaccion|repuesto|gamer|bebe|for men|percarbonato|pecera|audifonos|dientes|jabon|adhesivo|ninja|quencher|horno|escritorio|\\busb\\b|\\bdj\\b|puntas|industrial|didactic",
 "t": [
 [
 "cocina",
@@ -522,7 +522,7 @@
 ]
 },
 "dia-de-muertos": {
-"no": "perro|gato|mascota|refaccion|repuesto|bici|eau de|perfume|parfum|blu-?ray|navid|gases|filtro|pecera|probadora|smartwatch|juguetes? de|infantil|crema de|licor|desmaquill|reloj",
+"no": "perro|gato|mascota|refaccion|repuesto|bici|eau de|perfume|parfum|blu-?ray|navid|gases|filtro|pecera|probadora|smartwatch|juguetes? de|infantil|crema de|licor|desmaquill|reloj|acuario|en polvo|quitaesmalte|cereal",
 "t": [
 [
 "disfraz",
@@ -533,7 +533,7 @@
 ],
 [
 "maqui",
-"paleta de sombras|maquillaje|delineador|labial|pintura facial|esmalte|pestanas",
+"paleta de sombras|maquillaje|delineador|labial|pintura facial|esmalte (de|para) unas|pestanas",
 50,
 900,
 14

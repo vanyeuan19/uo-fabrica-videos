@@ -4,12 +4,12 @@ function uotev_dif($a, $b) { return (int) round((strtotime($b . ' 12:00') - strt
 /* array: ini, fin, est (sin confirmar), meta (el día que cuenta), dias, fase (lista | encendida | pasada | descanso), a (año) */
 function uotev_estado($k, $hoy = '') {
     $e = uotev_eventos()[$k] ?? null; if (!$e) { return null; } $hoy = $hoy !== '' ? $hoy : uotev_hoy(); $p = uoev_proxima($k, $hoy); if (!$p) { return array('ini' => '', 'fin' => '', 'est' => true, 'meta' => '', 'dias' => 9999, 'fase' => 'descanso', 'a' => (int) substr($hoy, 0, 4) + 1); }
-    $r = array('ini' => $p[0], 'fin' => $p[1], 'est' => $p[2] === 'estimada', 'meta' => !empty($e['fin']) ? $p[1] : $p[0], 'a' => (int) substr($p[0], 0, 4)); $r['dias'] = uotev_dif($hoy, $r['meta']); $d = uotev_dif($hoy, $p[0]);
+    $r = array('ini' => $p[0], 'fin' => $p[1], 'est' => $p[2] === 'estimada', 'meta' => !empty($e['fin']) ? $p[1] : $p[0], 'a' => (int) substr($p[0], 0, 4), 'uno' => !empty($e['fin'])); $r['dias'] = uotev_dif($hoy, $r['meta']); $d = uotev_dif($hoy, $p[0]);
     $m = (string) (((array) get_option('uotev_modo', array()))[$k] ?? ''); if ($d <= $e['sem'] * 7 || $m === 'on') { $r['fase'] = 'encendida'; return $r; }
     $v = uoev_proxima($k, date('Y-m-d', strtotime($hoy . ' 12:00') - 45 * DAY_IN_SECONDS)); $r['fase'] = $v && $v[1] < $hoy && $v[0] !== $p[0] ? 'pasada' : 'descanso'; if ($r['fase'] === 'pasada' && $r['a'] === (int) substr($v[0], 0, 4)) { $r['a']++; } return $r;
 }
 function uotev_cuando($k, $s) { $n = uotev_eventos()[$k]['n']; if ($s['est'] || $s['ini'] === '') { return 'La fecha de ' . $s['a'] . ' todavía no es oficial. En cuanto se confirme, la ponemos aquí.'; } return 'En ' . $s['a'] . ' es ' . uotev_fecha($s, false) . '.'; }
-function uotev_fecha($s, $anio = true) { $a = strtotime($s['ini'] . ' 12:00'); $b = strtotime($s['fin'] . ' 12:00'); $y = $anio ? ' de ' . date('Y', $b) : ''; if ($s['ini'] === $s['fin']) { return 'el ' . date_i18n('l j \d\e F', $a) . $y; } return 'del ' . date_i18n(date('m', $a) === date('m', $b) ? 'j' : 'j \d\e F', $a) . ' al ' . date_i18n('j \d\e F', $b) . $y; }
+function uotev_fecha($s, $anio = true) { $a = strtotime($s['ini'] . ' 12:00'); $b = strtotime($s['fin'] . ' 12:00'); $y = $anio ? ' de ' . date('Y', $b) : ''; if ($s['ini'] === $s['fin'] || !empty($s['uno'])) { $a = $b; return 'el ' . date_i18n('l j \d\e F', $a) . $y; } return 'del ' . date_i18n(date('m', $a) === date('m', $b) ? 'j' : 'j \d\e F', $a) . ' al ' . date_i18n('j \d\e F', $b) . $y; }
 function uotev_pon($t, $k, $s) { return str_replace(array('{a}', '{cuando}'), array((string) $s['a'], uotev_cuando($k, $s)), $t); }
 /* lo que medimos en 2026 (821); sin datos, nada */
 function uotev_medida($q) { if (!function_exists('uoryd_estudio') || !function_exists('uoryd_url_datos')) { return ''; } $d = uoryd_estudio(); $b = $q === 'buenfin' ? ($d['bf'] ?? array()) : ($d['bk'] ?? array()); if (empty($b['baja'])) { return ''; } return 'En 2026, ' . $b['baja'] . ' % de los productos de Amazon México que seguimos bajó al menos 5 % en algún momento ' . ($q === 'buenfin' ? 'del Buen Fin. Un ' . $b['igual'] . ' % casi no cambió de precio.' : 'entre el Black Friday y el Cyber Monday. Un ' . $b['sube'] . ' % estaba más caro que antes.'); }
@@ -24,7 +24,7 @@ function uotev_arma($k) {
         $a = uomon4_es_ama($r->asin); if ($a && $r->last_checked_at < $am) { continue; } $p = (float) $r->last_price; $s = strtolower(remove_accents(html_entity_decode($r->title, ENT_QUOTES, 'UTF-8'))); if (strlen($s) < 14 || preg_match($G, $s) || ($N !== '' && preg_match($N, $s))) { continue; } $g = ''; $t = ''; $ed = '';
         if ($nino) { if ($p > 2500) { continue; } $c = uotr_clase($r->title); if (!$c || !isset($tn[$c[0]])) { continue; } $t = $c[0]; $g = $c[1]; $ed = $c[2]; }
         else { $h = substr($s, 0, 46); foreach ($re['t'] as $x) { if (preg_match('~' . $x[1] . '~', empty($x[5]) ? $h : $s)) { if ($p >= $x[2] && $p <= $x[3] && (empty($x[6]) || preg_match(uotev_marcas(), $s))) { $t = $g = $x[0]; } break; } } if ($t === '') { continue; } }
-        $d = implode(' ', array_slice(explode(' ', trim(preg_replace('/[^a-z0-9]+/', ' ', $s))), 0, 5)); if (isset($dup[$d])) { continue; } $dup[$d] = 1; $B[$t][] = array($r, $g, $ed, $a, $p, crc32($r->asin . $dia));
+        $d = implode(' ', array_slice(explode(' ', trim(preg_replace('/[^a-z0-9]+/', ' ', $s))), 0, 5)); if (isset($dup[$d])) { continue; } $dup[$d] = 1; $B[$t][] = array($r, $g, $ed, $a, $p, crc32($k . $r->asin . $dia));
     }
     $mx = $tn; if (!$nino) { $mx = array(); foreach ($re['t'] as $x) { $mx[$x[0]] = (int) $x[4]; } } $S = array();
     foreach ($mx as $t => $m) { $l = $B[$t] ?? array(); usort($l, function ($x, $y) { return $x[5] <=> $y[5]; }); $c = array(); $n = 0;
