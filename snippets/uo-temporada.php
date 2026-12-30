@@ -11,6 +11,8 @@
  */
 if (!function_exists('uotr_on')) {
 function uotr_on() { return !get_option('uotr_off') && function_exists('uodi_css') && function_exists('uofp_enlace') && function_exists('uomon4_nota') && uomon4_on(); }
+/* el anuncio de Reyes en redes y canales (uocb_txt['reyes'], lo publica el 731) solo existe mientras la página esté publicada. Cancelarlo: quitar 'reyes' de uocb_on */
+add_filter('option_uocb_on', function ($v) { if (!is_array($v) || !in_array('reyes', $v, true)) { return $v; } static $ok = null; if ($ok === null) { $ok = !get_option('uotr_off') && get_post_status(7904) === 'publish'; } return $ok ? $v : array_values(array_diff($v, array('reyes'))); });
 function uotr_edades() { return array('0' => '0 a 2 años', '3' => '3 a 5', '6' => '6 a 8', '9' => '9 a 12', '13' => '13 o más'); }
 /* edad mínima que dice el título: array(edad en años, texto) o null */
 function uotr_edad($t) {
