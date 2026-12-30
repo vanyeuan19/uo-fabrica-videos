@@ -1,0 +1,78 @@
+{
+    "id": 32711,
+    "marca": "Philips",
+    "modelo": "Altavoz Bluetooth Fiesta",
+    "antes": 6699,
+    "precio": 3699,
+    "color": "#ff3d7f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41OmvfNWYgL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51QIEm+motL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51uJnbdwvlL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas potencia para tu fiesta?",
+            "voz": "Lleva la fiesta a otro nivel con este altavoz Philips.",
+            "sub": "Lleva la fiesta a otro nivel con este altavoz Philips."
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Altavoz Bluetooth Fiesta",
+            "detalle": "260W de potencia masiva y claridad",
+            "voz": "Un potente altavoz de doscientos sesenta watts con dos woofers de doce pulgadas para fiestas y eventos al aire libre.",
+            "sub": "Un potente altavoz de 260W con dos woofers de 12 pulgadas para fiestas y eventos al aire libre."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Potencia 260W máximo",
+                    "Graves profundos y agudos nítidos"
+                ],
+                [
+                    "",
+                    "Modo karaoke y DJ",
+                    "Efectos de sonido y luces LED"
+                ],
+                [
+                    "",
+                    "Conectividad total",
+                    "Bluetooth 5.3, USB, AUX y FM"
+                ]
+            ],
+            "voz": "Ofrece doscientos sesenta watts de potencia máxima con graves profundos. Incluye modo karaoke, seis efectos de DJ y luces LED. Además, cuenta con Bluetooth cinco punto tres y USB.",
+            "sub": "Ofrece 260W de potencia máxima con graves profundos. Incluye modo karaoke, 6 efectos de DJ y luces LED. Además, cuenta con Bluetooth 5.3 y USB."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Fiestas",
+                "Karaoke",
+                "Exteriores"
+            ],
+            "voz": "Ideal para quienes organizan reuniones frecuentes, disfrutan del karaoke o tocan instrumentos en vivo.",
+            "sub": "Ideal para quienes organizan reuniones frecuentes, disfrutan del karaoke o tocan instrumentos en vivo."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba seis mil seiscientos noventa y nueve pesos. Hoy está en tres mil seiscientos noventa y nueve pesos. Te ahorras tres mil.",
+            "sub": "Antes $6,699. Hoy $3,699. Te ahorras $3,000."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
