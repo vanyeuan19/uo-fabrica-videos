@@ -2,6 +2,7 @@
  * UO-AVATARES v1.0 (30 dic 2026, pedido de Sergio) · Avatares propios, elegir uno o subir tu foto
  * «muchos usuarios que no tienen foto de perfil… quiero que tú me rediseñes varios… con el mismo feeling que tiene nuestro sitio… y puedan elegir uno de ahí… o que ellos suban su propia foto».
  * - Quien no tiene foto recibe uno fijo por su número de cuenta (uomia_def). Quien ya tiene foto se queda igual.
+ * - A quien Google le mandó solo su letra en un cuadro de color también le toca avatar (uomia_ini); el archivo no se borra.
  * - El elegido se guarda en usermeta uomia (solo la clave). Si además tiene foto, la foto se conserva y puede volver a ella.
  * - Todo pasa por BuddyPress (bp_core_fetch_avatar), así sale igual en comentarios, tarjeta, mensajes, campana, comunidad y encabezado.
  * - Ya no se pregunta a Gravatar, que recibía una huella del correo. Excepción: cuentas con foto propia allá (opción uomia_grav).
@@ -18,6 +19,17 @@ function uomia_url($k, $z = 96) { return content_url('/uploads/uo-avatares/' . $
 function uomia_def($x) { $l = array_keys(uomia_lista()); return $l[crc32('uomia' . $x) % count($l)]; }
 function uomia_elegido($u) { $k = (string) get_user_meta((int) $u, 'uomia', true); return $k !== '' && isset(uomia_todos()[$k]) ? $k : ''; }
 function uomia_propia($u) { $d = bp_core_avatar_upload_path() . '/avatars/' . (int) $u; return is_dir($d) && (bool) glob($d . '/*-bpfull*'); }
+/* Google manda un cuadro de color con la letra a quien no tiene foto: tampoco es una foto. Se mira una vez por archivo (usermeta uomia_i); no se borra nada */
+function uomia_letra($f) {
+    $i = is_file($f) && filesize($f) < 400000 ? @imagecreatefromstring((string) file_get_contents($f)) : false; if (!$i) { return false; } $q = imagecreatetruecolor(48, 48); imagecopyresampled($q, $i, 0, 0, 0, 0, 48, 48, imagesx($i), imagesy($i)); imagedestroy($i);
+    $z = imagecolorat($q, 3, 3); $c = array($z >> 16 & 255, $z >> 8 & 255, $z & 255); $es = false; foreach (array(0x78909C, 0x546E7A, 0x455A64, 0x5C6BC0, 0x7B1FA2, 0xAB47BC, 0x7E57C2, 0x512DA8, 0xEC407A, 0xC2185B, 0xF4511E, 0xEF6C00, 0xBF360C, 0x689F38, 0x33691E, 0x00897B, 0x004D40, 0x0097A7, 0x0288D1, 0x01579B, 0x5D4037) as $g) { if (max(abs(($g >> 16 & 255) - $c[0]), abs(($g >> 8 & 255) - $c[1]), abs(($g & 255) - $c[2])) <= 14) { $es = true; break; } }
+    $d = $w = 0; if ($es) { for ($x = 0; $x < 48; $x++) { for ($y = 0; $y < 48; $y++) { $z = imagecolorat($q, $x, $y); $a = array($z >> 16 & 255, $z >> 8 & 255, $z & 255); if (max(abs($a[0] - $c[0]), abs($a[1] - $c[1]), abs($a[2] - $c[2])) < 14) { $d++; } elseif (min($a) > 225) { $w++; } } } } imagedestroy($q); return $es && $d > 1500 && $w > 8 && $d + $w > 1930;
+}
+function uomia_ini($u) { /* ¿su «foto» es la letra de Google? */
+    static $m = array(); $u = (int) $u; if (isset($m[$u])) { return $m[$u]; } $f = glob(bp_core_avatar_upload_path() . '/avatars/' . $u . '/*-bpfull*'); if (!$f) { return $m[$u] = false; } $b = basename($f[0]); $v = explode('|', (string) get_user_meta($u, 'uomia_i', true)); if ($v[0] !== $b) { $v = array($b, uomia_letra($f[0]) ? '1' : '0'); update_user_meta($u, 'uomia_i', implode('|', $v)); } return $m[$u] = ($v[1] ?? '0') === '1';
+}
+/* el avatar que toca pintar encima de lo que haya guardado, o '' si se usa su foto */
+function uomia_toca($u) { return uomia_elegido($u) ?: (uomia_ini($u) ? uomia_def($u) : ''); }
 function uomia_grav($u) { return in_array((int) $u, array_map('intval', (array) get_option('uomia_grav', array())), true); }
 function uomia_ancho($p) { return !empty($p['width']) ? (int) $p['width'] : (($p['type'] ?? '') === 'full' ? 150 : 55); }
 function uomia_es($p) { return uomia_on() && ($p['object'] ?? 'user') === 'user' && (int) ($p['item_id'] ?? 0) > 0; }
@@ -25,10 +37,10 @@ function uomia_es($p) { return uomia_on() && ($p['object'] ?? 'user') === 'user'
 /* ---------- la foto de cada quien ---------- */
 add_filter('bp_core_fetch_avatar_no_grav', function ($v, $p) { return uomia_es($p) && !uomia_grav($p['item_id']) ? true : $v; }, 20, 2);
 add_filter('bp_core_default_avatar', function ($a, $p) { if (!is_array($p) || !uomia_es($p) || uomia_grav($p['item_id'])) { return $a; } return uomia_url(uomia_elegido($p['item_id']) ?: uomia_def($p['item_id']), uomia_ancho($p)); }, 20, 2);
-add_filter('bp_core_fetch_avatar_url', function ($a, $p) { return uomia_es($p) && ($k = uomia_elegido($p['item_id'])) !== '' && empty($GLOBALS['uomia_real']) ? uomia_url($k, uomia_ancho($p)) : $a; }, 20, 2);
-add_filter('bp_core_fetch_avatar', function ($h, $p) { if (!uomia_es($p) || !empty($GLOBALS['uomia_real']) || ($k = uomia_elegido($p['item_id'])) === '') { return $h; } return preg_replace('~\ssrc="[^"]*"~', ' src="' . esc_url(uomia_url($k, uomia_ancho($p))) . '"', $h, 1); }, 20, 2);
+add_filter('bp_core_fetch_avatar_url', function ($a, $p) { return uomia_es($p) && ($k = uomia_toca($p['item_id'])) !== '' ? uomia_url($k, uomia_ancho($p)) : $a; }, 20, 2);
+add_filter('bp_core_fetch_avatar', function ($h, $p) { if (!uomia_es($p) || ($k = uomia_toca($p['item_id'])) === '') { return $h; } return preg_replace('~\ssrc="[^"]*"~', ' src="' . esc_url(uomia_url($k, uomia_ancho($p))) . '"', $h, 1); }, 20, 2);
 /* BuddyPress compara contra su muñeco gris; aquí la respuesta es si subió foto. La tarjeta de quien comenta sí debe pintar el avatar */
-add_filter('bp_get_user_has_avatar', function ($v, $u) { if (!uomia_on()) { return $v; } if (wp_doing_ajax() && ($_REQUEST['action'] ?? '') === 'uotm') { return true; } return uomia_propia($u) || uomia_grav($u) && $v; }, 20, 2);
+add_filter('bp_get_user_has_avatar', function ($v, $u) { if (!uomia_on()) { return $v; } if (wp_doing_ajax() && ($_REQUEST['action'] ?? '') === 'uotm') { return true; } return uomia_propia($u) && !uomia_ini($u) || uomia_grav($u) && $v; }, 20, 2);
 /* quien comentó sin cuenta: también uno fijo, sin mandar nada a Gravatar */
 add_filter('get_avatar_data', function ($d, $x) {
     if (!uomia_on() || empty($d['url']) || strpos($d['url'], 'gravatar.com') === false) { return $d; } $u = is_numeric($x) ? (int) $x : ($x instanceof WP_User ? $x->ID : ($x instanceof WP_Comment ? (int) $x->user_id : ($x instanceof WP_Post ? (int) $x->post_author : 0))); if ($u && uomia_grav($u)) { return $d; }
@@ -50,7 +62,7 @@ function uomia_guarda_foto($u, $f) {
     if (!$ok) { @unlink($h . '-bpfull.jpg'); @unlink($h . '-bpthumb.jpg'); return 'No se pudo guardar. Inténtalo otra vez.'; } foreach ($viejas as $x) { @unlink($x); }
     delete_user_meta($u, 'uomia'); if (function_exists('uofk_perfil')) { wp_schedule_single_event(time() + 5, 'uofk_perfil', array((int) $u, 'av', 0)); } return '';
 }
-function uomia_estado($u) { return array('ok' => true, 'k' => uomia_elegido($u) ?: (uomia_propia($u) || uomia_grav($u) ? '' : uomia_def($u)), 'p' => uomia_propia($u), 'g' => bp_core_fetch_avatar(array('item_id' => $u, 'type' => 'full', 'html' => false)), 'c' => bp_core_fetch_avatar(array('item_id' => $u, 'type' => 'thumb', 'html' => false))); }
+function uomia_estado($u) { $f = uomia_propia($u) && !uomia_ini($u); return array('ok' => true, 'k' => uomia_elegido($u) ?: ($f || uomia_grav($u) ? '' : uomia_def($u)), 'p' => $f, 'g' => bp_core_fetch_avatar(array('item_id' => $u, 'type' => 'full', 'html' => false)), 'c' => bp_core_fetch_avatar(array('item_id' => $u, 'type' => 'thumb', 'html' => false))); }
 add_action('wp_ajax_uomia', function () {
     nocache_headers(); $no = function ($m) { wp_send_json(array('ok' => false, 'm' => $m)); }; $u = get_current_user_id(); if (!uomia_on() || !$u || !wp_verify_nonce((string) ($_POST['n'] ?? ''), 'uomia')) { $no('Recarga la página e inténtalo otra vez.'); } $op = sanitize_key((string) ($_POST['op'] ?? ''));
     if ($op === 'elige') { $k = sanitize_key((string) ($_POST['k'] ?? '')); if (!isset(uomia_todos()[$k])) { $no('Ese avatar no existe.'); } if (!uomia_tope('e' . $u, 60, HOUR_IN_SECONDS)) { $no('Espera un momento antes de cambiarlo otra vez.'); } update_user_meta($u, 'uomia', $k); }
