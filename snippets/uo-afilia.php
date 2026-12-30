@@ -43,10 +43,13 @@ function uoaf_nuestro($u) {
     return false;
 }
 function uoaf_ultimo($u) { try { $l = uoaf_por_red($u); if ($l === '' && uoaf_fija(uoaf_h($u))) { $l = 'https://ultraofertas-mx.digidip.net/visit?url=' . rawurlencode($u); } } catch (Throwable $e) { return ''; } return $l; }
+/* v1.2: nuestro Digidip alrededor de una tienda que tiene programa mejor (Mercado Libre, Amazon, SHEIN, Awin, Soicos…): lo de adentro. '' si no aplica */
+function uoaf_saca($u) { if (strpos(uoaf_h($u), 'ultraofertas-mx.digidip.net') !== 0) { return ''; } parse_str((string) wp_parse_url($u, PHP_URL_QUERY), $q); $x = isset($q['url']) && is_string($q['url']) ? $q['url'] : ''; return preg_match('~^https?://~i', $x) && uoaf_vale($x) ? $x : ''; }
 /* tiendas: el enlace convertido. '' = hay que abrirlo antes. Lo que no es tienda vuelve igual */
 function uoaf_fijo($u, $n = 0) {
     $u = trim(html_entity_decode((string) $u, ENT_QUOTES, 'UTF-8')); if (!uoaf_on() || !preg_match('~^https?://~i', $u) || $n > 3) { return $u; }
-    $h = uoaf_h($u); if ($h === '' || preg_match('~(^|\.)ultraofertas\.mx$~', $h) || uoaf_nuestro($u)) { return $u; }
+    $h = uoaf_h($u); if (!$n && ($x = uoaf_saca($u)) !== '') { $l = uoaf_fijo($x, 1); return $l !== '' && strpos($l, 'digidip.net') === false ? $l : $u; }
+    if ($h === '' || preg_match('~(^|\.)ultraofertas\.mx$~', $h) || uoaf_nuestro($u)) { return $u; }
     if (uoaf_es_red($h)) { $x = function_exists('uopm_link_unwrap') ? (string) uopm_link_unwrap($u) : $u; if ($x === $u) { parse_str((string) wp_parse_url($u, PHP_URL_QUERY), $q); foreach (array('ued', 'p', 'murl') as $k) { if (!empty($q[$k]) && is_string($q[$k]) && preg_match('~^https?://~i', $q[$k])) { $x = $q[$k]; break; } } } return $x !== $u ? uoaf_fijo($x, $n + 1) : ''; }
     if (uoaf_es_corto($h) || (!$n && preg_match('~mercadolibre\.com(\.mx)?/(sec|social)/~i', $u))) { if (strpos($h, 'meli.la') !== false && in_array($u, array_column(function_exists('uoep_mapa') ? uoep_mapa() : array(), 0), true)) { return $u; } $c = get_transient('uoaf_' . md5($u)); return is_string($c) && $c !== '' ? $c : ''; }
     if (uoaf_es_amazon($h)) {
@@ -126,7 +129,7 @@ function uoaf_html($h) {
     $q = preg_replace_callback('~<a\b(?![^>]*data-uo-directo)[^>]*?\bhref=(["\'])(https?://[^"\']+)\1[^>]*>\s*((?:https?://|www\.)[^\s<]+)\s*</a>~i', function ($m) { $u = html_entity_decode($m[2], ENT_QUOTES, 'UTF-8'); return uoaf_vale($u) ? uoaf_a($u) : $m[0]; }, (string) $h); $h = is_string($q) ? $q : $h;
     $r = preg_replace_callback('~<a\b[^>]*?\bhref=(["\'])(https?://[^"\']+)\1[^>]*>~i', function ($m) use (&$ya) {
         $u = html_entity_decode($m[2], ENT_QUOTES, 'UTF-8'); $o = uoaf_h($u); $ugc = (bool) preg_match('~\brel=["\'][^"\']*\bugc\b~i', $m[0]);
-        if (strpos($m[0], 'data-uo-directo') !== false || !(uoaf_es_tienda($o) || ($ugc && (uoaf_es_corto($o) || uoaf_es_red($o)))) || preg_match('~^(ads|afiliados|affiliate-program|associates|sellercentral|vender|developers?|business|aws|music|news|press)\.~', $o) || preg_match('~amazon\.[a-z.]+/(gp/help|hz/|ap/)|/(ayuda|terminos|privacidad|legal)(/|$)~i', $u)) { return $m[0]; }
+        if (strpos($m[0], 'data-uo-directo') !== false || !(uoaf_es_tienda($o) || strpos($o, 'ultraofertas-mx.digidip.net') === 0 || ($ugc && (uoaf_es_corto($o) || uoaf_es_red($o)))) || preg_match('~^(ads|afiliados|affiliate-program|associates|sellercentral|vender|developers?|business|aws|music|news|press)\.~', $o) || preg_match('~amazon\.[a-z.]+/(gp/help|hz/|ap/)|/(ayuda|terminos|privacidad|legal)(/|$)~i', $u)) { return $m[0]; }
         if (!isset($ya[$u])) { $ya[$u] = uoaf_href($u); } return $ya[$u] === $u ? $m[0] : str_replace($m[1] . $m[2] . $m[1], $m[1] . esc_url($ya[$u]) . $m[1], $m[0]);
     }, (string) $h); return is_string($r) ? $r : $h;
 }
