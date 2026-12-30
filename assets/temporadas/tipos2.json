@@ -1,0 +1,564 @@
+{
+"san-valentin": {
+"no": "perro|gato|mascota|nin[oa]s?\\b|bebe|infantil|pared|desodorante|insecto|juguete|arbol de nav|telas|\\bropa\\b.{0,12}pedestal|vaporizador|smartwatch|lonchera|gamer|percoladora|industrial",
+"t": [
+[
+"perfume",
+"perfume|eau de (parfum|toilette|cologne)|\\bedp\\b|\\bedt\\b|extrait",
+180,
+3500,
+16
+],
+[
+"joya",
+"\\b(collar|aretes|pulsera|dije|brazalete)\\b|\\banillo de (plata|oro|compromiso)|reloj.{0,40}(mujer|hombre|dama|caballero|casio|citizen|fossil|timex|invicta|guess|bulova)|(casio|citizen|fossil|timex|invicta|guess|bulova).{0,40}reloj",
+150,
+5000,
+14,
+1
+],
+[
+"belleza",
+"serum|(crema|gel) (facial|hidratante|antiarrugas|corporal)|secadora (de|para) (cabello|pelo)|plancha (para|de) (cabello|pelo)|rizador|cepillo alisador|maquillaje|paleta de sombras|labial|mascarilla facial",
+90,
+3500,
+12
+],
+[
+"detalle",
+"chocolate|ferrero|bombon|\\bpeluche|vela aromatica|velas? (aromatic|perfumad)|\\btaza\\b|rosas (eternas|preservadas)|lego.{0,20}(rosas|flores|botanical|bouquet)",
+60,
+1500,
+14
+],
+[
+"audio",
+"audifonos|earbuds|bocina (bluetooth|portatil)|instax|camara instantanea|kindle",
+200,
+4500,
+10
+],
+[
+"casa",
+"copas|cafetera|fondue|difusor|sabanas|edredon|juego de vasos",
+120,
+3000,
+10
+]
+]
+},
+"dia-de-las-madres": {
+"no": "perro|gato|mascota|nin[oa]s?\\b|bebe|infantil|\\bhombre|caballero|juguete|industrial|gamer|barbie|refaccion|repuesto|vaso para licuadora|filtro|capsulas|correa|pila|playstation|hersey|umiio|percoladora|cafetera cubana",
+"t": [
+[
+"cocina",
+"freidora de aire|air ?fryer|cafetera|licuadora|batidora|bateria de cocina|olla (de presion|express|electrica)|sarten|horno (electrico|tostador)|waflera|procesador de alimentos|extractor de jugos",
+250,
+6000,
+18
+],
+[
+"perfume",
+"perfume|eau de (parfum|toilette)|\\bedp\\b|\\bedt\\b",
+180,
+3500,
+14
+],
+[
+"belleza",
+"serum|(crema|gel) (facial|hidratante|antiarrugas|corporal)|protector solar|secadora (de|para) (cabello|pelo)|plancha (para|de) (cabello|pelo)|rizador|cepillo alisador|maquillaje|paleta de sombras|labial|mascarilla facial",
+90,
+3500,
+14
+],
+[
+"joya",
+"\\b(collar|aretes|pulsera|dije)\\b|reloj.{0,40}(mujer|dama)|bolsa (de mano|para mujer|crossbody|tote)|bolso|cartera (para )?(mujer|dama)",
+150,
+5000,
+12,
+1
+],
+[
+"casa",
+"sabanas|edredon|cobertor|almohada|difusor|masajeador|aspiradora|vajilla|plancha de vapor|vaporizador de ropa|maceta",
+150,
+6000,
+14
+],
+[
+"tecno",
+"tablet|smartwatch|reloj inteligente|audifonos|celular|echo (dot|show|pop)|kindle",
+300,
+9000,
+10
+]
+]
+},
+"dia-del-padre": {
+"no": "perro|gato|mascota|nin[oa]s?\\b|bebe|infantil|\\bmujer|\\bdama|juguete|refaccion|repuesto|broca suelta|vestido|combo 2 tablet|\\bwomen\\b|femme|\\bgirl\\b|lila|rosa\\b|zapatos de|percarbonato|rodada 1[246]|percoladora",
+"t": [
+[
+"herra",
+"taladro|atornillador|rotomartillo|esmeril|sierra|juego de (llaves|dados|herramientas|desarmadores)|caja de herramientas|multiherramienta|compresor|lijadora|soldadora|hidrolavadora|nivel laser",
+150,
+6500,
+18
+],
+[
+"asador",
+"asador|parrilla|ahumador|cuchillos?|hielera|termo|cafetera|whisk(y|ey)|tequila|cerveza",
+150,
+5500,
+12
+],
+[
+"reloj",
+"reloj.{0,40}(hombre|caballero|casio|citizen|fossil|timex|invicta|bulova)|(casio|citizen|fossil|timex|invicta|bulova|g-shock).{0,40}reloj|cartera.{0,20}hombre|cinturon",
+180,
+6000,
+12,
+1
+],
+[
+"tecno",
+"bocina|audifonos|barra de sonido|smartwatch|reloj inteligente|pantalla \\d\\d|smart tv|tablet|power ?bank|dash ?cam",
+250,
+9000,
+14
+],
+[
+"cuidado",
+"rasuradora|recortadora|barba|afeitadora|(perfume|eau de|\\bedt\\b|\\bedp\\b).{0,60}(hombre|men\\b|homme)|(hombre|men\\b|homme).{0,40}(perfume|eau de|\\bedt\\b)",
+150,
+3500,
+12,
+1
+],
+[
+"deporte",
+"tenis.{0,40}hombre|playera.{0,30}hombre|mancuernas|pesas|casa de campana|mochila|balon|bicicleta (de montana|fija|benotto|mercurio)|raqueta|cana de pescar",
+180,
+6000,
+12,
+1
+]
+]
+},
+"regreso-a-clases": {
+"no": "perro|gato|mascota|panalera|reborn|hidratacion|sexual|maletin de herramientas|arnes|fumiga|cabina|panal|carriola|cangurera|banera|frigobar|esteriliz|moto g|resistol 850|sexual|taladro|cocina|bebe",
+"t": [
+[
+"mochila",
+"\\bmochila",
+150,
+2500,
+18
+],
+[
+"utiles",
+"cuaderno|libreta|colores (prismacolor|de madera)|lapices|plumas? (de gel|bic|pentel|paper mate)|boligrafo|marcadores|marcatextos|crayola|calculadora (cient|graf|casio)|calculadora casio|tijeras escolares|pegamento|sharpie|estuche (escolar|para lapices)|hojas (blancas|bond)|papel bond|post-?it|plumones|diccionario",
+30,
+900,
+18
+],
+[
+"laptop",
+"\\blaptop|macbook|chromebook|notebook (hp|lenovo|asus|acer|dell)",
+4000,
+22000,
+14
+],
+[
+"tablet",
+"\\btablet|\\bipad\\b|galaxy tab|kindle",
+900,
+14000,
+10
+],
+[
+"comp",
+"mouse|teclado|impresora|memoria usb|\\busb\\b.{0,20}\\d+ ?gb|disco duro externo|audifonos|webcam|hub usb",
+90,
+5000,
+14
+],
+[
+"lonche",
+"lonchera|termo|botella (de agua|termica)|escritorio|silla (de escritorio|ergonomica|de oficina)|lampara de escritorio",
+90,
+4500,
+12
+]
+]
+},
+"hot-sale": {
+"no": "refaccion|repuesto|funda para|mica para|perro|gato|\\blibros?\\b|casquillo|juego de vasos|gaming mouse|movil para",
+"s": 1,
+"t": [
+[
+"pantalla",
+"smart tv|pantalla.{0,30}\\d\\d ?(\"|pulg|''|”)|television|barra de sonido|proyector",
+1500,
+25000,
+14
+],
+[
+"celular",
+"celular|smartphone|iphone|galaxy [as]\\d|moto g|redmi|\\btablet|smartwatch",
+900,
+25000,
+14
+],
+[
+"electro",
+"freidora de aire|refrigerador|lavadora|secadora de ropa|microondas|aspiradora|cafetera|licuadora|minisplit|ventilador|estufa",
+350,
+20000,
+16
+],
+[
+"hogar",
+"colchon|sabanas|edredon|\\bsofa|escritorio|silla|\\bmesa\\b|ropero|bateria de cocina|almohada",
+200,
+12000,
+14
+],
+[
+"belleza",
+"perfume|eau de|secadora (de|para) (cabello|pelo)|plancha (para|de) (cabello|pelo)|serum|rasuradora|maquillaje|protector solar",
+150,
+4000,
+12
+],
+[
+"moda",
+"\\btenis\\b|sudadera|chamarra|mochila|maleta|\\breloj\\b",
+250,
+5000,
+12
+]
+]
+},
+"amazon-prime-day": {
+"no": "refaccion|repuesto|funda para|mica para|atx|gabinete|barra de dominadas|\\bbag\\b",
+"s": 2,
+"t": [
+[
+"dispo",
+"echo (dot|show|pop|spot)|fire tv|kindle|\\bring\\b|\\bblink\\b",
+300,
+7000,
+10
+],
+[
+"tecno",
+"audifonos|bocina|monitor|laptop|teclado|mouse|\\bssd\\b|smartwatch|tablet|power ?bank|cargador|router",
+150,
+20000,
+18
+],
+[
+"hogar",
+"freidora|cafetera|aspiradora|licuadora|sarten|sabanas|organizador|ventilador|purificador|olla",
+150,
+8000,
+16
+],
+[
+"belleza",
+"serum|crema|perfume|shampoo|protector solar|secadora|plancha|rasuradora|cepillo electrico",
+90,
+4000,
+12
+],
+[
+"herra",
+"taladro|atornillador|juego de (llaves|dados)|multimetro|linterna|compresor|esmeril",
+120,
+6000,
+10
+],
+[
+"familia",
+"lego|barbie|juego de mesa|hot wheels|play-?doh|panales|toallitas|biberon|mochila",
+80,
+3500,
+12
+]
+]
+},
+"el-buen-fin": {
+"no": "refaccion|repuesto|funda para|mica para|perro|gato|juguete|soporte|infantil|triciclo|nintendo 3ds|\\bwii|aqua|xgody|rodada 1[246]|audifonos|motosierra",
+"s": 1,
+"t": [
+[
+"pantalla",
+"smart tv|pantalla.{0,30}\\d\\d ?(\"|pulg|''|”)|television|barra de sonido",
+3000,
+40000,
+16
+],
+[
+"linea",
+"refrigerador|lavadora|lavasecadora|secadora de ropa|estufa|minisplit|aire acondicionado|microondas|parrilla de (gas|induccion)|lavavajillas|congelador|frigobar",
+1200,
+40000,
+18
+],
+[
+"computo",
+"laptop|macbook|\\bipad\\b|galaxy tab|consola|playstation|xbox series|nintendo switch",
+3500,
+40000,
+14
+],
+[
+"celular",
+"iphone|galaxy [asz]\\d|motorola|moto (g|edge)|redmi|xiaomi|\\boppo|honor|smartphone|celular",
+1800,
+40000,
+14
+],
+[
+"muebles",
+"colchon|\\bsofa|\\bsala\\b|comedor|ropero|closet|\\bbase cama|escritorio|silla ergonomica|cama (box|individual|matrimonial|queen|king)",
+1200,
+25000,
+14
+],
+[
+"herra",
+"llanta|hidrolavadora|generador|podadora|compresor|soldadora|bicicleta|caminadora|taladro",
+900,
+20000,
+12
+]
+]
+},
+"black-friday": {
+"no": "refaccion|repuesto|funda para|mica para|perro|gato|juguete|soporte|correa|\\bpila\\b|vidrio.{0,20}verter|infantil|blu-?ray|horno (de )?microondas",
+"s": 1,
+"t": [
+[
+"audio",
+"audifonos|earbuds|bocina|barra de sonido|soundbar",
+250,
+9000,
+16
+],
+[
+"juego",
+"nintendo switch|playstation|\\bps5\\b|xbox|control inalambrico|gamer|gaming",
+300,
+20000,
+16
+],
+[
+"calzado",
+"\\btenis\\b|sudadera|chamarra|\\bpants\\b|jordan|air max",
+400,
+5000,
+16
+],
+[
+"reloj",
+"\\breloj\\b|smartwatch|garmin|apple watch",
+400,
+15000,
+12
+],
+[
+"perfume",
+"perfume|eau de (parfum|toilette)",
+300,
+4500,
+12
+],
+[
+"cocina",
+"freidora de aire|air ?fryer|cafetera|batidora|aspiradora robot|robot aspirador|horno",
+600,
+12000,
+12
+]
+]
+},
+"cyber-monday": {
+"no": "refaccion|repuesto|funda para|perro|gato|juguete|silla|taladro|atornillador|bano|smart tv|dos tablet|kid|infantil",
+"s": 1,
+"t": [
+[
+"laptop",
+"\\blaptop|macbook|chromebook|mini ?pc|all.in.one",
+3500,
+40000,
+16
+],
+[
+"comp",
+"\\bssd\\b|memoria ram|\\bram\\b.{0,12}ddr|tarjeta (de video|madre|grafica)|procesador (amd|intel)|disco duro|fuente de poder|gabinete (gamer|gaming|para pc|atx)",
+350,
+15000,
+14
+],
+[
+"peri",
+"monitor|teclado|mouse|webcam|audifonos.{0,20}(gamer|diadema)|diadema",
+200,
+9000,
+16
+],
+[
+"red",
+"router|repetidor|\\bmesh\\b|camara (de seguridad|wifi|ip)|foco inteligente|enchufe inteligente|alexa|google (home|nest)|echo (dot|show|pop)",
+150,
+6000,
+14
+],
+[
+"tablet",
+"\\btablet|\\bipad\\b|galaxy tab|kindle",
+900,
+20000,
+10
+],
+[
+"carga",
+"power ?bank|cargador|cable usb|hub|memoria (micro ?sd|usb)|micro ?sd",
+90,
+2000,
+12
+]
+]
+},
+"navidad": {
+"no": "perro|gato|mascota|refaccion|repuesto|funda para|mica para|sexual|pijama|playera|correa|inflable|arbol navid|juego de te\\b|contenedores|parfumee",
+"t": [
+[
+"ella",
+"(perfume|eau de|\\bedp\\b).{0,60}(mujer|women|femme|pour elle)|(mujer|dama|women).{0,40}(perfume|eau de|reloj)|reloj.{0,40}(mujer|dama)|aretes|collar para mujer|bolsa para mujer|secadora de (cabello|pelo)|plancha para (cabello|pelo)|serum|maquillaje",
+150,
+4500,
+16,
+1
+],
+[
+"el",
+"(perfume|eau de|\\bedt\\b).{0,60}(hombre|\\bmen\\b|homme)|(hombre|caballero).{0,40}(perfume|eau de|reloj)|reloj.{0,40}(hombre|caballero)|rasuradora|recortadora|taladro|atornillador|cartera.{0,20}hombre",
+150,
+4500,
+16,
+1
+],
+[
+"peques",
+"\\blego\\b|barbie|hot wheels|play-?doh|\\bnerf\\b|playmobil|juego de mesa|monopoly|peluche|fisher-price",
+60,
+2500,
+18
+],
+[
+"casa",
+"freidora de aire|cafetera|bateria de cocina|edredon|cobertor|batidora|vajilla|aspiradora",
+250,
+7000,
+14
+],
+[
+"inter",
+"\\btaza\\b|\\btermo\\b|vela (aromatica|perfumada)|chocolate|calcetines|libreta|juego de cartas|bocina.{0,20}(mini|portatil)|audifonos|paraguas|gorra",
+60,
+500,
+18
+],
+[
+"tecno",
+"tablet|smartwatch|bocina|audifonos|nintendo switch|xbox|echo (dot|show|pop)|kindle",
+501,
+12000,
+14
+]
+]
+},
+"dia-de-la-independencia": {
+"no": "perro|gato|mascota|juguete|nin[oa]s?\\b|infantil|refaccion|repuesto|gamer|bebe|for men|percarbonato|pecera|audifonos|dientes|jabon|adhesivo|ninja|quencher|horno|escritorio|\\busb\\b|\\bdj\\b",
+"t": [
+[
+"cocina",
+"\\bolla|cazuela|\\bcomal|vaporera|sarten|licuadora|tortill|molcajete|cacerola|budinera|exprimidor",
+90,
+3500,
+18
+],
+[
+"asador",
+"asador|parrilla (de|electrica|portatil)|\\bcarbon\\b|ahumador|cuchillos? (de|para) (chef|carne)|pinzas para asador",
+120,
+5500,
+12
+],
+[
+"mesa",
+"vajilla|\\bvasos|\\bplatos|jarra|charola|servilleter|dispensador de (agua|bebidas)|hielera|\\bcopas|tequiler|caballitos",
+60,
+2500,
+14
+],
+[
+"musica",
+"bocina|karaoke|microfono|barra de sonido|luces? (led|decorativ)",
+200,
+7000,
+14
+],
+[
+"patio",
+"mesa plegable|silla plegable|sillas plegables|carpa|toldo|sombrilla|ventilador|hamaca",
+200,
+5000,
+10
+]
+]
+},
+"dia-de-muertos": {
+"no": "perro|gato|mascota|refaccion|repuesto|bici|eau de|perfume|parfum|blu-?ray|navid|gases|filtro|pecera|probadora|smartwatch|juguetes? de|infantil|crema de|licor|desmaquill|reloj",
+"t": [
+[
+"disfraz",
+"disfraz|halloween|peluca|catrina|calavera|mascara de (latex|halloween|terror)|zombie|\\bbruja|esqueleto|papel picado|calabaza",
+40,
+2000,
+20
+],
+[
+"maqui",
+"paleta de sombras|maquillaje|delineador|labial|pintura facial|esmalte|pestanas",
+50,
+900,
+14
+],
+[
+"luces",
+"\\bvelas?\\b|veladora|luces? (led|de hadas|solares|decorativ)|tira led|lampara (led|recargable)|linterna",
+60,
+1200,
+14
+],
+[
+"dulce",
+"dulces|chocolate|gomitas|paletas|kinder|m&m|hershey|skittles|panditas|bubulubu|carlos v",
+30,
+700,
+14
+],
+[
+"peli",
+"proyector|palomitas|bocina|karaoke|juego de mesa|cobija|cobertor",
+120,
+4500,
+12
+]
+]
+}
+}
