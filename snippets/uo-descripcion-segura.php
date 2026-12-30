@@ -2,7 +2,7 @@
  * UO-DESCRIPCION-SEGURA v1.0 (30 dic 2026) · Ninguna oferta publicada se queda sin una descripción buena.
  * Sergio (30 dic, 03:11): «verifícame todas las ofertas, ya sean manuales o en automático… Todas deben generar la descripción».
  * Origen: la oferta 33030 entró con la lista copiada de Mercado Libre. El llenado (21) no reconoce los enlaces meli.la, así que ni trajo datos ni llamó a la IA; y en las demás tiendas nunca se llamaba.
- * - uode_falla($c): vacía, corta, código de la tienda, solo viñetas, versión básica o repetida.
+ * - uode_falla($c): vacía, corta, código de la tienda, solo viñetas, versión básica, repetida, códigos rotos o comienzo a medias («Pero…»).
  * - Al publicar (a mano, navegador, automático, SHEIN, Mercado Libre…) se revisa a los segundos, y cada 10 minutos se repasan las de los últimos 3 días.
  * - La que falla se escribe con la redacción variada (896) y SOLO con modelos gratis. Lo que alguien escribió con sus palabras se conserva arriba. El texto anterior queda en _uodv_antes.
  * - Tres intentos; si no pasa, queda un texto básico y limpio, y Sergio recibe un solo aviso al día.
@@ -22,12 +22,13 @@ function uode_falla($c, $id = 0) {
     if (strpos($t, 'es lo que más cambia entre versiones de un mismo producto') !== false) { return 'básica'; } if ($n < 40) { return 'corta'; }
     if (!$ru && preg_match_all('~<li[^>]*>(.*?)</li>~su', $c, $m) && uode_n(uode_plano(implode(' ', $m[1]))) / $n > .8) { return 'solo viñetas'; }
     if (!$ru && strpos($c, '<') !== false && preg_match_all('~^\s*[•●▪✔✅\-–*]\s*\S.*$~mu', wp_strip_all_tags($c), $m) && uode_n(implode(' ', $m[0])) / $n > .8) { return 'solo viñetas'; }
+    if ($ru && function_exists('uodv_rota') && uodv_rota($c)) { return 'código roto'; } if ($ru && function_exists('uodv_nexo') && preg_match('/^' . uodv_nexo() . '\b/u', $t)) { return 'comienzo a medias'; }
     if ($id) { global $wpdb; if ($wpdb->get_var($wpdb->prepare("SELECT ID FROM {$wpdb->posts} WHERE post_type='post' AND post_status='publish' AND ID<%d AND ID>%d AND CHAR_LENGTH(post_content)=%d AND post_content=%s LIMIT 1", $id, $id - 6000, mb_strlen($c), $c))) { return 'repetida'; } } return '';
 }
 /* ¿le toca? Lo local y los cupones no llevan ficha de producto */
 function uode_toca($p) { if (!$p || $p->post_type !== 'post' || $p->post_status !== 'publish' || get_post_meta($p->ID, 're_post_expired', true) === '1' || get_post_meta($p->ID, 'uo_tipo', true) === 'local' || strpos((string) get_post_meta($p->ID, 'rehub_offer_product_url', true), 'http') !== 0) { return false; } return !preg_match('~cup[oó]n|c[oó]digo|\d+ ?% (?:off|de descuento|en )|meses sin intereses|tarjeta de regalo~iu', $p->post_title) || uode_tienda($p->post_content); }
 /* lo que la persona escribió con sus palabras, fuera de lo copiado de la tienda */
-function uode_humano($c, $f) { if (in_array($f, array('vacía', 'básica', 'repetida'), true) || preg_match('~\[ru_|<!--uodv~', $c)) { return ''; } if ($f !== 'corta') { $q = preg_match('~<(?:ul|ol|table|div|h\d)\b~i', $c, $m, PREG_OFFSET_CAPTURE) ? $m[0][1] : 0; $c = substr($c, 0, $q); } $x = trim(preg_replace('/\s+/u', ' ', strip_tags($c))); return uode_n($x) >= 3 ? $x : ''; }
+function uode_humano($c, $f) { if (in_array($f, array('vacía', 'básica', 'repetida', 'código roto', 'comienzo a medias'), true) || preg_match('~\[ru_|<!--uodv~', $c)) { return ''; } if ($f !== 'corta') { $q = preg_match('~<(?:ul|ol|table|div|h\d)\b~i', $c, $m, PREG_OFFSET_CAPTURE) ? $m[0][1] : 0; $c = substr($c, 0, $q); } $x = trim(preg_replace('/\s+/u', ' ', strip_tags($c))); return uode_n($x) >= 3 ? $x : ''; }
 /* los datos de la tienda que ya venían pegados, limpios */
 function uode_puntos($c) { $o = array(); if (preg_match_all('~<li[^>]*>(.*?)</li>~su', (string) $c, $m)) { foreach ($m[1] as $x) { $x = trim(preg_replace('/\s+/u', ' ', html_entity_decode(wp_strip_all_tags($x), ENT_QUOTES, 'UTF-8'))); if (mb_strlen($x) > 6 && mb_strlen($x) < 400 && !in_array($x, $o, true)) { $o[] = $x; } } } return array_slice($o, 0, 12); }
 function uode_basica($t, $tienda, $puntos, $url) { $t = trim(html_entity_decode(wp_strip_all_tags($t), ENT_QUOTES, 'UTF-8')); $d = '<p>' . esc_html($t) . ($tienda !== '' ? ', a la venta en ' . esc_html($tienda) : '') . '. Antes de pagar, confirma en la página de la tienda las medidas, lo que viene en la caja y la garantía: es lo que más cambia entre versiones de un mismo producto.</p>'; $l = ''; foreach (array_slice($puntos, 0, 8) as $x) { if (!preg_match('/\$\s?\d/', $x)) { $l .= '<li>' . esc_html($x) . '</li>'; } } return $d . ($l !== '' ? "\n<ul>" . $l . '</ul>' : '') . ($url !== '' ? "\n\n" . '[ru_cta url="' . esc_url_raw($url) . '" text="VER PRECIO ACTUAL"]' : ''); }
