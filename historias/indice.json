@@ -1100,6 +1100,32 @@
    ],
    "i": "99a4bd496a",
    "e": "2026-12-28"
+  },
+  {
+   "k": "carrito",
+   "s": "ideas",
+   "t": "El carrito del súper que nadie quería empujar",
+   "b": "Su inventor tuvo que contratar gente para que lo usara",
+   "p": [
+    "Hubo un tiempo en que ibas al súper con una canasta colgada del brazo. Cuando pesaba demasiado, se acababan las compras.",
+    "Sylvan Goldman, dueño de tiendas en Oklahoma City, Estados Unidos, notó justo eso. En 1936 vio una silla plegable y se le ocurrió algo: ¿y si le ponía rueditas y una canasta encima?",
+    "Los primeros intentos daban risa. Si chocaban con algo se doblaban solos, y en las vueltas se iban de lado. El 4 de junio de 1937 por fin estrenó los buenos… y casi nadie los tocó.",
+    "Los hombres decían que ellos sí podían con su canasta. Y muchas mamás ya no querían empujar nada más: suficiente tenían con la carriola.",
+    "Entonces Goldman contrató personas para que pasearan por la tienda, muy contentas, llenando su carrito. Al verlas, los demás se animaron. En pocas semanas ya se usaban en todas sus tiendas. ¿Y la rueda que se va chueca? Esa sigue esperando a su inventor."
+   ],
+   "d": "Todo empezó con una silla plegable",
+   "f": [
+    [
+     "Smithsonian Magazine",
+     "https://www.smithsonianmag.com/history/industrious-grocer-1930s-wanted-make-easier-customers-buy-more-just-needed-push-180987633/"
+    ],
+    [
+     "History",
+     "https://www.history.com/articles/shopping-cart-inventor-sylvan-goldman-supermarkets"
+    ]
+   ],
+   "i": "383bad3034",
+   "e": "2026-12-29"
   }
  ],
  "videos": {
@@ -1136,7 +1162,8 @@
     "502": "La primera webcam vigilaba una cafetera",
     "510": "El primer mouse era de madera",
     "512": "Los patines sin freno",
-    "801": "El niño que dejó la escuela y nos dio el microondas"
+    "801": "El niño que dejó la escuela y nos dio el microondas",
+    "516": "La maleta que aprendió a rodar"
    }
   ],
   "por-accidente": [
@@ -1200,7 +1227,11 @@
     "501": "El lugar más frío",
     "507": "La cueva más brutal está en México",
     "509": "El rayo más largo del mundo",
-    "511": "El lugar más hondo del mar"
+    "511": "El lugar más hondo del mar",
+    "513": "El lugar más silencioso",
+    "514": "La pirámide que parece un cerro",
+    "515": "El viento más rápido no es de aquí",
+    "517": "El tronco más gordo del mundo"
    }
   ],
   "maraton": [

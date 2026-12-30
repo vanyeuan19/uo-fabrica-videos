@@ -290,3 +290,10 @@ h('pez-circulos',NA,'El pez que dibuja círculos en la arena','Mide como tu mano
  'Al final decora las crestas con pedacitos de concha y coral. ¿Para qué tanto esfuerzo? Es su nido, y también su carta de amor: si a la hembra le gusta, deja ahí los huevos, justo en el centro.',
  'Él se queda unos seis días cuidándolos. Y nunca vuelve a usar el mismo círculo: para la próxima, empieza otro desde cero.'],
  'Un pez de 12 centímetros, un círculo de 2 metros',[('Scientific Reports (Nature)','https://www.nature.com/articles/srep02106'),('Agencia de Turismo de Japón','https://www.mlit.go.jp/tagengo-db/en/R4-00486.html'),('Alert Diver','https://world.dan.org/alert-diver/article/japans-little-fish-with-a-big-heart/')])
+h('carrito',IN,'El carrito del súper que nadie quería empujar','Su inventor tuvo que contratar gente para que lo usara',[
+ 'Hubo un tiempo en que ibas al súper con una canasta colgada del brazo. Cuando pesaba demasiado, se acababan las compras.',
+ 'Sylvan Goldman, dueño de tiendas en Oklahoma City, Estados Unidos, notó justo eso. En 1936 vio una silla plegable y se le ocurrió algo: ¿y si le ponía rueditas y una canasta encima?',
+ 'Los primeros intentos daban risa. Si chocaban con algo se doblaban solos, y en las vueltas se iban de lado. El 4 de junio de 1937 por fin estrenó los buenos… y casi nadie los tocó.',
+ 'Los hombres decían que ellos sí podían con su canasta. Y muchas mamás ya no querían empujar nada más: suficiente tenían con la carriola.',
+ 'Entonces Goldman contrató personas para que pasearan por la tienda, muy contentas, llenando su carrito. Al verlas, los demás se animaron. En pocas semanas ya se usaban en todas sus tiendas. ¿Y la rueda que se va chueca? Esa sigue esperando a su inventor.'],
+ 'Todo empezó con una silla plegable',[('Smithsonian Magazine','https://www.smithsonianmag.com/history/industrious-grocer-1930s-wanted-make-easier-customers-buy-more-just-needed-push-180987633/'),('History','https://www.history.com/articles/shopping-cart-inventor-sylvan-goldman-supermarkets')])

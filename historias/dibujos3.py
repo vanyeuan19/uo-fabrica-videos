@@ -83,3 +83,57 @@ def pez_circulos():
     s.ln('M206 34 q22 10 34 -6','#7A4A32',9); s.c(150,26,20,'#F2A08A',0,13); s.a('</g>')
     for x,y,r in ((905,390,20),(945,310,30),(900,235,16),(970,190,22)): s.a(f'<circle cx="{x}" cy="{y}" r="{r}" fill="#DFF8F2" opacity=".3"/><circle cx="{x}" cy="{y}" r="{r}" fill="none" stroke="#DFF8F2" stroke-width="5" opacity=".7"/>')
     return s
+@d
+def carrito():
+    s=A(91); s.fondo('#F6D9A0','#F2BE7A','#E89A5B')
+    # anaqueles de la tienda
+    r=s.r; cs=['#D9482B','#2F8F8A','#F2B632','#3F6FB0','#F4E3BE','#8A5AA8','#5FA052']
+    for lado in (0,1):
+        x0=-30 if not lado else 800
+        s.q(x0,150,430,900,'#8A5230',10,3); s.q(x0+16,166,398,868,'#6B3D22',6,0)
+        for f in range(4):
+            y=370+f*215; x=x0+34
+            while x<x0+392:
+                w=r.choice([44,54,64]); hh=r.choice([92,112,134]); c=r.choice(cs); k=r.choice([0,1,2])
+                if x+w>x0+402: break
+                if k==0: s.q(x,y-hh,w,hh,c,6,1); s.q(x+7,y-hh*.66,w-14,hh*.3,'#FFF6E0',4,0)
+                elif k==1: s.q(x,y-hh*.8,w,hh*.8,c,14,1); s.q(x,y-hh*.52,w,hh*.24,'#FFF6E0',0,0); s.c(x+w/2,y-hh*.8,w/2,'#E6EAF0',0,7)
+                else: s.p(f'M{x} {y} V{y-hh*.6:.0f} q2 -16 {w*.3:.0f} -20 V{y-hh} h{w*.4:.0f} V{y-hh*.6-20:.0f} q{w*.3-2:.0f} 4 {w*.3:.0f} 20 V{y}Z',c,1); s.q(x+5,y-hh*.42,w-10,hh*.22,'#FFF6E0',3,0)
+                x+=w+10
+            s.q(x0+10,y,410,22,'#B9743F',4,2)
+    # letrero propio y lamparas
+    s.ln('M470 0 V88 M730 0 V88','#6B3D22',7); s.q(420,86,360,120,'#2F6F6A',20,3); s.t(600,168,'ESTRENO 1937',44,'#FFF1D0')
+    # piso
+    s.p('M-20 1050 H1220 V1620 H-20Z','#F4E3BE',2)
+    for i in range(-7,9):
+        s.a(f'<path d="M{600+i*92} 1050 L{600+i*250} 1600 L{600+i*250+125} 1600 L{600+i*92+46} 1050Z" fill="#D98A5A" opacity=".45"/>')
+    # idea: la silla plegable
+    for x,y,q in ((604,548,13),(600,506,20)): s.c(x,y,q,'#FFFFFF',1)
+    s.c(600,352,142,'#FFFFFF',2,118)
+    s.ln('M548 424 L640 292 M652 424 L560 292','#8A5230',13); s.ln('M556 300 H644','#8A5230',18); s.q(540,352,120,18,'#D9482B',8,1); s.q(560,268,80,26,'#D9482B',8,1)
+    # el que no quiere carrito
+    s.gente(196,1330,1.22,'#E0A878','#3F6FB0','#5A3420','#26324F',-8,-28)
+    s.a('<g transform="translate(290 1118) rotate(6)" filter="url(#s2)"><path d="M-74 0 Q0 -150 74 0" fill="none" stroke="#8A5230" stroke-width="14"/><path d="M-92 0 H92 L70 104 H-70Z" fill="#C98A48"/><path d="M-86 34 H86 M-78 70 H78" stroke="#8A5230" stroke-width="7"/></g>')
+    s.c(262,1106,25,'#D9482B',0); s.c(312,1102,28,'#5FA052',0); s.q(280,1050,26,62,'#F4E3BE',10,1,-8)
+    s.a('<g filter="url(#s2)" transform="translate(212 742)"><rect x="-150" y="-62" width="300" height="104" rx="34" fill="#fff"/><path d="M-30 38 L-18 78 L14 38Z" fill="#fff"/></g>'); s.t(212,742,'¡Yo puedo!',46,'#26324F')
+    # la que lo empuja feliz
+    s.gente(965,1420,1.32,'#B9764A','#D9482B','#2B1B17','#26324F',86,24,1,None,0,'chongo')
+    s.a('<g transform="translate(-78 0)">')
+    # el carrito: marco de silla, dos canastas y cuatro ruedas
+    s.ln('M846 1046 L560 1400 M486 1190 L812 1400','#7E8794',20,2); s.ln('M846 1046 L786 1046','#7E8794',20,1); s.ln('M790 1046 H850','#D9482B',26,1)
+    s.ln('M560 1400 H812','#7E8794',16,1)
+    for x,y in ((574,1424),(800,1424)): s.c(x,y,38,'#2A2F3A',2); s.c(x,y,16,'#C9D1DC',0)
+    def canasta(x,y,w,h):
+        s.p(f'M{x} {y} H{x+w} L{x+w-34} {y+h} H{x+34}Z','#E6EAF0',2,'opacity=".96"')
+        for i in range(1,9): k=i/9; s.ln(f'M{x+w*k:.0f} {y+6} L{x+34+(w-68)*k:.0f} {y+h-4}','#98A2B0',5)
+        for j in (1,2): k=j/3; s.ln(f'M{x+34*k:.0f} {y+h*k:.0f} H{x+w-34*k:.0f}','#98A2B0',5)
+        s.ln(f'M{x-4} {y} H{x+w+4}','#7E8794',15,1)
+    # lo comprado
+    s.q(500,1000,78,130,'#F2B632',8,2,-6); s.q(510,1040,56,40,'#FFF6E0',4,0,-6); s.p('M600 1130 V1010 q0 -20 18 -26 V952 h30 V984 q18 6 18 26 V1130Z','#FFFFFF',2); s.q(604,1040,60,40,'#3F8FD2',4,0)
+    s.a('<g transform="translate(712 1062) rotate(28)" filter="url(#s2)"><rect x="-26" y="-108" width="52" height="190" rx="26" fill="#D99A50"/><path d="M-14 -74 L14 -58 M-14 -34 L14 -18 M-14 6 L14 22" stroke="#A9692C" stroke-width="7" stroke-linecap="round"/></g>')
+    s.c(566,1118,36,'#D9482B',2); s.ln('M566 1086 q4 -16 16 -20','#5B7A2E',7); s.c(672,1118,34,'#5FA052',2)
+    canasta(470,1128,320,120)
+    s.c(600,1296,30,'#F2A03A',2); s.c(660,1298,30,'#F2A03A',2); s.q(700,1246,52,70,'#8A5AA8',8,2,6); canasta(520,1306,264,82)
+    s.a('</g>'); s.c(744,1054,21,'#B9764A',1)
+    return s
+
