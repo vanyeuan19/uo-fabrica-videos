@@ -1,0 +1,27 @@
+{
+ "_ref": [
+  "banco",
+  "luz"
+ ],
+ "02": {
+  "mos": 3.631,
+  "viva": 4.22,
+  "texto": 1.0,
+  "oye": " Traigo pendientes muy importantes.",
+  "dur": 2.53
+ },
+ "03": {
+  "mos": 3.702,
+  "viva": 5.47,
+  "texto": 1.0,
+  "oye": " Esta piedra se llama Don Chon y es el gerente.",
+  "dur": 4.14
+ },
+ "05": {
+  "mos": 3.731,
+  "viva": 5.08,
+  "texto": 1.0,
+  "oye": " ¡Sí! Pero la entrevista es con Don Chon.",
+  "dur": 3.08
+ }
+}
