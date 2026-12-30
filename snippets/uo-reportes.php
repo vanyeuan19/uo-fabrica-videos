@@ -169,7 +169,7 @@ function uorp_carta($r) {
 }
 function uorp_panel($v) {
     global $wpdb; $T = uorp_t(); $n = uorp_nuevos(); $nf = (int) $wpdb->get_var('SELECT COUNT(*) FROM ' . uorp_t('fallas') . ' WHERE alta=1 AND estado=0'); $h = '<div class="cb"><div><h1>Revisar</h1><p class="su">Solo lo ven los administradores. Quien lo mandó recibe un aviso con cada cambio.</p></div></div>' . uorp_nav('panel') . '<nav class="or rpo" aria-label="Qué ver">'; foreach (array('' => 'Nuevos' . ($n ? ' (' . $n . ')' : ''), 'proceso' => 'En proceso', 'cerrados' => 'Cerrados', 'fallas' => 'Fallas' . ($nf ? ' (' . $nf . ')' : '')) as $k => $t) { $h .= '<a href="' . esc_url(uorp_url('panel/' . ($k !== '' ? '?ver=' . $k : ''))) . '"' . ($k === $v ? ' aria-current="true"' : '') . '>' . $t . '</a>'; } $h .= '</nav>';
-    if ($v === 'fallas') { $L = (array) $wpdb->get_results('SELECT * FROM ' . uorp_t('fallas') . ' WHERE estado=0 ORDER BY alta DESC, ultima DESC LIMIT 60'); $h .= '<p class="su rpn">El sitio las anota solo, sin datos de las personas. Te avisa cuando le pasa lo mismo a varias personas en un día.</p>'; if (!$L) { return $h . '<section class="c va"><b>Sin fallas anotadas</b><p>Si varias personas llegan a un enlace roto o algo truena, saldrá aquí.</p></section>'; } $C = array('4' => 'Enlace roto', '5' => 'Error del servidor', 'j' => 'Error en la pantalla');
+    if ($v === 'fallas') { $L = (array) $wpdb->get_results('SELECT * FROM ' . uorp_t('fallas') . ' WHERE estado=0 ORDER BY alta DESC, ultima DESC LIMIT 60'); $h .= '<p class="su rpn">El sitio las anota solo, sin datos de las personas. Revisa cada enlace y quita de la lista los que ya abren o no son nuestros. Te avisa cuando le pasa lo mismo a varias personas en un día.</p>'; if (!$L) { return $h . '<section class="c va"><b>Sin fallas anotadas</b><p>Si varias personas llegan a un enlace roto o algo truena, saldrá aquí.</p></section>'; } $C = array('4' => 'Enlace roto', '5' => 'Error del servidor', 'j' => 'Error en la pantalla');
         foreach ($L as $f) { $h .= '<article class="c rpm" data-k="' . esc_attr($f->clave) . '"><p class="rpk"><span class="rpe ' . ($f->alta ? 'nuevo' : 'no') . '">' . $C[$f->clase] . '</span><span>' . ($f->alta ? 'Se repite' : 'Aislada') . ', ' . (int) $f->n . ((int) $f->n === 1 ? ' vez' : ' veces') . ', última ' . esc_html(uodi_hace($f->ultima)) . '</span></p><p class="tx">' . esc_html($f->que) . '</p>' . ($f->donde !== '' ? '<p class="su">' . ($f->clase === '4' ? 'El enlace está en ' : 'Pasó en ') . esc_html($f->donde) . '</p>' : '') . '<div class="rpb"><button type="button" class="si" data-f="listo">Ya quedó</button><button type="button" data-f="ignora">No volver a avisar</button></div></article>'; } return $h; }
     $L = (array) $wpdb->get_results("SELECT * FROM $T WHERE " . ($v === 'proceso' ? "estado='revision' ORDER BY publico,votos DESC,id DESC" : ($v === 'cerrados' ? "estado IN ('listo','no') ORDER BY cambiado DESC" : "estado='nuevo' ORDER BY id DESC")) . ' LIMIT 100'); return $h . ($L ? implode('', array_map('uorp_carta', $L)) : '<section class="c va"><b>' . ($v === '' ? 'Todo revisado' : 'No hay nada aquí') . '</b><p>' . ($v === '' ? 'Cuando alguien mande un error o una idea, te llega un aviso y aparece aquí.' : 'Lo que muevas a esta lista aparecerá aquí.') . '</p></section>');
 }
@@ -246,16 +246,38 @@ function uorp_oido() {
 <script data-no-optimize="1" data-cfasync="false">(function(){var n=0;addEventListener("error",function(e){try{var m=e.message||"",f=e.filename||"";if(!m||n>1||!e.lineno||f.indexOf(location.origin)!==0||/^Script error|ResizeObserver|adsbygoogle|Failed to fetch|Load failed|NetworkError|messageHandlers|webkit|__gCrWeb|AutofillCallback|instantSearchSDK|ethereum|zaloJS|gmo\b|Java object|quota|SecurityError|AbortError/i.test(m+" "+(e.error&&e.error.name||"")))return;n++;var d=new FormData();d.append("action","uorp_js");d.append("m",m.slice(0,240));d.append("f",f);d.append("l",e.lineno);d.append("p",location.pathname);navigator.sendBeacon&&navigator.sendBeacon("/wp-admin/admin-ajax.php",d)}catch(z){}})})();</script>
 J;
 }
+/* iPhone y visores sin avisos: «Notification» no existe y tronaban los programas que la leen sin preguntar. Se declara sin ponerla en window, así las pantallas que preguntan si hay avisos siguen contestando que no */
+function uorp_base() { static $ya = 0; if ($ya++ || is_admin()) { return; } echo <<<'J'
+<script data-no-optimize="1" data-cfasync="false">(function(){if(typeof Notification!=="undefined")return;var s=document.createElement("script");s.text='let Notification={permission:"default",requestPermission:function(){return Promise.resolve("default")}};';document.head.appendChild(s);s.remove()})();</script>
+J;
+}
+add_action('wp_head', 'uorp_base', 0);
+/* myCRED manda su aviso en pantalla, pero el 220 quitó su programa: sin esto truena. No se muestra nada nuevo */
+add_action('wp_footer', function () { if (is_user_logged_in()) { echo '<script data-no-optimize="1">window.jQuery&&!jQuery.noticeAdd&&(jQuery.noticeAdd=function(){});</script>'; } }, 998);
 add_action('wp_head', 'uorp_oido', 1); add_action('uomv_inicio_fin', 'uorp_oido', 1);
+
+/* ---------- el sitio comprueba solo los enlaces rotos antes de avisar ---------- */
+function uorp_lee($ruta) { $r = wp_remote_get(home_url($ruta), array('timeout' => 12, 'redirection' => 3, 'sslverify' => false, 'user-agent' => 'UO-monitor')); return is_wp_error($r) ? array(0, '') : array((int) wp_remote_retrieve_response_code($r), (string) wp_remote_retrieve_body($r)); }
+/* estado: 0 abierta · 1 arreglada · 2 no avisar más · 3 descartada sola (vuelve a abrirse si se repite). Si el enlace ya abre: 1. Si no está en la página de donde dicen que viene: 3 */
+function uorp_verifica($max = 12) {
+    global $wpdb; if (!uorp_vigila()) { return 0; } $T = uorp_t('fallas'); $h = current_time('Y-m-d'); $n = 0; $pg = array();
+    foreach ((array) $wpdb->get_results($wpdb->prepare("SELECT * FROM $T WHERE clase='4' AND estado=0 AND (cambiada IS NULL OR cambiada<%s OR pend=1) ORDER BY pend DESC, alta DESC, ultima DESC LIMIT %d", $h, $max)) as $f) {
+        list($c) = uorp_lee($f->que); $e = 0; if ($c >= 200 && $c < 400) { $e = 1; } elseif (in_array($c, array(404, 410), true)) {
+            if (preg_match('~^/wp-~', $f->donde)) { $e = 3; } elseif ($f->donde !== '' && (int) $f->hoy < 10) { $pg[$f->donde] = $pg[$f->donde] ?? uorp_lee($f->donde); $q = rtrim($f->que, '/'); if ($pg[$f->donde][0] === 200 && $q !== '' && strpos($pg[$f->donde][1], $q) === false && strpos($pg[$f->donde][1], str_replace('/', '\/', $q)) === false) { $e = 3; } } }
+        $wpdb->update($T, array('cambiada' => $h) + ($e ? array('estado' => $e, 'pend' => 0, 'alta' => 0) : array()), array('clave' => $f->clave)); $n += $e ? 1 : 0;
+    }
+    if ($n) { delete_transient('uomr_c'); } return $n;
+}
 
 /* ---------- cada hora: avisos juntos; una vez al día: limpieza ---------- */
 function uorp_hora() {
-    if (!uorp_on() || get_option('uorp_v') !== '1') { return; } global $wpdb; $F = uorp_t('fallas'); $T = uorp_t();
+    if (!uorp_on() || get_option('uorp_v') !== '1') { return; } global $wpdb; $F = uorp_t('fallas'); $T = uorp_t(); uorp_verifica();
     if (!uorp_noche()) { if (get_option('uorp_pend')) { delete_option('uorp_pend'); $n = uorp_nuevos(); if ($n) { uorp_manda($n === 1 ? 'Tienes 1 reporte o idea por revisar' : 'Tienes ' . $n . ' reportes e ideas por revisar', 'Llegaron en la noche.', uorp_url('panel/')); } }
         $L = (array) $wpdb->get_results("SELECT * FROM $F WHERE pend=1 AND estado=0 ORDER BY clase='5' DESC, hoy DESC LIMIT 50"); if ($L && uodi_tope('faav', 3, DAY_IN_SECONDS)) { $n = count($L); $f = $L[0]; $C = array('4' => 'Un enlace lleva a una página que no existe: ', '5' => 'El servidor tuvo un error: ', 'j' => 'Algo falló en la pantalla: '); uorp_manda($n === 1 ? 'El sitio notó una falla' : 'El sitio notó ' . $n . ' fallas', $C[$f->clase] . mb_substr($f->que, 0, 100), uorp_url('panel/?ver=fallas')); $wpdb->query($wpdb->prepare("UPDATE $F SET pend=0, avisada=%s WHERE pend=1", current_time('mysql'))); } }
     $h = current_time('Y-m-d'); if (get_option('uorp_dia') === $h) { return; } update_option('uorp_dia', $h, false); $a = function ($d) { return wp_date('Y-m-d H:i:s', time() - $d * DAY_IN_SECONDS); };
     foreach ((array) $wpdb->get_results($wpdb->prepare("SELECT * FROM $T WHERE captura<>'' AND ((estado IN ('listo','no') AND cambiado<%s) OR creado<%s) LIMIT 200", $a(30), $a(180))) as $r) { uorp_sin_captura($r); }
     foreach ((array) $wpdb->get_results($wpdb->prepare("SELECT * FROM $T WHERE estado IN ('listo','no') AND cambiado<%s AND publico=0 AND (texto<>'' OR logro='') LIMIT 200", $a(365))) as $r) { if ($r->logro === '') { uorp_borra($r); } else { $wpdb->update($T, array('texto' => '', 'pagina' => '', 'aparato' => '', 'respuesta' => ''), array('id' => $r->id)); } }
+    $wpdb->query($wpdb->prepare("UPDATE $F SET estado=3 WHERE estado=0 AND alta=0 AND ultima<%s", $a(3)));
     $wpdb->query($wpdb->prepare("DELETE FROM $F WHERE ultima<%s", $a(60)));
 }
 add_action('uoav_hora', 'uorp_hora', 40);
