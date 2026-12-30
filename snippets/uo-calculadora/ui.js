@@ -115,7 +115,7 @@ function calc(R,pre,en){
    +ps.filter(function(r){return r.p.cod;}).map(function(r){return '<li>Escribe este cupón antes de pagar:<br><button type="button" class="cd" data-cod="'+e(r.p.cod)+'">'+ic('copia')+'<span>'+e(r.p.cod)+'</span></button></li>';}).join('')
    +'<li>Revisa que el total sea de unos <b>'+$m(a.hoy)+'</b>'+(a.bon?'. La bonificación no se ve ahí: llega después a tu estado de cuenta.':'.')+'</li></ol></div>';
   if(a.msi==='*'||a.msi.filter(Boolean).length>1){var pl=(a.msi==='*'?[3,6,12]:a.msi.filter(Boolean)).slice(0,8);if(a.msi!=='*'){h+='<div class="k2"><h3>Así quedarían tus pagos</h3>'+pl.map(function(m){return '<button type="button" class="l1" data-m="'+m+'"><span><b>'+m+' meses</b></span><b style="color:var(--t)">'+$m(M.mensual(a.hoy,m))+'</b></button>';}).join('')+'</div>';}}
-  if(F.length>1){h+='<div class="k2"><h3>Compara con otras tarjetas</h3>'+F.slice(0,8).map(function(f){return '<button type="button" class="l1" data-sel="'+f.banco+'" aria-pressed="'+(f===a)+'"><span><b>'+e(C.bancos[f.banco])+'</b>'+e([f.cup,f.bon].filter(Boolean).map(que).join(' + '))+' · '+e(pz(f.msi))+'</span><b>'+$m(f.tot)+'</b></button>';}).join('')+'</div>';}
+  if(F.length>1){h+='<div class="k2"><h3>Compara con otras tarjetas</h3>'+F.slice(0,8).map(function(f){return '<button type="button" class="l1" data-sel="'+f.banco+'" aria-pressed="'+(f===a)+'"><span><b>'+e(C.bancos[f.banco])+'</b>'+([f.cup,f.bon].some(function(r){return r&&r.p.nuevo;})?'Clientes nuevos · ':'')+e([f.cup,f.bon].filter(Boolean).map(que).join(' + '))+' · '+e(pz(f.msi))+'</span><b>'+$m(f.tot)+'</b></button>';}).join('')+'</div>';}
   h+=pistas(bs,a);
   h+='<div class="k2"><h3>Letra chica</h3>'+ps.map(function(r){return '<p class="ns">'+e(r.p.n)+(r.p.fuente?' <a href="'+e(r.p.fuente)+'" target="_blank" rel="nofollow noopener" data-uo-directo>Ver bases oficiales</a>':'')+'</p>';}).join('')+'</div>'+PIE;
   O.innerHTML=h;S.txt='Con '+bn+' ahorro'+(a.conf?' hasta ':' ')+$m(a.tot)+' en '+tn(S.t)+': pago hoy '+$m(a.hoy)+(a.bon?', me regresan '+$m(a.bon.ah):'')+' y al final me cuesta '+$m(a.final)+(a.cup&&a.cup.p.cod?'. Cupón: '+a.cup.p.cod:'')+'. Promo '+vence(p1.d[1])+'.';
@@ -123,6 +123,7 @@ function calc(R,pre,en){
  function pistas(bs,a){var L=[],v={};C.promos.forEach(function(p){if(!(p.gen||p.ts.indexOf(S.t)>=0)){return;}p.bs.forEach(function(b){if(bs.indexOf(b)<0||L.length>4){return;}var r=M.evalua(p,o()),B='<b>'+e(C.bancos[b])+':</b> ',t='';
    if(r.est==='plazo'){var x=o();x.msi=null;var r2=M.evalua(p,x);if(r2.est==='ok'&&r2.ah>(a?a.tot:0)){t='si pagas a '+e(pz(p.msi))+' ahorras '+$m(r2.ah)+'.';}}
    else if((r.est==='min'||r.est==='acum')&&M.plazoOk(p,S.m===null?(p.msi==='*'?0:p.msi[0]):S.m)){t='te faltan '+$m(r.falta)+(r.est==='acum'?' en compras acumuladas':'')+' para '+e(que(r))+'.';}
+   else if(r.est==='max'){t=(p.nuevo?'clientes nuevos, ':'')+e(que(r))+', pero solo en compras de hasta '+$m(p.max)+'.';}
    else if(r.est==='pronto'){t='desde el '+fecha(p.d[0])+', '+e(que(r))+'.';}
    else if(r.est==='info'&&S.b.length){t=e(p.n);}
    if(t&&!v[b+t]){v[b+t]=1;L.push('<li>'+B+t+'</li>');}});});

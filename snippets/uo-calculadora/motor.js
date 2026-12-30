@@ -22,10 +22,11 @@ function UOPC_motor(){
   else if(o.msi!=null&&!plazoOk(p,o.msi)){r.est='plazo';}
   if(p.k==='info'){if(r.est==='ok'){r.est='info';}return r;}
   if(p.min&&base<p.min){r.falta=r2(p.min-base);if(r.est==='ok'){r.est=p.acc?'acum':'min';}}
+  if(p.max&&base>p.max&&r.est==='ok'){r.est='max';} /* sus bases ponen un máximo de compra: arriba de eso no vale */
   if(p.k==='fijo'){r.ah=Math.min(p.f||0,base);}
   else{r.porc=pct(p,base,o);r.ah=base*r.porc/100;if(p.tope&&r.ah>=p.tope){r.topado=r.ah>p.tope?1:0;r.ah=p.tope;}}
   r.ah=r2(r.ah);
-  if((p.k!=='fijo'&&!p.tope)||p.gen||(p.max&&base>p.max)){r.conf=1;}
+  if((p.k!=='fijo'&&!p.tope)||p.gen){r.conf=1;}
   return r;}
  /* todas las formas de pagar con un banco: una promo sola, o cupón + bonificación si las bases lo dejan */
  function combos(promos,banco,o){

@@ -38,6 +38,9 @@ function uopbtg_mejores($precio, $tienda, $dia) {
 			if ($p['k'] === 'info') { continue; }
 			if ($dia < $p['d'][0] || $dia > $p['d'][1]) { continue; }
 			if (!empty($p['min']) && $precio < $p['min']) { continue; }
+			/* 30 dic 2026: si sus bases ponen un maximo de compra («Compras de $100 a $1,166.66»), arriba de eso no sale */
+			$nota = (string) ($p['n'] ?? '');
+			if (preg_match('/compras? de \$[\d,.]+ a \$([\d,]+(?:\.\d+)?)/iu', $nota, $mx) && $precio > (float) str_replace(',', '', $mx[1])) { continue; }
 			$pc = 0;
 			if ($p['k'] === 'fijo') { $ah = (float) $p['f']; }
 			else {
@@ -48,7 +51,7 @@ function uopbtg_mejores($precio, $tienda, $dia) {
 				$ah = min($precio * $pc / 100, (float) $p['tope']);
 			}
 			if ($ah <= 0) { continue; }
-			$r = array('p' => $p, 'ah' => $ah, 'pc' => $pc, 'gen' => $gen);
+			$r = array('p' => $p, 'ah' => $ah, 'pc' => $pc, 'gen' => $gen, 'nuevo' => (bool) preg_match('/(clientes?|usuarios?) nuev|primera compra/iu', $nota));
 			if ($p['k'] === 'cupon') { if (!$cup || $ah > $cup['ah']) { $cup = $r; } }
 			else { $g = isset($p['g']) ? $p['g'] : $p['id']; if (!isset($grupos[$g]) || $ah > $grupos[$g]['ah']) { $grupos[$g] = $r; } }
 		}
@@ -83,7 +86,7 @@ function uopbtg_bloque($post_id) {
 			$partes[] = $f['bon']['p']['k'] === 'fijo' ? uopbtg_pesos($f['bon']['p']['f']) . ' de bonificaci&#243;n' : rtrim(rtrim(number_format($f['bon']['pc'], 1, '.', ''), '0'), '.') . '% de bonificaci&#243;n';
 			if (!empty($f['bon']['gen'])) { $ms = array_filter((array) $f['bon']['p']['msi']); $partes[count($partes) - 1] .= ($f['bon']['p']['msi'] !== '*' && $ms && !in_array(0, (array) $f['bon']['p']['msi'], true) ? ' desde ' . min($ms) . ' meses sin intereses' : '') . ', si la tienda participa'; }
 		}
-		$l[] = '&#9642; <b>' . esc_html($f['nom']) . '</b>: hasta ' . uopbtg_pesos($f['tot']) . ' menos (' . implode(' + ', $partes) . ')';
+		$l[] = '&#9642; <b>' . esc_html($f['nom']) . '</b>' . (!empty($f['cup']['nuevo']) || !empty($f['bon']['nuevo']) ? ', clientes nuevos' : '') . ': hasta ' . uopbtg_pesos($f['tot']) . ' menos (' . implode(' + ', $partes) . ')';
 	}
 	$guia = (string) get_option('uopb_guia_url', home_url('/promociones-bancarias-black-friday-2026/'));
 	$l[] = '&#129518; <a href="' . esc_url($guia . '#calculadora') . '">Calcula tu ahorro con tu tarjeta</a>';

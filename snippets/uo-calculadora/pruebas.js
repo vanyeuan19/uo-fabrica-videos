@@ -18,7 +18,9 @@ es('Banorte Mac Store digital 15% tope 3,000',top('banorte',o('macstore',30000))
 es('Banorte Mac Store compra ideal 20,000',M.ideal(M.evalua(P[0],o('macstore',30000))),20000);
 es('Banorte vence hoy: mañana ya no',M.evalua(P[0],Object.assign(o('macstore',30000),{dia:'2026-12-31'})).est,'vencida');
 es('Kueski Amazon 30% de 1,000',top('kueski',o('amazon',1000)).tot,300);
-es('Kueski arriba de 1,166.66 queda «por confirmar»',top('kueski',o('amazon',5000)).conf,1);
+es('Kueski Amazon no vale arriba de 1,166.66',top('kueski',o('amazon',1166.67)),undefined);
+es('Kueski Amazon justo en 1,166.66',top('kueski',o('amazon',1166.66)).tot,350);
+es('Kueski Mac Store no vale arriba de 1,400',top('kueski',o('macstore',1500)),undefined);
 es('Kueski es solo para nuevos',M.norm(P.find(p=>p.cod==='KUESKI30')).nuevo,1);
 es('cupón + bonificación: la bonificación va sobre lo cobrado',M.combos([c({p:10,tope:500}),c({id:'y',k:'bonif',p:10,tope:1000})],'bbva',o('amazon',10000)).map(x=>x.tot).sort((a,b)=>b-a)[0],1450);
 es('si el cupón baja del mínimo, la bonificación no cuenta',Math.max(...M.combos([c({p:10}),c({id:'y',k:'bonif',p:10,min:5000})],'bbva',o('amazon',5200)).map(x=>x.tot)),520);
