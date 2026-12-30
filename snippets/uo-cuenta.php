@@ -59,7 +59,7 @@ function uocu_hoja() {
     if (uocu_corto()) { $G = array(
         '' => array(array('yo', 'Mi perfil<small>Foto, banner, datos y actividad</small>', $b)),
         'Comunidad' => array(array('sobre', 'Mensajes', $b . 'messages/', $n['mensajes']), array('camp', 'Avisos', $H('/avisos/'), $n['avisos']), array('ami', 'Amigos', $b . 'friends/' . ($n['sol'] ? 'requests/' : ''), $n['sol'])),
-        'Mis cosas' => array(array('cora', 'Lo que guardé<small>Deseos, alertas y guardadas</small>', $b . 'activity/?ver=deseos'), array('cash', 'Mi cashback<small>Saldo, compras y retiros</small>', $H('/mi-cashback/')), array('estr', 'Mis puntos<small>Nivel, medallas y cómo ganar más</small>', function_exists('uopt_abierta') && uopt_abierta() ? $H('/mis-puntos/') : $b . 'puntos-y-recompensas/')),
+        'Mis cosas' => array(array('cora', 'Lo que guardé<small>Deseos, alertas y guardadas</small>', $b . 'activity/?ver=deseos'), array('cash', 'Mi cashback<small>Saldo, compras y retiros</small>', $H('/mi-cashback/')), array('estr', 'Mis puntos<small>Nivel, medallas y cómo ganar más</small>', function_exists('uopt_abierta') && uopt_abierta() ? $H('/mis-puntos/') : $b . 'puntos-y-recompensas/'), array('regalo', 'Tarjetas de regalo<small>Tu participación y las que ganaste</small>', $H('/tarjetas-de-regalo-ultraofertas/'))),
         'Cuenta' => array(array('aju', 'Ajustes<small>Avisos, correos, seguridad y privacidad</small>', $H('/mi-cuenta/')))); }
     if (current_user_can('manage_options')) { /* solo administradores; los accesos que Sergio pidió (89, 483, 560, 566) y que se perdieron con la hoja nueva */
         $A = array(array('graf', 'Monitor de precios', $H('/panel-precios/')), array('cash', 'Finanzas de afiliados', $H('/finanzas-afiliados/')), array('ami', 'Monitorear clientes', admin_url('admin.php?page=uog-dashboard')));
@@ -68,6 +68,7 @@ function uocu_hoja() {
         if (function_exists('uocola_url') && !get_option('uocola_off')) { $A[] = array('sobre', 'Cola para compartir', uocola_url()); }
         if (!get_option('uocvoz_off')) { $A[] = array('camp', 'Voz de Claude', admin_url('admin-ajax.php?action=uocvoz')); }
         array_push($A, array('act', 'Sala de videos', $H('/sala-videos/'), $M['sal'][2] ?? 0), array('aju', 'Panel del sitio', admin_url()));
+        if (function_exists('uotrg_dueno') && uotrg_on() && uotrg_dueno()) { $A[] = array('regalo', 'Esconder tarjetas de regalo', $H('/panel-tarjetas/')); }
         if ($u === (int) get_option('uoapps_dueno', 1)) { array_splice($A, -1, 0, array(array('can', 'Centro de mando', 'https://admin.ultraofertas.mx/'))); } /* solo la cuenta de Sergio */
         $G = array_merge(array_slice($G, 0, 1), array('Solo administradores' => $A), array_slice($G, 1));
     } elseif (function_exists('uomr_puede') && uomr_puede($u)) { $G = array_merge(array_slice($G, 0, 1), array('Moderación' => array(array('sobre', 'Comentarios por aprobar', $H('/moderar/'), $n['mod']))), array_slice($G, 1)); }
