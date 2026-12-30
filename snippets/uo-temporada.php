@@ -76,7 +76,7 @@ function uote_carta($x, $i) {
 function uote_faq() { return array(
     array('¿Hasta cuándo puedo pedir para que llegue el 6 de enero?', 'No hay una fecha igual para todos: depende de la tienda, del vendedor y de tu código postal. Pon tu dirección antes de pagar y fíjate en el día de entrega. Si dice 5 o 6 de enero, ten un plan B, porque puede retrasarse.'),
     array('¿Los precios son los de la tienda?', 'Son los que vimos en la tienda a la hora que dice cada tarjeta. Pueden cambiar en cualquier momento; el que vale es el que veas al pagar.'),
-    array('¿Qué significa «Buen precio»?', 'Que está entre lo más bajo que le hemos visto a ese producto desde que lo seguimos, con al menos 10 días de precios. En Amazon no lo ponemos, porque no permite mostrar el historial.'),
+    array('¿Qué significa «Buen precio»?', 'Que cuesta menos de lo que suele costar, según los precios que le hemos visto en al menos 10 días. En Amazon no lo ponemos, porque no permite mostrar el historial.'),
     array('¿Cómo sé si es para su edad?', 'La edad que vale es la que marca el fabricante en la caja. Los grupos de esta página son una guía por tipo de juguete.')); }
 function uote_pagina() {
     list($ts, $d) = uote_dia(); $L = uote_lista(); $cerca = $d <= 45; $o = '<section class="c th"><div><h1>Regalos de Reyes</h1><p>Juguetes, bicis y juegos por edad y presupuesto, con el último precio que vimos en cada tienda.</p>' . ($cerca ? '<div class="tn" data-t="' . $ts . '" role="timer" aria-label="Tiempo que falta para el 6 de enero"><span>' . ($d === 0 ? 'Hoy es Día de Reyes' : '<b>' . $d . '</b> ' . ($d === 1 ? 'día' : 'días') . ' para el 6 de enero') . '</span></div>' : '<p>Volvemos con la lista completa en diciembre.</p>') . '</div>' . uote_dibujo() . '</section>';
