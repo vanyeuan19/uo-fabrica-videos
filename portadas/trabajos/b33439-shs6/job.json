@@ -1,0 +1,29 @@
+{
+    "estilo": "G",
+    "col": "#2b50aa",
+    "w": [
+        "BOCINAS"
+    ],
+    "wf": "BOCINAS",
+    "sec": "Tecnología",
+    "g": "Para la fiesta de Año Nuevo",
+    "tit": [
+        {
+            "e": "Fiesta en casa",
+            "t": "¿Qué bocina conviene para una fiesta?"
+        },
+        {
+            "e": "Modelos portátiles",
+            "t": "¿Qué bocina portátil vale la pena?"
+        },
+        {
+            "e": "Recomendaciones",
+            "t": "Consejos para que la música no falle"
+        }
+    ],
+    "imgs": [
+        "p1.jpg",
+        "p2.jpg",
+        "p3.jpg"
+    ]
+}
