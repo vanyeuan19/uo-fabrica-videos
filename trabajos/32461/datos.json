@@ -1,0 +1,76 @@
+{
+    "id": 32461,
+    "marca": "UltraOfertas",
+    "modelo": "Arenero Semicerrado Gatos",
+    "antes": 387,
+    "precio": 197.64,
+    "color": "#ff8a1f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/ultraofertas.mx\/wp-content\/uploads\/2026\/12\/17816203733fb2eb50cf40159ce3c2a8c5ae5702ae_thumbnail_900x.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Cansado de la arena en el piso?",
+            "voz": "¿Cansado de barrer la arena de tu gato todos los días?",
+            "sub": "¿Cansado de barrer la arena de tu gato todos los días?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_0.jpg",
+            "rotulo": "Arenero Semicerrado Gatos",
+            "detalle": "Con pala y bordes antisalpicaduras",
+            "voz": "Este arenero semicerrado con bordes elevados es perfecto para dueños de gatos que buscan reducir el desorden en casa.",
+            "sub": "Este arenero semicerrado con bordes elevados es perfecto para dueños de gatos que buscan reducir el desorden en casa."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_0.jpg",
+            "specs": [
+                [
+                    "",
+                    "Bordes elevados",
+                    "Contiene la arena al cavar o salir"
+                ],
+                [
+                    "",
+                    "Incluye pala",
+                    "Facilita la limpieza diaria"
+                ],
+                [
+                    "",
+                    "Diseño accesible",
+                    "Acceso fácil y gran visibilidad"
+                ]
+            ],
+            "voz": "Tiene bordes elevados para contener la arena. Incluye pala para la limpieza diaria. Su diseño ofrece acceso fácil y gran visibilidad.",
+            "sub": "Tiene bordes elevados para contener la arena. Incluye pala para la limpieza diaria. Su diseño ofrece acceso fácil y gran visibilidad."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Hogar",
+                "Limpieza",
+                "Gatos"
+            ],
+            "voz": "Cómpralo en ultraofertas punto mx para mantener tu hogar limpio y darle comodidad a tu felino.",
+            "sub": "Cómpralo en ultraofertas.mx para mantener tu hogar limpio y darle comodidad a tu felino."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba trescientos ochenta y siete pesos. Hoy está en ciento noventa y ocho pesos. Te ahorras ciento ochenta y nueve.",
+            "sub": "Antes $387. Hoy $198. Te ahorras $189."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
