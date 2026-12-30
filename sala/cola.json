@@ -83,6 +83,10 @@
   "revelado": {
    "n": "Precio al descubierto",
    "d": "Con forma de viral: producto y pregunta desde el primer instante, el precio de antes y el de hoy con datos de nuestro monitor, y el canal en pantalla."
+  },
+  "cuento-balam": {
+   "n": "El cuento de Balam",
+   "d": "La historia de Balam en teatro de sombras con luz, contada por el abuelo Chema."
   }
  },
  "videos": [
@@ -834,6 +838,29 @@
    "mp4": "repo:salida-3d/873.mp4",
    "img": "sala/p/873.jpg",
    "v": 1
+  },
+  {
+   "id": "balam-origen",
+   "titulo": "El jaguar que no sabía cazar: el cuento de Balam",
+   "estilo": "cuento-balam",
+   "estado": "Sin publicar. Si lo apruebas, sale también en /balam/",
+   "seg": 54,
+   "ancho": 0,
+   "mp4": "repo:salida-3d/balam-origen.mp4",
+   "img": "sala/p/balam-origen.jpg",
+   "v": 1
+  },
+  {
+   "id": "balam-origen-h",
+   "titulo": "El cuento de Balam, versión horizontal",
+   "estilo": "cuento-balam",
+   "estado": "Sin publicar",
+   "seg": 54,
+   "ancho": 1,
+   "mp4": "repo:salida-3d/balam-origen-h.mp4",
+   "img": "sala/p/balam-origen-h.jpg",
+   "v": 1,
+   "de": "balam-origen"
   }
  ]
 }
