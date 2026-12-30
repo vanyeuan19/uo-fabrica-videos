@@ -1,0 +1,34 @@
+{
+ "_ref": [
+  "banco",
+  "fer"
+ ],
+ "c01": {
+  "mos": 3.032,
+  "viva": 2.44,
+  "texto": 1.0,
+  "oye": " ¿Todavía buscas ofertas una por una?",
+  "dur": 2.08
+ },
+ "c02": {
+  "mos": 2.59,
+  "viva": 3.58,
+  "texto": 1.0,
+  "oye": " Mejor que te lleguen solas al celular.",
+  "dur": 1.99
+ },
+ "c03": {
+  "mos": 3.538,
+  "viva": 3.79,
+  "texto": 1.0,
+  "oye": " ofertas, cupones y precios que sí bajaron en nuestro canal de WhatsApp.",
+  "dur": 4.69
+ },
+ "c04": {
+  "mos": 2.824,
+  "viva": 5.12,
+  "texto": 0.845,
+  "oye": " ¡Es gratis!  Uneten ultraoferta.mx diagonal canales.",
+  "dur": 4.24
+ }
+}
