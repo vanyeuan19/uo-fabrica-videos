@@ -33,7 +33,7 @@ function uoaf_fijo($u, $n = 0) {
     $u = trim(html_entity_decode((string) $u, ENT_QUOTES, 'UTF-8')); if (!uoaf_on() || !preg_match('~^https?://~i', $u) || $n > 3) { return $u; }
     $h = uoaf_h($u); if ($h === '' || preg_match('~(^|\.)ultraofertas\.mx$~', $h) || uoaf_nuestro($u)) { return $u; }
     if (uoaf_es_red($h)) { $x = function_exists('uopm_link_unwrap') ? (string) uopm_link_unwrap($u) : $u; if ($x === $u) { parse_str((string) wp_parse_url($u, PHP_URL_QUERY), $q); foreach (array('ued', 'p', 'murl') as $k) { if (!empty($q[$k]) && is_string($q[$k]) && preg_match('~^https?://~i', $q[$k])) { $x = $q[$k]; break; } } } return $x !== $u ? uoaf_fijo($x, $n + 1) : ''; }
-    if (uoaf_es_corto($h) || preg_match('~mercadolibre\.com(\.mx)?/(sec|social)/~i', $u)) { if (strpos($h, 'meli.la') !== false && in_array($u, array_column(function_exists('uoep_mapa') ? uoep_mapa() : array(), 0), true)) { return $u; } $c = get_transient('uoaf_' . md5($u)); return is_string($c) && $c !== '' ? $c : ''; }
+    if (uoaf_es_corto($h) || (!$n && preg_match('~mercadolibre\.com(\.mx)?/(sec|social)/~i', $u))) { if (strpos($h, 'meli.la') !== false && in_array($u, array_column(function_exists('uoep_mapa') ? uoep_mapa() : array(), 0), true)) { return $u; } $c = get_transient('uoaf_' . md5($u)); return is_string($c) && $c !== '' ? $c : ''; }
     if (uoaf_es_amazon($h)) {
         $us = (bool) preg_match('~(^|\.)amazon\.com$~', $h); $t = $us ? (function_exists('uoeu_tag') ? (string) uoeu_tag() : '') : ''; if (!function_exists('uoamz_normaliza')) { return $u; }
         $l = $us ? ($t !== '' ? (string) uoamz_normaliza($u, $t) : '') : (string) uoamz_normaliza($u); if ($l !== '') { return $l; }
@@ -54,7 +54,7 @@ function uoaf_href($u) { $u = trim(html_entity_decode((string) $u, ENT_QUOTES, '
 
 /* ---------- al hacer clic: abre el enlace corto o de otra red, y lo cambia por el nuestro ---------- */
 function uoaf_abre($u) {
-    for ($i = 0; $i < 5; $i++) { $h = uoaf_h($u); if (uoaf_es_tienda($h) && !uoaf_es_corto($h) && !preg_match('~/(sec|social)/~', $u)) { return $u; }
+    for ($i = 0; $i < 5; $i++) { $h = uoaf_h($u); if (uoaf_es_tienda($h) && !uoaf_es_corto($h) && !preg_match('~/sec/~', $u)) { return $u; }
         $r = wp_safe_remote_get($u, array('timeout' => 6, 'redirection' => 0, 'limit_response_size' => 60000, 'user-agent' => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36')); if (is_wp_error($r)) { return $u; }
         $l = wp_remote_retrieve_header($r, 'location'); $l = is_array($l) ? (string) end($l) : (string) $l; if ($l === '') { return $u; } $l = WP_Http::make_absolute_url($l, $u); if (!preg_match('~^https?://~i', $l)) { return $u; }
         $x = uoaf_es_red(uoaf_h($l)) && function_exists('uopm_link_unwrap') ? (string) uopm_link_unwrap($l) : $l; $u = $x; }
@@ -62,7 +62,10 @@ function uoaf_abre($u) {
 }
 function uoaf_resuelve($u) {
     $k = 'uoaf_' . md5($u); $c = get_transient($k); if (is_string($c) && $c !== '') { return $c; }
-    $f = uoaf_abre($u); $l = uoaf_fijo($f, 1); if ($l === '') { $l = uoaf_ultimo($f); } if ($l === '' || !preg_match('~^https?://~i', $l)) { $l = $u; }
+    $f = uoaf_abre($u);
+    if (preg_match('~mercadolibre\.com\.mx/social/~i', $f)) { if (uoaf_nuestro($f) || (function_exists('uoml_mio') && preg_match('~/social/' . preg_quote((string) uoml_mio()['word'], '~') . '([/?#]|$)~i', $f))) { set_transient($k, $u, 30 * DAY_IN_SECONDS); return $u; } /* enlace oficial nuestro: igual */
+        if (function_exists('uoml_resuelve_social')) { $r = uoml_resuelve_social($f); if (!empty($r['url'])) { $f = (string) $r['url']; } } }
+    $l = uoaf_fijo($f, 1); if ($l === '' && uoaf_es_tienda(uoaf_h($f))) { $l = uoaf_ultimo($f); } if ($l === '' || !preg_match('~^https?://~i', $l)) { $l = $u; }
     set_transient($k, $l, $l === $u ? HOUR_IN_SECONDS : 30 * DAY_IN_SECONDS); return $l;
 }
 add_action('init', function () {
