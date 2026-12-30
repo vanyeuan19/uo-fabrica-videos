@@ -1,0 +1,77 @@
+{
+    "plantilla": "top4",
+    "color": "#ffe600",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precios al momento de publicar; pueden cambiar.",
+    "tts": "gemini",
+    "voz_edge": "es-MX-JorgeNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "titulo": "TOP 4",
+            "detalle": "preparar la cena de Año Nuevo",
+            "voz": "Mañana es la cena de Año Nuevo: lo que te falta en la cocina y en la mesa para recibir el 2027. Estas son las 4 mejores ofertas para preparar la cena de Año Nuevo. Quédate hasta la número uno.",
+            "sub": "Mañana es la cena de Año Nuevo: lo que te falta en la cocina y en la mesa para recibir el 2027. Las 4 mejores ofertas. Quédate hasta la número 1",
+            "kicker": "LA CENA DE AÑO NUEVO"
+        },
+        {
+            "tipo": "item",
+            "n": 4,
+            "img": "img_0.jpg",
+            "nombre": "Chefman Horno Tostador y Freidora de",
+            "antes": 2499,
+            "precio": 1619.4,
+            "pct": 35,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-10GXR",
+            "voz": "Número 4: Chefman Horno Tostador y Freidora de, de 2,499 a 1,619 pesos.",
+            "sub": "Número 4: Chefman Horno Tostador y Freidora de, de $2,499 a $1,619"
+        },
+        {
+            "tipo": "item",
+            "n": 3,
+            "img": "img_1.jpg",
+            "nombre": "Freidora de aire Chefman de cristal",
+            "antes": 2999,
+            "precio": 1799,
+            "pct": 40,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-10G85",
+            "voz": "Número 3: Freidora de aire Chefman de cristal, de 2,999 a 1,799 pesos.",
+            "sub": "Número 3: Freidora de aire Chefman de cristal, de $2,999 a $1,799"
+        },
+        {
+            "tipo": "item",
+            "n": 2,
+            "img": "img_2.jpg",
+            "nombre": "Midea MMTB12MS2B Horno Tostador 12L",
+            "antes": 849,
+            "precio": 469,
+            "pct": 45,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-109H4",
+            "voz": "Número 2: Midea Horno Tostador 12L, de 849 a 469 pesos.",
+            "sub": "Número 2: Midea MMTB12MS2B Horno Tostador 12L, de $849 a $469"
+        },
+        {
+            "tipo": "item",
+            "n": 1,
+            "img": "img_3.jpg",
+            "nombre": "Hukën x MasterChef Freidora de Aire",
+            "antes": 3699,
+            "precio": 1419,
+            "pct": 62,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-10G0D",
+            "voz": "Número 1: Hukën x MasterChef Freidora de Aire, de 3,699 a 1,419 pesos.",
+            "sub": "Número 1: Hukën x MasterChef Freidora de Aire, de $3,699 a $1,419"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Cuál te llevas? 1, 2, 3 o 4",
+            "voz": "Los enlaces están en ultraofertas punto eme equis. ¿Cuál te llevas? Comenta su número.",
+            "sub": "Los enlaces están en ultraofertas.mx. ¿Cuál te llevas? Comenta su número"
+        }
+    ],
+    "voz": "Fenrir",
+    "audio_unico": "voz_completa.wav"
+}
