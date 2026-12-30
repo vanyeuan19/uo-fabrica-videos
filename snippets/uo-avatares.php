@@ -44,8 +44,10 @@ function uomia_guarda_foto($u, $f) {
     if (!$i || !in_array($i[2], array(IMAGETYPE_JPEG, IMAGETYPE_PNG, IMAGETYPE_WEBP), true)) { return 'Usa una foto JPG, PNG o WebP.'; } if (min($i[0], $i[1]) < 120) { return 'La foto es muy pequeña. Usa una de al menos 120 píxeles.'; } if ($i[0] * $i[1] > 24000000) { return 'La foto es demasiado grande. Prueba con otra.'; }
     $o = @imagecreatefromstring((string) file_get_contents($f)); if (!$o) { return 'No pudimos leer esa foto. Prueba con otra.'; }
     $l = min($i[0], $i[1]); $n = imagecreatetruecolor(400, 400); imagefill($n, 0, 0, imagecolorallocate($n, 255, 255, 255)); imagecopyresampled($n, $o, 0, 0, (int) (($i[0] - $l) / 2), (int) (($i[1] - $l) / 2), 400, 400, $l, $l); imagedestroy($o);
-    ob_start(); imagepng($n); $b = ob_get_clean(); imagedestroy($n); require_once ABSPATH . 'wp-admin/includes/image.php'; require_once ABSPATH . 'wp-admin/includes/file.php';
-    if (!bp_avatar_handle_capture($b, $u) || !uomia_propia($u)) { return 'No se pudo guardar. Inténtalo otra vez.'; }
+    /* mismos nombres que usa BuddyPress; 300 y 110 para que se vea nítida */
+    $d = bp_core_avatar_upload_path() . '/avatars/' . (int) $u; if (!wp_mkdir_p($d)) { imagedestroy($n); return 'No se pudo guardar. Inténtalo otra vez.'; } $viejas = array_merge((array) glob($d . '/*-bpfull*'), (array) glob($d . '/*-bpthumb*')); $h = $d . '/' . time() . bin2hex(random_bytes(4)); $ok = true;
+    foreach (array('full' => 300, 'thumb' => 110) as $k => $z) { $q = imagecreatetruecolor($z, $z); imagecopyresampled($q, $n, 0, 0, 0, 0, $z, $z, 400, 400); $ok = imagejpeg($q, $h . '-bp' . $k . '.jpg', 88) && $ok; imagedestroy($q); } imagedestroy($n);
+    if (!$ok) { @unlink($h . '-bpfull.jpg'); @unlink($h . '-bpthumb.jpg'); return 'No se pudo guardar. Inténtalo otra vez.'; } foreach ($viejas as $x) { @unlink($x); }
     delete_user_meta($u, 'uomia'); if (function_exists('uofk_perfil')) { wp_schedule_single_event(time() + 5, 'uofk_perfil', array((int) $u, 'av', 0)); } return '';
 }
 function uomia_estado($u) { return array('ok' => true, 'k' => uomia_elegido($u) ?: (uomia_propia($u) || uomia_grav($u) ? '' : uomia_def($u)), 'p' => uomia_propia($u), 'g' => bp_core_fetch_avatar(array('item_id' => $u, 'type' => 'full', 'html' => false)), 'c' => bp_core_fetch_avatar(array('item_id' => $u, 'type' => 'thumb', 'html' => false))); }
