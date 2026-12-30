@@ -1,0 +1,76 @@
+{
+    "id": 32375,
+    "marca": "UltraOfertas.mx",
+    "modelo": "Bolsa de Gimnasio Rosa",
+    "antes": 377,
+    "precio": 197.64,
+    "color": "#ff3d7f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/ultraofertas.mx\/wp-content\/uploads\/2026\/12\/1688118651fcc2a47696d3d68409646d1a872a8879_thumbnail_900x.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Cantas victoria al entrenar?",
+            "voz": "¿Cansada de cargar tus tenis junto con tu ropa limpia?",
+            "sub": "¿Cansada de cargar tus tenis junto con tu ropa limpia?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_0.jpg",
+            "rotulo": "Bolsa de Gimnasio Rosa",
+            "detalle": "Con compartimento para zapatos",
+            "voz": "Esta bolsa de gimnasio en color rosa es perfecta para ti que buscas organizar tu ropa y calzado de entrenamiento de forma práctica.",
+            "sub": "Esta bolsa de gimnasio en color rosa es perfecta para ti que buscas organizar tu ropa y calzado de entrenamiento de forma práctica."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_0.jpg",
+            "specs": [
+                [
+                    "",
+                    "Apartado de calzado",
+                    "Mantiene tus tenis separados"
+                ],
+                [
+                    "",
+                    "Capacidad estándar",
+                    "Ideal para una muda completa"
+                ],
+                [
+                    "",
+                    "Diseño práctico",
+                    "Fácil de llevar en transporte"
+                ]
+            ],
+            "voz": "Tiene un apartado especial para calzado, capacidad estándar para una muda completa y un diseño práctico para transporte.",
+            "sub": "Tiene un apartado especial para calzado, capacidad estándar para una muda completa y un diseño práctico para transporte."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Gimnasio",
+                "Alberca",
+                "Viajes cortos"
+            ],
+            "voz": "Te conviene porque organiza tu rutina diaria con un precio accesible y un espacio exclusivo para tus zapatos.",
+            "sub": "Te conviene porque organiza tu rutina diaria con un precio accesible y un espacio exclusivo para tus zapatos."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba trescientos setenta y siete pesos. Hoy está en ciento noventa y ocho pesos. Te ahorras ciento setenta y nueve.",
+            "sub": "Antes $377. Hoy $198. Te ahorras $179."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
