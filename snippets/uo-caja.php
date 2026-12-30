@@ -49,6 +49,7 @@ function uocj_sin($t) {
     $r = preg_replace_callback('~(?<![\w/])https?://[^\s<>"\']+~iu', function ($m) use (&$n) { $h = uoaf_h(html_entity_decode($m[0], ENT_QUOTES, 'UTF-8')); return $n < 2 && (uoaf_es_tienda($h) || uocj_corto_tienda($h)) && ++$n ? ' ' : $m[0]; }, (string) $t); return is_string($r) ? $r : $t;
 }
 add_filter('uofk_texto', 'uocj_sin');
+add_filter('uofk_msj_enlace', function ($t) { return uocj_on() && is_user_logged_in() && in_array(sanitize_key((string) ($_REQUEST['action'] ?? '')), array('uodu', 'uodi', 'uoex', 'uocj'), true) ? 'Solo puedes poner enlaces de tiendas, hasta 2.' : $t; });
 /* las menciones ya se validaron: que el filtro no las tome por una cuenta de otra red */
 add_filter('uofk_decide_x', function ($x, $cl, $id) { $q = $cl === 'c' ? get_comment_meta($id, 'uocj_r', true) : null; foreach (is_array($q) ? (array) ($q['m'] ?? array()) : array() as $n) { $x = str_replace('@' . $n, ' ', $x); } return $x; }, 10, 3);
 
@@ -100,7 +101,7 @@ add_action('wp_ajax_uocj', function () {
 /* ---------- pantalla ---------- */
 add_action('wp_footer', function () {
     if (!uocj_on() || is_admin()) { return; } $r = trim((string) wp_parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH), '/'); if (!(is_singular('post') || preg_match('~^(discusiones|gratis|ofertas)(/|$)~', $r))) { return; } $u = get_current_user_id(); $C = array(); foreach (uocj_caritas() as $k => $x) { $C[] = array($k, $x[0]); }
-    echo uocj_css() . (function_exists('uofk_fotos_js') ? uofk_fotos_js() : '') . '<script data-no-optimize="1" data-cfasync="false">window.UOCJC=' . wp_json_encode(array('u' => $u ? 1 : 0, 'n' => $u ? wp_create_nonce('uocj') : '', 'd' => uocj_dir(), 'c' => $C), JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE) . ';' . uocj_js() . '</script>';
+    echo uocj_css() . (function_exists('uoex_css_fotos') ? uoex_css_fotos() : '') . (function_exists('uofk_fotos_js') ? uofk_fotos_js() : '') . '<script data-no-optimize="1" data-cfasync="false">window.UOCJC=' . wp_json_encode(array('u' => $u ? 1 : 0, 'n' => $u ? wp_create_nonce('uocj') : '', 'd' => uocj_dir(), 'c' => $C), JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE) . ';' . uocj_js() . '</script>';
 }, 30);
 function uocj_css() { return <<<'CSS'
 <style id="uocj-css">.uocj-e{display:inline-block!important;width:28px!important;height:28px!important;margin:-4px 1px!important;vertical-align:middle!important;border-radius:0!important;background:none!important;box-shadow:none!important;object-fit:contain!important}.uocj-g .uocj-e{width:64px!important;height:64px!important;margin:2px 4px 2px 0!important}.uocj-m{color:#1F4FD8;font-weight:600;cursor:pointer}.uocj-m:focus-visible{outline:3px solid #2A56C6;border-radius:5px}:is(#dudas,#uodi) .tx ul.uocj-l,:is(#dudas,#uodi) .uocj .ed ul{margin:4px 0!important;padding:0 0 0 20px!important;list-style:disc outside!important}:is(#dudas,#uodi) .tx .uocj-l li,:is(#dudas,#uodi) .uocj .ed li{display:list-item!important;margin:2px 0!important;padding:0!important;border:0!important;background:none!important;list-style:disc outside!important}:is(#dudas,#uodi) .tx :is(strong,b){display:inline;font-weight:700!important}:is(#dudas,#uodi) .tx s{opacity:.75}
