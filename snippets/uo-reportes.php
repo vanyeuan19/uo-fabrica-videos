@@ -257,13 +257,13 @@ add_action('wp_footer', function () { if (is_user_logged_in()) { echo '<script d
 add_action('wp_head', 'uorp_oido', 1); add_action('uomv_inicio_fin', 'uorp_oido', 1);
 
 /* ---------- el sitio comprueba solo los enlaces rotos antes de avisar ---------- */
-function uorp_lee($ruta) { $r = wp_remote_get(home_url($ruta), array('timeout' => 12, 'redirection' => 3, 'sslverify' => false, 'user-agent' => 'UO-monitor')); return is_wp_error($r) ? array(0, '') : array((int) wp_remote_retrieve_response_code($r), (string) wp_remote_retrieve_body($r)); }
+function uorp_comprueba_ruta($ruta) { $r = wp_remote_get(home_url($ruta), array('timeout' => 12, 'redirection' => 3, 'sslverify' => false, 'user-agent' => 'UO-monitor')); return is_wp_error($r) ? array(0, '') : array((int) wp_remote_retrieve_response_code($r), (string) wp_remote_retrieve_body($r)); }
 /* estado: 0 abierta · 1 arreglada · 2 no avisar más · 3 descartada sola (vuelve a abrirse si se repite). Si el enlace ya abre: 1. Si no está en la página de donde dicen que viene: 3 */
 function uorp_verifica($max = 12) {
     global $wpdb; if (!uorp_vigila()) { return 0; } $T = uorp_t('fallas'); $h = current_time('Y-m-d'); $n = 0; $pg = array();
     foreach ((array) $wpdb->get_results($wpdb->prepare("SELECT * FROM $T WHERE clase='4' AND estado=0 AND (cambiada IS NULL OR cambiada<%s OR pend=1) ORDER BY pend DESC, alta DESC, ultima DESC LIMIT %d", $h, $max)) as $f) {
-        list($c) = uorp_lee($f->que); $e = 0; if ($c >= 200 && $c < 400) { $e = 1; } elseif (in_array($c, array(404, 410), true)) {
-            if (preg_match('~^/wp-~', $f->donde)) { $e = 3; } elseif ($f->donde !== '' && (int) $f->hoy < 10) { $pg[$f->donde] = $pg[$f->donde] ?? uorp_lee($f->donde); $q = rtrim($f->que, '/'); if ($pg[$f->donde][0] === 200 && $q !== '' && strpos($pg[$f->donde][1], $q) === false && strpos($pg[$f->donde][1], str_replace('/', '\/', $q)) === false) { $e = 3; } } }
+        list($c) = uorp_comprueba_ruta($f->que); $e = 0; if ($c >= 200 && $c < 400) { $e = 1; } elseif (in_array($c, array(404, 410), true)) {
+            if (preg_match('~^/wp-~', $f->donde)) { $e = 3; } elseif ($f->donde !== '' && (int) $f->hoy < 10) { $pg[$f->donde] = $pg[$f->donde] ?? uorp_comprueba_ruta($f->donde); $q = rtrim($f->que, '/'); if ($pg[$f->donde][0] === 200 && $q !== '' && strpos($pg[$f->donde][1], $q) === false && strpos($pg[$f->donde][1], str_replace('/', '\/', $q)) === false) { $e = 3; } } }
         $wpdb->update($T, array('cambiada' => $h) + ($e ? array('estado' => $e, 'pend' => 0, 'alta' => 0) : array()), array('clave' => $f->clave)); $n += $e ? 1 : 0;
     }
     if ($n) { delete_transient('uomr_c'); } return $n;
