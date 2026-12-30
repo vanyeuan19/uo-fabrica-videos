@@ -65,7 +65,8 @@ function uocg_todo() { static $o = null; if ($o !== null) { return $o; } $o = ar
 function uocg_choque($t, $id = 0) { $x = uocg_ts($t); foreach (uocg_todo() as $i => $q) { if ($i !== (int) $id && abs(uocg_ts($q['t']) - $x) < 20 * MINUTE_IN_SECONDS) { return array($i, $q); } } return null; }
 function uocg_libre($t, $id = 0) { $x = uocg_ts($t); foreach (array(0, 20, -20, 40, -40, 60, 80, 100) as $d) { $n = wp_date('Y-m-d H:i', $x + $d * 60, new DateTimeZone('America/Cancun')); if (!uocg_choque($n, $id)) { return $n; } } return $t; }
 /* ---------- semáforo: 'mal' no deja salir, 'ojo' solo avisa ---------- */
-function uocg_vive($u) { $k = 'uocg_u_' . md5($u); $x = get_transient($k); if ($x !== false) { return $x === 'si'; } $r = wp_remote_get($u, array('timeout' => 12, 'redirection' => 3)); $c = is_wp_error($r) ? 0 : (int) wp_remote_retrieve_response_code($r); $ok = $c >= 200 && $c < 400; set_transient($k, $ok ? 'si' : 'no', $ok ? 6 * HOUR_IN_SECONDS : 5 * MINUTE_IN_SECONDS); return $ok; }
+/* 'si', 'no' (no existe o da error) o 'duda' (el sitio no contestó a tiempo) */
+function uocg_vive($u) { $k = 'uocg_u2_' . md5($u); $x = get_transient($k); if ($x !== false) { return $x; } $r = wp_remote_get($u, array('timeout' => 25, 'redirection' => 3, 'sslverify' => false, 'user-agent' => 'Mozilla/5.0 (UltraOfertas; revision de campanas)')); $c = is_wp_error($r) ? 0 : (int) wp_remote_retrieve_response_code($r); $v = $c >= 200 && $c < 400 ? 'si' : ($c === 0 || $c === 403 || $c === 429 ? 'duda' : 'no'); set_transient($k, $v, $v === 'si' ? 6 * HOUR_IN_SECONDS : 5 * MINUTE_IN_SECONDS); return $v; }
 function uocg_archivo($u) { $w = wp_upload_dir(); $b = set_url_scheme($w['baseurl'], 'https'); return strpos((string) $u, $b . '/') === 0 && strpos($u, '..') === false ? $w['basedir'] . substr($u, strlen($b)) : ''; }
 function uocg_revisa($c, $pid) {
     $p = $c['p'][$pid]; $o = array(); $R = uocg_redes(); $C = uocg_canales(); $r = (array) $p['redes']; $a = function ($n, $t) use (&$o) { $o[] = array($n, $t); }; $v = ($p['mt'] ?? '') === 'vid'; $publ = !empty(uocamp_est()[$pid]);
@@ -78,7 +79,7 @@ function uocg_revisa($c, $pid) {
     $yo = md5(preg_replace('/\W+/u', '', mb_strtolower((string) ($p['tx']['tg'] ?? '')))); foreach ($c['p'] as $i => $q) { if ((int) $i !== (int) $pid && !empty($p['tx']['tg']) && md5(preg_replace('/\W+/u', '', mb_strtolower((string) ($q['tx']['tg'] ?? '')))) === $yo) { $a('mal', 'El texto es igual al de otra salida de esta campaña.'); break; } }
     foreach ($c['p'] as $i => $q) { if ((int) $i !== (int) $pid && !empty($p['m']) && $p['m'] === ($q['m'] ?? '') && substr($q['t'], 0, 10) === substr($p['t'], 0, 10)) { $a('ojo', 'Usa la misma imagen que otra salida del mismo día.'); break; } }
     if (($x = uocg_choque($p['t'], $pid))) { $a('ojo', 'A las ' . substr($x[1]['t'], 11, 5) . ' sale también «' . $x[1]['n'] . '». Conviene separarlas 20 minutos.'); }
-    foreach ($r as $k) { if (isset($C[$k]) && !$C[$k][0]) { $a(!empty($C[$k][2]) ? 'ojo' : 'mal', $R[$k] . ': ' . $C[$k][1]); } } if (!$publ && !uocg_vive($c['destino'])) { $a('mal', 'La página de destino no abre.'); }
+    foreach ($r as $k) { if (isset($C[$k]) && !$C[$k][0]) { $a(!empty($C[$k][2]) ? 'ojo' : 'mal', $R[$k] . ': ' . $C[$k][1]); } } if (!$publ && ($w = uocg_vive($c['destino'])) !== 'si') { $w === 'no' ? $a('mal', 'La página de destino no abre o todavía no está publicada.') : $a('ojo', 'No pude comprobar la página de destino. Ábrela para confirmar.'); }
     if ($v && empty($p['visto'])) { $a('ojo', 'Es un video: míralo completo antes de aprobarlo.'); } return $o;
 }
 function uocg_rojos($c, $pid) { return array_values(array_filter(uocg_revisa($c, $pid), function ($x) { return $x[0] === 'mal'; })); }
