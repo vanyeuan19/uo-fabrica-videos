@@ -1,0 +1,77 @@
+{
+    "plantilla": "top4",
+    "color": "#ff7a00",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precios y promociones al momento de publicar; pueden cambiar.",
+    "tts": "gemini",
+    "voz_edge": "es-MX-DaliaNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "kicker": "GRAN BARATA",
+            "titulo": "TU TARJETA",
+            "detalle": "te ahorra todavía más",
+            "voz": "Esta Gran Barata, tu tarjeta te puede ahorrar todavía más. Mira cuánto te queda cada oferta pagando con el banco correcto.",
+            "sub": "Esta Gran Barata tu tarjeta te ahorra todavía más. Mira cuánto te queda cada oferta"
+        },
+        {
+            "tipo": "item",
+            "n": 1,
+            "img": "img_0.jpg",
+            "nombre": "Altera Bicicleta Fija de Spinning con",
+            "antes": 1833,
+            "precio": 1483,
+            "pct": 19,
+            "tienda": "Amazon + Kueski Pay",
+            "codigo": "Cupón KUESKI30",
+            "voz": "Altera Bicicleta Fija de Spinning con ya está en oferta en 1,833 pesos. Con tarjeta Kueski Pay te descuentan 350 pesos más y te queda en 1,483.",
+            "sub": "Altera Bicicleta Fija de Spinning con: $1,833 → $1,483 con Kueski Pay"
+        },
+        {
+            "tipo": "item",
+            "n": 2,
+            "img": "img_1.jpg",
+            "nombre": "Logitech Brio 500 Webcam 1080p Full",
+            "antes": 1319,
+            "precio": 969,
+            "pct": 27,
+            "tienda": "Amazon + Kueski Pay",
+            "codigo": "Cupón KUESKI30",
+            "voz": "Logitech Brio 500 Webcam 1080p Full ya está en oferta en 1,319 pesos. Con tarjeta Kueski Pay te descuentan 350 pesos más y te queda en 969.",
+            "sub": "Logitech Brio 500 Webcam 1080p Full: $1,319 → $969 con Kueski Pay"
+        },
+        {
+            "tipo": "item",
+            "n": 3,
+            "img": "img_2.jpg",
+            "nombre": "Creed Green Irish Tweed Eau De",
+            "antes": 6053,
+            "precio": 5703,
+            "pct": 6,
+            "tienda": "Amazon + Kueski Pay",
+            "codigo": "Cupón KUESKI30",
+            "voz": "Creed Green Irish Tweed Eau De ya está en oferta en 6,053 pesos. Con tarjeta Kueski Pay te descuentan 350 pesos más y te queda en 5,703.",
+            "sub": "Creed Green Irish Tweed Eau De: $6,053 → $5,703 con Kueski Pay"
+        },
+        {
+            "tipo": "item",
+            "n": 4,
+            "img": "img_3.jpg",
+            "nombre": "Baseus XH1 Audífonos Over Ear ANC",
+            "antes": 1959.99,
+            "precio": 1609.99,
+            "pct": 18,
+            "tienda": "Amazon + Kueski Pay",
+            "codigo": "Cupón KUESKI30",
+            "voz": "Baseus XH1 Audífonos Over Ear ANC ya está en oferta en 1,960 pesos. Con tarjeta Kueski Pay te descuentan 350 pesos más y te queda en 1,610.",
+            "sub": "Baseus XH1 Audífonos Over Ear ANC: $1,960 → $1,610 con Kueski Pay"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Con qué banco pagas?",
+            "voz": "Haz la cuenta con tu tarjeta en la calculadora bancaria de ultraofertas punto eme equis. Abre cualquier oferta y te dice cuánto pagas. ¿Con qué banco pagas? Coméntalo.",
+            "sub": "Calcula con tu tarjeta en ultraofertas.mx. ¿Con qué banco pagas?"
+        }
+    ],
+    "voz": "Kore",
+    "audio_unico": "voz_completa.wav"
+}
