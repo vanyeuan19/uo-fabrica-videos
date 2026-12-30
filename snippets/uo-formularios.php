@@ -77,7 +77,7 @@ Object.keys(P.m).forEach(function(n){var c=caja(n);if(!c)return;new MutationObse
 if(P.lim[n]){var k=el("p","uof-cu"),l=P.lim[n];c.append(k);var pi=function(){var v=val(n),z=l[0]==="p"?pal(v):v.length,u=l[0]==="p"?" palabras":" letras",b=z<l[1];k.textContent=b?z+" de "+l[1]+u+" mínimo":z+u+(l[2]&&l[2]<1000?" (máximo "+l[2]+")":"");k.classList.toggle("ok",!b&&(!l[2]||z<=l[2]))};pi();setInterval(function(){if(P.m[n]===paso())pi()},700)}});
 function revisa(n){var mal=null;Object.keys(P.lim).forEach(function(k){if(P.m[k]!==n)return;var c=caja(k),t=val(k)?corto(k):"";if(!c)return;if(t){c.dataset.uofc="1";c.classList.add("uo-err");aviso(k,t);mal=mal||c}else if(c.dataset.uofc){delete c.dataset.uofc;c.classList.remove("uo-err");aviso(k,"")}});return mal}
 D.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".uo-next,.uo-st,.wpfepp-submit-button");if(!b||!F.contains(b))return;var h=paso(),a=b.classList.contains("uo-next")?h:b.classList.contains("uo-st")?+b.dataset.go-1:TOT-1,m=null,i=b.classList.contains("wpfepp-submit-button")?1:h;for(;i<=a&&!m;i++){m=revisa(i);if(m)break}if(!m)return;e.preventDefault();e.stopPropagation();if(i!==h){var s=qa(".uo-st")[i-1];s&&s.click()}setTimeout(function(){m.scrollIntoView({behavior:"smooth",block:"center"})},60)},true);
-new MutationObserver(function(){pinta();setTimeout(function(){var y=F.getBoundingClientRect().top;if(y<0||y>260)scrollTo({top:scrollY+y-130,behavior:"smooth"})},30)}).observe(F,{attributes:true,attributeFilter:["data-step"]});
+new MutationObserver(pinta).observe(F,{attributes:true,attributeFilter:["data-step"]});
 /* enlace: pegar, limpiar el texto de la app y decir qué pasó */
 var U=campo("rehub_offer_product_url"),UC=caja("rehub_offer_product_url");
 function limpio(s){var m=String(s||"").match(/https?:\/\/[^\s<>"']+/i);return m?m[0].replace(/[).,;]+$/,""):String(s||"").trim()}
@@ -115,7 +115,7 @@ s.onclick=function(){if(vale(n)){n++;ver()}};a.onclick=function(){n--;ver()};F.a
 J; }
 function uofo_css() { return <<<'C'
 <style id="uofo-css">
-body.ues{--ft:#12234A;--fg:#5C6883;--fl:#D5DAE7;--ff:#F4F5F9;--fy:#FFC72E;--fa:#2A56C6;--fe:#B3261E;--fv:#0B5E45}
+body.ues{--ft:#12234A;--fg:#5C6883;--fl:#D5DAE7;--uf:#F4F5F9;--fy:#FFC72E;--fa:#2A56C6;--fe:#B3261E;--fv:#0B5E45}
 /* pasos: iguales en todos */
 body.ues .uo-steps{display:flex!important;justify-content:space-between;gap:0;position:relative;margin:0 0 4px!important;padding:0!important;background:none!important}
 body.ues .uo-steps::before{content:"";position:absolute;top:16px;left:calc(50%/var(--n,4));right:calc(50%/var(--n,4));height:3px;border-radius:3px;background:#E6E9F1}
@@ -130,7 +130,9 @@ body.ues .uof-er{margin:7px 0 0!important;color:var(--fe)!important;font-size:14
 /* asistente de RH Frontend */
 body.ues form.uo-wiz.wpfepp-form{width:auto!important;max-width:760px!important;margin:0 auto 40px!important;padding:24px!important;border:0!important;border-radius:24px!important;background:#fff!important;box-shadow:0 1px 2px rgba(24,40,84,.05),0 8px 24px rgba(24,40,84,.07)!important;color:var(--ft);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif!important;overflow:visible!important}
 body.ues form.uo-wiz.wpfepp-form::before{display:none!important}
-body.ues.page :is(.title_single_area,.rh-container>.rh_post_layout_metabox,h1.entry-title):has(~form.uo-wiz){max-width:760px}
+body.ues:has(form.uo-wiz) h1.entry-title{max-width:760px!important;margin-left:auto!important;margin-right:auto!important}body.ues form.uo-wiz.wpfepp-form{scroll-margin-top:210px}
+body.ues form.uo-wiz :is(.wpfepp-form-field-errors,.wpfepp-form-image-items,.uo-parse-msg,.wpfepp-thumbnail-container):empty,body.ues form.uo-wiz.wpfepp-form-1 .uof-pp p.blink,body.ues form.uo-wiz .wpfepp-form-image-items:has(>p.blink:only-child),body.ues form.uo-wiz a.wpfepp-thumbnail-close:not(.active){display:none!important}
+body.ues form.uo-wiz .wpfepp-form-image-items{margin:6px 0 0!important}body.ues form.uo-wiz .uof-es{order:0}
 body.ues form.uo-wiz img.emoji,body.ues :is(.uo-toast,.uo-pub-t,.uo-pub-s,.uo-done) img.emoji{display:none!important}
 body.ues form.uo-wiz .wpfepp-form-fields{display:flex!important;flex-wrap:wrap;gap:18px 14px!important;align-items:flex-start}
 body.ues form.uo-wiz .wpfepp-form-field-container{flex:1 1 100%!important;width:auto!important;max-width:100%;margin:0!important;padding:0!important;border:0!important;background:none!important;animation:none!important;box-sizing:border-box}
@@ -147,7 +149,7 @@ body.ues form.uo-wiz .uo-err :is(input,textarea,select,.select2-selection,ul[cla
 body.ues form.uo-wiz :is(.uo-hint,.wpfepp-prefix-text,.uof-cu,.uo-tipo-ayuda){margin:7px 0 0!important;color:var(--fg)!important;font-size:14px!important;line-height:1.35}
 body.ues form.uo-wiz .uof-cu.ok{color:var(--fv)!important}body.ues form.uo-wiz .uo-tipo-ayuda{display:none!important}
 body.ues form.uo-wiz .uo-tipo-wrap{display:grid!important;grid-template-columns:1fr 1fr;gap:10px;margin:0!important}
-body.ues form.uo-wiz .uo-tipo-wrap label{display:grid!important;place-items:center;min-height:54px;margin:0!important;padding:8px 12px!important;border:0!important;border-radius:16px!important;background:var(--ff)!important;color:var(--ft)!important;font-size:16px;font-weight:600}
+body.ues form.uo-wiz .uo-tipo-wrap label{display:grid!important;place-items:center;min-height:54px;margin:0!important;padding:8px 12px!important;border:0!important;border-radius:16px!important;background:var(--uf)!important;color:var(--ft)!important;font-size:16px;font-weight:600}
 body.ues form.uo-wiz .uo-tipo-wrap label.uo-on{background:#FFF4D2!important;box-shadow:inset 0 0 0 2px var(--fy)!important}body.ues form.uo-wiz .uo-tipo-ico{display:none!important}
 body.ues form.uo-wiz .uo-tipo-wrap label:focus-within{outline:3px solid var(--fa);outline-offset:2px}
 /* orden en cada paso */
@@ -160,19 +162,19 @@ body.ues form.uo-wiz.wpfepp-form-1[data-step="3"] .uof-mb,body.ues form.uo-wiz.w
 body.ues form.uo-wiz :is(.uof-mas,.uof-pe){min-height:44px;padding:0 16px!important;border:0!important;border-radius:14px!important;background:#E6EDFF!important;color:#2348A8!important;font:600 15px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif!important;text-transform:none!important;box-shadow:none!important;cursor:pointer}
 body.ues form.uo-wiz .uof-pp{display:flex;flex-wrap:wrap;gap:8px;align-items:center}body.ues form.uo-wiz .uof-pp>:is(label,p,div,a){flex:1 1 100%}body.ues form.uo-wiz .uof-pp>input[name=rehub_offer_product_url]{flex:1 1 200px;width:auto!important}body.ues form.uo-wiz .uof-pe{min-height:50px}
 body.ues form.uo-wiz :is(.ru-amz-status,.ru-ml-status){display:none!important}
-body.ues form.uo-wiz .uof-es{display:flex;align-items:center;gap:10px;margin:8px 0 0!important;padding:11px 14px;border-radius:14px;background:var(--ff);color:var(--ft);font-size:15px;font-weight:500;line-height:1.35}body.ues form.uo-wiz .uof-es[hidden]{display:none}
+body.ues form.uo-wiz .uof-es{display:flex;align-items:center;gap:10px;margin:8px 0 0!important;padding:11px 14px;border-radius:14px;background:var(--uf);color:var(--ft);font-size:15px;font-weight:500;line-height:1.35}body.ues form.uo-wiz .uof-es[hidden]{display:none}
 body.ues form.uo-wiz .uof-es.ok{background:#DDF3E8;color:var(--fv)}body.ues form.uo-wiz .uof-es.no{background:#FFF4D2}
 body.ues form.uo-wiz .uof-es.ca::before{content:"";flex:none;width:18px;height:18px;border:3px solid #CDD5E6;border-top-color:var(--fa);border-radius:50%;animation:uofg .8s linear infinite}@keyframes uofg{to{transform:rotate(1turn)}}
 /* fotos */
-body.ues form.uo-wiz a.wpfepp-thumbnail-link{display:flex!important;flex-direction:column;gap:3px;align-items:center;justify-content:center;width:100%;min-height:84px;padding:16px!important;border:2px dashed #C3CADB!important;border-radius:16px!important;background:var(--ff)!important;transform:none!important;box-shadow:none!important}
+body.ues form.uo-wiz a.wpfepp-thumbnail-link{display:flex!important;flex-direction:column;gap:3px;align-items:center;justify-content:center;width:100%;min-height:84px;padding:16px!important;border:2px dashed #C3CADB!important;border-radius:16px!important;background:var(--uf)!important;transform:none!important;box-shadow:none!important}
 body.ues form.uo-wiz a.wpfepp-thumbnail-link .uo-thumb-ic{display:none!important}body.ues form.uo-wiz a.wpfepp-thumbnail-link .uo-thumb-tt{color:var(--ft)!important;font-size:16px;font-weight:600}body.ues form.uo-wiz a.wpfepp-thumbnail-link .uo-thumb-sub{color:var(--fg)!important;font-size:14px}body.ues form.uo-wiz a.wpfepp-thumbnail-link.uo-haspic{min-height:48px;padding:10px!important}
-body.ues form.uo-wiz .wpfepp-thumbnail-field{padding:0!important;background:none!important}
+body.ues form.uo-wiz .wpfepp-thumbnail-field{padding:0!important;border:0!important;background:none!important}body.ues form.uo-wiz a.wpfepp-thumbnail-link{margin:0!important}
 body.ues form.uo-wiz .wpfepp-form-image-item{border:2px solid #E6E9F1!important;border-radius:16px!important;padding:6px!important;transform:none!important}body.ues form.uo-wiz .wpfepp-form-image-item.selected{border-color:var(--fy)!important;box-shadow:0 0 0 2px var(--fy)!important}
 body.ues form.uo-wiz :is(.wpfepp-form-image-items>p,p.blink){color:var(--fg)!important;font-size:14.5px!important}
 body.ues form.uo-wiz .wpfepp-rh_post_image_gallery-field-container a.wpfepp-media-select,body.ues form.uo-wiz :is(.uo-upbtn,.ru-amz-gen-desc){min-height:46px;padding:0 16px!important;border:0!important;border-radius:14px!important;background:#E6EDFF!important;color:#2348A8!important;font-size:15px!important;font-weight:600!important;transform:none!important;box-shadow:none!important}
-body.ues form.uo-wiz .wpfepp-content-field-container .wp-editor-wrap{border:1px solid var(--fl)!important;border-radius:16px!important}body.ues form.uo-wiz .wpfepp-content-field-container .wp-editor-tools{background:var(--ff)!important}
+body.ues form.uo-wiz .wpfepp-content-field-container .wp-editor-wrap{border:1px solid var(--fl)!important;border-radius:16px!important}body.ues form.uo-wiz .wpfepp-content-field-container .wp-editor-tools{background:var(--uf)!important}
 /* publicar */
-body.ues form.uo-wiz .uo-resumen{padding:16px!important;border:0!important;border-radius:20px!important;background:var(--ff)!important}body.ues form.uo-wiz .uo-rh{margin:0 0 12px!important;color:var(--ft)!important;font-size:17px!important;font-weight:700!important}
+body.ues form.uo-wiz .uo-resumen{padding:16px!important;border:0!important;border-radius:20px!important;background:var(--uf)!important}body.ues form.uo-wiz .uo-rh{margin:0 0 12px!important;color:var(--ft)!important;font-size:17px!important;font-weight:700!important}
 body.ues form.uo-wiz .uo-rb{align-items:flex-start!important;gap:16px!important}body.ues form.uo-wiz .uo-rb>img{flex:none;width:120px!important;height:120px!important;padding:6px;border:0!important;border-radius:16px!important;background:#fff}body.ues form.uo-wiz .uo-rt{color:var(--ft)!important;font-size:17px!important;font-weight:600!important;overflow-wrap:anywhere}
 body.ues form.uo-wiz .uo-rp{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;color:var(--ft)!important}body.ues form.uo-wiz .uo-rp b{font-size:24px;font-weight:700}body.ues form.uo-wiz .uo-rp s{margin:0!important;color:var(--fg)!important;font-size:15px!important}body.ues form.uo-wiz .uo-rp i{padding:3px 9px;border-radius:9px;background:#DDF3E8;color:var(--fv);font:600 14px/1.2 inherit;font-style:normal;font-size:14px}
 body.ues form.uo-wiz .uo-rx{gap:7px!important;color:var(--ft)!important;font-size:15px!important}body.ues form.uo-wiz .uo-rx span{display:block;color:var(--fg);font-size:13.5px}
