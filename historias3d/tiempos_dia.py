@@ -1,10 +1,10 @@
 # 516 en adelante: como tiempos_rec.py, pero la misma voz dice también el cierre (las dos últimas frases del reparto). Uso: tiempos_dia.py 516 reparto516 rodri
 import json,os,sys,re,subprocess,numpy as np
 os.chdir(os.path.dirname(os.path.abspath(__file__)));SR=44100;e,rep,per=sys.argv[1:4]
-J=json.load(open(rep+'.json'));F=J['personajes'][per]['frases'];ks=sorted(F);C=json.load(open('fx_dia.json'))[e];ant=C.get('antes',{});V=f"voces/{J['id']}/"
+J=json.load(open(rep+'.json'));F=J['personajes'][per]['frases'];C=json.load(open('fx_dia.json'))[e];ks=[k for k in sorted(F) if k not in C.get('sin',[])];ant=C.get('antes',{});V=f"voces/{J['id']}/"
 def leer(f,txt):
     if not os.path.exists(f):print('SIN VOZ',f);return np.zeros(int(len(txt)*.066*SR))
-    x=np.frombuffer(subprocess.run(['ffmpeg','-loglevel','error','-i',f,'-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True,check=True).stdout,np.float32).copy()
+    x=np.frombuffer(subprocess.run(['ffmpeg','-loglevel','error','-i',f,'-af',f"atempo={C.get('tempo',1)}",'-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True,check=True).stdout,np.float32).copy()
     a=np.sqrt(np.convolve(x**2,np.ones(441)/441,'same'));q=np.nonzero(a>.012)[0];x=x[max(0,q[0]-700):q[-1]+2200];return x*(.11/np.sqrt((x[np.abs(x)>.01]**2).mean()))
 v=[leer(V+k+'.wav',F[k]) for k in ks];t=0;G=[]
 for i,(k,x) in enumerate(zip(ks[:-2],v)):t+=ant.get(str(i),.18 if i==0 else .28);G.append([round(t,2),round(t+len(x)/SR,2),F[k]]);t+=len(x)/SR

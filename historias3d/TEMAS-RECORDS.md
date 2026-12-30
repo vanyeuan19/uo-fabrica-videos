@@ -5,11 +5,11 @@
 **Modelo de trabajo:** `ep513.js` a `ep515.js` con `piezas.js`. Voz del banco por frases: `reparto513.json`, tiempos con `tiempos_rec.py` y efectos en `fx_rec.json`. No esperes cupo de nadie.
 **No usar:** Krakatoa (hubo muertos), guerras, salud, récords de comer o de lastimarse.
 
-Hechos: 507 Naica, 509 rayo más largo, 511 fondo del mar, 513 lugar más silencioso, 514 pirámide de Cholula, 515 viento de Neptuno.
+Hechos: 507 Naica, 509 rayo más largo, 511 fondo del mar, 513 lugar más silencioso, 514 pirámide de Cholula, 515 viento de Neptuno, 517 Árbol del Tule.
 
 | | Tema y gancho | Datos comprobados | Fuentes | Cuidado | En la casa (producto) |
 |---|---|---|---|---|---|
-| ⬜ 1 | ¿EL ÁRBOL MÁS GORDO? Está en Oaxaca: el Tule | Un ahuehuete; tronco de más de 36 m de contorno; el ADN dice que es UN solo árbol; unos 1,400 a 1,600 años | guinnessworldrecords.com/world-records/living-tree-with-greatest-girth · en.wikipedia.org/wiki/Árbol_del_Tule | Guinness mide 36.18 m; Wikipedia, 42 m. Decir «más de 36» | Regadera, manguera, macetas |
+| ✅ 517 | ¿EL ÁRBOL MÁS GORDO? Está en Oaxaca: el Tule | Un ahuehuete; tronco de más de 36 m de contorno; el ADN dice que es UN solo árbol; unos 1,400 a 1,600 años | guinnessworldrecords.com/world-records/living-tree-with-greatest-girth · en.wikipedia.org/wiki/Árbol_del_Tule | Guinness mide 36.18 m; Wikipedia, 42 m. Decir «más de 36» | Regadera, manguera, macetas |
 | ⬜ 2 | ¿LA CUEVA INUNDADA MÁS LARGA? Está bajo Tulum: Ox Bel Ha | Más de 520 km bajo el agua, en Quintana Roo | livescience.com (sistema-ox-bel-ha) · discoverwildlife.com/environment/sistema-ox-bel-ha | 524 km según una, 542 según otra; se siguen descubriendo tramos. No mencionar los restos humanos | Lentes de natación, linterna |
 | ⬜ 3 | ¿EL ESPEJO MÁS GRANDE? Lo pisas: salar de Uyuni, Bolivia | Más de 10,000 km²; tan plano que varía menos de 1 m; sirve para calibrar satélites | science.nasa.gov (an-expanse-of-white-in-bolivia-84853) · esa.int (Uyuni_salt_flat_Bolivia) | «Espejo» solo cuando tiene una capa de agua | Espejo, lentes de sol, trapeador |
 | ⬜ 4 | ¿DÓNDE CAEN MÁS RAYOS? Lago de Maracaibo | Unos 233 relámpagos por km² al año; tormenta 297 noches al año | uah.edu/rsesc (10656) · smithsonianmag.com (180958994) | No confundir con 509 (el rayo más largo) | Lámpara recargable |
