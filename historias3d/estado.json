@@ -595,9 +595,10 @@
         "885": {
             "tg": "ok",
             "fb": "ok",
-            "ig": "en proceso",
-            "th": "en proceso",
-            "igh": "en proceso",
+            "ig": "ok",
+            "th": "ok",
+            "igh": "ok",
+            "wa": "ok",
             "youtube UltraOfertasMX": "ERROR Automatic publishing to YouTube is not available on the Free plan right now. Use notification scheduling (Notify Me) ins",
             "tiktok ultraofertas.mx": "sending "
         },
