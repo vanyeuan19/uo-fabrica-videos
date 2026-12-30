@@ -546,7 +546,8 @@
             "igh": "ok",
             "wah": "ok",
             "youtube ProductosTop by UltraOfertas": "ERROR Automatic publishing to YouTube is not available on the Free plan right now. Use notification scheduling (Notify Me) ins",
-            "tiktok ultraofertas.mx": "sent https://tiktok.com/@ultraofertas.mx/video/7724765798266391828"
+            "tiktok ultraofertas.mx": "sent https://tiktok.com/@ultraofertas.mx/video/7724765798266391828",
+            "youtube UltraOfertasMX": "ERROR Automatic publishing to YouTube is not available on the Free plan right now. Use notification scheduling (Notify Me) ins"
         },
         "883": {
             "tg": "ERROR telegram {\"description\":\"cURL error 28: Operation timed out after 15004 milliseconds with 0 bytes received\"}",
