@@ -1,0 +1,30 @@
+{
+    "estilo": "H",
+    "col": "#b0164f",
+    "w": [
+        "EJER",
+        "CI"
+    ],
+    "wf": "EJERCICIO",
+    "sec": "Moda y belleza",
+    "g": "Para tu propósito de Año Nuevo",
+    "tit": [
+        {
+            "e": "GIMNASIO",
+            "t": "Inicia por menos de mil pesos"
+        },
+        {
+            "e": "HIDRATACIÓN",
+            "t": "Lleva agua y protege tus manos"
+        },
+        {
+            "e": "PROPÓSITO",
+            "t": "Evita abandonar la meta en enero"
+        }
+    ],
+    "imgs": [
+        "p1.jpg",
+        "p2.jpg",
+        "p3.jpg"
+    ]
+}
