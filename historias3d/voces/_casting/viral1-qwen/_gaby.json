@@ -1,0 +1,48 @@
+{
+ "_ref": [
+  "banco",
+  "gaby"
+ ],
+ "t00": {
+  "mos": 3.364,
+  "viva": 5.39,
+  "texto": 1.0,
+  "oye": " Cuatro cosas que sí bajaron de precio en diciembre.",
+  "dur": 2.54
+ },
+ "t04": {
+  "mos": 3.755,
+  "viva": 4.89,
+  "texto": 0.34,
+  "oye": " 4. Este microondas de 2.209 a 1.449.",
+  "dur": 5.69
+ },
+ "t03": {
+  "mos": 3.97,
+  "viva": 4.55,
+  "texto": 0.404,
+  "oye": " 3. Una Cafetera Oster, de 1309 a 849.",
+  "dur": 5.51
+ },
+ "t02": {
+  "mos": 3.846,
+  "viva": 4.7,
+  "texto": 0.381,
+  "oye": " 2. Audífonos Sony, de 1099 a 749.",
+  "dur": 4.5
+ },
+ "t01": {
+  "mos": 3.611,
+  "viva": 4.81,
+  "texto": 0.436,
+  "oye": " y la 1. Esta cámara de Lego de 728 a 359.",
+  "dur": 4.98
+ },
+ "t05": {
+  "mos": 3.592,
+  "viva": 5.44,
+  "texto": 0.887,
+  "oye": " Con cuál te quedas, únete gratis en ultraoferta.mx diagonal canales.",
+  "dur": 5.75
+ }
+}
