@@ -204,7 +204,7 @@ function uocamp_plan_serie() {
     }
     return $out;
 }
-function uocamp_plan() { $ok = get_option('uocamp_ok2') === '1'; $okn = get_option('uocamp_ok_nav') === '1'; return array_filter(uocamp_plan0() + uocamp_plan_ene() + uocamp_plan_starlink() + uocamp_plan_nav() + uocamp_plan_fiestas() + uocamp_plan_serie() + uocamp_plan_fun() + (function_exists('uocb_plan') ? uocb_plan() : array()) + (function_exists('uofl_plan') ? uofl_plan() : array()), function ($p) use ($ok, $okn) { return (empty($p['ap']) || $ok) && (empty($p['apn']) || $okn); }); }
+function uocamp_plan() { $ok = get_option('uocamp_ok2') === '1'; $okn = get_option('uocamp_ok_nav') === '1'; return array_filter(uocamp_plan0() + uocamp_plan_ene() + uocamp_plan_starlink() + uocamp_plan_nav() + uocamp_plan_fiestas() + uocamp_plan_serie() + uocamp_plan_fun() + (function_exists('uocb_plan') ? uocb_plan() : array()) + (function_exists('uofl_plan') ? uofl_plan() : array()) + (function_exists('uocg_plan') ? uocg_plan() : array()), function ($p) use ($ok, $okn) { return (empty($p['ap']) || $ok) && (empty($p['apn']) || $okn); }); }
 /* Texto por red: si no hay uno propio, sale del de Telegram (Instagram sin enlace clicable, Threads ≤ 500) */
 function uocamp_texto($p, $red) {
     if (!empty($p[$red])) { return $p[$red]; }
@@ -364,7 +364,7 @@ function uocamp_wah_toca() {
 function uocamp_wa_toca() {
     $e = uocamp_est(); $ahora = time();
     foreach (uocamp_plan() as $id => $p) {
-        if ($id < 2 || !empty($e[$id]['wa']['ok'])) { continue; }
+        if ($id < 2 || !empty($p['sinwa']) || !empty($e[$id]['wa']['ok'])) { continue; } /* sinwa y gr: UO-CAMPANAS (30 dic) elige canal por pieza */
         $t = uocamp_ts($p['t']) + 5 * MINUTE_IN_SECONDS;
         if ($t <= $ahora && $ahora - $t < 6 * HOUR_IN_SECONDS && (int) (isset($e[$id]['wa']['n']) ? $e[$id]['wa']['n'] : 0) < 3) { return $id; }
     }
@@ -374,13 +374,13 @@ function uocamp_wa_toca() {
    una sola vez, a cada grupo de WhatsApp y de Facebook del repartidor, con la imagen, de 9 a 22 h y con 10 min o más entre dos grupos de la misma red. */
 function uocamp_grupos_toca($rc, $er) {
     if (get_option('uocamp_grupos_off')) { return; } $pl = uocamp_plan();
-    foreach ($pl as $id => $p) { if ((int) $id === 300 || uocamp_escupon($id) || (uocamp_esfun($id) && !get_option('uocamp_sin_fb') && !empty(uocamp_est()[$id]['fb']['ok']))) { uocamp_grupo_uno((int) $id, $p, $rc, $er); } }
+    foreach ($pl as $id => $p) { if ((int) $id === 300 || uocamp_escupon($id) || (uocamp_esfun($id) && !get_option('uocamp_sin_fb') && !empty(uocamp_est()[$id]['fb']['ok'])) || !empty($p['gr'])) { uocamp_grupo_uno((int) $id, $p, $rc, $er); } }
 }
 function uocamp_grupo_uno($id, $p, $rc, $er) { $fun = uocamp_esfun($id); $cup = uocamp_escupon($id) || $fun; /* la función del día va solo a los grupos de Facebook; todo cuenta dentro del tope diario de cada grupo */
     $ahora = time(); $t = uocamp_ts($p['t']) + ($cup ? 10 * MINUTE_IN_SECONDS : 0); $h = (int) wp_date('G'); $e = uocamp_est();
     if ($ahora < $t || $ahora - $t > ($cup ? 8 : 14) * HOUR_IN_SECONDS || (($h < 9 || $h >= 22) && wp_date('Y-m-d') !== '2026-12-24')) { return; }
     foreach ($rc['dest'] as $k => $d) {
-        if (empty($d['on']) || !in_array($d['tipo'], array('wag', 'fb'), true) || trim((string) $d['nombre']) === '' || ($d['tipo'] === 'wag' && !get_option('uorap_wag_activo')) || ($fun && $d['tipo'] !== 'fb') || ($cup && $d['tipo'] === 'fb' && get_option('uocamp_sin_fb')) || ($cup && (int) ($er['cuenta'][$k] ?? 0) >= (int) $d['tope'])) { continue; }
+        if (empty($d['on']) || !in_array($d['tipo'], array('wag', 'fb'), true) || trim((string) $d['nombre']) === '' || ($d['tipo'] === 'wag' && !get_option('uorap_wag_activo')) || ($fun && (isset($p['gr']) ? !in_array($d['tipo'], $p['gr'], true) : $d['tipo'] !== 'fb')) || ($cup && $d['tipo'] === 'fb' && get_option('uocamp_sin_fb')) || ($cup && (int) ($er['cuenta'][$k] ?? 0) >= (int) $d['tope'])) { continue; }
         $x = $e[$id]['g_' . $k] ?? array(); if (!empty($x['ok']) || (int) ($x['n'] ?? 0) >= 2) { continue; }
         $red = $d['tipo'] === 'fb' ? 'fb' : 'wa'; $ult = (int) ($er[$d['tipo'] === 'fb' ? 'ult_fb' : 'ult_wag'] ?? 0);
         if ($ahora - $ult < 10 * MINUTE_IN_SECONDS || $ahora < (int) ($er['pausa'][$red]['hasta'] ?? 0) || $ahora < (int) ($er['pausa'][$k]['hasta'] ?? 0)) { continue; }
