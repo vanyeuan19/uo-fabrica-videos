@@ -1,0 +1,87 @@
+{
+ "id": "516",
+ "personajes": {
+  "rodri": {
+   "banco": "rodri",
+   "voz": "",
+   "muestra": "¿Tú cocinaste esto? No, no, sabe bien. Es nomás que nunca había probado un arroz con tanta personalidad.",
+   "viveza": 5.2,
+   "frases": {
+    "601": "Ya habíamos llegado a la Luna... ¡y seguíamos cargando las maletas!",
+    "602": "En mil novecientos setenta, Bernard Sadow iba por un aeropuerto, bien cargado.",
+    "603": "Y vio pasar una máquina pesadísima... ¡sobre rueditas!",
+    "604": "Le puso rueditas a una maleta, y una correa para jalarla.",
+    "605": "Otros ya lo habían intentado, pero nadie les hizo caso.",
+    "606": "¿Y las tiendas? ¡No, no y no!",
+    "607": "Creían que a los hombres les daría pena no cargarla.",
+    "608": "Hasta que una dijo que sí... ¡y rodaron por todo el mundo!",
+    "609": "Hoy yo jalo la mía con una mano...",
+    "610": "¡y mi torta en la otra!",
+    "611": "¿Y tú, cómo viajas?",
+    "612": "Uno: ¡con una maletita y ya!",
+    "613": "Dos: ¡con toda la casa encima!",
+    "614": "Somos UltraOfertas, la comunidad que comparte ofertas y cupones.",
+    "615": "¡Únete gratis a nuestros canales!"
+   },
+   "tono": {
+    "601": "amazed, joking",
+    "602": "storytelling, amused",
+    "603": "surprised, discovering",
+    "604": "explaining, happy",
+    "605": "confiding",
+    "606": "comic, firm",
+    "607": "ironic, amused",
+    "608": "excited, triumphant",
+    "609": "relaxed, proud",
+    "610": "laughing",
+    "611": "friendly, curious",
+    "612": "relaxed, proud",
+    "613": "laughing",
+    "614": "warm, friendly",
+    "615": "inviting, happy"
+   }
+  },
+  "arbol": {
+   "banco": "arbol",
+   "voz": "",
+   "muestra": "He visto pasar... mil primaveras. Y todas... todas... me hicieron cosquillas en las ramas. ¿Tú también las sientes?",
+   "viveza": 4.6,
+   "frases": {
+    "701": "¿El tronco más gordo del mundo?",
+    "702": "¡Soy yo! Y no estoy gordo... ¡estoy frondoso!",
+    "703": "Soy el Árbol del Tule, y vivo en Oaxaca.",
+    "704": "Mi cintura mide más de treinta y seis metros.",
+    "705": "¡Como tres camiones en fila!",
+    "706": "Decían que éramos varios árboles, bien pegaditos.",
+    "707": "Me hicieron la prueba de ADN... ¡y soy uno solito!",
+    "708": "Dicen que tengo como mil quinientos años.",
+    "709": "Y en mi corteza la gente ve leones, jaguares... ¡y hasta elefantes!",
+    "710": "Eso sí: en la foto nunca quepo.",
+    "711": "¡Mejor grábame dándome la vuelta!",
+    "712": "¿Cuántos amigos necesitas para abrazarme?",
+    "713": "Uno: ¡con mi familia me alcanza!",
+    "714": "Dos: ¡me llevo a todo el salón!",
+    "715": "En UltraOfertas buscamos ofertas todos los días, y las compartimos gratis.",
+    "716": "¡Únete gratis a nuestros canales!"
+   },
+   "tono": {
+    "701": "intriguing, playful",
+    "702": "proud, comic",
+    "703": "warm, proud",
+    "704": "proud, impressed",
+    "705": "amazed",
+    "706": "confiding, amused",
+    "707": "triumphant, funny",
+    "708": "tender, playful",
+    "709": "amazed, playful",
+    "710": "comic complaint",
+    "711": "happy, inviting",
+    "712": "tender, curious",
+    "713": "happy",
+    "714": "laughing",
+    "715": "warm, friendly",
+    "716": "inviting, happy"
+   }
+  }
+ }
+}
