@@ -30,7 +30,7 @@ function raiz(h){var s=h.shadowRoot||h.attachShadow({mode:'open'});s.innerHTML='
 function calc(R,pre,en){
  var S={tab:'hoy',t:'',b:lee(),m:null,dia:hoy(),extra:0,precio:0,sel:null,niv:{},url:'',uf:'',op:[{tipo:'ya',modo:'p',val:0,tope:0,min:0,msi:0}],oi:0},pedido='',auto=0;
  var g=function(s){return R.querySelector(s);},nv=cuenta(vig(S.dia));
- var cab='<div class="h"><h2 id="uopc-h">¿Cuánto ahorras con tu tarjeta?</h2><p>'+(nv?nv+(nv===1?' promo vigente':' promos vigentes')+' hoy'+(C.rev?' · revisadas el '+fecha(C.rev):''):'Pon los datos de tu promo y haz la cuenta')+'</p><img src="'+e(C.img)+'" alt="" width="88" height="88">'+(en?'':'<button type="button" class="x" aria-label="Cerrar">'+ic('x')+'</button>')+'</div>';
+ var cab='<div class="h"><h2 id="uopc-h" tabindex="-1">¿Cuánto ahorras con tu tarjeta?</h2><p>'+(nv?nv+(nv===1?' promo vigente':' promos vigentes')+' hoy'+(C.rev?' · revisadas el '+fecha(C.rev):''):'Pon los datos de tu promo y haz la cuenta')+'</p><img src="'+e(C.img)+'" alt="" width="88" height="88">'+(en?'':'<button type="button" class="x" aria-label="Cerrar">'+ic('x')+'</button>')+'</div>';
  var cuerpo='<div class="m"><div class="i">'
  +'<div class="tb"><button type="button" data-tab="hoy">Promos de hoy</button><button type="button" data-tab="mia">Tengo otra promo</button></div>'
  +'<div class="b"><label class="lb" for="uopc-p">Tu compra</label><div class="en1 hy">'+ic('link')+'<input type="url" inputmode="url" class="url" autocomplete="off" aria-label="Enlace del producto" placeholder="Pega el enlace del producto"></div><div class="pdw" aria-live="polite"></div>'
@@ -108,7 +108,7 @@ function calc(R,pre,en){
    if(p.max&&r.base>p.max){h+=aviso('Las bases hablan de compras de hasta <b>'+$m(p.max)+'</b>. Con este precio, confirma en el carrito que sí entre.','av');}
    if(!p.tope&&p.k!=='fijo'){h+=aviso('Esta promo no publica tope. Confirma el descuento final en tu carrito.','av');}
    if(p.gen){h+=aviso('Es una promo del banco para varias tiendas. Cuenta solo si '+e(tn(S.t))+' participa y te da el plazo directamente.','av');}
-   if(r.topado){h+=aviso('Ya llegaste al tope de '+$m(p.tope)+'. Con una compra de '+$m(id)+' te dan lo mismo.','av');}
+   if(r.topado&&!(p.max&&r.base>p.max)){h+=aviso('Ya llegaste al tope de '+$m(p.tope)+'. Con una compra de '+$m(id)+' te dan lo mismo.','av');}
    else if(id&&r.base<id&&!(p.max&&id>p.max+5)){h+=aviso('Puedes ahorrar más: el descuento crece hasta una compra de <b>'+$m(id)+'</b> ('+$m(p.tope)+' de ahorro).','foco',1);}});
   h+='<div class="k2"><h3>Cómo usarla</h3><ol class="ps">'+ps.filter(function(r){return r.p.reg;}).map(function(){return '<li>Actívala antes en la app o página de '+e(bn)+'. Sin eso no cuenta.</li>';}).join('')
    +(a.msi!=='*'?'<li>Paga con tu tarjeta '+e(bn)+': <b>'+e(pz(a.msi))+'</b>.</li>':'<li>Paga con '+e(bn)+'.</li>')
@@ -172,13 +172,13 @@ function calc(R,pre,en){
  ponP(num(P.value));if(!nv){S.tab='mia';}pinta();if(pre&&pre.url&&!pre.quieto){traer();}
  if(!en){if('IntersectionObserver' in window){new IntersectionObserver(function(x){Q.classList.toggle('v',x[0].isIntersecting);},{root:null,rootMargin:'0px 0px -140px 0px'}).observe(O);}
   var ov=document.documentElement.style.overflow;W.addEventListener('close',function(){document.documentElement.style.overflow=ov;var h=R.getRootNode().host;h.remove();if(UOPC_api.f&&UOPC_api.f.focus){UOPC_api.f.focus();}});
-  document.documentElement.style.overflow='hidden';W.showModal();foco('.tb [data-tab='+S.tab+']');}
+  document.documentElement.style.overflow='hidden';W.showModal();foco('#uopc-h');}
 }
 /* cuadro en la oferta: las mejores tarjetas para ese precio */
 function tabla(el){
- var pr=+el.dataset.precio,t=el.dataset.tienda,F=M.mejores(C.promos,Object.keys(C.bancos),{tienda:t,precio:pr,dia:hoy(),msi:null}).filter(function(f){return [f.cup,f.bon].some(function(r){return r&&!r.p.gen;});});
+ var pr=+el.dataset.precio,t=el.dataset.tienda,F=M.mejores(C.promos,Object.keys(C.bancos),{tienda:t,precio:pr,dia:hoy(),msi:null}).filter(function(f){return [f.cup,f.bon].some(function(r){return r&&!r.p.gen;})&&![f.cup,f.bon].some(function(r){return r&&r.p.max&&pr>r.p.max;});});
  if(!F.length){el.remove();return;}var R=raiz(el);
- R.innerHTML='<div class="T"><h3>Con tu tarjeta puede salir en menos</h3><p class="su">Promos bancarias vigentes hoy en '+e(tn(t))+', sobre '+$m(pr)+'</p><div style="margin-top:6px">'+F.slice(0,3).map(function(f){var p=[f.cup,f.bon].filter(Boolean),n=p.some(function(r){return r.p.nuevo;});return '<button type="button" class="l1" data-ab="'+f.banco+'"><span><b>'+e(C.bancos[f.banco])+'</b>'+e(p.map(que).join(' + '))+' · '+e(pz(f.msi))+(n?' · clientes nuevos':'')+' · '+vence(p[0].p.d[1])+'</span><b>−'+$m(f.tot)+'<small>queda en '+$m(f.final)+'</small></b></button>';}).join('')+'</div><button type="button" class="cta" data-ab="">Calcular con mi tarjeta</button><p class="pie">Cálculo para orientarte. Revisa los términos en tu banco o tienda.</p></div>';
+ R.innerHTML='<div class="T"><h3>Con tu tarjeta puede salir en menos</h3><p class="su">Promos bancarias vigentes hoy en '+e(tn(t))+', sobre '+$m(pr)+'</p><div style="margin-top:6px">'+F.slice(0,3).map(function(f){var p=[f.cup,f.bon].filter(Boolean),n=p.some(function(r){return r.p.nuevo;});return '<button type="button" class="l1" data-ab="'+f.banco+'"><span><b>'+e(C.bancos[f.banco])+'</b>'+e(p.map(que).join(' + '))+' · '+e(pz(f.msi))+(n?' · clientes nuevos':'')+' · '+vence(p[0].p.d[1])+'</span><b>'+(f.conf?'<small>hasta</small>':'')+'−'+$m(f.tot)+'<small>queda en '+$m(f.final)+'</small></b></button>';}).join('')+'</div><button type="button" class="cta" data-ab="">Calcular con mi tarjeta</button><p class="pie">Cálculo para orientarte. Revisa los términos en tu banco o tienda.</p></div>';
  R.addEventListener('click',function(v){var b=v.target.closest('[data-ab]');if(b){UOPC_api.f=b;abrir({url:el.dataset.url,precio:pr,tienda:t});}});}
 var UOPC_api={f:null};
 function abrir(pre){if(document.getElementById('uopc-v')){return;}var h=document.createElement('div');h.id='uopc-v';document.body.appendChild(h);calc(raiz(h),pre||null);}
