@@ -86,13 +86,14 @@ function baja(x,h){var q=x.querySelector(".uopu-q");if(q&&!q._p)x.classList.togg
 function propio(b){b.classList.add(b.classList.contains("uopu-q")?"uopu-x":"uopu-v")}
 function vigila(b){var i=b.querySelector("ins"),m=new MutationObserver(function(){var s=i.getAttribute("data-ad-status");if(s==="unfilled"||s==="unfill-optimized")propio(b);else if(s==="filled"){b.classList.remove("uopu-v","uopu-x");m.disconnect()}});m.observe(i,{attributes:true,attributeFilter:["data-ad-status"]});function t(){setTimeout(function(){if(!i.getAttribute("data-ad-status"))propio(b)},6500)}if(!I||scrollY>5)t();else["scroll","click","touchstart","mouseover"].forEach(function(e){D.addEventListener(e,function(){if(t){t();t=null}},{once:true,passive:true})});A.push(b)}
 function lib(){if(y||I)return;y=1;var j=D.createElement("script");j.async=true;j.crossOrigin="anonymous";j.src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5638837424556063";j.onerror=function(){A.forEach(propio)};D.head.appendChild(j)}
-function pide(b){vigila(b);if(b!==P&&b.offsetWidth>=300)b.querySelector("ins").style.width="300px";lib();try{(W.adsbygoogle=W.adsbygoogle||[]).push({})}catch(e){}}
+function pide(b){b.querySelector("ins").classList.add("adsbygoogle");vigila(b);if(b!==P&&b.offsetWidth>=300)b.querySelector("ins").style.width="300px";lib();try{(W.adsbygoogle=W.adsbygoogle||[]).push({})}catch(e){}}
 /* cerca de otro anuncio, el de abajo no se pide */
 if(I){var o=[].slice.call(D.querySelectorAll(".uo-in-content,.uo-after-content")).filter(function(e){return e.offsetHeight}).pop();if(o&&P.getBoundingClientRect().top-o.getBoundingClientRect().bottom<600){P.remove();P=null}}
-/* push() llena el primer ins libre: los que no se ven se quitan antes y se piden en orden */
+/* push() llena el primer ins libre de la página: los nuestros llevan la clase de Google solo cuando se piden (30 dic: el del pie se quedaba con el turno del lateral derecho) */
+D.querySelectorAll(".uopu-l ins,.uopu-pie ins").forEach(function(i){i.classList.remove("adsbygoogle")});
 var K=[].slice.call(D.querySelectorAll(".uopu-l>div")).filter(function(b){var i=b.querySelector("ins");if(!i){propio(b);return false}if(!b.offsetWidth||b.parentNode.style.visibility==="hidden"){i.remove();propio(b);return false}return true});
 if(P){if(P.querySelector("ins"))K.push(P);else propio(P)}
-K.forEach(function(b){if(!("IntersectionObserver"in W))return pide(b);new IntersectionObserver(function(x,o){if(!x[0].isIntersecting)return;o.disconnect();for(var n=0;n<=K.indexOf(b);n++)if(!K[n]._p){K[n]._p=1;pide(K[n])}},{rootMargin:"500px"}).observe(b)})})()</script>
+K.forEach(function(b){if(!("IntersectionObserver"in W))return pide(b);new IntersectionObserver(function(x,o){if(!x[0].isIntersecting)return;o.disconnect();if(!b._p){b._p=1;pide(b)}},{rootMargin:"500px"}).observe(b)})})()</script>
 J;
 }
 /* portada: desde el 30 dic Sergio también ve aquí los de Google (lo pidió; avisado de no darles clic) */
