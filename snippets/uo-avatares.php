@@ -1,0 +1,103 @@
+/**
+ * UO-AVATARES v1.0 (30 dic 2026, pedido de Sergio) · Avatares propios, elegir uno o subir tu foto
+ * «muchos usuarios que no tienen foto de perfil… quiero que tú me rediseñes varios… con el mismo feeling que tiene nuestro sitio… y puedan elegir uno de ahí… o que ellos suban su propia foto».
+ * - Quien no tiene foto recibe uno fijo por su número de cuenta (uoav_def). Quien ya tiene foto se queda igual.
+ * - El elegido se guarda en usermeta uoav (solo la clave). Si además tiene foto, la foto se conserva y puede volver a ella.
+ * - Todo pasa por BuddyPress (bp_core_fetch_avatar), así sale igual en comentarios, tarjeta, mensajes, campana, comunidad y encabezado.
+ * - Ya no se pregunta a Gravatar, que recibía una huella del correo. Excepción: cuentas con foto propia allá (opción uoav_grav).
+ * - Página /mi-foto/. Dibujos: avatares/dibuja.py del repo, en uploads/uo-avatares/<clave>.webp (400) y <clave>-p.webp (96).
+ * - Las 26 de uoav_lista() no se reordenan ni se quitan: el orden decide el avatar por defecto. Los nuevos van en uoav_extra().
+ * Apagar: uoav_off=1. Doc: areas/cuenta/avatares.md
+ */
+if (!function_exists('uoav_on')) {
+function uoav_on() { return !get_option('uoav_off') && function_exists('bp_core_fetch_avatar'); }
+function uoav_lista() { return array('ajolote' => 'Ajolote', 'xolo' => 'Xolo', 'colibri' => 'Colibrí', 'buho' => 'Búho', 'lobo' => 'Lobo mexicano', 'conejo' => 'Conejo', 'tortuga' => 'Tortuga marina', 'aguila' => 'Águila', 'venado' => 'Venado', 'monarca' => 'Mariposa monarca', 'cacomixtle' => 'Cacomixtle', 'iguana' => 'Iguana', 'toro' => 'Toro', 'gallo' => 'Gallo', 'flamenco' => 'Flamenco', 'chapulin' => 'Chapulín', 'serpiente' => 'Serpiente', 'nopal' => 'Nopal', 'mascara' => 'Máscara de lucha', 'sol' => 'Sol', 'concha' => 'Concha', 'chile' => 'Chile', 'cempasuchil' => 'Cempasúchil', 'jarrito' => 'Jarrito', 'pinata' => 'Piñata', 'maguey' => 'Maguey'); }
+function uoav_extra() { return array(); }
+function uoav_todos() { return uoav_lista() + uoav_extra(); }
+function uoav_url($k, $z = 96) { return content_url('/uploads/uo-avatares/' . $k . ($z > 0 && $z <= 96 ? '-p' : '') . '.webp?v=1'); }
+function uoav_def($x) { $l = array_keys(uoav_lista()); return $l[crc32('uoav' . $x) % count($l)]; }
+function uoav_elegido($u) { $k = (string) get_user_meta((int) $u, 'uoav', true); return $k !== '' && isset(uoav_todos()[$k]) ? $k : ''; }
+function uoav_propia($u) { $d = bp_core_avatar_upload_path() . '/avatars/' . (int) $u; return is_dir($d) && (bool) glob($d . '/*-bpfull*'); }
+function uoav_grav($u) { return in_array((int) $u, array_map('intval', (array) get_option('uoav_grav', array())), true); }
+function uoav_ancho($p) { return !empty($p['width']) ? (int) $p['width'] : (($p['type'] ?? '') === 'full' ? 150 : 55); }
+function uoav_es($p) { return uoav_on() && ($p['object'] ?? 'user') === 'user' && (int) ($p['item_id'] ?? 0) > 0; }
+
+/* ---------- la foto de cada quien ---------- */
+add_filter('bp_core_fetch_avatar_no_grav', function ($v, $p) { return uoav_es($p) && !uoav_grav($p['item_id']) ? true : $v; }, 20, 2);
+add_filter('bp_core_default_avatar', function ($a, $p) { if (!is_array($p) || !uoav_es($p) || uoav_grav($p['item_id'])) { return $a; } return uoav_url(uoav_elegido($p['item_id']) ?: uoav_def($p['item_id']), uoav_ancho($p)); }, 20, 2);
+add_filter('bp_core_fetch_avatar_url', function ($a, $p) { return uoav_es($p) && ($k = uoav_elegido($p['item_id'])) !== '' && empty($GLOBALS['uoav_real']) ? uoav_url($k, uoav_ancho($p)) : $a; }, 20, 2);
+add_filter('bp_core_fetch_avatar', function ($h, $p) { if (!uoav_es($p) || !empty($GLOBALS['uoav_real']) || ($k = uoav_elegido($p['item_id'])) === '') { return $h; } return preg_replace('~\ssrc="[^"]*"~', ' src="' . esc_url(uoav_url($k, uoav_ancho($p))) . '"', $h, 1); }, 20, 2);
+/* BuddyPress compara contra su muñeco gris; aquí la respuesta es si subió foto. La tarjeta de quien comenta sí debe pintar el avatar */
+add_filter('bp_get_user_has_avatar', function ($v, $u) { if (!uoav_on()) { return $v; } if (wp_doing_ajax() && ($_REQUEST['action'] ?? '') === 'uotm') { return true; } return uoav_propia($u) || uoav_grav($u) && $v; }, 20, 2);
+/* quien comentó sin cuenta: también uno fijo, sin mandar nada a Gravatar */
+add_filter('get_avatar_data', function ($d, $x) {
+    if (!uoav_on() || empty($d['url']) || strpos($d['url'], 'gravatar.com') === false) { return $d; } $u = is_numeric($x) ? (int) $x : ($x instanceof WP_User ? $x->ID : ($x instanceof WP_Comment ? (int) $x->user_id : ($x instanceof WP_Post ? (int) $x->post_author : 0))); if ($u && uoav_grav($u)) { return $d; }
+    $q = $x instanceof WP_Comment ? strtolower($x->comment_author_email . $x->comment_author) : (is_string($x) ? strtolower($x) : (string) $u); if (is_string($x) && is_email($x) && ($w = get_user_by('email', $x)) && uoav_grav($w->ID)) { return $d; }
+    $d['url'] = uoav_url(uoav_def($q), (int) ($d['size'] ?? 96)); $d['found_avatar'] = true; return $d;
+}, 99, 2);
+
+/* ---------- guardar ---------- */
+function uoav_tope($k, $n, $s) { $k = 'uoav_' . $k; $v = (int) get_transient($k); if ($v >= $n) { return false; } set_transient($k, $v + 1, $s); return true; }
+/* devuelve '' si quedó, o el motivo. Se vuelve a dibujar entera: la foto guardada no lleva ubicación ni otros datos del teléfono */
+function uoav_guarda_foto($u, $f) {
+    if (!is_file($f) || filesize($f) > 6 * MB_IN_BYTES) { return 'La foto pesa demasiado. Prueba con otra.'; } $i = @getimagesize($f);
+    if (!$i || !in_array($i[2], array(IMAGETYPE_JPEG, IMAGETYPE_PNG, IMAGETYPE_WEBP), true)) { return 'Usa una foto JPG, PNG o WebP.'; } if (min($i[0], $i[1]) < 120) { return 'La foto es muy pequeña. Usa una de al menos 120 píxeles.'; } if ($i[0] * $i[1] > 24000000) { return 'La foto es demasiado grande. Prueba con otra.'; }
+    $o = @imagecreatefromstring((string) file_get_contents($f)); if (!$o) { return 'No pudimos leer esa foto. Prueba con otra.'; }
+    $l = min($i[0], $i[1]); $n = imagecreatetruecolor(400, 400); imagefill($n, 0, 0, imagecolorallocate($n, 255, 255, 255)); imagecopyresampled($n, $o, 0, 0, (int) (($i[0] - $l) / 2), (int) (($i[1] - $l) / 2), 400, 400, $l, $l); imagedestroy($o);
+    ob_start(); imagepng($n); $b = ob_get_clean(); imagedestroy($n); require_once ABSPATH . 'wp-admin/includes/image.php'; require_once ABSPATH . 'wp-admin/includes/file.php';
+    if (!bp_avatar_handle_capture($b, $u) || !uoav_propia($u)) { return 'No se pudo guardar. Inténtalo otra vez.'; }
+    delete_user_meta($u, 'uoav'); if (function_exists('uofk_perfil')) { wp_schedule_single_event(time() + 5, 'uofk_perfil', array((int) $u, 'av', 0)); } return '';
+}
+function uoav_estado($u) { return array('ok' => true, 'k' => uoav_elegido($u) ?: (uoav_propia($u) || uoav_grav($u) ? '' : uoav_def($u)), 'p' => uoav_propia($u), 'g' => bp_core_fetch_avatar(array('item_id' => $u, 'type' => 'full', 'html' => false)), 'c' => bp_core_fetch_avatar(array('item_id' => $u, 'type' => 'thumb', 'html' => false))); }
+add_action('wp_ajax_uoav', function () {
+    nocache_headers(); $no = function ($m) { wp_send_json(array('ok' => false, 'm' => $m)); }; $u = get_current_user_id(); if (!uoav_on() || !$u || !wp_verify_nonce((string) ($_POST['n'] ?? ''), 'uoav')) { $no('Recarga la página e inténtalo otra vez.'); } $op = sanitize_key((string) ($_POST['op'] ?? ''));
+    if ($op === 'elige') { $k = sanitize_key((string) ($_POST['k'] ?? '')); if (!isset(uoav_todos()[$k])) { $no('Ese avatar no existe.'); } if (!uoav_tope('e' . $u, 60, HOUR_IN_SECONDS)) { $no('Espera un momento antes de cambiarlo otra vez.'); } update_user_meta($u, 'uoav', $k); }
+    elseif ($op === 'mia') { if (!uoav_propia($u)) { $no('No tienes una foto guardada.'); } delete_user_meta($u, 'uoav'); }
+    elseif ($op === 'quita') { if (uoav_propia($u)) { bp_core_delete_existing_avatar(array('item_id' => $u, 'object' => 'user')); } }
+    elseif ($op === 'foto') { if (!uoav_tope('f' . $u, 10, DAY_IN_SECONDS)) { $no('Ya cambiaste tu foto varias veces hoy. Inténtalo mañana.'); } $f = $_FILES['foto'] ?? null; if (!is_array($f) || ($f['error'] ?? 1) || !is_uploaded_file($f['tmp_name'])) { $no('La foto no llegó completa. Inténtalo otra vez.'); } $m = uoav_guarda_foto($u, $f['tmp_name']); if ($m !== '') { $no($m); } }
+    else { $no(''); }
+    wp_send_json(uoav_estado($u));
+});
+
+/* ---------- pantalla ---------- */
+function uoav_css() { return '<style id="uoav-css">.uoav{color:#12234A;font-size:16px;line-height:1.45;-webkit-text-size-adjust:100%}.uoav *{box-sizing:border-box}.uoav button{font-family:inherit;text-transform:none;letter-spacing:0;cursor:pointer}.uoav :focus-visible{outline:3px solid #1F4FD8;outline-offset:3px}.uoav [hidden]{display:none!important}
+.uoavp{max-width:860px;margin:26px auto 130px;padding:0 20px}.uoavp h1{font-size:30px!important;line-height:1.15!important;margin:0 0 4px!important;color:#12234A!important;font-weight:700;letter-spacing:-.02em}.uoavp h2{font-size:21px!important;margin:30px 0 4px!important;color:#12234A!important;font-weight:700;letter-spacing:-.01em}.uoav p{margin:0 0 14px!important;color:#4A5674}
+.uoavp .ho{display:flex;align-items:center;gap:22px;margin:18px 0 0;padding:20px;border-radius:26px;background:#fff;box-shadow:0 1px 4px rgba(18,35,74,.08)}.uoavp .ho>img{flex:none;width:132px;height:132px;border-radius:50%;object-fit:cover;background:#EEF1F8}.uoavp .ho b{display:block;font-size:20px;line-height:1.25;overflow-wrap:anywhere}.uoavp .ho p{font-size:15px}
+.uoav .bo{display:flex;flex-wrap:wrap;gap:10px}.uoav .bt{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border:0;border-radius:24px;background:#EEF1F8;color:#12234A!important;font-size:16px;font-weight:600;text-decoration:none!important}.uoav .bt.p{background:#FFC72E}.uoav .ms{min-height:24px;margin:12px 0 0!important;font-size:15px;color:#12234A}.uoav .ms.no{color:#A8321A}
+.uoav .ga{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:14px;margin:14px 0 0;padding:0}.uoav .ga button{position:relative;aspect-ratio:1;width:100%;padding:0;border:0;border-radius:50%;background:none}.uoav .ga img{display:block;width:100%;height:100%;border-radius:50%;transition:transform .16s}.uoav .ga button[aria-checked=true] img{transform:scale(.86)}.uoav .ga button[aria-checked=true]{box-shadow:inset 0 0 0 4px #1F4FD8}.uoav .ga button[aria-checked=true]:after{content:"";position:absolute;right:0;bottom:0;width:26px;height:26px;border-radius:50%;border:3px solid #fff;background:#1F4FD8 url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 20 20\' fill=\'none\' stroke=\'%23fff\' stroke-width=\'3\' stroke-linecap=\'round\' stroke-linejoin=\'round\'%3E%3Cpath d=\'M5 10.500l3.500 3.500L15 7\'/%3E%3C/svg%3E") center/16px no-repeat}@media(min-width:700px){.uoav .ga{grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:18px}}
+.uoav .tira{display:flex;gap:12px;overflow-x:auto;margin:12px -20px 0;padding:4px 20px 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.uoav .tira::-webkit-scrollbar{display:none}.uoav .tira button{flex:none;width:74px}.uoavs{margin:0 0 20px;padding:18px 20px;border-radius:24px;background:#fff;box-shadow:0 1px 4px rgba(18,35,74,.08);overflow:hidden}.uoavs b{display:block;font-size:18px}.uoavs p{margin:2px 0 0!important}.uoavs .en{display:inline-flex;align-items:center;min-height:44px;color:#1F4FD8!important;font-weight:600;text-decoration:underline}
+dialog.uoavd{width:min(420px,100vw);max-width:none;margin:auto auto 0;border:0;border-radius:28px 28px 0 0;padding:22px 22px calc(22px + env(safe-area-inset-bottom));background:#fff;z-index:100002}dialog.uoavd::backdrop{background:rgba(12,22,48,.6)}@media(min-width:700px){dialog.uoavd{margin:auto;border-radius:28px}}.uoavd h2{margin:0 0 4px!important;font-size:22px!important;color:#12234A!important}.uoavd canvas{display:block;width:min(300px,80vw);height:auto;aspect-ratio:1;margin:12px auto;border-radius:50%;background:#EEF1F8;touch-action:none;cursor:grab}.uoavd label{display:block;font-size:15px;font-weight:600}.uoavd input[type=range]{width:100%;height:44px;margin:0 0 10px;accent-color:#1F4FD8}.uoavd .bo .bt{flex:1}</style>'; }
+function uoav_galeria($u, $c) { $s = uoav_estado($u)['k']; $o = '<div class="' . $c . '" role="radiogroup" aria-label="Avatares">'; foreach (uoav_todos() as $k => $n) { $o .= '<button type="button" role="radio" aria-checked="' . ($s === $k ? 'true' : 'false') . '" data-k="' . $k . '" aria-label="' . esc_attr($n) . '" title="' . esc_attr($n) . '"><img src="' . esc_url(uoav_url($k, $c === 'ga' ? 200 : 96)) . '" alt="" width="98" height="98" data-no-lazy="1" decoding="async"></button>'; } return $o . '</div>'; }
+function uoav_js() { return '<script data-no-optimize="1" data-cfasync="false">(function(){var C=document.getElementById("uoav"),U="' . esc_url_raw(admin_url('admin-ajax.php')) . '";if(!C)return;' . <<<'JS'
+var Q=function(s){return C.querySelector(s)},M=Q(".ms"),oc=0,seg=0;
+function di(t,no){M.textContent=t||"";M.classList.toggle("no",!!no)}
+function pinta(j){C.querySelectorAll("[data-k]").forEach(function(b){b.setAttribute("aria-checked",b.dataset.k===j.k)});var g=Q("[data-g]");if(g)g.src=j.g;
+var v=C.dataset.c;if(v)document.querySelectorAll("img").forEach(function(i){if(!C.contains(i)&&(i.src===v||i.getAttribute("src")===v))i.src=j.c});C.dataset.c=j.c;
+var q=Q("[data-op=quita]"),m=Q("[data-op=mia]");if(q)q.hidden=!j.p;if(m)m.hidden=!(j.p&&j.k)}
+function manda(op,x,bien){if(oc)return;oc=1;di("Guardando…");var f=new FormData;f.append("action","uoav");f.append("op",op);f.append("n",C.dataset.n);if(x&&x.k)f.append("k",x.k);if(x&&x.foto)f.append("foto",x.foto,"foto.jpg");
+fetch(U,{method:"POST",credentials:"same-origin",body:f}).then(function(r){return r.json()}).then(function(j){oc=0;if(!j.ok){di(j.m||"No se pudo. Inténtalo otra vez.",1);return}pinta(j);di(bien)}).catch(function(){oc=0;di("No hubo conexión. Inténtalo otra vez.",1)})}
+C.addEventListener("click",function(e){var b=e.target.closest("[data-k],[data-op]");if(!b)return;
+if(b.dataset.k){manda("elige",{k:b.dataset.k},"Listo. Ya se ve en todo el sitio.");return}
+var o=b.dataset.op;if(o==="mia")manda("mia",0,"Listo. Volviste a tu foto.");
+if(o==="quita"){if(!seg){seg=1;b.textContent="Sí, quitar mi foto";di("Se borra de UltraOfertas y queda tu avatar.");setTimeout(function(){seg=0;b.textContent="Quitar mi foto"},6000);return}seg=0;b.textContent="Quitar mi foto";manda("quita",0,"Quitamos tu foto.")}
+if(o==="sube")Q("input[type=file]").click()});
+var t=Q(".tira [aria-checked=true]");if(t)t.parentNode.scrollLeft=t.offsetLeft-t.parentNode.offsetLeft-90;
+var F=Q("input[type=file]"),D=Q("dialog");if(!F||!D)return;var K=D.querySelector("canvas"),X=K.getContext("2d"),Z=D.querySelector("input[type=range]"),I=null,x=0,y=0,z=1,a=null;
+function lim(){var e=K.width/Math.min(I.width,I.height)*z,w=I.width*e,h=I.height*e;x=Math.min(0,Math.max(K.width-w,x));y=Math.min(0,Math.max(K.height-h,y));return[w,h]}
+function dib(){var q=lim();X.fillStyle="#fff";X.fillRect(0,0,K.width,K.height);X.drawImage(I,x,y,q[0],q[1])}
+F.addEventListener("change",function(){var f=F.files[0];F.value="";if(!f)return;if(f.size>30e6){di("La foto pesa demasiado. Prueba con otra.",1);return}var u=URL.createObjectURL(f),i=new Image;i.onload=function(){I=i;z=1;Z.value=1;if(Math.min(i.width,i.height)<120){di("La foto es muy pequeña. Usa una de al menos 120 píxeles.",1);return}var e=K.width/Math.min(i.width,i.height);x=(K.width-i.width*e)/2;y=(K.height-i.height*e)/2;di("");dib();D.showModal()};i.onerror=function(){di("No pudimos leer esa foto. Usa JPG, PNG o WebP.",1)};i.src=u});
+Z.addEventListener("input",function(){var n=+Z.value,c=K.width/2;x=c-(c-x)*n/z;y=c-(c-y)*n/z;z=n;dib()});
+K.addEventListener("pointerdown",function(e){a=[e.clientX,e.clientY];K.setPointerCapture(e.pointerId)});K.addEventListener("pointermove",function(e){if(!a)return;var r=K.width/K.getBoundingClientRect().width;x+=(e.clientX-a[0])*r;y+=(e.clientY-a[1])*r;a=[e.clientX,e.clientY];dib()});["pointerup","pointercancel"].forEach(function(n){K.addEventListener(n,function(){a=null})});
+D.addEventListener("click",function(e){if(e.target===D||e.target.closest("[data-no]"))D.close();if(e.target.closest("[data-si]"))K.toBlob(function(b){D.close();if(b)manda("foto",{foto:b},"Listo. Tu foto ya se ve en todo el sitio.");else di("No se pudo leer la foto. Prueba con otra.",1)},"image/jpeg",.92)});
+JS
+    . '})()</script>'; }
+/* tira para los primeros pasos (la pide el 862) */
+add_filter('uorg_antes', function ($h, $u) { if (!uoav_on()) { return $h; } $s = uoav_estado($u); return $h . uoav_css() . '<section class="uoav uoavs" id="uoav" data-n="' . wp_create_nonce('uoav') . '" data-c="' . esc_attr($s['c']) . '"><b>Elige tu avatar</b><p>Así te ven en los comentarios. Toca uno o sube tu foto.</p>' . uoav_galeria($u, 'ga tira') . '<p class="ms" role="status"></p><a class="en" href="' . esc_url(home_url('/mi-foto/?de=pasos')) . '">Subir mi foto</a></section>' . uoav_js(); }, 10, 2);
+add_action('template_redirect', function () {
+    if (!uoav_on()) { return; } $r = trim((string) wp_parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH), '/');
+    if ($r !== 'mi-foto') { if (($_SERVER['REQUEST_METHOD'] ?? '') === 'GET' && preg_match('~/profile/change-avatar$~', $r) && function_exists('bp_is_my_profile') && bp_is_my_profile()) { nocache_headers(); wp_safe_redirect(home_url('/mi-foto/'), 302); exit; } return; }
+    nocache_headers(); header('X-Robots-Tag: noindex'); if (!is_user_logged_in()) { wp_safe_redirect(home_url('/entrar/?ir=/mi-foto/'), 302); exit; }
+    global $wp_query; $wp_query->is_404 = false; status_header(200); add_filter('pre_get_document_title', function () { return 'Tu foto de perfil | UltraOfertas'; }, 99); $u = get_current_user_id(); $s = uoav_estado($u); $w = wp_get_current_user(); $pa = ($_GET['de'] ?? '') === 'pasos'; $b = function_exists('uocu_url') ? uocu_url($u) : home_url('/'); get_header();
+    echo uoav_css() . '<div class="uoav uoavp" id="uoav" data-n="' . wp_create_nonce('uoav') . '" data-c="' . esc_attr($s['c']) . '"><h1>Tu foto de perfil</h1><p>Sale junto a tu nombre en comentarios, mensajes y tu perfil.</p><div class="ho"><img data-g src="' . esc_url($s['g']) . '" alt="Tu foto actual" width="132" height="132" data-no-lazy="1"><div><b>' . esc_html(function_exists('uocu_nombre') ? uocu_nombre($u) : $w->display_name) . '</b><p>Sube una foto tuya o elige un avatar.</p><div class="bo"><button type="button" class="bt p" data-op="sube">Subir mi foto</button><button type="button" class="bt" data-op="mia"' . ($s['p'] && $s['k'] ? '' : ' hidden') . '>Usar mi foto</button><button type="button" class="bt" data-op="quita"' . ($s['p'] ? '' : ' hidden') . '>Quitar mi foto</button></div></div></div><p class="ms" role="status"></p><input type="file" accept="image/jpeg,image/png,image/webp,image/heic" hidden aria-label="Foto"><h2>Elige un avatar</h2><p>Se guarda al tocarlo.</p>' . uoav_galeria($u, 'ga') . '<p style="margin:26px 0 0!important"><a class="bt" href="' . esc_url($pa ? home_url('/primeros-pasos/') : $b) . '">' . ($pa ? 'Volver a primeros pasos' : 'Ver mi perfil') . '</a></p><dialog class="uoavd" aria-label="Acomoda tu foto"><h2>Acomoda tu foto</h2><p style="margin:0!important">Muévela con el dedo.</p><canvas width="600" height="600"></canvas><label>Acercar<input type="range" min="1" max="4" step="0.01" value="1"></label><div class="bo"><button type="button" class="bt" data-no>Cancelar</button><button type="button" class="bt p" data-si>Guardar</button></div></dialog></div>' . uoav_js(); get_footer(); exit;
+}, 2);
+}
