@@ -1,0 +1,28 @@
+{
+    "estilo": "F",
+    "col": "#c0392b",
+    "w": [
+        "FINES",
+        "DE",
+        "SEMANA"
+    ],
+    "wf": "FINES DE SEMANA",
+    "sec": "Noticias de ahorro",
+    "g": "Los puentes del próximo año",
+    "tit": [
+        {
+            "e": "PUENTES OFICIALES",
+            "t": "Descubre los días de descanso obligatorios."
+        },
+        {
+            "e": "CALENDARIZACIÓN",
+            "t": "Consulta los días sin clases escolares."
+        },
+        {
+            "e": "TURISMO ECONÓMICO",
+            "t": "Aprende a ahorrar en tus viajes."
+        }
+    ],
+    "imgs": [],
+    "foto": "foto.jpg"
+}
