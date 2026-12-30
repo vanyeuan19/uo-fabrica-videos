@@ -190,3 +190,11 @@ Lo más rápido cuando Muse solo entrega imágenes: unos 20 min por video y sin 
 - **Portada distinta en cada video.** Al invitar, se enseña el canal en un teléfono dibujado y ultraofertas.mx/canales.
 - Formato «Precio al descubierto» en `v4/revelado/` (`hacer.py <id> hoja` y luego `hacer.py <id>`). Muestras 871, 872 y 873 en la Sala: no publicarlas ni hacer más hasta que Sergio las califique.
 - **Campaña de Reyes** en `v4/reyes/` (`hacer.py <874 a 877> hoja` y luego sin `hoja`): cuatro Reels para el 1, 3, 4 y 5 de enero, en la Sala, sin publicar hasta el sí de Sergio. Reyes, camellos, juguetes y teléfono dibujados en `escena.html`: sirven para otras temporadas. Nunca insinuar quién trae los regalos.
+
+### 30 dic 2026 (864 y 865)
+- Luz ya tiene 4 poses de cuerpo completo más: `recortes/luz/` senala, silencio, hombros y alto.
+- **Producto blanco o sobre fondo claro:** `rembg` lo deja con huecos. Se recorta con un polígono a mano sobre la foto con rejilla de coordenadas (`cv2.fillPoly`): `recortes/tocador-31402.png` y `manta-31644.png`.
+- El abuelo Chema en su sillón está dibujado en `recortes/video865.py` (`cabeza`, `cuerpo`, `sillon`): despierto o con el sombrero sobre los ojos.
+- Las fotos de ofertas solo están en `trabajos/<id>/` si ya tuvieron clip: mirar la foto ANTES de elegir la oferta y encargar los diálogos.
+- `pedido-voces.txt` admite UN reparto por push: para dos, dos pushes.
+- Siguientes: 866 (gato y espejo, oferta 33102, foto `cine/ref/espejo-luz-33102.jpg`) y 867 (Luz y la bolsa de asuntos importantes, oferta 31403, foto `cine/ref/bolsa-negra-31403.jpg`). En la 867 los números 01, 04 y 06 son de Chema y 02, 03 y 05 de Luz.

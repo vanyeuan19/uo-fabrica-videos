@@ -1,0 +1,27 @@
+{
+ "id": "866",
+ "personajes": {
+  "chema": {
+   "banco": "chema",
+   "voz": "Mexican farmer around 66 from a small town, native rural Mexican accent, natural husky warm voice, talks like a real grandfather, a bit worried, friendly.",
+   "muestra": "¡Buenas noches, muchachos! ¡Qué bueno que los encuentro! Ando manejando desde bien temprano, con mis naranjas... ¿y ustedes qué hacen aquí, con este frío?",
+   "viveza": 4.8,
+   "frases": {
+    "01": "Un vecino naranja, fino... ¡y precioso!",
+    "02": "¿También se peina cuando yo me peino?",
+    "03": "¡Mucha copia, y cero conversación!",
+    "04": "Ni una palabra... pero qué modales.",
+    "05": "Bueno, admito que tiene porte.",
+    "06": "Puede quedarse... ¡le rento media repisa!"
+   },
+   "tono": {
+    "01": "impressed, vain, comedic",
+    "02": "suspicious, curious",
+    "03": "indignant, funny",
+    "04": "dry humor, impressed",
+    "05": "reluctant, dignified",
+    "06": "smug, generous, comedic"
+   }
+  }
+ }
+}

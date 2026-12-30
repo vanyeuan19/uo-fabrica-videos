@@ -1,0 +1,37 @@
+{
+ "id": "867",
+ "personajes": {
+  "chema": {
+   "banco": "chema",
+   "voz": "Mexican farmer around 66 from a small town, native rural Mexican accent, natural husky warm voice, talks like a real grandfather, a bit worried, friendly.",
+   "muestra": "¡Buenas noches, muchachos! ¡Qué bueno que los encuentro! Ando manejando desde bien temprano, con mis naranjas... ¿y ustedes qué hacen aquí, con este frío?",
+   "viveza": 4.8,
+   "frases": {
+    "01": "¿Y esa bolsita tan seria, jefa?",
+    "04": "¿Y no habrá vacante para un abuelo?",
+    "06": "Uy... se ve que es de carácter duro."
+   },
+   "tono": {
+    "01": "curious, amused",
+    "04": "hopeful, playful",
+    "06": "dry humor, deadpan"
+   }
+  },
+  "luz": {
+   "banco": "luz",
+   "voz": "A cute cheerful high-pitched cartoon character voice for a little girl in an animated family film, native Mexican accent, bright, joyful, excited.",
+   "muestra": "¡Miren, miren! ¡La estrella está brillando otra vez, y viene directo a mi casa!",
+   "viveza": 5.0,
+   "frases": {
+    "02": "¡Traigo pendientes muy importantes!",
+    "03": "Esta piedra se llama Don Chon... ¡y es el gerente!",
+    "05": "¡Sí! Pero la entrevista es con Don Chon."
+   },
+   "tono": {
+    "02": "proud, bright, like a tiny boss",
+    "03": "proud, excited, playful",
+    "05": "cheerful, serious boss, playful"
+   }
+  }
+ }
+}
