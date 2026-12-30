@@ -609,6 +609,8 @@
             "ig": "ok",
             "th": "ok",
             "igh": "ok",
+            "wa": "ok",
+            "wah": "ok",
             "youtube UltraOfertasMX": "ERROR Automatic publishing to YouTube is not available on the Free plan right now. Use notification scheduling (Notify Me) ins",
             "tiktok ultraofertas.mx": "sent https://tiktok.com/@ultraofertas.mx/video/7724903581731589382"
         },
@@ -999,9 +1001,16 @@
             "n": 1,
             "ok": 1,
             "t": "2026-12-30 20:45"
+        },
+        "517": {
+            "k": "e0c2189cb49fd43002ae62201a4be2a1",
+            "n": 1,
+            "ok": 1,
+            "t": "2027-01-01 14:30"
         }
     },
     "registro": [
+        "2026-12-29 20:45 · #517 programado",
         "2026-12-29 18:05 · #863 programado",
         "2026-12-29 18:00 · #862 programado",
         "2026-12-28 18:11 · #861 programado",
@@ -1025,7 +1034,6 @@
         "2026-12-28 02:55 · #514 programado",
         "2026-12-28 02:51 · #513 programado",
         "2026-12-27 20:11 · #512 programado",
-        "2026-12-27 19:51 · #511 programado",
-        "2026-12-27 19:37 · #512 voz: lista"
+        "2026-12-27 19:51 · #511 programado"
     ]
 }
