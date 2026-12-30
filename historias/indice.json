@@ -1195,7 +1195,8 @@
     "702": "El duelo que se quedó sin pila",
     "857": "El inspector de platos",
     "860": "El gato que exigía nombres",
-    "862": "La maleta sospechosa"
+    "862": "La maleta sospechosa",
+    "864": "Demasiado ordenado para él"
    }
   ],
   "luz": [
@@ -1208,7 +1209,8 @@
     "858": "La silla callada",
     "602": "¿Y si los Reyes no la encuentran?",
     "861": "La mochila gigante",
-    "863": "El hotel de las tazas"
+    "863": "El hotel de las tazas",
+    "865": "Los guardianes de la siesta"
    }
   ],
   "cortos-anime": [
@@ -1287,6 +1289,8 @@
   "861": "57163393d2",
   "862": "22feb941ec",
   "863": "82d3c78342",
+  "864": "763a6dc80f",
+  "865": "6a2cf086d1",
   "881": "e666c4fcb8",
   "882": "0ccecdf254",
   "883": "57a71772a8",
