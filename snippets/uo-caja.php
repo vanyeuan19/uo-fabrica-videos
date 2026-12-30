@@ -59,8 +59,11 @@ function uocj_edita($c, $x) {
     $max = get_post_type($c->comment_post_ID) === 'uogr' ? 600 : 800; $e = uocj_entra($x); $t = $e['t']; $l = mb_strlen($t); if ($l < 4) { return 'Escribe un poco más.'; } if ($l > $max || mb_strlen($x) > $max * 2) { return 'Es muy largo. Máximo ' . $max . ' letras.'; }
     $s = uocj_sin($t); if (preg_match('~https?:|www\.~i', $s)) { return 'Solo puedes poner enlaces de tiendas, hasta 2.'; } if (preg_match('/[\w.\-]+@[\w\-]+\.\w+|(?:\d[\s\-.]?){10,}/', $s)) { return 'Quita el correo o teléfono: esto lo puede ver cualquiera.'; } if (function_exists('uofk_corta') && ($m = uofk_corta($t)) !== '') { return $m; }
     global $wpdb; $id = (int) $c->comment_ID; $jefe = current_user_can('manage_options'); if ($t !== $c->comment_content) { $wpdb->update($wpdb->comments, array('comment_content' => $t), array('comment_ID' => $id)); clean_comment_cache($id); } delete_comment_meta($id, 'uocj_r'); uocj_guarda($id, $e); update_comment_meta($id, 'uocj_ed', time());
-    if (!$jefe && $t !== $c->comment_content) { delete_comment_meta($id, 'uofk_why'); if ($c->comment_approved === '1') { wp_set_comment_status($id, 'hold'); } do_action('uomr_nuevo', 'c', $id); } return '';
+    if (!$jefe && $t !== $c->comment_content) { delete_comment_meta($id, 'uofk_why'); if ($c->comment_approved === '1') { update_comment_meta($id, 'uocj_np', 1); wp_set_comment_status($id, 'hold'); } do_action('uomr_nuevo', 'c', $id); } return '';
 }
+
+/* corregir un comentario ya publicado no quita ni vuelve a dar puntos */
+add_filter('mycred_comment_gets_cred', function ($si, $c, $n) { return $si && in_array($n, array('approved', 'unapproved'), true) && get_comment_meta($c->comment_ID, 'uocj_np', true) ? false : $si; }, 10, 3);
 
 /* ---------- seguir una conversación ---------- */
 function uocj_clave($k) { return preg_match('/^(k[A-Za-z0-9_\-]{6,40}|p\d{1,12})$/', (string) $k) ? (string) $k : ''; }
