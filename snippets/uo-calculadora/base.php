@@ -49,10 +49,10 @@ function uopc_corto($tienda) { $GLOBALS['uopc_pinta'] = true; return '<div id="c
 /* ---------- botón flotante: solo en eventos grandes ----------
  * Sergio, 30 dic 02:29: «esto del botón flotante solo lo pondría en eventos grandes, como Hot Sale… pero sin que tape a Balam».
  * Fechas del calendario del 513 (uoev_catalogo y las confirmadas por la tarea). Una fecha estimada NO lo enciende: espera a que se confirme.
- * Interruptor: Herramientas > Calculadora bancaria (opción uopc_boton: auto | siempre | nunca). Ver otro día (solo administradores): ?uopc_dia=2027-11-26 */
+ * Interruptor: Herramientas > Calculadora bancaria (opción uopc_boton: auto | siempre | nunca). Ver otro día (solo administradores): ?calc_dia=2027-11-26 */
 function uopc_grandes() { return (array) apply_filters('uopc_grandes', array('hot-sale', 'el-buen-fin', 'black-friday', 'cyber-monday', 'amazon-prime-day', 'hot-fashion')); }
 function uopc_modo() { $m = (string) get_option('uopc_boton', 'auto'); return get_option('uopb_boton_off') || $m === 'nunca' ? 'nunca' : ($m === 'siempre' ? 'siempre' : 'auto'); }
-function uopc_sim() { $q = isset($_GET['uopc_dia']) ? (string) wp_unslash($_GET['uopc_dia']) : ''; return $q !== '' && preg_match('~^\d{4}-\d\d-\d\d$~', $q) && did_action('init') && current_user_can('manage_options') ? $q : ''; }
+function uopc_sim() { $q = isset($_GET['calc_dia']) ? (string) wp_unslash($_GET['calc_dia']) : ''; return $q !== '' && preg_match('~^\d{4}-\d\d-\d\d$~', $q) && did_action('init') && current_user_can('manage_options') ? $q : ''; }
 function uopc_eventos($hoy) {
     $o = array(); if (!function_exists('uoev_proxima') || !function_exists('uoev_catalogo') || (function_exists('uoev_off') && uoev_off())) { return $o; } $cat = uoev_catalogo();
     foreach (uopc_grandes() as $s) { if (empty($cat[$s])) { continue; } $f = uoev_proxima($s, $hoy, $cat); if ($f) { $o[$s] = array($f[0], $f[1], (string) ($cat[$s]['c'] ?? $cat[$s]['n']), (string) $f[2]); } }
