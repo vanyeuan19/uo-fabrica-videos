@@ -1,0 +1,48 @@
+{
+ "_ref": [
+  "banco",
+  "chema"
+ ],
+ "01": {
+  "mos": 4.139,
+  "viva": 5.32,
+  "texto": 1.0,
+  "oye": " Un vecino naranja, fino y precioso.",
+  "dur": 2.8
+ },
+ "02": {
+  "mos": 4.022,
+  "viva": 4.2,
+  "texto": 1.0,
+  "oye": " ¿También se peina cuando yo me peino?",
+  "dur": 1.83
+ },
+ "03": {
+  "mos": 4.408,
+  "viva": 5.2,
+  "texto": 1.0,
+  "oye": " mucha copia y cero conversación.",
+  "dur": 2.46
+ },
+ "04": {
+  "mos": 4.086,
+  "viva": 5.42,
+  "texto": 1.0,
+  "oye": " Ni una palabra, pero qué modales.",
+  "dur": 2.46
+ },
+ "05": {
+  "mos": 4.396,
+  "viva": 6.68,
+  "texto": 1.0,
+  "oye": " Bueno, admito que tiene porte.",
+  "dur": 2.16
+ },
+ "06": {
+  "mos": 3.562,
+  "viva": 6.0,
+  "texto": 1.0,
+  "oye": " Puede quedarse, le rento media repisa.",
+  "dur": 2.78
+ }
+}
