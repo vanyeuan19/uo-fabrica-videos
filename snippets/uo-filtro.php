@@ -21,6 +21,7 @@ function uofk_formas($t) {
 }
 function uofk_luhn($n) { $s = 0; $l = strlen($n); for ($i = 0; $i < $l; $i++) { $d = (int) $n[$l - 1 - $i]; if ($i % 2) { $d *= 2; if ($d > 9) { $d -= 9; } } $s += $d; } return $s % 10 === 0; }
 function uofk_lee($t, $enlace = false) {
+    $t = apply_filters('uofk_texto', $t); /* 30 dic: la caja de comentarios (uo-caja) deja pasar enlaces de tiendas */
     $F = uofk_formas($t); $si = function ($r) use ($F) { foreach ($F as $f) { if (preg_match($r, $f)) { return true; } } return false; }; $s = $F[0];
     /* datos personales: se pide quitarlos, por su seguridad */
     if (preg_match_all('/(?:\d[ \-]?){13,19}/', $s, $m)) { foreach ($m[0] as $x) { $n = preg_replace('/\D/', '', $x); if (strlen($n) <= 19 && uofk_luhn($n)) { return array(2, 'Trae un número de tarjeta', 'Parece que hay un número de tarjeta. Quítalo antes de enviar: esto lo puede ver cualquiera.'); } } }
@@ -93,7 +94,7 @@ function uofk_de($cl, $id) { if ($cl === 'c') { $f = get_comment_meta($id, 'uoex
 function uofk_decide($cl, $id) {
     if (!uofk_on() || !function_exists('uomr_item') || ($cl === 'c' && get_comment_meta($id, 'uodu_b', true))) { return ''; } $i = uomr_item($cl, $id); if (!$i || !$i['pend'] || $i['rep']) { return ''; } if (in_array($cl, array('g', 'f'), true) && (string) get_post_meta($id, ($cl === 'g' ? 'uogr' : 'uorm') . '_why', true) !== '') { return ''; }
     $f = uofk_de($cl, $id); $x = $i['tt'] . ' . ' . $i['x'] . ($cl === 'f' ? ' . ' . $i['l'][0] : ($cl === 'c' ? ' . ' . get_comment_meta($id, 'uoex_l', true) : '')) . ($i['u'] ? '' : ' . ' . $i['n']); $w = '';
-    $r = uofk_lee($x); if ($r[0]) { $w = $r[1]; }
+    $r = uofk_lee(apply_filters('uofk_decide_x', $x, $cl, $id)); if ($r[0]) { $w = $r[1]; }
     if ($w === '' && $cl === 'c' && !$i['u'] && empty($GLOBALS['uofk_forma'])) { $w = 'Llegó sin cuenta desde el formulario viejo'; }
     if ($w === '' && $cl === 'g') { $h = preg_replace('/^www\./', '', (string) wp_parse_url((string) get_post_meta($id, 'uogr_u', true), PHP_URL_HOST)); global $wpdb; if ($h === '' || !$wpdb->get_var($wpdb->prepare("SELECT 1 FROM {$wpdb->postmeta} m JOIN {$wpdb->posts} p ON p.ID=m.post_id AND p.post_status='publish' WHERE m.meta_key='uogr_u' AND m.post_id<>%d AND m.meta_value REGEXP %s LIMIT 1", $id, '^https?://(www\\.)?' . preg_quote($h) . '(/|$)'))) { $w = 'Enlace a un sitio que no conocemos: ábrelo antes'; } }
     $a = null; if ($w === '') { $a = uofk_ia($i['tt'] . "\n" . $i['x'], $f, $i['l'][3] . ': ' . $i['l'][0]); if ($a && !$a[0]) { $w = $a[1]; } elseif (!$a && $f) { $w = 'Trae foto y la revisión automática no contestó'; } }
