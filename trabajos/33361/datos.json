@@ -1,0 +1,78 @@
+{
+    "id": 33361,
+    "marca": "L'Oréal Paris",
+    "modelo": "Crema Revitalift FPS 30",
+    "antes": 340,
+    "precio": 104.7,
+    "color": "#ff8a1f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41yNm+TgYCL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/4151emBdnSL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41peAh+XrcL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas proteger y rejuvenecer tu piel?",
+            "voz": "¿Buscas proteger y rejuvenecer tu piel?",
+            "sub": "¿Buscas proteger y rejuvenecer tu piel?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Crema Revitalift FPS 30",
+            "detalle": "Crema antiarrugas de día de 50 ml",
+            "voz": "Conoce la crema de día de cincuenta mililitros para mujeres de cuarenta años en adelante.",
+            "sub": "Conoce la crema de día de 50 ml para mujeres de 40+ años."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "FPS 30",
+                    "Protección contra el sol cada mañana"
+                ],
+                [
+                    "",
+                    "Ingredientes",
+                    "Fórmula con pro-retinol y elasti-flex"
+                ],
+                [
+                    "",
+                    "Tipo de piel",
+                    "Apta para todo tipo de piel en cutis limpio"
+                ]
+            ],
+            "voz": "Tiene factor de protección solar treinta. Su fórmula tiene pro-retinol y elasti-flex. Es ideal para todo tipo de piel.",
+            "sub": "Tiene FPS 30. Su fórmula tiene pro-retinol y elasti-flex. Es ideal para todo tipo de piel."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Rostro",
+                "Mañana",
+                "Protección"
+            ],
+            "voz": "Conviene comprarla porque cuida tu cutis del sol mientras actúa como tratamiento antiarrugas diario.",
+            "sub": "Conviene comprarla porque cuida tu cutis del sol mientras actúa como tratamiento antiarrugas diario."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba trescientos cuarenta pesos. Hoy está en ciento cinco pesos. Te ahorras doscientos treinta y cinco.",
+            "sub": "Antes $340. Hoy $105. Te ahorras $235."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
