@@ -1,0 +1,76 @@
+{
+    "id": 32537,
+    "marca": "UltraOfertas.mx",
+    "modelo": "Termo Personalizado 480 ml",
+    "antes": 401,
+    "precio": 197.64,
+    "color": "#ff8a1f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/ultraofertas.mx\/wp-content\/uploads\/2026\/12\/1786416844db0e7ec3092a8929d1a8e4c09e66f2e0_thumbnail_900x.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas un termo único y práctico?",
+            "voz": "¿Quieres un termo negro personalizado que nadie te va a confundir?",
+            "sub": "¿Quieres un termo negro personalizado que nadie te va a confundir?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_0.jpg",
+            "rotulo": "Termo Personalizado 480 ml",
+            "detalle": "Acabado negro elegante",
+            "voz": "Este termo negro de cuatrocientos ochenta mililitros es ideal para llevar tu bebida favorita a la oficina o la escuela.",
+            "sub": "Este termo negro de 480 ml es ideal para llevar tu bebida favorita a la oficina o la escuela."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_0.jpg",
+            "specs": [
+                [
+                    "",
+                    "Capacidad",
+                    "480 ml"
+                ],
+                [
+                    "",
+                    "Diseño",
+                    "Personalizado con nombre"
+                ],
+                [
+                    "",
+                    "Comodidad",
+                    "Incluye popote"
+                ]
+            ],
+            "voz": "Tiene una capacidad de cuatrocientos ochenta mililitros. Viene personalizado con nombre grabado. Incluye popote para mayor comodidad.",
+            "sub": "Tiene una capacidad de 480 ml. Viene personalizado con nombre grabado. Incluye popote para mayor comodidad."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Oficina",
+                "Escuela",
+                "Regalo"
+            ],
+            "voz": "Cómpralo porque su diseño negro y elegante con tu nombre grabado evita confusiones en espacios compartidos todos los días.",
+            "sub": "Cómpralo porque su diseño negro y elegante con tu nombre grabado evita confusiones en espacios compartidos todos los días."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba cuatrocientos uno pesos. Hoy está en ciento noventa y ocho pesos. Te ahorras doscientos tres.",
+            "sub": "Antes $401. Hoy $198. Te ahorras $203."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
