@@ -103,10 +103,16 @@ def pino():
         q=-math.pi/2+i*math.pi/5;R=42 if i%2==0 else 18;p.append(f'{256+R*math.cos(q):.1f} {90+R*math.sin(q):.1f}')
     return a+pa('M'+'L'.join(p)+'Z','#FFC72E')
 
+def ojo():
+    e=rot(pa('M168 128H274L384 238C392 246 392 258 384 266L286 364C278 372 266 372 258 364L148 254V148C148 136 156 128 168 128Z','#FFF6DC')+ci(196,176,17,N),0)
+    l=pa('M318 306L394 382','none',f'stroke="{N}" stroke-width="42" stroke-linecap="round"')+li('M322 310L392 380','#E8463A',20)
+    j=ci(268,250,84,'#FFC72E',O)+ci(268,250,62,'#BDF3E2',O.replace('11','7'))+pa('M268 194C290 222 290 278 268 306C246 278 246 222 268 194Z',N,'')+li('M226 236C230 222 240 212 250 206','#fff',9)
+    return rot(e,-4)+l+j+star(376,128,26)+star(136,328,18)
+
 M=[('yumkaax',maiz,('#7FE3B0','#118A5C')),('ekchuah',cacao,('#FFE3A3','#E79A22')),('ixchel',luna,('#8E7BF2','#3B2A9C')),('chaac',rayo,('#4FC3EE','#125CA8')),('kukulkan',serp,('#FFE08A','#EE9A1B')),
 ('garra',garra,('#2B4A8F','#0D1B3D')),('palabra',palabra,('#FFC06B','#F0731F')),('codice',codice,('#F27C6B','#B02A3A')),('ceiba',ceiba,('#BDEBFF','#4CA8E0')),('cupon',cupon,('#9FE8C8','#1B9C6E')),
 ('observatorio',observa,('#4A5FC4','#1A2466')),('escudo',escudo,('#6D8FEA','#2A4BB0')),('caracol',caracol,('#45C9E8','#1465B8')),('colibri',colibri,('#FFD1E0','#F27CA6')),('soles',sol,('#5CC8F2','#1C7FCB')),
-('rueda',rueda,('#3FC7A5','#0C7A68')),('pino',pino,('#FF9A8A','#C8323F'))]
+('rueda',rueda,('#3FC7A5','#0C7A68')),('pino',pino,('#FF9A8A','#C8323F')),('ojo',ojo,('#5B7BE0','#1B2B6B'))]
 FIJO={'yumkaax':0,'ekchuah':1,'ixchel':2,'chaac':2,'kukulkan':2}
 def marco(c,oro):
     R=(('#FFD9B8','#D98A4E','#8F4A1C'),('#FFFFFF','#CFDAEE','#8092BA'),('#FFF3C4','#FFC72E','#C98500'))[oro]
