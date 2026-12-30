@@ -1,9 +1,9 @@
 {
   "manifest_version": 3,
-  "name": "UltraOfertas: precios, cupones y cashback",
+  "name": "UltraOfertas: ¿es buen precio? Historial, cupones y cashback",
   "short_name": "UltraOfertas",
-  "version": "1.0.0",
-  "description": "Historial de precio, cupones y cashback en tiendas de México. El cashback usa enlaces de afiliado: ganamos una comisión.",
+  "version": "2.0.0",
+  "description": "Mira si el precio es bueno, copia cupones y calcula tu promo bancaria en México. Usa enlaces de afiliado: ganamos una comisión.",
   "minimum_chrome_version": "116",
   "icons": {
     "16": "iconos/si-16.png",
@@ -24,6 +24,8 @@
   },
   "permissions": [
     "activeTab",
+    "alarms",
+    "contextMenus",
     "declarativeContent",
     "scripting",
     "storage"
@@ -87,5 +89,15 @@
     "https://*.whirlpool.mx/*",
     "https://*.xp-pen.com/*"
   ],
-  "homepage_url": "https://ultraofertas.mx/"
+  "homepage_url": "https://ultraofertas.mx/",
+  "optional_permissions": [
+    "notifications"
+  ],
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+Shift+U"
+      }
+    }
+  }
 }

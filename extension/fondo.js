@@ -28,16 +28,30 @@ async function avisos() {
     ya ? await chrome.scripting.updateContentScripts([s]) : await chrome.scripting.registerContentScripts([s]);
   } else if (ya) await chrome.scripting.unregisterContentScripts({ ids: ['aviso'] });
 }
-const arranca = () => { reglas().catch(() => {}); avisos().catch(() => {}); };
+/* Mi lista: solo si la persona encendió los avisos de esta computadora */
+async function vigila() { const { nota } = await chrome.storage.local.get('nota'); nota ? await chrome.alarms.create('lista', { delayInMinutes: 5, periodInMinutes: 360 }) : await chrome.alarms.clear('lista'); }
+chrome.alarms.onAlarm.addListener(async a => {
+  if (a.name !== 'lista') return; const { nota, acepto } = await chrome.storage.local.get(['nota', 'acepto']);
+  if (!nota || !acepto || !await chrome.permissions.contains({ permissions: ['notifications'] })) return;
+  for (const x of await revisaLista()) chrome.notifications.create('uo|' + x.u, { type: 'basic', iconUrl: 'iconos/si-128.png', title: 'Ya bajó a $' + x.p.toLocaleString('es-MX'), message: x.n.slice(0, 110) });
+});
+function alTocar() { if (!chrome.notifications || alTocar.ya) return; alTocar.ya = 1; chrome.notifications.onClicked.addListener(id => { if (id.startsWith('uo|https://')) chrome.tabs.create({ url: id.slice(3) }); chrome.notifications.clear(id); }); }
+alTocar();
+/* Clic derecho sobre un texto: buscarlo en UltraOfertas */
+function menu() { chrome.contextMenus.removeAll(() => chrome.contextMenus.create({ id: 'busca', title: 'Buscar «%s» en UltraOfertas', contexts: ['selection'] })); }
+chrome.contextMenus.onClicked.addListener(i => { if (i.menuItemId === 'busca') chrome.tabs.create({ url: UO + '/ofertas/?buscar=' + encodeURIComponent(i.selectionText.trim().slice(0, 80)) }); });
+const arranca = () => { reglas().catch(() => {}); avisos().catch(() => {}); vigila().catch(() => {}); };
+chrome.runtime.onInstalled.addListener(d => { menu(); if (d.reason === 'install') chrome.tabs.create({ url: 'bienvenida.html' }); });
 chrome.runtime.onInstalled.addListener(arranca);
 chrome.runtime.onStartup.addListener(arranca);
-chrome.permissions.onAdded.addListener(() => avisos());
+chrome.permissions.onAdded.addListener(() => { avisos(); alTocar(); });
 chrome.permissions.onRemoved.addListener(() => avisos());
 
 chrome.runtime.onMessage.addListener((m, de, di) => {
   if (de.id !== chrome.runtime.id) return;
   (async () => {
     if (m.q === 'avisos') { await avisos(); return di(1); }
+    if (m.q === 'vigila') { await vigila(); return di(1); }
     if (!de.tab || !de.url) return di(null);
     const t = tiendaDe(de.url, await tiendas());
     if (!t || !t.c || /^(amazon|mercadolibre)\./.test(t.d)) return di(null);

@@ -1,25 +1,47 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><title>UltraOfertas</title><link rel="stylesheet" href="ventana.css"></head>
 <body>
-<header><img src="iconos/si-48.png" alt="" width="32" height="32"><strong>UltraOfertas</strong><a id="cuenta" href="https://ultraofertas.mx/mi-cashback/" target="_blank">Mi cashback</a></header>
-<main>
-  <section id="permiso" hidden>
-    <h1>Antes de empezar</h1>
-    <p>Cuando abras esta ventana en una tienda, preguntamos a ultraofertas.mx por la página que estás viendo para mostrarte su precio, cupones y cashback. No guardamos qué páginas miras y no consultamos nada mientras la ventana está cerrada.</p>
-    <p>Si activas cashback, usamos un enlace de afiliado y ganamos una comisión.</p>
-    <button class="p" id="acepto">Entendido</button>
-    <p class="s"><a href="privacidad.html" target="_blank">Aviso de privacidad de la extensión</a></p>
-  </section>
-  <div id="todo" hidden>
-    <section id="tienda" hidden></section>
-    <section id="precio" hidden></section>
-    <section id="otras" hidden></section>
-    <section id="cupones" hidden></section>
-    <form id="busca" role="search"><input type="search" name="q" minlength="3" maxlength="80" placeholder="Buscar ofertas" aria-label="Buscar ofertas"><button>Buscar</button></form>
-    <section id="lista"></section>
-    <section id="ajuste"><label><input type="checkbox" id="avisar"><span><b>Avisarme al entrar a una tienda</b>Muestra un aviso pequeño donde hay cashback. El navegador te pedirá permiso para esas tiendas.</span></label></section>
-  </div>
-</main>
-<footer>Los precios pueden cambiar en la tienda. Publicidad: algunos enlaces son de afiliado. <a href="privacidad.html" target="_blank">Privacidad</a></footer>
+<header><img src="iconos/si-48.png" alt="" width="30" height="30"><strong>UltraOfertas</strong><a href="https://ultraofertas.mx/mi-cashback/" target="_blank">Mi cashback</a></header>
+<section id="permiso" class="c" hidden>
+  <img src="balam/cara.webp" alt="" width="72" height="72">
+  <h1>Antes de empezar</h1>
+  <p>Cuando abras esta ventana en una tienda, le mandamos a ultraofertas.mx la dirección y el título del producto que estás viendo. Con eso buscamos su historial, cupones y ofertas parecidas. No guardamos qué páginas miras.</p>
+  <p>Leemos el precio que muestra la página, pero ese dato no sale de tu computadora.</p>
+  <p>Si activas cashback, usamos un enlace de afiliado y ganamos una comisión.</p>
+  <button class="p" id="acepto">Acepto, empezar</button>
+  <p class="s"><a href="privacidad.html" target="_blank">Aviso de privacidad de la extensión</a></p>
+</section>
+<div id="todo" hidden>
+  <nav role="tablist" aria-label="Secciones">
+    <button role="tab" id="t-precio" aria-controls="v-precio">Precio</button><button role="tab" id="t-calc" aria-controls="v-calc">Calcular</button><button role="tab" id="t-mia" aria-controls="v-mia">Mi lista</button><button role="tab" id="t-hoy" aria-controls="v-hoy">Ofertas</button>
+  </nav>
+  <main>
+    <div id="v-precio" role="tabpanel" aria-labelledby="t-precio" hidden>
+      <section id="ver" class="c" aria-live="polite"></section>
+      <section id="tienda" hidden></section>
+      <section id="cupones" class="c" hidden></section>
+      <section id="otras" class="c" hidden></section>
+      <section id="haz" class="c" hidden><h2>¿Es un ofertón?</h2><p>Copiamos el enlace para que solo lo pegues.</p><div class="dos"><button class="b" id="publica">Publicar oferta</button><button class="b" id="caza">Reportar error de precio</button></div></section>
+    </div>
+    <form id="v-calc" role="tabpanel" aria-labelledby="t-calc" class="c" hidden>
+      <h2>¿Cuánto pagas de verdad?</h2>
+      <label class="ca">Precio<input name="precio" inputmode="decimal" autocomplete="off" placeholder="0"></label>
+      <div class="dos"><label class="ca">Descuento, %<input name="pct" inputmode="decimal" autocomplete="off" placeholder="0"></label><label class="ca">Tope, $<input name="tope" inputmode="decimal" autocomplete="off" placeholder="Sin tope"></label></div>
+      <div class="dos"><label class="ca">Compra mínima, $<input name="minimo" inputmode="decimal" autocomplete="off" placeholder="0"></label><label class="ca">Cupón, $<input name="cupon" inputmode="decimal" autocomplete="off" placeholder="0"></label></div>
+      <div class="dos"><label class="ca">Envío, $<input name="envio" inputmode="decimal" autocomplete="off" placeholder="0"></label><label class="ca">Meses sin intereses<select name="msi"><option value="0">No</option><option>3</option><option>6</option><option>9</option><option>12</option><option>18</option><option>24</option></select></label></div>
+      <fieldset><legend>El descuento llega</legend><label><input type="radio" name="tipo" value="ya" checked><span>Al pagar</span></label><label><input type="radio" name="tipo" value="luego"><span>Después, como bonificación</span></label></fieldset>
+      <output id="res" aria-live="polite"></output>
+      <p class="s">Escribe la promoción como la anuncia tu banco y revisa ahí sus términos. No pedimos datos de tu tarjeta.</p>
+    </form>
+    <div id="v-mia" role="tabpanel" aria-labelledby="t-mia" hidden><section class="c"><h2>Mi lista</h2><div id="mia"></div></section>
+      <section class="c aj"><label><input type="checkbox" id="nota"><span><b>Avisarme en esta computadora</b>Revisa tu lista cada 6 horas con el navegador abierto. Se guarda solo aquí, sin cuenta.</span></label></section></div>
+    <div id="v-hoy" role="tabpanel" aria-labelledby="t-hoy" hidden>
+      <form id="busca" role="search"><input type="search" name="q" minlength="3" maxlength="80" placeholder="Buscar ofertas" aria-label="Buscar ofertas"><button>Buscar</button></form>
+      <section id="lista" class="c"></section>
+      <section class="c aj"><label><input type="checkbox" id="avisar"><span><b>Avisarme al entrar a una tienda</b>Muestra un aviso pequeño donde hay cashback. El navegador te pedirá permiso para esas tiendas.</span></label></section>
+    </div>
+  </main>
+</div>
+<footer>Publicidad: algunos enlaces son de afiliado. Los precios pueden cambiar. <a href="privacidad.html" target="_blank">Privacidad</a></footer>
 <script src="comun.js"></script><script src="ventana.js"></script>
 </body></html>
