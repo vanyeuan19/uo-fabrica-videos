@@ -627,6 +627,7 @@
             "g_wag1": "ok",
             "g_fb2": "ok",
             "g_wag2": "ok",
+            "g_wag3": "ok",
             "tiktok ultraofertas.mx": "sent https://tiktok.com/@ultraofertas.mx/video/7725125221807607060"
         },
         "300": {
@@ -642,6 +643,9 @@
         },
         "8002": {
             "tiktok ultraofertas.mx": "sent https://tiktok.com/@ultraofertas.mx/video/7724793137083731208"
+        },
+        "862": {
+            "tiktok ultraofertas.mx": "sending "
         }
     },
     "pub": {
