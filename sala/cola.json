@@ -775,6 +775,17 @@
    "img": "sala/p/b12.jpg",
    "v": 1,
    "de": "bcompleta"
+  },
+  {
+   "id": "517",
+   "titulo": "El tronco más gordo del mundo está en Oaxaca",
+   "estilo": "historia-3d",
+   "estado": "Programado para el 1 de enero, 14:30",
+   "seg": 47,
+   "ancho": 0,
+   "mp4": "repo:salida-3d/517.mp4",
+   "img": "sala/p/517.jpg",
+   "v": 1
   }
  ]
 }
