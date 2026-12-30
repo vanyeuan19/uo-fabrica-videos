@@ -615,6 +615,15 @@
             "youtube UltraOfertasMX": "ERROR Automatic publishing to YouTube is not available on the Free plan right now. Use notification scheduling (Notify Me) ins",
             "tiktok ultraofertas.mx": "sent https://tiktok.com/@ultraofertas.mx/video/7724903581731589382"
         },
+        "7002": {
+            "tg": "ERROR telegram {\"description\":\"cURL error 28: Operation timed out after 15004 milliseconds with 0 bytes received\"}",
+            "fb": "ok",
+            "ig": "ok",
+            "th": "ok",
+            "igh": "ok",
+            "wa": "ok",
+            "tiktok ultraofertas.mx": "sent https://tiktok.com/@ultraofertas.mx/video/7725125221807607060"
+        },
         "300": {
             "youtube UltraOfertasMX": "ERROR You have already scheduled the maximum number of posts YouTube allows in a day (1). Please consider scheduling this post",
             "youtube ProductosTop by UltraOfertas": "ERROR You have already scheduled the maximum number of posts YouTube allows in a day (1). Please consider scheduling this post",
