@@ -1,0 +1,78 @@
+{
+    "id": 33039,
+    "marca": "W Capsule",
+    "modelo": "Mochila Disney Stitch",
+    "antes": 2199,
+    "precio": 691.16,
+    "color": "#ff3d7f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41rP6az6TkL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41pH03CGrXL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31H8sN0NS2L._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Fan de Stitch para diario?",
+            "voz": "¿Buscas una mochila con estilo y a tu personaje favorito?",
+            "sub": "¿Buscas una mochila con estilo y a tu personaje favorito?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Mochila Disney Stitch",
+            "detalle": "Diseño multicolor y casual",
+            "voz": "Es la mochila multicolor de W Capsule con el personaje Stitch de Disney, ideal para llevar a paseos o a la universidad.",
+            "sub": "Es la mochila multicolor de W Capsule con el personaje Stitch de Disney, ideal para llevar a paseos o a la universidad."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Modelo top",
+                    "Diseño muy reconocido"
+                ],
+                [
+                    "",
+                    "Comodidad y estilo",
+                    "Para uso diario"
+                ],
+                [
+                    "",
+                    "Alta calidad",
+                    "Materiales resistentes"
+                ]
+            ],
+            "voz": "Es un modelo top muy reconocido. Ofrece comodidad y estilo para uso diario. Cuenta con materiales de alta calidad y muy resistentes.",
+            "sub": "Es un modelo top muy reconocido. Ofrece comodidad y estilo para uso diario. Cuenta con materiales de alta calidad y muy resistentes."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Universidad",
+                "Paseos",
+                "Compras"
+            ],
+            "voz": "Te conviene comprarla porque combina gran diseño y comodidad para tus días relajados. Consíguela en Ultra Ofertas punto MX.",
+            "sub": "Te conviene comprarla porque combina gran diseño y comodidad para tus días relajados. Consíguela en Ultra Ofertas punto MX."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba dos mil ciento noventa y nueve pesos. Hoy está en seiscientos noventa y uno pesos. Te ahorras mil quinientos ocho.",
+            "sub": "Antes $2,199. Hoy $691. Te ahorras $1,508."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
