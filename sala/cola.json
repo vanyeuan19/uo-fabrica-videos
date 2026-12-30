@@ -79,6 +79,10 @@
   "anime-cine": {
    "n": "Anime de cine",
    "d": "Corto en Blender con acabado de dibujo: escala enorme, contraluz, pocos colores y cortes rápidos."
+  },
+  "revelado": {
+   "n": "Precio al descubierto",
+   "d": "Con forma de viral: producto y pregunta desde el primer instante, el precio de antes y el de hoy con datos de nuestro monitor, y el canal en pantalla."
   }
  },
  "videos": [
@@ -796,6 +800,39 @@
    "ancho": 0,
    "mp4": "repo:salida-3d/516.mp4",
    "img": "sala/p/516.jpg",
+   "v": 1
+  },
+  {
+   "id": "871",
+   "titulo": "¿Cuánto cuestan estos audífonos? El verificador lo dice",
+   "estilo": "revelado",
+   "estado": "Prueba, sin publicar",
+   "seg": 16,
+   "ancho": 0,
+   "mp4": "repo:salida-3d/871.mp4",
+   "img": "sala/p/871.jpg",
+   "v": 1
+  },
+  {
+   "id": "872",
+   "titulo": "Que las ofertas te lleguen solas, con Balam",
+   "estilo": "revelado",
+   "estado": "Prueba, sin publicar",
+   "seg": 14,
+   "ancho": 0,
+   "mp4": "repo:salida-3d/872.mp4",
+   "img": "sala/p/872.jpg",
+   "v": 1
+  },
+  {
+   "id": "873",
+   "titulo": "4 cosas que sí bajaron de precio en diciembre",
+   "estilo": "revelado",
+   "estado": "Prueba, sin publicar",
+   "seg": 30,
+   "ancho": 0,
+   "mp4": "repo:salida-3d/873.mp4",
+   "img": "sala/p/873.jpg",
    "v": 1
   }
  ]

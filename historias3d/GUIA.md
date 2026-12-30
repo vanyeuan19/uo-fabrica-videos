@@ -183,3 +183,9 @@ Lo más rápido cuando Muse solo entrega imágenes: unos 20 min por video y sin 
 - A la Sala va **la obra completa**, en un solo video. Sus capítulos o clips se cortan después, ya aprobada. Si ya están en `sala/cola.json`, llevan `"de":"<id de la obra>"` y la Sala no los enseña.
 - Antes de armar algo de más de un minuto en un estilo nuevo, enseñar una **escena de prueba de 20 a 30 segundos con acercamientos y diálogo**. Un paisaje bonito no prueba que las caras funcionen.
 - «La ballena que trae el sol» no se aprobó: «No me gusta la calidad de los dibujos, se ven raros como si un niño pequeño los hubiera hecho; necesitamos mejor calidad profesional tipo studio, y algunas voces sonaban agringadas».
+
+## Lo que enseñaron los virales (30 dic 2026)
+- **Primer cuadro completo:** producto o personaje y título desde el segundo 0. Nada de negro, toma de archivo sola ni letras que entran después: esa imagen es la portada en Facebook.
+- **Ofertas de 10 a 25 segundos.** Precio en dos tiempos (antes y hoy) solo con lecturas de nuestro monitor, con las fechas a la vista y el precio comprobado en la tienda ese día. De Amazon no se usa historial.
+- **Portada distinta en cada video.** Al invitar, se enseña el canal en un teléfono dibujado y ultraofertas.mx/canales.
+- Formato «Precio al descubierto» en `v4/revelado/` (`hacer.py <id> hoja` y luego `hacer.py <id>`). Muestras 871, 872 y 873 en la Sala: no publicarlas ni hacer más hasta que Sergio las califique.
