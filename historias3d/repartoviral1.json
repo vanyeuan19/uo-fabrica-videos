@@ -1,0 +1,44 @@
+{
+ "id": "viral1",
+ "personajes": {
+  "ricardo": {
+   "banco": "ricardo",
+   "voz": "A calm clear man around 35, native Mexican accent, medium baritone, explains patiently and simply. Natural human recording, clean, no music.",
+   "muestra": "Es más sencillo de lo que parece. Le das la vuelta, aprietas aquí, y listo. ¿Ya viste? Ni herramienta necesitas.",
+   "viveza": 5.0,
+   "frases": {
+    "r01": "¿Cuánto crees que cuestan estos audífonos Sony?",
+    "r02": "Hace una semana los vimos en mil noventa y nueve pesos.",
+    "r03": "¿Y hoy? ¡Setecientos cuarenta y nueve!",
+    "r04": "Son trescientos cincuenta pesos menos.",
+    "r05": "Si quieres que te avisemos de bajadas así, únete gratis en ultraofertas punto eme equis, diagonal canales."
+   }
+  },
+  "fer": {
+   "banco": "fer",
+   "voz": "A cheerful young woman around 22, native Mexican accent, bright energetic natural voice, talking to her phone camera like to friends. Natural human recording, clean, no music.",
+   "muestra": "¡Hola, hola! A ver, les tengo que enseñar esto, porque no lo van a creer. ¿Listos? ¡Miren nada más qué cosa tan bonita!",
+   "viveza": 5.0,
+   "frases": {
+    "c01": "¿Todavía buscas ofertas una por una?",
+    "c02": "¡Mejor que te lleguen solas al celular!",
+    "c03": "Ofertas, cupones y precios que sí bajaron, en nuestro canal de WhatsApp.",
+    "c04": "Es gratis. Únete en ultraofertas punto eme equis, diagonal canales."
+   }
+  },
+  "gaby": {
+   "banco": "gaby",
+   "voz": "A very cheerful woman around 30, native Mexican accent, laughs while she talks, bright contagious voice. Natural human recording, clean, no music.",
+   "muestra": "¡Ja, ja, ja! No, no, espérame, es que me acordé y ya no puedo. ¡Se subió al camión equivocado y llegó hasta Puebla!",
+   "viveza": 5.0,
+   "frases": {
+    "t00": "Cuatro cosas que sí bajaron de precio en diciembre.",
+    "t04": "Cuatro. Este microondas: de dos mil doscientos nueve, a mil cuatrocientos cuarenta y nueve.",
+    "t03": "Tres. Una cafetera Oster: de mil trescientos nueve, a ochocientos cuarenta y nueve.",
+    "t02": "Dos. Audífonos Sony: de mil noventa y nueve, a setecientos cuarenta y nueve.",
+    "t01": "Y la uno: esta cámara de Lego, ¡de setecientos veintiocho, a trescientos cincuenta y nueve!",
+    "t05": "¿Con cuál te quedas? Únete gratis en ultraofertas punto eme equis, diagonal canales."
+   }
+  }
+ }
+}
