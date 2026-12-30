@@ -1,0 +1,76 @@
+{
+ "_ref": [
+  "banco",
+  "fer"
+ ],
+ "a01": {
+  "mos": 3.064,
+  "viva": 3.49,
+  "texto": 1.0,
+  "oye": " ¿Ya tienes lista tu cartita para los Reyes Magos?",
+  "dur": 2.57
+ },
+ "a02": {
+  "mos": 3.557,
+  "viva": 3.14,
+  "texto": 0.654,
+  "oye": " Aquí hay más de 150 ideas.",
+  "dur": 2.27
+ },
+ "a03": {
+  "mos": 3.485,
+  "viva": 3.31,
+  "texto": 1.0,
+  "oye": " Eliges la edad, eliges el precio y listo.",
+  "dur": 3.14
+ },
+ "a04": {
+  "mos": 3.355,
+  "viva": 3.62,
+  "texto": 1.0,
+  "oye": " y se actualizan solas con el último precio que vimos.",
+  "dur": 2.87
+ },
+ "a05": {
+  "mos": 3.007,
+  "viva": 4.32,
+  "texto": 0.877,
+  "oye": " Búscalas en ultraoferta.mx y únete gratis a nuestros canales.",
+  "dur": 5.05
+ },
+ "d01": {
+  "mos": 3.919,
+  "viva": 3.56,
+  "texto": 1.0,
+  "oye": " Los reyes magos ya vienen en camino.",
+  "dur": 2.08
+ },
+ "d02": {
+  "mos": 2.968,
+  "viva": 4.02,
+  "texto": 1.0,
+  "oye": " ¿Falta un detalle? Todavía hay opciones.",
+  "dur": 2.87
+ },
+ "d03": {
+  "mos": 3.279,
+  "viva": 3.16,
+  "texto": 0.987,
+  "oye": " Mira a cuáles puedes recoger hoy en una sucursal.",
+  "dur": 2.66
+ },
+ "d04": {
+  "mos": 3.261,
+  "viva": 3.79,
+  "texto": 1.0,
+  "oye": " Y esta noche no olvides dejar tus zapatos.",
+  "dur": 2.34
+ },
+ "d05": {
+  "mos": 2.872,
+  "viva": 3.87,
+  "texto": 0.893,
+  "oye": " Últimas ideas en ultraofertas.mx.  Únete gratis a nuestros canales.",
+  "dur": 4.61
+ }
+}
