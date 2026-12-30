@@ -11,6 +11,8 @@
  *     lo recibe de su extracto. Vigia diario: op=estado.
  *  6. (29 dic) Categorias: lo que hay hoy en cada una (cuantas ofertas, tiendas, precio de la mitad) y fechas pasadas en pasado.
  *     Cupones terminados: arriba, los vigentes de la misma tienda. Apagar solo esto: uoryd_cat_off = 1 / uoryd_cup_off = 1.
+ *  7. (30 dic) Articulos de promociones con fecha: al vencer, arriba dicen que termino y cuando, que sigue y donde ver lo de hoy.
+ *     Apagar solo esto: uoryd_prom_off = 1.
  * Escotilla: opcion uoryd_off = 1.
  */
 if (!defined('ABSPATH')) { return; }
@@ -115,6 +117,7 @@ add_filter('the_content', function ($h) {
     if (is_page(2184)) { return uoryd_faq($h); }
     if (is_page(2153)) { return uoryd_nosotros($h); }
     if (is_singular('post') && strpos($h, 'uoryd-mas') === false) { $cu = uoryd_cupon($id); return $cu . $h . ($cu === '' ? uoryd_corta($id) : '') . uoryd_enlaces($id); }
+    if (is_singular('blog')) { $h = uoryd_prom_html($id) . $h; }
     if (is_singular('blog') && stripos($h, 'En resumen') === false && stripos($h, 'En corto') === false && has_excerpt($id)) {
         $x = trim(wp_strip_all_tags(get_post_field('post_excerpt', $id)));
         if (mb_strlen($x) >= 60) { return '<div class="uob-resumen"><strong>En resumen</strong><p>' . esc_html($x) . '</p></div>' . $h; }
@@ -157,6 +160,37 @@ function uoryd_corta($id) {
         $u = get_permalink($id); $i = 0; foreach ($q as $x) { if ($x['u'] === $u || $i >= 4) { continue; } $i++; $l .= '<li><a href="' . esc_url($x['u']) . '">' . esc_html($x['n']) . '</a>, ' . $f((float) $x['p']) . ($x['t'] ? ' en ' . esc_html($x['t']) : '') . '</li>'; } }
     return '<section class="uoryd-corta">' . $o . ($l ? '<h2>Ofertas recientes de ' . esc_html($c[0]->name) . '</h2><ul>' . $l . '</ul>' : '') . '</section>';
 }
+
+/* ---------- 7. Promociones con fecha en el blog (30 dic 2026) ---------- */
+/* Cada fecha es la que publica el propio articulo con su fuente. Para una promocion nueva: agregarla aqui, o escribir dentro del articulo
+   el comentario <!-- uoryd-vence: 2027-02-01 | La Gran Barata de Liverpool --> (uno por promocion). */
+function uoryd_prom_lista($id) {
+    $p = array('bb' => array('El código BB15MX de Bodega Aurrerá', '2026-12-08'), 'mif' => array('La bonificación de Mac Store con Mifel', '2026-12-11'), 'noc' => array('La Nocturna de Liverpool con Banamex', '2026-12-13'), 'hd' => array('El 10% de The Home Depot con Banamex', '2026-12-13'),
+        'a16' => array('El cupón BNMXOD26 de Amazon con Banamex', '2026-12-16'), '120' => array('Las 120 Horas Banamex', '2026-12-21'), 'a22' => array('Los cupones de Amazon con BBVA, Santander y Kueski Pay', '2026-12-22'), 'nu' => array('El cupón NUOD26 de Amazon con Nu', '2026-12-22'),
+        'kso' => array('El cupón de Kueski Pay en Soriana', '2026-12-30'), 'kch' => array('El cupón de Kueski Pay en Chedraui', '2026-12-31'), 'kma' => array('El cupón de Kueski Pay en Mac Store', '2026-12-31'), 'wm' => array('Los cupones de Walmart con Santander, Nu y BBVA', '2027-01-01'),
+        'hs' => array('Happy Holidays de HSBC', '2027-01-06'), 'gb' => array('La Gran Barata de Liverpool', '2027-02-01'));
+    $a = array(22687 => 'bb', 22910 => 'bb noc', 23292 => 'bb noc', 23578 => 'noc', 23898 => 'bb noc', 24238 => 'noc', 24821 => 'mif kma', 25317 => 'mif noc kma', 25934 => 'noc kma', 26312 => 'noc 120 kma', 26642 => 'noc hd 120 kma', 27174 => '120 kma hs', 27672 => '120 kma hs',
+        28081 => 'a16 a22', 28547 => '120 nu', 30942 => 'kso kch kma hs', 31717 => 'kso kch kma hs gb', 32039 => 'kso kch kma hs', 32340 => 'wm hs', 32722 => 'kso kch kma wm hs gb');
+    $l = array(); foreach (isset($a[$id]) ? explode(' ', $a[$id]) : array() as $k) { $l[] = $p[$k]; }
+    if (preg_match_all('~<!--\s*uoryd-vence:\s*(\d{4}-\d\d-\d\d)\s*\|\s*([^<>]{4,90}?)\s*-->~u', (string) get_post_field('post_content', $id), $m, PREG_SET_ORDER)) { foreach ($m as $x) { if (strtotime($x[1])) { $l[] = array($x[2], $x[1]); } } }
+    return $l;
+}
+function uoryd_prom($id) {
+    if (uoryd_off() || get_option('uoryd_prom_off') || get_post_type($id) !== 'blog') { return null; }
+    $h = wp_date('Y-m-d', time(), new DateTimeZone('America/Mexico_City')); $r = array('fin' => array(), 'sig' => array());
+    foreach (uoryd_prom_lista($id) as $x) { $r[$x[1] < $h ? 'fin' : 'sig'][] = $x; } return $r['fin'] ? $r : null;
+}
+function uoryd_prom_html($id) {
+    $r = uoryd_prom($id); if (!$r) { return ''; } $n = count($r['fin']); $li = function ($l) { $o = '<ul style="margin:4px 0 10px;padding-left:20px">'; foreach ($l as $x) { $o .= '<li>' . esc_html($x[0]) . ': ' . esc_html(uoryd_txt($x[1], $x[1])) . '</li>'; } return $o . '</ul>'; };
+    return '<section class="uoryd-prom" style="margin:0 0 20px;padding:16px 18px;border:1px solid #e3b341;border-radius:12px;background:#fffaf0;color:#2b2b2b"><p style="margin:0 0 6px"><strong>' . ($r['sig'] ? 'Una parte de este artículo ya terminó.' : ($n === 1 ? 'Esta promoción ya terminó.' : 'Estas promociones ya terminaron.')) . '</strong> Fecha en que acabó:</p>' . $li($r['fin'])
+        . ($r['sig'] ? '<p style="margin:0 0 6px"><strong>Lo que sigue</strong>, y hasta cuándo:</p>' . $li($r['sig']) : '')
+        . '<p style="margin:0">Para comprar hoy, mira <a href="' . esc_url(home_url('/cupones/')) . '">los cupones vigentes</a> y <a href="' . esc_url(home_url('/ofertas/')) . '">las ofertas de hoy</a>.</p></section>';
+}
+foreach (array('wpseo_metadesc', 'wpseo_opengraph_desc', 'wpseo_twitter_description') as $x) { add_filter($x, function ($d) {
+    if (!is_singular('blog')) { return $d; } $r = uoryd_prom((int) get_queried_object_id()); if (!$r || $r['sig']) { return $d; }
+    $f = max(array_column($r['fin'], 1)); $p = 'Ya terminó, el ' . uoryd_txt($f, $f) . '. '; $d = trim(html_entity_decode((string) $d, ENT_QUOTES, 'UTF-8')); $q = 155 - mb_strlen($p);
+    if (mb_strlen($d) > $q) { $c = mb_substr($d, 0, $q - 1); $e = mb_strrpos($c, ' '); $d = rtrim(mb_substr($c, 0, $e ?: $q - 1), ' ,;:.') . '…'; } return $p . $d;
+}, 34); }
 
 /* ---------- 6. Cupones terminados y categorias (29 dic 2026) ---------- */
 /* Fichas que son un cupon y ya terminaron (o tienen mas de 20 dias sin confirmar): la gente llega de Google buscando uno que sirva. */

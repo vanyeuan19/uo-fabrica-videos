@@ -1,6 +1,9 @@
 /* UO-SEO · Páginas de cupones por tienda v1 (24 dic 2026, pedido de Sergio).
    La página de la tienda (/tiendasafiliadas/x/) es la principal; la de cashback (/shops/x/) la señala como canónica y la enlaza.
    Datos en uotda_datos(): cada promoción trae su fuente, el día en que se revisó y hasta cuándo se muestra. Al vencer desaparece sola.
+   v4 (30 dic 2026, SEO diario): Sephora con los códigos que hoy anuncia en su portada; título y descripción de Mercado Libre, Amazon,
+   Walmart y AliExpress con lo que hay hoy (apagar: uotda_g4_off = 1); y las páginas de cashback vuelven a enlazar a las ofertas y cupones
+   de su tienda, enlace que se perdió con el portal nuevo (apagar: uotda_enl_off = 1).
    v3 (28 dic 2026, sí de Sergio): las demás tiendas dejan el texto de plantilla, igual en 45 páginas y con promesas que no se cumplían, y
    dicen lo que hay hoy: cuántas ofertas, qué cupones vigentes y si dan cashback. Amazon, Mercado Libre, Walmart y AliExpress conservan su
    texto debajo. Apagar sólo esto: uotda_gen_off = 1.
@@ -28,12 +31,11 @@ function uotda_datos() {
             'nota' => 'Los cupones por monto, como los de $300, $800 o $2,000, salieron en Black Friday y vencieron el 1 de diciembre de 2026. Si los ves en otra página, ya no sirven.',
             'pasos' => array('Inicia sesión en la tienda oficial de Huawei México. Sin sesión no aparecen los cupones.', 'Agrega el producto al carrito y abre el resumen del pedido.', 'Elige el cupón disponible o escribe tu código de estudiante.', 'Compara el precio final con el de Amazon y Mercado Libre: a veces ahí sale más barato sin cupón.'),
             'faq' => array('¿Cómo consigo el descuento de estudiante?' => 'Te registras en Destu como estudiante y usas el beneficio en la tienda oficial de Huawei México. Llega hasta 20 % en productos participantes.', '¿El cupón de Huawei sirve en Amazon o Mercado Libre?' => 'No. Los cupones de esta página son para la tienda oficial de Huawei México.')),
-        'sephora-mexico' => array('n' => 'Sephora', 'shop' => 'sephora', 'busca' => 'sephora', 'rev' => '2026-12-28', 'cash' => 1,
+        'sephora-mexico' => array('n' => 'Sephora', 'shop' => 'sephora', 'busca' => 'sephora', 'rev' => '2026-12-30', 'cash' => 1,
             'promos' => array(
                 array('d' => '10 %', 't' => 'En tu primera compra, al registrarte', 'c' => 'Compra mínima de $899 en maquillaje y cuidado de la piel seleccionados. No entran perfumes ni marcas como Chanel, Dyson o The Ordinary. Un código por compra.', 'v' => '2026-12-31', 'fin' => 1, 'f' => 'https://www.picodi.com/mx/sephora'),
-                array('d' => 'Regalo', 't' => 'Neceser gratis con el código', 'cod' => 'STAR26', 'c' => 'En compras de más de $2,499. Hasta agotar existencias.', 'v' => '2027-01-08', 'f' => 'https://www.sephora.com.mx/'),
-                array('d' => 'Regalo', 't' => 'Regalo sorpresa con el código', 'cod' => 'MYSTERY', 'c' => 'Sephora lo anuncia en su portada sin decir la compra mínima ni la fecha de término. Comprueba en el carrito que se agregó.', 'v' => '2027-01-08', 'f' => 'https://www.sephora.com.mx/'),
-                array('d' => 'Regalo', 't' => 'Mini bolsa al comprar productos mini', 'c' => 'En compras de más de $1,899, según la portada de Sephora.', 'v' => '2027-01-08', 'f' => 'https://www.sephora.com.mx/'),
+                array('d' => 'Regalo', 't' => 'Regalo con el código', 'cod' => 'TOP27', 'c' => 'En compras desde $899. Sephora lo anuncia en su portada sin decir cuándo termina: comprueba en el carrito que se agregó.', 'v' => '2027-01-08', 'f' => 'https://www.sephora.com.mx/'),
+                array('d' => 'Regalo', 't' => 'Bolsa de regalo con el código', 'cod' => 'NEWME27', 'c' => 'En compras de más de $1,599. Sephora lo anuncia en su portada sin decir cuándo termina.', 'v' => '2027-01-08', 'f' => 'https://www.sephora.com.mx/'),
             ),
             'nota' => 'Sephora suele dar regalos o muestras en lugar de bajar el precio, y sólo acepta un código por compra. Escoge el que más te convenga.',
             'pasos' => array('Crea tu cuenta en Sephora para recibir el código de primera compra y juntar puntos de Sephora Rewards.', 'Agrega tus productos y revisa que la marca participe.', 'Escribe el código antes de pagar. Sólo se acepta uno.', 'Mira cuánto te falta para el envío gratis: el carrito te lo dice.'),
@@ -119,9 +121,10 @@ add_filter('term_description', function ($t, $id = 0, $tax = '') { static $ya = 
     return $h . strtr($t, array('Del 13 al 16 de noviembre de 2026, el evento' => 'En 2026 fue del 13 al 17 de noviembre. Es el evento', 'Del 25 de mayo al 2 de junio de 2026, organizado' => 'En 2026 fue del 25 de mayo al 2 de junio, organizado'));
 }, 98, 3);
 function uotda_g_meta() {
-    $q = uotda_g_term(); if (!$q || is_paged()) { return null; } $r = uotda_g($q); $n = $r['n']; $nc = count($r['cu']); $c = $r['c']; $pl = uotda_g_plantilla($q->description); if (!$pl) { return null; }
+    $q = uotda_g_term(); if (!$q || is_paged()) { return null; } $r = uotda_g($q); $n = $r['n']; $nc = count($r['cu']); $c = $r['c']; $pl = uotda_g_plantilla($q->description); if (!$pl && get_option('uotda_g4_off')) { return null; }
     $t = $nc ? 'Cupones ' . $n . ' ' . uotda_mes() . ': ' . $nc . ($nc === 1 ? ' vigente' : ' vigentes') . ($c ? ' y ofertas' : '') : ($c || $r['m'] ? 'Ofertas de ' . $n . ': precios y descuentos recientes' : $n . ': ofertas, cupones y tiendas parecidas');
     $k = uotda_g_cash($r['cb']);
+    if (!$pl && !$nc) { $t = $n . (strpos($n, 'México') === false ? ' México' : '') . ': ' . number_format($c) . ' ofertas' . ($k ? ' y ' . $k . ' de cashback' : ' con precio y descuento'); }
     $d = ($c ? ($c === 1 ? '1 oferta publicada' : number_format($c) . ' ofertas publicadas') . ' de ' . $n : ($r['m'] ? 'Productos ' . $r['b'] . ' con descuento en otras tiendas' : 'Hoy no hay ofertas publicadas de ' . $n)) . ($nc ? ($c || $r['m'] ? ' y ' : ', pero sí ') . $nc . ($nc === 1 ? ' cupón vigente' : ' cupones vigentes') : '') . '. ' . ($k ? 'Cashback de ' . $k . '. ' : '') . 'Precios, cupones y cómo saber si el descuento es real.';
     return array('t' => $t, 'd' => $d);
 }
@@ -137,6 +140,15 @@ add_action('wp_head', function () { if (!uotda_actual()) { return; } echo '<styl
 function uotda_de_shop() { if (get_option('uotda_off') || !is_singular('cbtrkr_shop')) { return ''; } $s = get_post_field('post_name', get_queried_object_id()); foreach (uotda_datos() as $slug => $d) { if ($s !== '' && $d['shop'] === $s) { $l = get_term_link($slug, 'dealstore'); return is_wp_error($l) ? '' : $l; } } return ''; }
 add_filter('wpseo_canonical', function ($c) { $u = uotda_de_shop(); return $u ? $u : $c; }, 30);
 add_filter('the_content', function ($c) { if (!in_the_loop() || !is_main_query()) { return $c; } $u = uotda_de_shop(); return $u ? $c . '<p><a href="' . esc_url($u) . '">Ver cupones y descuentos vigentes de ' . esc_html(get_the_title()) . '</a></p>' : $c; }, 30);
+/* El portal de cashback (prioridad 9999) arma la página entera y se llevaba ese enlace: se agrega después, y en todas las tiendas que tienen algo publicado */
+add_filter('the_content', function ($c) {
+    if (get_option('uotda_off') || get_option('uotda_enl_off') || !is_singular('cbtrkr_shop') || !in_the_loop() || get_the_ID() !== get_queried_object_id() || strpos((string) $c, 'uotda-enl') !== false || !function_exists('uoti_key') || !function_exists('uoti_todas')) { return $c; }
+    $x = uoti_todas()['ti'][uoti_key((string) get_post_field('post_name', get_queried_object_id()))] ?? null; if (!$x || empty($x['u'])) { return $c; }
+    $q = get_term_by('slug', basename((string) wp_parse_url($x['u'], PHP_URL_PATH)), 'dealstore'); if (!$q) { return $c; }
+    $r = uotda_g($q); $nc = count($r['cu']); $of = (int) $q->count; if (!$nc && !$of) { return $c; }
+    $p = array(); if ($of) { $p[] = $of === 1 ? '1 oferta publicada' : number_format($of) . ' ofertas publicadas'; } if ($nc) { $p[] = $nc === 1 ? '1 cupón vigente' : $nc . ' cupones vigentes'; }
+    return $c . '<p class="uotda-enl" style="margin:20px 0;font-size:16px;line-height:1.5">En UltraOfertas también tenemos ' . implode(' y ', $p) . ' de ' . esc_html($r['n']) . ': <a style="color:#1d4ed8;text-decoration:underline" href="' . esc_url($x['u']) . '">ver ofertas y cupones de ' . esc_html($r['n']) . '</a>.</p>';
+}, 10050);
 /* Yoast deja fuera del sitemap las tiendas sin ofertas ligadas: aquí se añaden sólo las que tienen página de cupones */
 add_filter('wpseo_sitemap_dealstore_content', function ($x) {
     if (get_option('uotda_off')) { return $x; }
