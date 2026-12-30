@@ -11,8 +11,9 @@
  */
 if (!function_exists('uotr_on')) {
 function uotr_on() { return !get_option('uotr_off') && function_exists('uodi_css') && function_exists('uofp_enlace') && function_exists('uomon4_nota') && uomon4_on(); }
-/* el anuncio de Reyes en redes y canales (uocb_txt['reyes'], lo publica el 731) solo existe mientras la página esté publicada. Cancelarlo: quitar 'reyes' de uocb_on */
-add_filter('option_uocb_on', function ($v) { if (!is_array($v) || !in_array('reyes', $v, true)) { return $v; } static $ok = null; if ($ok === null) { $ok = !get_option('uotr_off') && get_post_status(7904) === 'publish'; } return $ok ? $v : array_values(array_diff($v, array('reyes'))); });
+/* Campaña de Reyes en redes y canales (30 dic, Sergio): 8 salidas, claves reyes_1 a reyes_8 de uocb_txt, ids 7901 a 7908; las publica el 731 y van también a los grupos.
+   Solo existen mientras la página esté publicada. Cancelar todo: uotr_campana_off=1. Cancelar una: quitarla de uocb_txt. Para usar un Reel: poner su clave de video en «media» y «story». */
+add_filter('option_uocb_on', function ($v) { if (!is_array($v) || !in_array('reyes', $v, true)) { return $v; } $v = array_values(array_diff($v, array('reyes'))); if (get_option('uotr_off') || get_option('uotr_campana_off') || get_post_status(7904) !== 'publish') { return $v; } foreach ((array) get_option('uocb_txt', array()) as $k => $x) { if (strpos((string) $k, 'reyes_') === 0) { $v[] = $k; } } return $v; });
 function uotr_edades() { return array('0' => '0 a 2 años', '3' => '3 a 5', '6' => '6 a 8', '9' => '9 a 12', '13' => '13 o más'); }
 /* edad mínima que dice el título: array(edad en años, texto) o null */
 function uotr_edad($t) {

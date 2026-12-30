@@ -1,20 +1,153 @@
 {
- "reyes": {
-  "id": 9650,
+ "reyes_1": {
+  "id": 7901,
   "ini": "2027-01-01",
-  "hora": "11:30",
+  "hora": "11:45",
   "dias": {
    "0": {
     "dia": 0,
     "media": "reyes1",
     "story": "reyes1h",
     "url": "https://ultraofertas.mx/reyes-magos/",
-    "fun": "reyes",
-    "tg": "👑 ¿Ya tienes los regalos de Reyes?\n\nJuntamos juguetes, bicis y juegos con existencia en varias tiendas de México. Elige la edad y tu presupuesto, y mira el último precio que vimos.\n\nPon tu código postal en la tienda y revisa el día de entrega antes de pagar.\n\n👉 https://ultraofertas.mx/reyes-magos/?utm_source=telegram&utm_medium=canal&utm_campaign=fun_reyes\n\nÚnete gratis a nuestros canales: https://ultraofertas.mx/canales\n\nPublicidad: podemos recibir una comisión si compras.",
-    "fb": "👑 ¿Ya tienes los regalos de Reyes?\n\nJuntamos juguetes, bicis y juegos con existencia en varias tiendas de México. Elige la edad y tu presupuesto, y mira el último precio que vimos.\n\nPon tu código postal en la tienda y revisa el día de entrega antes de pagar.\n\n¿Qué te pidieron este año?\n\n👉 https://ultraofertas.mx/reyes-magos/?utm_source=facebook&utm_medium=pagina&utm_campaign=fun_reyes\n\nPublicidad: podemos recibir una comisión si compras.\n\n#DíaDeReyes #ReyesMagos #Juguetes #UltraOfertas",
-    "wa": "👑 *¿Ya tienes los regalos de Reyes?*\n\nJuntamos juguetes, bicis y juegos con existencia en varias tiendas de México. Elige la edad y tu presupuesto, y mira el último precio que vimos.\n\nPon tu código postal en la tienda y revisa el día de entrega antes de pagar.\n\n👉 https://ultraofertas.mx/reyes-magos/?utm_source=whatsapp&utm_medium=canal&utm_campaign=fun_reyes\n\nPublicidad: podemos recibir una comisión si compras.",
-    "ig": "👑 ¿Ya tienes los regalos de Reyes?\n\nJuntamos juguetes, bicis y juegos con existencia en varias tiendas de México. Elige la edad y tu presupuesto, y mira el último precio que vimos.\n\nPon tu código postal en la tienda y revisa el día de entrega antes de pagar.\n\n¿Qué te pidieron este año? 👇\n\n✍️ ultraofertas.mx/reyes-magos\nÚnete gratis: ultraofertas.mx/canales\n\nPublicidad: podemos recibir una comisión si compras.\n\n#DíaDeReyes #ReyesMagos #Juguetes #UltraOfertas",
-    "th": "👑 ¿Ya tienes los regalos de Reyes? Juguetes, bicis y juegos por edad y presupuesto, con el último precio que vimos en cada tienda.\n\nhttps://ultraofertas.mx/reyes-magos/?utm_source=threads&utm_medium=canal&utm_campaign=fun_reyes\n\nPublicidad"
+    "camp": "reyes",
+    "tg": "👑 ¿Ya tienes los regalos de Reyes?\n\nJuntamos juguetes, bicis y juegos con existencia en varias tiendas de México. Elige la edad y tu presupuesto, y mira el último precio que vimos.\n\n👉 https://ultraofertas.mx/reyes-magos/?utm_source=telegram&utm_medium=canal&utm_campaign=fun_reyes\n\nÚnete gratis a nuestros canales: https://ultraofertas.mx/canales\n\nPublicidad: podemos recibir una comisión si compras.",
+    "wa": "👑 *¿Ya tienes los regalos de Reyes?*\n\nJuntamos juguetes, bicis y juegos con existencia en varias tiendas de México. Elige la edad y tu presupuesto, y mira el último precio que vimos.\n\n👉 https://ultraofertas.mx/reyes-magos/?utm_source=whatsapp&utm_medium=canal&utm_campaign=fun_reyes\n\nPublicidad: podemos recibir una comisión si compras.",
+    "fb": "👑 ¿Ya tienes los regalos de Reyes?\n\nJuntamos juguetes, bicis y juegos con existencia en varias tiendas de México. Elige la edad y tu presupuesto, y mira el último precio que vimos.\n\n¿Qué te pidieron este año?\n\n👉 https://ultraofertas.mx/reyes-magos/?utm_source=facebook&utm_medium=pagina&utm_campaign=fun_reyes\n\nPublicidad: podemos recibir una comisión si compras.\n\n#DíaDeReyes #ReyesMagos #Juguetes #UltraOfertas",
+    "ig": "👑 ¿Ya tienes los regalos de Reyes?\n\nJuntamos juguetes, bicis y juegos con existencia en varias tiendas de México. Elige la edad y tu presupuesto, y mira el último precio que vimos.\n\n¿Qué te pidieron este año? 👇\n\n✍️ ultraofertas.mx/reyes-magos\nÚnete gratis: ultraofertas.mx/canales\n\nPublicidad: podemos recibir una comisión si compras.\n\n#DíaDeReyes #ReyesMagos #Juguetes #UltraOfertas",
+    "th": "👑 ¿Ya tienes los regalos de Reyes?\n\nJuguetes, bicis y juegos por edad y presupuesto, con el último precio que vimos en cada tienda.\n\nhttps://ultraofertas.mx/reyes-magos/?utm_source=threads&utm_medium=canal&utm_campaign=fun_reyes\n\nPublicidad"
+   }
+  }
+ },
+ "reyes_2": {
+  "id": 7902,
+  "ini": "2027-01-01",
+  "hora": "20:00",
+  "dias": {
+   "0": {
+    "dia": 0,
+    "media": "reyes2",
+    "story": "reyes2h",
+    "url": "https://ultraofertas.mx/reyes-magos/",
+    "camp": "reyes",
+    "tg": "✉️ ¿Ya hicieron la carta a los Reyes?\n\nSiéntense a escribirla y luego busca aquí lo que pidieron. Puedes ver ideas de 0 a 2 años, de 3 a 5, de 6 a 8, de 9 a 12 y para adolescentes.\n\n👉 https://ultraofertas.mx/reyes-magos/?utm_source=telegram&utm_medium=canal&utm_campaign=fun_reyes\n\nÚnete gratis a nuestros canales: https://ultraofertas.mx/canales\n\nPublicidad: podemos recibir una comisión si compras.",
+    "wa": "✉️ *¿Ya hicieron la carta a los Reyes?*\n\nSiéntense a escribirla y luego busca aquí lo que pidieron. Puedes ver ideas de 0 a 2 años, de 3 a 5, de 6 a 8, de 9 a 12 y para adolescentes.\n\n👉 https://ultraofertas.mx/reyes-magos/?utm_source=whatsapp&utm_medium=canal&utm_campaign=fun_reyes\n\nPublicidad: podemos recibir una comisión si compras.",
+    "fb": "✉️ ¿Ya hicieron la carta a los Reyes?\n\nSiéntense a escribirla y luego busca aquí lo que pidieron. Puedes ver ideas de 0 a 2 años, de 3 a 5, de 6 a 8, de 9 a 12 y para adolescentes.\n\n¿Qué viene en la carta de tus hijos?\n\n👉 https://ultraofertas.mx/reyes-magos/?utm_source=facebook&utm_medium=pagina&utm_campaign=fun_reyes\n\nPublicidad: podemos recibir una comisión si compras.\n\n#DíaDeReyes #ReyesMagos #Juguetes #UltraOfertas",
+    "ig": "✉️ ¿Ya hicieron la carta a los Reyes?\n\nSiéntense a escribirla y luego busca aquí lo que pidieron. Puedes ver ideas de 0 a 2 años, de 3 a 5, de 6 a 8, de 9 a 12 y para adolescentes.\n\n¿Qué viene en la carta de tus hijos? 👇\n\n✍️ ultraofertas.mx/reyes-magos\nÚnete gratis: ultraofertas.mx/canales\n\nPublicidad: podemos recibir una comisión si compras.\n\n#DíaDeReyes #ReyesMagos #Juguetes #UltraOfertas",
+    "th": "✉️ ¿Ya hicieron la carta a los Reyes?\n\nBusca aquí lo que pidieron: hay ideas para cada edad, de bebés a adolescentes.\n\nhttps://ultraofertas.mx/reyes-magos/?utm_source=threads&utm_medium=canal&utm_campaign=fun_reyes\n\nPublicidad"
+   }
+  }
+ },
+ "reyes_3": {
+  "id": 7903,
+  "ini": "2027-01-03",
+  "hora": "12:00",
+  "dias": {
+   "0": {
+    "dia": 0,
+    "media": "reyes3",
+    "story": "reyes3h",
+    "url": "https://ultraofertas.mx/reyes-magos/",
+    "camp": "reyes",
+    "tg": "🚲 Es el último fin de semana antes de Reyes\n\nSi toca bici, mide a quien la va a usar: la estatura importa más que la edad. En la página hay bicis por rodada, triciclos, juguetes y juegos de mesa.\n\n👉 https://ultraofertas.mx/reyes-magos/?utm_source=telegram&utm_medium=canal&utm_campaign=fun_reyes\n\nÚnete gratis a nuestros canales: https://ultraofertas.mx/canales\n\nPublicidad: podemos recibir una comisión si compras.",
+    "wa": "🚲 *Es el último fin de semana antes de Reyes*\n\nSi toca bici, mide a quien la va a usar: la estatura importa más que la edad. En la página hay bicis por rodada, triciclos, juguetes y juegos de mesa.\n\n👉 https://ultraofertas.mx/reyes-magos/?utm_source=whatsapp&utm_medium=canal&utm_campaign=fun_reyes\n\nPublicidad: podemos recibir una comisión si compras.",
+    "fb": "🚲 Es el último fin de semana antes de Reyes\n\nSi toca bici, mide a quien la va a usar: la estatura importa más que la edad. En la página hay bicis por rodada, triciclos, juguetes y juegos de mesa.\n\n¿Bici, muñeca o juego de mesa?\n\n👉 https://ultraofertas.mx/reyes-magos/?utm_source=facebook&utm_medium=pagina&utm_campaign=fun_reyes\n\nPublicidad: podemos recibir una comisión si compras.\n\n#DíaDeReyes #ReyesMagos #Juguetes #UltraOfertas",
+    "ig": "🚲 Es el último fin de semana antes de Reyes\n\nSi toca bici, mide a quien la va a usar: la estatura importa más que la edad. En la página hay bicis por rodada, triciclos, juguetes y juegos de mesa.\n\n¿Bici, muñeca o juego de mesa? 👇\n\n✍️ ultraofertas.mx/reyes-magos\nÚnete gratis: ultraofertas.mx/canales\n\nPublicidad: podemos recibir una comisión si compras.\n\n#DíaDeReyes #ReyesMagos #Juguetes #UltraOfertas",
+    "th": "🚲 Es el último fin de semana antes de Reyes\n\nSi toca bici, fíjate en la estatura, no solo en la edad. Hay bicis por rodada, juguetes y juegos de mesa.\n\nhttps://ultraofertas.mx/reyes-magos/?utm_source=threads&utm_medium=canal&utm_campaign=fun_reyes\n\nPublicidad"
+   }
+  }
+ },
+ "reyes_4": {
+  "id": 7904,
+  "ini": "2027-01-03",
+  "hora": "20:00",
+  "dias": {
+   "0": {
+    "dia": 0,
+    "media": "reyes4",
+    "story": "reyes4h",
+    "url": "https://ultraofertas.mx/reyes-magos/",
+    "camp": "reyes",
+    "tg": "🐷 ¿Cómo hacer que alcance para Reyes?\n\nDecide primero cuánto vas a gastar por persona. Luego elige ese presupuesto en la página y verás solo lo que cabe en él, con el último precio que vimos.\n\n👉 https://ultraofertas.mx/reyes-magos/?utm_source=telegram&utm_medium=canal&utm_campaign=fun_reyes\n\nÚnete gratis a nuestros canales: https://ultraofertas.mx/canales\n\nPublicidad: podemos recibir una comisión si compras.",
+    "wa": "🐷 *¿Cómo hacer que alcance para Reyes?*\n\nDecide primero cuánto vas a gastar por persona. Luego elige ese presupuesto en la página y verás solo lo que cabe en él, con el último precio que vimos.\n\n👉 https://ultraofertas.mx/reyes-magos/?utm_source=whatsapp&utm_medium=canal&utm_campaign=fun_reyes\n\nPublicidad: podemos recibir una comisión si compras.",
+    "fb": "🐷 ¿Cómo hacer que alcance para Reyes?\n\nDecide primero cuánto vas a gastar por persona. Luego elige ese presupuesto en la página y verás solo lo que cabe en él, con el último precio que vimos.\n\n¿Tú fijas un presupuesto o compras lo que pidan?\n\n👉 https://ultraofertas.mx/reyes-magos/?utm_source=facebook&utm_medium=pagina&utm_campaign=fun_reyes\n\nPublicidad: podemos recibir una comisión si compras.\n\n#DíaDeReyes #ReyesMagos #Juguetes #UltraOfertas",
+    "ig": "🐷 ¿Cómo hacer que alcance para Reyes?\n\nDecide primero cuánto vas a gastar por persona. Luego elige ese presupuesto en la página y verás solo lo que cabe en él, con el último precio que vimos.\n\n¿Tú fijas un presupuesto o compras lo que pidan? 👇\n\n✍️ ultraofertas.mx/reyes-magos\nÚnete gratis: ultraofertas.mx/canales\n\nPublicidad: podemos recibir una comisión si compras.\n\n#DíaDeReyes #ReyesMagos #Juguetes #UltraOfertas",
+    "th": "🐷 ¿Cómo hacer que alcance para Reyes?\n\nDecide cuánto gastar por persona, elige ese presupuesto y verás solo lo que cabe en él.\n\nhttps://ultraofertas.mx/reyes-magos/?utm_source=threads&utm_medium=canal&utm_campaign=fun_reyes\n\nPublicidad"
+   }
+  }
+ },
+ "reyes_5": {
+  "id": 7905,
+  "ini": "2027-01-04",
+  "hora": "12:00",
+  "dias": {
+   "0": {
+    "dia": 0,
+    "media": "reyes5",
+    "story": "reyes5h",
+    "url": "https://ultraofertas.mx/reyes-magos/",
+    "camp": "reyes",
+    "tg": "🚚 Últimos días antes de Reyes: revisa la fecha de entrega\n\nPon tu código postal en la tienda y mira qué día llega antes de pagar. Si no dice que llega a tiempo, busca otra opción o pregunta si puedes recogerlo.\n\n👉 https://ultraofertas.mx/reyes-magos/?utm_source=telegram&utm_medium=canal&utm_campaign=fun_reyes\n\nÚnete gratis a nuestros canales: https://ultraofertas.mx/canales\n\nPublicidad: podemos recibir una comisión si compras.",
+    "wa": "🚚 *Últimos días antes de Reyes: revisa la fecha de entrega*\n\nPon tu código postal en la tienda y mira qué día llega antes de pagar. Si no dice que llega a tiempo, busca otra opción o pregunta si puedes recogerlo.\n\n👉 https://ultraofertas.mx/reyes-magos/?utm_source=whatsapp&utm_medium=canal&utm_campaign=fun_reyes\n\nPublicidad: podemos recibir una comisión si compras.",
+    "fb": "🚚 Últimos días antes de Reyes: revisa la fecha de entrega\n\nPon tu código postal en la tienda y mira qué día llega antes de pagar. Si no dice que llega a tiempo, busca otra opción o pregunta si puedes recogerlo.\n\n¿Ya compraste o vas a última hora?\n\n👉 https://ultraofertas.mx/reyes-magos/?utm_source=facebook&utm_medium=pagina&utm_campaign=fun_reyes\n\nPublicidad: podemos recibir una comisión si compras.\n\n#DíaDeReyes #ReyesMagos #Juguetes #UltraOfertas",
+    "ig": "🚚 Últimos días antes de Reyes: revisa la fecha de entrega\n\nPon tu código postal en la tienda y mira qué día llega antes de pagar. Si no dice que llega a tiempo, busca otra opción o pregunta si puedes recogerlo.\n\n¿Ya compraste o vas a última hora? 👇\n\n✍️ ultraofertas.mx/reyes-magos\nÚnete gratis: ultraofertas.mx/canales\n\nPublicidad: podemos recibir una comisión si compras.\n\n#DíaDeReyes #ReyesMagos #Juguetes #UltraOfertas",
+    "th": "🚚 Últimos días antes de Reyes: revisa la fecha de entrega\n\nPon tu código postal en la tienda y mira qué día llega antes de pagar. Si no llega a tiempo, busca otra opción.\n\nhttps://ultraofertas.mx/reyes-magos/?utm_source=threads&utm_medium=canal&utm_campaign=fun_reyes\n\nPublicidad"
+   }
+  }
+ },
+ "reyes_6": {
+  "id": 7906,
+  "ini": "2027-01-04",
+  "hora": "20:10",
+  "dias": {
+   "0": {
+    "dia": 0,
+    "media": "reyes6",
+    "story": "reyes6h",
+    "url": "https://ultraofertas.mx/reyes-magos/",
+    "camp": "reyes",
+    "tg": "🧩 Antes de comprar ese juguete, mira para qué edad es\n\nLa edad viene en la caja y en la página de la tienda. Para menores de 3 años, nada con piezas pequeñas, imanes o pilas de botón sueltas. Aquí tienes ideas agrupadas por edad.\n\n👉 https://ultraofertas.mx/reyes-magos/?utm_source=telegram&utm_medium=canal&utm_campaign=fun_reyes\n\nÚnete gratis a nuestros canales: https://ultraofertas.mx/canales\n\nPublicidad: podemos recibir una comisión si compras.",
+    "wa": "🧩 *Antes de comprar ese juguete, mira para qué edad es*\n\nLa edad viene en la caja y en la página de la tienda. Para menores de 3 años, nada con piezas pequeñas, imanes o pilas de botón sueltas. Aquí tienes ideas agrupadas por edad.\n\n👉 https://ultraofertas.mx/reyes-magos/?utm_source=whatsapp&utm_medium=canal&utm_campaign=fun_reyes\n\nPublicidad: podemos recibir una comisión si compras.",
+    "fb": "🧩 Antes de comprar ese juguete, mira para qué edad es\n\nLa edad viene en la caja y en la página de la tienda. Para menores de 3 años, nada con piezas pequeñas, imanes o pilas de botón sueltas. Aquí tienes ideas agrupadas por edad.\n\n¿Para qué edad estás buscando?\n\n👉 https://ultraofertas.mx/reyes-magos/?utm_source=facebook&utm_medium=pagina&utm_campaign=fun_reyes\n\nPublicidad: podemos recibir una comisión si compras.\n\n#DíaDeReyes #ReyesMagos #Juguetes #UltraOfertas",
+    "ig": "🧩 Antes de comprar ese juguete, mira para qué edad es\n\nLa edad viene en la caja y en la página de la tienda. Para menores de 3 años, nada con piezas pequeñas, imanes o pilas de botón sueltas. Aquí tienes ideas agrupadas por edad.\n\n¿Para qué edad estás buscando? 👇\n\n✍️ ultraofertas.mx/reyes-magos\nÚnete gratis: ultraofertas.mx/canales\n\nPublicidad: podemos recibir una comisión si compras.\n\n#DíaDeReyes #ReyesMagos #Juguetes #UltraOfertas",
+    "th": "🧩 Antes de comprar ese juguete, mira para qué edad es\n\nLa edad viene en la caja. Para menores de 3 años, nada con piezas pequeñas ni imanes sueltos. Mira ideas por edad.\n\nhttps://ultraofertas.mx/reyes-magos/?utm_source=threads&utm_medium=canal&utm_campaign=fun_reyes\n\nPublicidad"
+   }
+  }
+ },
+ "reyes_7": {
+  "id": 7907,
+  "ini": "2027-01-05",
+  "hora": "12:00",
+  "dias": {
+   "0": {
+    "dia": 0,
+    "media": "reyes7",
+    "story": "reyes7h",
+    "url": "https://ultraofertas.mx/reyes-magos/",
+    "camp": "reyes",
+    "tg": "🏬 Última llamada para Reyes: recógelo en sucursal\n\nSi todavía te falta un regalo, busca uno que puedas recoger hoy. Confirma en la tienda que esa sucursal lo tenga y a qué hora cierra antes de salir.\n\n👉 https://ultraofertas.mx/reyes-magos/?utm_source=telegram&utm_medium=canal&utm_campaign=fun_reyes\n\nÚnete gratis a nuestros canales: https://ultraofertas.mx/canales\n\nPublicidad: podemos recibir una comisión si compras.",
+    "wa": "🏬 *Última llamada para Reyes: recógelo en sucursal*\n\nSi todavía te falta un regalo, busca uno que puedas recoger hoy. Confirma en la tienda que esa sucursal lo tenga y a qué hora cierra antes de salir.\n\n👉 https://ultraofertas.mx/reyes-magos/?utm_source=whatsapp&utm_medium=canal&utm_campaign=fun_reyes\n\nPublicidad: podemos recibir una comisión si compras.",
+    "fb": "🏬 Última llamada para Reyes: recógelo en sucursal\n\nSi todavía te falta un regalo, busca uno que puedas recoger hoy. Confirma en la tienda que esa sucursal lo tenga y a qué hora cierra antes de salir.\n\n¿Qué te falta por conseguir?\n\n👉 https://ultraofertas.mx/reyes-magos/?utm_source=facebook&utm_medium=pagina&utm_campaign=fun_reyes\n\nPublicidad: podemos recibir una comisión si compras.\n\n#DíaDeReyes #ReyesMagos #Juguetes #UltraOfertas",
+    "ig": "🏬 Última llamada para Reyes: recógelo en sucursal\n\nSi todavía te falta un regalo, busca uno que puedas recoger hoy. Confirma en la tienda que esa sucursal lo tenga y a qué hora cierra antes de salir.\n\n¿Qué te falta por conseguir? 👇\n\n✍️ ultraofertas.mx/reyes-magos\nÚnete gratis: ultraofertas.mx/canales\n\nPublicidad: podemos recibir una comisión si compras.\n\n#DíaDeReyes #ReyesMagos #Juguetes #UltraOfertas",
+    "th": "🏬 Última llamada para Reyes: recógelo en sucursal\n\nSi te falta un regalo, busca uno que puedas recoger hoy. Confirma que la sucursal lo tenga y a qué hora cierra.\n\nhttps://ultraofertas.mx/reyes-magos/?utm_source=threads&utm_medium=canal&utm_campaign=fun_reyes\n\nPublicidad"
+   }
+  }
+ },
+ "reyes_8": {
+  "id": 7908,
+  "ini": "2027-01-05",
+  "hora": "20:00",
+  "dias": {
+   "0": {
+    "dia": 0,
+    "media": "reyes8",
+    "story": "reyes8h",
+    "url": "https://ultraofertas.mx/reyes-magos/",
+    "camp": "reyes",
+    "tg": "⭐ Mañana es Día de Reyes. ¿Te falta algo?\n\nRevisa qué tiendas cerca de ti siguen abiertas y si puedes recoger hoy. Compra con envío solo si la tienda te confirma la entrega. Y guarda el ticket, por si hay que cambiarlo.\n\n👉 https://ultraofertas.mx/reyes-magos/?utm_source=telegram&utm_medium=canal&utm_campaign=fun_reyes\n\nÚnete gratis a nuestros canales: https://ultraofertas.mx/canales\n\nPublicidad: podemos recibir una comisión si compras.",
+    "wa": "⭐ *Mañana es Día de Reyes. ¿Te falta algo?*\n\nRevisa qué tiendas cerca de ti siguen abiertas y si puedes recoger hoy. Compra con envío solo si la tienda te confirma la entrega. Y guarda el ticket, por si hay que cambiarlo.\n\n👉 https://ultraofertas.mx/reyes-magos/?utm_source=whatsapp&utm_medium=canal&utm_campaign=fun_reyes\n\nPublicidad: podemos recibir una comisión si compras.",
+    "fb": "⭐ Mañana es Día de Reyes. ¿Te falta algo?\n\nRevisa qué tiendas cerca de ti siguen abiertas y si puedes recoger hoy. Compra con envío solo si la tienda te confirma la entrega. Y guarda el ticket, por si hay que cambiarlo.\n\n¿Ya pusieron el zapato?\n\n👉 https://ultraofertas.mx/reyes-magos/?utm_source=facebook&utm_medium=pagina&utm_campaign=fun_reyes\n\nPublicidad: podemos recibir una comisión si compras.\n\n#DíaDeReyes #ReyesMagos #Juguetes #UltraOfertas",
+    "ig": "⭐ Mañana es Día de Reyes. ¿Te falta algo?\n\nRevisa qué tiendas cerca de ti siguen abiertas y si puedes recoger hoy. Compra con envío solo si la tienda te confirma la entrega. Y guarda el ticket, por si hay que cambiarlo.\n\n¿Ya pusieron el zapato? 👇\n\n✍️ ultraofertas.mx/reyes-magos\nÚnete gratis: ultraofertas.mx/canales\n\nPublicidad: podemos recibir una comisión si compras.\n\n#DíaDeReyes #ReyesMagos #Juguetes #UltraOfertas",
+    "th": "⭐ Mañana es Día de Reyes. ¿Te falta algo?\n\nRevisa qué tiendas cerca de ti siguen abiertas y si puedes recoger hoy. Guarda el ticket por si hay que cambiarlo.\n\nhttps://ultraofertas.mx/reyes-magos/?utm_source=threads&utm_medium=canal&utm_campaign=fun_reyes\n\nPublicidad"
    }
   }
  }
