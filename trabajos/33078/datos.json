@@ -1,0 +1,78 @@
+{
+    "id": 33078,
+    "marca": "VICTORINOX SWISSARMY",
+    "modelo": "Journey 1884 Caballero",
+    "antes": 16835,
+    "precio": 10199,
+    "color": "#22e584",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/412OpElqoDL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41WWel624bL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41-rkBLdFJL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas elegancia y presencia hoy?",
+            "voz": "¿Buscas un reloj con presencia para todos los días?",
+            "sub": "¿Buscas un reloj con presencia para todos los días?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Journey 1884 Caballero",
+            "detalle": "Caja de 43 mm y grosor de 11 mm",
+            "voz": "Este reloj análogo Victorinox para caballero tiene una caja de cuarenta y tres milímetros y correa negra para un estilo sobrio.",
+            "sub": "Este reloj análogo Victorinox para caballero tiene una caja de 43 mm y correa negra para un estilo sobrio."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Diseño sobrio",
+                    "Correa negra y estilo clásico"
+                ],
+                [
+                    "",
+                    "Grosor discreto",
+                    "Once milímetros bajo tu camisa"
+                ],
+                [
+                    "",
+                    "Práctico calendario",
+                    "Nunca pierdas la fecha de vista"
+                ]
+            ],
+            "voz": "Tiene un diseño sobrio con correa negra, un grosor discreto de once milímetros y función de calendario para tu día a día.",
+            "sub": "Tiene un diseño sobrio con correa negra, un grosor discreto de 11 mm y función de calendario para tu día a día."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Reuniones",
+                "Oficina",
+                "Diario"
+            ],
+            "voz": "Te conviene comprarlo porque te da presencia, es funcional y no se siente estorboso durante toda la jornada.",
+            "sub": "Te conviene comprarlo porque te da presencia, es funcional y no se siente estorboso durante toda la jornada."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba dieciséis mil ochocientos treinta y cinco pesos. Hoy está en diez mil ciento noventa y nueve pesos. Te ahorras seis mil seiscientos treinta y seis.",
+            "sub": "Antes $16,835. Hoy $10,199. Te ahorras $6,636."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
