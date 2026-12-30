@@ -91,6 +91,10 @@
   "reyes": {
    "n": "Campaña de Reyes",
    "d": "Dibujos propios de los Reyes Magos, la página de regalos y Balam. Salen el 1, 3, 4 y 5 de enero solo si los apruebas."
+  },
+  "vitrina": {
+   "n": "Vitrina: el producto en movimiento",
+   "d": "El producto sale del teléfono, gira, cambia de color y se acerca al detalle, con sus fotos reales"
   }
  },
  "videos": [
@@ -908,6 +912,17 @@
    "ancho": 0,
    "mp4": "repo:salida-3d/877.mp4",
    "img": "sala/p/877.jpg",
+   "v": 1
+  },
+  {
+   "id": "vitrina-1",
+   "titulo": "Audífonos Sony en vitrina: tres colores, mismo precio",
+   "estilo": "vitrina",
+   "estado": "Prueba, sin publicar",
+   "seg": 19,
+   "ancho": 0,
+   "mp4": "repo:salida-3d/vitrina-1.mp4",
+   "img": "sala/p/vitrina-1.jpg",
    "v": 1
   }
  ]
