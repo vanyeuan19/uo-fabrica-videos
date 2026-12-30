@@ -16,7 +16,7 @@ function uocb_plan() {
 /* las imágenes y videos de las campañas, sin tocar la opción guardada */
 add_filter('option_uocamp_media', function ($m) {
     if (!is_array($m) || !uocb_ya('uocb_on')) { return $m; } $d = uocb_dir();
-    foreach ((array) get_option('uocb_txt', array()) as $c) { foreach ((array) ($c['dias'] ?? array()) as $p) { $x = (string) $p['media']; if (strpos($x, 'f_') === 0) { $m[$x] = $d . $x . '.mp4'; $m[$x . 'h'] = $d . $x . '-historia.jpg'; } else { $m[$x] = $d . $x . '.jpg'; $m[$x . 'h'] = $d . $x . 'h.jpg'; } } }
+    foreach ((array) get_option('uocb_txt', array()) as $c) { foreach ((array) ($c['dias'] ?? array()) as $p) { $x = (string) $p['media']; if (preg_match('/^s\d+$/', $x) && !empty($m[$x])) { $y = preg_replace('/h$/', '', (string) ($p['story'] ?? '')); if ($y !== '' && $y !== $x) { $m[$y . 'h'] = $d . $y . 'h.jpg'; } } elseif (strpos($x, 'f_') === 0) { $m[$x] = $d . $x . '.mp4'; $m[$x . 'h'] = $d . $x . '-historia.jpg'; } else { $m[$x] = $d . $x . '.jpg'; $m[$x . 'h'] = $d . $x . 'h.jpg'; } } }
     return $m;
 });
 function uocb_banners($ks) {
