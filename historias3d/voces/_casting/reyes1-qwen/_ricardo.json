@@ -1,0 +1,41 @@
+{
+ "_ref": [
+  "banco",
+  "ricardo"
+ ],
+ "c01": {
+  "mos": 3.896,
+  "viva": 5.61,
+  "texto": 1.0,
+  "oye": " Espera. Antes de pedir, revisa tres cosas.",
+  "dur": 3.19
+ },
+ "c02": {
+  "mos": 4.035,
+  "viva": 5.08,
+  "texto": 0.943,
+  "oye": " 1. Pon tu código postal y mira qué día llega.",
+  "dur": 2.93
+ },
+ "c03": {
+  "mos": 4.02,
+  "viva": 4.97,
+  "texto": 1.0,
+  "oye": " dos, quien lo vende y quien lo envía.",
+  "dur": 1.87
+ },
+ "c04": {
+  "mos": 3.365,
+  "viva": 3.74,
+  "texto": 1.0,
+  "oye": " Tres.  Si lo puedes recoger en una sucursal.",
+  "dur": 2.63
+ },
+ "c05": {
+  "mos": 4.067,
+  "viva": 4.82,
+  "texto": 0.902,
+  "oye": " Encuentra más ideas en ultraofertas.mx y únete gratis a nuestros canales.",
+  "dur": 4.43
+ }
+}
