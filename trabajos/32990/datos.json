@@ -1,0 +1,78 @@
+{
+    "id": 32990,
+    "marca": "W Capsule",
+    "modelo": "Mochila ACKIYOMAROCW",
+    "antes": 1699,
+    "precio": 460.05,
+    "color": "#22e584",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/31DQ3dZx-tL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31q9uA8scqL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/313aumgPhgL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas estilo y comodidad al salir?",
+            "voz": "¿Harto de que tu bolso te estorbe al caminar?",
+            "sub": "¿Harto de que tu bolso te estorbe al caminar?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Mochila ACKIYOMAROCW",
+            "detalle": "Diseño casual en color azul",
+            "voz": "Conoce la mochila W Capsule azul modelo ACKIYOMAROCW, ideal para liberar tus manos en el transporte diario.",
+            "sub": "Conoce la mochila W Capsule azul modelo ACKIYOMAROCW, ideal para liberar tus manos en el transporte diario."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Modelo top",
+                    "Diseño ideal para el día a día"
+                ],
+                [
+                    "",
+                    "Materiales",
+                    "Fabricada con alta calidad"
+                ],
+                [
+                    "",
+                    "Comodidad",
+                    "Llévala en la espalda con estilo"
+                ]
+            ],
+            "voz": "Es un modelo top. Cuenta con materiales de muy alta calidad. Disfruta gran comodidad y estilo.",
+            "sub": "Es un modelo top. Cuenta con materiales de muy alta calidad. Disfruta gran comodidad y estilo."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Casual",
+                "Escuela",
+                "Trabajo"
+            ],
+            "voz": "Te conviene comprarla para liberar tus manos y mejorar tus traslados diarios. Revisa el precio actual en UltraOfertas punto mx.",
+            "sub": "Te conviene comprarla para liberar tus manos y mejorar tus traslados diarios. Revisa el precio actual en UltraOfertas.mx."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba mil seiscientos noventa y nueve pesos. Hoy está en cuatrocientos sesenta pesos. Te ahorras mil doscientos treinta y nueve.",
+            "sub": "Antes $1,699. Hoy $460. Te ahorras $1,239."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
