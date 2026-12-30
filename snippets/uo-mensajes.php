@@ -76,7 +76,7 @@ function uoms_filas($u, $sel = 0) {
 }
 function uoms_msj($h, $u, $desde = 0) {
     global $wpdb; $d = uoms_lista_meta($u, 'uoms_desde'); $min = max((int) $desde, (int) ($d[$h] ?? 0)); $L = array_reverse((array) $wpdb->get_results($wpdb->prepare("SELECT id,sender_id s,message m,date_sent d FROM " . uoms_t('messages') . " WHERE thread_id=%d AND id>%d ORDER BY id DESC LIMIT 80", $h, $min))); $o = array();
-    foreach ($L as $q) { $o[] = array('i' => (int) $q->id, 'y' => (int) $q->s === (int) $u ? 1 : 0, 'x' => uoms_txt($q->m), 't' => (int) strtotime($q->d . ' UTC')); } return $o;
+    foreach ($L as $q) { $o[] = array('i' => (int) $q->id, 'y' => (int) $q->s === (int) $u ? 1 : 0, 'x' => ($x = uoms_txt($q->m)), 't' => (int) strtotime($q->d . ' UTC')) + (function_exists('uoaf_mapa') && ($e = uoaf_mapa($x)) ? array('e' => $e) : array()); } return $o;
 }
 
 /* ---------- pedidos de la página ---------- */
@@ -127,8 +127,8 @@ var q=Q("#uoms-q"),rs=Q(".rs"),bt;q.form.onsubmit=function(e){e.preventDefault()
 if(!C.con)return;
 var M=Q(".ms"),F=Q(".es"),X=F.querySelector("textarea"),B=F.querySelector("button"),N=Q(".no"),O=Q(".op");
 function hora(s){return new Date(s*1000).toLocaleTimeString("es-MX",{hour:"numeric",minute:"2-digit"})}function fecha(s){var d=new Date(s*1000),h=new Date,a=new Date(h-864e5);return d.toDateString()===h.toDateString()?"Hoy":d.toDateString()===a.toDateString()?"Ayer":d.toLocaleDateString("es-MX",{day:"numeric",month:"long"})}
-function texto(p,x){x.split(/(https?:\/\/[^\s<>"]+)/).forEach(function(s,i){if(i%2){var a=el("a","",s);a.href=s;a.target="_blank";a.rel="nofollow ugc noopener noreferrer";p.append(a)}else p.append(s)})}
-function pon(L,baja){var abajo=M.scrollHeight-M.scrollTop-M.clientHeight<120;(L||[]).forEach(function(m){if(m.i<=ul)return;ul=m.i;var f=fecha(m.t);if(f!==dia){dia=f;M.append(el("p","di",f))}var b=el("div","g"+(m.y?" y":"")),p=el("p");texto(p,m.x);b.append(p,el("small","",hora(m.t)));M.append(b);ult=Date.now()});if(baja||abajo)M.scrollTop=M.scrollHeight}
+function texto(p,x,e){x.split(/(https?:\/\/[^\s<>"]+)/).forEach(function(s,i){if(i%2){var a=el("a","",s);a.href=e&&e[s]||s;a.target="_blank";a.rel="nofollow ugc noopener noreferrer";p.append(a)}else p.append(s)})}
+function pon(L,baja){var abajo=M.scrollHeight-M.scrollTop-M.clientHeight<120;(L||[]).forEach(function(m){if(m.i<=ul)return;ul=m.i;var f=fecha(m.t);if(f!==dia){dia=f;M.append(el("p","di",f))}var b=el("div","g"+(m.y?" y":"")),p=el("p");texto(p,m.x,m.e);b.append(p,el("small","",hora(m.t)));M.append(b);ult=Date.now()});if(baja||abajo)M.scrollTop=M.scrollHeight}
 function puede(no){C.no=no||"";N.hidden=!C.no;N.textContent=C.no;F.hidden=/Bloqueaste|no recibe|solo recibe|desactivó|disponible|Confirma/.test(C.no)}
 function alto(){X.style.height="auto";X.style.height=Math.min(X.scrollHeight,130)+"px"}
 pon(C.l,1);puede(C.no);X.oninput=alto;

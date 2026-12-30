@@ -76,6 +76,8 @@ add_action('init', function () {
 function uoaf_a($u, $t) { return '<a href="' . esc_url(uoaf_href($u)) . '" target="_blank" rel="nofollow ugc sponsored noopener">' . $t . '</a>'; }
 /* recibe texto YA escapado; enlaza solo tiendas y enlaces cortos */
 function uoaf_texto($h) { if (!uoaf_on() || stripos((string) $h, 'http') === false) { return $h; } $r = preg_replace_callback('~(?<![\w"\'=/>])https?://[^\s<>"\']+~iu', function ($m) { $u = rtrim($m[0], '.,;:!?)»”'); $c = substr($m[0], strlen($u)); $x = html_entity_decode($u, ENT_QUOTES, 'UTF-8'); $o = uoaf_h($x); return uoaf_es_tienda($o) || uoaf_es_corto($o) || uoaf_es_red($o) ? uoaf_a($x, mb_strimwidth($u, 0, 60, '…', 'UTF-8')) . $c : $m[0]; }, (string) $h); return is_string($r) ? $r : $h; }
+/* para los mensajes: enlace escrito => enlace convertido (el texto que se ve no cambia) */
+function uoaf_mapa($t) { $o = array(); if (!uoaf_on() || !preg_match_all('~https?://[^\s<>"]+~i', (string) $t, $m)) { return $o; } foreach (array_slice(array_unique($m[0]), 0, 10) as $u) { $h = uoaf_h($u); if (uoaf_es_tienda($h) || uoaf_es_corto($h) || uoaf_es_red($h)) { $l = uoaf_href($u); if ($l !== $u) { $o[$u] = $l; } } } return $o; }
 /* cambia los href de tienda de un trozo de página */
 function uoaf_html($h) {
     if (!uoaf_on() || stripos((string) $h, 'href=') === false) { return $h; } static $ya = array();

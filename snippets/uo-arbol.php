@@ -500,6 +500,7 @@ function uoarbol_producto($url) {
     return $d;
 }
 function uoarbol_afiliado($url) {
+    if (function_exists('uoaf_href') && uoaf_on()) { return uoaf_href($url); }
     $af = '';
     if (function_exists('uopm_affiliate_link')) { try { $af = (string) uopm_affiliate_link($url); } catch (\Throwable $e) { $af = ''; } }
     return $af !== '' ? $af : $url;
