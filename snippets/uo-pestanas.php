@@ -8,7 +8,7 @@
  * Apagar y volver a la portada de antes: uops_off=1. Doc: areas/diseno/portada-pestanas.md
  */
 if (!function_exists('uops_on')) {
-function uops_on() { $v = get_option('uops_off'); if ($v && !($v === 'a' && isset($_GET['uops']))) { return false; } /* 'a' = solo se ve con ?uops=1, para probar */ return function_exists('uomv_carta') && is_file(uops_dir()[0] . '/a.json'); }
+function uops_on() { $v = get_option('uops_off'); if ($v && !($v === 'a' && isset($_GET['probarp']))) { return false; } /* 'a' = solo se ve con ?probarp=1, para probar */ return function_exists('uomv_carta') && is_file(uops_dir()[0] . '/a.json'); }
 function uops_dir() { $u = wp_upload_dir(null, false); return array($u['basedir'] . '/uo-pestanas', set_url_scheme($u['baseurl'], 'https') . '/uo-pestanas'); }
 /* precio más bajo que hemos medido: 60 días, 4 revisiones o más y 5 días o más de historia. Amazon no permite usar el historial de sus precios */
 function uops_bajos() {
