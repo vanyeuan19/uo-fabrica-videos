@@ -73,13 +73,16 @@ function uomia_galeria($u, $c) { $s = uomia_estado($u)['k']; $o = '<div class="'
 function uomia_js() { return '<script data-no-optimize="1" data-cfasync="false">(function(){var C=document.getElementById("uomia"),U="' . esc_url_raw(admin_url('admin-ajax.php')) . '";if(!C)return;' . <<<'JS'
 var Q=function(s){return C.querySelector(s)},M=Q(".ms"),oc=0,seg=0;
 function di(t,no){M.textContent=t||"";M.classList.toggle("no",!!no)}
-function pinta(j){C.querySelectorAll("[data-k]").forEach(function(b){b.setAttribute("aria-checked",b.dataset.k===j.k)});var g=Q("[data-g]");if(g)g.src=j.g;
-var v=C.dataset.c;if(v)document.querySelectorAll("img").forEach(function(i){if(!C.contains(i)&&(i.src===v||i.getAttribute("src")===v))i.src=j.c});C.dataset.c=j.c;
+/* el sitio puede haber puesto srcset o <picture>: se quitan para que se vea el cambio */
+function pon(i,u){i.removeAttribute("srcset");var p=i.parentNode;if(p&&p.tagName==="PICTURE")p.querySelectorAll("source").forEach(function(x){x.remove()});i.src=u}
+function marca(k){C.querySelectorAll("[data-k]").forEach(function(b){b.setAttribute("aria-checked",b.dataset.k===k)})}
+function pinta(j){marca(j.k);var g=Q("[data-g]");if(g)pon(g,j.g);
+var v=C.dataset.c;if(v)document.querySelectorAll("img").forEach(function(i){if(!C.contains(i)&&(i.src===v||i.getAttribute("src")===v))pon(i,j.c)});C.dataset.c=j.c;
 var q=Q("[data-op=quita]"),m=Q("[data-op=mia]");if(q)q.hidden=!j.p;if(m)m.hidden=!(j.p&&j.k)}
 function manda(op,x,bien){if(oc)return;oc=1;di("Guardando…");var f=new FormData;f.append("action","uomia");f.append("op",op);f.append("n",C.dataset.n);if(x&&x.k)f.append("k",x.k);if(x&&x.foto)f.append("foto",x.foto,"foto.jpg");
 fetch(U,{method:"POST",credentials:"same-origin",body:f}).then(function(r){return r.json()}).then(function(j){oc=0;if(!j.ok){di(j.m||"No se pudo. Inténtalo otra vez.",1);return}pinta(j);di(bien)}).catch(function(){oc=0;di("No hubo conexión. Inténtalo otra vez.",1)})}
 C.addEventListener("click",function(e){var b=e.target.closest("[data-k],[data-op]");if(!b)return;
-if(b.dataset.k){manda("elige",{k:b.dataset.k},"Listo. Ya se ve en todo el sitio.");return}
+if(b.dataset.k){if(oc)return;marca(b.dataset.k);manda("elige",{k:b.dataset.k},"Listo. Ya se ve en todo el sitio.");return}
 var o=b.dataset.op;if(o==="mia")manda("mia",0,"Listo. Volviste a tu foto.");
 if(o==="quita"){if(!seg){seg=1;b.textContent="Sí, quitar mi foto";di("Se borra de UltraOfertas y queda tu avatar.");setTimeout(function(){seg=0;b.textContent="Quitar mi foto"},6000);return}seg=0;b.textContent="Quitar mi foto";manda("quita",0,"Quitamos tu foto.")}
 if(o==="sube")Q("input[type=file]").click()});
