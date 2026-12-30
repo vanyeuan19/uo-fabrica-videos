@@ -154,6 +154,7 @@ body.ues form.uo-wiz .uo-tipo-wrap{display:grid!important;grid-template-columns:
 body.ues form.uo-wiz .uo-tipo-wrap label{display:grid!important;place-items:center;min-height:54px;margin:0!important;padding:8px 12px!important;border:0!important;border-radius:16px!important;background:var(--uf)!important;color:var(--ft)!important;font-size:16px;font-weight:600}
 body.ues form.uo-wiz .uo-tipo-wrap label.uo-on{background:#FFF4D2!important;box-shadow:inset 0 0 0 2px var(--fy)!important}body.ues form.uo-wiz .uo-tipo-ico{display:none!important}
 body.ues form.uo-wiz .uo-tipo-wrap label:focus-within{outline:3px solid var(--fa);outline-offset:2px}
+body.ues form.uo-wiz .wpfepp-form-field-container:has(>.wpfepp-prefix-text):not(.uo-hidden){display:flex!important;flex-direction:column}body.ues form.uo-wiz .wpfepp-prefix-text{order:9;font-style:normal!important}body.ues form.uo-wiz .wpfepp-thumbnail-field-container .wpfepp-prefix-text{display:none!important}
 /* orden en cada paso */
 body.ues form.uo-wiz .uo-resumen{order:-1}
 body.ues form.uo-wiz .wpfepp-uo_tipo-field-container{order:1}body.ues form.uo-wiz.wpfepp-form-1 .wpfepp-rehub_offer_product_url-field-container{order:2}body.ues form.uo-wiz .wpfepp-thumbnail-field-container{order:3}
