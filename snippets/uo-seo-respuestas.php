@@ -192,6 +192,12 @@ foreach (array('wpseo_metadesc', 'wpseo_opengraph_desc', 'wpseo_twitter_descript
     if (mb_strlen($d) > $q) { $c = mb_substr($d, 0, $q - 1); $e = mb_strrpos($c, ' '); $d = rtrim(mb_substr($c, 0, $e ?: $q - 1), ' ,;:.') . '…'; } return $p . $d;
 }, 34); }
 
+/* 30 dic: no se verifica cada oferta a mano (lo dice /nosotros/), asi que tampoco se le promete eso a Google */
+foreach (array('wpseo_metadesc', 'wpseo_opengraph_desc', 'wpseo_twitter_description') as $x) { add_filter($x, function ($d) {
+    return uoryd_off() || !is_page() ? $d : strtr((string) $d, array(', verificadas todos los días' => '', ', verificados todos los días' => ', nuevos cada día', ' verificados todos los días' => ' nuevos cada día', 'Ofertas verificadas,' => 'Ofertas,'));
+}, 35); }
+foreach (array('wpseo_title', 'wpseo_opengraph_title', 'wpseo_twitter_title') as $x) { add_filter($x, function ($t) { return uoryd_off() ? $t : preg_replace('~\s*[|–-]\s*UltraOfertas México(\s*[|–-]\s*UltraOfertas México)\s*$~u', '$1', (string) $t) ?? $t; }, 35); }
+
 /* ---------- 6. Cupones terminados y categorias (29 dic 2026) ---------- */
 /* Fichas que son un cupon y ya terminaron (o tienen mas de 20 dias sin confirmar): la gente llega de Google buscando uno que sirva. */
 function uoryd_cupon_info($id) {
