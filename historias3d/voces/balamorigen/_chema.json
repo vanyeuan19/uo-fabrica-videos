@@ -1,0 +1,76 @@
+{
+ "_ref": [
+  "banco",
+  "chema"
+ ],
+ "o1": {
+  "mos": 4.426,
+  "viva": 4.98,
+  "texto": 0.959,
+  "oye": " Les cuento un cuento, el de Valam, un jaguar que no sabía casar.",
+  "dur": 4.61
+ },
+ "o2": {
+  "mos": 4.299,
+  "viva": 4.82,
+  "texto": 1.0,
+  "oye": " Si veía un venado, lo saludaba.",
+  "dur": 3.43
+ },
+ "o3": {
+  "mos": 4.298,
+  "viva": 4.62,
+  "texto": 1.0,
+  "oye": " Una noche siguió unas luces y llegó a un mercado.",
+  "dur": 3.33
+ },
+ "o4": {
+  "mos": 4.295,
+  "viva": 5.06,
+  "texto": 1.0,
+  "oye": " Una señora daba vueltas con la misma olla.  Ayer costaba menos.",
+  "dur": 4.34
+ },
+ "o5": {
+  "mos": 4.364,
+  "viva": 6.01,
+  "texto": 1.0,
+  "oye": " Y Balam, que se acordaba de todo, le dijo,  Sí, costaba menos.",
+  "dur": 4.67
+ },
+ "o6": {
+  "mos": 4.325,
+  "viva": 4.85,
+  "texto": 0.983,
+  "oye": " Esa noche se encendieron sus manchas, ya sabía que casar, buenos precios.",
+  "dur": 5.32
+ },
+ "o7": {
+  "mos": 3.581,
+  "viva": 3.32,
+  "texto": 1.0,
+  "oye": " siguió el rastro hasta una selva de puras tiendas, el internet.",
+  "dur": 3.82
+ },
+ "o8": {
+  "mos": 4.12,
+  "viva": 5.37,
+  "texto": 1.0,
+  "oye": " Ahí conoció a Ultra ofertas, una comunidad que se comparte ofertas, y se quedó.",
+  "dur": 5.27
+ },
+ "o9": {
+  "mos": 4.243,
+  "viva": 4.74,
+  "texto": 1.0,
+  "oye": " Eso es cuento.  Lo cierto es que Balam es nuestro asistente y te ayuda a buscar ofertas.  Es gratis.",
+  "dur": 7.37
+ },
+ "o10": {
+  "mos": 4.262,
+  "viva": 4.53,
+  "texto": 0.923,
+  "oye": " lo encuentras en la esquina de la página y únete a nuestros canales en ultraoferta.mx diagonal canales.",
+  "dur": 7.76
+ }
+}
