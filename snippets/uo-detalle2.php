@@ -21,7 +21,7 @@ function uod2_quien($u) {
     global $wpdb; $w = get_userdata($u); if (!$w) { return null; } return array('eq' => 0, 'n' => function_exists('uoms_nombre') ? uoms_nombre($u) : $w->display_name, 'f' => function_exists('uocu_foto') ? uocu_foto($u, 150) : get_avatar_url($u), 'u' => function_exists('uocu_url') ? uocu_url($u) : get_author_posts_url($u), 'of' => (int) count_user_posts($u, 'post', true), 'co' => (int) $wpdb->get_var($wpdb->prepare("SELECT COUNT(*) FROM {$wpdb->comments} WHERE user_id=%d AND comment_approved='1' AND comment_type IN ('','comment','review')", $u)), 'de' => $w->user_registered);
 }
 function uod2_nc($n, $a, $b) { return number_format($n) . ' ' . ($n === 1 ? $a : $b); }
-function uod2_hace($t) { $s = max(60, time() - $t); return $s < 3600 ? 'hace ' . round($s / 60) . ' min' : ($s < 86400 ? 'hace ' . round($s / 3600) . ' h' : ($s < 7 * 86400 ? 'hace ' . uod2_nc((int) round($s / 86400), 'día', 'días') : 'el ' . wp_date('j \d\e F', $t))); }
+function uod2_hace($t) { $s = max(60, time() - $t); return $s < 3600 ? 'hace ' . round($s / 60) . ' min' : ($s < 86400 ? 'hace ' . round($s / 3600) . ' h' : ($s < 7 * 86400 ? 'hace ' . uod2_nc((int) round($s / 86400), 'día', 'días') : 'el ' . wp_date('j M', $t))); }
 function uod2_autor($Q, $id, $g = false) {
     $e = 'esc_html'; $at = $Q['eq'] ? '<button type="button" class="d2-qn" data-d2au aria-haspopup="dialog">' : '<a class="d2-qn" href="' . esc_url($Q['u']) . '">'; $f = $Q['eq'] ? '</button>' : '</a>'; $im = '<img src="' . esc_url($Q['f']) . '" alt="" width="' . ($g ? 48 : 28) . '" height="' . ($g ? 48 : 28) . '">';
     if (!$g) { return '<div class="d2-au">' . $im . '<span>Publicado por ' . $at . $e($Q['n']) . $f . ' <time datetime="' . esc_attr(get_post_time('c', true, $id)) . '">' . $e(uod2_hace((int) get_post_time('U', true, $id))) . '</time></span></div>'; }
@@ -87,7 +87,7 @@ body.d2 :is(.d2-qn,.d2-pi a,.d2-pi button,.d2-ct,.d2-cm,.fl button,.d2-md a):foc
 @media(max-width:940px){body.d2 .uo-deal-info>.d2-au{order:9;justify-content:center;margin:6px 0 0}}
 @media(min-width:941px){
 body.d2 .uo-deal-grid{align-items:start!important}body.d2 .uo-card.uo-deal{position:relative;padding-top:78px!important}body.d2 :is(.uo-deal-grid,.uo-deal-info){position:static!important}body.d2 .uo-deal-info>.dt-ac{position:absolute;right:28px;top:14px;z-index:3;display:flex;align-items:center;gap:22px;margin:0!important;padding:0!important}body.d2 .uo-deal-info>.dt-ac>:is(a,button){flex:none!important;flex-direction:row!important;min-height:44px!important;gap:7px!important;font-size:14px!important;font-weight:600!important}body.d2 .dt-ac .d2-cm{order:0}
-body.d2 .uo-deal-info>.d2-au{position:absolute;left:28px;top:14px;height:44px;margin:0}body.d2 .uo-offer a.dt-du{display:none!important}body.d2 .uo-price-row{margin-top:10px!important}
+body.d2 .uo-deal-info>.d2-au{position:absolute;left:28px;top:14px;height:44px;margin:0;max-width:calc(100% - 56px - 372px)}body.d2 .uo-deal-info>.d2-au>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}body.d2 .uo-offer a.dt-du{display:none!important}body.d2 .uo-price-row{margin-top:10px!important}
 body.d2 .d2-pi{margin:22px -28px -26px;padding:8px 28px}body.d2 .d2-ca{padding:24px 0 26px 28px!important}body.d2 .d2-ca header{padding-right:28px}body.d2 .d2-ca .fl{display:flex}body.d2 .d2-fi>*{flex-basis:148px}body.d2 .d2-pb{padding:8px 12px 16px}}
 </style>
 C; }
