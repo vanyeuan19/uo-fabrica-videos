@@ -1,0 +1,28 @@
+{
+    "estilo": "F",
+    "col": "#c0392b",
+    "w": [
+        "ROSCA",
+        "DE",
+        "REYES"
+    ],
+    "wf": "ROSCA DE REYES",
+    "sec": "Noticias de ahorro",
+    "g": "Rosca de Reyes 16% más cara en promedio",
+    "tit": [
+        {
+            "e": "AUMENTO DE PRECIO",
+            "t": "Rosca de Reyes más cara hoy"
+        },
+        {
+            "e": "GASTO TOTAL",
+            "t": "Cuánto cuesta con chocolate incluido"
+        },
+        {
+            "e": "REYES MAGOS",
+            "t": "Cuánto gastarán en juguetes nuevos"
+        }
+    ],
+    "imgs": [],
+    "foto": "foto.jpg"
+}
