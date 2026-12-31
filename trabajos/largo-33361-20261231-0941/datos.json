@@ -1,0 +1,118 @@
+{
+    "plantilla": "largo",
+    "id": 33361,
+    "modelo": "L'Oréal Revitalift Crema de Día FPS 30",
+    "antes": 340,
+    "precio": 104.7,
+    "color": "#FFD400",
+    "tts": "gemini",
+    "voz_edge": "es-MX-JorgeNeural",
+    "pie": "#Publicidad · Contiene enlaces de afiliado. Precio publicado el 30 Dic 2026; puede cambiar. · Imágenes: Amazon",
+    "segs": [
+        {
+            "tipo": "gancho",
+            "titulo": "¡Antiarrugas y FPS 30 en un paso!",
+            "voz": "¿Y si tu crema de la mañana pudiera cuidar tus arrugas y protegerte del sol, todo en un solo paso? Es la crema de día Revitalift de L'Oréal París, con factor de protección treinta, y hoy tiene casi setenta por ciento de descuento en Amazon. Quédate, porque te digo por qué vale cada peso, y algo que casi nadie sabe de L'Oréal.",
+            "sub": "Crema de día Revitalift de L'Oréal Paris: antiarrugas y FPS 30 en un solo paso, con casi 70% de descuento en Amazon. Quédate: te digo por qué vale cada peso.",
+            "img": "img_0.jpg",
+            "pexels": "9618959 7234469"
+        },
+        {
+            "tipo": "foto",
+            "rotulo": "Revitalift FPS 30",
+            "detalle": "Antiarrugas · firmeza · protección solar",
+            "voz": "Es una crema antiarrugas de día, de cincuenta mililitros. Según la marca, combina dos cosas que tu piel agradece cada mañana: acción antiarrugas con más firmeza, y protección solar con FPS treinta. Te la pones después de lavarte la cara, y listo, sales con tu piel cuidada.",
+            "sub": "Crema antiarrugas de día, 50 ml. Según la marca: antiarrugas, más firmeza y protección solar FPS 30. Te la pones después de lavarte la cara, y listo.",
+            "img": "img_1.jpg",
+            "pexels": "6813908"
+        },
+        {
+            "tipo": "numero",
+            "detalle": "primeros resultados visibles, según la marca",
+            "kicker": "RESULTADOS",
+            "numero": "7 días",
+            "voz": "Ahora, lo mejor. Según L'Oréal, los primeros resultados visibles se notan en solo siete días. Una semana usándola cada mañana, y empiezas a ver tu piel más lisa y más firme.",
+            "sub": "Según L'Oréal, los primeros resultados visibles se notan en solo 7 días: piel más lisa y más firme.",
+            "img": "img_0.jpg"
+        },
+        {
+            "tipo": "sabias",
+            "numero": "1909",
+            "dato": "año en que Eugène Schueller fundó la empresa que hoy es L'Oréal, en París",
+            "voz": "¿Sabías que L'Oréal nació en mil novecientos nueve, en París? La fundó un joven químico llamado Eugène Schueller. Su primer producto fue un tinte para el cabello llamado L'Auréale, y de ese nombre salió, poco a poco, la palabra L'Oréal.",
+            "sub": "¿Sabías que L'Oréal nació en 1909 en París? La fundó el químico Eugène Schueller. Su primer producto fue un tinte llamado «L'Auréale», y de ahí salió el nombre L'Oréal.",
+            "pexels": "32801414 31513528"
+        },
+        {
+            "tipo": "specs",
+            "voz": "Lo técnico, en sencillo. Trae pro retinol, un derivado del retinol que, según la marca, se puede usar de día. Trae Elasti Flex, un complejo pensado para la firmeza de tu piel. Y su FPS treinta te protege del sol y, según la marca, ayuda a prevenir la aparición de manchas.",
+            "sub": "Pro-retinol: derivado del retinol que se usa de día. Elasti-Flex: complejo para la firmeza. FPS 30: protege del sol y ayuda a prevenir manchas, según la marca.",
+            "specs": [
+                [
+                    "",
+                    "Pro-retinol",
+                    "derivado del retinol, pensado para el día"
+                ],
+                [
+                    "",
+                    "Elasti-Flex",
+                    "complejo para la firmeza de la piel"
+                ],
+                [
+                    "",
+                    "FPS 30",
+                    "protección solar, ayuda a prevenir manchas"
+                ]
+            ],
+            "img": "img_0.jpg"
+        },
+        {
+            "tipo": "lista",
+            "kicker": "LO QUE CASI NADIE SABE",
+            "icono": "🤫",
+            "voz": "Ahora, lo que casi nadie sabe. Uno: la marca recomienda ponerla en la cara y también en el cuello, con un masajito en círculos, para que se absorba mejor. Dos: a diferencia de muchos productos con retinol, que son de noche, el pro retinol de esta crema está pensado para el día. Y tres: L'Oréal ya hacía protección solar desde mil novecientos treinta y cinco, con su aceite Ambre Solaire. ¡Más de noventa años cuidándote del sol!",
+            "sub": "1: ponla en cara y cuello, con masaje en círculos. 2: su pro-retinol está pensado para el día. 3: L'Oréal hace protección solar desde 1935, con Ambre Solaire.",
+            "items": [
+                "Se aplica en cara y cuello, con masaje circular",
+                "El pro-retinol de esta crema está hecho para usarse de día",
+                "L'Oréal ya hacía protección solar en 1935, con Ambre Solaire"
+            ],
+            "pexels": "7234121"
+        },
+        {
+            "tipo": "foto",
+            "rotulo": "Ideal para",
+            "detalle": "Rutina de mañana · piel madura · regalo",
+            "voz": "¿Para quién es ideal? Para quien quiere una rutina de mañana rápida, con un solo producto. Para pieles de cuarenta años en adelante, que buscan más firmeza. Y como regalo para mamá, para tu tía o para ti, para arrancar el año nuevo consintiéndote.",
+            "sub": "Ideal para una rutina de mañana rápida, para pieles de 40+ que buscan firmeza, y como regalo para mamá, tu tía o para ti.",
+            "img": "img_2.jpg",
+            "pexels": "27109544"
+        },
+        {
+            "tipo": "lista",
+            "kicker": "POR QUÉ VALE LA PENA",
+            "icono": "✓",
+            "voz": "¿Por qué vale la pena? Porque te da antiarrugas y protección solar en un solo paso. Porque, según la marca, ves los primeros resultados en siete días. Porque su pro retinol está pensado para el día. Y porque trae el respaldo de más de cien años de L'Oréal París. Por lo que cuesta hoy, es una gran compra.",
+            "sub": "Antiarrugas y FPS 30 en un paso, primeros resultados en 7 días, pro-retinol para el día y el respaldo de L'Oréal Paris. Por lo que cuesta hoy, es una gran compra.",
+            "items": [
+                "Antiarrugas y FPS 30 en un paso",
+                "Primeros resultados en 7 días",
+                "Pro-retinol pensado para el día",
+                "Respaldo de L'Oréal Paris"
+            ]
+        },
+        {
+            "tipo": "precio",
+            "voz": "Normalmente cuesta 340 pesos, y hoy lo encontramos en 105. Te ahorras 235 pesos.",
+            "sub": "Antes $340. Hoy $105. Te ahorras $235."
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Crema con FPS o bloqueador aparte?",
+            "voz": "En Ultra Ofertas buscamos todos los días las mejores ofertas de México y las compartimos en nuestra comunidad. Únete gratis a nuestros canales en ultraofertas punto eme equis diagonal canales, y encuentra ahí el enlace de esta crema antes de que se acabe. Y cuéntame en los comentarios: ¿tú prefieres una crema que ya traiga FPS, o tu bloqueador aparte?",
+            "sub": "En UltraOfertas buscamos cada día las mejores ofertas de México. Únete gratis en ultraofertas.mx/canales y encuentra el enlace. ¿Crema con FPS o bloqueador aparte?"
+        }
+    ],
+    "voz": "Fenrir",
+    "audio_unico": "voz_completa.wav"
+}
