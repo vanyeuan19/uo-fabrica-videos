@@ -1,0 +1,27 @@
+{
+    "estilo": "F",
+    "col": "#b34700",
+    "w": [
+        "BBVA",
+        "SORIANA"
+    ],
+    "wf": "BBVA EN SORIANA",
+    "sec": "Eventos",
+    "g": "BBVA regresa hasta 8% en Soriana del 1 al 6 de enero",
+    "tit": [
+        {
+            "e": "REEMBOLSO",
+            "t": "regresa hasta ocho por ciento"
+        },
+        {
+            "e": "VIGENCIA",
+            "t": "valido del uno al seis"
+        },
+        {
+            "e": "COMPRAS",
+            "t": "como funciona la promocion"
+        }
+    ],
+    "imgs": [],
+    "foto": "foto.jpg"
+}
