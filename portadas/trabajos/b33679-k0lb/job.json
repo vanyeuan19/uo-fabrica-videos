@@ -1,0 +1,31 @@
+{
+    "estilo": "G",
+    "col": "#8a5a00",
+    "w": [
+        "RE",
+        "GA",
+        "LOS"
+    ],
+    "wf": "REGALOS",
+    "sec": "Regalos",
+    "g": "¡CORRE, QUE SE ACABAN!",
+    "tit": [
+        {
+            "e": "PARA ARMAR",
+            "t": "LEGO Technic en oferta navideña"
+        },
+        {
+            "e": "VIDEOJUEGOS",
+            "t": "Mario Kart con descuento especial"
+        },
+        {
+            "e": " MÁS PEQUEÑOS",
+            "t": "Cocina de juguete disponible ahora"
+        }
+    ],
+    "imgs": [
+        "p1.jpg",
+        "p2.jpg",
+        "p3.jpg"
+    ]
+}
