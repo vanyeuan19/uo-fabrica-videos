@@ -198,3 +198,7 @@ Lo más rápido cuando Muse solo entrega imágenes: unos 20 min por video y sin 
 - Las fotos de ofertas solo están en `trabajos/<id>/` si ya tuvieron clip: mirar la foto ANTES de elegir la oferta y encargar los diálogos.
 - `pedido-voces.txt` admite UN reparto por push: para dos, dos pushes.
 - Siguientes: 866 (gato y espejo, oferta 33102, foto `cine/ref/espejo-luz-33102.jpg`) y 867 (Luz y la bolsa de asuntos importantes, oferta 31403, foto `cine/ref/bolsa-negra-31403.jpg`). En la 867 los números 01, 04 y 06 son de Chema y 02, 03 y 05 de Luz.
+
+## Sala antes de publicar (31 dic 2026, Sergio 11:37)
+- «Estaba esperando que llegaran más a la sala de videos para aprobar y para verlos antes». Todo video animado (501 a 899) se programa **al menos con un día de anticipación**: el sitio lo mete solo a /sala-videos/ con su fecha.
+- Si Sergio marca «No aprobado», no sale en ninguna red. No lo vuelvas a programar ni lo publiques con otro número. Lee sus notas en `areas/videos/estilos-aprobados.json` antes de hacer otro parecido.

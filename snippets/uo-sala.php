@@ -1,7 +1,8 @@
 /**
- * UO-SALA v1.1.0 (29 dic 2026) · Sala de videos: Sergio ve los estilos y dice «Aprobado» o «No aprobado».
+ * UO-SALA v1.2.0 (31 dic 2026) · Sala de videos: Sergio ve los estilos y dice «Aprobado» o «No aprobado».
  * Sergio (28 dic, 00:37, voz): «crear una sección donde subas todos los que ya me tienes listos y yo te voy dando ahí si aprobado o no aprobado para que tú sepas si armamos ese tipo de videos».
- * Página: /sala-videos/ (solo administradores). Aprobar es el visto bueno al ESTILO: aquí nada se publica, ni se detiene lo programado.
+ * Página: /sala-videos/ (solo administradores). Aprobar es el visto bueno al ESTILO.
+ * v1.2.0 (Sergio, 31 dic, 11:37: «estaba esperando que llegaran más a la sala… para aprobar o algo y para verlos antes»): todo video animado que se programa entra solo a la Sala, con su fecha y arriba; «No aprobado» lo detiene en todas las redes (lo lee uocamp_plan_serie en 731). Los cupones del día (7xxx) no entran: salen a los 25 minutos.
  * Videos: se agregan en el repo uo-fabrica-videos, archivo sala/cola.json (cada hora, al abrir la página o con op=traer). El sitio no acepta archivos de nadie más.
  * Obra completa, una sola calificación (Sergio, 29 dic, 16:08: «para qué los quiero volver a ver si ya vi todo el video completo… yo pueda calificar solo una vez»): un capítulo o clip lleva "de":"<id de la obra>" en la cola y no se enseña mientras la obra esté; la respuesta de la obra vale para todos.
  * Respuestas: opción uosala_dec y copia en la biblioteca, areas/videos/estilos-aprobados.json, para que las tareas la lean.
@@ -21,6 +22,19 @@ function uosala_baja($ruta, $dest, $firma) {
     if (is_file($t)) { unlink($t); }
     return false;
 }
+/* ids que Sergio marcó «No aprobado» (la serie La llave azul está en la Sala como 2001-2012 y sale como 881-892) */
+function uosala_no() { $o = array(); if (get_option('uosala_off') === '1') { return $o; } $v = uosala_datos()['videos']; foreach (uosala_dec() as $id => $x) { if (($x['d'] ?? '') !== 'no') { continue; } foreach (array_merge(array($id), (array) ($v[$id]['par'] ?? array())) as $i) { if (ctype_digit((string) $i)) { $i = (int) $i; $o[$i >= 2001 && $i <= 2012 ? $i - 1120 : $i] = 1; } } } return $o; }
+/* cuándo sale, medido en el programa real */
+function uosala_sale($t) { $k = strtotime($t . ' America/Cancun'); $h = wp_date('H:i', $k); return array($k, wp_date('Y-m-d', $k) === wp_date('Y-m-d') ? 'hoy a las ' . $h : (wp_date('Y-m-d', $k) === wp_date('Y-m-d', time() + DAY_IN_SECONDS) ? 'mañana a las ' . $h : 'el ' . wp_date('j \\d\\e F', $k) . ' a las ' . $h)); }
+/* lo programado que nadie puso en cola.json entra solo; a lo que ya está se le pone su fecha real */
+function uosala_programados($vs, $cola) {
+    $s = get_option('uocamp_serie', array()); if (!is_array($s) || !function_exists('uocamp_media')) { return $vs; }
+    foreach ($s as $id => $p) { $id = (int) $id; if ($id < 501 || $id > 899 || empty($p['t']) || !empty($p['off'])) { continue; } $k = $id >= 881 && $id <= 892 ? $id + 1120 : $id; list($t, $x) = uosala_sale($p['t']); $f = $t > time();
+        if (isset($vs[$k])) { if ($t > time() - 60 * DAY_IN_SECONDS) { $vs[$k]['x'] = ($f ? 'Sale ' : 'Salió ') . $x; if ($f) { $vs[$k]['f'] = $t; } } continue; }
+        if (!$f || in_array((string) $k, array_map('strval', $cola), true) || !($u = uocamp_media('s' . $id))) { continue; }
+        $vs[$k] = array('t' => sanitize_text_field($p['yt_titulo'] ?? 'Video ' . $id), 'e' => 'programado', 'x' => 'Sale ' . $x, 's' => 0, 'a' => 0, 'v' => $u, 'p' => (string) uocamp_media('s' . $id . 'h'), 'f' => $t); }
+    return $vs;
+}
 function uosala_traer() {
     $r = wp_safe_remote_get(UOSALA_RAIZ . 'sala/cola.json?t=' . time(), array('timeout' => 20)); $j = is_wp_error($r) || wp_remote_retrieve_response_code($r) !== 200 ? null : json_decode(wp_remote_retrieve_body($r), true);
     if (!is_array($j) || empty($j['videos']) || !is_array($j['videos'])) { return array('ok' => false, 'error' => 'no se pudo leer sala/cola.json'); }
@@ -35,6 +49,7 @@ function uosala_traer() {
         $vs[$id] = array('t' => sanitize_text_field($v['titulo'] ?? $id), 'e' => sanitize_key($v['estilo'] ?? 'otros'), 'x' => sanitize_text_field($v['estado'] ?? ''), 's' => (int) ($v['seg'] ?? 0), 'a' => !empty($v['ancho']) ? 1 : 0, 'v' => $u, 'p' => $p);
     }
     foreach ($par as $k => $l) { if (isset($vs[$k])) { $vs[$k]['par'] = $l; } }
+    if ($vs) { $vs = uosala_programados($vs, $ids); $es += array('programado' => array('n' => 'Nuevos, ya con fecha', 'd' => 'Si no te gusta alguno, márcalo «No aprobado» y no sale.')); }
     if ($vs) { update_option('uosala_cola', array('estilos' => $es, 'videos' => $vs, 'cuando' => wp_date('Y-m-d H:i')), false); uosala_copia(); }
     set_transient('uosala_hecho', 1, 10 * MINUTE_IN_SECONDS);
     return array('ok' => true, 'videos' => count($vs), 'faltan' => $falta);
@@ -89,9 +104,9 @@ main{max-width:1080px;margin:0 auto;padding:18px 18px 70px}.int{margin:0 0 6px;m
 .m{background:#111;position:relative}.m video{display:block;width:100%;aspect-ratio:9/16;max-height:72vh;object-fit:contain;background:#111}.v.a .m video{aspect-ratio:16/9}
 .c{padding:14px 16px 16px}h3{font-size:18px;line-height:1.3;margin:0}.x{margin:4px 0 14px;color:#5b5b61;font-size:15px}.b{display:grid;grid-template-columns:1fr 1fr;gap:10px}.b button{min-height:54px;border-radius:14px;border:0;font-weight:600;background:#ececf0}.b button:active{transform:scale(.98)}.b [data-d=si][aria-pressed=true]{background:#137a40;color:#fff}.b [data-d=no][aria-pressed=true]{background:#c0271a;color:#fff}
 textarea{width:100%;margin-top:10px;min-height:52px;border:1px solid #cfcfd6;border-radius:12px;padding:12px;font-size:16px;background:#fff;resize:vertical}.g{min-height:22px;font-size:15px;color:#5b5b61;margin:6px 0 0}.g.mal{color:#c0271a}:focus-visible{outline:3px solid #2b6cff;outline-offset:2px}.vac{padding:40px 0}[hidden]{display:none!important}.tab{display:flex;gap:8px;overflow-x:auto;padding:10px 0 4px;scrollbar-width:none}.tab button{min-height:44px;padding:0 16px;border:0;border-radius:22px;background:#e3e3e8;white-space:nowrap;font-weight:600}.tab button[aria-pressed=true]{background:#1d1d1f;color:#fff}#av{position:fixed;left:16px;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));max-width:440px;margin:0 auto;background:#1d1d1f;color:#fff;border-radius:16px;padding:8px 8px 8px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;z-index:9}#av button{min-height:44px;border:0;border-radius:12px;padding:0 16px;background:#fff;color:#1d1d1f;font-weight:600}
-</style></head><body><header><h1>Sala de videos</h1><span id="cuenta"></span></header><main><p class="int">Mira cada video y dime si te gusta el estilo. «Aprobado» quiere decir que puedo armar más videos así. Las series y películas se ven completas y se califican una sola vez. Aquí nada se publica ni se detiene lo que ya está programado. También puedes oír el <a href="/sala-voces/">banco de voces</a>.</p><div class="tab" role="group" aria-label="Qué videos ver"><button type="button" data-ver="" aria-pressed="true">Por ver</button><button type="button" data-ver="si" aria-pressed="false">Aprobados</button><button type="button" data-ver="no" aria-pressed="false">No aprobados</button></div><p class="vac" id="nada" hidden></p><div id="av" role="status" hidden><span></span><button type="button">Deshacer</button></div><?php
+</style></head><body><header><h1>Sala de videos</h1><span id="cuenta"></span></header><main><p class="int">Mira cada video y dime si te gusta el estilo. «Aprobado» quiere decir que puedo armar más videos así. Si un video todavía no sale y marcas «No aprobado», se detiene en todas las redes. Las series y películas se ven completas y se califican una sola vez. También puedes oír el <a href="/sala-voces/">banco de voces</a>.</p><div class="tab" role="group" aria-label="Qué videos ver"><button type="button" data-ver="" aria-pressed="true">Por ver</button><button type="button" data-ver="si" aria-pressed="false">Aprobados</button><button type="button" data-ver="no" aria-pressed="false">No aprobados</button></div><p class="vac" id="nada" hidden></p><div id="av" role="status" hidden><span></span><button type="button">Deshacer</button></div><?php
     if (!$g) { echo '<p class="vac">Todavía no hay videos cargados. Vuelve a abrir la página en unos minutos.</p>'; }
-    foreach (array_unique(array_merge(array_keys($d['estilos']), array_keys($g))) as $k) {
+    foreach (array_unique(array_merge(array('programado'), array_keys($d['estilos']), array_keys($g))) as $k) {
         if (empty($g[$k])) { continue; } $e = $d['estilos'][$k] ?? array('n' => $k, 'd' => ''); $st = $rs[$k]['estado'];
         echo '<section data-k="' . esc_attr($k) . '"><h2>' . esc_html($e['n']) . '</h2><p class="sub">' . esc_html($e['d']) . '<br><span class="est" data-e="' . esc_attr($st) . '"></span></p><div class="r">';
         foreach ($g[$k] as $id => $v) {

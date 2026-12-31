@@ -931,6 +931,41 @@
    "mp4": "repo:salida-3d/877.mp4",
    "img": "sala/p/877.jpg",
    "v": 1
+  },
+  {
+   "id": "604",
+   "titulo": "El último regalo (versión corta)",
+   "estilo": "cuento-3d",
+   "estado": "",
+   "seg": 0,
+   "ancho": 0,
+   "mp4": "repo:salida-3d/604.mp4",
+   "img": "",
+   "v": 1,
+   "de": "601"
+  },
+  {
+   "id": "605",
+   "titulo": "El último regalo (versión corta)",
+   "estilo": "cuento-3d",
+   "estado": "",
+   "seg": 0,
+   "ancho": 0,
+   "mp4": "repo:salida-3d/605.mp4",
+   "img": "",
+   "v": 1,
+   "de": "601"
+  },
+  {
+   "id": "899",
+   "titulo": "Me caí desde el espacio",
+   "estilo": "historia-3d",
+   "estado": "Sin publicar: espera tu respuesta",
+   "seg": 57,
+   "ancho": 0,
+   "mp4": "repo:salida-3d/899.mp4",
+   "img": "sala/p/899.jpg",
+   "v": 1
   }
  ]
 }

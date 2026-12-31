@@ -198,8 +198,10 @@ function uocamp_plan_fiestas() {
    uocamp_media['s<id>'] y su imagen 's<id>h'. Un episodio nuevo no necesita tocar este código. */
 function uocamp_plan_serie() {
     $out = array(); $s = get_option('uocamp_serie', array());
+    /* 31 dic 2026 (Sergio: ver los videos en la Sala antes de que salgan): si ahí dice «No aprobado», no sale en ninguna red. El 30 dic salió el 863 aunque él había dicho que no. */
+    $no = function_exists('uosala_no') ? uosala_no() : array();
     foreach ((is_array($s) ? $s : array()) as $id => $p) {
-        $id = (int) $id; if ($id < 501 || ($id > 899 && !uocamp_escupon($id)) || empty($p['t']) || empty($p['tg']) || !empty($p['off']) || (uocamp_escupon($id) && get_option('uocamp_cup_off'))) { continue; }
+        $id = (int) $id; if (isset($no[$id]) || $id < 501 || ($id > 899 && !uocamp_escupon($id)) || empty($p['t']) || empty($p['tg']) || !empty($p['off']) || (uocamp_escupon($id) && get_option('uocamp_cup_off'))) { continue; }
         $out[$id] = array_merge($p, array('media' => 's' . $id, 'story' => 's' . $id . 'h', 'historia' => 1));
     }
     return $out;
