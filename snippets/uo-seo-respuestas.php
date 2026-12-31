@@ -403,10 +403,10 @@ function uoryd_404_html() {
     return '<style>.errorpage{text-align:left!important}.errorpage>h2{display:none!important}.errorpage>.error-text{display:none!important}.uoryd-4t{font-size:28px;line-height:1.2;margin:0 0 8px}.uoryd-4p{font-size:16px;line-height:1.5;color:#444;margin:0 0 16px}.uoryd-4 h2{font-size:20px;margin:24px 0 8px}.uoryd-4l{list-style:none!important;margin:0!important;padding:0!important}.uoryd-4l li{display:grid;gap:3px;padding:12px 0!important;margin:0!important;border-bottom:1px solid #e3e6ef;list-style:none!important}.uoryd-4l li:before{display:none!important}.uoryd-4l a{font-size:16px;font-weight:600;color:#12234A;line-height:1.35}.uoryd-4l span,.uoryd-4n{font-size:14px;color:#555}.uoryd-4n{margin:10px 0 0}.uoryd-4k{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}.uoryd-4k a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:14px;background:#FFC928;color:#12234A;font-weight:600;font-size:15px}</style>'
         . '<div class="uoryd-4">' . $o . '</div>';
 }
-/* la plantilla 404 del tema pide el buscador una vez: ahi va lo nuestro. No se toca el tema */
-add_filter('get_search_form', function ($h) { static $ya = 0; if ($ya || !is_404() || !uoryd_404_on() || !did_action('wp_body_open')) { return $h; } $ya = 1;
+/* la plantilla 404 del tema pide el buscador justo despues de su mensaje: ahi va lo nuestro (el de la cabecera se deja igual). No se toca el tema */
+add_filter('get_search_form', function ($h) { static $ya = 0; if ($ya || empty($GLOBALS['uoryd_4']) || !is_404() || !uoryd_404_on() || !did_action('wp_body_open')) { return $h; } $ya = 1;
     return '<h1 class="uoryd-4t">Esta página ya no está publicada</h1><p class="uoryd-4p">Las ofertas se acaban y las quitamos. Busca otra vez o mira lo que hay hoy.</p>' . $h . uoryd_404_html(); }, 50);
-add_filter('gettext_rehub-theme', function ($t, $x) { if ($x === 'Houston, we have a problem.') { return is_404() && uoryd_404_on() ? '' : $t; } if ($x === 'The page you are looking for has not been found.') { return is_404() && uoryd_404_on() ? '' : $t; } return $t; }, 20, 2);
+add_filter('gettext_rehub-theme', function ($t, $x) { if ($x === 'Houston, we have a problem.') { return is_404() && uoryd_404_on() ? '' : $t; } if ($x === 'The page you are looking for has not been found.' && is_404() && uoryd_404_on()) { $GLOBALS['uoryd_4'] = 1; return ''; } return $t; }, 20, 2);
 foreach (array('wpseo_title', 'wpseo_opengraph_title') as $x) { add_filter($x, function ($t) { return is_404() && uoryd_404_on() ? 'Esta página ya no está publicada | UltraOfertas México' : $t; }, 99); }
 
 /* ---------- 9. Secciones armadas por codigo: en el sitemap y con canonica (31 dic 2026) ---------- */
@@ -418,7 +418,7 @@ function uoryd_mapa() {
     foreach (array('uobp_on' => 'buen-precio', 'uoca_on' => 'calendario', 'uocz_on' => 'cazadores', 'uobh_on' => 'balam', 'uorp_on' => 'reportar', 'uoso_on' => 'afiliados') as $g => $c) { if ($si($g)) { $l[] = $c; } }
     if ($si('uorm_on') && $f('uorm_lista') && uorm_lista()) { $l[] = 'remates'; }
     if ($si('uoeu_pub') && get_option('uoeu_sub') !== '1') { $l[] = 'usa'; }
-    if ($f('uolista_html') && !get_option('uolista_off')) { $l[] = 'lista'; } if ($f('uotj_html') && !get_option('uotj_off')) { $l[] = 'tarjetas'; }
+    if ($f('uolista_html') && !get_option('uolista_off')) { $l[] = 'lista'; } if ($f('uotj_html') && !get_option('uotj_off')) { $l[] = 'tarjetas'; } if ($f('uoqr_html') && !get_option('uoqr_off')) { $l[] = 'que-le-regalo'; }
     if ($si('uodi_on') && $f('uodi_url')) { $l[] = 'discusiones'; foreach (get_posts(array('post_type' => 'uodi', 'post_status' => 'publish', 'numberposts' => 300, 'meta_key' => 'uodi_g', 'meta_value' => 1, 'meta_compare' => '>=', 'meta_type' => 'NUMERIC')) as $p) { $l[] = trim((string) wp_parse_url(uodi_url($p), PHP_URL_PATH), '/'); } }
     return $l;
 }
