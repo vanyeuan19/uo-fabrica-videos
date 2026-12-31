@@ -121,6 +121,7 @@ add_action('woocommerce_account_dashboard', function () {
 add_action('template_redirect', function () {
     if (!is_404()) { return; }
     $r = trim((string) wp_parse_url(wp_unslash($_SERVER['REQUEST_URI'] ?? ''), PHP_URL_PATH), '/');
+    if ($r === 'mismo-envio') { return; } /* la pinta catalogo.php */
     $a = array('mi-cuenta' => 'my-account', 'cuenta' => 'my-account', 'pedidos' => 'my-account/orders', 'mis-pedidos' => 'my-account/orders', 'carrito' => 'cart', 'pagar' => 'checkout', 'finalizar-compra' => 'checkout', 'tienda' => '', 'ofertas' => 'ofertas-del-dia', 'vender' => 'vende', 'seguimiento' => 'rastrear-pedido', 'terminos' => 'terminos-y-condiciones', 'privacidad' => 'aviso-de-privacidad', 'devoluciones' => 'envios-y-devoluciones', 'envios' => 'envios-y-devoluciones', 'contacto' => 'ayuda');
     if (isset($a[$r])) { wp_safe_redirect($a[$r] === '' ? home_url('/') : uot_url($a[$r]), 301); exit; }
     status_header(404); nocache_headers(); get_header(); echo '<div class="ut ut-pg">'; uotg_cab('Esta página ya no está', 'Quizá el producto se retiró o la dirección cambió. Busca arriba o entra al catálogo.', 'pag-ayuda.webp');
