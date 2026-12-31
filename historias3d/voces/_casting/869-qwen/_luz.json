@@ -1,0 +1,27 @@
+{
+ "_ref": [
+  "banco",
+  "luz"
+ ],
+ "02": {
+  "mos": 3.346,
+  "viva": 5.71,
+  "texto": 1.0,
+  "oye": " Un secreto y mira se quedó quietecito.",
+  "dur": 3.71
+ },
+ "04": {
+  "mos": 3.233,
+  "viva": 5.31,
+  "texto": 1.0,
+  "oye": " Pésalo justo para mandar.",
+  "dur": 1.46
+ },
+ "06": {
+  "mos": 2.779,
+  "viva": 5.73,
+  "texto": 1.0,
+  "oye": " ¡Uy, abuelito! Ese no cabe en la pantalla.",
+  "dur": 4.14
+ }
+}
