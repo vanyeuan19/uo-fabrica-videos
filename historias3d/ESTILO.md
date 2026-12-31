@@ -58,3 +58,9 @@ Enlace: facebook.com/reel/918169891354237 (Obsidian Diffusion, 15 s, marcado com
 - **Una sola escena muy trabajada** en 15 s, cámara lenta y algo que se mueve siempre (tela, agua, pasto, nubes). Personaje de espaldas o sin cara: evita el rostro, lo más difícil.
 - **Realismo:** paisaje con capas (flores cerca, personaje, cascada, montaña, nubes), luz de día, metal y tela gastados.
 - Para nosotros: escena mexicana propia, sin samurái ni su montaje. No publicar ni usar sus archivos.
+
+## Referencia de Sergio, 31 dic 2026: reloj que se arma en el espacio (mandó solo el enlace)
+Enlace: facebook.com/share/v/1DzBWtT2Ty (grupo Claude Community, 22 s, horizontal, «Claude 3D build. Opus 5.6»).
+- **Una toma sin cortes:** empieza pegada a un rubí rojo que parece un planeta, se aleja, las piezas del reloj flotan alrededor y caen una por una en su lugar; termina con el reloj completo funcionando.
+- **Qué lo hace ver caro:** fondo negro con estrellas chicas, metales con reflejos de estudio, un solo color vivo (rojo) contra oro y azul, enfoque corto, giro lento.
+- Para nosotros: videos de producto (audífonos, cafetera, dron) que se arman solos. Dibujo propio, sin marca ni letreros. No copiar su reloj.
