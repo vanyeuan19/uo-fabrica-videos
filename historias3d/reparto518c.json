@@ -1,0 +1,19 @@
+{
+ "id": "518c",
+ "personajes": {
+  "rocio": {
+   "banco": "rocio",
+   "voz": "",
+   "muestra": "Oiga, vecina, ¿ya supo? ¡Que pintaron la casa de la esquina de morado! ¡Morado! No, si yo no digo nada, nomás digo.",
+   "viveza": 5.0,
+   "frases": {
+    "821": "Echó pintura blanca en la licuadora de su cocina, ¡y a darle vueltas!",
+    "822": "Con un pincel tapaba la letra mala, y la hoja quedaba como nueva."
+   },
+   "tono": {
+    "821": "excited, playful",
+    "822": "proud, explaining"
+   }
+  }
+ }
+}

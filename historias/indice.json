@@ -1197,7 +1197,8 @@
     "510": "El primer mouse era de madera",
     "512": "Los patines sin freno",
     "801": "El niño que dejó la escuela y nos dio el microondas",
-    "516": "La maleta que aprendió a rodar"
+    "516": "La maleta que aprendió a rodar",
+    "518": "Millonaria por escribir mal"
    }
   ],
   "por-accidente": [
@@ -1267,7 +1268,8 @@
     "513": "El lugar más silencioso",
     "514": "La pirámide que parece un cerro",
     "515": "El viento más rápido no es de aquí",
-    "517": "El tronco más gordo del mundo"
+    "517": "El tronco más gordo del mundo",
+    "519": "El espejo más grande se pisa"
    }
   ],
   "maraton": [
@@ -1294,6 +1296,8 @@
   "512": "5e43e6e770",
   "516": "a3db7b97d0",
   "517": "8265bb8da3",
+  "518": "5d8086deb5",
+  "519": "afbad1e14d",
   "601": "aa8bb72eb6",
   "602": "aae9a30259",
   "702": "804020b007",
