@@ -5,7 +5,7 @@
  * - Todo sale de datos vivos: ofertas publicadas y vigentes, cupones (uocu_lista), cashback (uoti_todas), folletos, remates, comentarios y guías del blog. Nada inventado.
  * - Los textos largos que ya tenía cada tienda siguen, ordenados al final («Para comprar mejor»). La descripción guardada NO se toca.
  * - Envíos y devoluciones: solo lo leído en una fuente, con enlace y fecha de revisión (uotpag_hechos).
- * - Todos los botones hacia la tienda pasan por ?uotpag_ir=slug, que pone el enlace de afiliado; si no hay enlace de afiliado, el botón no sale.
+ * - Todos los botones hacia la tienda pasan por ?uotpag_ir=slug, que pone el enlace de afiliado; si no lo hay, no se sale del sitio (el enlace se calcula al tocar, para no frenar la página).
  * - Títulos y descripciones de Google siguen siendo los de UO-SEO tiendas (uotda_*).
  * Quién lo ve: opción uotpag = 1 todos, 0 nadie; sin opción, solo la cuenta 1. Doc: areas/diseno/pagina-de-tienda.md
  */
@@ -77,7 +77,7 @@ function uotpag_guia($q) {
 }
 function uotpag_html($D) {
     $q = $D['q']; $e = 'esc_html'; $n = $e($D['n']); $ba = get_term_link($q); $or = isset($_GET['orden']) && is_string($_GET['orden']) && isset(uotpag_ordenes()[$_GET['orden']]) ? $_GET['orden'] : ''; $cat = isset($_GET['cat']) && is_string($_GET['cat']) ? sanitize_title(wp_unslash($_GET['cat'])) : ''; if ($cat !== '' && !in_array($cat, array_column($D['ca'], 0), true)) { $cat = ''; } $pg = max(1, (int) get_query_var('paged')); $lista = $or !== '' || $cat !== '' || $pg > 1;
-    $cb = $D['cb']; $cs = function_exists('uotda_g_cash') ? uotda_g_cash($cb) : null; $cl = $cb && !empty($cb['id']) ? get_permalink($cb['id']) : ''; $af = uotpag_afilia($D['k']); $ir = $af !== '' ? home_url('/?uotpag_ir=' . rawurlencode($D['k'])) : ''; $nc = count($D['cu']); list($c1, $c2) = explode(',', uotpag_color($D['k'], $D['n']));
+    $cb = $D['cb']; $cs = function_exists('uotda_g_cash') ? uotda_g_cash($cb) : null; $cl = $cb && !empty($cb['id']) ? get_permalink($cb['id']) : ''; $ir = uotpag_web($D['k']) !== '' ? home_url('/?uotpag_ir=' . rawurlencode($D['k'])) : ''; $nc = count($D['cu']); list($c1, $c2) = explode(',', uotpag_color($D['k'], $D['n']));
     /* cartel */
     $s = ''; for ($i = 0; $i < 24; $i += 2) { $a = deg2rad($i * 15); $b = deg2rad($i * 15 + 15); $s .= sprintf('M240 170L%d %dL%d %dz', 240 + 1100 * cos($a), 170 + 1100 * sin($a), 240 + 1100 * cos($b), 170 + 1100 * sin($b)); }
     $lg = $D['x']['i'] ?? ''; if ($lg === '' && !empty($D['x']['w'])) { $lg = 'https://www.google.com/s2/favicons?domain=' . $D['x']['w'] . '&sz=128'; } $lo = '<b aria-hidden="true">' . $e(mb_strtoupper(mb_substr($D['n'], 0, 1))) . '</b>' . ($lg !== '' ? '<img src="' . esc_url($lg) . '" alt="" width="150" height="150" onerror="this.remove()">' : '');
