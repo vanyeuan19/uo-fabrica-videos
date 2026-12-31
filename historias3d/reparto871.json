@@ -1,0 +1,39 @@
+{
+ "id": "871",
+ "personajes": {
+  "memo": {
+   "banco": "memo",
+   "voz": "A naturally funny man around 33, native Mexico City accent, lively tenor, tells anecdotes with big reactions. Natural human recording, clean, no music.",
+   "muestra": "¿Y qué crees que hizo el perro? ¡Se subió al coche y se sentó de copiloto! Y yo, pues ya ni modo, le puse el cinturón.",
+   "viveza": 5.2,
+   "frases": {
+    "01": "¿Alguna vez te has caído... desde el espacio? ¡Yo sí!",
+    "02": "Llevaba dos días sin dormir. Salí a la calle, me dio el aire... ¡y me quedé dormido, parado!",
+    "03": "Abro los ojos... ¡y estoy flotando entre las estrellas!",
+    "04": "De pronto, doy media vuelta... ¡y me voy en picada!",
+    "05": "¡Me pasaba todo por un lado! ¡Planetas, cometas, estrellas!",
+    "06": "Y allá al fondo, un puntito azul... como una canica. ¡Era la Tierra!",
+    "07": "Atravieso las nubes, veo los techos... ¡veo mi calle!",
+    "08": "Y ahí abajo, un señor a punto de azotar contra el piso. ¡Era yo!",
+    "09": "¡Y pum! Que me meto en mí mismo... y despierto sentado, con el corazón a mil.",
+    "10": "Te lo juro. Desde ese día... ¡duermo mis ocho horas!",
+    "11": "Somos UltraOfertas: buscamos ofertas y te avisamos gratis. ¡Tú duerme tranquilo!",
+    "12": "¡Únete gratis a nuestros canales!"
+   },
+   "tono": {
+    "01": "playful, intriguing",
+    "02": "telling an anecdote, amused",
+    "03": "amazed, wonder",
+    "04": "rising panic, funny",
+    "05": "fast, very excited",
+    "06": "soft wonder, then excited",
+    "07": "fast, breathless, excited",
+    "08": "funny shock",
+    "09": "big reaction, then out of breath",
+    "10": "sincere, funny",
+    "11": "friendly, warm",
+    "12": "cheerful, inviting"
+   }
+  }
+ }
+}
