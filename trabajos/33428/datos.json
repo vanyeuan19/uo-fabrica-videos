@@ -1,0 +1,78 @@
+{
+    "id": 33428,
+    "marca": "Sony",
+    "modelo": "WF-C710N Inalámbricos",
+    "antes": 2666,
+    "precio": 1234.01,
+    "color": "#3fb6ff",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/21uR96-XgoL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51-MUjLSjBL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/516x7R1KAUL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas silencio total al escuchar?",
+            "voz": "¿Buscas silencio total al escuchar tu música favorita?",
+            "sub": "¿Buscas silencio total al escuchar tu música favorita?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "WF-C710N Inalámbricos",
+            "detalle": "Cancelación de ruido y 30 horas batería",
+            "voz": "Estos audífonos inalámbricos Sony en color blanco son perfectos para ti que disfrutas de la música con la mejor comodidad.",
+            "sub": "Estos audífonos inalámbricos Sony en color blanco son perfectos para ti que disfrutas de la música con la mejor comodidad."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Cancelación de ruido",
+                    "Micrófonos duales para detectar ruido"
+                ],
+                [
+                    "",
+                    "Batería total",
+                    "Hasta 30 horas con su estuche"
+                ],
+                [
+                    "",
+                    "Llamadas claras",
+                    "Tecnología de inteligencia artificial"
+                ]
+            ],
+            "voz": "Tienen cancelación de ruido con micrófonos duales, hasta treinta horas de batería total con su estuche y llamadas muy claras con inteligencia artificial.",
+            "sub": "Tienen cancelación de ruido con micrófonos duales, hasta 30 horas de batería total con su estuche y llamadas muy claras con inteligencia artificial."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Música",
+                "Llamadas",
+                "Viajes"
+            ],
+            "voz": "Conviene comprarlos porque te dan comodidad todo el día, graves potentes y voces claras para todos tus géneros musicales.",
+            "sub": "Conviene comprarlos porque te dan comodidad todo el día, graves potentes y voces claras para todos tus géneros musicales."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba dos mil seiscientos sesenta y seis pesos. Hoy está en mil doscientos treinta y cuatro pesos. Te ahorras mil cuatrocientos treinta y dos.",
+            "sub": "Antes $2,666. Hoy $1,234. Te ahorras $1,432."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
