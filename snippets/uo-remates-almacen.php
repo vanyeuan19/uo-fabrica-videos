@@ -1,7 +1,8 @@
 /**
- * UO-REMATES-ALMACEN v1.0.0 (31 dic 2026) · Segunda mano de Amazon (Remates de Almacén): en la ficha del producto y en /remates-de-almacen/.
+ * UO-REMATES-ALMACEN v1.0.1 (31 dic 2026) · Segunda mano de Amazon (Remates de Almacén): en la ficha del producto y en /remates-de-almacen/.
  * Sergio (31 dic, 10:04): «¿de qué forma podemos poner esas partes también de remates de almacén en los productos donde haya estos descuentos? De 999 a 343 es un super descuento, aunque sea de segunda mano».
- * - Amazon manda la mejor oferta usada junto con la nueva. Aquí se guarda aparte (tekq_uo_usado) y se quita del resto: antes el monitor tomaba la primera que llegara y una usada pasaba por precio normal (999 → 529).
+ * - Amazon manda la mejor oferta usada junto con la nueva. Aquí se guarda aparte (tekq_uo_usado) y se quita del resto: antes se tomaba la primera que llegara y una usada podía pasar por precio normal.
+ * - El 529 → 999 de la cámara TC70 fue otra cosa: Amazon subió el precio nuevo después de la última revisión (la usada costaba 502.55, el 95% de 529). Por eso se revisa al abrir la ficha.
  * - Se hace en un solo lugar, sobre toda respuesta de la API de Amazon (monitor, publicador y formularios): el precio del producto es siempre el NUEVO.
  * - Siempre dice que es de segunda mano, su estado y quién lo vende, junto al precio nuevo. Solo datos de menos de 24 h; nada de precios pasados.
  * - Al abrir la ficha de un producto de Amazon con más de 45 min sin revisar, se vuelve a preguntar el precio.
@@ -52,12 +53,12 @@ function uoua_fresca() {
 }
 add_action('wp_ajax_uoua_fresca', 'uoua_fresca'); add_action('wp_ajax_nopriv_uoua_fresca', 'uoua_fresca');
 /* las dos piezas que pinta la ficha (887) */
-function uoua_ficha($r) { if (!uoua_on() || !preg_match('/^[A-Z0-9]{10}$/', (string) $r->asin)) { return ''; } $b = uoua_bloque($r->asin); return '<section class="c" id="uoua"' . ($b === '' ? ' hidden' : '') . '>' . $b . '</section><script data-no-optimize="1">(function(){var u=document.getElementById("uoua"),R=document.getElementById("uofp");fetch("' . esc_url(admin_url('admin-ajax.php')) . '?action=uoua_fresca&k=' . esc_attr($r->asin) . '").then(function(x){return x.json()}).then(function(j){if(!j.ok)return;var b=R.querySelector(".pd .pr b"),s=R.querySelector(".pd .pr s"),t=R.querySelector(".pd .su");b.textContent=j.p||"Sin piezas nuevas por ahora";if(s)s.remove();if(t)t.textContent="Precio revisado hoy a las "+j.h+".";u.innerHTML=j.u;u.hidden=!j.u}).catch(function(){})})()</script>'; }
+function uoua_ficha($r) { if (!uoua_on() || !preg_match('/^[A-Z0-9]{10}$/', (string) $r->asin)) { return ''; } $b = uoua_bloque($r->asin); return '<section class="c" id="uoua"' . ($b === '' ? ' hidden' : '') . '>' . $b . '</section><script data-no-optimize="1">(function(){var u=document.getElementById("uoua"),R=document.getElementById("uofp"),T=R.querySelector(".pd .su"),A=T?T.textContent:"";' . (strtotime(current_time('mysql')) - strtotime((string) $r->last_checked_at) >= 45 * MINUTE_IN_SECONDS ? 'if(T)T.textContent=A+" Comprobando si cambió…";' : '') . 'fetch("' . esc_url(admin_url('admin-ajax.php')) . '?action=uoua_fresca&k=' . esc_attr($r->asin) . '").then(function(x){return x.json()}).then(function(j){if(!j.ok){if(T)T.textContent=A;return}var b=R.querySelector(".pd .pr b"),s=R.querySelector(".pd .pr s"),t=R.querySelector(".pd .su");b.textContent=j.p||"Sin piezas nuevas por ahora";if(s)s.remove();if(t)t.textContent="Precio revisado hoy a las "+j.h+".";u.innerHTML=j.u;u.hidden=!j.u}).catch(function(){if(T)T.textContent=A})})()</script>'; }
 /* ---------- página /remates-de-almacen/ ---------- */
 function uoua_lista() {
     if (get_option('uoua_v') !== '1') { return array(); } $c = get_transient('uoua_lista'); if (is_array($c)) { return $c; } global $wpdb; $o = array();
     foreach ($wpdb->get_results($wpdb->prepare('SELECT u.*,a.title,a.thumbnail_url FROM ' . uoua_t() . " u JOIN {$wpdb->prefix}uopm_tracked_asins a ON a.asin=u.asin WHERE u.visto>%d AND u.nuevo>0 AND u.p<=0.85*u.nuevo AND (u.vend LIKE %s OR u.vend LIKE %s) AND a.thumbnail_url<>'' ORDER BY u.p/u.nuevo LIMIT 240", time() - 23 * HOUR_IN_SECONDS, '%almac%', '%warehouse%')) as $q) { if (preg_match('/\b(vibrador|dildo|er[oó]tic|sexual|lencer|consolador|cuchill|navaja)\w*/iu', $q->title)) { continue; } $o[] = $q; }
-    set_transient('uoua_lista', $o, 10 * MINUTE_IN_SECONDS); return $o;
+    if ($o) { set_transient('uoua_lista', $o, 10 * MINUTE_IN_SECONDS); } return $o;
 }
 add_action('template_redirect', function () { if (is_page('remates-de-almacen') && !defined('DONOTCACHEPAGE')) { define('DONOTCACHEPAGE', true); } }, 1);
 add_shortcode('uo_remates_almacen', function () {
