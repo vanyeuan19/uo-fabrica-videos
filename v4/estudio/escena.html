@@ -1,0 +1,55 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><style>
+@font-face{font-family:A;src:url(../recortes/fuentes/Anton-Regular.ttf)}@font-face{font-family:P;src:url(../recortes/fuentes/Poppins-Bold.ttf)}
+*{margin:0;padding:0;box-sizing:border-box}html,body{width:1080px;height:1920px;overflow:hidden;background:#12234A}
+#f,#v,#d{position:absolute;inset:0;overflow:hidden}
+#d{font-family:P;color:#fff}.g{position:absolute;left:70px;right:70px;font-family:A;text-transform:uppercase;line-height:1.12;text-wrap:balance}
+#cap{position:absolute;left:60px;right:60px;top:1395px;text-align:center;font:56px/1.25 P}#cap span{display:inline-block;padding:12px 30px;border-radius:26px}
+#cre{position:absolute;left:0;right:0;bottom:46px;text-align:center;font:24px/1.3 P;opacity:.92;padding:0 60px}
+#mar{position:absolute;top:70px;left:0;right:0;text-align:center;font:32px P}
+canvas{position:absolute;inset:0}
+</style><body><canvas id="c" width="1080" height="1920"></canvas><div id="d"><div id="mar">UltraOfertas</div><div class="g" id="g"></div><div id="cap"><span></span></div><div id="cre"></div></div><script>
+/* UltraOfertas · Estudio de videos. Dos formatos: "tomas" (foto o video real de fondo) y "cartel" (otro cartel cada dos segundos). Dibujo propio. */
+let P,IM={},X=document.getElementById('c').getContext('2d'),LO,G=document.getElementById('g'),C=document.querySelector('#cap span'),K=document.getElementById('cre'),M=document.getElementById('mar');
+const PAL=[['#FBF3E4','#12234A','#FF5A43','#2BA99B'],['#12234A','#FFC72E','#FF5A43','#FBF3E4'],['#FFC72E','#12234A','#E8442D','#FBF3E4'],['#0E7C74','#FBF3E4','#FFC72E','#12234A'],['#E8442D','#FBF3E4','#12234A','#FFC72E']];
+const sal=t=>{t=Math.max(0,Math.min(1,t));return 1+2.2*Math.pow(t-1,3)+1.2*Math.pow(t-1,2)},sua=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t)};
+async function pon(p){P=p;LO=await carga('../recortes/logo.png');for(let i=0;i<p.segs.length;i++){const s=p.segs[i];if(s.img)IM[i]=await carga(s.img)}await document.fonts.load('80px A');await document.fonts.load('40px P');await document.fonts.ready}
+async function carga(u){const i=new Image();i.src=u;await i.decode();return i}
+/* llena la caja con la imagen sin deformarla; z = acercamiento, dx/dy = paseo */
+function cubre(i,x,y,w,h,z,dx,dy){const e=Math.max(w/i.width,h/i.height)*z,a=i.width*e,b=i.height*e;X.drawImage(i,x+(w-a)/2+dx*(a-w)/2,y+(h-b)/2+dy*(b-h)/2,a,b)}
+function ajusta(tx,t0,alto,ci,co){G.textContent='';if(ci){const b=document.createElement('b');b.textContent=ci;b.style.cssText='display:block;font-weight:400;font-size:'+(ci.length>6?1.5:2.3)+'em;line-height:1.06;color:'+co;G.append(b)}G.append(tx);let n=t0;G.style.fontSize=n+'px';while((G.scrollHeight>alto||G.scrollWidth>G.clientWidth+1)&&n>48){n-=5;G.style.fontSize=n+'px'}}
+let ult='';
+async function dibuja(t){
+ let k=P.segs.length-1;while(k>0&&t<P.segs[k].t0)k--;const s=P.segs[k],u=t-s.t0,du=s.t1-s.t0;let im=IM[k];
+ if(s.cuadros){const j=Math.min(s.cuadros-1,Math.floor(u*30));im=await carga(s.dir+String(j+1).padStart(4,'0')+'.jpg')}
+ const fin=k===P.segs.length-1,sub=Math.floor(u/2.1),nsub=Math.max(1,Math.round(du/2.1)),q=Math.min(sub,nsub-1),uq=u-q*2.1;
+ const cap=s.sub.filter(z=>t>=z[0]&&t<z[1])[0],tit=s.grande;
+ C.parentNode.style.visibility=cap&&!fin?'visible':'hidden';if(cap)C.textContent=cap[2];K.textContent=s.credito||'';X.setTransform(1,0,0,1,0,0);X.globalAlpha=1;
+ if(fin)return cierre(u);
+ if(P.formato==='cartel')return cartel(k,q,uq,im,s,tit);
+ /* tomas reales */
+ X.fillStyle='#12234A';X.fillRect(0,0,1080,1920);const d=k%2?-1:1;if(im)cubre(im,0,0,1080,1920,1.04+.10*(u/Math.max(du,.1)),d*.55*(u/du-.5),0);
+ let g=X.createLinearGradient(0,0,0,760);g.addColorStop(0,'rgba(9,17,40,.82)');g.addColorStop(.62,'rgba(9,17,40,.45)');g.addColorStop(1,'rgba(9,17,40,0)');X.fillStyle=g;X.fillRect(0,0,1080,760);
+ g=X.createLinearGradient(0,1240,0,1920);g.addColorStop(0,'rgba(9,17,40,0)');g.addColorStop(.35,'rgba(9,17,40,.6)');g.addColorStop(1,'rgba(9,17,40,.9)');X.fillStyle=g;X.fillRect(0,1240,1080,680);
+ const id='t'+k;G.style.cssText+=';top:150px;text-align:left;color:#fff';if(ult!==id){ajusta(tit,s.cifra?128:178,540,s.cifra,'#FFC72E');ult=id}
+ const e=k===0?1:sal(u/.35);G.style.transform='translateY('+(1-e)*46+'px)';G.style.opacity=k===0?1:sua(u/.18);
+ C.style.background='rgba(9,17,40,.78)';C.style.color='#fff';M.style.color=K.style.color='#fff';if(u>.0&&u<.14&&k>0){X.globalAlpha=1-u/.14;X.fillStyle='#fff';X.fillRect(0,0,1080,1920);X.globalAlpha=1}
+}
+function cartel(k,q,u,im,s,tit){
+ const p=PAL[(k*2+q)%5],L=(k+q)%4,e=k===0&&q===0?1:sal(u/.32);X.fillStyle=p[0];X.fillRect(0,0,1080,1920);
+ X.fillStyle=p[3]===p[0]?p[2]:p[3];X.globalAlpha=.55;for(let y=0;y<12;y++)for(let x=0;x<23;x++){X.beginPath();X.arc(x*50+(y%2)*25,1330+y*52,6+y*.9,0,7);X.fill()}X.globalAlpha=1;
+ let top=150,al=440,x=110,y=660,w=860,h=690;
+ if(L===0){X.fillStyle=p[2];X.beginPath();X.arc(320,960,430*e,0,7);X.fill();X.fillStyle=p[3];X.globalAlpha=.9;X.beginPath();X.arc(790,1040,390*e,0,7);X.fill();X.globalAlpha=1}
+ if(L===1){X.fillStyle=p[2];X.fillRect(0,900,1080*e,330);}
+ if(L===2){X.save();X.translate(540,980);X.rotate(u*.10);X.fillStyle=p[2];for(let i=0;i<16;i++){X.rotate(Math.PI/8);X.beginPath();X.moveTo(0,0);X.lineTo(-120,-900);X.lineTo(120,-900);X.fill()}X.restore()}
+ if(L===3){top=920;y=190;X.fillStyle=p[2];X.beginPath();X.moveTo(0,0);X.lineTo(1080,0);X.lineTo(1080,640*e);X.lineTo(0,900*e);X.fill()}
+ if(im){X.save();X.translate(x+w/2,y+h/2);X.rotate((L%2?1:-1)*(.035-.02*sua(u/2)));X.scale(.86+.14*e,.86+.14*e);X.fillStyle='rgba(0,0,0,.25)';X.fillRect(-w/2+14,-h/2+18,w,h);X.fillStyle='#fff';X.fillRect(-w/2,-h/2,w,h);X.beginPath();X.rect(-w/2+20,-h/2+20,w-40,h-40);X.clip();cubre(im,-w/2+20,-h/2+20,w-40,h-40,1.05+.05*u,q%2?.4:-.4,0);X.restore()}
+ const id='c'+k+'|'+q;G.style.cssText+=';top:'+top+'px;text-align:center;color:'+(L===3?p[1]:p[1])+';opacity:1';if(ult!==id){ajusta(tit,s.cifra?112:160,L===3?410:al+30,q%2?'':s.cifra,p[1]===p[2]?p[0]:p[1]);ult=id}
+ G.style.transform='scale('+(.8+.2*e)+')';C.style.background='#12234A';C.style.color='#fff';K.style.color=M.style.color=L===3&&0?'#fff':p[1];K.style.textShadow='none';
+}
+function cierre(u){
+ X.fillStyle='#12234A';X.fillRect(0,0,1080,1920);X.save();X.translate(540,760);X.rotate(u*.06);X.fillStyle='#1B3268';for(let i=0;i<14;i++){X.rotate(Math.PI/7);X.beginPath();X.moveTo(0,0);X.lineTo(-150,-1700);X.lineTo(150,-1700);X.fill()}X.restore();
+ const e=sal(u/.4),w=640*e,h=w*LO.height/LO.width;X.fillStyle='#fff';X.beginPath();X.roundRect(540-400*e,560-190*e,800*e,380*e,60);X.fill();X.drawImage(LO,540-w/2,560-h/2,w,h);
+ G.style.cssText+=';top:860px;text-align:center;color:#fff;opacity:1';if(ult!=='fin'){ajusta('Ofertas de verdad, todos los días',130,330);ult='fin'}G.style.transform='none';
+ X.fillStyle='#FFC72E';const a=1+.02*Math.sin(u*5);X.beginPath();X.roundRect(540-450*a,1290-75*a,900*a,150*a,75);X.fill();X.fillStyle='#12234A';X.font='54px P';X.textAlign='center';X.fillText('ultraofertas.mx/canales',540,1310);X.fillStyle='#fff';X.font='40px P';X.fillText('Únete gratis',540,1185);K.style.color=M.style.color='#fff';
+}
+</script></body></html>

@@ -1,0 +1,69 @@
+name: Estudio de videos
+# 31 dic 2026: plataforma propia. El sitio (snippet UO-ESTUDIO-VIDEO) sube estudio/<id>/pedido.json y lanza esto. NO publica nada: el video cae en la Sala.
+on:
+  workflow_dispatch:
+    inputs:
+      id:
+        description: 'Video del Estudio (e1, e2…)'
+        required: true
+permissions:
+  contents: write
+concurrency:
+  group: estudio-${{ github.event.inputs.id }}
+  cancel-in-progress: true
+jobs:
+  video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    env:
+      I: ${{ github.event.inputs.id }}
+    steps:
+      - run: echo "$I" | grep -Eq '^e[0-9]{1,5}$'
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            v4
+            estudio
+            historias3d/voces/_banco
+            sala
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/cache@v4
+        continue-on-error: true
+        with:
+          path: ~/.cache/huggingface
+          key: qwen3-tts-1
+      - name: Dependencias
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg sox libsox-dev libcairo2 fontconfig >/dev/null
+          pip install -q playwright numpy opencv-python-headless cairocffi && python -m playwright install --with-deps chromium >/dev/null
+      - name: Fotos y videos
+        run: set -o pipefail; python v4/estudio/hacer.py "$I" tomas 2>&1 | tee /tmp/r.txt
+      - name: Voz propia
+        run: |
+          set -o pipefail
+          python -m venv /tmp/voz && /tmp/voz/bin/pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu && /tmp/voz/bin/pip install -q qwen-tts faster-whisper soundfile librosa praat-parselmouth num2words
+          /tmp/voz/bin/python v4/estudio/hacer.py "$I" voces 2>&1 | tee -a /tmp/r.txt
+      - name: Dibujar, música y revisión
+        run: set -o pipefail; python v4/estudio/hacer.py "$I" video 2>&1 | tee -a /tmp/r.txt
+      - name: A la Sala
+        run: |
+          git config user.name Claude && git config user.email claude@ultraofertas.mx
+          git checkout -q -- sala/cola.json; git add --sparse "salida-3d/$I.mp4" "sala/p/$I.jpg" "estudio/$I/listo.json"; git commit -qm "Estudio: video $I listo (sin publicar)"
+          for i in 1 2 3 4 5 6 7 8; do git pull -q --rebase && git push -q && break; sleep $((RANDOM%8+3)); done
+          for i in 1 2 3 4 5 6 7 8; do
+            git fetch -q origin main && git reset -q --hard origin/main && python v4/estudio/hacer.py "$I" sala
+            git add --sparse sala/cola.json; git diff --cached --quiet && exit 0; git commit -qm "Estudio: $I a la Sala"; git push -q && exit 0; sleep $((RANDOM%8+3))
+          done; exit 1
+      - name: Avisar si falló
+        if: failure()
+        run: |
+          git config user.name Claude && git config user.email claude@ultraofertas.mx; git fetch -q origin main && git reset -q --hard origin/main
+          python3 - <<'P'
+          import json,os,re
+          t=open('/tmp/r.txt').read() if os.path.exists('/tmp/r.txt') else ''
+          m=re.findall(r'(?:VOZ|TOMA|REVISIÓN): .*',t); os.makedirs('estudio/'+os.environ['I'],exist_ok=True)
+          json.dump({'id':os.environ['I'],'error':(m[-1] if m else (t.strip().split('\n')[-1] if t.strip() else 'no arrancó'))[:300]},open('estudio/%s/listo.json'%os.environ['I'],'w'),ensure_ascii=False)
+          P
+          git add --sparse "estudio/$I/listo.json"; git commit -qm "Estudio: $I no salió"; for i in 1 2 3 4; do git push -q && break; git pull -q --rebase; sleep 4; done
