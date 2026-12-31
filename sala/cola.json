@@ -996,6 +996,28 @@
    "mp4": "repo:salida-3d/e2.mp4",
    "img": "sala/p/e2.jpg",
    "v": 2
+  },
+  {
+   "id": "866",
+   "titulo": "El gato y el vecino del espejo",
+   "estilo": "recortes",
+   "estado": "Programado para el 1 de enero, 20:45",
+   "seg": 25,
+   "ancho": 0,
+   "mp4": "repo:salida-3d/866.mp4",
+   "img": "sala/p/866.jpg",
+   "v": 1
+  },
+  {
+   "id": "867",
+   "titulo": "Luz y los asuntos muy importantes",
+   "estilo": "recortes",
+   "estado": "Programado para el 1 de enero, 21:30",
+   "seg": 29,
+   "ancho": 0,
+   "mp4": "repo:salida-3d/867.mp4",
+   "img": "sala/p/867.jpg",
+   "v": 1
   }
  ]
 }

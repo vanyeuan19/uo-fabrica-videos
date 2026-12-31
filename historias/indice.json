@@ -1231,7 +1231,8 @@
     "857": "El inspector de platos",
     "860": "El gato que exigía nombres",
     "862": "La maleta sospechosa",
-    "864": "Demasiado ordenado para él"
+    "864": "Demasiado ordenado para él",
+    "866": "El vecino del espejo"
    }
   ],
   "luz": [
@@ -1245,7 +1246,8 @@
     "602": "¿Y si los Reyes no la encuentran?",
     "861": "La mochila gigante",
     "863": "El hotel de las tazas",
-    "865": "Los guardianes de la siesta"
+    "865": "Los guardianes de la siesta",
+    "867": "El gerente es una piedra"
    }
   ],
   "cortos-anime": [
@@ -1329,6 +1331,8 @@
   "863": "82d3c78342",
   "864": "763a6dc80f",
   "865": "6a2cf086d1",
+  "866": "77f7c0f1d3",
+  "867": "7c72248d55",
   "881": "e666c4fcb8",
   "882": "0ccecdf254",
   "883": "57a71772a8",

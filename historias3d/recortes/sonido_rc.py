@@ -11,7 +11,9 @@ R={'860':dict(ini=1.25,hue=[.35,.6,.35,.6,.35,.6,.25],cor=[(1,.2),(2,.45),(3,.2)
    '862':dict(ini=1.2,hue=[.4,.5,.3,.55,.35,.6,.25],cor=[(1,.25),(2,.3),(3,.2),(4,.35),(5,.25),(6,.35)],cierre=('c11','c21'),bpm=106,A=[(38,57,62,65),(43,58,62,67),(45,57,61,64),(38,57,62,65)],M=[74,None,None,73,74,None,77,None,76,None,74,None,69,None,None,None]),
    '863':dict(ini=1.1,hue=[.45,.4,.55,.35,.6,.7,.25],cor=[(1,.25),(2,.25),(3,.3),(4,.25),(5,.35),(6,.35)],cierre=('l12','l21'),bpm=96,A=[(48,55,60,64),(45,57,60,64),(41,57,60,65),(43,55,59,62)],M=[72,None,76,None,79,None,76,None,77,None,76,74,None,71,None,None]),
    '864':dict(ini=1.0,hue=[.35,.45,.45,.45,.35,.6,.25],cor=[(1,.25),(2,.25),(3,.40),(4,.25),(5,.25),(6,.35)],cierre=('c13','c21'),bpm=110,A=[(43,55,59,62),(48,55,60,64),(45,57,60,64),(50,57,62,66)],M=[71,None,74,None,None,76,74,None,72,None,71,None,69,None,66,None]),
-   '865':dict(ini=1.3,hue=[.35,.45,.45,.3,.5,.7,.25],cor=[(1,.2),(2,.25),(3,.25),(4,.15),(5,.3),(6,.35)],cierre=('l11','l21'),bpm=92,A=[(41,57,60,65),(46,58,62,65),(43,58,62,67),(48,55,60,64)],M=[77,None,None,76,74,None,72,None,70,None,72,None,74,None,None,None])}[ID]
+   '865':dict(ini=1.3,hue=[.35,.45,.45,.3,.5,.7,.25],cor=[(1,.2),(2,.25),(3,.25),(4,.15),(5,.3),(6,.35)],cierre=('l11','l21'),bpm=92,A=[(41,57,60,65),(46,58,62,65),(43,58,62,67),(48,55,60,64)],M=[77,None,None,76,74,None,72,None,70,None,72,None,74,None,None,None]),
+   '866':dict(ini=1.15,hue=[.45,.45,.4,.4,.45,.7,.25],cor=[(1,.25),(2,.25),(3,.25),(4,.25),(5,.25),(6,.35)],cierre=('c12','c21'),bpm=104,A=[(40,55,59,64),(45,57,60,64),(38,57,62,66),(43,55,59,62)],M=[76,None,None,75,76,None,79,None,78,None,76,None,74,None,71,None]),
+   '867':dict(ini=1.1,hue=[.35,.4,.55,.4,.65,.7,.25],cor=[(1,.2),(2,.25),(3,.25),(4,.25),(5,.35),(6,.35)],cierre=('l13','l21'),bpm=98,A=[(43,59,62,67),(40,55,59,64),(48,55,60,64),(50,57,62,66)],M=[79,None,78,None,76,None,74,None,None,76,None,74,71,None,None,None])}[ID]
 v=[leer(f'voces/{ID}/0{i}.wav') for i in range(1,7)]+[leer(f'voces/cierre/{k}.wav') for k in R['cierre']];d=[len(x)/SR for x in v];a=[R['ini']]
 for i in range(7):a.append(a[-1]+d[i]+R['hue'][i])
 D=round(a[7]+d[7]+1.0,3);s=[0]+[round(a[i]-k,3) for i,k in R['cor']];T=dict(D=D,a=[round(x,3) for x in a],d=[round(x,3) for x in d],s=s);json.dump(T,open(AQ+f'/tiempos{ID}.json','w'));print(T)
@@ -59,6 +61,20 @@ elif ID=='865':
     for q in(.10,.55):put(fx,pluck(1047),a[2]+d[2]*q,.25);put(fx,pum(),a[2]+d[2]*q,.35)
     for j in range(8):put(fx,pluck(760+70*j),s[4]+.25+.12*j,.12)
     put(fx,pum(),a[4]+d[4]*.35,.4);put(fx,ding(1318),a[5]+d[5]*.55,.28);put(fx,pum(),a[5]+d[5]*.55,.5)
+elif ID=='866':
+    [put(fx,ding(f,.8),.12+.16*j,.13) for j,f in enumerate((1318,1568,1976))];put(fx,ding(1976,.7),a[0]+d[0]*.72,.22)
+    for j in range(4):put(fx,papel(.13,6500),a[1]+d[1]*(.08+.24*j),.22)
+    put(fx,pum(),s[2]+.3,.5);[put(fx,pum(),a[2]+d[2]*q,.35) for q in(.18,.62)]
+    for q in(.10,.55):put(fx,grillo(),a[3]+d[3]*.33+q*.5,.12,.4)
+    put(fx,ding(1568,.9),a[3]+d[3]*.62,.24);[put(fx,pluck(f),a[4]+d[4]*.5+.09*j,.2) for j,f in enumerate((784,988,1175,1568))]
+    put(fx,pum(),a[5]+d[5]*.40,.6);put(fx,ding(988,.8),a[5]+d[5]*.40,.2)
+elif ID=='867':
+    put(fx,pum(),.10,.5);[put(fx,pluck(f),.4+.12*j,.14) for j,f in enumerate((587,554,587))]
+    put(fx,pum(),a[1]+d[1]*.55,.75)
+    put(fx,pluck(1047),a[2]+d[2]*.08,.25);put(fx,pum(),a[2]+d[2]*.36,.4);[put(fx,pluck(f),a[2]+d[2]*.66+.09*j,.2) for j,f in enumerate((784,988,1175,1318))]
+    put(fx,papel(.3,4200),s[3]+.3,.3);put(fx,ding(1318),a[4]+.02,.24);put(fx,pum(),a[4]+d[4]*.62,.5)
+    for q in(0,.5):put(fx,grillo(),a[5]+d[5]*.16+q,.13,.4)
+    put(fx,pum(),a[5]+d[5]*.70,.8)
 else:
     put(fx,pum(),.03,.6);[put(fx,pum(),.35+.33*j,.3) for j in range(2)]
     for q in(.16,.44,.72):put(fx,pluck(880+500*q),a[2]+d[2]*q,.25);put(fx,pum(),a[2]+d[2]*q,.35)
