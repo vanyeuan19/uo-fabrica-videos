@@ -1,0 +1,78 @@
+{
+    "id": 33456,
+    "marca": "JBL",
+    "modelo": "PartyBox Encore Essent. 2",
+    "antes": 7999,
+    "precio": 4499,
+    "color": "#3fb6ff",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/51fwot41zQL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31frChT65xL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51TkAZ506YL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Quieres la mejor fiesta en todas partes?",
+            "voz": "¿Quieres la mejor fiesta en todas partes?",
+            "sub": "¿Quieres la mejor fiesta en todas partes?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "PartyBox Encore Essent. 2",
+            "detalle": "Bocina portátil para fiestas en negro",
+            "voz": "Llévate la bocina portátil para fiestas con potente sonido, ideal para tus reuniones y eventos.",
+            "sub": "Llévate la bocina portátil para fiestas con potente sonido, ideal para tus reuniones y eventos."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Sonido potente",
+                    "Potente sonido para tus reuniones"
+                ],
+                [
+                    "",
+                    "Espectáculo de luces",
+                    "Espectáculo de luces dinámicas incorporado"
+                ],
+                [
+                    "",
+                    "A prueba de salpicaduras",
+                    "Diseño a prueba de salpicaduras"
+                ]
+            ],
+            "voz": "Tiene potente sonido. Cuenta con espectáculo de luces dinámicas incorporado. Ofrece diseño a prueba de salpicaduras.",
+            "sub": "Tiene potente sonido. Cuenta con espectáculo de luces dinámicas incorporado. Ofrece diseño a prueba de salpicaduras."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Reuniones",
+                "Fiestas",
+                "Exteriores"
+            ],
+            "voz": "Te conviene comprarla porque disfrutarás música con gran potencia, luces dinámicas y protección contra líquidos en cualquier reunión.",
+            "sub": "Te conviene comprarla porque disfrutarás música con gran potencia, luces dinámicas y protección contra líquidos en cualquier reunión."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba siete mil novecientos noventa y nueve pesos. Hoy está en cuatro mil cuatrocientos noventa y nueve pesos. Te ahorras tres mil quinientos.",
+            "sub": "Antes $7,999. Hoy $4,499. Te ahorras $3,500."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
