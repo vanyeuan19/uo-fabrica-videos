@@ -1,0 +1,30 @@
+{
+    "estilo": "D",
+    "col": "#2b50aa",
+    "w": [
+        "AUDÍ",
+        "FONO"
+    ],
+    "wf": "AUDÍFONOS",
+    "sec": "Tecnología",
+    "g": "De vuelta a la oficina",
+    "tit": [
+        {
+            "e": "Mejores videollamadas",
+            "t": "Equipa tu espacio de trabajo"
+        },
+        {
+            "e": "Ofertas vigentes",
+            "t": "Aprovecha descuentos en marcas populares"
+        },
+        {
+            "e": "Decisión de compra",
+            "t": "Qué conviene comprar primero"
+        }
+    ],
+    "imgs": [
+        "p1.jpg",
+        "p2.jpg",
+        "p3.jpg"
+    ]
+}
