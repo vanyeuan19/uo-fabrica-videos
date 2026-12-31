@@ -51,7 +51,7 @@ function uodt_precio($D) {
     if ($D['k'] === '' || !function_exists('uomon4_fila') || !($r = uomon4_fila($D['k'])) || $r->last_price <= 0) { return ''; } $p = (float) $r->last_price; if ($D['p'] > 0 && abs($p - $D['p']) > .01 * $D['p']) { return ''; }
     $o = ''; $h = uomon4_es_ama($r->asin) ? array() : uomon4_historia($r->asin);
     if (count($h) >= 4) { $n = uomon4_nota($h, $p, (float) $r->api_list_price); $v = array_map('floatval', array_column($h, 'p')); $o .= '<p class="dt-no ' . esc_attr($n[0]) . '">' . esc_html($n[1]) . '</p><dl><div><dt>Más bajo</dt><dd>' . uodt_m(min($v)) . '</dd></div><div><dt>Promedio</dt><dd>' . uodt_m(round(array_sum($v) / count($v))) . '</dd></div><div><dt>Más alto</dt><dd>' . uodt_m(max($v)) . '</dd></div></dl>'; }
-    $cp = uodt_compara($r); $cp = $cp !== '' ? '<section class="uo-card dt-pr">' . $cp . '</section>' : '';
+    $cp = uodt_compara($r); $cp = $cp !== '' ? '<section class="uo-card dt-pr">' . $cp . '</section>' : ''; if (function_exists('uoua_bloque') && ($ub = uoua_bloque($r->asin)) !== '') { $cp = '<section class="uo-card dt-pr">' . $ub . '</section>' . $cp; }
     if ($o === '') { return $cp; } return $cp . '<section class="uo-card dt-pr"><h2>' . (count($h) >= 4 ? '¿Es buen precio?' : 'También en otras tiendas') . '</h2>' . $o . (count($h) >= 4 && $D['al'] ? '<a class="dt-ln" rel="nofollow" href="' . esc_url($D['al']) . '">Ver el historial completo</a>' : '') . '</section>';
 }
 /* cashback: solo si la tienda lo da hoy; se activa desde su página, no con el botón de la oferta */
