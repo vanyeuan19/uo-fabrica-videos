@@ -1,0 +1,60 @@
+{
+    "id": "e2",
+    "v": 1,
+    "titulo": "¿Por qué el coco se llama coco?",
+    "formato": "cartel",
+    "voz": "lorena",
+    "fuente": "Wikipedia, «Cocos nucifera»",
+    "segs": [
+        {
+            "voz": "¿Por qué el coco se llama así?",
+            "grande": "El origen del nombre",
+            "cifra": "",
+            "toma": {
+                "url": "https://upload.wikimedia.org/wikipedia/commons/3/37/Brick_of_coco_coir_%28cutout%29.png",
+                "credito": "Foto: MatiasMiika (CC BY)",
+                "tipo": "img"
+            }
+        },
+        {
+            "voz": "Marineros portugueses vieron la cara de un monstruo en la fruta.",
+            "grande": "Parece un monstruo",
+            "cifra": "",
+            "toma": {
+                "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/-i---i-_%2839707689464%29.jpg/1920px--i---i-_%2839707689464%29.jpg",
+                "credito": "Foto: Vinnie Cartabiano (CC BY)",
+                "tipo": "img"
+            }
+        },
+        {
+            "voz": "Botánicamente no es una nuez, sino una drupa de dos kilos y medio.",
+            "grande": "No es una nuez",
+            "cifra": "2.5 kg",
+            "toma": {
+                "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/9750Foods_Fruits_Baliuag_Bulacan_Philippines_38.jpg/1920px-9750Foods_Fruits_Baliuag_Bulacan_Philippines_38.jpg",
+                "credito": "Foto: Judgefloro (dominio público)",
+                "tipo": "img"
+            }
+        },
+        {
+            "voz": "Viajan grandes distancias flotando en el mar y conservan su capacidad de germinar.",
+            "grande": "Viajeros del mar",
+            "cifra": "",
+            "toma": {
+                "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Cart_and_coconuts%2C_Srirangapatna_%2851057109231%29.jpg/1920px-Cart_and_coconuts%2C_Srirangapatna_%2851057109231%29.jpg",
+                "credito": "Foto: Emilien Lebourgeois (dominio público)",
+                "tipo": "img"
+            }
+        },
+        {
+            "voz": "¿Te imaginabas que cruzaban todo el océano flotando?",
+            "grande": "¿Cómo viajan?",
+            "cifra": "",
+            "toma": {
+                "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Coconut_%26_Thalassia_seagrass_on_marine_beach_%28Captiva_Island%2C_Florida%2C_USA%29_%2826076621771%29.jpg/1920px-Coconut_%26_Thalassia_seagrass_on_marine_beach_%28Captiva_Island%2C_Florida%2C_USA%29_%2826076621771%29.jpg",
+                "credito": "Foto: James St. John (CC BY)",
+                "tipo": "img"
+            }
+        }
+    ]
+}
