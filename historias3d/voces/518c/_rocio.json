@@ -1,0 +1,20 @@
+{
+ "_ref": [
+  "banco",
+  "rocio"
+ ],
+ "821": {
+  "mos": 4.469,
+  "viva": 3.75,
+  "texto": 1.0,
+  "oye": " Echó pintura blanca en la licuadora de su cocina y a darle vueltas.",
+  "dur": 4.93
+ },
+ "822": {
+  "mos": 4.35,
+  "viva": 4.12,
+  "texto": 1.0,
+  "oye": " Con un pincel tapaba la letra mala y la hoja quedaba como nueva.",
+  "dur": 5.02
+ }
+}
