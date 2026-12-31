@@ -68,7 +68,7 @@ function uocu_hoja() {
         if (function_exists('uomr_cuentas')) { $M = uomr_cuentas($u); if ($M) { array_unshift($A, array('sobre', 'Comentarios por aprobar', $H('/moderar/'), $M['com'][2])); } foreach ($M as $k => $q) { if ($k !== 'com' && $k !== 'sal' && $q[2]) { $A[] = array('act', $q[0], $q[1], $q[2]); } } }
         if (function_exists('uocola_url') && !get_option('uocola_off')) { $A[] = array('sobre', 'Cola para compartir', uocola_url()); }
         if (!get_option('uocvoz_off')) { $A[] = array('camp', 'Voz de Claude', admin_url('admin-ajax.php?action=uocvoz')); }
-        array_push($A, array('act', 'Sala de videos', $H('/sala-videos/'), $M['sal'][2] ?? 0), array('aju', 'Panel del sitio', admin_url()));
+        array_push($A, array('act', 'Estudio de videos', $H('/estudio/')), array('act', 'Sala de videos', $H('/sala-videos/'), $M['sal'][2] ?? 0), array('aju', 'Panel del sitio', admin_url()));
         if (function_exists('uotrg_dueno') && uotrg_on() && uotrg_dueno()) { $A[] = array('regalo', 'Esconder tarjetas de regalo', $H('/panel-tarjetas/')); }
         if ($u === (int) get_option('uoapps_dueno', 1)) { array_splice($A, -1, 0, array(array('can', 'Centro de mando', 'https://admin.ultraofertas.mx/'))); } /* solo la cuenta de Sergio */
         $G = array_merge(array_slice($G, 0, 1), array('Solo administradores' => $A), array_slice($G, 1));
