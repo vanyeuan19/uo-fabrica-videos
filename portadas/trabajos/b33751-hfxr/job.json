@@ -1,0 +1,28 @@
+{
+    "estilo": "F",
+    "col": "#9a4a17",
+    "w": [
+        "IMPER",
+        "MEABLE",
+        "ZANTES"
+    ],
+    "wf": "IMPERMEABILIZANTES",
+    "sec": "Hogar y cocina",
+    "g": "Impermeabilizantes",
+    "tit": [
+        {
+            "e": "CALIFICACIÓN PROFECO",
+            "t": "Ocho de doce salieron excelentes"
+        },
+        {
+            "e": "PRUEBAS DE CALIDAD",
+            "t": "Analizaron absorción y resistencia al agua"
+        },
+        {
+            "e": "FALLAS COMUNES",
+            "t": "Algunos productos presentaron baja durabilidad"
+        }
+    ],
+    "imgs": [],
+    "foto": "foto.jpg"
+}
