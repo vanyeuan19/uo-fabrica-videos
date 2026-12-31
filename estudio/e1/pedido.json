@@ -1,6 +1,6 @@
 {
     "id": "e1",
-    "v": 1,
+    "v": 2,
     "titulo": "¿Por qué el pulpo tiene tres corazones?",
     "formato": "tomas",
     "voz": "rodri",
@@ -21,8 +21,8 @@
             "grande": "Corazones branquiales",
             "cifra": "",
             "toma": {
-                "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Campagne_CALSUB_-_Poulpe_gonflant_au_contact_de_la_pince_de_la_Cyana_%28Ifremer_00544-65612_-_12057%29.jpg/1920px-Campagne_CALSUB_-_Poulpe_gonflant_au_contact_de_la_pince_de_la_Cyana_%28Ifremer_00544-65612_-_12057%29.jpg",
-                "credito": "Foto: null (CC BY)",
+                "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/B%E1%BA%A1ch_tu%E1%BB%99c_Vi%E1%BB%87t_Nam_t%E1%BA%A1i_qu%C3%A1n_R%E1%BA%A1n_Bi%E1%BB%83n_n%C4%83m_2016_%281%29.jpg/1920px-B%E1%BA%A1ch_tu%E1%BB%99c_Vi%E1%BB%87t_Nam_t%E1%BA%A1i_qu%C3%A1n_R%E1%BA%A1n_Bi%E1%BB%83n_n%C4%83m_2016_%281%29.jpg",
+                "credito": "Foto: Phương Huy (thảo luận) (dominio público)",
                 "tipo": "img"
             }
         },
@@ -31,8 +31,8 @@
             "grande": "Sangre espesa",
             "cifra": "",
             "toma": {
-                "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Campagne_CALSUB_-_Poulpe_gonflant_au_contact_de_la_pince_de_la_Cyana_%28Ifremer_00544-65612_-_31722%29.jpg/1920px-Campagne_CALSUB_-_Poulpe_gonflant_au_contact_de_la_pince_de_la_Cyana_%28Ifremer_00544-65612_-_31722%29.jpg",
-                "credito": "Foto: null (CC BY)",
+                "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/%22Great_is_my_knowledge_of_the_monster_that_writhes_in_the_ocean%27s_depths%22_%2884.XM.638.14_%40_Getty_Museum%29.jpg/1920px-%22Great_is_my_knowledge_of_the_monster_that_writhes_in_the_ocean%27s_depths%22_%2884.XM.638.14_%40_Getty_Museum%29.jpg",
+                "credito": "Foto: Edward S. Curtis (dominio público)",
                 "tipo": "img"
             }
         },
@@ -41,9 +41,9 @@
             "grande": "Corazón inactivo",
             "cifra": "",
             "toma": {
-                "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Campagne_CALSUB_-_Poulpe_gonflant_au_contact_de_la_pince_de_la_Cyana_%28Ifremer_00544-65612_-_34539%29.jpg/1920px-Campagne_CALSUB_-_Poulpe_gonflant_au_contact_de_la_pince_de_la_Cyana_%28Ifremer_00544-65612_-_34539%29.jpg",
-                "credito": "Foto: null (CC BY)",
-                "tipo": "img"
+                "url": "https://upload.wikimedia.org/wikipedia/commons/c/c9/An_octopus_is_visiting_the_EMSO-Mol%C3%A8ne_observatory_%28Ifremer_00384-49520%29.webm",
+                "credito": "Video: Frauke Klingelhoefer / Louis Géli (CC BY)",
+                "tipo": "video"
             }
         },
         {
@@ -51,8 +51,8 @@
             "grande": "Corazón detenido",
             "cifra": "",
             "toma": {
-                "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Campagne_CALSUB_-_Poulpe_gonflant_au_contact_de_la_pince_de_la_Cyana_%28Ifremer_00544-65612_-_34537%29.jpg/1920px-Campagne_CALSUB_-_Poulpe_gonflant_au_contact_de_la_pince_de_la_Cyana_%28Ifremer_00544-65612_-_34537%29.jpg",
-                "credito": "Foto: null (CC BY)",
+                "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/B%E1%BA%A1ch_tu%E1%BB%99c_Vi%E1%BB%87t_Nam_t%E1%BA%A1i_qu%C3%A1n_R%E1%BA%A1n_Bi%E1%BB%83n_n%C4%83m_2016_%282%29.jpg/1920px-B%E1%BA%A1ch_tu%E1%BB%99c_Vi%E1%BB%87t_Nam_t%E1%BA%A1i_qu%C3%A1n_R%E1%BA%A1n_Bi%E1%BB%83n_n%C4%83m_2016_%282%29.jpg",
+                "credito": "Foto: Phương Huy (thảo luận) (dominio público)",
                 "tipo": "img"
             }
         }
