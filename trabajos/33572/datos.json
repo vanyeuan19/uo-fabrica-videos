@@ -1,0 +1,76 @@
+{
+    "id": 33572,
+    "marca": "OFICHIDO",
+    "modelo": "Impresora Térmica 58mm",
+    "antes": 1498.5,
+    "precio": 379.42,
+    "color": "#3fb6ff",
+    "voz": "Kore",
+    "pie": "#Publicidad · Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/ultraofertas.mx\/wp-content\/uploads\/2026\/12\/D_NQ_NP_938992-MLA117946115353_092026-F.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Imprimes recibos sin cables?",
+            "voz": "¿Imprimes recibos sin cables desde tu celular?",
+            "sub": "¿Imprimes recibos sin cables desde tu celular?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_0.jpg",
+            "rotulo": "Impresora Térmica 58mm",
+            "detalle": "Bluetooth y USB con 6 rollos incluidos",
+            "voz": "Conoce la impresora térmica OFICHIDO de cincuenta y ocho milímetros, perfecta para pequeños negocios y emprendedores en México.",
+            "sub": "Conoce la impresora térmica OFICHIDO de 58 mm, perfecta para pequeños negocios y emprendedores en México."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_0.jpg",
+            "specs": [
+                [
+                    "",
+                    "Conexión dual",
+                    "Usa Bluetooth o cable USB según tu equipo"
+                ],
+                [
+                    "",
+                    "Sin tinta",
+                    "Tecnología térmica directa sin cartuchos"
+                ],
+                [
+                    "",
+                    "Lista para usarse",
+                    "Incluye 6 rollos de papel térmico"
+                ]
+            ],
+            "voz": "Conéctala por Bluetooth o USB. No usa cartuchos de tinta. Incluye seis rollos para empezar de inmediato.",
+            "sub": "Conéctala por Bluetooth o USB. No usa cartuchos de tinta. Incluye 6 rollos para empezar de inmediato."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Negocios",
+                "Entradas",
+                "Recibos"
+            ],
+            "voz": "Es ideal para imprimir entradas y comprobantes sin buscar consumibles por separado. Consíguela en UltraOfertas.",
+            "sub": "Es ideal para imprimir entradas y comprobantes sin buscar consumibles por separado. Consíguela en UltraOfertas."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba mil cuatrocientos noventa y nueve pesos. Hoy está en trescientos setenta y nueve pesos. Te ahorras mil ciento diecinueve.",
+            "sub": "Antes $1,499. Hoy $379. Te ahorras $1,119."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
