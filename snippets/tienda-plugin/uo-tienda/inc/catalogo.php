@@ -19,24 +19,26 @@ add_action('template_redirect', function () {
     if (is_page(array_keys(uotc_vistas()))) { $v = get_post_field('post_name', get_queried_object_id()); }
     elseif (is_product_category()) { $v = 'cat'; $cat = get_queried_object(); }
     elseif (is_search()) { $v = 'buscar'; $q = get_search_query(false); }
+    /* /mismo-envio/?con=ID: todo lo que viaja en el mismo paquete que ese producto */
+    if ($v === '' && trim((string) wp_parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH), '/') === 'mismo-envio') { $c = (int) ($_GET['con'] ?? 0); if (!$c || get_post_type($c) !== 'product' || get_post_status($c) !== 'publish' || !function_exists('uop_jun_ids') || !uop_jun_ids($c)) { wp_safe_redirect(uot_url('catalogo')); exit; } $v = 'junto'; add_filter('pre_get_document_title', function () { return 'Todo lo que cabe en un solo envío'; }, 99); add_filter('wp_robots', 'wp_robots_no_robots'); global $wp_query; $wp_query->is_404 = false; }
     if ($v === '') { return; }
     status_header(200); get_header(); uotc_render($v, $cat, $q); get_footer(); exit;
 }, 8);
 
 function uotc_render($v, $cat, $q) {
-    $vis = uotc_vistas(); $pag = max(1, (int) ($_GET['pag'] ?? 1)); $or = sanitize_key($_GET['orden'] ?? ''); $min = max(0, (int) ($_GET['min'] ?? 0)); $max = max(0, (int) ($_GET['max'] ?? 0)); $en = sanitize_title(wp_unslash($_GET['en'] ?? ''));
+    $vis = uotc_vistas(); $con = $v === 'junto' ? (int) $_GET['con'] : 0; if ($con) { $vis['junto'] = array('Todo esto cabe en un solo envío', 'Sale de la misma bodega que «' . get_the_title($con) . '». Agrega varios y pagas ' . uop_pesos(uop_cfg('env_tarifa')) . ' de envío una sola vez.'); } $pag = max(1, (int) ($_GET['pag'] ?? 1)); $or = sanitize_key($_GET['orden'] ?? ''); $min = max(0, (int) ($_GET['min'] ?? 0)); $max = max(0, (int) ($_GET['max'] ?? 0)); $en = sanitize_title(wp_unslash($_GET['en'] ?? ''));
     $a = array('status' => 'publish', 'limit' => 24, 'page' => $pag, 'paginate' => true, 'orderby' => 'date', 'order' => 'DESC', 'visibility' => 'catalog');
     if ($or === 'menor' || $or === 'mayor') { $a['orderby'] = 'meta_value_num'; $a['meta_key'] = '_price'; $a['order'] = $or === 'menor' ? 'ASC' : 'DESC'; }
     if ($cat) { $a['category'] = array($cat->slug); } elseif ($en) { $a['category'] = array($en); }
     if ($q !== '') { $a['s'] = $q; }
-    $vacio = false;
+    $vacio = false; if ($con) { $a['include'] = array_merge(array($con), uop_jun_ids($con)); if (!$or) { $a['orderby'] = 'include'; } }
     if ($v === 'ofertas-del-dia') { $s = wc_get_product_ids_on_sale(); if ($s) { $a['include'] = $s; } else { $vacio = true; } }
     if ($v === 'mas-vendidos' && !$or) { $a['orderby'] = 'meta_value_num'; $a['meta_key'] = 'total_sales'; $a['order'] = 'DESC'; if (!uot_vendidos(1)) { $vacio = true; } }
     if ($min || $max) { $a['uot_rango'] = array($min, $max ?: 9999999); }
     $r = $vacio ? null : wc_get_products($a); $ps = $r ? uot_ok($r->products) : array(); $tot = $r ? (int) $r->total : 0; $pags = $r ? (int) $r->max_num_pages : 0;
     $tit = $cat ? $cat->name : ($v === 'buscar' ? 'Resultados de «' . $q . '»' : $vis[$v][0]); $sub = $cat ? wp_strip_all_tags($cat->description) : ($v === 'buscar' ? '' : $vis[$v][1]);
-    $img = $cat && is_file(dirname(__DIR__) . '/assets/cat-' . $cat->slug . '.webp') ? uot_art('cat-' . $cat->slug . '.webp') : ($v !== 'buscar' && !$cat ? uot_art('ancho.webp') : '');
-    $base = strtok(esc_url_raw(home_url(add_query_arg(array()))), '?'); $keep = $v === 'buscar' ? array('s' => $q, 'post_type' => 'product') : array();
+    $img = $cat && is_file(dirname(__DIR__) . '/assets/cat-' . $cat->slug . '.webp') ? uot_art('cat-' . $cat->slug . '.webp') : ($v !== 'buscar' && !$cat && !$con ? uot_art('ancho.webp') : '');
+    $base = strtok(esc_url_raw(home_url(add_query_arg(array()))), '?'); $keep = $v === 'buscar' ? array('s' => $q, 'post_type' => 'product') : ($con ? array('con' => $con) : array());
     ?>
 <div class="ut ut-cat">
   <nav class="ut-miga" aria-label="Ruta"><a href="<?php echo esc_url(home_url('/')); ?>">Tienda</a> <span>/</span> <?php echo esc_html($tit); ?></nav>
