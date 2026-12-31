@@ -1,0 +1,30 @@
+{
+    "estilo": "D",
+    "col": "#9a4a17",
+    "w": [
+        "COCI",
+        "NA"
+    ],
+    "wf": "COCINA",
+    "sec": "Hogar y cocina",
+    "g": "Cocina por menos de $1,000",
+    "tit": [
+        {
+            "e": "CAFETERA CON MOLINO",
+            "t": "Café recién molido todas las mañanas"
+        },
+        {
+            "e": "HORNO TOSTADOR",
+            "t": "Ideal para guisos sopas y pan"
+        },
+        {
+            "e": "RECIPIENTES",
+            "t": "Prepara tu comida de la semana"
+        }
+    ],
+    "imgs": [
+        "p1.jpg",
+        "p2.jpg",
+        "p3.jpg"
+    ]
+}
