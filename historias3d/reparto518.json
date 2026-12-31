@@ -1,0 +1,85 @@
+{
+ "id": "518",
+ "personajes": {
+  "rocio": {
+   "banco": "rocio",
+   "voz": "",
+   "muestra": "Oiga, vecina, ¿ya supo? ¡Que pintaron la casa de la esquina de morado! ¡Morado! No, si yo no digo nada, nomás digo.",
+   "viveza": 5.0,
+   "frases": {
+    "801": "Oiga, ¿ya supo? ¡Esta señora se hizo millonaria por escribir mal!",
+    "802": "Dallas, años cincuenta. Betty Graham era secretaria en un banco.",
+    "803": "Se equivocaba en la máquina de escribir... ¡y borrar era un relajo!",
+    "804": "Pero se acordó de los pintores: si se equivocan, ¡pintan encima!",
+    "805": "Agarró pintura blanca, la licuadora de su cocina... ¡y a mezclar!",
+    "806": "Con un pincelito tapaba el error, y la hoja quedaba como nueva.",
+    "807": "Su hijo y sus amigos le llenaban los frasquitos.",
+    "808": "¿Y en el banco? ¡La corrieron! Por dedicarle tanto tiempo a su invento.",
+    "809": "Años después vendió su empresa... ¡en más de cuarenta y siete millones de dólares!",
+    "810": "Yo por eso traigo mi cinta correctora: ¡escribo bien chueco!",
+    "811": "¿Y usted, qué hace cuando se equivoca?",
+    "812": "Uno: ¡lo tapo, y aquí no pasó nada!",
+    "813": "Dos: ¡arranco la hoja y empiezo otra!",
+    "814": "Somos UltraOfertas: buscamos ofertas y te avisamos gratis.",
+    "815": "¡Únete gratis a nuestros canales!"
+   },
+   "tono": {
+    "801": "gossiping, amazed",
+    "802": "storytelling, gossiping",
+    "803": "comic complaint",
+    "804": "discovering, happy",
+    "805": "excited, playful",
+    "806": "proud, explaining",
+    "807": "tender, amused",
+    "808": "scandalized, comic",
+    "809": "amazed, triumphant",
+    "810": "laughing",
+    "811": "friendly, curious",
+    "812": "mischievous",
+    "813": "comic, dramatic",
+    "814": "warm, friendly",
+    "815": "inviting, happy"
+   }
+  },
+  "ramiro": {
+   "banco": "ramiro",
+   "voz": "",
+   "muestra": "¡Quihubo, compadre! ¿Ya viste cómo viene el cielo? Hoy sí llueve, te lo firmo. Vamos metiendo los becerros, ándale.",
+   "viveza": 5.5,
+   "frases": {
+    "901": "¿El espejo más grande del mundo? ¡Lo vas pisando!",
+    "902": "Y no es de vidrio, compadre... ¡es de sal!",
+    "903": "Es el Salar de Uyuni, en Bolivia.",
+    "904": "Mide más de diez mil kilómetros cuadrados.",
+    "905": "¡Caben como siete Ciudades de México!",
+    "906": "Cuando llueve, le queda encima una capita de agua... ¡y ves el cielo abajo!",
+    "907": "Y es tan planito, que su altura cambia menos de un metro.",
+    "908": "Hasta los satélites lo usan... ¡para calibrarse!",
+    "909": "Allá te ves desde las botas hasta el sombrero.",
+    "910": "En mi casa agarro el espejito de mi hija... ¡y nomás me cabe el bigote!",
+    "911": "¿Tú qué harías en ese espejo gigante?",
+    "912": "Uno: ¡mil fotos!",
+    "913": "Dos: ¡bailar sobre el cielo!",
+    "914": "Somos UltraOfertas, la comunidad que comparte ofertas y cupones.",
+    "915": "¡Únete gratis a nuestros canales!"
+   },
+   "tono": {
+    "901": "amazed, intriguing",
+    "902": "surprised, comic",
+    "903": "proud, impressed",
+    "904": "impressed",
+    "905": "amazed",
+    "906": "wonder, excited",
+    "907": "explaining, impressed",
+    "908": "surprised, sharing a secret",
+    "909": "proud, relaxed",
+    "910": "laughing, comic",
+    "911": "friendly, curious",
+    "912": "happy",
+    "913": "joyful, laughing",
+    "914": "warm, friendly",
+    "915": "inviting, happy"
+   }
+  }
+ }
+}
