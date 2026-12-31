@@ -1,0 +1,31 @@
+{
+    "estilo": "G",
+    "col": "#9a4a17",
+    "w": [
+        "FREI",
+        "DORA",
+        "AIRE"
+    ],
+    "wf": "FREIDORA DE AIRE",
+    "sec": "Hogar y cocina",
+    "g": "Cómo elegir una freidora de aire",
+    "tit": [
+        {
+            "e": "Tamaño ideal",
+            "t": "¿De qué tamaño necesito mi freidora?"
+        },
+        {
+            "e": "Tipos de diseño",
+            "t": "¿Canasta, cristal u horno?"
+        },
+        {
+            "e": "Ahorro real",
+            "t": "¿Se ahorra aceite con este aparato?"
+        }
+    ],
+    "imgs": [
+        "p1.jpg",
+        "p2.jpg",
+        "p3.jpg"
+    ]
+}
