@@ -64,6 +64,6 @@ jobs:
           import json,os,re
           t=open('/tmp/r.txt').read() if os.path.exists('/tmp/r.txt') else ''
           m=re.findall(r'(?:VOZ|TOMA|REVISIÓN): .*',t); os.makedirs('estudio/'+os.environ['I'],exist_ok=True)
-          json.dump({'id':os.environ['I'],'error':(m[-1] if m else (t.strip().split('\n')[-1] if t.strip() else 'no arrancó'))[:300]},open('estudio/%s/listo.json'%os.environ['I'],'w'),ensure_ascii=False)
+          v=json.load(open('estudio/%s/pedido.json'%os.environ['I']))['v'];json.dump({'id':os.environ['I'],'v':v,'error':(m[-1] if m else (t.strip().split('\n')[-1] if t.strip() else 'no arrancó'))[:300]},open('estudio/%s/listo.json'%os.environ['I'],'w'),ensure_ascii=False)
           P
           git add --sparse "estudio/$I/listo.json"; git commit -qm "Estudio: $I no salió"; for i in 1 2 3 4; do git push -q && break; git pull -q --rebase; sleep 4; done

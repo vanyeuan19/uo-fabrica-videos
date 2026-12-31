@@ -11,7 +11,7 @@ B = f'{RZ}/estudio/{I}'; TM = f'/tmp/est-{I}'; os.makedirs(TM, exist_ok=True)
 P = json.load(open(B + '/pedido.json', encoding='utf-8')); S = P['segs']; F = 30
 CIERRE = 'Y si te gustó, únete gratis a nuestros canales, en ultraofertas punto eme equis, diagonal canales.'
 S.append({'voz': CIERRE, 'grande': '', 'cifra': ''})
-DOM = r'(^|\.)(wikimedia\.org|nasa\.gov|staticflickr\.com|rawpixel\.com|stocksnap\.io|cdn\.stocksnap\.io|openverse\.org|smugmug\.com|clevelandart\.org|si\.edu|metmuseum\.org|ultraofertas\.mx)$'
+DOM = r'(^|\.)(wikimedia\.org|nasa\.gov|staticflickr\.com|rawpixel\.com|stocksnap\.io)$'
 
 
 def voces():
@@ -107,8 +107,8 @@ def video():
     z = json.loads(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'stream=codec_type,width,height:format=duration,size', '-of', 'json', out], capture_output=True, text=True, check=True).stdout)
     dur = float(z['format']['duration']); assert abs(dur - D) < .7 and {'video', 'audio'} <= {x['codec_type'] for x in z['streams']}, 'REVISIÓN: el video no quedó completo'
     n = subprocess.run(['ffmpeg', '-v', 'info', '-i', out, '-vf', 'blackdetect=d=0.4:pix_th=0.05', '-an', '-f', 'null', '-'], capture_output=True, text=True).stderr.count('black_start'); assert not n, 'REVISIÓN: hay partes en negro'
-    os.makedirs(f'{RZ}/sala/p', exist_ok=True); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', out, '-frames:v', '1', '-vf', 'scale=540:-2', '-q:v', '4', f'{RZ}/sala/p/{I}.jpg'], check=True)
-    json.dump({'id': I, 'seg': round(dur), 'mb': round(int(z['format']['size']) / 1e6, 1), 'voz': P['voz'], 'formato': P['formato']}, open(B + '/listo.json', 'w'))
+    os.makedirs(f'{RZ}/sala/p', exist_ok=True); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', out, '-frames:v', '1', '-vf', 'scale=1080:-2', '-q:v', '5', f'{RZ}/sala/p/{I}.jpg'], check=True)
+    json.dump({'id': I, 'v': int(P.get('v', 1)), 'seg': round(dur), 'mb': round(int(z['format']['size']) / 1e6, 1), 'voz': P['voz'], 'formato': P['formato']}, open(B + '/listo.json', 'w'))
     sala()
 
 
