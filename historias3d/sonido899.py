@@ -38,7 +38,7 @@ def pulso(a,b,g0,g1,sube):
         for q in range(4):put(mus,pluc((45,52,57,60,57,52,55,59)[(i*4+q)%8]+sube*int(k*3.99)+12,.2),t+q*.12,.06*(.5+k),.4*(-1)**q)
         t+=.48;i+=1
 mix=lambda a,b,k:a+(b-a)*k
-m4=J['G'][3][0]+(J['G'][3][1]-J['G'][3][0])*.56
+m4=J['M']['picada']
 pulso(.05,CO[1]-.2,.28,.34,0);pulso(m4,CO[5],.26,.36,1);pulso(CO[6],CO[7]-.1,.3,.42,2)
 # nana final
 for i,m in enumerate((76,79,84,83,79,76,74,79,72)):put(mus,camp(m,2.5),CO[9]+.3+i*.72,.05,.3*(-1)**i)
@@ -49,21 +49,21 @@ en=tramo(0,CO[1],.8,1)+tramo(m4,CO[5]+.2,.5,1)+tramo(CO[5]+.2,CO[6],.25,.9)+tram
 trem=1+.25*np.sin(2*np.pi*3.1*T)+.2*np.sin(2*np.pi*5.7*T+1);viento=(v*.20+v2*.12*en)*en*trem;fx[:,0]+=viento*(1+.3*np.sin(T*2));fx[:,1]+=viento*(1-.3*np.sin(T*2))
 # planetas y cometa que pasan
 du=CO[5]-CO[4]
-for u,p,k in((.13,.6,700),(.42,-.6,900),(.55,0,3200),(.72,-.4,700),(.85,.5,1500)):put(fx,paso(1.1,k),CO[4]+u*du-.55,.75,p)
+for u,p,k in((.13,.6,700),(.42,-.6,900),((J['M']['planetas']+.95-CO[4])/du,0,3200),(.72,-.4,700),(.85,.5,1500)):put(fx,paso(1.1,k),CO[4]+u*du-.55,.75,p)
 for c in(CO[1],CO[2],CO[3],CO[7]):put(fx,paso(.6,2600),c-.3,.5)
 put(fx,paso(1.2,5000),CO[6]-.6,.8)
 # grillos de noche y pasos
 gr=np.sin(2*np.pi*4300*T)*(np.sin(2*np.pi*26*T)>.2)*(np.sin(2*np.pi*1.15*T)>.1)
 for a,b in((CO[1],CO[2]-.1),(P+.6,CO[9]-.1)):fx+=(lp(gr,9000)*tramo(a,b,.014,.014,.3))[:,None]
-q=J['G'][1];qs=q[0]+(q[1]-q[0])*.72;t=CO[1]+.2
+q=J['G'][1];qs=J['M']['dormido'];t=CO[1]+.2
 while t<qs-.4:x=tt(.12);put(fx,np.sin(2*np.pi*95*x)*np.exp(-x*45)+lp(rng.normal(size=len(x)),1400)*np.exp(-x*70)*.5,t,.3);t+=.5
 # de regreso al cuerpo: absorbe y golpe
 x=tt(P-CO[8]+.05);put(fx,bp(rng.normal(size=len(x)),500,3500)*(x/x[-1])**2+.3*np.sin(2*np.pi*(180*x+260*x*x/x[-1]))*(x/x[-1])**2,CO[8]-.03,.5)
 x=tt(1.8);put(fx,np.sin(2*np.pi*(58*x-8*x*x))*np.exp(-x*4)+lp(rng.normal(size=len(x)),500)*np.exp(-x*6)*1.8,P,.75);[put(fx,camp(m,1.6),P+.02,.05,p) for m,p in((88,-.4),(93,.4))]
-x=tt(.16);lat=np.sin(2*np.pi*(62*x+3*(1-np.exp(-x*40))))*np.exp(-x*22);t=P+.7
+x=tt(.16);lat=np.sin(2*np.pi*(62*x+3*(1-np.exp(-x*40))))*np.exp(-x*22);t=J['M']['corazon']-.1
 while t<CO[9]-.15:put(fx,lat,t,.62);put(fx,lat,t+.17,.42);t+=.466
 # títulos y ronquido suave
-for t in(.05,CO[1]+.1,m4,CO[4]+.05,CO[4]+du*.42,CO[4]+du*.7,CO[6]+.1,CO[7]+.12):x=tt(.13);put(fx,np.sin(2*np.pi*(240*x+300*x*x))*np.exp(-x*32),t,.22)
+for t in(.05,CO[1]+.1,m4,J['M']['planetas'],J['M']['planetas']+.62,J['M']['planetas']+1.3,CO[6]+.1,J['M']['techos'],J['M']['calle'],J['M']['yo'],J['M']['ocho']):x=tt(.13);put(fx,np.sin(2*np.pi*(240*x+300*x*x))*np.exp(-x*32),t,.22)
 t=FIN+.4
 put(fx,camp(84,1.5),FIN+.15,.07);put(fx,camp(91,1.5),FIN+.27,.06)
 voz=np.zeros(N)
