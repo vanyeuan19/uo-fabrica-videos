@@ -1,0 +1,60 @@
+{
+    "id": "e1",
+    "v": 1,
+    "titulo": "¿Por qué el pulpo tiene tres corazones?",
+    "formato": "tomas",
+    "voz": "rodri",
+    "fuente": "Wikipedia, «Octopoda»",
+    "segs": [
+        {
+            "voz": "¿Por qué un pulpo tiene tres corazones?",
+            "grande": "Tres corazones",
+            "cifra": "",
+            "toma": {
+                "url": "https://live.staticflickr.com/65535/50285971848_0506a1be7f_b.jpg",
+                "credito": "Foto: paologmb (CC BY)",
+                "tipo": "img"
+            }
+        },
+        {
+            "voz": "Dos son para las branquias y uno bombea todo.",
+            "grande": "Corazones branquiales",
+            "cifra": "",
+            "toma": {
+                "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Campagne_CALSUB_-_Poulpe_gonflant_au_contact_de_la_pince_de_la_Cyana_%28Ifremer_00544-65612_-_12057%29.jpg/1920px-Campagne_CALSUB_-_Poulpe_gonflant_au_contact_de_la_pince_de_la_Cyana_%28Ifremer_00544-65612_-_12057%29.jpg",
+                "credito": "Foto: null (CC BY)",
+                "tipo": "img"
+            }
+        },
+        {
+            "voz": "Su sangre espesa exige mucha presión.",
+            "grande": "Sangre espesa",
+            "cifra": "",
+            "toma": {
+                "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Campagne_CALSUB_-_Poulpe_gonflant_au_contact_de_la_pince_de_la_Cyana_%28Ifremer_00544-65612_-_31722%29.jpg/1920px-Campagne_CALSUB_-_Poulpe_gonflant_au_contact_de_la_pince_de_la_Cyana_%28Ifremer_00544-65612_-_31722%29.jpg",
+                "credito": "Foto: null (CC BY)",
+                "tipo": "img"
+            }
+        },
+        {
+            "voz": "Al nadar, su corazón principal se detiene por completo.",
+            "grande": "Corazón inactivo",
+            "cifra": "",
+            "toma": {
+                "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Campagne_CALSUB_-_Poulpe_gonflant_au_contact_de_la_pince_de_la_Cyana_%28Ifremer_00544-65612_-_34539%29.jpg/1920px-Campagne_CALSUB_-_Poulpe_gonflant_au_contact_de_la_pince_de_la_Cyana_%28Ifremer_00544-65612_-_34539%29.jpg",
+                "credito": "Foto: null (CC BY)",
+                "tipo": "img"
+            }
+        },
+        {
+            "voz": "¿Te imaginas nadar con el corazón detenido?",
+            "grande": "Corazón detenido",
+            "cifra": "",
+            "toma": {
+                "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Campagne_CALSUB_-_Poulpe_gonflant_au_contact_de_la_pince_de_la_Cyana_%28Ifremer_00544-65612_-_34537%29.jpg/1920px-Campagne_CALSUB_-_Poulpe_gonflant_au_contact_de_la_pince_de_la_Cyana_%28Ifremer_00544-65612_-_34537%29.jpg",
+                "credito": "Foto: null (CC BY)",
+                "tipo": "img"
+            }
+        }
+    ]
+}
