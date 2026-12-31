@@ -1,5 +1,5 @@
 /**
- * UO-AVISOS-VIDEOS v1.0.1 (31 dic 2026) · Aviso a Sergio cuando un video ya salió en las redes, con el enlace para verlo.
+ * UO-AVISOS-VIDEOS v1.0.2 (31 dic 2026) · Aviso a Sergio cuando un video ya salió en las redes, con el enlace para verlo.
  * Sergio (31 dic, 11:38): «¿hay alguna forma de que en mi perfil de admin me avises cuando los videos se suban a las plataformas… y que me des el link?». 11:40: «eso es solo para administradores… que cuando yo le haga clic me mande a ver el video… y yo pueda confirmar que estén publicados».
  * - Cada 5 min lee lo último de Instagram, Facebook y Threads (solo lectura) y junta el mismo video en un solo registro. Telegram, WhatsApp, TikTok y YouTube salen de los registros del sitio.
  * - Un aviso por video (campana y teléfono, sin sonar de noche). Si YouTube lo recibe horas después, va otro aviso solo de YouTube.
@@ -60,7 +60,7 @@ function uovp_paso() {
 }
 /* ---------- el aviso ---------- */
 function uovp_texto($a) { $p = explode('_', (string) $a, 2); $v = uovp_todo()[$p[1] ?? ''] ?? null; if (!$v) { return null; } $N = uovp_redes(); $R = array_values(array_intersect_key($N, $v['r'])); $z = count($R) > 1 ? implode(', ', array_slice($R, 0, -1)) . ' y ' . end($R) : ($R[0] ?? '');
-    return array($p[0] === 'y' ? 'Ya está en YouTube' : 'Ya salió un video', '«' . $v['n'] . '»' . ($p[0] === 'y' ? '' : ' en ' . $z), home_url('/videos-publicados/?v=' . rawurlencode($p[1]))); }
+    return array($p[0] === 'y' ? 'Ya está en YouTube' : 'Ya salió un video', (strpos($v['n'], '«') === false ? '«' . $v['n'] . '»' : $v['n']) . ($p[0] === 'y' ? '' : ' en ' . $z), home_url('/videos-publicados/?v=' . rawurlencode($p[1]))); }
 function uovp_avisa($L) {
     global $wp_filter; foreach (uovp_quien() as $u) { if (!user_can($u, 'manage_options')) { continue; }
         foreach ($L as $a) { if (!function_exists('bp_notifications_add_notification')) { break; } $h = 'bp_notification_after_save'; $g = $wp_filter[$h] ?? null; if ($g) { unset($wp_filter[$h]); } /* el complemento de avisos mandaría otro push igual */
