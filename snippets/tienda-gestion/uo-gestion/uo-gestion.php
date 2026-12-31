@@ -2,12 +2,12 @@
 /**
  * Plugin Name: UO Gestión de la tienda
  * Description: Vendedores (solicitud, verificación, prueba, límites, señales de fraude), pedidos, envíos, proveedor, dinero y panel único de Sergio (/panel-tienda/). Código propio sobre WooCommerce y Dokan Lite; no copia nada de Dokan Pro. Repo vanyeuan19/uo-fabrica-videos, snippets/tienda-gestion.
- * Version: 2.0.0
+ * Version: 2.1.0
  * Author: UltraOfertas
  * Escotilla: opción uog_off = 1.
  */
 if (!defined('ABSPATH')) { exit; }
-define('UOG_V', '2.0.0');
+define('UOG_V', '2.1.0');
 define('UOG_PRIV', dirname(untrailingslashit(ABSPATH)) . '/tienda-privado'); // fuera del sitio público
 
 function uog_on() { return !get_option('uog_off') && function_exists('WC') && function_exists('dokan_is_user_seller'); }
@@ -50,7 +50,7 @@ function uog_limpia($t, &$tocado = false) {
     $n = preg_replace(array('/[\w.+-]+\s?@\s?[\w-]+\s?\.\s?\w{2,}/u', '~(https?://|www\.)\S+~iu', '/(?<![\d#])(?:\+?\d[\s().-]?){10,13}(?!\d)/u', '/\b(whats?app|wsp|telegram|fuera de la (página|tienda))\b/iu'), '[dato oculto]', $t);
     $tocado = $n !== $t; return $n;
 }
-foreach (array('estilo', 'solicitud', 'control', 'pedidos', 'pagos', 'vendedor', 'panel', 'app') as $f) { require_once __DIR__ . '/inc/' . $f . '.php'; }
+foreach (array('estilo', 'solicitud', 'control', 'pedidos', 'pagos', 'vendedor', 'panel', 'app', 'listo') as $f) { require_once __DIR__ . '/inc/' . $f . '.php'; }
 
 /* Página real para cada parte pública (una sola vez). */
 add_action('init', function () {
