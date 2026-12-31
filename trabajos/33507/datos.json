@@ -1,0 +1,78 @@
+{
+    "id": 33507,
+    "marca": "DJI",
+    "modelo": "DJI Mini 3",
+    "antes": 13499,
+    "precio": 5513.61,
+    "color": "#ff3d7f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/31HZJJ9LHNL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31UeGaD74LL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41uAH-zz2tL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas un dron resistente?",
+            "voz": "¿Buscas un dron resistente para tus vuelos?",
+            "sub": "¿Buscas un dron resistente para tus vuelos?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "DJI Mini 3",
+            "detalle": "Materiales de calidad y resistencia",
+            "voz": "Este es el dron de la marca DJI, ideal para quienes buscan calidad en sus recorridos aéreos.",
+            "sub": "Este es el dron de la marca DJI, ideal para quienes buscan calidad en sus recorridos aéreos."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Fabricación",
+                    "Materiales de calidad"
+                ],
+                [
+                    "",
+                    "Resistencia",
+                    "Resistencia duradera"
+                ],
+                [
+                    "",
+                    "Marca",
+                    "DJI original"
+                ]
+            ],
+            "voz": "Cuenta con materiales de calidad. Ofrece una resistencia duradera. Es de la marca DJI.",
+            "sub": "Cuenta con materiales de calidad. Ofrece una resistencia duradera. Es de la marca DJI."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Exteriores",
+                "Vuelos",
+                "Drones"
+            ],
+            "voz": "Conviene comprarlo porque la marca DJI garantiza una excelente calidad y resistencia para tus actividades.",
+            "sub": "Conviene comprarlo porque la marca DJI garantiza una excelente calidad y resistencia para tus actividades."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba trece mil cuatrocientos noventa y nueve pesos. Hoy está en cinco mil quinientos catorce pesos. Te ahorras siete mil novecientos ochenta y cinco.",
+            "sub": "Antes $13,499. Hoy $5,514. Te ahorras $7,985."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
