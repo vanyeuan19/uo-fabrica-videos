@@ -2,12 +2,12 @@
 /**
  * Plugin Name: UO Proveedores
  * Description: Importar, poner precio, vigilar y pedir productos de AliExpress y Dropi para la tienda UltraOfertas. Código propio, sin límite de productos. Panel: /panel-proveedores/. Repo vanyeuan19/uo-fabrica-videos, snippets/tienda-proveedores.
- * Version: 1.1.0
+ * Version: 1.2.0
  * Author: UltraOfertas
  * Escotilla: opción uop_off = 1.
  */
 if (!defined('ABSPATH')) { exit; }
-define('UOP_V', '1.1.0');
+define('UOP_V', '1.2.0');
 function uop_on() { return !get_option('uop_off') && function_exists('WC'); }
 function uop_cfg($k = null) {
     $d = array(
