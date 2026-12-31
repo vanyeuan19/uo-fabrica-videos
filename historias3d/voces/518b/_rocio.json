@@ -1,0 +1,34 @@
+{
+ "_ref": [
+  "banco",
+  "rocio"
+ ],
+ "805": {
+  "mos": 4.49,
+  "viva": 3.71,
+  "texto": 0.96,
+  "oye": " Agarró pintura blanca, la licuadora de su cocina.  Ya me es claro.",
+  "dur": 4.67
+ },
+ "806": {
+  "mos": 4.454,
+  "viva": 3.78,
+  "texto": 0.96,
+  "oye": " Con un pincelito tapaba el erode y la hoja quedaba como nueva.",
+  "dur": 4.08
+ },
+ "814": {
+  "mos": 4.251,
+  "viva": 4.2,
+  "texto": 0.968,
+  "oye": " Somos Ulta Ofetas, buscamos ofetas y te avisamos gratis.",
+  "dur": 5.38
+ },
+ "816": {
+  "mos": 4.376,
+  "viva": 4.85,
+  "texto": 1.0,
+  "oye": " En Ultra ofertas buscamos ofertas todos los días y las compartimos gratis.",
+  "dur": 5.57
+ }
+}
