@@ -1,0 +1,23 @@
+{
+ "id": "518b",
+ "personajes": {
+  "rocio": {
+   "banco": "rocio",
+   "voz": "",
+   "muestra": "Oiga, vecina, ¿ya supo? ¡Que pintaron la casa de la esquina de morado! ¡Morado! No, si yo no digo nada, nomás digo.",
+   "viveza": 5.0,
+   "frases": {
+    "805": "Agarró pintura blanca, la licuadora de su cocina... ¡y a mezclar!",
+    "806": "Con un pincelito tapaba el error, y la hoja quedaba como nueva.",
+    "814": "Somos UltraOfertas: buscamos ofertas y te avisamos gratis.",
+    "816": "En UltraOfertas buscamos ofertas todos los días, y las compartimos gratis."
+   },
+   "tono": {
+    "805": "excited, playful, clear diction",
+    "806": "proud, explaining, clear diction",
+    "814": "warm, friendly, clear diction",
+    "816": "warm, friendly, clear diction"
+   }
+  }
+ }
+}
