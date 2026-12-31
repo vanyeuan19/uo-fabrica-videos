@@ -1,0 +1,31 @@
+{
+    "estilo": "D",
+    "col": "#9a4a17",
+    "w": [
+        "HOGAR",
+        "POR",
+        "MENOS"
+    ],
+    "wf": "HOGAR",
+    "sec": "Hogar y cocina",
+    "g": "Hogar por menos de $500",
+    "tit": [
+        {
+            "e": "Ahorro",
+            "t": "Mejores productos por menos de quinientos"
+        },
+        {
+            "e": "Iluminación",
+            "t": "Más luz para tu baño"
+        },
+        {
+            "e": "Seguridad",
+            "t": "Cámara para la entrada de casa"
+        }
+    ],
+    "imgs": [
+        "p1.webp",
+        "p2.png",
+        "p3.jpg"
+    ]
+}
