@@ -1,0 +1,77 @@
+{
+    "plantilla": "top4",
+    "color": "#ffe600",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precios al momento de publicar; pueden cambiar.",
+    "tts": "gemini",
+    "voz_edge": "es-MX-DaliaNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "titulo": "TOP 4",
+            "detalle": "Relojes · Fin de Año",
+            "voz": "Las 4 mejores ofertas en relojes de este fin de año. Quédate hasta la número uno.",
+            "sub": "Las 4 mejores ofertas en relojes de este fin de año. Quédate hasta la número 1",
+            "kicker": "FIN DE AÑO"
+        },
+        {
+            "tipo": "item",
+            "n": 4,
+            "img": "img_0.jpg",
+            "nombre": "Reloj Armani Exchange Caballero Piel Café",
+            "antes": 3479,
+            "precio": 2246.13,
+            "pct": 35,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-10QQE",
+            "voz": "Número 4: Reloj Armani Exchange Caballero Piel Café, de 3,479 a 2,246 pesos.",
+            "sub": "Número 4: Reloj Armani Exchange Caballero Piel Café, de $3,479 a $2,246"
+        },
+        {
+            "tipo": "item",
+            "n": 3,
+            "img": "img_1.jpg",
+            "nombre": "Skechers SR6172 Rosencrans",
+            "antes": 699,
+            "precio": 449,
+            "pct": 36,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-10TH4",
+            "voz": "Número 3: Skechers Rosencrans, de 699 a 449 pesos.",
+            "sub": "Número 3: Skechers SR6172 Rosencrans, de $699 a $449"
+        },
+        {
+            "tipo": "item",
+            "n": 2,
+            "img": "img_2.jpg",
+            "nombre": "Lacoste Reloj Mujer Ladycroc Plateado 36.5",
+            "antes": 4499,
+            "precio": 2699.4,
+            "pct": 40,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-10R1M",
+            "voz": "Número 2: Lacoste Reloj Mujer Ladycroc Plateado 36.5, de 4,499 a 2,699 pesos.",
+            "sub": "Número 2: Lacoste Reloj Mujer Ladycroc Plateado 36.5, de $4,499 a $2,699"
+        },
+        {
+            "tipo": "item",
+            "n": 1,
+            "img": "img_3.jpg",
+            "nombre": "Reloj Fossil Crosby FS6121 de Acero",
+            "antes": 3959,
+            "precio": 1979.5,
+            "pct": 50,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-10T32",
+            "voz": "Número 1: Reloj Fossil Crosby de Acero, de 3,959 a 1,980 pesos.",
+            "sub": "Número 1: Reloj Fossil Crosby FS6121 de Acero, de $3,959 a $1,980"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Cuál te llevas? 1, 2, 3 o 4",
+            "voz": "Los enlaces están en ultraofertas punto eme equis. ¿Cuál te llevas? Comenta su número.",
+            "sub": "Los enlaces están en ultraofertas.mx. ¿Cuál te llevas? Comenta su número"
+        }
+    ],
+    "voz": "Kore",
+    "audio_unico": "voz_completa.wav"
+}
