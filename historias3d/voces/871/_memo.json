@@ -1,0 +1,90 @@
+{
+ "_ref": [
+  "banco",
+  "memo"
+ ],
+ "01": {
+  "mos": 4.223,
+  "viva": 6.52,
+  "texto": 1.0,
+  "oye": " ¿Alguna vez te has caído desde el espacio?  ¡Yo sí!",
+  "dur": 4.06
+ },
+ "02": {
+  "mos": 3.787,
+  "viva": 5.72,
+  "texto": 1.0,
+  "oye": " Llevaba dos días sin dormir, salía la calle, me dio el aire y me quedé dormido, parado.",
+  "dur": 6.58
+ },
+ "03": {
+  "mos": 3.746,
+  "viva": 5.17,
+  "texto": 1.0,
+  "oye": " Abro los ojos y estoy flotando entre las estrellas.",
+  "dur": 3.51
+ },
+ "04": {
+  "mos": 3.636,
+  "viva": 5.33,
+  "texto": 0.972,
+  "oye": " De pronto doy media vuelta y me voy empicada.",
+  "dur": 3.5
+ },
+ "05": {
+  "mos": 3.79,
+  "viva": 5.29,
+  "texto": 1.0,
+  "oye": " Me pasaba todo por un lado, planetas, cometas, estrellas.",
+  "dur": 3.96
+ },
+ "06": {
+  "mos": 3.999,
+  "viva": 6.16,
+  "texto": 1.0,
+  "oye": " y allá, al fondo, un puntito azul, como una canica.  Era la tierra.",
+  "dur": 4.89
+ },
+ "07": {
+  "mos": 4.058,
+  "viva": 5.29,
+  "texto": 1.0,
+  "oye": " Atravieso las nubes, veo los techos, veo mi calle.",
+  "dur": 4.3
+ },
+ "08": {
+  "mos": 3.553,
+  "viva": 4.71,
+  "texto": 1.0,
+  "oye": " Y ahí abajo, un señor a punto de azotar contra el piso.  Era yo.",
+  "dur": 4.36
+ },
+ "09": {
+  "mos": 3.825,
+  "viva": 7.04,
+  "texto": 1.0,
+  "oye": " y ¡pum! que me meto en mí mismo y despierto sentado con el corazón a mil.",
+  "dur": 5.38
+ },
+ "10": {
+  "mos": 4.077,
+  "viva": 5.03,
+  "texto": 1.0,
+  "oye": " Te lo juro, desde ese día duermo mis ocho horas.",
+  "dur": 3.85
+ },
+ "11": {
+  "mos": 3.647,
+  "viva": 5.38,
+  "texto": 1.0,
+  "oye": " Somos ultra ofertas.  Buscamos ofertas y te avisamos gratis.  Tú duerme tranquilo.",
+  "dur": 5.61
+ },
+ "12": {
+  "mos": 3.688,
+  "viva": 6.58,
+  "texto": 1.0,
+  "oye": " Únete gratis a nuestros canales.",
+  "dur": 1.76
+ }
+}
