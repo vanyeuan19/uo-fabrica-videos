@@ -1,0 +1,90 @@
+{
+    "plantilla": "top4",
+    "color": "#ffe600",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precios al momento de publicar; pueden cambiar.",
+    "tts": "gemini",
+    "voz_edge": "es-MX-JorgeNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "titulo": "TOP 5",
+            "detalle": "Audio · Fin de Año",
+            "voz": "Las 5 mejores ofertas en audífonos y bocinas de este fin de año. Quédate hasta la número uno.",
+            "sub": "Las 5 mejores ofertas en audífonos y bocinas de este fin de año. Quédate hasta la número 1",
+            "kicker": "FIN DE AÑO"
+        },
+        {
+            "tipo": "item",
+            "n": 5,
+            "img": "img_0.jpg",
+            "nombre": "Bocina Philips Party Speaker Bluetooth con",
+            "antes": 3499,
+            "precio": 1894.71,
+            "pct": 46,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-ZYRN",
+            "voz": "Número 5: Bocina Philips Party Speaker Bluetooth con, de 3,499 a 1,895 pesos.",
+            "sub": "Número 5: Bocina Philips Party Speaker Bluetooth con, de $3,499 a $1,895"
+        },
+        {
+            "tipo": "item",
+            "n": 4,
+            "img": "img_1.jpg",
+            "nombre": "Motorola Bocina Moto Sound Flow",
+            "antes": 3999,
+            "precio": 1893.46,
+            "pct": 53,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-1091M",
+            "voz": "Número 4: Motorola Bocina Moto Sound Flow, de 3,999 a 1,893 pesos.",
+            "sub": "Número 4: Motorola Bocina Moto Sound Flow, de $3,999 a $1,893"
+        },
+        {
+            "tipo": "item",
+            "n": 3,
+            "img": "img_2.jpg",
+            "nombre": "Sony WF-C710N Auriculares inalámbricos con c…",
+            "antes": 2666,
+            "precio": 1234.01,
+            "pct": 54,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-10MMS",
+            "voz": "Número 3: Sony Auriculares inalámbricos con, de 2,666 a 1,234 pesos.",
+            "sub": "Número 3: Sony WF-C710N Auriculares inalámbricos con c…, de $2,666 a $1,234"
+        },
+        {
+            "tipo": "item",
+            "n": 2,
+            "img": "img_3.jpg",
+            "nombre": "Altavoz Bluetooth Portátil Monster S38 30W",
+            "antes": 997,
+            "precio": 498.5,
+            "pct": 50,
+            "tienda": "Mercado Libre",
+            "codigo": "ULTRA-1086Q",
+            "voz": "Número 2: Altavoz Bluetooth Portátil Monster S38 30W, de 997 a 499 pesos.",
+            "sub": "Número 2: Altavoz Bluetooth Portátil Monster S38 30W, de $997 a $499"
+        },
+        {
+            "tipo": "item",
+            "n": 1,
+            "img": "img_4.jpg",
+            "nombre": "UGREEN ClipBuds Pro2 Audífonos Open Ear",
+            "antes": 2999,
+            "precio": 1499,
+            "pct": 50,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-10JP7",
+            "voz": "Número 1: UGREEN ClipBuds Pro2 Audífonos Open Ear, de 2,999 a 1,499 pesos.",
+            "sub": "Número 1: UGREEN ClipBuds Pro2 Audífonos Open Ear, de $2,999 a $1,499"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Cuál te llevas? Del 1 al 5",
+            "voz": "Los enlaces están en ultraofertas punto eme equis. ¿Cuál te llevas? Comenta su número.",
+            "sub": "Los enlaces están en ultraofertas.mx. ¿Cuál te llevas? Comenta su número"
+        }
+    ],
+    "voz": "Fenrir",
+    "audio_unico": "voz_completa.wav"
+}
