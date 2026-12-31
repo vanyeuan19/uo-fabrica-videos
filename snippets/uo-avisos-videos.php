@@ -1,5 +1,5 @@
 /**
- * UO-AVISOS-VIDEOS v1.0.0 (31 dic 2026) · Aviso a Sergio cuando un video ya salió en las redes, con el enlace para verlo.
+ * UO-AVISOS-VIDEOS v1.0.1 (31 dic 2026) · Aviso a Sergio cuando un video ya salió en las redes, con el enlace para verlo.
  * Sergio (31 dic, 11:38): «¿hay alguna forma de que en mi perfil de admin me avises cuando los videos se suban a las plataformas… y que me des el link?». 11:40: «eso es solo para administradores… que cuando yo le haga clic me mande a ver el video… y yo pueda confirmar que estén publicados».
  * - Cada 5 min lee lo último de Instagram, Facebook y Threads (solo lectura) y junta el mismo video en un solo registro. Telegram, WhatsApp, TikTok y YouTube salen de los registros del sitio.
  * - Un aviso por video (campana y teléfono, sin sonar de noche). Si YouTube lo recibe horas después, va otro aviso solo de YouTube.
@@ -51,6 +51,7 @@ function uovp_paso() {
     foreach ($ids as $i => $k) { $x = $est[$i] ?? array(); $f = array();
         if (preg_match('/^msg (\d+)/', (string) ($x['tg']['ok'] ?? ''), $m)) { $D[$k]['r']['tg'] = array('l' => 'https://t.me/' . $canal . '/' . $m[1]); } if (!empty($x['wa']['ok'])) { $D[$k]['r']['wa'] = array('l' => ''); }
         foreach ((array) ($bu[$i] ?? array()) as $b) { if (is_array($b) && strpos((string) ($b['url'] ?? ''), 'https://tiktok.com/') === 0) { $D[$k]['r']['tt'] = array('l' => $b['url']); } }
+        foreach (array('ig', 'fb', 'th') as $r) { if (!empty($x[$r]['ok']) && empty($D[$k]['r'][$r]) && time() - $D[$k]['t'] > HOUR_IN_SECONDS) { $D[$k]['r'][$r] = array('l' => $r === 'fb' && preg_match('/^reel (\d+)$/', (string) $x[$r]['ok'], $m) ? 'https://www.facebook.com/reel/' . $m[1] . '/' : ''); } }
         foreach (array('ig', 'fb', 'th', 'tg', 'wa') as $r) { if (!empty($x[$r]['err']) && empty($D[$k]['r'][$r])) { $f[] = $r; } } $D[$k]['f'] = $f; }
     uasort($D, function ($a, $b) { return max(array_merge(array($b['t']), array_column($b['r'], 't'))) <=> max(array_merge(array($a['t']), array_column($a['r'], 't'))); }); $D = array_slice($D, 0, 150, true);
     $nu = array(); foreach ($D as $k => $v) { if (empty($v['a']) && (time() - $v['t'] >= 12 * MINUTE_IN_SECONDS || count(array_intersect_key($v['r'], array('ig' => 1, 'fb' => 1, 'th' => 1))) === 3)) { $D[$k]['a'] = time(); $nu[] = 'v_' . $k; } }
@@ -88,7 +89,7 @@ add_action('template_redirect', function () {
     foreach (array_slice($D, 0, 60, true) as $k => $v) { $f = wp_date('Y-m-d', $v['t']); if ($k !== $s && $f !== $dia) { $dia = $f; echo '<h2>' . esc_html($f === wp_date('Y-m-d') ? 'Hoy' : ($f === wp_date('Y-m-d', time() - DAY_IN_SECONDS) ? 'Ayer' : wp_date('j \d\e F', $v['t']))) . '</h2>'; }
         echo '<article' . ($k === $s ? ' class="s"' : '') . '><h3>' . esc_html($v['n']) . '</h3><p class="h">' . esc_html(wp_date('j \d\e F, H:i', $v['t'])) . '</p><div class="b">'; $no = array();
         foreach ($N as $r => $n) { if (!empty($v['r'][$r]['l'])) { echo '<a target="_blank" rel="noopener" href="' . esc_url($v['r'][$r]['l']) . '">' . esc_html($n) . '</a>'; } elseif (isset($v['r'][$r])) { echo '<span>' . esc_html($n) . ': publicado</span>'; } elseif (in_array($r, (array) ($v['f'] ?? array()), true)) { echo '<span class="f">' . esc_html($n) . ': falló</span>'; } elseif (in_array($r, array('ig', 'fb', 'th'), true) || (!empty($v['c']) && in_array($r, array('tt', 'yt'), true))) { $no[] = $n; } }
-        echo '</div>' . ($no ? '<p class="p">Todavía no aparece en: ' . esc_html(implode(', ', $no)) . '.</p>' : '') . '</article>'; }
+        echo '</div>' . ($no && $v['t'] >= (int) get_option('uovp_ini') - HOUR_IN_SECONDS ? '<p class="p">Todavía no aparece en: ' . esc_html(implode(', ', $no)) . '.</p>' : '') . '</article>'; }
     if (!$D) { echo '<p>Todavía no hay videos. La lista se llena cada 5 minutos.</p>'; } echo '</main></body></html>'; exit;
 }, 1);
 }
