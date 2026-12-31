@@ -1,5 +1,5 @@
 /**
- * UO-REMATES-ALMACEN v1.0.1 (31 dic 2026) · Segunda mano de Amazon (Remates de Almacén): en la ficha del producto y en /remates-de-almacen/.
+ * UO-REMATES-ALMACEN v1.0.2 (31 dic 2026) · Segunda mano de Amazon (Remates de Almacén): en la ficha del producto y en /remates-de-almacen/.
  * Sergio (31 dic, 10:04): «¿de qué forma podemos poner esas partes también de remates de almacén en los productos donde haya estos descuentos? De 999 a 343 es un super descuento, aunque sea de segunda mano».
  * - Amazon manda la mejor oferta usada junto con la nueva. Aquí se guarda aparte (tekq_uo_usado) y se quita del resto: antes se tomaba la primera que llegara y una usada podía pasar por precio normal.
  * - El 529 → 999 de la cámara TC70 fue otra cosa: Amazon subió el precio nuevo después de la última revisión (la usada costaba 502.55, el 95% de 529). Por eso se revisa al abrir la ficha.
@@ -57,7 +57,7 @@ function uoua_ficha($r) { if (!uoua_on() || !preg_match('/^[A-Z0-9]{10}$/', (str
 /* ---------- página /remates-de-almacen/ ---------- */
 function uoua_lista() {
     if (get_option('uoua_v') !== '1') { return array(); } $c = get_transient('uoua_lista'); if (is_array($c)) { return $c; } global $wpdb; $o = array();
-    foreach ($wpdb->get_results($wpdb->prepare('SELECT u.*,a.title,a.thumbnail_url FROM ' . uoua_t() . " u JOIN {$wpdb->prefix}uopm_tracked_asins a ON a.asin=u.asin WHERE u.visto>%d AND u.nuevo>0 AND u.p<=0.85*u.nuevo AND (u.vend LIKE %s OR u.vend LIKE %s) AND a.thumbnail_url<>'' ORDER BY u.p/u.nuevo LIMIT 240", time() - 23 * HOUR_IN_SECONDS, '%almac%', '%warehouse%')) as $q) { if (preg_match('/\b(vibrador|dildo|er[oó]tic|sexual|lencer|consolador|cuchill|navaja)\w*/iu', $q->title)) { continue; } $o[] = $q; }
+    foreach ($wpdb->get_results($wpdb->prepare('SELECT u.*,a.title,a.thumbnail_url FROM ' . uoua_t() . " u JOIN {$wpdb->prefix}uopm_tracked_asins a ON a.asin=u.asin WHERE u.visto>%d AND u.nuevo>0 AND u.p<=0.95*u.nuevo AND (u.vend LIKE %s OR u.vend LIKE %s) AND a.thumbnail_url<>'' ORDER BY u.p/u.nuevo LIMIT 240", time() - 23 * HOUR_IN_SECONDS, '%almac%', '%warehouse%')) as $q) { if (preg_match('/\b(vibrador|dildo|er[oó]tic|sexual|lencer|consolador|cuchill|navaja)\w*/iu', $q->title)) { continue; } $o[] = $q; }
     if ($o) { set_transient('uoua_lista', $o, 10 * MINUTE_IN_SECONDS); } return $o;
 }
 add_action('template_redirect', function () { if (is_page('remates-de-almacen') && !defined('DONOTCACHEPAGE')) { define('DONOTCACHEPAGE', true); } }, 1);
