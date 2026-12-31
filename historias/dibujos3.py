@@ -137,3 +137,50 @@ def carrito():
     s.a('</g>'); s.c(744,1054,21,'#B9764A',1)
     return s
 
+@d
+def monedas():
+    s=A(57); s.fondo('#2B1E55','#5A2F7A','#B5487A'); r=s.r
+    s.rayos(600,640,'#FFD98A',20,1500,.13)
+    # foquitos del local
+    s.ln('M-20 120 Q300 250 600 130 T1220 120','#1C1438',8)
+    for i in range(13):
+        x=20+i*97; k=x/600 if x<600 else (x-600)/600; y=(130+120*math.sin(k*math.pi)*(.52 if x<600 else -.45))
+        s.a(f'<circle cx="{x}" cy="{y+34:.0f}" r="44" fill="#FFE9A8" opacity=".2"/>'); s.c(x,round(y+34),21,['#FFD23F','#FF8A5A','#7FE0D0'][i%3],1)
+    # piso
+    s.p('M-20 1180 H1220 V1620 H-20Z','#E9B45E',2)
+    for i in range(-8,10): s.a(f'<path d="M{600+i*110} 1180 L{600+i*250} 1600 L{600+i*250+125} 1600 L{600+i*110+55} 1180Z" fill="#C9803A" opacity=".45"/>')
+    # la máquina: caja de madera inventada
+    s.p('M352 330 L402 268 H798 L848 330 V1330 H352Z','#7A4526',3); s.p('M352 330 L402 268 H798 L848 330Z','#9A5C34',1)
+    s.q(378,352,444,952,'#B9743F',14,1)
+    for y in (372,1010,1120,1230): s.ln(f'M392 {y} H808','#9A5C34',5)
+    s.q(404,384,392,330,'#2A2440',34,2); s.q(430,410,340,278,'#0F1626',46,0)
+    for k in range(7): s.q(596,424+k*37,8,20,'#8FA2B8',0,0)
+    s.q(462,452,16,82,'#F6F8FC',3,0); s.q(722,560,16,82,'#F6F8FC',3,0); s.q(664,520,18,18,'#F6F8FC',2,0)
+    for k in (1,2,3): s.a(f'<rect x="{664-k*32}" y="{520-k*13}" width="18" height="18" rx="2" fill="#F6F8FC" opacity="{.42-k*.1:.2f}"/>')
+    s.p('M446 430 Q540 414 610 422 L470 640 Q440 560 446 430Z','#FFFFFF',0,'opacity=".07"')
+    # tablero con dos perillas
+    s.p('M364 742 H836 L858 838 H342Z','#D9482B',2)
+    for x in (470,730): s.c(x,790,42,'#2A2440',2,34); s.c(x,782,34,'#F4E3BE',0,27); s.ln(f'M{x} 780 L{x+18} 764','#2A2440',7)
+    s.q(566,770,68,38,'#F2B632',8,1); s.q(594,776,12,26,'#2A2440',5,0)
+    # puerta abierta y hueco
+    s.q(452,880,296,300,'#1A1226',10,0); s.p('M748 880 L884 846 V1214 L748 1180Z','#9A5C34',2); s.c(860,1034,13,'#F2B632',1)
+    def mon(x,y,q,sm=1,rot=0):
+        s.a(f'<g transform="translate({x:.0f} {y:.0f}) rotate({rot:.0f})" {"filter=%curl(#s1)%c"%(34,34) if sm else ""}><ellipse rx="{q}" ry="{q*.86:.0f}" fill="#E0962A"/><ellipse cy="-3" rx="{q*.92:.0f}" ry="{q*.76:.0f}" fill="#FFCF4A"/><ellipse cy="-3" rx="{q*.6:.0f}" ry="{q*.48:.0f}" fill="none" stroke="#E0962A" stroke-width="5"/></g>')
+    # envase de leche repleto
+    s.p('M508 1010 H692 V1180 H508Z','#FFFFFF',2); s.p('M508 1010 L482 960 L520 978Z M692 1010 L718 960 L680 978Z','#DDE6F2',1); s.q(508,1070,184,76,'#3F8FD2',0,0); s.t(600,1126,'LECHE',50,'#FFFFFF')
+    for f,n in ((0,6),(1,5),(2,4),(3,2)):
+        for i in range(n): mon(600+(i-(n-1)/2)*36,1004-f*30,25,1,r.uniform(-20,20))
+    # cascada de monedas
+    for i in range(46):
+        k=i/46; mon(600+(r.random()-.5)*(150+k*330),1192+k*190+r.uniform(-14,14),27,1,r.uniform(-28,28))
+    for x,y in ((430,1130),(520,900),(655,915),(770,1120),(400,1230)): mon(x,y,24,1,r.uniform(-30,30))
+    # el ingeniero, sorprendido
+    s.gente(1010,1440,1.35,'#E0A878','#2F8F8A','#5A3420','#26324F',128,22)
+    s.c(1010,983,30,'#E0A878',0,13); s.c(1010,988,17,'#7A2E22',0,20)
+    for x in (984,1036): s.a(f'<circle cx="{x}" cy="948" r="26" fill="none" stroke="#2A2440" stroke-width="6"/>')
+    s.ln('M1010 948 h0','#2A2440',6)
+    # los que esperan turno
+    s.gente(104,1390,1.12,'#B9764A','#F2B632','#2B1B17','#5A2F7A',0,6,1,None,0,'largo'); s.gente(262,1470,1.22,'#8A5636','#D9482B','#1C1210','#26324F',12,118)
+    mon(338,1206,28)
+    s.a('<g filter="url(#s2)" transform="translate(232 812)"><rect x="-172" y="-70" width="344" height="116" rx="36" fill="#fff"/><path d="M-6 42 L10 92 L42 42Z" fill="#fff"/></g>'); s.t(232,826,'¡Sigo yo!',56,'#2A2440')
+    return s

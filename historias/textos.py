@@ -297,3 +297,11 @@ h('carrito',IN,'El carrito del súper que nadie quería empujar','Su inventor tu
  'Los hombres decían que ellos sí podían con su canasta. Y muchas mamás ya no querían empujar nada más: suficiente tenían con la carriola.',
  'Entonces Goldman contrató personas para que pasearan por la tienda, muy contentas, llenando su carrito. Al verlas, los demás se animaron. En pocas semanas ya se usaban en todas sus tiendas. ¿Y la rueda que se va chueca? Esa sigue esperando a su inventor.'],
  'Todo empezó con una silla plegable',[('Smithsonian Magazine','https://www.smithsonianmag.com/history/industrious-grocer-1930s-wanted-make-easier-customers-buy-more-just-needed-push-180987633/'),('History','https://www.history.com/articles/shopping-cart-inventor-sylvan-goldman-supermarkets')])
+
+h('monedas',JU,'El videojuego que se descompuso de tan lleno','No tenía nada roto: ya no le cabían las monedas',[
+ 'En 1972, un ingeniero joven llamado Allan Alcorn entró a trabajar a una empresa nueva. Su jefe, Nolan Bushnell, le encargó un juego muy sencillo: dos rayitas, una pelotita y a rebotar. No le dijo la verdad: era solo un ejercicio para que practicara.',
+ 'Alcorn se lo tomó muy en serio. Hizo que la pelota fuera más rápido mientras más duraba el punto. Le salió tan divertido que la empresa decidió probarlo con gente de verdad.',
+ 'Metieron una tele en blanco y negro en una caja de madera, le pusieron una ranura para monedas y la dejaron en un local de Sunnyvale, California. Se llamaba Pong.',
+ 'A los pocos días les avisaron que la máquina ya no servía. Alcorn fue a revisarla, abrió la caja de las monedas… y ahí estaba la falla. Las monedas caían en un envase de leche, y el envase ya no podía con una más.',
+ 'No hubo que arreglar el juego, sino vaciarlo. Con los años se vendieron unas 35 mil máquinas. Nada mal para una tarea de práctica.'],
+ 'La falla era que ya no le cabían monedas',[('Museo de Historia de la Computación','https://www.computerhistory.org/revolution/computer-games/16/183'),('Museo de Historia de la Computación: 50 años','https://computerhistory.org/blog/50-years-of-fun-with-pong/'),('The Register','https://www.theregister.com/2012/03/05/pong_anniversary_al_alcorn/'),('Guinness World Records','https://www.guinnessworldrecords.com/news/2015/8/60/1972-first-commercially-successful-arcade-computer-game-392971')])
