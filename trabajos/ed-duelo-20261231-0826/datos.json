@@ -1,0 +1,56 @@
+{
+    "plantilla": "duelo",
+    "color": "#3fb6ff",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precios al momento de publicar; pueden cambiar.",
+    "tts": "gemini",
+    "voz_edge": "es-MX-DaliaNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "titulo": "DUELO",
+            "detalle": "¿Cuál es mejor oferta?",
+            "voz": "Duelo de ofertas. ¿Cuál te llevas?",
+            "sub": "Duelo de ofertas. ¿Cuál te llevas?"
+        },
+        {
+            "tipo": "item",
+            "lado": 1,
+            "img": "img_0.jpg",
+            "nombre": "DAVIDOFF Cool Water Reborn Eau de",
+            "antes": 725,
+            "precio": 383.9,
+            "pct": 47,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-10WD8",
+            "voz": "Opción 1: DAVIDOFF Cool Water Reborn Eau de, a 384 pesos, con 47 por ciento de descuento.",
+            "sub": "Opción 1: DAVIDOFF Cool Water Reborn Eau de, a $384 (-47%)"
+        },
+        {
+            "tipo": "item",
+            "lado": 2,
+            "img": "img_1.jpg",
+            "nombre": "Police To Be TattooArt Woman 4.2",
+            "antes": 1207.93,
+            "precio": 469.81,
+            "pct": 61,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-10W32",
+            "voz": "Opción 2: Police To Be TattooArt Woman 4.2, a 470 pesos, con 61 por ciento de descuento.",
+            "sub": "Opción 2: Police To Be TattooArt Woman 4.2, a $470 (-61%)"
+        },
+        {
+            "tipo": "voto",
+            "titulo": "¿1 o 2?",
+            "voz": "Vota en comentarios: uno o dos.",
+            "sub": "Vota en comentarios: 1 o 2"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "Comenta 1 o 2",
+            "voz": "Los enlaces están en ultraofertas punto eme equis.",
+            "sub": "Los enlaces están en ultraofertas.mx"
+        }
+    ],
+    "voz": "Kore",
+    "audio_unico": "voz_completa.wav"
+}
