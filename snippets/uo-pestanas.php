@@ -156,6 +156,6 @@ pt:function(i){ptE=i;var z=I("ps-pv");if(z)z.remove();if(i===""){z=el("div","gr"
 /* al volver atrás: cambia la pestaña sin mover la página */
 vuelve:function(h){if(deURL(h)){ul=h;ve();return true}if(!h&&ul){ul="";F=sano(lee("uops_f"));P=ini();ve();return true}return false}};
 function ini(){if(PE.indexOf(K.a)>-1)return K.a;var g=lee("uogu"),s="";try{s=localStorage.getItem("uogu_ok")}catch(e){}return s==="si"&&g.c&&Object.keys(g.c).length?"para":"nuevas"}
-var h0=location.hash.slice(1);if(deURL(decodeURI(h0))){ul=h0;var nv=(performance.getEntriesByType&&performance.getEntriesByType("navigation")[0]||{}).type;if(nv!=="back_forward"&&nv!=="reload")addEventListener("DOMContentLoaded",function(){setTimeout(sube,60)})}else{F=sano(lee("uops_f"));P=ini()}if(TF){TF.reparte(I("ps-n"));var up=I("ugl"),uc=function(){TF.reparte(up,Object.keys(lee("uogu").c||{}))};if(up){uc();new MutationObserver(uc).observe(up,{childList:true})}}if(P!=="nuevas"||cuantos()||K.l)ve();
+var h0=location.hash.slice(1);if(deURL(decodeURI(h0))){ul=h0;var nv=(performance.getEntriesByType&&performance.getEntriesByType("navigation")[0]||{}).type;if(nv!=="back_forward"&&nv!=="reload")addEventListener("DOMContentLoaded",function(){setTimeout(sube,60)})}else{F=sano(lee("uops_f"));P=ini()}if(TF){TF.reparte(I("ps-n"));/* Para ti (861) se pinta después: se espera a que aparezca */var uc=function(){TF.reparte(I("ugl"),Object.keys(lee("uogu").c||{}))};uc();new MutationObserver(uc).observe(I("ps-para"),{childList:true,subtree:true})}if(P!=="nuevas"||cuantos()||K.l)ve();
 JS; }
 }
