@@ -1,0 +1,78 @@
+{
+    "id": 33474,
+    "marca": "Fossil",
+    "modelo": "Reloj Fossil FS4813",
+    "antes": 3719,
+    "precio": 1450,
+    "color": "#22e584",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41ZK9CYUsxL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/313UraXHpVL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31Nn+y3zwXL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas un reloj formal y elegante?",
+            "voz": "¿Buscas un reloj formal y elegante?",
+            "sub": "¿Buscas un reloj formal y elegante?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Reloj Fossil FS4813",
+            "detalle": "Caja de 44 mm y correa de piel",
+            "voz": "Este reloj análogo de cuarzo para hombre tiene caja de acero inoxidable y carátula negra con números romanos.",
+            "sub": "Este reloj análogo de cuarzo para hombre tiene caja de acero inoxidable y carátula negra con números romanos."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Caja y carátula",
+                    "Caja de 44 mm y carátula negra"
+                ],
+                [
+                    "",
+                    "Mecanismo",
+                    "Cuarzo con subesferas de cronógrafo"
+                ],
+                [
+                    "",
+                    "Resistencia",
+                    "Resistente al agua hasta 50 m"
+                ]
+            ],
+            "voz": "Tiene caja de cuarenta y cuatro milímetros con carátula negra. Funciona con cuarzo y subesferas de cronógrafo. Es resistente al agua hasta cincuenta metros.",
+            "sub": "Tiene caja de 44 mm con carátula negra. Funciona con cuarzo y subesferas de cronógrafo. Es resistente al agua hasta 50 m."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Estilo",
+                "Oficina",
+                "Diario"
+            ],
+            "voz": "Conviene comprarlo porque combina diseño formal y correa de piel de becerro para uso diario.",
+            "sub": "Conviene comprarlo porque combina diseño formal y correa de piel de becerro para uso diario."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba tres mil setecientos diecinueve pesos. Hoy está en mil cuatrocientos cincuenta pesos. Te ahorras dos mil doscientos sesenta y nueve.",
+            "sub": "Antes $3,719. Hoy $1,450. Te ahorras $2,269."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
