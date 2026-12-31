@@ -15,4 +15,9 @@ addEventListener("click",function(e){if(e.defaultPrevented||e.button||e.metaKey|
 setTimeout(function(){if(e.defaultPrevented)return;fin();void b.offsetWidth;b.classList.add("v");t=setTimeout(fin,20000)},0)});addEventListener("pageshow",fin);addEventListener("popstate",fin)})()</script>
 <?php }
 add_action('wp_footer', 'uotoq_js', 99);
+/* la portada arma su propia página, sin wp_footer */
+add_action('template_redirect', function () {
+    $r = trim((string) wp_parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH), '/'); if ($_SERVER['REQUEST_METHOD'] !== 'GET' || !in_array($r, array('', 'm', 'inicio-movil'), true) || isset($_GET['uocu_ir']) || isset($_GET['uotpag_ir'])) { return; } ob_start(); uotoq_js(); $w = (string) ob_get_clean(); if ($w === '') { return; }
+    ob_start(function ($h) use ($w) { $i = strripos($h, '</body>'); return $i === false || strpos($h, 'id="uotoq"') !== false ? $h : substr($h, 0, $i) . $w . substr($h, $i); });
+}, -7);
 }
