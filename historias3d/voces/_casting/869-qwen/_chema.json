@@ -1,0 +1,27 @@
+{
+ "_ref": [
+  "banco",
+  "chema"
+ ],
+ "01": {
+  "mos": 4.206,
+  "viva": 5.3,
+  "texto": 1.0,
+  "oye": " ¿Y ahora que estás pesando, jefa?",
+  "dur": 1.73
+ },
+ "03": {
+  "mos": 4.234,
+  "viva": 5.19,
+  "texto": 1.0,
+  "oye": " y el gerente Don Chon, ¿cuánto marca?",
+  "dur": 2.72
+ },
+ "05": {
+  "mos": 4.465,
+  "viva": 5.99,
+  "texto": 1.0,
+  "oye": " ¡Y un abrazo mío!  ¡Cuánto pesa!",
+  "dur": 2.84
+ }
+}
