@@ -209,3 +209,4 @@ Lo más rápido cuando Muse solo entrega imágenes: unos 20 min por video y sin 
 - **Don Chon**, la piedra gerente de Luz, ya es personaje: `piedra(serio)` en `recortes/video867.py`. El abuelo con un papel en las manos: `abuelo(..., papel)` ahí mismo.
 - Cortar bien la foto ya en `trabajos/<id>/img_0.jpg`: `git show HEAD:trabajos/<id>/img_0.jpg > cine/ref/<nombre>.jpg`, sin bajar toda la carpeta.
 - Siguientes: 868 (el gato y la suite distinguida, oferta 32461, ULTRA-ZPD8, foto `cine/ref/arenero-32461.jpg`: cortar al perrito de la esquina) y 869 (Luz y la báscula de las cosas importantes, oferta 31866, ULTRA-Z3T3, foto `cine/ref/bascula-31866.jpg`). En la 869 los números 01, 03 y 05 son de Chema y 02, 04 y 06 de Luz. Nunca pesar a una persona ni a un animal.
+- Voces: 869 lista y revisada. En la 868, la 01 sonó a «suerte» en vez de «suite»: usar `voces/868b/01.wav` («¡Qué palacio tan distinguido!»), pedida el 31 dic a las 18:35. Falta revisarla.

@@ -1,0 +1,17 @@
+{
+ "id": "868b",
+ "personajes": {
+  "chema": {
+   "banco": "chema",
+   "voz": "Mexican farmer around 66 from a small town, native rural Mexican accent, natural husky warm voice, talks like a real grandfather, a bit worried, friendly.",
+   "muestra": "¡Buenas noches, muchachos! ¡Qué bueno que los encuentro! Ando manejando desde bien temprano, con mis naranjas... ¿y ustedes qué hacen aquí, con este frío?",
+   "viveza": 4.8,
+   "frases": {
+    "01": "¡Qué palacio tan distinguido!"
+   },
+   "tono": {
+    "01": "impressed, vain, comedic"
+   }
+  }
+ }
+}
