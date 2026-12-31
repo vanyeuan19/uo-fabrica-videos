@@ -91,6 +91,10 @@
   "reyes": {
    "n": "Campaña de Reyes",
    "d": "Dibujos propios de los Reyes Magos, la página de regalos y Balam. Salen el 1, 3, 4 y 5 de enero solo si los apruebas."
+  },
+  "estudio-tomas": {
+   "n": "Estudio: tomas reales",
+   "d": "Videos hechos con tu idea en el Estudio de videos."
   }
  },
  "videos": [
@@ -965,6 +969,17 @@
    "ancho": 0,
    "mp4": "repo:salida-3d/899.mp4",
    "img": "sala/p/899.jpg",
+   "v": 1
+  },
+  {
+   "id": "e1",
+   "titulo": "¿Por qué el pulpo tiene tres corazones?",
+   "estilo": "estudio-tomas",
+   "estado": "Hecho en el Estudio, sin publicar",
+   "seg": 23,
+   "ancho": 0,
+   "mp4": "repo:salida-3d/e1.mp4",
+   "img": "sala/p/e1.jpg",
    "v": 1
   }
  ]
