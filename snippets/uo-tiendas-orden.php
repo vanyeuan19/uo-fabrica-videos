@@ -97,7 +97,7 @@ add_filter('do_shortcode_tag', function ($h, $tag) {
 }, 50, 2);
 add_filter('the_content', function ($h) {
     if (!uoti_on() || !is_page('tiendas-afiliadas') || !in_the_loop() || !is_main_query()) { return $h; }
-    $i = strpos($h, 'Las tiendas con las ofertas más'); if (!$i) { return $h; } $j = strrpos(substr($h, 0, $i), '<p'); return $j ? substr($h, 0, $j) . uoti_dir('ti') : $h;
+    $i = strpos($h, 'Las tiendas con las ofertas más'); if (!$i) { return $h; } $j = strrpos(substr($h, 0, $i), '<p'); if (!$j) { return $h; } $a = substr($h, 0, $j); $k = strripos($a, '</h1>'); $k = $k === false ? 0 : $k + 5; /* 31 dic: la lista primero; la presentación, debajo */ return substr($a, 0, $k) . uoti_dir('ti') . '<div class="uoti-pie" style="margin-top:34px">' . substr($a, $k) . '</div>';
 }, 99);
 /* ficha de una tienda: «sigue acumulando» y la lista lateral salían por orden alfabético, con tiendas sin cashback. Ahora, populares que sí dan */
 add_action('pre_get_posts', function ($q) {
