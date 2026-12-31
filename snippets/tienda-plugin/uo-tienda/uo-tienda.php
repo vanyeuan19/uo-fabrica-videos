@@ -6,7 +6,7 @@
  * Author: UltraOfertas
  */
 if (!defined('ABSPATH')) { exit; }
-define('UOT_V', '2.0.12310400');
+define('UOT_V', '2.0.12310415');
 foreach (array('nucleo', 'marketplace', 'marketplace2', 'marketplace3', 'marketplace4', 'guardia', 'tema', 'datos', 'catalogo', 'paginas', 'portada') as $f) {
     if (!get_option('uot_mod_off_' . $f)) { require_once __DIR__ . '/inc/' . $f . '.php'; }
 }
