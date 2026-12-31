@@ -1,0 +1,48 @@
+{
+ "_ref": [
+  "banco",
+  "chema"
+ ],
+ "01": {
+  "mos": 4.252,
+  "viva": 5.2,
+  "texto": 0.933,
+  "oye": " Qué suerte tan distinguida.",
+  "dur": 1.28
+ },
+ "02": {
+  "mos": 4.408,
+  "viva": 5.59,
+  "texto": 1.0,
+  "oye": " Hasta mi cola. Tiene espacio ejecutivo.",
+  "dur": 2.86
+ },
+ "03": {
+  "mos": 4.08,
+  "viva": 5.47,
+  "texto": 1.0,
+  "oye": " ¿La pared es transparente? ¿Qué indiscreción?",
+  "dur": 2.82
+ },
+ "04": {
+  "mos": 4.307,
+  "viva": 5.04,
+  "texto": 1.0,
+  "oye": " Privacidad, por favor, soy un señor.",
+  "dur": 2.74
+ },
+ "05": {
+  "mos": 3.902,
+  "viva": 5.5,
+  "texto": 1.0,
+  "oye": " para entrar saludo, reverencia y croquetas.",
+  "dur": 4.32
+ },
+ "06": {
+  "mos": 4.314,
+  "viva": 5.99,
+  "texto": 1.0,
+  "oye": " Se aceptan caricias, pero con cita.",
+  "dur": 2.74
+ }
+}
