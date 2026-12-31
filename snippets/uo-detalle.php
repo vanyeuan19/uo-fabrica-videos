@@ -98,7 +98,7 @@ function uodt_arma($b) {
     /* final */
     $pa = uodt_parecidas($id); $c = uodt_carta($id); $fin = ($pa !== '' ? $pa : $rel) . '<section class="uo-card dt-pi">' . $mi . $pie . $et . '</section>' . ($c && function_exists('uomv_carta') ? '<template id="dt-gu">' . uomv_carta($c) . '</template>' : '');
     $i = $co !== '' ? strpos($b, '<!--dt-fin-->') : false; if ($i === false) { $i = strpos($b, '<aside class="uo-side">'); if ($i === false) { return $o; } $b = substr_replace($b, '<div class="dt-sin">' . $fin . '</div>', $i, 0); } else { $b = substr_replace($b, $fin, $i, 0); }
-    return $b;
+    return apply_filters('uodt_html', $b, array('id' => $id) + $D); /* 31 dic: UO-DETALLE2 reordena */
 }
 add_action('template_redirect', function () { if (!uodt_va()) { return; } if ((int) get_option('uodt_modo', 1) !== 2) { nocache_headers(); header('X-Robots-Tag: noindex'); if (!defined('DONOTCACHEPAGE')) { define('DONOTCACHEPAGE', true); } }
     get_queried_object_id(); ob_start(function ($b) { if (strlen($b) < 5000) { return $b; } try { return uodt_arma($b) ?: $b; } catch (Throwable $e) { return $b; } }); }, 1);
