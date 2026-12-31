@@ -95,6 +95,10 @@
   "estudio-tomas": {
    "n": "Estudio: tomas reales",
    "d": "Videos hechos con tu idea en el Estudio de videos."
+  },
+  "estudio-cartel": {
+   "n": "Estudio: cartel que cambia",
+   "d": "Videos hechos con tu idea en el Estudio de videos."
   }
  },
  "videos": [
@@ -981,6 +985,17 @@
    "mp4": "repo:salida-3d/e1.mp4",
    "img": "sala/p/e1.jpg",
    "v": 2
+  },
+  {
+   "id": "e2",
+   "titulo": "¿Por qué el coco se llama coco?",
+   "estilo": "estudio-cartel",
+   "estado": "Hecho en el Estudio, sin publicar",
+   "seg": 23,
+   "ancho": 0,
+   "mp4": "repo:salida-3d/e2.mp4",
+   "img": "sala/p/e2.jpg",
+   "v": 1
   }
  ]
 }
