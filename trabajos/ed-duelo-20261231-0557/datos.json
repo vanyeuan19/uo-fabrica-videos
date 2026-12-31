@@ -1,0 +1,56 @@
+{
+    "plantilla": "duelo",
+    "color": "#3fb6ff",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precios al momento de publicar; pueden cambiar.",
+    "tts": "gemini",
+    "voz_edge": "es-MX-JorgeNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "titulo": "DUELO",
+            "detalle": "¿Cuál es mejor oferta?",
+            "voz": "Duelo de ofertas. ¿Cuál te llevas?",
+            "sub": "Duelo de ofertas. ¿Cuál te llevas?"
+        },
+        {
+            "tipo": "item",
+            "lado": 1,
+            "img": "img_0.jpg",
+            "nombre": "EA SPORTS FC 27 FC27 Edition",
+            "antes": 1399,
+            "precio": 759,
+            "pct": 46,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-10VFP",
+            "voz": "Opción 1: EA SPORTS FC 27 FC27 Edition, a 759 pesos, con 46 por ciento de descuento.",
+            "sub": "Opción 1: EA SPORTS FC 27 FC27 Edition, a $759 (-46%)"
+        },
+        {
+            "tipo": "item",
+            "lado": 2,
+            "img": "img_1.jpg",
+            "nombre": "Call of Duty®",
+            "antes": 1399,
+            "precio": 899,
+            "pct": 36,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-10NBT",
+            "voz": "Opción 2: Call of Duty®, a 899 pesos, con 36 por ciento de descuento.",
+            "sub": "Opción 2: Call of Duty®, a $899 (-36%)"
+        },
+        {
+            "tipo": "voto",
+            "titulo": "¿1 o 2?",
+            "voz": "Vota en comentarios: uno o dos.",
+            "sub": "Vota en comentarios: 1 o 2"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "Comenta 1 o 2",
+            "voz": "Los enlaces están en ultraofertas punto eme equis.",
+            "sub": "Los enlaces están en ultraofertas.mx"
+        }
+    ],
+    "voz": "Fenrir",
+    "audio_unico": "voz_completa.wav"
+}
