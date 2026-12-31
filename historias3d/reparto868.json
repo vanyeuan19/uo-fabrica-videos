@@ -1,0 +1,27 @@
+{
+ "id": "868",
+ "personajes": {
+  "chema": {
+   "banco": "chema",
+   "voz": "Mexican farmer around 66 from a small town, native rural Mexican accent, natural husky warm voice, talks like a real grandfather, a bit worried, friendly.",
+   "muestra": "¡Buenas noches, muchachos! ¡Qué bueno que los encuentro! Ando manejando desde bien temprano, con mis naranjas... ¿y ustedes qué hacen aquí, con este frío?",
+   "viveza": 4.8,
+   "frases": {
+    "01": "¡Qué suite tan distinguida!",
+    "02": "Hasta mi cola... ¡tiene espacio ejecutivo!",
+    "03": "¿La pared es transparente? ¡Qué indiscreción!",
+    "04": "Privacidad, por favor... ¡soy un señor!",
+    "05": "Para entrar: saludo, reverencia... y croquetas.",
+    "06": "Se aceptan caricias... ¡pero con cita!"
+   },
+   "tono": {
+    "01": "impressed, vain, comedic",
+    "02": "proud, smug",
+    "03": "surprised, indignant, funny",
+    "04": "dignified, offended, comedic",
+    "05": "bossy, dry humor",
+    "06": "smug, generous, comedic"
+   }
+  }
+ }
+}

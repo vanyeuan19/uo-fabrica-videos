@@ -202,3 +202,10 @@ Lo más rápido cuando Muse solo entrega imágenes: unos 20 min por video y sin 
 ## Sala antes de publicar (31 dic 2026, Sergio 11:37)
 - «Estaba esperando que llegaran más a la sala de videos para aprobar y para verlos antes». Todo video animado (501 a 899) se programa **al menos con un día de anticipación**: el sitio lo mete solo a /sala-videos/ con su fecha.
 - Si Sergio marca «No aprobado», no sale en ninguna red. No lo vuelvas a programar ni lo publiques con otro número. Lee sus notas en `areas/videos/estilos-aprobados.json` antes de hacer otro parecido.
+
+### 31 dic 2026 (866 y 867)
+- El gato tiene 4 poses más en `recortes/gato/`: inocente, dormido, ladeado y bostezo (Muse, tarea 105). A `ladeado` se le quitaron los bigotes que salían de la silueta: con la orilla blanca parecían otra cosa.
+- **Espejo con reflejo:** `espejo()` en `recortes/video866.py` pone cualquier pose, volteada, dentro del vidrio de la foto real. Al vidrio se le desenfocó el fondo para borrar la marca de agua del vendedor.
+- **Don Chon**, la piedra gerente de Luz, ya es personaje: `piedra(serio)` en `recortes/video867.py`. El abuelo con un papel en las manos: `abuelo(..., papel)` ahí mismo.
+- Cortar bien la foto ya en `trabajos/<id>/img_0.jpg`: `git show HEAD:trabajos/<id>/img_0.jpg > cine/ref/<nombre>.jpg`, sin bajar toda la carpeta.
+- Siguientes: 868 (el gato y la suite distinguida, oferta 32461, ULTRA-ZPD8, foto `cine/ref/arenero-32461.jpg`: cortar al perrito de la esquina) y 869 (Luz y la báscula de las cosas importantes, oferta 31866, ULTRA-Z3T3, foto `cine/ref/bascula-31866.jpg`). En la 869 los números 01, 03 y 05 son de Chema y 02, 04 y 06 de Luz. Nunca pesar a una persona ni a un animal.
