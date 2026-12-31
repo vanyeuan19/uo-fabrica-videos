@@ -1,0 +1,76 @@
+{
+    "id": 33413,
+    "marca": "UltraOfertas",
+    "modelo": "Frazada Queen Marrón",
+    "antes": 299,
+    "precio": 148.43,
+    "color": "#ff8a1f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/ultraofertas.mx\/wp-content\/uploads\/2026\/12\/1755905090a717f303a66181d5971e0f56096c1c8d_thumbnail_900x.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Tu cama se siente fría por la noche?",
+            "voz": "¿Tu cama se siente fría por la noche?",
+            "sub": "¿Tu cama se siente fría por la noche?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_0.jpg",
+            "rotulo": "Frazada Queen Marrón",
+            "detalle": "180x200 cm de abrigo",
+            "voz": "Esta frazada lisa ultra suave tamaño queen en tono marrón es ideal para abrigar tu descanso.",
+            "sub": "Esta frazada lisa ultra suave tamaño queen en tono marrón es ideal para abrigar tu descanso."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_0.jpg",
+            "specs": [
+                [
+                    "",
+                    "Medidas",
+                    "180 por 200 centímetros"
+                ],
+                [
+                    "",
+                    "Tamaño",
+                    "Queen"
+                ],
+                [
+                    "",
+                    "Diseño",
+                    "Liso en tono marrón"
+                ]
+            ],
+            "voz": "Mide 180 por 200 centímetros, es tamaño queen y cuenta con un diseño totalmente liso en tono marrón.",
+            "sub": "Mide 180x200 cm, es tamaño queen y cuenta con un diseño totalmente liso en tono marrón."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Cama",
+                "Dormitorio",
+                "Descanso"
+            ],
+            "voz": "Cómprala en ultraofertas.mx para tener esa capa extra de abrigo que hace falta antes de dormir.",
+            "sub": "Cómprala en ultraofertas.mx para tener esa capa extra de abrigo que hace falta antes de dormir."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba doscientos noventa y nueve pesos. Hoy está en ciento cuarenta y ocho pesos. Te ahorras ciento cincuenta y uno.",
+            "sub": "Antes $299. Hoy $148. Te ahorras $151."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
