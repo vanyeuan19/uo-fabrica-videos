@@ -13,6 +13,11 @@
  *     Cupones terminados: arriba, los vigentes de la misma tienda. Apagar solo esto: uoryd_cat_off = 1 / uoryd_cup_off = 1.
  *  7. (30 dic) Articulos de promociones con fecha: al vencer, arriba dicen que termino y cuando, que sigue y donde ver lo de hoy.
  *     Apagar solo esto: uoryd_prom_off = 1.
+ *  8. (31 dic) Paginas que ya no existen: la 404 en español enseña ofertas parecidas a lo que se buscaba; las direcciones viejas que
+ *     tienen una igual hoy (tiendas, secciones, direcciones cortadas o con -2) llevan a ella. Nunca toca /shops/ ni una pagina que abre.
+ *     Apagar: uoryd_404_off = 1.
+ *  9. (31 dic) Secciones armadas por codigo (/gratis/, /folletos/, /buen-precio/, /calendario/...) dentro del sitemap de paginas.
+ *     Apagar: uoryd_mapa_off = 1.
  * Escotilla: opcion uoryd_off = 1.
  */
 if (!defined('ABSPATH')) { return; }
@@ -262,6 +267,7 @@ add_filter('term_description', function ($h, $id = 0, $tax = '') {
 add_filter('single_cat_title', function ($h) {
     if (strpos((string) $h, '<h1') !== 0 || is_paged() || !($t = uoryd_cat_term())) { return $h; }
     $x = uoryd_cat_txt($t, uoryd_cat($t), true); if ($x === '') { return $h; }
+    if (($t->slug === 'juguetes-y-ninos' || ($t->parent && ($q = get_category($t->parent)) && !is_wp_error($q) && $q->slug === 'juguetes-y-ninos')) && ($u = uoryd_reyes()) !== '') { $x .= ' Para el 6 de enero, mira <a href="' . esc_url($u) . '">los regalos de Reyes por edad y precio</a>.'; }
     return $h . '<p class="uoryd-cat" style="font-size:15px;font-weight:400;line-height:1.55;margin:8px 0 0;text-transform:none;letter-spacing:0">' . str_replace('<a ', '<a style="color:#1d4ed8;text-decoration:underline" ', $x) . '</p>';
 }, 100);
 /* Descripcion para Google de cada categoria con sus datos de hoy (antes la misma frase en todas) y el año al dia en los titulos */
@@ -345,6 +351,96 @@ function uoryd_nosotros($h) {
     $n = 0; $q = preg_replace('~<(section|div) class="about-philosophy~', $s . '$0', $h, 1, $n);
     return $n ? $q : $h . $s;
 }
+
+/* ---------- 8. Paginas que ya no existen (31 dic 2026) ---------- */
+/* Medido en el registro del servidor: unas 9,000 visitas al dia (casi todas de robots) caen en ofertas borradas, y la pagina decia
+   «Page not found» en ingles y no ofrecia nada parecido. Sigue respondiendo 404: aqui no se adivina a donde mandar. */
+function uoryd_404_on() { return !uoryd_off() && !get_option('uoryd_404_off'); }
+/* Direccion de hoy para una vieja, sólo si es la misma cosa; vacio si no */
+function uoryd_404_destino($p) {
+    $m = array('ofertasrapidas' => 'ofertas', 'linktree' => 'canales'); if (isset($m[$p])) { return home_url('/' . $m[$p] . '/'); }
+    if (strpos($p, 'secciones/') === 0) {
+        foreach (array('laptops' => 'laptops', 'computo' => 'computadoras-y-computo', 'juegos-e-infantil' => 'juguetes-y-ninos', 'celulares' => 'celulares-telefonia', 'deportes' => 'deportes-y-aire-libre', 'herramientas' => 'herramientas-y-mejoras-el-hogar', 'ropa-de-hombre' => 'ropa-de-hombre') as $k => $c) {
+            if (strpos($p, $k) !== false && ($t = get_term_by('slug', $c, 'category'))) { $u = get_term_link($t); return is_wp_error($u) ? '' : $u; } }
+        return '';
+    }
+    if (preg_match('~^tiendasafiliadas/([a-z0-9-]+)$~', $p, $x)) {
+        $a = array('amazon' => 'amazon_', 'mercado-libre' => 'mercadolibre', 'sephora' => 'sephora-mexico', 'xiaomi' => 'xiaomi-mexico', 'apple' => 'apple-mexico', 'ultraofertasmx' => 'ultraofertas-mx');
+        if (isset($a[$x[1]]) && ($t = get_term_by('slug', $a[$x[1]], 'dealstore'))) { $u = get_term_link($t); return is_wp_error($u) ? '' : $u; }
+        $b = array('claroshop' => 'claro-shop', 'gaia' => 'gaia-design', 'gandhi' => 'librerias-gandhi', 'high-street' => 'highstreet'); $q = get_page_by_path($b[$x[1]] ?? $x[1], OBJECT, 'cbtrkr_shop');
+        return $q && $q->post_status === 'publish' ? (string) get_permalink($q) : '';
+    }
+    if (strpos($p, '/') !== false || strlen($p) < 16 || substr_count($p, '-') < 2 || !preg_match('~^[a-z0-9-]+$~', $p)) { return ''; }
+    global $wpdb;
+    /* direccion cortada donde empieza un simbolo raro (², ，, emoji): la completa sigue publicada */
+    $l = $wpdb->get_col($wpdb->prepare("SELECT ID FROM {$wpdb->posts} WHERE post_type = 'post' AND post_status = 'publish' AND post_name LIKE %s LIMIT 2", $wpdb->esc_like($p) . '\\%%'));
+    if (count($l) === 1) { return (string) get_permalink((int) $l[0]); }
+    /* la misma oferta publicada varias veces: queda la direccion sin el -2 */
+    if (preg_match('~^(.{12,})-\d{1,2}$~', $p, $x) && ($q = get_page_by_path($x[1], OBJECT, 'post')) && $q->post_status === 'publish') { return (string) get_permalink($q); }
+    return '';
+}
+/* Prioridad 20: despues de las secciones armadas por codigo, que hasta que pintan tambien cuentan como 404 */
+add_action('template_redirect', function () {
+    if (!is_404() || !uoryd_404_on() || ($_SERVER['REQUEST_METHOD'] ?? '') !== 'GET') { return; }
+    $p = strtolower(trim(rawurldecode((string) wp_parse_url((string) ($_SERVER['REQUEST_URI'] ?? ''), PHP_URL_PATH)), "/ ?\t"));
+    $u = $p === '' ? '' : uoryd_404_destino($p); if ($u !== '') { wp_safe_redirect($u, 301, 'UltraOfertas'); exit; }
+}, 20);
+/* Palabras de la direccion contra los titulos de las 3,000 ofertas mas nuevas; las primeras palabras pesan el doble */
+function uoryd_404_parecidas($p) {
+    $s = basename(strtolower(remove_accents($p))); $no = explode(' ', 'para con sin por del los las una uno the and mas color negro blanco azul rojo gris rosa verde piezas pzas pieza pza pulgadas amazon walmart mercado libre mercadolibre coppel elektra sams club bodega aurrera soriana chedraui liverpool sears aliexpress temu shein oferta ofertas promocion cupon descuento compra gratis html php index page tag etiquetas original nuevo nueva');
+    $w = array_slice(array_values(array_unique(array_filter(preg_split('~[^a-z0-9]+~', $s), function ($x) use ($no) { return strlen($x) > 2 && !ctype_digit($x) && !in_array($x, $no, true); }))), 0, 8); if (!$w) { return array(); }
+    $i = get_transient('uoryd_404i');
+    if (!is_array($i)) { global $wpdb; $i = array(); foreach ((array) $wpdb->get_results("SELECT p.ID, p.post_title FROM {$wpdb->posts} p LEFT JOIN {$wpdb->postmeta} m ON m.post_id = p.ID AND m.meta_key = 're_post_expired' AND m.meta_value = '1' WHERE p.post_type = 'post' AND p.post_status = 'publish' AND m.post_id IS NULL ORDER BY p.post_date DESC LIMIT 3000") as $r) { $i[(int) $r->ID] = ' ' . trim(preg_replace('~[^a-z0-9]+~', ' ', strtolower(remove_accents(html_entity_decode($r->post_title, ENT_QUOTES, 'UTF-8'))))) . ' '; } set_transient('uoryd_404i', $i, HOUR_IN_SECONDS); }
+    $z = array(); foreach ($i as $id => $t) { $n = 0; foreach ($w as $k => $x) { if (strpos($t, ' ' . $x) !== false) { $n += $k < 3 ? 2 : 1; } } if ($n >= (count($w) === 1 ? 2 : 3)) { $z[$id] = $n; } }
+    $o = array_keys($z); usort($o, function ($a, $b) use ($z) { return $z[$b] <=> $z[$a] ?: $b <=> $a; }); return array_slice($o, 0, 6);
+}
+function uoryd_404_html() {
+    $p = trim(rawurldecode((string) wp_parse_url((string) ($_SERVER['REQUEST_URI'] ?? ''), PHP_URL_PATH)), '/'); $l = strlen($p) > 300 || preg_match('~\.\w{2,5}$~', $p) ? array() : uoryd_404_parecidas($p); $e = 'esc_html'; $o = '';
+    if ($l) { _prime_post_caches($l, true, true); $o .= '<h2>Ofertas parecidas publicadas hace poco</h2><ul class="uoryd-4l">'; foreach ($l as $id) { $v = trim((string) get_post_meta($id, 'rehub_offer_product_price', true)); $s = get_the_terms($id, 'dealstore'); $s = $s && !is_wp_error($s) ? html_entity_decode($s[0]->name, ENT_QUOTES, 'UTF-8') : ''; $d = get_post_time('Y-m-d', false, $id);
+        $o .= '<li><a href="' . esc_url(get_permalink($id)) . '">' . $e(html_entity_decode(get_the_title($id), ENT_QUOTES, 'UTF-8')) . '</a><span>' . $e(implode(' · ', array_filter(array(preg_match('~^\$?\d[\d,]*(\.\d+)?$~', $v) ? '$' . ltrim($v, '$') : '', $s, uoryd_txt($d, $d))))) . '</span></li>'; } $o .= '</ul><p class="uoryd-4n">El precio es del día en que se publicó: confírmalo en la tienda.</p>'; }
+    $cu = preg_match('~cup[oó]n|c[oó]digo|promoci~iu', $p); $k = array($cu ? array('/cupones/', 'Cupones vigentes hoy') : array('/ofertas/', 'Ofertas de hoy'), $cu ? array('/ofertas/', 'Ofertas de hoy') : array('/cupones/', 'Cupones vigentes'), array('/categorias/', 'Categorías'), array('/tiendas-con-cashback/', 'Tiendas con cashback'));
+    $o .= '<nav class="uoryd-4k" aria-label="Sigue por aquí">'; foreach ($k as $x) { $o .= '<a href="' . esc_url(home_url($x[0])) . '">' . $x[1] . '</a>'; } $o .= '</nav>';
+    return '<style>.errorpage{text-align:left!important}.errorpage>h2{display:none!important}.errorpage>.error-text{font-size:17px!important;line-height:1.5!important;color:#444!important;margin:0 0 6px!important;display:block}.uoryd-4 h1{font-size:28px;line-height:1.2;margin:14px 0 8px}.uoryd-4 h2{font-size:20px;margin:24px 0 8px}.uoryd-4l{list-style:none!important;margin:0!important;padding:0!important}.uoryd-4l li{display:grid;gap:3px;padding:12px 0!important;margin:0!important;border-bottom:1px solid #e3e6ef;list-style:none!important}.uoryd-4l li:before{display:none!important}.uoryd-4l a{font-size:16px;font-weight:600;color:#12234A;line-height:1.35}.uoryd-4l span,.uoryd-4n{font-size:14px;color:#555}.uoryd-4n{margin:10px 0 0}.uoryd-4k{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}.uoryd-4k a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:14px;background:#FFC928;color:#12234A;font-weight:600;font-size:15px}</style>'
+        . '<div class="uoryd-4">' . $o . '</div>';
+}
+/* la plantilla 404 del tema pide el buscador una vez: ahi va lo nuestro. No se toca el tema */
+add_filter('get_search_form', function ($h) { static $ya = 0; if ($ya || !is_404() || !uoryd_404_on() || !did_action('wp_body_open')) { return $h; } $ya = 1; return $h . uoryd_404_html(); }, 50);
+add_filter('gettext_rehub-theme', function ($t, $x) { if ($x === 'Houston, we have a problem.') { return is_404() && uoryd_404_on() ? 'Esta página ya no está publicada.' : $t; } if ($x === 'The page you are looking for has not been found.') { return is_404() && uoryd_404_on() ? 'Las ofertas se acaban y las quitamos. Busca otra vez o mira lo que hay hoy.' : $t; } return $t; }, 20, 2);
+foreach (array('wpseo_title', 'wpseo_opengraph_title') as $x) { add_filter($x, function ($t) { return is_404() && uoryd_404_on() ? 'Esta página ya no está publicada | UltraOfertas México' : $t; }, 99); }
+
+/* ---------- 9. Secciones armadas por codigo: en el sitemap y con canonica (31 dic 2026) ---------- */
+/* No son entradas de WordPress, asi que Yoast no las conoce. Entran sólo las que hoy abren y ellas mismas dejan indexar */
+function uoryd_mapa() {
+    $l = array(); $f = 'function_exists'; $si = function ($g) { return function_exists($g) && $g(); };
+    if ($si('uogr_on') && $f('uogr_lista') && $f('uodi_css')) { $l[] = 'gratis'; foreach (array_keys(uogr_cat()) as $c) { if (count(uogr_lista($c)) >= 3) { $l[] = 'gratis/' . $c; } } }
+    if ($si('uofl_on') && $f('uofl_tiendas') && $f('uodi_css')) { $l[] = 'folletos'; foreach (array_keys(uofl_tiendas()) as $c) { $l[] = 'folletos/' . $c; } }
+    foreach (array('uobp_on' => 'buen-precio', 'uoca_on' => 'calendario', 'uocz_on' => 'cazadores', 'uobh_on' => 'balam', 'uorp_on' => 'reportar', 'uoso_on' => 'afiliados') as $g => $c) { if ($si($g)) { $l[] = $c; } }
+    if ($si('uorm_on') && $f('uorm_lista') && uorm_lista()) { $l[] = 'remates'; }
+    if ($si('uoeu_pub') && get_option('uoeu_sub') !== '1') { $l[] = 'usa'; }
+    if ($f('uolista_html') && !get_option('uolista_off')) { $l[] = 'lista'; } if ($f('uotj_html') && !get_option('uotj_off')) { $l[] = 'tarjetas'; }
+    if ($si('uodi_on') && $f('uodi_url')) { $l[] = 'discusiones'; foreach (get_posts(array('post_type' => 'uodi', 'post_status' => 'publish', 'numberposts' => 300, 'meta_key' => 'uodi_g', 'meta_value' => 1, 'meta_compare' => '>=', 'meta_type' => 'NUMERIC')) as $p) { $l[] = trim((string) wp_parse_url(uodi_url($p), PHP_URL_PATH), '/'); } }
+    return $l;
+}
+add_filter('wpseo_sitemap_page_content', function ($x) {
+    if (uoryd_off() || get_option('uoryd_mapa_off')) { return $x; }
+    foreach (uoryd_mapa() as $p) { $x .= '<url><loc>' . esc_url(home_url('/' . $p . '/')) . '</loc></url>'; } return $x;
+});
+/* /lista/ y /tarjetas/ pintan su propia cabecera: la canonica va en la respuesta. Las listas y tarjetas de cada persona llevan noindex */
+add_action('template_redirect', function () {
+    if (uoryd_off() || headers_sent()) { return; } $p = (string) wp_parse_url((string) ($_SERVER['REQUEST_URI'] ?? ''), PHP_URL_PATH);
+    if ($p === '/lista/' || $p === '/tarjetas/') { header('Link: <' . esc_url_raw(home_url($p)) . '>; rel="canonical"', false); }
+}, -5);
+
+/* Del 15 de diciembre al 6 de enero, los articulos de juguetes y Reyes y las categorias de juguetes enlazan a la pagina de Reyes, si esta publicada */
+function uoryd_reyes() {
+    static $u = null; if ($u !== null) { return $u; } $u = ''; $d = current_time('m-d'); if ($d > '01-06' && $d < '12-15') { return $u; }
+    $p = get_page_by_path('reyes-magos'); return $u = $p && $p->post_status === 'publish' ? (string) get_permalink($p) : '';
+}
+add_filter('the_content', function ($h) {
+    if (uoryd_off() || is_admin() || is_feed() || !is_singular('blog') || doing_action('wp_head')) { return $h; } $id = (int) get_queried_object_id(); if ((int) get_the_ID() !== $id || strpos((string) $h, 'uoryd-reyes') !== false) { return $h; }
+    if (!preg_match('~\breyes\b|juguet|peques|niñ~iu', get_the_title($id)) || ($u = uoryd_reyes()) === '') { return $h; }
+    return $h . '<p class="uoryd-reyes">¿Buscas el regalo de Reyes? Aquí están <a href="' . esc_url($u) . '">los regalos por edad y presupuesto</a>, con el último precio que vimos.</p>';
+}, 45);
 
 /* ---------- 4. Datos propios ---------- */
 /* Medido el 24 dic 2026 sobre uopm_price_log (Amazon Mexico): 1,082 productos con 10+ dias de lectura antes del Buen Fin y 3+ dias

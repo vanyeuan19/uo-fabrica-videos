@@ -1,6 +1,8 @@
 /* UO-SEO · Páginas de cupones por tienda v1 (24 dic 2026, pedido de Sergio).
    La página de la tienda (/tiendasafiliadas/x/) es la principal; la de cashback (/shops/x/) la señala como canónica y la enlaza.
    Datos en uotda_datos(): cada promoción trae su fuente, el día en que se revisó y hasta cuándo se muestra. Al vencer desaparece sola.
+   v5 (31 dic 2026, SEO diario): Sephora leída en sus propios Términos y Condiciones (código PRIMERAVEZ y meses sin intereses con fecha);
+   Elektra comprobada otra vez en su página.
    v4 (30 dic 2026, SEO diario): Sephora con los códigos que hoy anuncia en su portada; título y descripción de Mercado Libre, Amazon,
    Walmart y AliExpress con lo que hay hoy (apagar: uotda_g4_off = 1); y las páginas de cashback vuelven a enlazar a las ofertas y cupones
    de su tienda, enlace que se perdió con el portal nuevo (apagar: uotda_enl_off = 1).
@@ -13,7 +15,7 @@
    No se inventan códigos ni descuentos. Apagar: update_option('uotda_off', 1). */
 function uotda_datos() {
     return array(
-        'elektra' => array('n' => 'Elektra', 'shop' => 'elektra', 'busca' => 'elektra', 'rev' => '2026-12-30', 'cash' => 1,
+        'elektra' => array('n' => 'Elektra', 'shop' => 'elektra', 'busca' => 'elektra', 'rev' => '2026-12-31', 'cash' => 1,
             'promos' => array(
                 array('d' => '10 %', 't' => 'En tu primera compra con Préstamo Elektra', 'c' => 'En la app o en elektra.mx. Tope de $500. No participan algunos vendedores. Es una compra a crédito: revisa el costo total antes de aceptarla.', 'v' => '2026-12-31', 'fin' => 1, 'f' => 'https://www.elektra.mx/terminos-de-promociones'),
                 array('d' => '5 %', 't' => 'En tu primera compra en la app o en elektra.mx', 'c' => 'Pagando de contado, con un tope de $500. No aplica en motos ni con algunos vendedores.', 'v' => '2026-12-31', 'fin' => 1, 'f' => 'https://www.elektra.mx/terminos-de-promociones'),
@@ -32,15 +34,15 @@ function uotda_datos() {
             'nota' => 'Los cupones por monto, como los de $300, $800 o $2,000, salieron en Black Friday y vencieron el 1 de diciembre de 2026. Si los ves en otra página, ya no sirven.',
             'pasos' => array('Inicia sesión en la tienda oficial de Huawei México. Sin sesión no aparecen los cupones.', 'Agrega el producto al carrito y abre el resumen del pedido.', 'Elige el cupón disponible o escribe tu código de estudiante.', 'Compara el precio final con el de Amazon y Mercado Libre: a veces ahí sale más barato sin cupón.'),
             'faq' => array('¿Cómo consigo el descuento de estudiante?' => 'Te registras en Destu como estudiante y usas el beneficio en la tienda oficial de Huawei México. Llega hasta 20 % en productos participantes.', '¿El cupón de Huawei sirve en Amazon o Mercado Libre?' => 'No. Los cupones de esta página son para la tienda oficial de Huawei México.')),
-        'sephora-mexico' => array('n' => 'Sephora', 'shop' => 'sephora', 'busca' => 'sephora', 'rev' => '2026-12-30', 'cash' => 1,
+        'sephora-mexico' => array('n' => 'Sephora', 'shop' => 'sephora', 'busca' => 'sephora', 'rev' => '2026-12-31', 'cash' => 1,
             'promos' => array(
-                array('d' => '10 %', 't' => 'En tu primera compra, al registrarte', 'c' => 'Compra mínima de $899 en maquillaje y cuidado de la piel seleccionados. No entran perfumes ni marcas como Chanel, Dyson o The Ordinary. Un código por compra.', 'v' => '2026-12-31', 'fin' => 1, 'f' => 'https://www.picodi.com/mx/sephora'),
+                array('d' => '10 %', 't' => 'En tu primera compra, al registrarte, con el código', 'cod' => 'PRIMERAVEZ', 'c' => 'En compras mayores a $899, en la página o en la app. No entran perfumes, productos ya rebajados ni marcas como Chanel, Dyson, The Ordinary, Shark o e.l.f. Un código por compra.', 'v' => '2026-12-31', 'fin' => 1, 'f' => 'https://www.sephora.com.mx/pages/terms.html'),
                 array('d' => 'Regalo', 't' => 'Regalo con el código', 'cod' => 'TOP27', 'c' => 'En compras desde $899. Sephora lo anuncia en su portada sin decir cuándo termina: comprueba en el carrito que se agregó.', 'v' => '2027-01-08', 'f' => 'https://www.sephora.com.mx/'),
                 array('d' => 'Regalo', 't' => 'Bolsa de regalo con el código', 'cod' => 'NEWME27', 'c' => 'En compras de más de $1,599. Sephora lo anuncia en su portada sin decir cuándo termina.', 'v' => '2027-01-08', 'f' => 'https://www.sephora.com.mx/'),
             ),
             'nota' => 'Sephora suele dar regalos o muestras en lugar de bajar el precio, y sólo acepta un código por compra. Escoge el que más te convenga.',
             'pasos' => array('Crea tu cuenta en Sephora para recibir el código de primera compra y juntar puntos de Sephora Rewards.', 'Agrega tus productos y revisa que la marca participe.', 'Escribe el código antes de pagar. Sólo se acepta uno.', 'Mira cuánto te falta para el envío gratis: el carrito te lo dice.'),
-            'faq' => array('¿Puedo juntar dos códigos en Sephora?' => 'No, sólo se usa un código por compra.', '¿El cupón sirve para perfumes?' => array('El de primera compra no incluye perfumes ni varias marcas. Revisa las condiciones antes de pagar.', '2026-12-31'))),
+            'faq' => array('¿Sephora tiene código para la primera compra?' => 'En 2026 fue PRIMERAVEZ: 10 % en compras mayores a $899, válido hasta el 31 de diciembre de 2026. Ese día la tienda todavía no publicaba el de 2027; cuando lo haga, saldrá en esta página.', '¿Sephora tiene meses sin intereses?' => array('Sí, 3 o 6 meses en compras de $1,500 o más, hasta el 5 de enero de 2027, con tarjetas de crédito de Banamex, BBVA, Santander, HSBC, Nu, RappiCard, American Express y Banorte. Con PayPal, sólo en la página y la app. Lo dicen sus Términos y Condiciones.', '2027-01-05'), '¿Puedo juntar dos códigos en Sephora?' => 'No, sólo se usa un código por compra.', '¿El cupón sirve para perfumes?' => array('El de primera compra no incluye perfumes ni varias marcas. Revisa las condiciones antes de pagar.', '2026-12-31'))),
         'intercompras' => array('n' => 'Intercompras', 'shop' => '', 'busca' => 'intercompras', 'rev' => '2026-12-28', 'cash' => 0,
             'promos' => array(
                 array('d' => '$100', 't' => 'De bienvenida, al crear tu cuenta', 'c' => 'Para tu primer pedido, si es mayor a $800. Llega en el correo de confirmación, dura 15 días y se usa una sola vez. Un cupón por cliente.', 'v' => '2027-01-31', 'f' => 'https://intercompras.com/crear-cuenta'),
