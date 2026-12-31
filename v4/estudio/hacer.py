@@ -9,7 +9,7 @@ A = os.path.dirname(os.path.abspath(__file__)); RZ = os.path.dirname(os.path.dir
 assert re.fullmatch(r'e[0-9]{1,5}', I), 'id no válido'
 B = f'{RZ}/estudio/{I}'; TM = f'/tmp/est-{I}'; os.makedirs(TM, exist_ok=True)
 P = json.load(open(B + '/pedido.json', encoding='utf-8')); S = P['segs']; F = 30
-CIERRE = 'Y si te gustó, únete gratis a nuestros canales, en ultraofertas punto eme equis, diagonal canales.'
+CIERRE = 'Únete gratis, en ultraofertas punto eme equis, diagonal canales.'
 S.append({'voz': CIERRE, 'grande': '', 'cifra': ''})
 DOM = r'(^|\.)(wikimedia\.org|nasa\.gov|staticflickr\.com|rawpixel\.com|stocksnap\.io)$'
 

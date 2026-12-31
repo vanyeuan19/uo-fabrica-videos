@@ -32,7 +32,7 @@ async function dibuja(t){
  g=X.createLinearGradient(0,1240,0,1920);g.addColorStop(0,'rgba(9,17,40,0)');g.addColorStop(.35,'rgba(9,17,40,.6)');g.addColorStop(1,'rgba(9,17,40,.9)');X.fillStyle=g;X.fillRect(0,1240,1080,680);
  const id='t'+k;G.style.cssText+=';top:150px;text-align:left;color:#fff';if(ult!==id){ajusta(tit,s.cifra?128:178,540,s.cifra,'#FFC72E');ult=id}
  const e=k===0?1:sal(u/.35);G.style.transform='translateY('+(1-e)*46+'px)';G.style.opacity=k===0?1:sua(u/.18);
- C.style.background='rgba(9,17,40,.78)';C.style.color='#fff';M.style.color=K.style.color='#fff';if(u>.0&&u<.14&&k>0){X.globalAlpha=1-u/.14;X.fillStyle='#fff';X.fillRect(0,0,1080,1920);X.globalAlpha=1}
+ C.style.background='rgba(9,17,40,.78)';C.style.color='#fff';M.style.color=K.style.color='#fff';if(u<.1&&k>0){X.globalAlpha=.45*(1-u/.1);X.fillStyle='#fff';X.fillRect(0,0,1080,1920);X.globalAlpha=1}
 }
 function cartel(k,q,u,im,s,tit){
  const p=PAL[(k*2+q)%5],L=(k+q)%4,e=k===0&&q===0?1:sal(u/.32);X.fillStyle=p[0];X.fillRect(0,0,1080,1920);
