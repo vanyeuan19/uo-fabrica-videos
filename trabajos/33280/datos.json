@@ -1,0 +1,78 @@
+{
+    "id": 33280,
+    "marca": "Hukën x MasterChef",
+    "modelo": "Freidora StylePro XL",
+    "antes": 3699,
+    "precio": 1419,
+    "color": "#3fb6ff",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41bkBi8y3eL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41xJSiY79dL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41qcmMlMaCL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Camas de comida para toda la familia?",
+            "voz": "¿Quieres cocinar para toda la familia de un solo golpe?",
+            "sub": "¿Quieres cocinar para toda la familia de un solo golpe?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Freidora StylePro XL",
+            "detalle": "Capacidad de 8 L",
+            "voz": "Conoce la freidora de aire Hukën x MasterChef con ocho litros para familias grandes.",
+            "sub": "Conoce la freidora de aire Hukën x MasterChef con 8 L para familias grandes."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Capacidad 8 L",
+                    "Grandes porciones en una sola tanda"
+                ],
+                [
+                    "",
+                    "Panel Touch LED",
+                    "Dos pantallas para control total"
+                ],
+                [
+                    "",
+                    "Diez funciones",
+                    "Freír, asar, hornear y más"
+                ]
+            ],
+            "voz": "Tiene ocho litros de capacidad, panel touch con dos pantallas led y diez funciones versátiles.",
+            "sub": "Tiene 8 L de capacidad, panel touch con 2 pantallas LED y 10 funciones versátiles."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Familias",
+                "Reuniones",
+                "Cocina"
+            ],
+            "voz": "Cómprala ahora en UltraOfertas para preparar porciones abundantes todos los días sin complicaciones.",
+            "sub": "Cómprala ahora en UltraOfertas para preparar porciones abundantes todos los días sin complicaciones."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba tres mil seiscientos noventa y nueve pesos. Hoy está en mil cuatrocientos diecinueve pesos. Te ahorras dos mil doscientos ochenta.",
+            "sub": "Antes $3,699. Hoy $1,419. Te ahorras $2,280."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
