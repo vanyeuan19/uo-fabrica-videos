@@ -1,0 +1,77 @@
+{
+    "plantilla": "top4",
+    "color": "#ff7a00",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precios y promociones al momento de publicar; pueden cambiar.",
+    "tts": "gemini",
+    "voz_edge": "es-MX-DaliaNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "kicker": "FIN DE AÑO",
+            "titulo": "TU TARJETA",
+            "detalle": "te ahorra todavía más",
+            "voz": "Este fin de año, tu tarjeta te puede ahorrar todavía más. Mira cuánto te queda cada oferta pagando con el banco correcto.",
+            "sub": "Este fin de año tu tarjeta te ahorra todavía más. Mira cuánto te queda cada oferta"
+        },
+        {
+            "tipo": "item",
+            "n": 1,
+            "img": "img_0.jpg",
+            "nombre": "Hisense Pantalla 50 Pulgadas Hi-QLED 4K",
+            "antes": 6199,
+            "precio": 5599,
+            "pct": 10,
+            "tienda": "Amazon + Banamex",
+            "codigo": "Cupón BNMXCE27",
+            "voz": "Hisense Pantalla 50 Pulgadas Hi-QLED 4K ya está en oferta en 6,199 pesos. Con tarjeta Banamex te descuentan 600 pesos más y te queda en 5,599.",
+            "sub": "Hisense Pantalla 50 Pulgadas Hi-QLED 4K: $6,199 → $5,599 con Banamex"
+        },
+        {
+            "tipo": "item",
+            "n": 2,
+            "img": "img_1.jpg",
+            "nombre": "Garmin Forerunner 965 Whitestone",
+            "antes": 8599,
+            "precio": 7999,
+            "pct": 7,
+            "tienda": "Amazon + Banamex",
+            "codigo": "Cupón BNMXCE27",
+            "voz": "Garmin Forerunner 965 Whitestone ya está en oferta en 8,599 pesos. Con tarjeta Banamex te descuentan 600 pesos más y te queda en 7,999.",
+            "sub": "Garmin Forerunner 965 Whitestone: $8,599 → $7,999 con Banamex"
+        },
+        {
+            "tipo": "item",
+            "n": 3,
+            "img": "img_2.jpg",
+            "nombre": "Motorola Signature 16GB/1TB Negro Desbloqueado",
+            "antes": 17999,
+            "precio": 17399,
+            "pct": 3,
+            "tienda": "Amazon + Banamex",
+            "codigo": "Cupón BNMXCE27",
+            "voz": "Motorola Signature 16GB/1TB Negro Desbloqueado ya está en oferta en 17,999 pesos. Con tarjeta Banamex te descuentan 600 pesos más y te queda en 17,399.",
+            "sub": "Motorola Signature 16GB/1TB Negro Desbloqueado: $17,999 → $17,399 con Banamex"
+        },
+        {
+            "tipo": "item",
+            "n": 4,
+            "img": "img_3.jpg",
+            "nombre": "Victorinox Journey 1884 Caballero 43mm",
+            "antes": 10199,
+            "precio": 9599,
+            "pct": 6,
+            "tienda": "Amazon + Banamex",
+            "codigo": "Cupón BNMXCE27",
+            "voz": "Victorinox Journey 1884 Caballero 43mm ya está en oferta en 10,199 pesos. Con tarjeta Banamex te descuentan 600 pesos más y te queda en 9,599.",
+            "sub": "Victorinox Journey 1884 Caballero 43mm: $10,199 → $9,599 con Banamex"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Con qué banco pagas?",
+            "voz": "Haz la cuenta con tu tarjeta en la calculadora bancaria de ultraofertas punto eme equis. Abre cualquier oferta y te dice cuánto pagas. ¿Con qué banco pagas? Coméntalo.",
+            "sub": "Calcula con tu tarjeta en ultraofertas.mx. ¿Con qué banco pagas?"
+        }
+    ],
+    "voz": "Kore",
+    "audio_unico": "voz_completa.wav"
+}
