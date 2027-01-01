@@ -1,0 +1,78 @@
+{
+    "id": 33744,
+    "marca": "Samsung",
+    "modelo": "Smart TV 43\" Mini LED",
+    "antes": 8999,
+    "precio": 4999,
+    "color": "#3fb6ff",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41Jg7Zzi3-L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41nD7eDM4kL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/11glLA5+2cL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Cansado de imágenes borrosas?",
+            "voz": "¿Cansado de imágenes borrosas en tus transmisiones nocturnas?",
+            "sub": "¿Cansado de imágenes borrosas en tus transmisiones nocturnas?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Smart TV 43\" Mini LED",
+            "detalle": "Imágenes brillantes y movimiento fluido",
+            "voz": "Conoce la Samsung Smart TV de cuarenta y tres pulgadas con Mini LED, ideal para tu sala.",
+            "sub": "Conoce la Samsung Smart TV de 43\" con Mini LED, ideal para tu sala."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Mini LED avanzado",
+                    "Imágenes brillantes y contraste profundo"
+                ],
+                [
+                    "",
+                    "Motion Xcelerator",
+                    "Movimiento fluido para juegos y deportes"
+                ],
+                [
+                    "",
+                    "Gaming Hub",
+                    "Juegos y plataformas en un solo lugar"
+                ]
+            ],
+            "voz": "Disfruta Mini LED avanzado para gran brillo. Aprovecha Motion Xcelerator con movimiento fluido. Accede a Gaming Hub para tus juegos favoritos.",
+            "sub": "Disfruta Mini LED avanzado para gran brillo. Aprovecha Motion Xcelerator con movimiento fluido. Accede a Gaming Hub para tus juegos favoritos."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Sala",
+                "Juegos",
+                "Deportes"
+            ],
+            "voz": "Cómprala ahora en UltraOfertas para mejorar tu entretenimiento diario con tecnología avanzada.",
+            "sub": "Cómprala ahora en UltraOfertas para mejorar tu entretenimiento diario con tecnología avanzada."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba ocho mil novecientos noventa y nueve pesos. Hoy está en cuatro mil novecientos noventa y nueve pesos. Te ahorras cuatro mil.",
+            "sub": "Antes $8,999. Hoy $4,999. Te ahorras $4,000."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
