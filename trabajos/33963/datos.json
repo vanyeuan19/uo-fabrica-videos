@@ -1,0 +1,78 @@
+{
+    "id": 33963,
+    "marca": "TCL",
+    "modelo": "Pantalla 65 pulgadas QM7L",
+    "antes": 30999,
+    "precio": 13366.58,
+    "color": "#ff3d7f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/51u9a45osyL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51Ja5WyebKL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51tA9E5ri+L._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Quieres cine en casa en 4K?",
+            "voz": "Buscas una pantalla gigante para ver tus series favoritas con calidad de cine en casa.",
+            "sub": "Buscas una pantalla gigante para ver tus series favoritas con calidad de cine en casa."
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Pantalla 65 pulgadas QM7L",
+            "detalle": "SQD-MiniLED 4K Smart TV",
+            "voz": "Es la pantalla TCL de sesenta y cinco pulgadas con tecnología SQD-MiniLED y resolución 4K, perfecta para tu sala.",
+            "sub": "Es la pantalla TCL de 65 pulgadas con tecnología SQD-MiniLED y resolución 4K, perfecta para tu sala."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "2176 Zonas de Dimming",
+                    "Control de iluminación preciso para negros profundos."
+                ],
+                [
+                    "",
+                    "Audio Bang & Olufsen",
+                    "Sonido envolvente superior integrado de treinta watts."
+                ],
+                [
+                    "",
+                    "Gaming Pro 288Hz",
+                    "Máxima fluidez y respuesta para consolas."
+                ]
+            ],
+            "voz": "Tiene dos mil ciento setenta y seis zonas de iluminación. Sonido Bang y Olufsen integrado. Y doscientos ochenta y ocho hertz para jugar sin interrupciones.",
+            "sub": "Tiene 2,176 zonas de iluminación. Sonido Bang & Olufsen integrado. Y 288Hz para jugar sin interrupciones."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Sala",
+                "Cine en casa",
+                "Videojuegos"
+            ],
+            "voz": "Si quieres control preciso de iluminación por zonas y frecuencias altas para conectar consolas de última generación, aprovecha esta oferta en UltraOfertas.",
+            "sub": "Si quieres control preciso de iluminación por zonas y frecuencias altas para conectar consolas de última generación, aprovecha esta oferta en UltraOfertas."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba treinta mil novecientos noventa y nueve pesos. Hoy está en trece mil trescientos sesenta y siete pesos. Te ahorras diecisiete mil seiscientos treinta y dos.",
+            "sub": "Antes $30,999. Hoy $13,367. Te ahorras $17,632."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
