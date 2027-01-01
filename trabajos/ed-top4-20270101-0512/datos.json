@@ -1,0 +1,90 @@
+{
+    "plantilla": "top4",
+    "color": "#ffe600",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precios al momento de publicar; pueden cambiar.",
+    "tts": "gemini",
+    "voz_edge": "es-MX-JorgeNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "titulo": "TOP 5",
+            "detalle": "Pantallas · Día de Reyes",
+            "voz": "Las 5 mejores ofertas en pantallas de este Día de Reyes. Quédate hasta la número uno.",
+            "sub": "Las 5 mejores ofertas en pantallas de este Día de Reyes. Quédate hasta la número 1",
+            "kicker": "DÍA DE REYES"
+        },
+        {
+            "tipo": "item",
+            "n": 5,
+            "img": "img_0.jpg",
+            "nombre": "Hisense Pantalla 50\" MiniLED 4K Smart",
+            "antes": 11999,
+            "precio": 7699,
+            "pct": 36,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-11885",
+            "voz": "Número 5: Hisense Pantalla 50\" MiniLED 4K Smart, de 11,999 a 7,699 pesos.",
+            "sub": "Número 5: Hisense Pantalla 50\" MiniLED 4K Smart, de $11,999 a $7,699"
+        },
+        {
+            "tipo": "item",
+            "n": 4,
+            "img": "img_1.jpg",
+            "nombre": "Hisense Pantalla 50 Pulgadas Hi-QLED 4K",
+            "antes": 10299,
+            "precio": 6199,
+            "pct": 40,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-10Q85",
+            "voz": "Número 4: Hisense Pantalla 50 Pulgadas Hi-QLED 4K, de 10,299 a 6,199 pesos.",
+            "sub": "Número 4: Hisense Pantalla 50 Pulgadas Hi-QLED 4K, de $10,299 a $6,199"
+        },
+        {
+            "tipo": "item",
+            "n": 3,
+            "img": "img_2.jpg",
+            "nombre": "Hisense Pantalla 43 Pulgadas Hi-QLED 4K",
+            "antes": 8999,
+            "precio": 4999,
+            "pct": 44,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-10NXR",
+            "voz": "Número 3: Hisense Pantalla 43 Pulgadas Hi-QLED 4K, de 8,999 a 4,999 pesos.",
+            "sub": "Número 3: Hisense Pantalla 43 Pulgadas Hi-QLED 4K, de $8,999 a $4,999"
+        },
+        {
+            "tipo": "item",
+            "n": 2,
+            "img": "img_3.jpg",
+            "nombre": "Samsung Smart TV 43\" Mini LED",
+            "antes": 8999,
+            "precio": 4999,
+            "pct": 44,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-10YGX",
+            "voz": "Número 2: Samsung Smart TV 43\" Mini LED, de 8,999 a 4,999 pesos.",
+            "sub": "Número 2: Samsung Smart TV 43\" Mini LED, de $8,999 a $4,999"
+        },
+        {
+            "tipo": "item",
+            "n": 1,
+            "img": "img_4.jpg",
+            "nombre": "Pantalla TCL 65\" SQD-MiniLED 4K Smart",
+            "antes": 30999,
+            "precio": 13366.58,
+            "pct": 57,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-115BT",
+            "voz": "Número 1: Pantalla TCL 65\" SQD-MiniLED 4K Smart, de 30,999 a 13,367 pesos.",
+            "sub": "Número 1: Pantalla TCL 65\" SQD-MiniLED 4K Smart, de $30,999 a $13,367"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Cuál te llevas? Del 1 al 5",
+            "voz": "Los enlaces están en ultraofertas punto eme equis. ¿Cuál te llevas? Comenta su número.",
+            "sub": "Los enlaces están en ultraofertas.mx. ¿Cuál te llevas? Comenta su número"
+        }
+    ],
+    "voz": "Fenrir",
+    "audio_unico": "voz_completa.wav"
+}
