@@ -1,0 +1,90 @@
+{
+    "plantilla": "top4",
+    "color": "#ffe600",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precios al momento de publicar; pueden cambiar.",
+    "tts": "gemini",
+    "voz_edge": "es-MX-JorgeNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "titulo": "TOP 5",
+            "detalle": "Videojuegos · Día de Reyes",
+            "voz": "Las 5 mejores ofertas en videojuegos de este Día de Reyes. Quédate hasta la número uno.",
+            "sub": "Las 5 mejores ofertas en videojuegos de este Día de Reyes. Quédate hasta la número 1",
+            "kicker": "DÍA DE REYES"
+        },
+        {
+            "tipo": "item",
+            "n": 5,
+            "img": "img_0.jpg",
+            "nombre": "PlayStation DualSense Wireless Controller Co…",
+            "antes": 1699,
+            "precio": 1089.99,
+            "pct": 36,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-112RN",
+            "voz": "Número 5: PlayStation DualSense Wireless Controller, de 1,699 a 1,090 pesos.",
+            "sub": "Número 5: PlayStation DualSense Wireless Controller Co…, de $1,699 a $1,090"
+        },
+        {
+            "tipo": "item",
+            "n": 4,
+            "img": "img_1.jpg",
+            "nombre": "Marvel's Spider-Man",
+            "antes": 1499,
+            "precio": 899,
+            "pct": 40,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-10MSW",
+            "voz": "Número 4: Marvel's Spider-Man, de 1,499 a 899 pesos.",
+            "sub": "Número 4: Marvel's Spider-Man, de $1,499 a $899"
+        },
+        {
+            "tipo": "item",
+            "n": 3,
+            "img": "img_2.jpg",
+            "nombre": "EA Sports FC 27 para Xbox",
+            "antes": 1599,
+            "precio": 949,
+            "pct": 41,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-1130D",
+            "voz": "Número 3: EA Sports FC 27 para Xbox, de 1,599 a 949 pesos.",
+            "sub": "Número 3: EA Sports FC 27 para Xbox, de $1,599 a $949"
+        },
+        {
+            "tipo": "item",
+            "n": 2,
+            "img": "img_3.jpg",
+            "nombre": "Super Mario 3D World + Bowser’s",
+            "antes": 1399,
+            "precio": 739,
+            "pct": 47,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-11AJB",
+            "voz": "Número 2: Super Mario 3D World + Bowser’s, de 1,399 a 739 pesos.",
+            "sub": "Número 2: Super Mario 3D World + Bowser’s, de $1,399 a $739"
+        },
+        {
+            "tipo": "item",
+            "n": 1,
+            "img": "img_4.jpg",
+            "nombre": "Assassin's Creed Shadows",
+            "antes": 1499,
+            "precio": 455.25,
+            "pct": 70,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-10VYZ",
+            "voz": "Número 1: Assassin's Creed Shadows, de 1,499 a 455 pesos.",
+            "sub": "Número 1: Assassin's Creed Shadows, de $1,499 a $455"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Cuál te llevas? Del 1 al 5",
+            "voz": "Los enlaces están en ultraofertas punto eme equis. ¿Cuál te llevas? Comenta su número.",
+            "sub": "Los enlaces están en ultraofertas.mx. ¿Cuál te llevas? Comenta su número"
+        }
+    ],
+    "voz": "Fenrir",
+    "audio_unico": "voz_completa.wav"
+}
