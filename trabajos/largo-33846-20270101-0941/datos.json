@@ -1,0 +1,118 @@
+{
+    "plantilla": "largo",
+    "id": 33846,
+    "modelo": "Bose QuietComfort Ultra (2.ª gen.)",
+    "antes": 0,
+    "precio": 11018.84,
+    "color": "#FFD400",
+    "tts": "gemini",
+    "voz_edge": "es-MX-DaliaNeural",
+    "pie": "#Publicidad · Contiene enlaces de afiliado. Precio publicado el 31 Dic 2026; puede cambiar. · Imágenes: Amazon",
+    "segs": [
+        {
+            "tipo": "gancho",
+            "titulo": "¡Apaga el mundo con un botón!",
+            "voz": "¿Te imaginas ponerte unos audífonos y que el ruido del mundo, simplemente, desaparezca? Son los Bose QuietComfort Ultra, segunda generación, y hoy tienen más de la mitad de descuento en Amazon. Quédate, porque te digo por qué valen cada peso, y algo que casi nadie sabe de cómo nacieron.",
+            "sub": "Bose QuietComfort Ultra (2.ª generación), con más de la mitad de descuento en Amazon. Quédate: te digo por qué valen cada peso.",
+            "img": "img_0.jpg",
+            "pexels": "11292266 24390475"
+        },
+        {
+            "tipo": "foto",
+            "rotulo": "QuietComfort Ultra",
+            "detalle": "Diadema · cancelación de ruido · 2.ª generación",
+            "voz": "Son audífonos de diadema, inalámbricos, en color blanco. Salieron en septiembre de dos mil veinticinco, y son lo más alto de la línea QuietComfort de Bose. Cojines acolchados y acabado premium, para usarlos horas con toda comodidad.",
+            "sub": "Audífonos de diadema inalámbricos, en blanco. Salieron en septiembre de 2025 y son lo más alto de la línea QuietComfort de Bose.",
+            "img": "img_1.jpg",
+            "pexels": "17303434"
+        },
+        {
+            "tipo": "numero",
+            "detalle": "de música con una carga, según Bose",
+            "kicker": "BATERÍA",
+            "numero": "30 h",
+            "voz": "Ahora, la batería. Según Bose, te duran hasta treinta horas con una sola carga. Eso es una semana entera de oficina. Y con el audio inmersivo encendido, todavía te dan hasta veintitrés horas.",
+            "sub": "Según Bose: hasta 30 horas con una carga, y hasta 23 horas con el audio inmersivo encendido.",
+            "img": "img_0.jpg"
+        },
+        {
+            "tipo": "sabias",
+            "numero": "1978",
+            "dato": "año en que Amar Bose imaginó la cancelación de ruido, en un vuelo de Zúrich a Boston",
+            "voz": "¿Sabías que todo empezó en un avión? En mil novecientos setenta y ocho, el fundador de Bose, el ingeniero Amar Bose, iba de Zúrich a Boston. El ruido de los motores no lo dejaba disfrutar su música, y antes de aterrizar ya había escrito las ecuaciones de la cancelación de ruido. Años después, en mil novecientos ochenta y seis, un prototipo acompañó a los pilotos del Voyager en su vuelta al mundo sin escalas.",
+            "sub": "¿Sabías que la cancelación de ruido de Bose nació en un vuelo de 1978? Amar Bose escribió las ecuaciones antes de aterrizar. En 1986 un prototipo voló en el Voyager, alrededor del mundo sin escalas.",
+            "pexels": "34467289 2023708"
+        },
+        {
+            "tipo": "specs",
+            "voz": "Lo técnico, en sencillo. Trae cuatro modos: Silencio, para cancelar todo. Consciente, para oír lo que pasa a tu alrededor. Inmersión, con sonido espacial. Y el nuevo modo Cine, que hace más envolventes tus películas y más claros los diálogos. Por cable USB C, audio sin pérdidas. Y con multipunto, los conectas a tu celular y a tu compu al mismo tiempo.",
+            "sub": "Cuatro modos: Silencio, Consciente, Inmersión y el nuevo modo Cine. Audio sin pérdidas por USB-C. Bluetooth 5.4 con multipunto: celular y compu a la vez.",
+            "specs": [
+                [
+                    "",
+                    "Modo Cine",
+                    "sonido envolvente y diálogos más claros"
+                ],
+                [
+                    "",
+                    "USB-C",
+                    "audio sin pérdidas con cable"
+                ],
+                [
+                    "",
+                    "Bluetooth 5.4",
+                    "multipunto: dos equipos a la vez"
+                ]
+            ],
+            "img": "img_0.jpg"
+        },
+        {
+            "tipo": "lista",
+            "kicker": "LO QUE CASI NADIE SABE",
+            "icono": "🤫",
+            "voz": "Ahora, lo que casi nadie sabe. Uno: cada vez que te los pones, la tecnología CustomTune analiza la forma de tus oídos y ajusta el sonido solo para ti. Dos: si te los quitas, la música se pausa sola, y al ponértelos, sigue donde iba. Y tres: si los dejas acostados sobre la mesa, se desconectan en segundos para cuidar la batería.",
+            "sub": "1: CustomTune ajusta el sonido a la forma de tus oídos. 2: te los quitas y la música se pausa sola. 3: acostados en la mesa, se desconectan en segundos.",
+            "items": [
+                "CustomTune ajusta el sonido a la forma de tus oídos",
+                "Si te los quitas, la música se pausa sola",
+                "Los dejas acostados y se desconectan en segundos"
+            ],
+            "pexels": "36620620"
+        },
+        {
+            "tipo": "foto",
+            "rotulo": "Ideal para",
+            "detalle": "Viajes · home office · películas · regalo",
+            "voz": "¿Para quién son ideales? Para quien viaja seguido y quiere llegar descansado. Para el home office, cuando necesitas concentrarte. Para ver películas con sonido de cine. Y como regalo para alguien especial, o para ti, para empezar el año nuevo con tu música a otro nivel.",
+            "sub": "Ideales para viajar, para el home office, para ver películas con sonido de cine y como regalo, o para ti, para empezar el año.",
+            "img": "img_2.jpg",
+            "pexels": "38043523"
+        },
+        {
+            "tipo": "lista",
+            "kicker": "POR QUÉ VALE LA PENA",
+            "icono": "✓",
+            "voz": "¿Por qué vale la pena? Porque su cancelación de ruido es de las mejores del mundo: TechRadar los eligió como opción del editor. Porque te dan hasta treinta horas de batería. Porque traen modo Cine y audio inmersivo. Y porque ajustan el sonido a tus propios oídos. Por lo que cuestan hoy, son una gran compra.",
+            "sub": "Cancelación de ruido de primer nivel, hasta 30 horas de batería, modo Cine y sonido ajustado a tus oídos. Por lo que cuestan hoy, son una gran compra.",
+            "items": [
+                "Cancelación de ruido de primer nivel",
+                "Hasta 30 horas de batería",
+                "Modo Cine y audio inmersivo",
+                "Sonido ajustado a tus oídos"
+            ]
+        },
+        {
+            "tipo": "precio",
+            "voz": "Normalmente cuesta 0 pesos, y hoy lo encontramos en 11,019. Te ahorras -11,019 pesos.",
+            "sub": "Antes $0. Hoy $11,019. Te ahorras $-11,019."
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Los usarías para viajar o para trabajar?",
+            "voz": "En Ultra Ofertas buscamos todos los días las mejores ofertas de México y las compartimos en nuestra comunidad. Únete gratis a nuestros canales en ultraofertas punto eme equis diagonal canales, y encuentra ahí el enlace de estos audífonos antes de que se acaben. Y cuéntame en los comentarios: ¿tú los usarías más para viajar, o para trabajar?",
+            "sub": "En UltraOfertas buscamos cada día las mejores ofertas de México. Únete gratis en ultraofertas.mx/canales y encuentra el enlace. ¿Los usarías para viajar o para trabajar?"
+        }
+    ],
+    "voz": "Kore",
+    "audio_unico": "voz_completa.wav"
+}
