@@ -1,0 +1,27 @@
+{
+    "estilo": "F",
+    "col": "#c0392b",
+    "w": [
+        "CUPÓN",
+        "BANAMEX"
+    ],
+    "wf": "CUPÓN BANAMEX",
+    "sec": "Noticias de ahorro",
+    "g": "Cupón Banamex en Amazon",
+    "tit": [
+        {
+            "e": "VIGENCIA",
+            "t": "Promoción válida hasta el diecisiete de enero"
+        },
+        {
+            "e": "DESCUENTO",
+            "t": "Obtén diez por ciento a meses"
+        },
+        {
+            "e": "REQUISITO",
+            "t": "Consulta el monto mínimo de compra"
+        }
+    ],
+    "imgs": [],
+    "foto": "foto.jpg"
+}
