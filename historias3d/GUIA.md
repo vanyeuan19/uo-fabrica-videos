@@ -222,3 +222,4 @@ Lo más rápido cuando Muse solo entrega imágenes: unos 20 min por video y sin 
 - **Quitar lo que trae encima la foto** (manzanas de la báscula) y recortar a mano: `recortes/corta868.py`. El producto no cambia; `bascula(a, b)` en `video869.py` solo escribe un recado en la pantalla.
 - `voces/868/01.wav` es ya la toma buena de 868b.
 - Siguientes: 870 (el gato y el tapete real, oferta 32549, ULTRA-ZS5G, foto `cine/ref/tapete-32549.jpg`: tapar los pies de la esquina con el gato o con un recorte) y 878 (Luz y los recibos importantes, oferta 33572, ULTRA-10S49, foto `cine/ref/impresora-33572.jpg`: recortar solo la impresora y poner nuestros tickets). En la 878 los números 01, 03 y 05 son de Chema y 02, 04 y 06 de Luz. Los números 871 a 877 y 881 a 893 ya están ocupados.
+- Voces: 878 lista; la 03 se oyó «y me cuenta» en vez de «y mi cuenta», se pidió `voces/878b/03.wav` («¿Y cómo va mi cuenta, jefa?»). La 870 se pidió a las 17:57: revisar sus `_*.json` antes de armar.
