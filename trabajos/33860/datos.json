@@ -1,0 +1,78 @@
+{
+    "id": 33860,
+    "marca": "TSAR BOMBA",
+    "modelo": "Reloj TSAR BOMBA Blanco",
+    "antes": 13614.11,
+    "precio": 6544.97,
+    "color": "#3fb6ff",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41D8LSrvDUL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41wZmHQ97SL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/516inq4TTXL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas un reloj de lujo para hombre?",
+            "voz": "¿Quieres un reloj de lujo con diseño único para hombre?",
+            "sub": "¿Quieres un reloj de lujo con diseño único para hombre?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Reloj TSAR BOMBA Blanco",
+            "detalle": "Reloj de cuarzo de lujo para hombre",
+            "voz": "Conoce este reloj de cuarzo de lujo en color blanco con correa de silicona.",
+            "sub": "Conoce este reloj de cuarzo de lujo en color blanco con correa de silicona."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Diseño de puente doble",
+                    "Ergonómico y con doscientos dos procesos"
+                ],
+                [
+                    "",
+                    "Resistente al agua",
+                    "Cinco ATM para lluvia y natación"
+                ],
+                [
+                    "",
+                    "Luminoso nivel A",
+                    "Brilla hasta cuatro horas en la oscuridad"
+                ]
+            ],
+            "voz": "Tiene un diseño de puente doble con doscientos dos procesos. Resiste agua a cinco ATM para lluvia y natación. Y es luminoso nivel A hasta cuatro horas.",
+            "sub": "Tiene un diseño de puente doble con 202 procesos. Resiste agua a 5 ATM para lluvia y natación. Y es luminoso nivel A hasta 4 horas."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Estilo diario",
+                "Negocios",
+                "Regalo ideal"
+            ],
+            "voz": "Es perfecto para cualquier ocasión y un regalo increíble por su gran calidad y estilo.",
+            "sub": "Es perfecto para cualquier ocasión y un regalo increíble por su gran calidad y estilo."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba trece mil seiscientos catorce pesos. Hoy está en seis mil quinientos cuarenta y cinco pesos. Te ahorras siete mil sesenta y nueve.",
+            "sub": "Antes $13,614. Hoy $6,545. Te ahorras $7,069."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "tts": "edge",
+    "voz_edge": "es-MX-DaliaNeural"
+}
