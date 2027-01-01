@@ -19,6 +19,8 @@
  *  9. (31 dic) Secciones armadas por codigo (/gratis/, /folletos/, /buen-precio/, /calendario/...) dentro del sitemap de paginas.
  *     Apagar: uoryd_mapa_off = 1.
  * Escotilla: opcion uoryd_off = 1.
+ * 10. (1 ene 2027) Remates de almacen de Amazon: titulo y descripcion con lo que hay hoy. Titulos de las secciones por codigo: si no caben en 65
+ *     letras, sin el nombre del sitio. Apagar solo esto: uoryd_sec_off = 1.
  */
 if (!defined('ABSPATH')) { return; }
 
@@ -427,6 +429,18 @@ add_filter('wpseo_sitemap_page_content', function ($x) {
     if (uoryd_off() || get_option('uoryd_mapa_off')) { return $x; }
     foreach (uoryd_mapa() as $p) { $x .= '<url><loc>' . esc_url(home_url('/' . $p . '/')) . '</loc></url>'; } return $x;
 });
+/* Remates de almacen: la pagina salia sin descripcion. Cuenta y mayor descuento, de la misma lista que se ve */
+function uoryd_remates() {
+    static $m = 0; if ($m !== 0) { return $m; } $m = null; if (uoryd_off() || get_option('uoryd_sec_off') || !is_page('remates-de-almacen') || !function_exists('uoua_lista')) { return $m; }
+    $l = uoua_lista(); $n = count($l); $x = 0; foreach ($l as $q) { $x = max($x, (int) uoua_pct($q)); }
+    return $m = array('t' => 'Remates de almacén de Amazon México: segunda mano y caja abierta', 'd' => $n >= 5 ? ($n >= 240 ? 'Más de ' . ($n - 1) : $n) . ' productos de segunda mano o con la caja abierta que vende Amazon México' . ($x >= 15 ? ', hasta ' . $x . ' % más baratos que nuevos' : ', más baratos que nuevos') . '. Cada uno dice su estado y su precio.' : 'Productos de segunda mano o con la caja abierta que vende Amazon México, más baratos que nuevos. Cada uno dice su estado y su precio.');
+}
+foreach (array('wpseo_title', 'wpseo_opengraph_title', 'wpseo_twitter_title') as $x) { add_filter($x, function ($v) { $m = uoryd_remates(); return $m ? $m['t'] : $v; }, 36); }
+foreach (array('wpseo_metadesc', 'wpseo_opengraph_desc', 'wpseo_twitter_description') as $x) { add_filter($x, function ($v) { $m = uoryd_remates(); return $m ? $m['d'] : $v; }, 36); }
+/* Secciones por codigo (gratis, folletos, discusiones, remates, cerca...): ponen « | UltraOfertas» a mano aunque no quepa */
+add_filter('pre_get_document_title', function ($t) {
+    if (uoryd_off() || get_option('uoryd_sec_off') || mb_strlen(html_entity_decode((string) $t, ENT_QUOTES, 'UTF-8')) <= 65) { return $t; } return preg_replace('~\s*\|\s*UltraOfertas$~u', '', (string) $t) ?? $t;
+}, 120);
 /* /lista/ y /tarjetas/ pintan su propia cabecera: la canonica va en la respuesta. Las listas y tarjetas de cada persona llevan noindex */
 add_action('template_redirect', function () {
     if (uoryd_off() || headers_sent()) { return; } $p = (string) wp_parse_url((string) ($_SERVER['REQUEST_URI'] ?? ''), PHP_URL_PATH);

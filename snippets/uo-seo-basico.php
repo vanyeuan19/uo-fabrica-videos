@@ -1,3 +1,5 @@
+/* v7 (1 ene 2027, SEO diario): si el precio de una ficha ya tiene más de 14 días sin comprobarse, la descripción dice qué día se vio (como ya lo
+   dice la ficha); y las páginas de cashback de marcas de varios países dicen «México». Apagar sólo esto: uoseo_v7_off = 1. */
 /* v6 (28 dic, sí de Sergio: «hazlo»): cuando un producto de Amazon está publicado varias veces, Google cuenta sólo la ficha más reciente
    (canónica) y las anteriores salen del sitemap. No se borra ni se redirige nada. Apagar sólo esto: uoseo_rep_off = 1. */
 /* v5 (28 dic, SEO diario): el título para Google se recorta a 65 letras (sólo en Google; el de la página no cambia) y la descripción
@@ -42,13 +44,20 @@ function uoseo_titulo_corto($t, $max = 65) {
     return mb_strlen($c) >= 20 ? $c : $o;
 }
 /* «Precio en la ficha: $729 en Amazon México (antes $1,139).» Sale de los mismos datos que se ven en la ficha; vacío si algo no cuadra */
+/* Día en que se vio el precio, si ya pasaron más de 14; vacío si es reciente */
+function uoseo_precio_dia($id) {
+    if (get_option('uoseo_v7_off')) { return ''; } $d = (string) get_post_field('post_date', $id); $k = (string) get_post_meta($id, '_uom5_k', true);
+    if ($k !== '' && $k !== 'no' && function_exists('uom5_t') && function_exists('uoprecio_num')) { global $wpdb; $r = $wpdb->get_row($wpdb->prepare('SELECT last_price p, last_checked_at c FROM ' . uom5_t() . ' WHERE asin = %s LIMIT 1', $k)); $v = (float) uoprecio_num(get_post_meta($id, 'rehub_offer_product_price', true)); if ($r && $r->p > 0 && $v > 0 && abs($r->p - $v) < max(1, 0.005 * $v) && (string) $r->c > $d) { $d = (string) $r->c; } }
+    $t = strtotime($d); if (!$t || strtotime(current_time('mysql')) - $t < 14 * DAY_IN_SECONDS) { return ''; }
+    return mb_strtolower(wp_date('j M Y', $t, new DateTimeZone('UTC')));
+}
 function uoseo_precio_txt($id) {
     if (get_post_type($id) !== 'post' || get_post_meta($id, 're_post_expired', true) === '1' || preg_match('~cup[oó]n|c[oó]digo|gift ?card|tarjeta de regalo|\d\s?%|bonifica~iu', get_the_title($id))) { return ''; }
     $n = function ($k) use ($id) { $v = trim(html_entity_decode((string) get_post_meta($id, $k, true), ENT_QUOTES, 'UTF-8')); return preg_match('~^\$?\s?(\d{1,3}(?:,\d{3})+|\d+)(\.\d{1,2})?(?:\s?MXN)?$~i', $v, $m) ? (float) str_replace(',', '', $m[1] . ($m[2] ?? '')) : 0; };
     $p = $n('rehub_offer_product_price'); $a = $n('rehub_offer_product_price_old'); if ($p < 20) { return ''; }
     $t = get_the_terms($id, 'dealstore'); if (!$t || is_wp_error($t) || count($t) !== 1) { return ''; }
     $f = function ($v) { return '$' . number_format($v, floor($v) == $v ? 0 : 2); };
-    return 'Precio en la ficha: ' . $f($p) . ' en ' . html_entity_decode($t[0]->name, ENT_QUOTES, 'UTF-8') . ($a > $p * 1.02 && $a < $p * 10 ? ' (antes ' . $f($a) . ')' : '') . '. ';
+    $dia = uoseo_precio_dia($id); return ($dia !== '' ? 'Precio: ' : 'Precio en la ficha: ') . $f($p) . ' en ' . html_entity_decode($t[0]->name, ENT_QUOTES, 'UTF-8') . ($dia !== '' ? ', visto el ' . $dia : '') . ($a > $p * 1.02 && $a < $p * 10 ? ' (antes ' . $f($a) . ')' : '') . '. ';
 }
 function uoseo_desc_precio($id) {
     $d = uoseo_desc_segura($id); if ($d === '' || get_option('uoseo_v5_off')) { return $d; }
@@ -101,12 +110,13 @@ function uoseo_shop_meta() {
     if (get_option('uoseo_basico_off') || get_option('uoseo_v5_off') || !is_singular('cbtrkr_shop')) { return null; }
     $id = get_queried_object_id(); $n = trim(html_entity_decode(get_post_field('post_title', $id), ENT_QUOTES, 'UTF-8')); $m = trim((string) get_post_meta($id, '_cbtrkr_shop_cashback', true));
     if ($n === '') { return null; }
+    if (!get_option('uoseo_v7_off') && in_array(get_post_field('post_name', $id), array('aliexpress', 'temu', 'shein', 'alibaba', 'banggood', 'dhgate', 'shopee', 'nike', 'adidas', 'samsung', 'lenovo', 'huawei', 'motorola', 'hm', 'levis', 'lego', 'disney', 'miniso', 'philips', 'whirlpool'), true) && stripos($n, 'méxico') === false && stripos($n, 'mexico') === false) { $n .= ' México'; }
     if (preg_match('~^(hasta\s+)?(\$\s?[\d.,]+|[\d.]+\s?%)~iu', $m, $x)) {
         $c = ($x[1] !== '' ? 'hasta ' : '') . $x[2]; $nu = stripos($m, 'clientes nuevos') !== false;
-        return array('t' => 'Cashback en ' . $n . ': ' . $c . ($nu ? ' para clientes nuevos' : ' y cómo activarlo'), 'd' => 'Compra en ' . $n . ' desde UltraOfertas México y recibe ' . $c . ' de cashback en puntos' . ($nu ? ', solo clientes nuevos' : '') . '. Cómo se activa, cuánto tarda en confirmarse y cuándo no se abona.');
+        return array('t' => 'Cashback en ' . $n . ': ' . $c . ($nu ? ' para clientes nuevos' : ' y cómo activarlo'), 'd' => 'Compra en ' . $n . ' desde UltraOfertas' . (strpos($n, 'México') !== false ? '' : ' México') . ' y recibe ' . $c . ' de cashback en puntos' . ($nu ? ', solo clientes nuevos' : '') . '. Cómo se activa, cuánto tarda en confirmarse y cuándo no se abona.');
     }
     if (stripos($m, 'sin cashback') === false) { return null; }
-    return array('t' => $n . ': hoy sin cashback en UltraOfertas México', 'd' => $n . ' no da cashback por ahora en UltraOfertas México. Si vuelve a participar, aquí verás el porcentaje. Mira también las tiendas que sí dan cashback.');
+    return array('t' => $n . ': hoy sin cashback en UltraOfertas' . (strpos($n, 'México') !== false ? '' : ' México'), 'd' => $n . ' no da cashback por ahora en UltraOfertas. Si vuelve a participar, aquí verás el porcentaje. Mira también las tiendas que sí dan cashback.');
 }
 foreach (array('wpseo_title', 'wpseo_opengraph_title', 'wpseo_twitter_title') as $x) { add_filter($x, function ($v) { $m = uoseo_shop_meta(); return $m ? $m['t'] : $v; }, 25); }
 foreach (array('wpseo_metadesc', 'wpseo_opengraph_desc', 'wpseo_twitter_description') as $x) { add_filter($x, function ($v) { $m = uoseo_shop_meta(); return $m ? $m['d'] : $v; }, 25); }
