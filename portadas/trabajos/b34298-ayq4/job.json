@@ -1,0 +1,30 @@
+{
+    "estilo": "H",
+    "col": "#3f7d12",
+    "w": [
+        "ACCE",
+        "SORIOS"
+    ],
+    "wf": "ACCESORIOS",
+    "sec": "Por menos de…",
+    "g": "Accesorios para tu celular por menos de $1,000",
+    "tit": [
+        {
+            "e": "BATERÍA EXTERNA",
+            "t": "¿Qué batería externa conviene?"
+        },
+        {
+            "e": "CARGADOR RÁPIDO",
+            "t": "¿Vale la pena para auto?"
+        },
+        {
+            "e": "AUDÍFONOS",
+            "t": "Inalámbricos para llamadas y música"
+        }
+    ],
+    "imgs": [
+        "p1.jpg",
+        "p2.jpg",
+        "p3.jpg"
+    ]
+}
