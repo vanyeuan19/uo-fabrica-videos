@@ -788,7 +788,7 @@
             "igh": "ok",
             "wa": "ok",
             "wah": "ok",
-            "tiktok ultraofertas.mx": "sending "
+            "tiktok ultraofertas.mx": "sent https://tiktok.com/@ultraofertas.mx/video/7725886149301980423"
         },
         "300": {
             "youtube UltraOfertasMX": "ERROR You have already scheduled the maximum number of posts YouTube allows in a day (1). Please consider scheduling this post",
@@ -812,6 +812,9 @@
         },
         "401": {
             "tiktok ultraofertas.mx": "sent https://tiktok.com/@ultraofertas.mx/video/7725645761349799188"
+        },
+        "890": {
+            "tiktok ultraofertas.mx": "sending "
         }
     },
     "pub": {
