@@ -1,0 +1,31 @@
+{
+    "estilo": "G",
+    "col": "#b0164f",
+    "w": [
+        "REGALOS",
+        "PARA",
+        "ELLA"
+    ],
+    "wf": "REGALOS PARA ELLA",
+    "sec": "Moda y belleza",
+    "g": "Para ella por menos de $500",
+    "tit": [
+        {
+            "e": "Perfumes económicos",
+            "t": "Encuentra fragancias desde quinientos pesos"
+        },
+        {
+            "e": "Bolsos versátiles",
+            "t": "Elige accesorios que combinan con todo"
+        },
+        {
+            "e": "Belleza diaria",
+            "t": "Regalos útiles para todos los días"
+        }
+    ],
+    "imgs": [
+        "p1.jpg",
+        "p2.jpg",
+        "p3.jpg"
+    ]
+}
