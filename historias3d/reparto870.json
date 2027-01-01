@@ -1,0 +1,27 @@
+{
+ "id": "870",
+ "personajes": {
+  "chema": {
+   "banco": "chema",
+   "voz": "Mexican farmer around 66 from a small town, native rural Mexican accent, natural husky warm voice, talks like a real grandfather, a bit worried, friendly.",
+   "muestra": "¡Buenas noches, muchachos! ¡Qué bueno que los encuentro! Ando manejando desde bien temprano, con mis naranjas... ¿y ustedes qué hacen aquí, con este frío?",
+   "viveza": 4.8,
+   "frases": {
+    "01": "¡Ah, mi alfombra de gala!",
+    "02": "La pusieron... ¡justo donde merezco!",
+    "03": "¡Alto ahí, humano! Pasito atrás.",
+    "04": "Este escenario... ¡ya tiene dueño!",
+    "05": "Bueno... te cedo una orillita.",
+    "06": "Puedes pisar... ¡cuando yo despierte!"
+   },
+   "tono": {
+    "01": "delighted, vain, comedic",
+    "02": "proud, smug",
+    "03": "firm, indignant, funny",
+    "04": "dignified, possessive, comedic",
+    "05": "reluctant, generous, dry humor",
+    "06": "sleepy, smug, comedic"
+   }
+  }
+ }
+}
