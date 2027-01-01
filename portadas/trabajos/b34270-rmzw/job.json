@@ -1,0 +1,28 @@
+{
+    "estilo": "F",
+    "col": "#c0392b",
+    "w": [
+        "COMIDA",
+        "DE",
+        "GATO"
+    ],
+    "wf": "COMIDA DE GATO",
+    "sec": "Noticias de ahorro",
+    "g": "¿Qué alimento húmedo para gato conviene? Lo que halló la Profeco",
+    "tit": [
+        {
+            "e": "PROTEÍNA",
+            "t": "¿Cuál alimento tiene más proteína?"
+        },
+        {
+            "e": "MARCAS",
+            "t": "¿Qué marcas no cumplieron?"
+        },
+        {
+            "e": "PRECIO",
+            "t": "¿El alimento más caro es mejor?"
+        }
+    ],
+    "imgs": [],
+    "foto": "foto.jpg"
+}
