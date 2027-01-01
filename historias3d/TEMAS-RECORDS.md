@@ -5,8 +5,8 @@
 **Modelo de trabajo:** `ep513.js` a `ep515.js` con `piezas.js`. Voz del banco por frases: `reparto513.json`, tiempos con `tiempos_rec.py` y efectos en `fx_rec.json`. No esperes cupo de nadie.
 **No usar:** Krakatoa (hubo muertos), guerras, salud, récords de comer o de lastimarse.
 
-Hechos: 507 Naica, 509 rayo más largo, 511 fondo del mar, 513 lugar más silencioso, 514 pirámide de Cholula, 515 viento de Neptuno, 517 Árbol del Tule, 519 salar de Uyuni.
-El 2 (Ox Bel Ha) sigue pendiente: el 30 dic no había en `ofertas.json` lentes de natación ni linterna.
+Hechos: 507 Naica, 509 rayo más largo, 511 fondo del mar, 513 lugar más silencioso, 514 pirámide de Cholula, 515 viento de Neptuno, 517 Árbol del Tule, 519 salar de Uyuni, 521 arcoíris de Taipéi.
+El 2 (Ox Bel Ha) y el 4 (Maracaibo) siguen pendientes: el 31 dic no había en `ofertas.json` lentes de natación, linterna ni lámpara recargable.
 
 | | Tema y gancho | Datos comprobados | Fuentes | Cuidado | En la casa (producto) |
 |---|---|---|---|---|---|
@@ -14,7 +14,7 @@ El 2 (Ox Bel Ha) sigue pendiente: el 30 dic no había en `ofertas.json` lentes d
 | ⬜ 2 | ¿LA CUEVA INUNDADA MÁS LARGA? Está bajo Tulum: Ox Bel Ha | Más de 520 km bajo el agua, en Quintana Roo | livescience.com (sistema-ox-bel-ha) · discoverwildlife.com/environment/sistema-ox-bel-ha | 524 km según una, 542 según otra; se siguen descubriendo tramos. No mencionar los restos humanos | Lentes de natación, linterna |
 | ✅ 519 | ¿EL ESPEJO MÁS GRANDE? Lo pisas: salar de Uyuni, Bolivia | Más de 10,000 km²; tan plano que varía menos de 1 m; sirve para calibrar satélites | science.nasa.gov (an-expanse-of-white-in-bolivia-84853) · esa.int (Uyuni_salt_flat_Bolivia) | «Espejo» solo cuando tiene una capa de agua | Espejo, lentes de sol, trapeador |
 | ⬜ 4 | ¿DÓNDE CAEN MÁS RAYOS? Lago de Maracaibo | Unos 233 relámpagos por km² al año; tormenta 297 noches al año | uah.edu/rsesc (10656) · smithsonianmag.com (180958994) | No confundir con 509 (el rayo más largo) | Lámpara recargable |
-| ⬜ 5 | ¿UN ARCOÍRIS DE 9 HORAS? Taipéi | 8 h 58 min, 30 nov 2017; llegaron a verse cuatro a la vez | guinnessworldrecords.com (66553) · smithsonianmag.com (180968527) | Es el más largo OBSERVADO | Paraguas, cámara |
+| ✅ 521 | ¿UN ARCOÍRIS DE 9 HORAS? Taipéi | 8 h 58 min, 30 nov 2017; llegaron a verse cuatro a la vez | guinnessworldrecords.com (66553) · smithsonianmag.com (180968527) | Es el más largo OBSERVADO | Paraguas, cámara |
 | ⬜ 6 | ¿14 AÑOS SIN LLUVIA? Arica, Chile | De octubre de 1903 a enero de 1918; llueve menos de 1 mm al año | guinnessworldrecords.com (535834) · en.wikipedia.org/wiki/Arica | Guinness dice 172 meses: «más de 14 años» | Humidificador, botella de agua |
 | ⬜ 7 | ¿DE CONGELADOR A PRIMAVERA EN 2 MINUTOS? Spearfish, 1943 | De −20 °C a 7 °C en unos 2 minutos, 22 ene 1943; se estrellaron vidrios | weather.gov/unr/1943-01-22 · sdpb.org (2024-01-22) | En Celsius: subió 27 grados | Sudadera, ventilador |
 | ⬜ 8 | ¿UN DÍA MÁS LARGO QUE UN AÑO? Venus | Su día (una vuelta) dura 243 días de la Tierra; su año, 225; gira al revés; más de 460 °C | science.nasa.gov/venus/facts · rmg.co.uk (interesting-facts-about-venus) | Día de rotación, no de sol a sol | Despertador, reloj |
