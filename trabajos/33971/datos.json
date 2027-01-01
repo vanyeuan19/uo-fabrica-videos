@@ -1,0 +1,78 @@
+{
+    "id": 33971,
+    "marca": "Samsung",
+    "modelo": "Galaxy Tab S10+ Teclado AI",
+    "antes": 6788.96,
+    "precio": 3175.34,
+    "color": "#ff3d7f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/31wpsirWZEL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/21SlKSaMA2L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31U+7PQkM6L._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Quieres tu tablet como PC?",
+            "voz": "¿Quieres transformar tu tablet en una computadora portátil con un solo toque?",
+            "sub": "¿Quieres transformar tu tablet en una computadora portátil con un solo toque?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Galaxy Tab S10+ Teclado AI",
+            "detalle": "Teclado con IA y modo DeX para tablet",
+            "voz": "Este es el teclado de tapa de libro con inteligencia artificial para tu Samsung Galaxy Tab S10+, ideal para trabajar y estudiar donde sea.",
+            "sub": "Este es el teclado de tapa de libro con inteligencia artificial para tu Samsung Galaxy Tab S10+, ideal para trabajar y estudiar donde sea."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Tecla IA dedicada",
+                    "acceso rápido a Bixby o Gemini"
+                ],
+                [
+                    "",
+                    "Modo DeX",
+                    "experiencia similar a una PC"
+                ],
+                [
+                    "",
+                    "Ángulo de hasta 150 grados",
+                    "ajuste versátil para visualización"
+                ]
+            ],
+            "voz": "Tiene tecla de inteligencia artificial para acceso rápido a Bixby o Gemini. Ofrece modo DeX para experiencia de PC y ángulo ajustable de hasta ciento cincuenta grados.",
+            "sub": "Tiene tecla de inteligencia artificial para acceso rápido a Bixby o Gemini. Ofrece modo DeX para experiencia de PC y ángulo ajustable de hasta 150 grados."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Trabajo",
+                "Estudio",
+                "Oficina"
+            ],
+            "voz": "Cómpralo ya en UltraOfertas punto mx para mejorar tu productividad con diseño magnético y teclado inalámbrico compartido.",
+            "sub": "Cómpralo ya en UltraOfertas.mx para mejorar tu productividad con diseño magnético y teclado inalámbrico compartido."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba seis mil setecientos ochenta y nueve pesos. Hoy está en tres mil ciento setenta y cinco pesos. Te ahorras tres mil seiscientos catorce.",
+            "sub": "Antes $6,789. Hoy $3,175. Te ahorras $3,614."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "tts": "edge",
+    "voz_edge": "es-MX-JorgeNeural"
+}
