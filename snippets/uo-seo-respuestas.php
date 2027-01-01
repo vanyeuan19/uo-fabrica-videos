@@ -215,7 +215,7 @@ function uoryd_cupon_info($id) {
     if (!$fin && $dias <= 20) { return null; }
     $t = get_the_terms($id, 'dealstore'); $t = $t && !is_wp_error($t) ? $t[0] : null; $d = get_post_time('Y-m-d', false, $id); $l = array();
     if ($t && function_exists('uocu_lista')) { $z = array($t->slug, sanitize_title(html_entity_decode($t->name, ENT_QUOTES, 'UTF-8')));
-        foreach (uocu_lista() as $x) { if (in_array(sanitize_title($x['tienda']), $z, true) && stripos((string) $x['codigo'], 'banc') === false) { $l[] = $x; } }
+        foreach (uocu_lista() as $x) { if (in_array(sanitize_title($x['tienda']), $z, true) && stripos((string) $x['codigo'], 'bancari') === false) { $l[] = $x; } }
         usort($l, function ($a, $b) { return ($b['codigo'] !== '') - ($a['codigo'] !== ''); }); }
     return array('fin' => $fin, 'f' => uoryd_txt($d, $d), 's' => $t ? str_replace('Aliexpress', 'AliExpress', html_entity_decode($t->name, ENT_QUOTES, 'UTF-8')) : '', 'u' => $t ? get_term_link($t) : '', 'l' => $l);
 }

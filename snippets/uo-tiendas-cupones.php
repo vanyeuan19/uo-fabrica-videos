@@ -124,7 +124,7 @@ function uotda_g($q) {
         set_transient($k, $r, HOUR_IN_SECONDS);
     }
     $r['n'] = $n; $r['b'] = $b; $r['cu'] = array(); $z = array_unique(array(sanitize_title($n), sanitize_title($q->name), $q->slug));
-    foreach (function_exists('uocu_lista') ? uocu_lista() : array() as $x) { if (in_array(sanitize_title($x['tienda']), $z, true) && stripos((string) $x['codigo'], 'banc') === false) { $r['cu'][] = $x; } }
+    foreach (function_exists('uocu_lista') ? uocu_lista() : array() as $x) { if (in_array(sanitize_title($x['tienda']), $z, true) && stripos((string) $x['codigo'], 'bancari') === false) { $r['cu'][] = $x; } }
     $kk = function_exists('uoti_key') ? uoti_key($q->slug) : $q->slug; $T = function_exists('uoti_todas') ? uoti_todas() : array(); $r['cb'] = $T['cb'][$kk] ?? null; $r['sim'] = array(); $ca = $T['ti'][$kk]['c'] ?? '';
     if ($ca !== '') { foreach ($T['ti'] as $j => $x) { if ($j !== $kk && $x['c'] === $ca && $x['of'] > 0 && count($r['sim']) < 5) { $r['sim'][] = array($x['n'], $x['u']); } } }
     return $m[$q->slug] = $r;
