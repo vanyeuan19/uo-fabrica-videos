@@ -778,7 +778,8 @@
             "g_wag1": "ok",
             "g_fb1": "ok",
             "g_wag2": "ok",
-            "g_fb2": "ok"
+            "g_fb2": "ok",
+            "g_wag3": "ok"
         },
         "865": {
             "tg": "ok",
@@ -789,6 +790,14 @@
             "wa": "ok",
             "wah": "ok",
             "tiktok ultraofertas.mx": "sent https://tiktok.com/@ultraofertas.mx/video/7725886149301980423"
+        },
+        "890": {
+            "tg": "ERROR telegram {\"description\":\"cURL error 28: Operation timed out after 15004 milliseconds with 0 bytes received\"}",
+            "fb": "ok",
+            "ig": "en proceso",
+            "th": "en proceso",
+            "igh": "en proceso",
+            "tiktok ultraofertas.mx": "sent https://tiktok.com/@ultraofertas.mx/video/7725889636773530887"
         },
         "300": {
             "youtube UltraOfertasMX": "ERROR You have already scheduled the maximum number of posts YouTube allows in a day (1). Please consider scheduling this post",
@@ -812,9 +821,6 @@
         },
         "401": {
             "tiktok ultraofertas.mx": "sent https://tiktok.com/@ultraofertas.mx/video/7725645761349799188"
-        },
-        "890": {
-            "tiktok ultraofertas.mx": "sending "
         }
     },
     "pub": {
