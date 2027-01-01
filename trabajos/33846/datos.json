@@ -1,0 +1,78 @@
+{
+    "id": 33846,
+    "marca": "Bose",
+    "modelo": "QuietComfort Ultra",
+    "antes": 9499,
+    "precio": 4301.1,
+    "color": "#22e584",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/31poR9UBA8L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31VPy1YGNqL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41uADfoo1mL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas el mejor sonido posible?",
+            "voz": "¿Quieres el mejor sonido con cancelación de ruido de Bose?",
+            "sub": "¿Quieres el mejor sonido con cancelación de ruido de Bose?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "QuietComfort Ultra",
+            "detalle": "Cancelación de ruido avanzada",
+            "voz": "Estos audífonos in-ear en color blanco son ideales para disfrutar tu música favorita con máxima comodidad.",
+            "sub": "Estos audífonos in-ear en color blanco son ideales para disfrutar tu música favorita con máxima comodidad."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Cancelación de ruido",
+                    "Máxima supresión de fondo con inteligencia artificial"
+                ],
+                [
+                    "",
+                    "Audio espacial",
+                    "Sonido súper inmersivo con tecnología CustomTune"
+                ],
+                [
+                    "",
+                    "Batería duradera",
+                    "Hasta treinta horas de uso continuo con una carga"
+                ]
+            ],
+            "voz": "Tienen cancelación de ruido superior con inteligencia artificial. Disfruta audio espacial súper inmersivo. Su batería dura hasta treinta horas.",
+            "sub": "Tienen cancelación de ruido superior con inteligencia artificial. Disfruta audio espacial súper inmersivo. Su batería dura hasta 30 horas."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Música",
+                "Llamadas",
+                "Viajes"
+            ],
+            "voz": "Cómpralos hoy en UltraOfertas para estrenar tecnología premium y comodidad de lujo en todo momento.",
+            "sub": "Cómpralos hoy en UltraOfertas para estrenar tecnología premium y comodidad de lujo en todo momento."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba nueve mil cuatrocientos noventa y nueve pesos. Hoy está en cuatro mil trescientos uno pesos. Te ahorras cinco mil ciento noventa y ocho.",
+            "sub": "Antes $9,499. Hoy $4,301. Te ahorras $5,198."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
