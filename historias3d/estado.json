@@ -789,7 +789,7 @@
             "tiktok ultraofertas.mx": "sent https://tiktok.com/@ultraofertas.mx/video/7725535037428485396"
         },
         "401": {
-            "tiktok ultraofertas.mx": "sending "
+            "tiktok ultraofertas.mx": "sent https://tiktok.com/@ultraofertas.mx/video/7725645761349799188"
         }
     },
     "pub": {
@@ -1230,9 +1230,16 @@
             "n": 1,
             "ok": 1,
             "t": "2027-01-02 17:30"
+        },
+        "521": {
+            "k": "380abcb6e056f9cafc851e1d8a41306e",
+            "n": 1,
+            "ok": 1,
+            "t": "2027-01-03 14:30"
         }
     },
     "registro": [
+        "2026-12-31 20:42 · #521 programado",
         "2026-12-31 20:36 · #520 programado",
         "2026-12-31 18:05 · #867 programado",
         "2026-12-31 18:01 · #866 programado",
@@ -1256,7 +1263,6 @@
         "2026-12-28 11:28 · #890 programado",
         "2026-12-28 11:20 · #889 programado",
         "2026-12-28 11:15 · #888 programado",
-        "2026-12-28 11:11 · #887 programado",
-        "2026-12-28 11:05 · #886 programado"
+        "2026-12-28 11:11 · #887 programado"
     ]
 }
