@@ -1,0 +1,27 @@
+{
+ "_ref": [
+  "banco",
+  "chema"
+ ],
+ "01": {
+  "mos": 4.012,
+  "viva": 5.87,
+  "texto": 1.0,
+  "oye": " ¿Y ese papelito, jefa?",
+  "dur": 1.4
+ },
+ "03": {
+  "mos": 4.142,
+  "viva": 5.04,
+  "texto": 0.933,
+  "oye": " Y me cuenta cómo va.",
+  "dur": 1.42
+ },
+ "05": {
+  "mos": 4.173,
+  "viva": 4.18,
+  "texto": 1.0,
+  "oye": " Y... ¿Puedo pedir devolución?",
+  "dur": 2.32
+ }
+}
