@@ -1,0 +1,27 @@
+{
+    "estilo": "G",
+    "col": "#0e6f86",
+    "w": [
+        "BICICLETA",
+        "ESTÁTICA"
+    ],
+    "wf": "BICICLETA ESTÁTICA",
+    "sec": "Tendencias",
+    "g": "Cómo elegir una bicicleta estática",
+    "tit": [
+        {
+            "e": "TIPOS",
+            "t": "Spinning, vertical o reclinada"
+        },
+        {
+            "e": "RESISTENCIA",
+            "t": "Elige la mejor opción"
+        },
+        {
+            "e": "AJUSTES",
+            "t": "Tamaño y peso máximo"
+        }
+    ],
+    "imgs": [],
+    "foto": "foto.jpg"
+}
