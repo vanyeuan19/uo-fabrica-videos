@@ -1267,7 +1267,8 @@
     "860": "El gato que exigía nombres",
     "862": "La maleta sospechosa",
     "864": "Demasiado ordenado para él",
-    "866": "El vecino del espejo"
+    "866": "El vecino del espejo",
+    "868": "Un palacio con reglamento"
    }
   ],
   "luz": [
@@ -1282,7 +1283,8 @@
     "861": "La mochila gigante",
     "863": "El hotel de las tazas",
     "865": "Los guardianes de la siesta",
-    "867": "El gerente es una piedra"
+    "867": "El gerente es una piedra",
+    "869": "¿Cuánto pesa un secreto?"
    }
   ],
   "cortos-anime": [
@@ -1371,6 +1373,8 @@
   "865": "6a2cf086d1",
   "866": "77f7c0f1d3",
   "867": "7c72248d55",
+  "868": "585bb35a1e",
+  "869": "fff9ad629f",
   "881": "e666c4fcb8",
   "882": "0ccecdf254",
   "883": "57a71772a8",

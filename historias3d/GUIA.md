@@ -216,3 +216,9 @@ Lo más rápido cuando Muse solo entrega imágenes: unos 20 min por video y sin 
 - **Revisa `areas/videos/estilos-aprobados.json` antes de contar los días cubiertos:** un «No» deja ese horario vacío aunque `estado.json` diga ok.
 - Piezas nuevas: `pelo()` con mechones que vuelan (`sopla`), `aire()` y `manguera()` en `ep520.js`; `arco()` (arcoíris que se dibuja), `camara()`, `foto()` y `destello()` en `ep521.js`.
 - Para subir sin esperar: en la nube, `git fetch` del clon con descarga parcial puede tardar minutos. Sirve otro clon nuevo solo para subir (`--depth 1`) y copiar ahí los archivos.
+
+### 1 ene 2027 (868 y 869)
+- **Meter al gato DENTRO de un producto:** `dentro()` en `recortes/video868.py` lo pone detrás del faldón y oscurece lo que se ve a través de la pared transparente. Se marcan dos polígonos sobre la foto: el hueco y la pared.
+- **Quitar lo que trae encima la foto** (manzanas de la báscula) y recortar a mano: `recortes/corta868.py`. El producto no cambia; `bascula(a, b)` en `video869.py` solo escribe un recado en la pantalla.
+- `voces/868/01.wav` es ya la toma buena de 868b.
+- Siguientes: 870 (el gato y el tapete real, oferta 32549, ULTRA-ZS5G, foto `cine/ref/tapete-32549.jpg`: tapar los pies de la esquina con el gato o con un recorte) y 878 (Luz y los recibos importantes, oferta 33572, ULTRA-10S49, foto `cine/ref/impresora-33572.jpg`: recortar solo la impresora y poner nuestros tickets). En la 878 los números 01, 03 y 05 son de Chema y 02, 04 y 06 de Luz. Los números 871 a 877 y 881 a 893 ya están ocupados.

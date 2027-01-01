@@ -1018,6 +1018,28 @@
    "mp4": "repo:salida-3d/867.mp4",
    "img": "sala/p/867.jpg",
    "v": 1
+  },
+  {
+   "id": "868",
+   "titulo": "El gato y el palacio distinguido",
+   "estilo": "recortes",
+   "estado": "Programado para el 2 de enero, 20:30",
+   "seg": 28,
+   "ancho": 0,
+   "mp4": "repo:salida-3d/868.mp4",
+   "img": "sala/p/868.jpg",
+   "v": 1
+  },
+  {
+   "id": "869",
+   "titulo": "Luz y la báscula de las cosas importantes",
+   "estilo": "recortes",
+   "estado": "Programado para el 2 de enero, 21:15",
+   "seg": 28,
+   "ancho": 0,
+   "mp4": "repo:salida-3d/869.mp4",
+   "img": "sala/p/869.jpg",
+   "v": 1
   }
  ]
 }
