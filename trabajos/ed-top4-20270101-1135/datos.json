@@ -1,0 +1,77 @@
+{
+    "plantilla": "top4",
+    "color": "#ffe600",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precios al momento de publicar; pueden cambiar.",
+    "tts": "gemini",
+    "voz_edge": "es-MX-JorgeNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "titulo": "TOP 4",
+            "detalle": "los regalos de Reyes Magos",
+            "voz": "¿Todavía no tienes los regalos? El 6 de enero llegan los Reyes Magos y aquí van ideas de juguetes para los niños. Estas son las 4 mejores ofertas para los regalos de Reyes Magos. Quédate hasta la número uno.",
+            "sub": "¿Todavía no tienes los regalos? El 6 de enero llegan los Reyes Magos y aquí van ideas de juguetes para los niños. Las 4 mejores ofertas. Quédate hasta la número 1",
+            "kicker": "DÍA DE REYES 2027: JUGUETES "
+        },
+        {
+            "tipo": "item",
+            "n": 4,
+            "img": "img_0.jpg",
+            "nombre": "Set de 12 Rompecabezas de Madera",
+            "antes": 464,
+            "precio": 281.6,
+            "pct": 39,
+            "tienda": "SHEIN",
+            "codigo": "ULTRA-110SW",
+            "voz": "Número 4: Set de 12 Rompecabezas de Madera, de 464 a 282 pesos.",
+            "sub": "Número 4: Set de 12 Rompecabezas de Madera, de $464 a $282"
+        },
+        {
+            "tipo": "item",
+            "n": 3,
+            "img": "img_1.jpg",
+            "nombre": "BABY GAON Cocina de Juguete Infantil",
+            "antes": 1400,
+            "precio": 699,
+            "pct": 50,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-10TVA",
+            "voz": "Número 3: BABY GAON Cocina de Juguete Infantil, de 1,400 a 699 pesos.",
+            "sub": "Número 3: BABY GAON Cocina de Juguete Infantil, de $1,400 a $699"
+        },
+        {
+            "tipo": "item",
+            "n": 2,
+            "img": "img_2.jpg",
+            "nombre": "Gabby's Dollhouse Casa de Muñecas Meow-Asomo…",
+            "antes": 2299,
+            "precio": 1148.4,
+            "pct": 50,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-10XYZ",
+            "voz": "Número 2: Gabby's Dollhouse Casa de Muñecas, de 2,299 a 1,148 pesos.",
+            "sub": "Número 2: Gabby's Dollhouse Casa de Muñecas Meow-Asomo…, de $2,299 a $1,148"
+        },
+        {
+            "tipo": "item",
+            "n": 1,
+            "img": "img_3.jpg",
+            "nombre": "Basta Electrónico Juego de Mesa Fotorama",
+            "antes": 550.5,
+            "precio": 208.6,
+            "pct": 62,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-11DWH",
+            "voz": "Número 1: Basta Electrónico Juego de Mesa Fotorama, de 551 a 209 pesos.",
+            "sub": "Número 1: Basta Electrónico Juego de Mesa Fotorama, de $551 a $209"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Cuál te llevas? 1, 2, 3 o 4",
+            "voz": "Los enlaces están en ultraofertas punto eme equis. ¿Cuál te llevas? Comenta su número.",
+            "sub": "Los enlaces están en ultraofertas.mx. ¿Cuál te llevas? Comenta su número"
+        }
+    ],
+    "voz": "Fenrir",
+    "audio_unico": "voz_completa.wav"
+}
