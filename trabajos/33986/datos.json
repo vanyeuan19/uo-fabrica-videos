@@ -1,0 +1,78 @@
+{
+    "id": 33986,
+    "marca": "Huawei",
+    "modelo": "Watch GT 7 Pro 46mm",
+    "antes": 8999,
+    "precio": 4999,
+    "color": "#22e584",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41x3C+0so-L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41u17RypC6L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41WUqsWGN5L._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas batería que sí dure?",
+            "voz": "¿Cansado de cargar tu reloj todos los días?",
+            "sub": "¿Cansado de cargar tu reloj todos los días?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Watch GT 7 Pro 46mm",
+            "detalle": "Hasta 21 días de batería",
+            "voz": "Conoce el smartwatch Huawei Watch GT 7 Pro de cuarenta y seis milímetros, ideal para deportistas y aventureros.",
+            "sub": "Conoce el smartwatch Huawei Watch GT 7 Pro de 46mm, ideal para deportistas y aventureros."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Hasta 21 días batería",
+                    "Autonomía de veintiún días con uso ligero"
+                ],
+                [
+                    "",
+                    "Aleación de titanio",
+                    "Cuerpo resistente con bisel de nanocerámica"
+                ],
+                [
+                    "",
+                    "Monitor avanzado de salud",
+                    "Registro de ECG y sensor PPG continuo"
+                ]
+            ],
+            "voz": "Batería de hasta veintiún días. Cuerpo de aleación de titanio con bisel de nanocerámica. Monitor avanzado de salud con ECG.",
+            "sub": "Batería de hasta 21 días. Cuerpo de aleación de titanio con bisel de nanocerámica. Monitor avanzado de salud con ECG."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Ciclismo",
+                "Entrenamiento",
+                "Aventura"
+            ],
+            "voz": "Conviene comprarlo porque ofrece gran durabilidad, batería de larga duración y funciones avanzadas para tu salud y entrenamiento diario.",
+            "sub": "Conviene comprarlo porque ofrece gran durabilidad, batería de larga duración y funciones avanzadas para tu salud y entrenamiento diario."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba ocho mil novecientos noventa y nueve pesos. Hoy está en cuatro mil novecientos noventa y nueve pesos. Te ahorras cuatro mil.",
+            "sub": "Antes $8,999. Hoy $4,999. Te ahorras $4,000."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
