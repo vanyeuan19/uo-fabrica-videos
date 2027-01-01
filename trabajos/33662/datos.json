@@ -1,0 +1,78 @@
+{
+    "id": 33662,
+    "marca": "Ubisoft",
+    "modelo": "Assassin’s Creed Shadows",
+    "antes": 1499,
+    "precio": 455.25,
+    "color": "#22e584",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41RZSboaFaL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41PvDft8LIL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41As5ltTBxL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Listo para conquistar el Japón feudal?",
+            "voz": "¿Listo para conquistar el Japón feudal en tu consola Xbox Series X?",
+            "sub": "¿Listo para conquistar el Japón feudal en tu consola Xbox Series X?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Assassin’s Creed Shadows",
+            "detalle": "Xbox Series X",
+            "voz": "Explora un mundo abierto fascinante como una asesina shinobi y un legendario samurái en este juego para Xbox Series X.",
+            "sub": "Explora un mundo abierto fascinante como una asesina shinobi y un legendario samurái en este juego para Xbox Series X."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Mundo abierto",
+                    "Recorre el Japón feudal con santuarios y ciudadelas"
+                ],
+                [
+                    "",
+                    "Dos protagonistas",
+                    "Encarna a la shinobi Naoe y al samurái Yasuke"
+                ],
+                [
+                    "",
+                    "Guarida personalizable",
+                    "Construye tu base para entrenar aliados y fabricar equipo"
+                ]
+            ],
+            "voz": "Recorre el Japón feudal. Juega con Naoe y Yasuke. Construye tu propia guarida personalizable.",
+            "sub": "Recorre el Japón feudal. Juega con Naoe y Yasuke. Construye tu propia guarida personalizable."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Japón feudal",
+                "Xbox Series X",
+                "Mundo abierto"
+            ],
+            "voz": "Compra hoy en UltraOfertas para vivir esta apasionante historia y dominar estilos de juego complementarios.",
+            "sub": "Compra hoy en UltraOfertas para vivir esta apasionante historia y dominar estilos de juego complementarios."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba mil cuatrocientos noventa y nueve pesos. Hoy está en cuatrocientos cincuenta y cinco pesos. Te ahorras mil cuarenta y cuatro.",
+            "sub": "Antes $1,499. Hoy $455. Te ahorras $1,044."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
