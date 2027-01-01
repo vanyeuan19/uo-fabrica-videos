@@ -184,3 +184,48 @@ def monedas():
     mon(338,1206,28)
     s.a('<g filter="url(#s2)" transform="translate(232 812)"><rect x="-172" y="-70" width="344" height="116" rx="36" fill="#fff"/><path d="M-6 42 L10 92 L42 42Z" fill="#fff"/></g>'); s.t(232,826,'¡Sigo yo!',56,'#2A2440')
     return s
+
+@d
+def luciernagas():
+    s=A(61); r=s.r; s.fondo('#0B1440','#1B2F6B','#2F5A80','#2F6B66')
+    s.estrellas(90,620); [s.a(f'<circle cx="905" cy="250" r="{q}" fill="#FFE9A8" opacity="{o}"/>') for q,o in ((150,.10),(112,.14))]; s.p('M905 176 A74 74 0 1 0 975 274 A62 62 0 1 1 905 176Z','#FFF1C4',2)
+    luz=s.grad('#FFF7B0','#E6F25A','#B7E03A'); hal=[]
+    def pino(x,y,h,c,c2,tr='#1A1B38',sm=2):
+        s.q(x-h*.028,y-h*.3,h*.056,h*.3,tr,4,0)
+        for k in range(5):
+            w=h*(.25-.037*k); t=y-h*(.16+.165*k)
+            s.p(f'M{x-w:.0f} {t:.0f} Q{x-w*.5:.0f} {t+h*.03:.0f} {x:.0f} {t+h*.018:.0f} Q{x+w*.5:.0f} {t+h*.03:.0f} {x+w:.0f} {t:.0f} L{x:.0f} {t-h*.25:.0f}Z',c if k%2 else c2,sm if k<4 else 1)
+    def luc(x,y,q,o=1,bicho=0):
+        for k,a in ((5.2,.10),(3.1,.2),(1.9,.38)): s.a(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{q*k:.1f}" fill="#E9FF6A" opacity="{a*o:.2f}"/>')
+        s.a(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{q}" fill="#FFFBC8" opacity="{o}"/>')
+    # montes y pinos de atras
+    s.loma(700,46,'#1F4268',5,2); s.loma(800,40,'#1C4A5E',6,2)
+    for i in range(13): pino(20+i*98+r.uniform(-22,22),930+r.uniform(-20,20),r.uniform(300,400),'#1B4A58','#225864',sm=1)
+    s.a('<ellipse cx="600" cy="930" rx="760" ry="120" fill="#CFF07A" opacity=".13"/>')
+    for _ in range(85): luc(r.uniform(20,1180),r.uniform(640,960),r.uniform(2.4,4.2),r.uniform(.55,1))
+    s.loma(970,26,'#1A4A4A',6,2)
+    for x,y,h in ((150,1120,620),(1060,1130,660),(330,1060,440),(880,1060,430)): pino(x,y,h,'#14403F','#1B514B')
+    s.loma(1100,24,'#1F5A4A',5,2)
+    # sendero que se pierde en el bosque
+    s.p('M430 1620 C470 1440 690 1380 640 1270 C605 1200 560 1180 590 1108 L622 1108 C610 1180 700 1210 742 1280 C800 1380 800 1470 860 1620Z','#C9A56A',2)
+    s.p('M520 1620 C560 1460 730 1390 690 1275 C670 1215 590 1180 606 1108 L612 1108 C600 1180 720 1230 716 1290 C740 1390 640 1480 640 1620Z','#E0C084',0,'opacity=".55"')
+    # la ola de luz
+    for i in range(120):
+        k=i/120; x=-20+1240*k+r.uniform(-34,34); y=800+150*math.sin(k*7.2+.5)+r.uniform(-95,95); luc(x,y,r.uniform(4,8),r.uniform(.75,1))
+    # pinos de enfrente
+    pino(-20,1500,1050,'#0E2C38','#123844','#0B1426',3); pino(1222,1520,1080,'#0E2C38','#123844','#0B1426',3)
+    # hembras en la hierba, con luz suave
+    def mata(x,y,n,l,c):
+        for i in range(n): s.hoja(x+(i-n/2)*9,y,l*r.uniform(.7,1.1),9,-90+(i-n/2)*9,c,None,0)
+    for x,y in ((330,1300),(150,1410),(1000,1330),(930,1470),(300,1530),(1080,1560)):
+        mata(x,y,9,92,'#3F8A55'); mata(x+20,y+8,6,66,'#58A765')
+    def bicho(x,y,z,ang,vuela):
+        s.a(f'<g transform="translate({x} {y}) rotate({ang}) scale({z})"><circle cx="-30" cy="0" r="86" fill="#E9FF6A" opacity=".16"/><circle cx="-30" cy="0" r="54" fill="#E9FF6A" opacity=".28"/><g filter="url(#s2)">')
+        if vuela: s.a('<path d="M4 -8 C-26 -70 -84 -74 -92 -44 C-88 -22 -40 -8 4 -8Z M4 8 C-26 70 -84 74 -92 44 C-88 22 -40 8 4 8Z" fill="#DCEBFF" opacity=".62"/>')
+        s.a(f'<ellipse cx="-34" cy="0" rx="36" ry="21" fill="{luz}"/><path d="M-46 -19 V19 M-30 -21 V21" stroke="#A8C22E" stroke-width="4"/><path d="M-12 -24 Q26 -30 32 0 Q26 30 -12 24Z" fill="#3A2430"/><path d="M14 -21 Q40 -20 42 0 Q40 20 14 21Z" fill="#E8734A"/><circle cx="48" cy="0" r="14" fill="#2A1A26"/><circle cx="53" cy="-7" r="4.500" fill="#fff"/><circle cx="53" cy="7" r="4.500" fill="#fff"/><path d="M58 -8 Q78 -20 84 -34 M58 8 Q78 20 84 34" stroke="#2A1A26" stroke-width="4" fill="none" stroke-linecap="round"/></g></g>')
+    bicho(318,1236,.62,-16,0); bicho(985,1268,.62,196,0)
+    bicho(250,520,1.25,-24,1); bicho(960,560,1.05,202,1); bicho(610,395,1.0,-8,1)
+    # la familia mira en silencio
+    s.gente(520,1500,1.12,'#B9764A','#D9482B','#2B1B17','#26324F',6,10,0,None,1); s.gente(862,1508,1.06,'#C98A5C','#F2B632','#3A2018','#5A2F7A',12,6,1,None,1); s.gente(690,1540,.78,'#B9764A','#3F9FC8','#2B1B17','#26324F',12,150,0,None,1)
+    for x,y,q in ((400,1150,7),(985,1120,8),(1010,1180,6),(420,1390,6),(1100,1240,7),(130,1260,7),(660,1060,7)): luc(x,y,q)
+    return s

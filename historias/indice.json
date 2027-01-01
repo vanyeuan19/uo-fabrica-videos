@@ -1160,6 +1160,40 @@
    ],
    "i": "1daf7eaaa2",
    "e": "2026-12-30"
+  },
+  {
+   "k": "luciernagas",
+   "s": "naturaleza",
+   "t": "El bosque que se prende al mismo tiempo",
+   "b": "En Tlaxcala, miles de luciérnagas se ponen de acuerdo",
+   "p": [
+    "Cada verano, entre junio y agosto, pasa algo en los bosques de Nanacamilpa, Tlaxcala. Empieza a oscurecer, alrededor de las ocho y media de la noche, y de pronto aparece una lucecita. Luego otra. Luego miles.",
+    "Lo increíble viene después: se coordinan. Brillan juntas, se apagan juntas y el bosque queda negro un momento. Luego, otra vez la ola de luz entre los árboles. Nadie dirige la orquesta; cada luciérnaga va ajustando su ritmo al de las demás.",
+    "Los que vuelan son los machos. Las hembras no pueden volar: esperan abajo, entre las hierbas, y contestan con una luz más suave. Todo ese espectáculo es, en realidad, una conversación para encontrar pareja. Dura más o menos hora y media.",
+    "En un rincón de ese bosque, Piedra Canteada, las familias vivían de cortar árboles. En 2011 empezaron a recibir visitantes que querían ver las luces. Les convino tanto que ahora cortan mucho menos y siembran pinos nuevos.",
+    "¿Las reglas para entrar? Caminar por el sendero, hablar bajito y guardar la lámpara y el celular. Ahí, la única luz que importa es la de ellas."
+   ],
+   "d": "Nadie las dirige, y aun así brillan juntas",
+   "f": [
+    [
+     "National Geographic",
+     "https://www.nationalgeographic.com/animals/article/watch-how-mexican-fireflies-synchronize-light-shows"
+    ],
+    [
+     "PeerJ: estudio de la luciérnaga de Tlaxcala",
+     "https://peerj.com/articles/10127"
+    ],
+    [
+     "National Geographic: el pueblo de las luciérnagas",
+     "https://www.nationalgeographic.com/photography/article/firefly-fields-mexico-tourism-ecotourism"
+    ],
+    [
+     "Associated Press",
+     "https://foxnews.com/world/ap-photos-mexican-farmers-using-fireflies-to-save-forest.amp"
+    ]
+   ],
+   "i": "8b471d7de5",
+   "e": "2026-12-31"
   }
  ],
  "videos": {
@@ -1198,7 +1232,8 @@
     "512": "Los patines sin freno",
     "801": "El niño que dejó la escuela y nos dio el microondas",
     "516": "La maleta que aprendió a rodar",
-    "518": "Millonaria por escribir mal"
+    "518": "Millonaria por escribir mal",
+    "520": "Cuando te secabas con la aspiradora"
    }
   ],
   "por-accidente": [
@@ -1271,7 +1306,8 @@
     "514": "La pirámide que parece un cerro",
     "515": "El viento más rápido no es de aquí",
     "517": "El tronco más gordo del mundo",
-    "519": "El espejo más grande se pisa"
+    "519": "El espejo más grande se pisa",
+    "521": "El arcoíris que duró nueve horas"
    }
   ],
   "maraton": [
