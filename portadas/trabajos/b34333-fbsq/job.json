@@ -1,0 +1,28 @@
+{
+    "estilo": "F",
+    "col": "#c0392b",
+    "w": [
+        "REBA",
+        "JAS",
+        "ENERO"
+    ],
+    "wf": "REBAJAS DE ENERO",
+    "sec": "Noticias de ahorro",
+    "g": "Rebajas de enero",
+    "tit": [
+        {
+            "e": "FECHAS CLAVE",
+            "t": "Conoce cuando terminan las liquidaciones"
+        },
+        {
+            "e": "TIENDAS",
+            "t": "Liquidan marcas como Suburbia y Liverpool"
+        },
+        {
+            "e": "CONSEJOS",
+            "t": "Aprovecha las rebajas sin endeudarte"
+        }
+    ],
+    "imgs": [],
+    "foto": "foto.jpg"
+}
