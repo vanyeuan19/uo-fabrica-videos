@@ -210,3 +210,9 @@ Lo más rápido cuando Muse solo entrega imágenes: unos 20 min por video y sin 
 - Cortar bien la foto ya en `trabajos/<id>/img_0.jpg`: `git show HEAD:trabajos/<id>/img_0.jpg > cine/ref/<nombre>.jpg`, sin bajar toda la carpeta.
 - Siguientes: 868 (el gato y la suite distinguida, oferta 32461, ULTRA-ZPD8, foto `cine/ref/arenero-32461.jpg`: cortar al perrito de la esquina) y 869 (Luz y la báscula de las cosas importantes, oferta 31866, ULTRA-Z3T3, foto `cine/ref/bascula-31866.jpg`). En la 869 los números 01, 03 y 05 son de Chema y 02, 04 y 06 de Luz. Nunca pesar a una persona ni a un animal.
 - Voces: 869 lista y revisada. En la 868, la 01 sonó a «suerte» en vez de «suite»: usar `voces/868b/01.wav` («¡Qué palacio tan distinguido!»), pedida el 31 dic a las 18:35. Falta revisarla.
+
+### 31 dic 2026 (520 y 521)
+- El 518 quedó en «No aprobado» por la voz: «El video bien, pero la voz suena angringada» (`rocio`, ya en `no.txt`). Prefiere las voces que Sergio marcó «me gusta» en `areas/videos/voces-aprobadas.json`. En 520 va `lorena` y en 521 `emiliano`.
+- **Revisa `areas/videos/estilos-aprobados.json` antes de contar los días cubiertos:** un «No» deja ese horario vacío aunque `estado.json` diga ok.
+- Piezas nuevas: `pelo()` con mechones que vuelan (`sopla`), `aire()` y `manguera()` en `ep520.js`; `arco()` (arcoíris que se dibuja), `camara()`, `foto()` y `destello()` en `ep521.js`.
+- Para subir sin esperar: en la nube, `git fetch` del clon con descarga parcial puede tardar minutos. Sirve otro clon nuevo solo para subir (`--depth 1`) y copiar ahí los archivos.
