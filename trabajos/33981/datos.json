@@ -1,0 +1,78 @@
+{
+    "id": 33981,
+    "marca": "Dell",
+    "modelo": "UltraSharp WB7022 Webcam",
+    "antes": 7603.84,
+    "precio": 2503.3,
+    "color": "#ff8a1f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/312wuivW1cS._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41KPB8-r+oS._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41bXKQvHMFS._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Tus videollamadas se ven mal?",
+            "voz": "¿Tus videollamadas se ven oscuras y con ruido?",
+            "sub": "¿Tus videollamadas se ven oscuras y con ruido?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "UltraSharp WB7022 Webcam",
+            "detalle": "Cámara web 4K Sony STARVIS con HDR",
+            "voz": "Conoce la cámara web Dell UltraSharp 4K con HDR, ideal para profesionales que buscan máxima calidad de imagen.",
+            "sub": "Conoce la cámara web Dell UltraSharp 4K con HDR, ideal para profesionales que buscan máxima calidad de imagen."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Sensor CMOS Sony STARVIS",
+                    "Captura más luz y ofrece gran claridad"
+                ],
+                [
+                    "",
+                    "Digital Overlap HDR",
+                    "Mejora la imagen en iluminación extrema"
+                ],
+                [
+                    "",
+                    "AI Auto Framing",
+                    "Te mantiene siempre al centro de la pantalla"
+                ]
+            ],
+            "voz": "Tiene sensor CMOS Sony STARVIS para capturar más luz. Cuenta con Digital Overlap HDR para iluminación extrema. Y AI Auto Framing que te mantiene al centro.",
+            "sub": "Tiene sensor CMOS Sony STARVIS para capturar más luz. Cuenta con Digital Overlap HDR para iluminación extrema. Y AI Auto Framing que te mantiene al centro."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Videollamadas",
+                "Streaming",
+                "Oficina"
+            ],
+            "voz": "Conviene comprarla porque ofrece calidad profesional, cuerpo de aluminio y certificación para Microsoft Teams y Zoom.",
+            "sub": "Conviene comprarla porque ofrece calidad profesional, cuerpo de aluminio y certificación para Microsoft Teams y Zoom."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba siete mil seiscientos cuatro pesos. Hoy está en dos mil quinientos tres pesos. Te ahorras cinco mil ciento uno.",
+            "sub": "Antes $7,604. Hoy $2,503. Te ahorras $5,101."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
