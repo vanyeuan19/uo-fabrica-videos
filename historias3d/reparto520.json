@@ -1,0 +1,77 @@
+{
+ "id": "520",
+ "personajes": {
+  "lorena": {
+   "banco": "lorena",
+   "voz": "",
+   "muestra": "¡Ya es tarde! ¿Quién tiene mis llaves? ¿Y tu otro zapato? No me digas que está con el perro. ¡Ay, sí está con el perro!",
+   "viveza": 5.5,
+   "frases": {
+    "801": "¿Te secarías el pelo con la aspiradora? ¡Hace cien años, muchas lo hacían!",
+    "802": "Ponían la manguera en la salida del aire... ¡y a secarse!",
+    "803": "Y antes de eso, en un salón de Francia, había un aparatote conectado a una estufa de gas.",
+    "804": "Te sentabas debajo de la campana... ¡y ahí te quedabas!",
+    "805": "Luego llegaron las primeras secadoras de mano... ¡pesaban casi un kilo!",
+    "806": "Y tenían tan poquita fuerza, que tardabas muchísimo.",
+    "807": "Las de hoy pueden tener veinte veces más potencia.",
+    "808": "Yo prendo la mía, y en lo que se hace el café... ¡ya quedé!",
+    "809": "¿Y tú, cómo te secas el pelo?",
+    "810": "Uno: ¡con secadora, a toda velocidad!",
+    "811": "Dos: ¡al aire, y que quede como quiera!",
+    "812": "Somos UltraOfertas: buscamos ofertas y te avisamos gratis.",
+    "813": "¡Únete gratis a nuestros canales!"
+   },
+   "tono": {
+    "801": "amazed, gossiping, laughing",
+    "802": "explaining, playful",
+    "803": "storytelling, impressed",
+    "804": "comic, resigned",
+    "805": "surprised, tired comic",
+    "806": "bored, comic complaint",
+    "807": "impressed, proud",
+    "808": "happy, in a hurry",
+    "809": "friendly, curious",
+    "810": "energetic",
+    "811": "carefree, laughing",
+    "812": "warm, friendly",
+    "813": "inviting, happy"
+   }
+  },
+  "emiliano": {
+   "banco": "emiliano",
+   "voz": "",
+   "muestra": "¿Sabías que los pulpos tienen tres corazones? ¡Tres! Lo leí en un libro, y también decía que son azules por dentro.",
+   "viveza": 4.8,
+   "frases": {
+    "901": "¿Un arcoíris que duró casi nueve horas? ¡Sí existió!",
+    "902": "Fue en la ciudad de Taipéi, en Taiwán.",
+    "903": "Salió antes de las siete de la mañana... ¡y seguía ahí casi a las cuatro de la tarde!",
+    "904": "En una universidad, maestros y alumnos le tomaron como diez mil fotos.",
+    "905": "¿Y por qué duró tanto? Había gotitas en el aire, poquito viento, y el sol pegaba de lado.",
+    "906": "¡Y hubo un ratito en que se vieron cuatro arcoíris juntos!",
+    "907": "El récord de antes era de seis horas, en Inglaterra.",
+    "908": "Yo vi uno el otro día, saqué mi cámara... ¡y salió mi dedo!",
+    "909": "¿Tú qué harías con un arcoíris todo el día?",
+    "910": "Uno: ¡buscar la olla de oro!",
+    "911": "Dos: ¡no parpadear ni tantito!",
+    "912": "En UltraOfertas buscamos ofertas todos los días, y las compartimos gratis.",
+    "913": "¡Únete gratis a nuestros canales!"
+   },
+   "tono": {
+    "901": "amazed, excited",
+    "902": "proud, sharing a fact",
+    "903": "amazed, building up",
+    "904": "impressed",
+    "905": "curious, explaining",
+    "906": "wonder, thrilled",
+    "907": "sharing a fact, smug",
+    "908": "laughing, embarrassed",
+    "909": "friendly, curious",
+    "910": "mischievous",
+    "911": "comic, determined",
+    "912": "warm, friendly",
+    "913": "inviting, happy"
+   }
+  }
+ }
+}
