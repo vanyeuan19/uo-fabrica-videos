@@ -124,7 +124,7 @@ function slug(h){try{var u=new URL(h,location.href);if(u.hostname!=="ultraoferta
 function clavepr(h){try{return new URL(h,location.href).searchParams.get("pr")||""}catch(z){return""}}
 function cada(s,f){D.querySelectorAll(s).forEach(function(e){if(e.dataset.rug)return;e.dataset.rug="1";f(e)})}
 function busca(){
-cada(".o[data-id]",function(o){var a=o.querySelector(".ac"),t=o.querySelector(".tx");if(t&&/^\d+$/.test(o.dataset.id)){var b=boton("p"+o.dataset.id);t.appendChild(b)}});
+cada(".o[data-id]",function(o){var a=o.querySelector(".ac"),t=o.querySelector(".tx");var k=/^\d+$/.test(o.dataset.id)?"p"+o.dataset.id:o.dataset.k;if(t&&k&&!o.closest(".uofr"))t.appendChild(boton(k))});
 cada(".uom2-card",function(o){var h=o.querySelector('a[href*="pr="]'),k=o.dataset.k||h&&clavepr(h.href),n=o.querySelector("a[href]"),z=o.querySelector(".uom2-body");if(!k)k=slug(n?n.href:o.href||"");if(k&&z){var g=z.querySelector(".uom2-btn"),b=boton(k);b.style.marginBottom="8px";z.insertBefore(b,g||null)}});
 cada("li.dc[data-id]",function(o){var t=o.querySelector(".dt");if(t)t.appendChild(boton("p"+o.dataset.id))});
 cada("#uo-grid .uo-card",function(o){var k=slug(o.href||""),i=o.querySelector(".uo-info");if(k&&i)i.appendChild(boton(k))});

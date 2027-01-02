@@ -66,14 +66,15 @@ function uofp_mias($r) {
     return $o . '</ul></section>';
 }
 function uofp_parecidos($k) { /* se pide aparte para que la página abra rápido */
-    $r = uomon4_fila($k); if (!$r || $r->last_price <= 0) { return ''; } $ck = 'uofp_s_' . md5($k); $c = get_transient($ck); if (is_string($c)) { return $c; } global $wpdb;
+    $r = uomon4_fila($k); if (!$r || $r->last_price <= 0) { return ''; } $ck = 'uofp_s2_' . md5($k); $c = get_transient($ck); if (is_string($c)) { return $c; } global $wpdb;
     $st = array_flip(explode(' ', 'para con sin de del la el los las un una por y en color negro blanco rojo azul gris rosa nuevo nueva original set kit juego paquete modelo marca hombre mujer reacondicionado desbloqueado producto')); $w = array();
     foreach (preg_split('/[^\p{L}\p{N}]+/u', mb_strtolower($r->title)) as $x) { if (mb_strlen($x) >= 4 && !isset($st[$x]) && !preg_match('/\d/', $x)) { $w[$x] = 1; } } $w = array_slice(array_keys($w), 0, 3); if (!$w) { return ''; } $o = array(); $ya = array(mb_strtolower(mb_substr($r->title, 0, 24)) => 1);
     foreach (count($w) > 1 ? array(array($w[0], $w[1]), array($w[0])) : array(array($w[0])) as $g) { if (count($o) >= 4) { break; } $q = ''; foreach ($g as $x) { $q .= $wpdb->prepare(' AND title LIKE %s', '%' . $wpdb->esc_like($x) . '%'); }
         foreach ((array) $wpdb->get_results($wpdb->prepare("SELECT asin,title,store,last_price p,thumbnail_url i FROM " . uomon4_a() . " WHERE marketplace='casa' AND active=1 AND last_in_stock=1 AND thumbnail_url<>'' AND asin<>%s AND last_price BETWEEN %f AND %f AND last_checked_at>=DATE_SUB(%s, INTERVAL 72 HOUR)", $k, .35 * $r->last_price, 2.5 * $r->last_price, current_time('mysql')) . $q . ' ORDER BY last_checked_at DESC LIMIT 60') as $x) {
             $z = mb_strtolower(mb_substr($x->title, 0, 24)); if (isset($ya[$z]) || uomon3_clave($x->store) === '' || count($o) >= 8 || preg_match('/er[oó]tic|sexual|vibrador|cond[oó]n|cuchillo|navaja|pistola|rifle|munici[oó]n|vape|cigarr|tequila|whisky|vodka|cerveza|mezcal|adelgaz|medicament/iu', $x->title)) { continue; } $ya[$z] = 1;
+            if (function_exists('uofic_on') && uofic_on()) { $o[] = uomv_carta(array('id' => $x->asin, 'u' => uofp_url($x->asin), 'i' => $x->i, 'n' => wp_trim_words($x->title, 12, '…'), 't' => uomon4_nombre($x), 'd' => 0, 'a' => 0, 'p' => (float) $x->p, 'k' => $x->asin, 'b' => 'Ver producto')); continue; }
             $o[] = '<a href="' . esc_url(uofp_url($x->asin)) . '" rel="nofollow"><img loading="lazy" src="' . esc_url($x->i) . '" alt=""><small>' . esc_html($x->store) . '</small><span>' . esc_html(wp_trim_words($x->title, 12, '…')) . '</span><b>' . esc_html(uomon4_m($x->p)) . '</b></a>'; } }
-    $h = count($o) >= 2 ? '<h2>Productos parecidos</h2><div class="fi">' . implode('', $o) . '</div>' : ''; set_transient($ck, $h, 3 * HOUR_IN_SECONDS); return $h;
+    $h = count($o) >= 2 ? '<h2>Productos parecidos</h2><div class="' . (function_exists('uofic_on') && uofic_on() ? 'uofg uofr' : 'fi') . '">' . implode('', $o) . '</div>' : ''; set_transient($ck, $h, 3 * HOUR_IN_SECONDS); return $h;
 }
 function uofp_ajax() { nocache_headers(); $k = (string) ($_GET['k'] ?? ''); wp_send_json(array('ok' => true, 'h' => uofp_on() && preg_match('/^[A-Za-z0-9_]{6,40}$/', $k) ? uofp_parecidos($k) : '')); }
 add_action('wp_ajax_uofp', 'uofp_ajax'); add_action('wp_ajax_nopriv_uofp', 'uofp_ajax');
