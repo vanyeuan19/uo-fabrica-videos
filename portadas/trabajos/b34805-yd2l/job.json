@@ -1,0 +1,29 @@
+{
+    "estilo": "D",
+    "col": "#9a4a17",
+    "w": [
+        "CASA",
+        "INTELI",
+        "GENTE"
+    ],
+    "wf": "CASA INTELIGENTE",
+    "sec": "Hogar y cocina",
+    "g": "Hogar por menos de $300",
+    "tit": [
+        {
+            "e": "AHORRO TOTAL",
+            "t": "Hogar por menos de trescientos pesos"
+        },
+        {
+            "e": "INSTALACIÓN",
+            "t": "Cómo empezar una casa inteligente fácil"
+        },
+        {
+            "e": "ORGANIZACIÓN",
+            "t": "Ideas para tener la casa ordenada"
+        }
+    ],
+    "imgs": [
+        "p1.jpg"
+    ]
+}
