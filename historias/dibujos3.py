@@ -229,3 +229,58 @@ def luciernagas():
     s.gente(520,1500,1.12,'#B9764A','#D9482B','#2B1B17','#26324F',6,10,0,None,1); s.gente(862,1508,1.06,'#C98A5C','#F2B632','#3A2018','#5A2F7A',12,6,1,None,1); s.gente(690,1540,.78,'#B9764A','#3F9FC8','#2B1B17','#26324F',12,150,0,None,1)
     for x,y,q in ((400,1150,7),(985,1120,8),(1010,1180,6),(420,1390,6),(1100,1240,7),(130,1260,7),(660,1060,7)): luc(x,y,q)
     return s
+
+@d
+def popote():
+    s=A(73); r=s.r; s.fondo('#FFE3C2','#FFD0B8','#FFB9AE')
+    # pared de la fuente de sodas
+    for i in range(13): s.q(i*100-10,150,50,960,'#FFF1DC',0,0,0,'opacity=".55"')
+    for i in range(11):
+        c='#E4473F' if i%2 else '#FFF6E8'; x=-50+i*120; s.p(f'M{x} -20 H{x+120} V150 A60 60 0 0 1 {x} 150Z',c,1)
+    s.q(140,255,920,112,'#1F7F86',40,2); s.q(154,269,892,84,'#2A9AA0',30,0); s.t(600,336,'MALTEADAS',76,'#FFF1C4')
+    # repisa con jarabes
+    for y,xs in ((560,(70,160,250)),(560,(1040,1130))):
+        for k,x in enumerate(xs):
+            c=('#D9482B','#F2B632','#7A4A9A','#3F9F6A','#E77BA0')[(k+len(xs))%5]; s.q(x-30,y-112,60,112,c,14,1); s.q(x-13,y-150,26,44,'#FFF6E8',6,0); s.q(x-30,y-78,60,40,'#FFF6E8',0,0)
+    s.q(20,560,300,20,'#9A5C34',6,2); s.q(985,560,240,20,'#9A5C34',6,2)
+    # barra
+    s.q(-20,1075,1240,70,'#FFF6E8',12,3); s.q(-20,1140,1240,500,'#1F7F86',0,1)
+    for i in range(7): s.q(18+i*172,1180,140,300,'#2A9AA0',20,0)
+    s.p('M-20 1480 H1220 V1620 H-20Z','#2A2440',0)
+    for j in range(2):
+        for i in range(16): 
+            if (i+j)%2: s.q(-20+i*80,1480+j*70,80,70,'#FFF6E8',0,0)
+    # popote: la parte de abajo va dentro del vaso
+    def popo(d,w=46): s.ln(d,'#E7D3C4',w+6); s.ln(d,'#FFFDF8',w); s.a(f'<path d="{d}" fill="none" stroke="#E4473F" stroke-width="{w}" stroke-dasharray="20 26" opacity=".92"/>')
+    popo('M590 1000 L640 470')
+    # acordeón del doblez
+    bez=lambda k:((1-k)**2*641+2*k*(1-k)*650+k*k*706,(1-k)**2*470+2*k*(1-k)*380+k*k*424)
+    for i in range(8):
+        k=i/7; x,y=bez(k); x2,y2=bez(min(1,k+.02)); x1,y1=bez(max(0,k-.02)); a=math.degrees(math.atan2(y2-y1,x2-x1))
+        s.a(f'<g transform="translate({x:.0f} {y:.0f}) rotate({a:.0f})" filter="url(#s1)"><rect x="-8" y="-33" width="16" height="66" rx="8" fill="{"#E4473F" if i%2 else "#FFFDF8"}"/></g>')
+    # vaso alto
+    s.p('M470 640 H730 L690 1030 Q600 1050 510 1030Z','#F7A6B8',2)
+    s.p('M470 640 H730 L724 700 Q660 740 600 704 Q540 740 476 700Z','#FFF6EE',0)
+    s.c(600,1062,112,'#DCEEF2',2,20); s.q(576,1028,48,34,'#DCEEF2',0,0)
+    for x,y,q in ((520,620,52),(600,585,66),(684,620,52)): s.c(x,y,q,'#FFFDF8',1)
+    popo('M622 640 L640 470'); s.c(566,612,46,'#FFFDF8',1); s.c(668,632,40,'#FFFDF8',1); s.c(618,650,38,'#FFFDF8',0)
+    s.c(520,548,30,'#D9282F',1); s.ln('M522 520 Q530 480 560 470','#4A7A3A',7); s.c(511,540,8,'#FFFFFF',0)
+    s.p('M492 740 L520 1000 L546 1006 L526 744Z','#FFFFFF',0,'opacity=".4"')
+    # banco y Judith de pie sobre él
+    s.q(922,1010,36,510,'#B8C4CC',0,1); s.c(940,1530,112,'#8FA0AC',2,24); s.q(838,985,204,48,'#E4473F',24,2); s.q(838,1012,204,16,'#FFCF4A',8,0)
+    s.gente(946,992,1.0,'#F0C09A','#F2B632','#7A3A1C','#3F6FB0',40,26,1,None,0,'chongo')
+    s.p('M946 562 L908 536 V588Z M946 562 L984 536 V588Z','#E4473F',1); s.c(946,562,10,'#FFCF4A',0)
+    popo('M704 430 L906 668',34)
+    # el papá con su tornillo
+    s.gente(205,1535,1.42,'#E8B48C','#FFF6E8','#3A2018','#5A4632',16,128)
+    s.q(178,1120,54,18,'#1F4F8A',4,0,24); s.q(178,1120,54,18,'#1F4F8A',4,0,-24); s.c(205,1129,10,'#173A66',0)
+    for sg in (-1,1): s.ln(f'M{205+sg*52} 1160 L{205+sg*44} 1330','#B23A24',13)
+    tx,ty=392,1006
+    s.a(f'<g transform="translate({tx} {ty}) rotate(8)" filter="url(#s2)"><path d="M-18 -40 V-268 L0 -306 L18 -268 V-40Z" fill="#9FB0BC"/>'+''.join(f'<path d="M-29 {-62-i*25} L29 {-76-i*25}" stroke="#5F7480" stroke-width="10" stroke-linecap="round"/>' for i in range(8))+''.join(f'<path d="M-31 {-52-i*25} Q0 {-46-i*25} 31 {-66-i*25}" stroke="#FFFFFF" stroke-width="7" fill="none" stroke-linecap="round"/>' for i in range(8))+'<path d="M-46 -44 L-28 -14 H28 L46 -44 L30 -62 H-30Z" fill="#7E929E"/></g>')
+    s.ln('M430 742 C500 700 470 640 420 690 C380 740 330 690 352 640','#FFFFFF',7,1)
+    s.c(404,1026,26,'#E8B48C',0)
+    # foco de la idea
+    for k in range(7):
+        a=math.radians(-160+k*23.300); s.ln(f'M{205+92*math.cos(a):.0f} {800+92*math.sin(a):.0f} L{205+124*math.cos(a):.0f} {800+124*math.sin(a):.0f}','#F2A01E',10)
+    s.c(205,800,62,'#FFD84A',2); s.q(180,852,50,38,'#8FA0AC',8,1); s.c(184,780,14,'#FFF6C8',0)
+    return s
