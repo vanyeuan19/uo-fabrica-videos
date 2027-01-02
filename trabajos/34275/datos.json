@@ -1,0 +1,78 @@
+{
+    "id": 34275,
+    "marca": "Nintendo",
+    "modelo": "Switch 2 Versión Nacional",
+    "antes": 13999,
+    "precio": 10695,
+    "color": "#ff3d7f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41A6+lQ6KSL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/311BkWWqbDL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31K3Fzwja8L._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas la nueva Nintendo Switch 2?",
+            "voz": "¿Buscas la nueva consola Nintendo Switch dos?",
+            "sub": "¿Buscas la nueva consola Nintendo Switch 2?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Switch 2 Versión Nacional",
+            "detalle": "La evolución de la consola",
+            "voz": "Consigue la Nintendo Switch dos versión nacional en UltraOfertas.mx, ideal para disfrutar tus juegos favoritos con la máxima potencia.",
+            "sub": "Consigue la Nintendo Switch 2 versión nacional en UltraOfertas.mx, ideal para disfrutar tus juegos favoritos con la máxima potencia."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Pantalla LCD de 7.9 in",
+                    "Compatible con HDR y hasta 120 fps"
+                ],
+                [
+                    "",
+                    "Almacenamiento de 256 GB",
+                    "Expandible mediante tarjetas microSD Express"
+                ],
+                [
+                    "",
+                    "Controles Joy-Con 2",
+                    "Se acoplan magnéticamente con control por mouse"
+                ]
+            ],
+            "voz": "Pantalla de siete punto nueve pulgadas con ciento veinte cuadros por segundo. Memoria interna de doscientos cincuenta y seis gigabytes. Nuevos controles magnéticos Joy-Con dos.",
+            "sub": "Pantalla de 7.9 in con 120 fps. Memoria interna de 256 GB. Nuevos controles magnéticos Joy-Con 2."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Modo portátil",
+                "Modo TV",
+                "Multijugador"
+            ],
+            "voz": "Cómprala hoy mismo en UltraOfertas.mx y estrena la siguiente generación de videojuegos con tres modos de juego y resolución cuatro acá.",
+            "sub": "Cómprala hoy mismo en UltraOfertas.mx y estrena la siguiente generación de videojuegos con 3 modos de juego y resolución 4K."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba trece mil novecientos noventa y nueve pesos. Hoy está en diez mil seiscientos noventa y cinco pesos. Te ahorras tres mil trescientos cuatro.",
+            "sub": "Antes $13,999. Hoy $10,695. Te ahorras $3,304."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
