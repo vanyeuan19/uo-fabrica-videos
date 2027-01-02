@@ -1,0 +1,31 @@
+{
+    "estilo": "G",
+    "col": "#b0164f",
+    "w": [
+        "RE",
+        "GA",
+        "LOS"
+    ],
+    "wf": "REGALOS",
+    "sec": "Moda y belleza",
+    "g": "Regalos para él de menos de $500",
+    "tit": [
+        {
+            "e": "BUENO Y BARATO",
+            "t": "Encuentra opciones por menos de quinientos pesos"
+        },
+        {
+            "e": "PARA EL TRABAJO",
+            "t": "Ideales para la oficina o escuela"
+        },
+        {
+            "e": "AUDIO PORTATIL",
+            "t": "Conoce los audífonos inalámbricos económicos"
+        }
+    ],
+    "imgs": [
+        "p1.jpg",
+        "p2.jpg",
+        "p3.jpg"
+    ]
+}
