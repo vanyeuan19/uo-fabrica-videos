@@ -1,0 +1,7 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><style>
+@font-face{font-family:Bangers;src:url(fuentes/bangers-latin-400-normal.woff2);font-weight:100 900}@font-face{font-family:"Gochi Hand";src:url(fuentes/gochi-hand-latin-400-normal.woff2);font-weight:100 900}@font-face{font-family:Silkscreen;src:url(fuentes/silkscreen-latin-700-normal.woff2);font-weight:100 900}@font-face{font-family:Poppins;src:url(fuentes/Poppins-Bold.ttf);font-weight:100 900}@font-face{font-family:Anton;src:url(fuentes/Anton-Regular.ttf);font-weight:100 900}
+*{margin:0}body{width:1080px;height:1920px;overflow:hidden;background:#000}canvas{display:block}</style><canvas id="c"></canvas><script src="motor.js"></script><script>
+let M;const fu=Promise.all(['Bangers','Gochi Hand','Silkscreen','Poppins','Anton'].map(f=>document.fonts.load('800 60px "'+f+'"','aá¡')));
+async function pon(P,o){await fu;M=new Estudio.Motor(document.getElementById('c'));o.logo='logo.png';await M.pon(P,o);return M.D}
+async function audio(P,T,u){const c=new OfflineAudioContext(1,1,44100),v={};for(const i in u){const b=Uint8Array.from(atob(u[i]),x=>x.charCodeAt(0));v[i]=await c.decodeAudioData(b.buffer)}const w=new Uint8Array(Estudio.wav(await Estudio.mezcla(P,T,v)));let s='';for(let i=0;i<w.length;i+=32768)s+=String.fromCharCode.apply(null,w.subarray(i,i+32768));return btoa(s)}
+</script></html>
