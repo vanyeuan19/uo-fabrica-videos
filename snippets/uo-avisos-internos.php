@@ -2,7 +2,7 @@
  * UO-AVISOS-INTERNOS v1.0 (2 ene 2027) · Los correos que el sitio le manda a Sergio (una decisión pendiente, un video por revisar, espacio del servidor…) llegan también a la campana y al teléfono, y con el diseño de los demás correos.
  * Sergio (2 ene, 00:41): «estos ¿por qué no me llegan a mi centro de notificaciones?» y «igual estos».
  * - Solo mira correos dirigidos al correo de administración y con un asunto de los conocidos (uoai_es). Los de usuarios y clientes no se tocan.
- * - Los de «Sesion cambio codigo y no lo apunto» (puerta 461) no entran: son muchos y de trabajo interno.
+ * - Los de la puerta 461 ya llegan en un solo correo al día (2 ene), así que también entran.
  * - El correo sigue saliendo siempre. El mismo asunto no repite campana en 3 días (6 horas si es urgente). De noche no suena; queda en la campana.
  * - Avisa a la cuenta 1 (la misma opción uovp_quien del 956). Nadie más lo ve.
  * Apagar todo: uoai_off=1. Solo el teléfono: uoai_push_off=1. Solo el diseño: uoai_html_off=1. Doc: areas/avisos/avisos-internos.md
@@ -11,7 +11,7 @@ if (!defined('ABSPATH')) { return; }
 if (!function_exists('uoai_on')) {
 function uoai_on() { return !get_option('uoai_off'); }
 function uoai_todo() { $d = get_option('uoai', array()); return is_array($d) ? $d : array(); }
-function uoai_es($s) { return !preg_match('/Sesi[oó]n cambi[oó] c[oó]digo/iu', (string) $s) && (bool) preg_match('/^(\[IMPORTANTE\]\s*)?(\[?UltraOfertas\b|Video largo listo|F[aá]brica de Videos|SEO:|Tu semana en UltraOfertas|Hay un bono|Nueva solicitud de afiliado|Nuevo vendedor|Solicitud de devoluci[oó]n en|Vendedor pide|Corte semanal)/iu', (string) $s); }
+function uoai_es($s) { return (bool) preg_match('/^(\[IMPORTANTE\]\s*)?(\[?UltraOfertas\b|Video largo listo|F[aá]brica de Videos|SEO:|Tu semana en UltraOfertas|Hay un bono|Nueva solicitud de afiliado|Nuevo vendedor|Solicitud de devoluci[oó]n en|Vendedor pide|Corte semanal)/iu', (string) $s); }
 function uoai_mio($to) { $a = strtolower(trim((string) get_option('admin_email'))); $t = is_array($to) ? $to : explode(',', (string) $to); return $a !== '' && count($t) === 1 && strtolower(trim(preg_replace('/^.*<|>.*$/', '', (string) reset($t)))) === $a; }
 /* título corto, texto y a dónde lleva */
 function uoai_lee($s, $m) {

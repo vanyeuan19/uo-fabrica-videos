@@ -1,5 +1,5 @@
 /**
- * UO-AVISOS v1.0.3 (2 ene 2027: el correo del día usa la plantilla del boletín) · v1.0.2 (29 dic 2026, pedido de Sergio) · Página /avisos/ sencilla y avisos a la medida.
+ * UO-AVISOS v1.0.4 (2 ene 2027: el correo del día usa la plantilla del boletín; botón en las notificaciones) · v1.0.2 (29 dic 2026, pedido de Sergio) · Página /avisos/ sencilla y avisos a la medida.
  * «siento que hay mucho texto y es muy confuso… como Promodescuentos: por palabras, tiendas… que elija a dónde le llega»
  * - La gente elige: todas, las mejores (3 al día) o solo lo suyo (palabras, categorías, tiendas, descuento mínimo, palabras que no quiere).
  * - Por dónde: este dispositivo (Smart Notification), Telegram (bot, cuenta ligada) y un correo al día. SMS no: cuesta por mensaje.
@@ -69,9 +69,15 @@ function uoav_de_noche() { $h = (int) wp_date('G', null, uoav_z()); return $h >=
 function uoav_mete($txt, $x, $max) { $L = json_decode((string) $txt, true); $L = is_array($L) ? $L : array(); array_unshift($L, $x); return wp_json_encode(array_slice($L, 0, $max), JSON_UNESCAPED_UNICODE); }
 function uoav_fichas($k) { global $wpdb; $n = (int) substr($k, 1); return array_map('intval', $wpdb->get_col($k[0] === 'u' ? "SELECT id FROM " . uoav_k() . " WHERE active=1 AND userid=$n" : "SELECT id FROM " . uoav_k() . " WHERE active=1 AND id=$n")); }
 function uoav_tg($k) { return $k[0] === 'u' ? (string) get_user_meta((int) substr($k, 1), 'uorg_tg', true) : ''; }
+/* 2 ene 2027 (Sergio, con el aviso de Samsung: «sí, agrégalo a los nuestros»): botón en la notificación. Windows, Android y Mac; en iPhone no se pinta.
+   Para todos desde el 4 de enero: antes, los navegadores tienen que recibir el arreglo del complemento (guardia 887) o el botón no abriría nada. Apagar: uoav_bt_off=1 */
+function uoav_botones($url, $t) { return array('id' => array('ver'), 'text' => array($t), 'icon' => array(''), 'link' => array(rawurlencode($url))); }
+function uoav_bt($ids = null) { if (get_option('uoav_bt_off')) { return false; } if (time() > strtotime('2027-01-04 14:00 UTC')) { return true; } return is_array($ids) && !array_diff(array_map('intval', $ids), uoav_fichas('u1')); }
+add_filter('smpush_events_newpost_settings', function ($s, $m = '', $p = 0) { if (is_array($s) && uoav_on() && uoav_bt() && empty($s['desktop_actions'])) { $p = (int) ($p ?: ($s['post_id'] ?? 0)); if ($p && get_post_type($p) === 'post') { $s['desktop_actions'] = uoav_botones(get_permalink($p), 'Ver oferta'); } } return $s; }, 30, 3);
 function uoav_push($ids, $tit, $txt, $url, $img = '', $post = 0) {
     if (!$ids || !class_exists('smpush_sendpush')) { return 0; } $m = array('subject' => $tit); foreach (array('web', 'viber', 'whatsapp', 'fbmsn', 'fbnotify', 'email') as $q) { $m[$q] = $txt; }
     $s = array('desktop_title' => $tit, 'desktop_link' => $url, 'name' => mb_substr('Aviso a la medida: ' . $tit, 0, 90), 'desktop_icon' => function_exists('uopushimg_icono') ? uopushimg_icono() : '', 'subs_filter' => 'all'); if ($img !== '') { $s['desktop_bigimage'] = $img; }
+    if (uoav_bt($ids)) { $s['desktop_actions'] = uoav_botones($url, $post ? 'Ver oferta' : 'Abrir'); }
     return (int) smpush_sendpush::SendCronPush(array_values(array_unique(array_map('intval', $ids))), $m, array('relatedvalue' => (string) $post, 'uoav' => '1'), 'tokenid', $s);
 }
 function uoav_push_oferta($ids, $pid, $motivo) { $x = function_exists('uopushimg_textos') ? uopushimg_textos($pid) : array('titulo' => get_the_title($pid), 'cuerpo' => ''); return uoav_push($ids, $x['titulo'], trim($motivo . "\n" . $x['cuerpo']), add_query_arg('utm_source', 'aviso', get_permalink($pid)), function_exists('uopushimg_url_dinamica') ? uopushimg_url_dinamica($pid) : '', $pid); }

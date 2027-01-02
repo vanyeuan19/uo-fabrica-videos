@@ -41,7 +41,15 @@ function uosw_revisa($f) {
     $t = $f . '.tmp-guardia'; $x = rtrim($h) . "\n\n" . uosw_bloque() . "\n"; if (@file_put_contents($t, $x) !== strlen($x)) { @unlink($t); return 'no se puede escribir'; } @chmod($t, 0644);
     if (@file_get_contents($f) !== $h) { @unlink($t); return 'cambió mientras se revisaba: no se tocó'; } return @rename($t, $f) ? 'repuesto' : 'no se puede escribir';
 }
-function uosw_pasa($por) { if (get_option('uosw_off')) { return; } $r = uosw_revisa(ABSPATH . 'uorec-sw.js'); if ($r === 'bien') { return; } $g = (array) get_option('uosw_reg', array()); $g[] = current_time('mysql') . ' · ' . $por . ' · ' . $r; update_option('uosw_reg', array_slice(array_values(array_filter($g)), -10), false); }
+/* 2 ene 2027: el botón de la notificación no abría nada: el complemento hace eval() de un enlace suelto. Aquí se cambia por abrir la página, en su plantilla y en el archivo que ya sirve */
+function uosw_boton() {
+    $v = 'eval(event.notification.data.actions[event.action]);'; $n = 'if (/^https:\\/\\//.test(event.notification.data.actions[event.action])) { event.waitUntil(clients.openWindow(event.notification.data.actions[event.action])); }'; $o = array();
+    foreach (array(ABSPATH . 'smart_firebase_sw.js', WP_PLUGIN_DIR . '/smio-push-notification/js/sw.js', WP_PLUGIN_DIR . '/smio-push-notification/js/firebase_sw.js') as $f) {
+        $h = is_file($f) ? (string) @file_get_contents($f) : ''; if (substr_count($h, $v) !== 1) { $o[] = basename($f) . ': ' . (strpos($h, $n) !== false ? 'bien' : 'no es el esperado'); continue; }
+        $t = $f . '.tmp-guardia'; $x = str_replace($v, $n, $h); if (!is_writable($f) || @file_put_contents($t, $x) !== strlen($x)) { @unlink($t); $o[] = basename($f) . ': no se puede escribir'; continue; } @chmod($t, 0644); $o[] = basename($f) . ': ' . (@rename($t, $f) ? 'arreglado' : 'no se pudo'); }
+    return $o;
+}
+function uosw_pasa($por) { if (get_option('uosw_off')) { return; } $q = array_filter(uosw_boton(), function ($l) { return substr($l, -4) !== 'bien'; }); $r = uosw_revisa(ABSPATH . 'uorec-sw.js'); if ($r === 'bien' && !$q) { return; } if ($q) { $r .= ' · ' . implode(', ', $q); } $g = (array) get_option('uosw_reg', array()); $g[] = current_time('mysql') . ' · ' . $por . ' · ' . $r; update_option('uosw_reg', array_slice(array_values(array_filter($g)), -10), false); }
 /* el plugin guarda y escribe el archivo en admin_init, prioridad 10 */
 add_action('admin_init', function () { if (isset($_POST['uo_pwa_nonce']) && current_user_can('manage_options')) { uosw_pasa('al guardar el plugin'); } }, 99);
 add_action('uosw_dia', function () { uosw_pasa('revisión diaria'); });
