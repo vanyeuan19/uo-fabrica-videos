@@ -1,0 +1,28 @@
+{
+    "estilo": "F",
+    "col": "#c0392b",
+    "w": [
+        "GASOLINA",
+        "Y",
+        "REFRESCO"
+    ],
+    "wf": "GASOLINA Y REFRESCO",
+    "sec": "Noticias de ahorro",
+    "g": "Cuesta de enero",
+    "tit": [
+        {
+            "e": "AUMENTO FISCAL",
+            "t": "Cuánto sube el IEPS este año"
+        },
+        {
+            "e": "BOLSILLO",
+            "t": "Cuánto más pagarás por refresco"
+        },
+        {
+            "e": "ECONOMÍA",
+            "t": "Cómo bajar el golpe de enero"
+        }
+    ],
+    "imgs": [],
+    "foto": "foto.jpg"
+}
