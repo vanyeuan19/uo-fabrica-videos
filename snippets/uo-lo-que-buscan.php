@@ -63,7 +63,7 @@ function uobq_monitor($q) {
     foreach ($w as $x) { $s .= ' AND title LIKE %s'; $v[] = '%' . $wpdb->esc_like($x) . '%'; } $o = array();
     foreach ((array) $wpdb->get_results($wpdb->prepare($s . ' ORDER BY last_checked_at DESC LIMIT 40', $v)) as $r) { if (uobq_casa($r->title, $q) && $r->source_url && $r->thumbnail_url) { $o[] = array('de' => 'tienda', 'pid' => (string) $r->store_product_id, 'clave' => $r->asin, 'tienda' => $r->store, 't' => $r->title, 'p' => (float) $r->last_price, 'a' => 0, 'img' => $r->thumbnail_url, 'url' => $r->source_url); } } return $o;
 }
-function uobq_hay($q) { return function_exists('uompub_halla') ? count(uompub_halla(array_slice(uobq_raices($q), 0, 5), array('tienda' => '', 'max' => 0, 'min' => 0, 'n' => 1, 'orden' => 'recientes'))) : 0; }
+function uobq_hay($q) { /* cuántas ofertas vigentes son de verdad eso */ $w = array_slice(uobq_raices($q), 0, 5); if (!$w || !function_exists('uompub_halla')) { return 0; } $n = 0; foreach (uompub_halla($w, array('tienda' => '', 'max' => 0, 'min' => 0, 'n' => 12, 'orden' => 'recientes')) as $x) { if (uobq_casa((string) $x['titulo'], $q)) { $n++; } } return $n; }
 function uobq_busca($f) { /* una búsqueda de la lista */
     global $wpdb; $wpdb->query($wpdb->prepare('UPDATE ' . uobq_t() . ' SET intento=%s, intentos=intentos+1 WHERE id=%d', current_time('mysql'), $f->id)); $q = $f->q;
     if (uobq_hay($q)) { uobq_marca($f->id, 'ya', 'Ya hay ofertas publicadas de esto'); return 'ya'; }
