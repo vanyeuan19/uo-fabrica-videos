@@ -43,7 +43,9 @@ function uobq_casa($tit, $q) {
     $acc = '/\b(funda|carcasa|mica|protector|repuesto|refaccion|correa|soporte|cable|adaptador|cargador|bateria para|compatible con|control remoto para|estuche|almohadillas? para|filtro para|bolsa para|cubierta|calcomania|sticker|disfraz)\w*/u';
     if (!preg_match($acc, $b) && preg_match($acc, mb_substr($t, 0, 45))) { return false; }
     if (!preg_match('/escala|miniatura|maqueta/', $b) && preg_match('/\ba escala\b|\bescala 1:|\bminiatura|para munecas|casa de munecas/', $t)) { return false; }
-    $r = uobq_raices($q); return !$r || preg_match('/\b' . preg_quote($r[0], '/') . '/u', mb_substr($t, 0, 75)) === 1;
+    /* lo buscado tiene que ser el producto, no «cinta DE máquina» ni «funda PARA iphone»: antes de la palabra solo puede ir la marca */
+    $r = uobq_raices($q); if (!$r) { return false; } if (!preg_match('/^(.*?)\b' . preg_quote($r[0], '/') . '/u', $t, $m)) { return false; }
+    $a = preg_replace('/\b(juego|kit|set|par|paquete|pack|combo|\d+) de\b/', ' ', $m[1]); return mb_strlen($a) < 75 && !preg_match('/\b(de|del|para|tipo|estilo|modelo|con|compatible|forma|diseno|cinta|repuesto|refaccion|accesorios?|libro|figura|juguete)\b/u', $a);
 }
 function uobq_raices($q) { return array_values(array_filter(array_map(function ($x) { $x = remove_accents($x); return mb_strlen($x) > 4 ? preg_replace('/(es|s)$/', '', $x) : $x; }, array_diff(explode(' ', mb_strtolower($q)), array('de', 'para', 'con', 'en', 'el', 'la', 'y', 'a'))), 'strlen')); }
 /* Amazon: mismo catálogo y misma llave que usa el publicador (489); una petición por búsqueda */
