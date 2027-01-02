@@ -1,5 +1,5 @@
 /**
- * UO-PIE v1.0 (2 ene 2027) · Pie de página de todo el sitio, con «UltraOfertas México» en grande y de colores.
+ * UO-PIE v1.1 (2 ene 2027) · Pie de página de todo el sitio, con «UltraOfertas México» en grande y de colores.
  * Sergio (2 ene, 12:31): en la vista clásica «teníamos el nombre de UltraOfertas México como con letras de colores… me gustaba mucho… mejorar nuestro pie de página». 12:32: «no son colores aleatorios. Son esos colores en específico tal cual están ahí».
  * Los colores salen tal cual del pie clásico (bloque 2110, .logo-text): M #ff4757, é #e4007b, x #ff9f43, i #9b59b6, c #006847, o #2980b9 y UltraOfertas #2c3e50. No cambiarlos.
  * Lo pinta la portada (837) y el resto de las páginas (838) llamando a uopie_html(). Si devuelve '', sale el pie de antes.
@@ -28,22 +28,22 @@ function uopie_html() {
     $a = function ($n, $u) { return '<a href="' . esc_url($u[0] === '/' ? home_url($u) : $u) . '">' . esc_html($n) . '</a>'; };
     $o = '<style>#uopie{display:block;box-sizing:border-box;width:auto;max-width:none;margin:36px 0 0;padding:0 20px 28px;border:0;background:#fff;color:#4A566E;font-size:15px;line-height:1.45;text-align:left;clear:both}#uopie *{box-sizing:border-box}'
         . '#uopie:before{content:"";display:block;height:5px;margin:0 -20px 30px;background:linear-gradient(90deg,#ff4757 0 16.66%,#e4007b 0 33.33%,#ff9f43 0 50%,#9b59b6 0 66.66%,#006847 0 83.33%,#2980b9 0)}#uopie>div{max-width:1240px;margin:0 auto}'
-        . '#uopie .no{margin:0;color:#2c3e50;font-size:clamp(31px,9.400vw,64px);font-weight:800;line-height:1.05;letter-spacing:-.03em;white-space:nowrap}#uopie .no b{display:inline-block;margin:0 0 0 .2em;font-weight:800}#uopie .no i{margin:0;font-style:normal;letter-spacing:-.01em}'
-        . '#uopie .le{max-width:46ch;margin:10px 0 18px;font-size:17px;color:#4A566E}#uopie .re{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 30px;padding:0}'
-        . '#uopie .re a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 15px 0 12px;border:1px solid #DDE2EC;border-radius:22px;background:#fff;color:#12234A;font-weight:600;text-decoration:none}#uopie .re a:hover{border-color:#12234A}#uopie svg{width:20px;height:20px;flex:none}'
-        . '#uopie .co{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 18px;margin:0 0 26px}#uopie .ti{margin:0 0 4px;color:#12234A;font-size:16px;font-weight:700}#uopie ul{list-style:none;margin:0;padding:0}#uopie li{margin:0;padding:0}#uopie li:before{content:none}'
-        . '#uopie li a{display:block;padding:8px 0;color:#4A566E;text-decoration:none}#uopie li a:hover,#uopie .fi a:hover{color:#12234A;text-decoration:underline}'
-        . '#uopie .fi{padding-top:20px;border-top:1px solid #E6E9F1;font-size:14px}#uopie .fi p{max-width:85ch;margin:0 0 10px;color:#4A566E;font-size:14px}#uopie .lg{display:flex;flex-wrap:wrap;gap:0 20px}#uopie .lg a{padding:9px 0;color:#4A566E;text-decoration:none}#uopie a:focus-visible{outline:3px solid #2A56C6;outline-offset:2px;border-radius:6px}'
-        . '#uopie .fi .cr{margin:8px 0 0}@media(min-width:768px){#uopie{padding:0 24px 36px}#uopie:before{margin:0 -24px 40px}#uopie .co{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:32px}#uopie li a{padding:5px 0}}'
+        . '#uopie .pi-no{margin:0;color:#2c3e50;font-size:clamp(29px,8.900vw,64px);font-weight:800;line-height:1.05;letter-spacing:-.03em;white-space:nowrap}#uopie .pi-no b{display:inline-block;margin:0 0 0 .2em;font-weight:800}#uopie .pi-no i{margin:0;font-style:normal;letter-spacing:-.01em}'
+        . '#uopie .pi-le{max-width:none;margin:10px 0 18px;font-size:17px;color:#4A566E}#uopie .pi-re{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 30px;padding:0}'
+        . '#uopie .pi-re a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 15px 0 12px;border:1px solid #DDE2EC;border-radius:22px;background:#fff;color:#12234A;font-weight:600;text-decoration:none}#uopie .pi-re a:hover{border-color:#12234A}#uopie svg{width:20px;height:20px;flex:none;stroke:none}'
+        . '#uopie .pi-co{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 18px;margin:0 0 26px}#uopie .pi-ti{margin:0 0 4px;color:#12234A;font-size:16px;font-weight:700}#uopie ul{list-style:none;margin:0;padding:0}#uopie li{margin:0;padding:0}#uopie li:before{content:none}'
+        . '#uopie li a{display:block;padding:8px 0;color:#4A566E;text-decoration:none}#uopie li a:hover,#uopie .pi-fi a:hover{color:#12234A;text-decoration:underline}'
+        . '#uopie .pi-fi{padding-top:20px;border-top:1px solid #E6E9F1;font-size:14px}#uopie .pi-fi p{max-width:85ch;margin:0 0 10px;color:#4A566E;font-size:14px}#uopie .pi-lg{display:flex;flex-wrap:wrap;gap:0 20px}#uopie .pi-lg a{padding:9px 0;color:#4A566E;text-decoration:none}#uopie a:focus-visible{outline:3px solid #2A56C6;outline-offset:2px;border-radius:6px}'
+        . '#uopie .pi-fi .pi-cr{margin:8px 0 0}@media(min-width:768px){#uopie{padding:0 24px 140px}#uopie:before{margin:0 -24px 40px}#uopie .pi-co{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:32px}#uopie li a{padding:5px 0}}'
         . '#uesf:has(#uopie){display:block!important;max-width:none!important;margin:0!important;padding:0!important;border:0!important;background:none!important}body:has(#uopie) .pie{display:none}</style>';
-    $o .= '<footer id="uopie"><div><p class="no" aria-label="UltraOfertas México"><span aria-hidden="true">UltraOfertas<b><i style="color:#ff4757">M</i><i style="color:#e4007b">é</i><i style="color:#ff9f43">x</i><i style="color:#9b59b6">i</i><i style="color:#006847">c</i><i style="color:#2980b9">o</i></b></span></p>'
-        . '<p class="le">Ofertas, cupones y cashback de tiendas en México, en un solo lugar.</p><div class="re">';
+    $o .= '<footer id="uopie"><div><p class="pi-no" aria-label="UltraOfertas México"><span aria-hidden="true">UltraOfertas<b><i style="color:#ff4757">M</i><i style="color:#e4007b">é</i><i style="color:#ff9f43">x</i><i style="color:#9b59b6">i</i><i style="color:#006847">c</i><i style="color:#2980b9">o</i></b></span></p>'
+        . '<p class="pi-le">Ofertas, cupones y cashback de tiendas en México, en un solo lugar.</p><div class="pi-re">';
     foreach ($R as $r) { $o .= '<a href="' . esc_url($r[1]) . '" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="' . $r[2] . '" d="' . $r[3] . '"/></svg>' . $r[0] . '</a>'; }
-    $o .= '</div><div class="co">';
-    foreach ($L as $t => $l) { $o .= '<div><p class="ti">' . $t . '</p><ul>'; foreach ($l as $n => $u) { $o .= '<li>' . $a($n, $u) . '</li>'; } $o .= '</ul></div>'; }
-    $o .= '</div><div class="fi"><p>Algunos enlaces son de afiliado: si compras con ellos podemos ganar una comisión, sin costo extra para ti. Los precios pueden cambiar en la tienda.</p><div class="lg">';
+    $o .= '</div><div class="pi-co">';
+    foreach ($L as $t => $l) { $o .= '<div><p class="pi-ti">' . $t . '</p><ul>'; foreach ($l as $n => $u) { $o .= '<li>' . $a($n, $u) . '</li>'; } $o .= '</ul></div>'; }
+    $o .= '</div><div class="pi-fi"><p>Algunos enlaces son de afiliado: si compras con ellos podemos ganar una comisión, sin costo extra para ti. Los precios pueden cambiar en la tienda.</p><div class="pi-lg">';
     foreach (array('Privacidad' => '/privacidad/', 'Términos' => '/terminos/', 'Aviso de afiliados' => '/afiliados/', 'Cookies' => '/cookies/') as $n => $u) { $o .= $a($n, $u); }
     if (function_exists('uotz_on') && uotz_on()) { $o .= '<a href="#tema">Tema claro u oscuro</a>'; }
-    return $o . '</div><p class="cr">© ' . wp_date('Y') . ' UltraOfertas México</p></div></div></footer>';
+    return $o . '</div><p class="pi-cr">© ' . wp_date('Y') . ' UltraOfertas México</p></div></div></footer>';
 }
 }
