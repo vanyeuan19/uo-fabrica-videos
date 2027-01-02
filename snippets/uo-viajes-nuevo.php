@@ -111,9 +111,9 @@ add_action('uomv_tras_iconos', function () {
     if (!uovj_on() || get_option('uovj_home_off') || count($v = uovj_vuelos()) < 3) { return; } $h = ''; foreach (array_slice($v, 0, 3) as $x) { $h .= uovj_boleto($x); }
     echo uovj_css() . '<section class="uovjh uovj" aria-labelledby="uovjh-t"><div class="cab"><div><h2 id="uovjh-t">¿A dónde te alcanza?</h2><p>Vuelos baratos que vimos estos días.' . (get_option('uovj_previa') ? ' Vista previa: solo la ves tú.' : ' Publicidad.') . '</p></div><a href="' . esc_url(home_url('/viajes/')) . '">Ver viajes</a></div><ul class="bols">' . $h . '</ul></section>';
 }, 50);
-/* página de la oferta: una franja antes de «Ofertas parecidas» */
+/* página de la oferta: una franja antes de «Te puede interesar» (945) u «Ofertas parecidas» (894) */
 add_filter('uodt_html', function ($b, $D = array()) {
-    try { if (!uovj_on() || get_option('uovj_ficha_off') || !($v = uovj_vuelos())) { return $b; } $i = strpos($b, '<section class="dt-pa"'); if ($i === false) { return $b; }
+    try { if (!uovj_on() || get_option('uovj_ficha_off') || !($v = uovj_vuelos())) { return $b; } if (!preg_match('~<section class="[^"]*\b(?:d2-pa|dt-pa)\b~', $b, $m, PREG_OFFSET_CAPTURE)) { return $b; } $i = $m[0][1];
         $v = array_values(array_filter(array_slice($v, 0, 14), function ($x) { return $x['r'] !== ''; })); if (!$v) { return $b; } $x = $v[(int) ($D['id'] ?? 0) % count($v)];
         return substr_replace($b, uovj_css() . '<aside class="uovjf" aria-label="Viajes"><p><b>' . esc_html($x['on'] . ' a ' . $x['dn']) . ' desde $' . number_format($x['p']) . '</b>, ida y vuelta.<small>Precio visto el ' . uovj_fecha($x['v']) . '. ' . (get_option('uovj_previa') ? 'Vista previa: solo la ves tú.' : 'Publicidad.') . '</small></p><a href="' . esc_url(add_query_arg('a', rawurlencode($x['dn']), home_url('/viajes/'))) . '">Ver vuelos baratos</a></aside>', $i, 0);
     } catch (Throwable $e) { return $b; }
