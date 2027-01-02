@@ -51,15 +51,7 @@ function uovj_tc($lee = false) {
     return !empty($o['v']) && $o['f'] >= gmdate('Y-m-d', time() - 7 * DAY_IN_SECONDS) ? (float) $o['v'] : 0;
 }
 function uovj_mxn($eur) { $t = uovj_tc(); return $t ? (int) (ceil($eur * $t / 10) * 10) : 0; }
-/* el índice del buscador (uopm_index, tipo viaje) se había quedado con precios y cambio del 1 ago 2026: se pone al día con el feed; lo que ya no viene, se apaga */
-function uovj_indice() {
-    global $wpdb; $t = uovj_tc(); if (!$t) { return 'sin tipo de cambio'; } $I = $wpdb->prefix . 'uopm_index'; $A = $wpdb->prefix . 'uopm_awin_products'; $q = array(); foreach ((array) $wpdb->get_results("SELECT id,url,precio,activo FROM $I WHERE tipo='viaje' AND origen='awin'") as $r) { $q[$r->url] = array((int) $r->id, (float) $r->precio, (int) $r->activo); } if (!$q) { return 0; }
-    $d = gmdate('Y-m-d', time() - 20 * DAY_IN_SECONDS); $mx = (int) $wpdb->get_var("SELECT MAX(id) FROM $A"); $n = 0; $v = array(); $h = current_time('mysql'); $fl = function () use (&$v, $I, $h) { global $wpdb; if (!$v) { return; } $c = ''; foreach ($v as $i => $p) { $c .= ' WHEN ' . $i . ' THEN ' . $p; } $wpdb->query("UPDATE $I SET precio=CASE id$c END,moneda='MXN',activo=1,actualizado='$h' WHERE id IN (" . implode(',', array_keys($v)) . ')'); $v = array(); };
-    for ($a = 0; $a <= $mx; $a += 25000) { foreach ((array) $wpdb->get_results($wpdb->prepare("SELECT enlace,precio FROM $A WHERE id>%d AND id<=%d AND tienda LIKE 'Viator%%' AND moneda='EUR' AND precio>0 AND visto_en>=%s", $a, $a + 25000, $d)) as $r) { if (isset($q[$r->enlace])) { $v[$q[$r->enlace][0]] = (int) (ceil($r->precio * $t / 10) * 10); unset($q[$r->enlace]); $n++; if (count($v) >= 400) { $fl(); } } } } $fl();
-    if ($n > 500) { foreach (array_chunk(array_column(array_values($q), 0), 800) as $c) { $wpdb->query("UPDATE $I SET activo=0 WHERE id IN (" . implode(',', $c) . ')'); } } return array('al dia' => $n, 'apagados' => count($q));
-}
-add_action('uovj_indice', 'uovj_indice');
-add_action('init', function () { if (!get_option('uovj_off') && !wp_next_scheduled('uovj_indice')) { wp_schedule_event(strtotime('tomorrow 11:55'), 'daily', 'uovj_indice'); } });
+add_action('init', function () { if (wp_next_scheduled('uovj_indice')) { wp_clear_scheduled_hook('uovj_indice'); } }); /* se quitó: el índice del buscador no se toca desde aquí */
 /* paseos de Viator: una lectura al día */
 function uovj_destinos() { return array('Cancún' => '/canc[uú]n|isla mujeres/iu', 'Riviera Maya' => '/tulum|playa del carmen|xcaret|riviera maya|cob[aá]\b|cozumel/iu', 'Yucatán' => '/chich[eé]n|m[eé]rida, m|valladolid|uxmal|izamal/iu', 'Ciudad de México' => '/ciudad de m[eé]xico|teotihuac|xochimilco|coyoac/iu', 'Puerto Vallarta' => '/vallarta|sayulita/iu', 'Los Cabos' => '/los cabos|cabo san lucas/iu', 'Oaxaca' => '/oaxaca|hierve el agua|monte alb/iu', 'Chiapas' => '/chiapas|san crist[oó]bal de las casas|palenque|sumidero/iu'); }
 function uovj_dia() {
