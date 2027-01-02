@@ -1,0 +1,90 @@
+{
+    "plantilla": "top4",
+    "color": "#ffe600",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precios al momento de publicar; pueden cambiar.",
+    "tts": "gemini",
+    "voz_edge": "es-MX-DaliaNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "titulo": "TOP 5",
+            "detalle": "Audio · Día de Reyes",
+            "voz": "Las 5 mejores ofertas en audífonos y bocinas de este Día de Reyes. Quédate hasta la número uno.",
+            "sub": "Las 5 mejores ofertas en audífonos y bocinas de este Día de Reyes. Quédate hasta la número 1",
+            "kicker": "DÍA DE REYES"
+        },
+        {
+            "tipo": "item",
+            "n": 5,
+            "img": "img_0.jpg",
+            "nombre": "HUAWEI FreeClip 2 S Audífonos Plata",
+            "antes": 4499,
+            "precio": 2449.3,
+            "pct": 46,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-11MH4",
+            "voz": "Número 5: HUAWEI FreeClip 2 S Audífonos Plata, de 4,499 a 2,449 pesos.",
+            "sub": "Número 5: HUAWEI FreeClip 2 S Audífonos Plata, de $4,499 a $2,449"
+        },
+        {
+            "tipo": "item",
+            "n": 4,
+            "img": "img_1.jpg",
+            "nombre": "Aiwa Audífonos Inalámbricos TWS ANC Bluetooth",
+            "antes": 599,
+            "precio": 315,
+            "pct": 47,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-11C0D",
+            "voz": "Número 4: Aiwa Audífonos Inalámbricos TWS ANC Bluetooth, de 599 a 315 pesos.",
+            "sub": "Número 4: Aiwa Audífonos Inalámbricos TWS ANC Bluetooth, de $599 a $315"
+        },
+        {
+            "tipo": "item",
+            "n": 3,
+            "img": "img_2.jpg",
+            "nombre": "Skullcandy Rail Audífonos Inalámbricos Negros",
+            "antes": 1899,
+            "precio": 1005.48,
+            "pct": 47,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-11HMS",
+            "voz": "Número 3: Skullcandy Rail Audífonos Inalámbricos Negros, de 1,899 a 1,005 pesos.",
+            "sub": "Número 3: Skullcandy Rail Audífonos Inalámbricos Negros, de $1,899 a $1,005"
+        },
+        {
+            "tipo": "item",
+            "n": 2,
+            "img": "img_3.jpg",
+            "nombre": "JBL Tune Buds 2 Audífonos Inalámbricos",
+            "antes": 2299,
+            "precio": 1149.5,
+            "pct": 50,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-11NRN",
+            "voz": "Número 2: JBL Tune Buds 2 Audífonos Inalámbricos, de 2,299 a 1,150 pesos.",
+            "sub": "Número 2: JBL Tune Buds 2 Audífonos Inalámbricos, de $2,299 a $1,150"
+        },
+        {
+            "tipo": "item",
+            "n": 1,
+            "img": "img_4.jpg",
+            "nombre": "Huawei FreeBuds SE 2 Audífonos Inalámbricos",
+            "antes": 599,
+            "precio": 257.4,
+            "pct": 57,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-11E32",
+            "voz": "Número 1: Huawei FreeBuds SE 2 Audífonos Inalámbricos, de 599 a 257 pesos.",
+            "sub": "Número 1: Huawei FreeBuds SE 2 Audífonos Inalámbricos, de $599 a $257"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Cuál te llevas? Del 1 al 5",
+            "voz": "Los enlaces están en ultraofertas punto eme equis. ¿Cuál te llevas? Comenta su número.",
+            "sub": "Los enlaces están en ultraofertas.mx. ¿Cuál te llevas? Comenta su número"
+        }
+    ],
+    "voz": "Kore",
+    "audio_unico": "voz_completa.wav"
+}
