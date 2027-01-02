@@ -138,7 +138,7 @@ window.fetch=function(u,o){if(typeof u!=="string"||u.indexOf("/uo-buscar.php?")!
 function fin2(r){setTimeout(function(){if(Q.value.trim()!==q)Q.dispatchEvent(new Event("input"))},30);return r}
 if(esp){tu++;K="";S.hidden=true;dobles()}else if(p.get("pagina")==="1"){clearTimeout(ti);if(fin)arriba(q,true);else ti=setTimeout(function(){if(Q.value.trim()===q)arriba(q,false)},500)}
 if(q.length<3)return F.call(w,u,o).then(fin2);function pide(j){if(!j||!j.ok||!j.g)return F.call(w,u,o);p.set("m",j.g);if(j.max&&!p.has("pmax"))p.set("pmax",j.max);if(j.min&&!p.has("pmin"))p.set("pmin",j.min);return F.call(w,"/uo-buscar.php?"+p,o).then(function(r){return r.clone().json().then(function(d){return d.total?r:F.call(w,u,o)})})}
-if(pal(q)>1||fin)return Promise.race([lee(q,fin),new Promise(function(k){setTimeout(k,3000)})]).then(pide).then(fin2);return F.call(w,u,o).then(function(r){return r.clone().json().then(function(d){return d.total?r:lee(q,false).then(pide)})}).then(fin2)};
+if(pal(q)>1||fin){var tarde=0;return Promise.race([lee(q,fin),new Promise(function(k){setTimeout(function(){tarde=1;k()},3000)})]).then(function(j){if(tarde&&!j)lee(q,fin).then(function(z){if(z&&z.ok&&z.g&&p.get("pagina")==="1"&&Q.value.trim()===q)Q.dispatchEvent(new Event("input"))});return pide(j)}).then(fin2)}return F.call(w,u,o).then(function(r){return r.clone().json().then(function(d){return d.total?r:lee(q,false).then(pide)})}).then(fin2)};
 })()</script>
 H;
 }
