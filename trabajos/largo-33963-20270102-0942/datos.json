@@ -1,0 +1,117 @@
+{
+    "plantilla": "largo",
+    "id": 33963,
+    "modelo": "TCL 65″ QM7L SQD-Mini LED",
+    "antes": 30999,
+    "precio": 13366.58,
+    "color": "#FFD400",
+    "tts": "edge",
+    "voz_edge": "es-MX-DaliaNeural",
+    "pie": "#Publicidad · Contiene enlaces de afiliado. Precio publicado el 31 Dic 2026; puede cambiar. · Imágenes: Amazon",
+    "segs": [
+        {
+            "tipo": "gancho",
+            "titulo": "¡Tu sala, convertida en cine!",
+            "voz": "¿Y si esta noche tu sala se convierte en cine? Es la pantalla TCL de sesenta y cinco pulgadas, modelo QM7L, con tecnología SQD Mini LED, y hoy está con un descuentazo en Amazon. Quédate, porque te digo por qué vale cada peso, y algo que casi nadie sabe de la tecnología que lleva adentro.",
+            "sub": "TCL 65″ QM7L con SQD-Mini LED, con descuentazo en Amazon. Quédate: te digo por qué vale cada peso.",
+            "img": "img_0.jpg",
+            "pexels": "34153818 5823707"
+        },
+        {
+            "tipo": "foto",
+            "rotulo": "TCL QM7L 65″",
+            "detalle": "4K · SQD-Mini LED · Google TV · modelo 2026",
+            "voz": "Es una pantalla cuatro K de sesenta y cinco pulgadas, modelo dos mil veintiséis. Su luz Mini LED se divide en más de mil zonas que se prenden y se apagan por separado. Así los negros se ven negros de verdad.",
+            "sub": "Pantalla 4K de 65 pulgadas, modelo 2026. Su luz Mini LED se divide en más de mil zonas que se prenden y apagan por separado.",
+            "img": "img_1.jpg"
+        },
+        {
+            "tipo": "numero",
+            "detalle": "nits de brillo máximo, según TCL",
+            "kicker": "BRILLO",
+            "numero": "3,000",
+            "voz": "Ahora, el brillo. Según TCL, llega hasta tres mil nits. Se ve clarísima aunque tu sala esté llena de luz. Y en el laboratorio de Tom's Guide cubrió casi el noventa y ocho por ciento de la gama de color de cine.",
+            "sub": "Según TCL, hasta 3,000 nits de brillo. En las pruebas de Tom's Guide cubrió casi el 98 % de la gama de color de cine (P3).",
+            "img": "img_0.jpg",
+            "pexels": "34767729"
+        },
+        {
+            "tipo": "sabias",
+            "numero": "2023",
+            "dato": "año en que el Nobel de Química premió a los puntos cuánticos",
+            "voz": "¿Sabías que la tecnología que le da color a esta pantalla ganó un Premio Nobel? En dos mil veintitrés, el Nobel de Química premió el descubrimiento de los puntos cuánticos: cristales diminutos que brillan de un color distinto según su tamaño. TCL los lleva un paso más allá con su versión Super Quantum Dot.",
+            "sub": "¿Sabías que los puntos cuánticos ganaron el Nobel de Química 2023? Son cristales diminutos que brillan de un color según su tamaño. TCL usa su versión Super Quantum Dot (SQD).",
+            "pexels": "10203124"
+        },
+        {
+            "tipo": "specs",
+            "voz": "Lo técnico, en sencillo. Tiene ciento cuarenta y cuatro hertz nativos, y según TCL, hasta doscientos ochenta y ocho con VRR. Trae Google TV con Gemini, así que le hablas y te ayuda a encontrar qué ver. Y el sonido lo afinó Bang and Olufsen, con sistema dos punto dos.",
+            "sub": "144 Hz nativos y hasta 288 Hz con VRR (según TCL). Google TV con Gemini. Sonido 2.2 afinado por Bang & Olufsen.",
+            "specs": [
+                [
+                    "",
+                    "144 Hz",
+                    "nativos, y hasta 288 Hz con VRR"
+                ],
+                [
+                    "",
+                    "Google TV",
+                    "con Gemini: le hablas y te ayuda"
+                ],
+                [
+                    "",
+                    "Bang & Olufsen",
+                    "sonido 2.2 afinado por la marca danesa"
+                ]
+            ],
+            "img": "img_0.jpg"
+        },
+        {
+            "tipo": "lista",
+            "kicker": "LO QUE CASI NADIE SABE",
+            "icono": "🤫",
+            "voz": "Ahora, lo que casi nadie sabe. Uno: si conectas tu consola o tu compu en el HDMI uno o el dos, desbloqueas los ciento cuarenta y cuatro hertz. Dos: trae una barra de juego que te muestra en pantalla cuántos cuadros por segundo va tu juego. Y tres: el control trae botones directos a tus apps de películas y series.",
+            "sub": "1: HDMI 1 o 2 para jugar a 144 Hz. 2: su Game Bar muestra los cuadros por segundo. 3: el control trae botones directos a tus apps de streaming.",
+            "items": [
+                "Conecta tu consola en HDMI 1 o 2 para jugar a 144 Hz",
+                "Su Game Bar te muestra los cuadros por segundo en pantalla",
+                "Trae botones directos a tus apps de streaming favoritas"
+            ],
+            "pexels": "38908776"
+        },
+        {
+            "tipo": "foto",
+            "rotulo": "Ideal para",
+            "detalle": "Películas · futbol · videojuegos · regalo de Reyes",
+            "voz": "¿Para quién es ideal? Para noches de película en familia. Para el futbol con colores de estadio. Para los gamers que quieren respuesta rapidísima: en Tom's Guide midieron apenas nueve punto cuatro milisegundos de retraso. Y como regalo de Reyes para toda la casa.",
+            "sub": "Ideal para noches de película, para el futbol, para gamers (9.4 ms de retraso medido por Tom's Guide) y como regalo de Reyes para toda la casa.",
+            "img": "img_2.jpg",
+            "pexels": "7677686"
+        },
+        {
+            "tipo": "lista",
+            "kicker": "POR QUÉ VALE LA PENA",
+            "icono": "✓",
+            "voz": "¿Por qué vale la pena? Porque Tom's Guide la nombró la mejor pantalla Mini LED de dos mil veintiséis. Porque brilla hasta tres mil nits. Porque su color Super Quantum Dot se ve de cine. Y porque está lista para jugar, con ciento cuarenta y cuatro hertz y FreeSync Premium Pro. Por lo que cuesta hoy, es una gran compra.",
+            "sub": "Mejor TV Mini LED de 2026 según Tom's Guide, hasta 3,000 nits, color Super Quantum Dot y lista para gamers. Por lo que cuesta hoy, es una gran compra.",
+            "items": [
+                "Mejor TV Mini LED de 2026 para Tom's Guide",
+                "Hasta 3,000 nits de brillo",
+                "Color de cine con Super Quantum Dot",
+                "Lista para gamers: 144 Hz y FreeSync Premium Pro"
+            ]
+        },
+        {
+            "tipo": "precio",
+            "voz": "Normalmente cuesta 30,999 pesos, y hoy lo encontramos en 13,367. Te ahorras 17,632 pesos.",
+            "sub": "Antes $30,999. Hoy $13,367. Te ahorras $17,632."
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿La usarías más para películas o para videojuegos?",
+            "voz": "En Ultra Ofertas buscamos todos los días las mejores ofertas de México. Únete gratis a nuestros canales en ultraofertas punto eme equis diagonal canales, y encuentra ahí el enlace de esta pantalla antes de que se acabe. Y cuéntame en los comentarios: ¿tú la usarías más para películas, o para videojuegos?",
+            "sub": "En UltraOfertas buscamos cada día las mejores ofertas de México. Únete gratis en ultraofertas.mx/canales y encuentra el enlace. ¿La usarías más para películas o para videojuegos?",
+            "pexels": "34767729 10203124"
+        }
+    ]
+}
