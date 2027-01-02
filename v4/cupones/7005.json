@@ -1,0 +1,13 @@
+{
+ "id": 7005,
+ "t": "2027-01-02 10:36",
+ "tienda": "Mercado Libre",
+ "voz": "l",
+ "gancho": "l01",
+ "cupones": [
+  {"d": "$840", "q": "de descuento", "m": "Desde $7,000 · Solo hoy, 2 de ene", "c": "FULLSALE"},
+  {"d": "$360", "q": "de descuento", "m": "Desde $3,000 · Solo hoy, 2 de ene", "c": "MEGADEAL"},
+  {"d": "10%", "q": "en productos participantes", "m": "Desde $1,500, tope $190 · Solo hoy, 2 de ene", "c": "SUPERDEAL"},
+  {"d": "10%", "q": "en productos participantes", "m": "Desde $700, tope $90 · Solo hoy, 2 de ene", "c": "GANGAZO"}
+ ]
+}
