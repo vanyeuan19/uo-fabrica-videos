@@ -6,6 +6,13 @@ if (!defined('ABSPATH')) { return; }
 if (!function_exists('uopia_on')) {
 function uopia_on() { return !get_option('uopia_off') && !get_option('uompub_mcp_off') && function_exists('uompub_hace') && function_exists('uodi_css'); }
 function uopia_yo() { return function_exists('uobal_dueno') ? uobal_dueno() : get_current_user_id() === 1 && current_user_can('manage_options'); }
+function uopia_ve() { return uopia_on() && (get_option('uopia_v') === '1' || uopia_yo()); } /* la usan la portada y el menú «Más» (837) */
+/* apartado en la portada: dice que existe y lleva a la explicación. Apagar solo esto: uopia_home_off = 1 */
+function uopia_bloque() {
+    if (!uopia_ve() || get_option('uopia_home_off')) { return ''; } $ab = get_option('uopia_v') === '1';
+    return '<style>.uopiab{display:grid;gap:20px;margin:26px 20px;padding:24px;border-radius:26px;background:#16305F;color:#fff;font-size:16.5px;line-height:1.45}.uopiab h2{margin:0 0 6px!important;font-size:24px!important;line-height:1.18!important;color:#fff!important;text-wrap:balance}.uopiab p{margin:0;color:#DCE5FA}.uopiab>div:first-child{display:grid;gap:14px;justify-items:start}.uopiab a{display:inline-flex;align-items:center;min-height:50px;padding:0 22px;border-radius:16px;background:#FFC72E;color:#12234A!important;font-weight:700;text-decoration:none}.uopiab a:focus-visible{outline:3px solid #fff;outline-offset:3px}.uopiab ul{display:grid;gap:8px;margin:0;padding:0;list-style:none}.uopiab li{justify-self:end;max-width:100%;padding:10px 16px;border-radius:18px 18px 5px 18px;background:#fff;color:#12234A;font-size:15.5px}.uopiab small{color:#FFDD7D;font-size:14px}@media(min-width:900px){.uopiab{grid-template-columns:1.1fr 1fr;align-items:center;gap:40px;max-width:1100px;margin:30px auto;padding:34px 38px}.uopiab h2{font-size:29px!important}}</style><section class="uopiab" aria-labelledby="uopiab-t"><div><div><h2 id="uopiab-t">Pregúntale a tu IA por las ofertas</h2><p>Conecta UltraOfertas a Claude o ChatGPT y pregúntale como a un amigo. Te contesta con lo que hay publicado hoy.</p></div><a href="' . esc_url(home_url('/ia/')) . '">Ver cómo funciona</a>' . ($ab ? '' : '<small>Vista previa: por ahora solo lo ves tú.</small>') . '</div><ul aria-label="Ejemplos de preguntas"><li>¿Hay audífonos de menos de $800?</li><li>¿Qué cupones hay hoy?</li><li>¿Qué juegos están gratis?</li></ul></section>';
+}
+add_action('uomv_inicio_fin', function () { echo uopia_bloque(); }, 3);
 function uopia_pasos() {
     $c = 'Copia la dirección de arriba.'; $l = function ($u, $t) { return '<a href="' . $u . '" target="_blank" rel="noopener">' . $t . '</a>'; };
     return array(
