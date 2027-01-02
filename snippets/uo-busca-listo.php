@@ -64,7 +64,7 @@ function uobub_pinta() {
 var S=document.createElement("section"),M={},HE={},K="",V={},FI={},tu=0;S.id="uobub";S.hidden=true;var C=document.getElementById("uo-abrir-filtros")||R.querySelector(".uo-cuerpo");C.parentNode.insertBefore(S,C);G.classList.add("uofg");
 var F=function(u){var p=F0.apply(window,arguments);return typeof u==="string"&&u.indexOf("/uo-buscar.php?")===0?p.then(function(r){return r.clone().json().then(function(d){(d.resultados||[]).forEach(function(f){FI[f.url]=f});return r}).catch(function(){return r})}):p};
 function e(s){var x=document.createElement("i");x.textContent=s==null?"":String(s);return x.innerHTML.replace(/"/g,"&quot;")}function liga(u){return/^(https:\/\/|\/)/.test(u||"")?e(u):"/ofertas/"}function J(u){return F(u,{credentials:"omit"}).then(function(r){return r.json()})}
-function lee(q){var k=q.toLowerCase();if(!M[k])M[k]=J("/uo-listo.php?q="+encodeURIComponent(q)).catch(function(){delete M[k];return null});return M[k]}
+function lee(q){var k=q.toLowerCase();if(!M[k])M[k]=J("/uo-listo.php?q="+encodeURIComponent(q)+"&h="+Math.floor(Date.now()/9e5)).catch(function(){delete M[k];return null});return M[k]}
 function carta(o){return UOFIC({id:o.id||"",u:o.u,i:o.i,n:o.t,t:o.s,d:o.d,a:o.a,p:o.p,k:o.k,e:o.e,nt:o.n,b:o.e&&o.s&&o.s.length<14?"Ver en "+o.s:"Ver oferta"}).outerHTML}function grid(l,c){return'<div class="uofg'+(c||"")+'">'+l.map(carta).join("")+"</div>"}
 function corto(q){return q.length<32?q:q.slice(0,30)+"…"}
 var BT={cupon:"Ver cupón",blog:"Leer",vuelo:"Ver vuelo",viaje:"Ver viaje",producto:"Ver producto"};
