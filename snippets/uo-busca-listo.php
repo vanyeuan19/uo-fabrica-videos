@@ -54,7 +54,7 @@ function uobub_local($o) {
     $o += array('tienda' => '', 'para' => '', 'min' => 0, 'max' => 0); $Q = array_slice($o['q'], 0, 4); $n = count($Q); $L = array();
     foreach ($Q as $q) { $G = uobub_grupos($q); if (!$G) { continue; } $x = uobub_uno($q, $o, $n > 1 ? 4 : 14, $G);
         if (!$x && $n === 1 && $o['tienda'] !== '') { $x = uobub_uno($q, array('tienda' => '') + $o, 12, $G); foreach ($x as &$y) { $y['w'] = 1; } unset($y); }
-        if (!$x && $n === 1 && count($G) > 1) { $c = array(array_slice($G, 0, -1)); if (count($G) > 2) { $c[] = array_slice($G, 0, 1); } else { $c[] = array_slice($G, 1); } foreach ($c as $g) { if (!preg_grep('/^\D/', array_column($g, 0))) { continue; } $x = array_values(array_filter(uobub_uno($q, $o, 8, $g), function ($y) { return empty($y['w']); })); if ($x) { foreach ($x as &$y) { $y['w'] = 1; } unset($y); break; } } }
+        if (!$x && $n === 1 && count($G) > 1) { $c = array(array_slice($G, 0, -1)); if (count($G) > 2) { $c[] = array_slice($G, 0, 1); } elseif (in_array($G[0][0], array('mini', 'set', 'kit', 'par', 'mega', 'super'), true)) { $c = array(array_slice($G, 1)); } foreach ($c as $g) { if (!preg_grep('/^\D/', array_column($g, 0))) { continue; } $x = array_values(array_filter(uobub_uno($q, $o, 8, $g), function ($y) { return empty($y['w']); })); if ($x) { foreach ($x as &$y) { $y['w'] = 1; } unset($y); break; } } }
         $L[] = $x; }
     $r = array(); $ya = array(); for ($i = 0; $i < 14; $i++) { foreach ($L as $x) { if (isset($x[$i]) && !isset($ya[$x[$i]['u']])) { $ya[$x[$i]['u']] = 1; unset($x[$i]['z']); $r[] = $x[$i]; } } }
     return uobal_claves(array_slice($r, 0, 14));
@@ -138,7 +138,7 @@ window.fetch=function(u,o){if(typeof u!=="string"||u.indexOf("/uo-buscar.php?")!
 function fin2(r){setTimeout(function(){if(Q.value.trim()!==q)Q.dispatchEvent(new Event("input"))},30);return r}
 if(esp){tu++;K="";S.hidden=true;dobles()}else if(p.get("pagina")==="1"){clearTimeout(ti);if(fin)arriba(q,true);else ti=setTimeout(function(){if(Q.value.trim()===q)arriba(q,false)},500)}
 if(q.length<3)return F.call(w,u,o).then(fin2);function pide(j){if(!j||!j.ok||!j.g)return F.call(w,u,o);p.set("m",j.g);if(j.max&&!p.has("pmax"))p.set("pmax",j.max);if(j.min&&!p.has("pmin"))p.set("pmin",j.min);return F.call(w,"/uo-buscar.php?"+p,o).then(function(r){return r.clone().json().then(function(d){return d.total?r:F.call(w,u,o)})})}
-if(pal(q)>1||fin)return lee(q,fin).then(pide).then(fin2);return F.call(w,u,o).then(function(r){return r.clone().json().then(function(d){return d.total?r:lee(q,false).then(pide)})}).then(fin2)};
+if(pal(q)>1||fin)return Promise.race([lee(q,fin),new Promise(function(k){setTimeout(k,3000)})]).then(pide).then(fin2);return F.call(w,u,o).then(function(r){return r.clone().json().then(function(d){return d.total?r:lee(q,false).then(pide)})}).then(fin2)};
 })()</script>
 H;
 }
