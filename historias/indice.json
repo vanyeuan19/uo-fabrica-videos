@@ -1267,7 +1267,8 @@
     "801": "El niño que dejó la escuela y nos dio el microondas",
     "516": "La maleta que aprendió a rodar",
     "518": "Millonaria por escribir mal",
-    "520": "Cuando te secabas con la aspiradora"
+    "520": "Cuando te secabas con la aspiradora",
+    "522": "La wafflera que hizo unos tenis"
    }
   ],
   "por-accidente": [
@@ -1343,7 +1344,8 @@
     "515": "El viento más rápido no es de aquí",
     "517": "El tronco más gordo del mundo",
     "519": "El espejo más grande se pisa",
-    "521": "El arcoíris que duró nueve horas"
+    "521": "El arcoíris que duró nueve horas",
+    "523": "Catorce años sin una gota"
    }
   ],
   "maraton": [
@@ -1374,6 +1376,8 @@
   "519": "afbad1e14d",
   "520": "88588faac5",
   "521": "a72126da42",
+  "522": "9ca7e9f18d",
+  "523": "32aa147412",
   "601": "aa8bb72eb6",
   "602": "aae9a30259",
   "702": "804020b007",
