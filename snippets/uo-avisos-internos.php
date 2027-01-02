@@ -20,6 +20,7 @@ function uoai_lee($s, $m) {
     if (preg_match_all('~https?://[^\s<>"\']+~', (string) $m, $x)) { foreach (array_reverse($x[0]) as $u) { $u = set_url_scheme(rtrim(html_entity_decode($u), '.,)'), 'https'); if (wp_parse_url($u, PHP_URL_HOST) === wp_parse_url(home_url(), PHP_URL_HOST) && strpos($u, '/wp-admin/') !== false) { $l = $u; break; } } }
     if (preg_match('/^Te espera una decisión: #(\d+)\s*(.*)$/u', $s, $x)) { return array('Te espera una decisión', $p, $l ?: admin_url('tools.php?page=uo-pendientes&id=' . $x[1]), $x[2]); }
     if (strpos($s, 'Video largo listo') === 0) { return array('Un video largo espera tu autorización', $p, home_url('/estudio/'), trim(preg_replace('/^[^:]*:\s*/', '', $s))); }
+    if (preg_match('/^Tu semana en UltraOfertas:\s*(.+)$/u', $s, $x)) { return array('Tu semana en UltraOfertas', ucfirst($x[1]) . '. Toca para ver las gráficas.', home_url('/mi-semana/'), ''); }
     return array($s, $p, $l ?: admin_url(), '');
 }
 function uoai_texto($k) { $v = uoai_todo()[(string) $k] ?? null; return $v ? array($v['a'], $v['b'], $v['l']) : null; }
@@ -42,6 +43,7 @@ function uoai_html($s, $m) {
 add_filter('wp_mail', function ($m) {
     try { if (!uoai_on() || !is_string($m['message'] ?? null) || !uoai_mio($m['to'] ?? '') || !uoai_es($m['subject'] ?? '')) { return $m; } uoai_anota((string) $m['subject'], $m['message']);
         if (!get_option('uoai_html_off') && function_exists('uobl_html') && stripos($m['message'], '<html') === false && stripos(wp_json_encode($m['headers'] ?? ''), 'text\/html') === false) { $m['message'] = uoai_html((string) $m['subject'], $m['message']); $m['headers'] = array_merge(is_array($m['headers'] ?? null) ? $m['headers'] : array_filter(explode("\n", str_replace("\r", '', (string) ($m['headers'] ?? '')))), array('Content-Type: text/html; charset=UTF-8')); }
+        elseif (!get_option('uoai_html_off') && function_exists('uobl_html') && strpos((string) $m['subject'], 'Tu semana en UltraOfertas') === 0 && stripos($m['message'], '<html') === false) { $m['message'] = uobl_pon(uobl_html((object) array('id' => 0, 'correo' => '', 'usuario' => 0, 'cats' => '', 'clave' => '', 'confirmado' => null), 'Tu semana en UltraOfertas', '<p style="margin:0 0 6px">Aquí va el resumen. Las gráficas están en el sitio.</p><p style="margin:0 0 4px"><a href="' . esc_url(home_url('/mi-semana/')) . '" style="font-size:18px;font-weight:bold"><img src="' . esc_url(uobl_img('b-abrir')) . '" width="194" height="52" alt="Abrir en el sitio" style="display:block;border:0"></a></p>' . str_replace('padding:20px"', 'padding:10px 0"', $m['message']), ''), '0'); }
     } catch (Throwable $e) { update_option('uoai_err', wp_date('c') . ' ' . mb_substr($e->getMessage(), 0, 200), false); } return $m;
 }, 6);
 add_filter('bp_notifications_get_registered_components', function ($c) { $c = (array) $c; if (!in_array('uoai', $c, true)) { $c[] = 'uoai'; } return $c; });
