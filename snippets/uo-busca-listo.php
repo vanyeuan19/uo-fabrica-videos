@@ -42,6 +42,21 @@ function uobub_mas() {
     if (($_GET['fin'] ?? '') === '1' && function_exists('uobq_anota')) { $o = uobub_lee($q); if (count($o['q']) === 1 && !uobub_publicado($o)[0]) { uobq_anota($o['q'][0], ($_GET['de'] ?? '') === 'balam' ? 'balam' : 'buscador', 0); } } wp_send_json($j);
 }
 add_action('wp_ajax_uobub_mas', 'uobub_mas'); add_action('wp_ajax_nopriv_uobub_mas', 'uobub_mas');
+/* 2 ene 2027, Sergio: las tiendas se consultan siempre, y más tiendas. Elektra responde con su catálogo público; el enlace sale con Soicos y, si no lleva afiliación, no sale. */
+function uobub_elektra($o) {
+    $r = array(); if (get_option('uobub_elektra_off') || !in_array($o['tienda'], array('', 'Elektra'), true) || empty($o['q'][0]) || !function_exists('uomon3_enlace')) { return $r; } $q = $o['q'][0];
+    $u = 'https://www.elektra.mx/api/catalog_system/pub/products/search?ft=' . rawurlencode($q) . '&_from=0&_to=23' . ($o['max'] || $o['min'] ? '&fq=P:%5B' . (int) $o['min'] . '%20TO%20' . ($o['max'] ? (int) $o['max'] : 999999) . '%5D' : '');
+    $a = wp_remote_get($u, array('timeout' => 5, 'user-agent' => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/140 Safari/537.36', 'headers' => array('Accept' => 'application/json'))); if (is_wp_error($a) || !in_array((int) wp_remote_retrieve_response_code($a), array(200, 206), true)) { return $r; }
+    foreach ((array) json_decode(wp_remote_retrieve_body($a), true) as $x) { if (count($r) >= ($o['tienda'] === '' ? 8 : 16) || !is_array($x) || !preg_match('~^https://www\.elektra\.mx/[^?#]+/p$~', (string) ($x['link'] ?? ''))) { continue; } $c = null; $img = ''; foreach ((array) ($x['items'] ?? array()) as $i) { foreach ((array) ($i['sellers'] ?? array()) as $s) { $k = $s['commertialOffer'] ?? array(); if (($k['AvailableQuantity'] ?? 0) > 0 && ($k['Price'] ?? 0) > 0) { $c = $k; $img = (string) ($i['images'][0]['imageUrl'] ?? ''); break 2; } } } if (!$c || $img === '') { continue; }
+        $p = (float) $c['Price']; if ($o['max'] && $p > $o['max'] || $o['min'] && $p < $o['min']) { continue; } $l = uomon3_enlace($x['link']); if (strpos($l, 'soicos.com') === false) { continue; }
+        $n = (string) $x['productName']; $m = (string) ($x['brand'] ?? ''); if ($m !== '' && mb_stripos($n, $m) === false && !preg_match('/gen[eé]ric|sin marca/iu', $m)) { $n .= ' ' . $m; } if ($y = uobal_item(array('t' => $n, 'u' => $l, 'i' => preg_replace('~/ids/(\d+)~', '/ids/$1-400-400', $img, 1), 'p' => $p, 's' => 'Elektra', 'n' => 'Precio de Elektra a las ' . wp_date('H:i') . '; puede cambiar', 'ext' => 1))) { $r[] = $y; } }
+    return array_slice(uobub_limpia($r, $o), 0, $o['tienda'] === '' ? 4 : 12);
+}
+function uobub_otras() {
+    $q = uobal_pregunta(); if (!uobub_on() || get_option('uobal_api_off') || mb_strlen($q) < 3) { wp_send_json(array('ok' => false, 'r' => array())); } $k = 'uobub_x_' . md5(mb_strtolower($q)); $r = get_transient($k);
+    if (!is_array($r)) { if (!uobal_tope('x' . uobal_ip(), 40, HOUR_IN_SECONDS) || !uobal_tope('xdia' . current_time('Ymd'), 2500, DAY_IN_SECONDS)) { wp_send_json(array('ok' => true, 'r' => array(), 'tope' => 1)); } $r = uobub_elektra(uobub_lee($q)); set_transient($k, $r, 15 * MINUTE_IN_SECONDS); } wp_send_json(array('ok' => true, 'r' => $r));
+}
+add_action('wp_ajax_uobub_otras', 'uobub_otras'); add_action('wp_ajax_nopriv_uobub_otras', 'uobub_otras');
 /* ---------- /busca/: la página de resultados desde una copia ---------- */
 function uobub_dir() { return WP_CONTENT_DIR . '/cache/uobub'; }
 add_action('template_redirect', function () {
@@ -76,7 +91,9 @@ if(fin&&j.mas)h+='<div class="ub-m"><h3>'+(l.length?"En otras tiendas":"Buscando
 if(!l.length&&w.length)h+="<h3>Se parece a lo que buscas</h3>"+grid(w," uofr");if(j.b)h+='<div class="ub-a"><button type="button">Avísame cuando salga «'+e(b)+"»</button></div>";h+="<h3>Todo el catálogo</h3>";S.innerHTML=h;S.hidden=false;dobles();var z=S.querySelector(".ub-a button");if(z)z.onclick=function(k){k.stopPropagation();if(window.uobalPregunta)window.uobalPregunta(j.b)}}
 function resto(q,j,y){var c=S.querySelector(".ub-m");if(!c)return;var g=c.querySelector(".uofg"),n=0,ya={};(j.r||[]).forEach(function(o){ya[o.t.slice(0,22).toLowerCase()]=1});function mete(l){l=(l||[]).filter(function(o){var k=o.t.slice(0,22).toLowerCase();if(ya[k])return 0;ya[k]=1;return 1});if(!l.length)return;if(!n)g.innerHTML="";g.querySelectorAll(".uo-esq").forEach(function(x){x.remove()});n+=l.length;g.insertAdjacentHTML("beforeend",l.map(carta).join(""))}
 function fin(){if(n)return void(c.querySelector("h3").textContent="En otras tiendas");g.outerHTML='<p class="ub-c">Hoy tampoco lo vimos en las otras tiendas que revisamos.</p>';if(c.getBoundingClientRect().top>innerHeight)c.style.minHeight="0"}
-J("/wp-admin/admin-ajax.php?action=uobub_mas&fin=1&q="+encodeURIComponent(q)).catch(function(){return{}}).then(function(m){if(y!==tu)return;if(m.txt){c.querySelector("h3").textContent=m.txt}mete(m.r);if((j.r||[]).length+n>=6||["","Amazon","AliExpress"].indexOf(j.tienda||"")<0)return fin();return J("/wp-admin/admin-ajax.php?action=uobal_q&de=tiendas&q="+encodeURIComponent(q)).catch(function(){return{}}).then(function(k){if(y===tu){mete(k.r);if(!m.txt||!n)fin()}})})}
+var A="/wp-admin/admin-ajax.php?action=",Z="&q="+encodeURIComponent(q),nd=function(){return{}},t=j.tienda||"",pend=1,uno=function(){if(!--pend&&y===tu)fin()},va=function(u){pend++;J(A+u+Z).catch(nd).then(function(k){if(y===tu)mete(k.r);uno()})};
+if(j.b||!j.vago){if(["","Amazon","AliExpress"].indexOf(t)>=0)va("uobal_q&de=tiendas");if(t===""||t==="Elektra")va("uobub_otras")}
+J(A+"uobub_mas&fin=1"+Z).catch(nd).then(function(m){if(y===tu){if(m.txt&&!(j.r||[]).length)c.querySelector("h3").textContent=m.txt;mete(m.r)}uno()})}
 S.addEventListener("error",function(k){if(k.target.tagName==="IMG")k.target.style.visibility="hidden"},true);
 function arriba(q,fin){if(K===q&&!fin)return;if(fin)HE[q]=1;else fin=!!HE[q];K=q;var y=++tu;if(q.length<3){S.hidden=true;dobles();return}if(fin){S.innerHTML='<h2>Buscando «'+e(corto(q))+'»…</h2><div class="uofg ub-e">'+Array(5).join('<div class="uo-esq"></div>')+"</div>";S.hidden=false}lee(q).then(function(j){if(y!==tu)return;if(!j||!j.ok){S.hidden=true;dobles();return}pinta(q,j,fin);if(fin)resto(q,j,y)})}
 /* tiendas con su logo, como en la portada */
