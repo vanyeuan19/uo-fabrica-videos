@@ -1,0 +1,28 @@
+{
+    "estilo": "F",
+    "col": "#c0392b",
+    "w": [
+        "HAPPY",
+        "HOLI",
+        "DAYS"
+    ],
+    "wf": "PROMOCION HAPPY HOLIDAYS",
+    "sec": "Noticias de ahorro",
+    "g": "HSBC y BBVA en Soriana cierran el 6 de enero",
+    "tit": [
+        {
+            "e": "FECHA LIMITE",
+            "t": "Cierran el seis de enero"
+        },
+        {
+            "e": "BENEFICIO",
+            "t": "Como aprovecharlas sin endeudarte"
+        },
+        {
+            "e": "PROMOCION",
+            "t": "Conoce cuanto regresa BBVA"
+        }
+    ],
+    "imgs": [],
+    "foto": "foto.jpg"
+}
