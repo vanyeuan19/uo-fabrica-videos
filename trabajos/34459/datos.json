@@ -1,0 +1,78 @@
+{
+    "id": 34459,
+    "marca": "HUAWEI",
+    "modelo": "Pura 90s Pro",
+    "antes": 22999,
+    "precio": 13257.84,
+    "color": "#ff3d7f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41DfGvE6nEL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41zQRV1UpWL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41s6JItbKFL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas un celular potente?",
+            "voz": "Buscas un celular con doce gigabytes de RAM y gran almacenamiento",
+            "sub": "Buscas un celular con 12 GB de RAM y gran almacenamiento"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Pura 90s Pro",
+            "detalle": "12+256GB Naranja Spritz",
+            "voz": "Conoce el nuevo Huawei Pura noventa s Pro en color naranja spritz para ti",
+            "sub": "Conoce el nuevo Huawei Pura 90s Pro en color Naranja Spritz para ti"
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Cámara de cincuenta MP",
+                    "Sensor principal y zoom óptico cuatro equis sin perder calidad"
+                ],
+                [
+                    "",
+                    "Batería de seis mil mAh",
+                    "Rinde todo el día con carga rápida de sesenta y seis watts"
+                ],
+                [
+                    "",
+                    "Pantalla resistente",
+                    "Vidrio Kunlun y certificación IP sesenta y ocho y sesenta y nueve"
+                ]
+            ],
+            "voz": "Tiene cámara de cincuenta megapíxeles con zoom cuatro equis, batería de seis mil miliamperios con gran rendimiento y pantalla resistente con vidrio Kunlun",
+            "sub": "Tiene cámara de 50 MP con zoom 4x, batería de 6000 mAh con gran rendimiento y pantalla resistente con vidrio Kunlun"
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Cámara",
+                "Batería",
+                "Resistencia"
+            ],
+            "voz": "Te conviene comprarlo si buscas doce gigabytes de RAM, doscientos cincuenta y seis gigabytes de almacenamiento y EMUI dieciséis",
+            "sub": "Te conviene comprarlo si buscas 12 GB de RAM, 256 GB de almacenamiento y EMUI 16"
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba veintidós mil novecientos noventa y nueve pesos. Hoy está en trece mil doscientos cincuenta y ocho pesos. Te ahorras nueve mil setecientos cuarenta y uno.",
+            "sub": "Antes $22,999. Hoy $13,258. Te ahorras $9,741."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
