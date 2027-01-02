@@ -1,0 +1,30 @@
+{
+    "estilo": "D",
+    "col": "#2b50aa",
+    "w": [
+        "AUDI",
+        "FONOS"
+    ],
+    "wf": "AUDÍFONOS",
+    "sec": "Tecnología",
+    "g": "Bose y JBL en oferta",
+    "tit": [
+        {
+            "e": "ANÁLISIS",
+            "t": "¿Valen la pena con cancelación?"
+        },
+        {
+            "e": "COMPARATIVA",
+            "t": "¿Qué bocina portátil elegir hoy?"
+        },
+        {
+            "e": "GUÍA",
+            "t": "Qué revisar antes de comprar"
+        }
+    ],
+    "imgs": [
+        "p1.jpg",
+        "p2.jpg",
+        "p3.jpg"
+    ]
+}
