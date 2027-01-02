@@ -1,0 +1,76 @@
+{
+    "id": 34454,
+    "marca": "Netac",
+    "modelo": "Memoria RAM DDR4 UDIMM",
+    "antes": 2390.37,
+    "precio": 1123.47,
+    "color": "#22e584",
+    "voz": "Kore",
+    "pie": "#Publicidad · Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/ultraofertas.mx\/wp-content\/uploads\/2027\/01\/S2977d921afde4630abf54c2ebc7b3cc1n.webp"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Tu PC va lenta y se traba?",
+            "voz": "¿Quieres que tu computadora vuele y ya no se trabe?",
+            "sub": "¿Quieres que tu computadora vuele y ya no se trabe?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_0.jpg",
+            "rotulo": "Memoria RAM DDR4 UDIMM",
+            "detalle": "Con disipador de calor y XMP 2.0",
+            "voz": "Actualiza tu ordenador de escritorio con este módulo de memoria RAM Netac con disipador de calor y doscientos ochenta y ocho pines.",
+            "sub": "Actualiza tu ordenador de escritorio con este módulo de memoria RAM Netac con disipador de calor y 288 pines."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_0.jpg",
+            "specs": [
+                [
+                    "",
+                    "Capacidad",
+                    "Opciones de 8 GB y 16 GB"
+                ],
+                [
+                    "",
+                    "Frecuencia",
+                    "Velocidades de 3200 MHz o 3600 MHz"
+                ],
+                [
+                    "",
+                    "Configuración",
+                    "Soporte XMP 2.0 integrado"
+                ]
+            ],
+            "voz": "Elige entre ocho y dieciséis gigabytes. Disfruta frecuencias de tres mil doscientos o tres mil seiscientos megahercios. Configura fácil con soporte XMP dos punto cero.",
+            "sub": "Elige entre 8 GB y 16 GB. Disfruta frecuencias de 3200 MHz o 3600 MHz. Configura fácil con soporte XMP 2.0."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "PC escritorio",
+                "Juegos",
+                "Diseño"
+            ],
+            "voz": "Ideal para armar o actualizar tu ordenador de escritorio buscando el mejor rendimiento y velocidad.",
+            "sub": "Ideal para armar o actualizar tu ordenador de escritorio buscando el mejor rendimiento y velocidad."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba dos mil trescientos noventa pesos. Hoy está en mil ciento veintitrés pesos. Te ahorras mil doscientos sesenta y siete.",
+            "sub": "Antes $2,390. Hoy $1,123. Te ahorras $1,267."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
