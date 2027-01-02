@@ -1,0 +1,90 @@
+{
+ "_ref": [
+  "banco",
+  "tono"
+ ],
+ "201": {
+  "mos": 3.943,
+  "viva": 6.4,
+  "texto": 0.894,
+  "oye": " Una ciudad que duró 14 años sin lluvia y hasta más.",
+  "dur": 3.66
+ },
+ "202": {
+  "mos": 3.914,
+  "viva": 5.56,
+  "texto": 1.0,
+  "oye": " Se llama Arica, está en Chile y tiene el mar en frente.",
+  "dur": 3.47
+ },
+ "203": {
+  "mos": 3.625,
+  "viva": 5.23,
+  "texto": 0.55,
+  "oye": " Desde octubre de 1903, hasta enero de 1918. Nada.",
+  "dur": 4.92
+ },
+ "204": {
+  "mos": 3.887,
+  "viva": 5.44,
+  "texto": 0.892,
+  "oye": " Si nacías ahí ese día, cumplías 14 sin ver llover.",
+  "dur": 3.63
+ },
+ "205": {
+  "mos": 3.692,
+  "viva": 5.68,
+  "texto": 1.0,
+  "oye": " Y hoy, en todo un año, cae menos de un milímetro.  Lo gruesa que es una tarjeta.",
+  "dur": 5.57
+ },
+ "206": {
+  "mos": 3.479,
+  "viva": 5.85,
+  "texto": 1.0,
+  "oye": " Pero tiene un valle verde, lleno de olivos, lo riegan con agua de río.",
+  "dur": 4.03
+ },
+ "207": {
+  "mos": 3.573,
+  "viva": 5.2,
+  "texto": 1.0,
+  "oye": " Yo, sin mi termo, no aguanto ni la fila de las tortillas.",
+  "dur": 3.47
+ },
+ "208": {
+  "mos": 4.03,
+  "viva": 5.5,
+  "texto": 0.852,
+  "oye": " ¿Tú aguantarías 14 años sin lluvia?",
+  "dur": 2.51
+ },
+ "209": {
+  "mos": 3.838,
+  "viva": 5.6,
+  "texto": 0.977,
+  "oye": " ¡Uno! ¡Claro! ¡Adiós para aguas!",
+  "dur": 2.37
+ },
+ "210": {
+  "mos": 4.021,
+  "viva": 6.33,
+  "texto": 1.0,
+  "oye": " Dos. No. Yo quiero brincar charcos.",
+  "dur": 2.65
+ },
+ "211": {
+  "mos": 3.915,
+  "viva": 5.43,
+  "texto": 1.0,
+  "oye": " Somos ultra ofertas. Buscamos ofertas y te avisamos gratis.",
+  "dur": 3.76
+ },
+ "212": {
+  "mos": 3.841,
+  "viva": 6.63,
+  "texto": 1.0,
+  "oye": " Únete gratis a nuestros canales.",
+  "dur": 1.75
+ }
+}
