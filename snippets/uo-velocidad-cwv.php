@@ -3,7 +3,23 @@
    veces (0.27 de CLS) y la ficha carga React completo sólo por el Turnstile de la tienda.
    v2 (28 dic): la letra Poppins se pedía con @import dentro de los estilos y frenaba el primer pintado; ahora llega aparte, sin frenar.
    Los estilos escritos dentro de la página salen sin comentarios ni espacios de sobra. Sólo eso: uovel_min_off = 1.
+   v3 (2 ene 2027, SEO diario): Search Console ya sólo marca LCP en celular (220 URL entre 2.5 y 4 s). La foto principal se encontraba hasta
+   la mitad del código (250 KB después del inicio): ahora se anuncia en la cabecera, y las dos primeras fotos de las categorías dejan de
+   esperar. De paso, la foto principal de cada ficha lleva el nombre del producto como texto alternativo (salía vacío en todas).
+   Sólo eso: uovel_lcp_off = 1.
    Apagar: update_option('uovel_off', 1) o desactivar. */
+function uovel_lcp($h, $ti) {
+    $z = $h;
+    if ($ti !== '') { $h = preg_replace_callback('~<img\b[^>]*\slazydisable="1"[^>]*>~', function ($m) use ($ti) { return preg_replace_callback('~\salt=(?:""|\'\')~', function () use ($ti) { return ' alt="' . $ti . '"'; }, $m[0], 1); }, $h) ?? $z; }
+    else { $p = strpos($h, '<div class="up">'); if ($p !== false) { $i = 0; $x = preg_replace_callback('~<img loading="lazy"(?=[^>]*\swidth="120")~', function ($m) use (&$i) { $i++; return $i === 1 ? '<img loading="eager" fetchpriority="high"' : '<img loading="eager"'; }, substr($h, $p), 2); if ($x !== null) { $h = substr($h, 0, $p) . $x; } } }
+    if (strpos($h, 'id="uovel-pre"') !== false || !preg_match('~(?:<picture[^>]*>\s*(<source\b[^>]*>)\s*)?(<img\b[^>]*\sfetchpriority="high"[^>]*>)~', $h, $m, PREG_OFFSET_CAPTURE)) { return $h; }
+    $a = function ($t, $k) { return preg_match('~\s' . $k . '="([^"]*)"~', $t, $y) ? $y[1] : ''; };
+    $g = $m[2][0]; $so = (string) ($m[1][0] ?? ''); $l = '<link id="uovel-pre" rel="preload" as="image" fetchpriority="high"'; $sz = $a($g, 'sizes');
+    if ($so !== '') { $ss = $a($so, 'srcset'); if (strpos($so, 'type="image/webp"') === false || $ss === '') { return $h; } $sz = $a($so, 'sizes') ?: $sz; $l .= ' type="image/webp" imagesrcset="' . $ss . '"' . ($sz !== '' ? ' imagesizes="' . $sz . '"' : ''); }
+    else { $u = $a($g, 'src'); if (strpos($u, 'https://ultraofertas.mx/') !== 0) { return $h; } $ss = $a($g, 'srcset'); $l .= ' href="' . $u . '"' . ($ss !== '' ? ' imagesrcset="' . $ss . '"' . ($sz !== '' ? ' imagesizes="' . $sz . '"' : '') : ''); }
+    $r = preg_replace_callback('~<meta name="viewport"[^>]*>~', function ($y) use ($l) { return $y[0] . $l . '>'; }, substr($h, 0, 20000), 1);
+    return $r === null ? $h : $r . substr($h, 20000);
+}
 function uovel_min($h) {
     if (strlen($h) < 5000 || stripos($h, '</head>') === false) { return $h; }
     $f = array();
@@ -20,7 +36,8 @@ function uovel_min($h) {
 }
 add_action('template_redirect', function () {
     if (get_option('uovel_off') || get_option('uovel_min_off') || is_admin() || is_feed() || is_robots() || is_user_logged_in() || !(is_singular() || is_archive())) { return; }
-    ob_start('uovel_min');
+    $ti = is_singular('post') ? esc_attr(trim(html_entity_decode(wp_strip_all_tags(get_the_title(get_queried_object_id())), ENT_QUOTES, 'UTF-8'))) : ''; $lc = !get_option('uovel_lcp_off');
+    ob_start(function ($h) use ($ti, $lc) { $h = uovel_min($h); return $lc && strlen($h) > 5000 && stripos($h, '</head>') !== false ? uovel_lcp($h, $ti) : $h; });
 }, 3);
 add_action('wp_head', function () {
     if (!is_singular('post') || get_option('uovel_off')) { return; }

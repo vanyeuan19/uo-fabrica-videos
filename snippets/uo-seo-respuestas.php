@@ -19,6 +19,7 @@
  *  9. (31 dic) Secciones armadas por codigo (/gratis/, /folletos/, /buen-precio/, /calendario/...) dentro del sitemap de paginas.
  *     Apagar: uoryd_mapa_off = 1.
  * Escotilla: opcion uoryd_off = 1.
+ * 11. (2 ene 2027) Fichas: «Más de <marca> en <categoria>», con precio, tienda y dia. Apagar solo esto: uoryd_marca_off = 1.
  * 10. (1 ene 2027) Remates de almacen de Amazon: titulo y descripcion con lo que hay hoy. Titulos de las secciones por codigo: si no caben en 65
  *     letras, sin el nombre del sitio. Apagar solo esto: uoryd_sec_off = 1.
  */
@@ -123,7 +124,7 @@ add_filter('the_content', function ($h) {
     if (!$id || (int) get_the_ID() !== (int) $id) { return $h; }
     if (is_page(2184)) { return uoryd_faq($h); }
     if (is_page(2153)) { return uoryd_nosotros($h); }
-    if (is_singular('post') && strpos($h, 'uoryd-mas') === false) { $cu = uoryd_cupon($id); return $cu . $h . ($cu === '' ? uoryd_corta($id) : '') . uoryd_enlaces($id); }
+    if (is_singular('post') && strpos($h, 'uoryd-mas') === false) { $cu = uoryd_cupon($id); return $cu . $h . ($cu === '' ? uoryd_corta($id) : '') . uoryd_marca($id) . uoryd_enlaces($id); }
     if (is_singular('blog')) { $h = uoryd_prom_html($id) . $h; }
     if (is_singular('blog') && stripos($h, 'En resumen') === false && stripos($h, 'En corto') === false && has_excerpt($id)) {
         $x = trim(wp_strip_all_tags(get_post_field('post_excerpt', $id)));
@@ -306,6 +307,38 @@ add_filter('the_content', function ($h) {
     if (stripos($h, '<img') === false) { return $h; } $a = esc_attr(html_entity_decode(wp_strip_all_tags(get_the_title($id)), ENT_QUOTES, 'UTF-8'));
     return preg_replace_callback('~<img\b[^>]*>~i', function ($m) use ($a) { if (preg_match('~\balt=(["\'])\s*\S.*?\1~s', $m[0])) { return $m[0]; } $x = preg_replace('~\salt=(["\'])\s*\1~', '', $m[0]); return '<img alt="' . $a . '"' . substr($x, 4); }, $h) ?? $h;
 }, 5);
+
+/* 2 ene 2027: otras ofertas de la misma marca en la misma categoria. Muchas fichas que Google enseña son viejas («refrigerador hisense» cae en un
+   frigobar de agosto) y no llevaban a las de hoy. Cada lista se guarda 6 horas. Apagar solo esto: uoryd_marca_off = 1. */
+function uoryd_marca_de($t) {
+    $b = explode('|', 'Hisense|Samsung|Sony|LG|TCL|Toshiba|JBL|Bose|Soundcore|Anker|Logitech|Razer|HyperX|Corsair|ASUS|Acer|Dell|HP|Lenovo|Apple|Xiaomi|Motorola|Huawei|Honor|Oscal|Google|Garmin|Amazfit|Fitbit|Casio|Invicta|Fossil|Citizen|Seiko|Timex|DJI|GoPro|Insta360|Canon|Epson|Brother|Seagate|Kingston|Crucial|SanDisk|UGREEN|Baseus|TP-Link|Sonoff|PlayStation|Xbox|Nintendo|LEGO|Playmobil|Barbie|Hot Wheels|Funko|Hasbro|Mattel|Fisher-Price|Pokémon|Ninja|Shark|Oster|Chefman|Cuisinart|KitchenAid|Nespresso|Philips|T-fal|Hamilton Beach|Black+Decker|Midea|Whirlpool|Mabe|Bissell|iRobot|Dyson|Conair|Revlon|Remington|Braun|Stanley|Klein Tools|Bosch|Makita|DeWalt|Truper|Armaf|Carolina Herrera|Calvin Klein|Dolce & Gabbana|Giorgio Armani|Hugo Boss|Nautica|Lacoste|Guess|Steve Madden|Tommy Hilfiger|Michael Kors|Levi\'s|Adidas|Nike|Puma|Reebok|Skechers|Under Armour|New Balance|Huggies|Pampers|CeraVe|Eucerin|Nivea|L\'Oréal|RadioShack|Steren|Avera|Bluelander');
+    $t = html_entity_decode((string) $t, ENT_QUOTES, 'UTF-8'); $m = ''; $q = 999;
+    foreach ($b as $x) { if (preg_match('~(?<![\p{L}\d])' . preg_quote($x, '~') . '(?![\p{L}\d])~iu', $t, $y, PREG_OFFSET_CAPTURE) && $y[0][1] < $q) { $q = $y[0][1]; $m = $x; } }
+    return $m === '' || $q > 60 || preg_match('~\b(?:para|compatibles?|tipo|estilo|funda|case|mica|correa)\b~iu', substr($t, 0, $q)) ? '' : $m;
+}
+function uoryd_marca($id) {
+    if (get_option('uoryd_marca_off')) { return ''; }
+    $b = uoryd_marca_de(get_the_title($id)); $c = get_the_category($id); if ($b === '' || !$c) { return ''; } $c = $c[0];
+    $k = 'uoryd_mk_' . md5($b . '|' . $c->term_id); $l = get_transient($k);
+    if (!is_array($l)) {
+        global $wpdb; $l = array(); $ya = array(); $no = function_exists('uoseo_repetidas') ? uoseo_repetidas() : array();
+        $ids = array_map('intval', array_merge(array($c->term_id), (array) get_term_children($c->term_id, 'category')));
+        $q = $wpdb->get_results($wpdb->prepare("SELECT DISTINCT p.ID, p.post_title, p.post_date FROM {$wpdb->posts} p JOIN {$wpdb->term_relationships} r ON r.object_id = p.ID JOIN {$wpdb->term_taxonomy} x ON x.term_taxonomy_id = r.term_taxonomy_id AND x.taxonomy = 'category' AND x.term_id IN (" . implode(',', $ids) . ") WHERE p.post_type = 'post' AND p.post_status = 'publish' AND p.post_password = '' AND p.post_date > %s AND p.post_title LIKE %s ORDER BY p.post_date DESC LIMIT 40", wp_date('Y-m-d', time() - 120 * DAY_IN_SECONDS), '%' . $wpdb->esc_like($b) . '%'));
+        foreach ((array) $q as $p) {
+            if (count($l) >= 7) { break; } $i = (int) $p->ID; $t = trim(html_entity_decode($p->post_title, ENT_QUOTES, 'UTF-8'));
+            if (isset($no[$i]) || isset($ya[mb_strtolower($t)]) || uoryd_marca_de($t) !== $b || get_post_meta($i, 're_post_expired', true) === '1' || preg_match('~cup[oó]n|c[oó]digo~iu', $t)) { continue; }
+            $v = trim(html_entity_decode((string) get_post_meta($i, 'rehub_offer_product_price', true), ENT_QUOTES, 'UTF-8')); if (!preg_match('~^\$?\s?(\d{1,3}(?:,\d{3})+|\d+)(\.\d{1,2})?(?:\s?MXN)?$~i', $v, $m)) { continue; } $v = (float) str_replace(',', '', $m[1] . ($m[2] ?? '')); if ($v < 20) { continue; }
+            $s = get_the_terms($i, 'dealstore'); $ya[mb_strtolower($t)] = 1; $l[] = array($i, $t, $v, $s && !is_wp_error($s) ? html_entity_decode($s[0]->name, ENT_QUOTES, 'UTF-8') : '', substr($p->post_date, 0, 10));
+        }
+        set_transient($k, $l, 6 * HOUR_IN_SECONDS);
+    }
+    $a = (string) get_post_meta($id, '_uo_asin', true); $o = ''; $n = 0;
+    foreach ($l as $x) { if ($x[0] === (int) $id || $n >= 5 || (strlen($a) === 10 && $a === (string) get_post_meta($x[0], '_uo_asin', true))) { continue; } $n++; $o .= '<li><a href="' . esc_url(get_permalink($x[0])) . '">' . esc_html($x[1]) . '</a>, $' . number_format($x[2], floor($x[2]) == $x[2] ? 0 : 2) . ($x[3] !== '' ? ' en ' . esc_html($x[3]) : '') . ' (' . esc_html(mb_strtolower(wp_date('j M', strtotime($x[4] . ' 12:00 UTC'), new DateTimeZone('UTC')))) . ')</li>'; }
+    return $n < 2 ? '' : '<section class="uoryd-corta uoryd-marca"><h2>Más de ' . esc_html($b) . ' en ' . esc_html(html_entity_decode($c->name, ENT_QUOTES, 'UTF-8')) . '</h2><p>La fecha es del día en que se publicó cada oferta. El precio puede cambiar: confírmalo en la tienda.</p><ul>' . $o . '</ul></section>';
+}
+/* 2 ene 2027: titulo para Google de dos fichas que salen entre el lugar 9 y 11 con 0 clics, con las palabras que escribe la gente
+   («controlador de ps5 para pc», 102 impresiones; «teclado musical radioshack», 75). El de la pagina no cambia. */
+add_filter('wpseo_title', function ($t) { if (uoryd_off() || !is_singular('post')) { return $t; } $m = array(9378 => 'Control de PS5 para PC y Mac: controlador DualSense negro', 12187 => 'Teclado musical RadioShack: piano electrónico de 61 teclas'); return $m[(int) get_queried_object_id()] ?? $t; }, 31);
 
 function uoryd_enlaces($id) {
     $l = array();
