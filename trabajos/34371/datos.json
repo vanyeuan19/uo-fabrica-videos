@@ -1,0 +1,78 @@
+{
+    "id": 34371,
+    "marca": "Motorola",
+    "modelo": "RAZR+ 2025 Mocha Mousse",
+    "antes": 19882.58,
+    "precio": 8387,
+    "color": "#ff3d7f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41stQhi7quL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/419nJownvrL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41Z4O9x7YwL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas un plegable potente?",
+            "voz": "¿Quieres un celular plegable que rinda al máximo?",
+            "sub": "¿Quieres un celular plegable que rinda al máximo?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "RAZR+ 2025 Mocha Mousse",
+            "detalle": "Diseño plegable en color Mocha Mousse",
+            "voz": "Conoce el Motorola RAZR+ 2025 desbloqueado, ideal para quienes buscan tecnología avanzada.",
+            "sub": "Conoce el Motorola RAZR+ 2025 desbloqueado, ideal para quienes buscan tecnología avanzada."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Memoria RAM",
+                    "12GB de memoria RAM"
+                ],
+                [
+                    "",
+                    "Almacenamiento",
+                    "256GB de espacio interno"
+                ],
+                [
+                    "",
+                    "Cámara principal",
+                    "Cámara integrada de 50MP"
+                ]
+            ],
+            "voz": "Doce gigabytes de RAM para multitarea, doscientos cincuenta y seis gigabytes de almacenamiento y cámara de cincuenta megapíxeles.",
+            "sub": "12GB de RAM para multitarea, 256GB de almacenamiento y cámara de 50MP."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Súper",
+                "Trabajo",
+                "Estilo"
+            ],
+            "voz": "Te conviene comprarlo por su diseño plegable y gran capacidad para tus aplicaciones diarias.",
+            "sub": "Te conviene comprarlo por su diseño plegable y gran capacidad para tus aplicaciones diarias."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba diecinueve mil ochocientos ochenta y tres pesos. Hoy está en ocho mil trescientos ochenta y siete pesos. Te ahorras once mil cuatrocientos noventa y seis.",
+            "sub": "Antes $19,883. Hoy $8,387. Te ahorras $11,496."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
