@@ -1,0 +1,30 @@
+{
+    "estilo": "H",
+    "col": "#3f7d12",
+    "w": [
+        "GAD",
+        "GETS"
+    ],
+    "wf": "GADGETS",
+    "sec": "Por menos de…",
+    "g": "Gadgets por menos de $1,500",
+    "tit": [
+        {
+            "e": "OFERTAS",
+            "t": "Gadgets por menos de mil quinientos"
+        },
+        {
+            "e": "TRABAJO",
+            "t": "Teclado y mouse para trabajar"
+        },
+        {
+            "e": "CONSEJOS",
+            "t": "Que comprar para videollamadas y clases"
+        }
+    ],
+    "imgs": [
+        "p1.jpg",
+        "p2.jpg",
+        "p3.jpg"
+    ]
+}
