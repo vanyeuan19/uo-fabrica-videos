@@ -33,6 +33,7 @@ T0 = time.time()
 
 
 def nz(s):
+    s = re.sub(r'ultra\s?ofertas?\s*(\.|punto)\s*(mx|m\.?x\.?|eme\s?equis)', ' ultraofertas punto eme equis ', s, flags=re.I)  # 2 ene: el oído escribe «ultraoferta.mx»
     s = unicodedata.normalize('NFD', s.lower()).encode('ascii', 'ignore').decode()
     return re.sub(r'[^a-z0-9 ]', ' ', s).split()
 
