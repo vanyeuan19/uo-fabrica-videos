@@ -1,0 +1,78 @@
+{
+    "id": 34546,
+    "marca": "Logitech G",
+    "modelo": "RS50 System Volante",
+    "antes": 13899,
+    "precio": 8356.23,
+    "color": "#22e584",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/31Awrw4ZF0L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/518ClGzqoBL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41q-LfXOc9L._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas simular carreras reales?",
+            "voz": "¿Quieres llevar tus carreras al siguiente nivel en PlayStation y PC?",
+            "sub": "¿Quieres llevar tus carreras al siguiente nivel en PlayStation y PC?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "RS50 System Volante",
+            "detalle": "Volante Direct Drive 8 N·m PS5\/4 y PC",
+            "voz": "Conoce el Logitech G RS50 System, un sistema de tres piezas ideal para entusiastas del sim racing.",
+            "sub": "Conoce el Logitech G RS50 System, un sistema de tres piezas ideal para entusiastas del sim racing."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Base de 8 N·m",
+                    "Accionamiento directo TRUEFORCE ultrarrealista"
+                ],
+                [
+                    "",
+                    "Aro de 11 pulgadas",
+                    "Cuero de silicona para rallies y derrapes"
+                ],
+                [
+                    "",
+                    "Hub con 13 botones",
+                    "Incluye palanca de cambios y liberación rápida"
+                ]
+            ],
+            "voz": "Disfruta una base de ocho newton metro con respuesta realista. Un aro de once pulgadas con cuero de silicona. Y un hub con trece botones y cambio rápido.",
+            "sub": "Disfruta una base de 8 N·m con respuesta realista. Un aro de 11 pulgadas con cuero de silicona. Y un hub con 13 botones y cambio rápido."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "PlayStation",
+                "PC",
+                "Sim Racing"
+            ],
+            "voz": "Es perfecto para ti porque incluye accesorios de montaje y compatibilidad total con tus juegos favoritos.",
+            "sub": "Es perfecto para ti porque incluye accesorios de montaje y compatibilidad total con tus juegos favoritos."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba trece mil ochocientos noventa y nueve pesos. Hoy está en ocho mil trescientos cincuenta y seis pesos. Te ahorras cinco mil quinientos cuarenta y tres.",
+            "sub": "Antes $13,899. Hoy $8,356. Te ahorras $5,543."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
