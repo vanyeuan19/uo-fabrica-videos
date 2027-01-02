@@ -1,0 +1,90 @@
+{
+    "plantilla": "top4",
+    "color": "#ffe600",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precios al momento de publicar; pueden cambiar.",
+    "tts": "gemini",
+    "voz_edge": "es-MX-JorgeNeural",
+    "segs": [
+        {
+            "tipo": "intro",
+            "titulo": "TOP 5",
+            "detalle": "los juguetes más pedidos a los Reyes",
+            "voz": "Faltan cuatro días para los Reyes Magos: estos son los juguetes que más están pidiendo los niños este 6 de enero. Estas son las 5 mejores ofertas para los juguetes más pedidos a los Reyes. Quédate hasta la número uno.",
+            "sub": "Faltan cuatro días para los Reyes Magos: estos son los juguetes que más están pidiendo los niños este 6 de enero. Las 5 mejores ofertas. Quédate hasta la número 1",
+            "kicker": "DÍA DE REYES 2027: LOS JUGUE"
+        },
+        {
+            "tipo": "item",
+            "n": 5,
+            "img": "img_0.jpg",
+            "nombre": "Hot Wheels Brick Shop Elite Audi",
+            "antes": 1299,
+            "precio": 885.62,
+            "pct": 32,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-11B6Q",
+            "voz": "Número 5: Hot Wheels Brick Shop Elite Audi, de 1,299 a 886 pesos.",
+            "sub": "Número 5: Hot Wheels Brick Shop Elite Audi, de $1,299 a $886"
+        },
+        {
+            "tipo": "item",
+            "n": 4,
+            "img": "img_1.jpg",
+            "nombre": "Mattel Brick Shop Hot Wheels Aston",
+            "antes": 1299,
+            "precio": 856.34,
+            "pct": 34,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-11BKJ",
+            "voz": "Número 4: Mattel Brick Shop Hot Wheels Aston, de 1,299 a 856 pesos.",
+            "sub": "Número 4: Mattel Brick Shop Hot Wheels Aston, de $1,299 a $856"
+        },
+        {
+            "tipo": "item",
+            "n": 3,
+            "img": "img_2.jpg",
+            "nombre": "Hot Wheels Mario Kart Senda Arcoíris",
+            "antes": 4999,
+            "precio": 3289.29,
+            "pct": 34,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-11HD8",
+            "voz": "Número 3: Hot Wheels Mario Kart Senda Arcoíris, de 4,999 a 3,289 pesos.",
+            "sub": "Número 3: Hot Wheels Mario Kart Senda Arcoíris, de $4,999 a $3,289"
+        },
+        {
+            "tipo": "item",
+            "n": 2,
+            "img": "img_3.jpg",
+            "nombre": "Hot Wheels Mario Kart Pista Castillo",
+            "antes": 1799,
+            "precio": 891.75,
+            "pct": 50,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-1141M",
+            "voz": "Número 2: Hot Wheels Mario Kart Pista Castillo, de 1,799 a 892 pesos.",
+            "sub": "Número 2: Hot Wheels Mario Kart Pista Castillo, de $1,799 a $892"
+        },
+        {
+            "tipo": "item",
+            "n": 1,
+            "img": "img_4.jpg",
+            "nombre": "LEGO Castillo Mini Disney de Ariel",
+            "antes": 1382.71,
+            "precio": 638.23,
+            "pct": 54,
+            "tienda": "Amazon",
+            "codigo": "ULTRA-11TRN",
+            "voz": "Número 1: LEGO Castillo Mini Disney de Ariel, de 1,383 a 638 pesos.",
+            "sub": "Número 1: LEGO Castillo Mini Disney de Ariel, de $1,383 a $638"
+        },
+        {
+            "tipo": "cierre",
+            "pregunta": "¿Cuál te llevas? Del 1 al 5",
+            "voz": "Los enlaces están en ultraofertas punto eme equis. ¿Cuál te llevas? Comenta su número.",
+            "sub": "Los enlaces están en ultraofertas.mx. ¿Cuál te llevas? Comenta su número"
+        }
+    ],
+    "voz": "Fenrir",
+    "audio_unico": "voz_completa.wav"
+}
