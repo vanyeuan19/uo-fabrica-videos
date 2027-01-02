@@ -1,5 +1,5 @@
 /**
- * UO-PIE v1.1 (2 ene 2027) · Pie de página de todo el sitio, con «UltraOfertas México» en grande y de colores.
+ * UO-PIE v1.2 (2 ene 2027) · Pie de página de todo el sitio, con «UltraOfertas México» en grande y de colores.
  * Sergio (2 ene, 12:31): en la vista clásica «teníamos el nombre de UltraOfertas México como con letras de colores… me gustaba mucho… mejorar nuestro pie de página». 12:32: «no son colores aleatorios. Son esos colores en específico tal cual están ahí».
  * Los colores salen tal cual del pie clásico (bloque 2110, .logo-text): M #ff4757, é #e4007b, x #ff9f43, i #9b59b6, c #006847, o #2980b9 y UltraOfertas #2c3e50. No cambiarlos.
  * Lo pinta la portada (837) y el resto de las páginas (838) llamando a uopie_html(). Si devuelve '', sale el pie de antes.
@@ -26,7 +26,7 @@ function uopie_html() {
         array('Chat de la comunidad', 'https://chat.whatsapp.com/KUq3MljVGZ0EBegzG6NyOK', '#128C4B', 'M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-8l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z'),
     );
     $a = function ($n, $u) { return '<a href="' . esc_url($u[0] === '/' ? home_url($u) : $u) . '">' . esc_html($n) . '</a>'; };
-    $o = '<style>#uopie{display:block;box-sizing:border-box;width:auto;max-width:none;margin:36px 0 0;padding:0 20px 28px;border:0;background:#fff;color:#4A566E;font-size:15px;line-height:1.45;text-align:left;clear:both}#uopie *{box-sizing:border-box}'
+    $o = '<style>#uopie{display:block;box-sizing:border-box;width:auto;max-width:none;margin:36px 0 0;padding:0 20px calc(168px + env(safe-area-inset-bottom));border:0;background:#fff;color:#4A566E;font-size:15px;line-height:1.45;text-align:left;clear:both}#uopie *{box-sizing:border-box}'
         . '#uopie:before{content:"";display:block;height:5px;margin:0 -20px 30px;background:linear-gradient(90deg,#ff4757 0 16.66%,#e4007b 0 33.33%,#ff9f43 0 50%,#9b59b6 0 66.66%,#006847 0 83.33%,#2980b9 0)}#uopie>div{max-width:1240px;margin:0 auto}'
         . '#uopie .pi-no{margin:0;color:#2c3e50;font-size:clamp(29px,8.900vw,64px);font-weight:800;line-height:1.05;letter-spacing:-.03em;white-space:nowrap}#uopie .pi-no b{display:inline-block;margin:0 0 0 .2em;font-weight:800}#uopie .pi-no i{margin:0;font-style:normal;letter-spacing:-.01em}'
         . '#uopie .pi-le{max-width:none;margin:10px 0 18px;font-size:17px;color:#4A566E}#uopie .pi-re{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 30px;padding:0}'
