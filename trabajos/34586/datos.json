@@ -1,0 +1,78 @@
+{
+    "id": 34586,
+    "marca": "Logitech",
+    "modelo": "G515 Lightspeed TKL",
+    "antes": 2999,
+    "precio": 1249,
+    "color": "#22e584",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/41u9nnE1J5L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/510bd3spWQL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51DiKLUCo+L._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Te estorba el cable en tu escritorio?",
+            "voz": "Libera tu espacio de juego con este teclado mecánico sin cables.",
+            "sub": "Libera tu espacio de juego con este teclado mecánico sin cables."
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "G515 Lightspeed TKL",
+            "detalle": "Teclado mecánico inalámbrico blanco",
+            "voz": "Conoce este teclado mecánico inalámbrico blanco ideal para tu zona de juego.",
+            "sub": "Conoce este teclado mecánico inalámbrico blanco ideal para tu zona de juego."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Interruptores lineales",
+                    "GL rojos lubricados para pulsaciones suaves"
+                ],
+                [
+                    "",
+                    "Teclas PBT",
+                    "de doble disparo con diseño antiaceite"
+                ],
+                [
+                    "",
+                    "Batería continua",
+                    "de hasta 36 horas de juego sin cables"
+                ]
+            ],
+            "voz": "Tiene interruptores lineales rojos suaves. Teclas PBT de doble disparo. Batería de treinta y seis horas.",
+            "sub": "Tiene interruptores lineales rojos suaves. Teclas PBT de doble disparo. Batería de 36 horas."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Escritorio",
+                "Gaming",
+                "Oficina"
+            ],
+            "voz": "Conéctalo por bluetooth o lightspeed y personaliza quince funciones por tecla.",
+            "sub": "Conéctalo por bluetooth o lightspeed y personaliza 15 funciones por tecla."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba dos mil novecientos noventa y nueve pesos. Hoy está en mil doscientos cuarenta y nueve pesos. Te ahorras mil setecientos cincuenta.",
+            "sub": "Antes $2,999. Hoy $1,249. Te ahorras $1,750."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
