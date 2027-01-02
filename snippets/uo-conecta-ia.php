@@ -1,5 +1,5 @@
 /* UO-CONECTA-IA v1.0 (2 ene 2027). Sergio: «vamos a armar las tres» para que el sitio se conecte con las IAs.
-   1. Datos de producto (schema.org Product) en cada ficha, con lo mismo que ve la gente. Apagar: uompub_dat_off = 1.
+   1. Completa los datos de producto (schema.org) que el 378 ya pone en cada ficha. Apagar: uompub_dat_off = 1.
    2. /llms.txt: guía del sitio para IAs. Apagar: uompub_txt_off = 1.
    3. MCP público, solo lectura y sin cuenta: https://ultraofertas.mx/wp-json/uo/mcp . Apagar: uompub_mcp_off = 1.
    Los enlaces van siempre a la página de UltraOfertas: ahí está el enlace de afiliado con su etiqueta.
@@ -10,16 +10,16 @@ function uompub_url() { return home_url('/wp-json/uo/mcp'); }
 function uompub_sin_precio($t) { return (bool) preg_match('/amazon|mercado\s*libre/i', (string) $t); }
 function uompub_txt($v, $n = 200) { return trim(mb_substr(trim(preg_replace('/\s+/u', ' ', wp_strip_all_tags(str_replace('<', ' <', html_entity_decode((string) $v, ENT_QUOTES, 'UTF-8'))))), 0, $n)); }
 function uompub_tienda($id) { $t = get_the_terms($id, 'dealstore'); return is_array($t) && $t ? uompub_txt($t[0]->name, 80) : ''; }
-/* ---------- 1. datos de producto ---------- */
-function uompub_producto($id) {
-    if (get_option('uompub_dat_off') || !function_exists('uomon2_post_card') || !function_exists('uoseo_precio_txt')) { return null; }
-    $s = uompub_tienda($id); if ($s === '' || stripos($s, 'amazon') !== false || uoseo_precio_txt($id) === '' || uoseo_precio_dia($id) !== '') { return null; } /* sin precio claro o con precio viejo no se promete nada */
-    $c = uomon2_post_card($id); $i = get_the_post_thumbnail_url($id, 'full'); if (!$c || !$i) { return null; } $u = get_permalink($id);
-    $o = array('@type' => 'Product', '@id' => $u . '#producto', 'name' => uompub_txt($c['t'], 180), 'image' => set_url_scheme($i, 'https'), 'url' => $u, 'mainEntityOfPage' => array('@id' => $u),
-        'offers' => array('@type' => 'Offer', 'url' => $u, 'price' => number_format($c['p'], 2, '.', ''), 'priceCurrency' => 'MXN', 'seller' => array('@type' => 'Organization', 'name' => $s)));
-    $d = uompub_txt(get_post_field('post_content', $id) ? strip_shortcodes(get_post_field('post_content', $id)) : $c['n'], 400); if (mb_strlen($d) > 30) { $o['description'] = $d; } return $o;
+/* ---------- 1. datos de producto ----------
+   El 378 ya pone el Product con precio en cada ficha desde octubre. Aquí solo se completa: descripción entera y sin «&hellip;», nombre sin adornos,
+   categoría, tienda con sus letras bien y, si el precio lleva más de 14 días sin revisarse, sin afirmar que sigue disponible. */
+function uompub_completa($p, $id) {
+    $p['name'] = trim(preg_replace('/^[^\p{L}\p{N}]*ERROR DE PRECIO\s*[·:\-–—|]\s*/iu', '', (string) $p['name'])) ?: $p['name']; $d = uompub_txt(strip_shortcodes((string) get_post_field('post_content', $id)), 500);
+    if (mb_strlen($d) > 60) { if (mb_strlen($d) >= 495 && ($e = mb_strrpos($d, '. ')) > 120) { $d = mb_substr($d, 0, $e + 1); } $p['description'] = $d; } elseif (!empty($p['description'])) { $p['description'] = uompub_txt($p['description'], 400); } if (empty($p['description'])) { unset($p['description']); }
+    $c = get_the_category($id); if ($c) { $p['category'] = uompub_txt($c[0]->name, 80); } $p['mainEntityOfPage'] = array('@id' => get_permalink($id)); if (!empty($p['offers']['seller']['name'])) { $p['offers']['seller']['name'] = uompub_txt($p['offers']['seller']['name'], 80); }
+    if (isset($p['offers']['availability']) && strpos($p['offers']['availability'], 'InStock') && function_exists('uoseo_precio_dia') && uoseo_precio_dia($id) !== '') { unset($p['offers']['availability']); } return $p;
 }
-add_filter('wpseo_schema_graph', function ($g) { if (is_singular('post') && is_array($g)) { try { $p = uompub_producto((int) get_queried_object_id()); if ($p) { $g[] = $p; } } catch (Throwable $e) { unset($e); } } return $g; }, 30);
+add_filter('wpseo_schema_graph', function ($g) { if (is_array($g) && is_singular('post') && !get_option('uompub_dat_off')) { try { $id = (int) get_queried_object_id(); foreach ($g as $k => $x) { if (is_array($x) && ($x['@type'] ?? '') === 'Product' && substr((string) ($x['@id'] ?? ''), -9) === '#producto') { $g[$k] = uompub_completa($x, $id); } } } catch (Throwable $e) { unset($e); } } return $g; }, 30);
 /* ---------- 2. llms.txt ---------- */
 function uompub_llms() {
     $k = get_transient('uompub_llms'); if (is_string($k) && $k !== '') { return $k; } $h = home_url('/'); $T = array();
