@@ -1,0 +1,78 @@
+{
+    "id": 34488,
+    "marca": "JBL",
+    "modelo": "Tune Buds 2",
+    "antes": 2299,
+    "precio": 1149.5,
+    "color": "#3fb6ff",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/31uDyg0kpRL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31TNxckNtFL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/21441SKcGdL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Cansado del ruido en la calle?",
+            "voz": "¿Cansado del ruido en la calle?",
+            "sub": "¿Cansado del ruido en la calle?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Tune Buds 2",
+            "detalle": "Cancelación de ruido y hasta 48 h",
+            "voz": "Conoce los audífonos inalámbricos JBL Tune Buds dos con cancelación de ruido adaptativa, ideales para tus trayectos cotidianos.",
+            "sub": "Conoce los audífonos inalámbricos JBL Tune Buds 2 con cancelación de ruido adaptativa, ideales para tus trayectos cotidianos."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Sonido Pure Bass",
+                    "Drivers de 10 mm con graves potentes"
+                ],
+                [
+                    "",
+                    "Batería total",
+                    "Hasta 48 horas de reproducción"
+                ],
+                [
+                    "",
+                    "Resistencia IP54",
+                    "Protegidos contra agua y polvo"
+                ]
+            ],
+            "voz": "Disfruta sonido Pure Bass con drivers de diez milímetros. Tienes hasta cuarenta y ocho horas de batería total y resistencia IP cincuenta y cuatro.",
+            "sub": "Disfruta sonido Pure Bass con drivers de 10 mm. Tienes hasta 48 horas de batería total y resistencia IP54."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Calles",
+                "Oficina",
+                "Ejercicio"
+            ],
+            "voz": "Cómpralos ya en UltraOfertas punto MX para aislarte del ruido y llevar tu música siempre contigo.",
+            "sub": "Cómpralos ya en UltraOfertas.mx para aislarte del ruido y llevar tu música siempre contigo."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba dos mil doscientos noventa y nueve pesos. Hoy está en mil ciento cincuenta pesos. Te ahorras mil ciento cincuenta.",
+            "sub": "Antes $2,299. Hoy $1,150. Te ahorras $1,150."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
