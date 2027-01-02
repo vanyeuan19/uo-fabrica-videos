@@ -1,0 +1,78 @@
+{
+    "id": 34404,
+    "marca": "TCL",
+    "modelo": "TCL 65QM64L 65\" 4K",
+    "antes": 22999,
+    "precio": 12195,
+    "color": "#3fb6ff",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/51AlG7R-yBL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51OUChWyEYL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/51RaWg3SsjL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas calidad de cine en casa?",
+            "voz": "¿Quieres el mejor cine en casa con esta pantalla TCL de sesenta y cinco pulgadas?",
+            "sub": "¿Quieres el mejor cine en casa con esta pantalla TCL de 65\"?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "TCL 65QM64L 65\" 4K",
+            "detalle": "Pantalla QD-MiniLED Fire TV 144Hz",
+            "voz": "Es una televisión inteligente con tecnología Mini-LED y resolución cuatro K para tu sala.",
+            "sub": "Es una televisión inteligente con tecnología Mini-LED y resolución 4K para tu sala."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "512 Zonas Dimming",
+                    "Contraste infinito con negros perfectos"
+                ],
+                [
+                    "",
+                    "Panel 144Hz y 288Hz",
+                    "Fluidez total para deportes y gaming"
+                ],
+                [
+                    "",
+                    "Procesador AiPQ Pro",
+                    "Optimiza color y nitidez con inteligencia artificial"
+                ]
+            ],
+            "voz": "Tiene quinientas doce zonas de iluminación local, frecuencia de ciento cuarenta y cuatro hertz y procesador con inteligencia artificial.",
+            "sub": "Tiene 512 zonas de iluminación local, frecuencia de 144Hz y procesador con inteligencia artificial."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Streaming",
+                "Gaming",
+                "Cine"
+            ],
+            "voz": "Cómprala hoy en Amazon México para disfrutar tus videojuegos y películas con máxima fluidez y cero reflejos.",
+            "sub": "Cómprala hoy en Amazon México para disfrutar tus videojuegos y películas con máxima fluidez y cero reflejos."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba veintidós mil novecientos noventa y nueve pesos. Hoy está en doce mil ciento noventa y cinco pesos. Te ahorras diez mil ochocientos cuatro.",
+            "sub": "Antes $22,999. Hoy $12,195. Te ahorras $10,804."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
