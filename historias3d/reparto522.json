@@ -1,0 +1,77 @@
+{
+ "id": "522",
+ "personajes": {
+  "valeria": {
+   "banco": "valeria",
+   "voz": "",
+   "muestra": "No, no, no, espérate, que no te conté lo mejor. ¡Me volteó a ver! ¿Tú crees? Y yo ahí, con el uniforme lleno de salsa.",
+   "viveza": 5.0,
+   "frases": {
+    "101": "¿Quién le echa plástico líquido a la wafflera? ¡Un entrenador de atletismo!",
+    "102": "Su pista nueva era dura y resbalosa, y sus corredores necesitaban agarre.",
+    "103": "Una mañana de mil novecientos setenta y uno, se quedó viendo la wafflera... ¡esos cuadritos!",
+    "104": "Echó la mezcla, la cerró... ¡y se quedó pegada para siempre!",
+    "105": "¡Era su regalo de bodas! Imagínate la cara de su esposa.",
+    "106": "Pero no se rindió: consiguió más waffleras, y las siguió echando a perder.",
+    "107": "¡Hasta que le salió! Una suela de cuadritos, que sí se agarraba al piso.",
+    "108": "Años después, su familia encontró la wafflera... ¡enterrada en el patio!",
+    "109": "Yo, con mis tenis, sí alcancé el camión... ¡pero se me quemaron los waffles!",
+    "110": "¿Y tú, qué harías si te arruinan la wafflera?",
+    "111": "Uno: ¡perdonar, si me tocan tenis nuevos!",
+    "112": "Dos: ¡que me compre otra, y con miel!",
+    "113": "Somos UltraOfertas, la comunidad que comparte ofertas y cupones.",
+    "114": "¡Únete gratis a nuestros canales!"
+   },
+   "tono": {
+    "101": "amazed, gossiping, laughing",
+    "102": "explaining, playful",
+    "103": "building up, then sudden idea",
+    "104": "comic suspense, then shock",
+    "105": "laughing, scandalized",
+    "106": "impressed, comic",
+    "107": "thrilled, proud",
+    "108": "gossiping, amazed",
+    "109": "out of breath, laughing",
+    "110": "friendly, curious",
+    "111": "sweet, mischievous",
+    "112": "comic, demanding",
+    "113": "warm, friendly",
+    "114": "inviting, happy"
+   }
+  },
+  "tono": {
+   "banco": "tono",
+   "voz": "",
+   "muestra": "¡Ándale, pues! Prende el carbón y yo pongo la carne. ¿Cómo que no trajiste tortillas? ¡Eso era lo único que te tocaba!",
+   "viveza": 5.2,
+   "frases": {
+    "201": "¿Una ciudad que duró catorce años sin lluvia? ¡Y hasta más!",
+    "202": "Se llama Arica, está en Chile, ¡y tiene el mar enfrente!",
+    "203": "Desde octubre de mil novecientos tres, hasta enero de mil novecientos dieciocho... ¡nada!",
+    "204": "Si nacías ahí ese día, ¡cumplías catorce sin ver llover!",
+    "205": "Y hoy, en todo un año, cae menos de un milímetro. ¡Lo gruesa que es una tarjeta!",
+    "206": "Pero tiene un valle verde, ¡lleno de olivos! Lo riegan con agua de río.",
+    "207": "Yo, sin mi termo, ¡no aguanto ni la fila de las tortillas!",
+    "208": "¿Tú aguantarías catorce años sin lluvia?",
+    "209": "Uno: ¡claro, adiós paraguas!",
+    "210": "Dos: ¡no, yo quiero brincar charcos!",
+    "211": "Somos UltraOfertas: buscamos ofertas y te avisamos gratis.",
+    "212": "¡Únete gratis a nuestros canales!"
+   },
+   "tono": {
+    "201": "amazed, incredulous",
+    "202": "storytelling, surprised",
+    "203": "building up, then flat comic",
+    "204": "amazed, laughing",
+    "205": "impressed, explaining",
+    "206": "happy surprise",
+    "207": "comic, dramatic",
+    "208": "friendly, challenging",
+    "209": "carefree, happy",
+    "210": "excited, playful",
+    "211": "warm, friendly",
+    "212": "inviting, happy"
+   }
+  }
+ }
+}
