@@ -155,7 +155,7 @@ function uorpg_css_land() { return <<<'CSS'
 .uorec-land .uo-insig{max-width:none!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}.uorec-land .uo-insignia small{color:#4A5776;font-size:14px}
 .uorec-land a:focus-visible,.uorec-land summary:focus-visible{outline:3px solid #2A56C6;outline-offset:2px}
 @media(max-width:900px){.uorec-land .uo-pasos,.uorec-land .uo-flujo{grid-template-columns:1fr!important}.uorec-land .uo-paso,.uorec-land .uo-flujo .uo-chip{display:grid!important;grid-template-columns:46px 1fr;column-gap:14px;align-items:center}.uorec-land .uo-paso .uo-num{grid-row:1/3}.uorec-land .uo-paso .uo-num,.uorec-land .uo-flujo .uo-ico{margin:0!important}.uorec-land .uo-stats .uo-wrap,.uorec-land .uo-cards,.uorec-land .uo-niveles,.uorec-land .uo-insig{grid-template-columns:1fr 1fr!important}}
-@media(max-width:640px){.uorec-land.uorec-land{padding:0 0 24px}.uorec-land .uo-btn.uo-btn{width:100%}.uorec-land .uo-btn.uo-btn-ghost{margin:10px 0 0!important}.uorec-land .uo-secc h2,.uorec-land .uo-vipsec h2,.uorec-land .uo-final h2{font-size:23px!important}.uorec-land .uo-stats.uo-stats{padding:18px!important}}
+@media(max-width:640px){.uorec-land.uorec-land{padding:0 14px 24px}.uorec-land .uo-btn.uo-btn{width:100%}.uorec-land .uo-btn.uo-btn-ghost{margin:10px 0 0!important}.uorec-land .uo-secc h2,.uorec-land .uo-vipsec h2,.uorec-land .uo-final h2{font-size:23px!important}.uorec-land .uo-stats.uo-stats{padding:18px!important}}
 CSS; }
 /* Tarjetas, Lista y Qué le regalo: son páginas propias sin el tema; se viste la salida. La tarjeta que se abre (escena y sobre) no cambia. */
 add_action('template_redirect', function () {
