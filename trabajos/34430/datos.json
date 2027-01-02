@@ -1,0 +1,78 @@
+{
+    "id": 34430,
+    "marca": "JBL",
+    "modelo": "Tour One M3",
+    "antes": 6999,
+    "precio": 3690,
+    "color": "#22e584",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/31vXnc11zrL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31UPW+6r0LL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/21XqYj-xIvL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas los mejores audífonos?",
+            "voz": "¿Quieres escuchar tu música sin cables y con la mejor calidad?",
+            "sub": "¿Quieres escuchar tu música sin cables y con la mejor calidad?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Tour One M3",
+            "detalle": "Auriculares inalámbricos over-ear",
+            "voz": "Estos audífonos JBL son ideales para trabajar escuchando tus canciones favoritas todo el día.",
+            "sub": "Estos audífonos JBL son ideales para trabajar escuchando tus canciones favoritas todo el día."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Batería",
+                    "Hasta setenta horas de reproducción"
+                ],
+                [
+                    "",
+                    "Cancelación",
+                    "True Adaptive dos punto cero con ocho micrófonos"
+                ],
+                [
+                    "",
+                    "Conectividad",
+                    "Bluetooth cinco punto tres y audio LE"
+                ]
+            ],
+            "voz": "Disfruta hasta setenta horas de batería. Cuenta con cancelación de ruido de ocho micrófonos y conexión Bluetooth cinco punto tres.",
+            "sub": "Disfruta hasta 70 horas de batería. Cuenta con cancelación de ruido de 8 micrófonos y conexión Bluetooth 5.3."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Trabajo",
+                "Música",
+                "Oficina"
+            ],
+            "voz": "Te conviene comprarlos porque te ofrecen sonido profesional y máxima duración para tu día.",
+            "sub": "Te conviene comprarlos porque te ofrecen sonido profesional y máxima duración para tu día."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba seis mil novecientos noventa y nueve pesos. Hoy está en tres mil seiscientos noventa pesos. Te ahorras tres mil trescientos nueve.",
+            "sub": "Antes $6,999. Hoy $3,690. Te ahorras $3,309."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
