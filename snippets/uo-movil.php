@@ -66,6 +66,11 @@ add_action('wp_head', function () {
     if (uomv_modo() !== 1 || !is_front_page() || is_paged() || is_customize_preview() || isset($_GET['elementor-preview'])) { return; }
     echo '<link rel="alternate" media="only screen and (max-width: 767px)" href="' . esc_url(home_url('/m/')) . '"><script id="uo-movil-ir" data-no-optimize="1">(function(){try{var q=location.search;if(/[?&]clasico/.test(q))sessionStorage.setItem("uomv_c","1");if(self!==top||sessionStorage.getItem("uomv_c")||!matchMedia("(max-width:767px)").matches)return;sessionStorage.setItem("uomv_r",document.referrer);location.replace("/m/"+q+location.hash)}catch(e){}})()</script>' . "\n";
 }, -9999);
+/* 2 ene 2027 (Sergio, 01:22: «le di ver la vista clásica y ahora no sé cómo volver»): botón de regreso, siempre a la vista, en la portada clásica */
+add_action('wp_footer', function () {
+    if (!isset($_GET['clasico']) || !uomv_pub() || !is_front_page()) { return; }
+    echo '<a id="uomv-vu" href="' . esc_url(home_url(uomv_modo() === 1 ? '/m/' : '/')) . '" onclick="try{sessionStorage.removeItem(\'uomv_c\')}catch(e){}" style="position:fixed;left:50%;transform:translateX(-50%);bottom:calc(92px + env(safe-area-inset-bottom));z-index:99990;display:flex;align-items:center;min-height:50px;padding:0 24px;border-radius:25px;background:#12234A;color:#fff;font:600 17px/1.2 -apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;text-decoration:none;white-space:nowrap;box-shadow:0 6px 22px rgba(10,20,50,.4)">Volver a la vista nueva</a>';
+});
 /* 27 dic 2026: la portada va con prioridad 0 y se quedaba con los enlaces que hacen algo en «/» (?uorec_ir=, ?uocu_ir=, ?uoamz_ir=…): nadie llegaba a la tienda. Con esos parámetros, no se pinta. */
 function uomv_accion() { foreach (array_keys($_GET) as $k) { if (preg_match('/^(uo(?!mv)|codeid|wc-|rest_|feed|sitemap|cbtrkr|mycred|wordfence|_wf|action$|key$)/i', (string) $k)) { return true; } } return false; }
 add_action('template_redirect', function () {
