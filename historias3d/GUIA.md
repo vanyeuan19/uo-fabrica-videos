@@ -223,3 +223,9 @@ Lo más rápido cuando Muse solo entrega imágenes: unos 20 min por video y sin 
 - `voces/868/01.wav` es ya la toma buena de 868b.
 - Siguientes: 870 (el gato y el tapete real, oferta 32549, ULTRA-ZS5G, foto `cine/ref/tapete-32549.jpg`: tapar los pies de la esquina con el gato o con un recorte) y 878 (Luz y los recibos importantes, oferta 33572, ULTRA-10S49, foto `cine/ref/impresora-33572.jpg`: recortar solo la impresora y poner nuestros tickets). En la 878 los números 01, 03 y 05 son de Chema y 02, 04 y 06 de Luz. Los números 871 a 877 y 881 a 893 ya están ocupados.
 - Voces: 878 lista; la 03 se oyó «y me cuenta» en vez de «y mi cuenta», se pidió `voces/878b/03.wav` («¿Y cómo va mi cuenta, jefa?»). La 870 está lista y revisada.
+
+### 1 ene 2027 (522 y 523)
+- `piezas2.js` nuevo, para reutilizar: `nubecita()` (nube con cara: `cara(ánimo, ojos)`), `sombrilla()`, `gorra()`, `pelo()`, `corto()`, `gotaG`, `mano()`, `hablar()`. En `ep522.js`: `wafflera()`, `tenis()` y `suela()`; en `ep523.js`: `termo()`, `don()` con barba que crece y la ciudad del desierto.
+- **No poner un objeto grande abierto delante del personaje:** la tapa de la wafflera tapaba al entrenador. Él a un lado y el objeto al otro.
+- **Cambios a media frase:** medir las pausas de cada voz con `silencedetect` y poner ahí el cambio de título; a ojo quedan antes de tiempo.
+- Voces: `valeria` (522) y `tono` (523), las dos con «me gusta». El reparto tardó unos 45 min.
