@@ -1,0 +1,78 @@
+{
+    "id": 34541,
+    "marca": "Huawei",
+    "modelo": "Mate 80 Pro Dorado",
+    "antes": 29999,
+    "precio": 13268.82,
+    "color": "#ff8a1f",
+    "voz": "Fenrir",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/31aWi2oQ8tL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41Hl3WEx0bL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41e045FtzuL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Buscas un celular con super batería?",
+            "voz": "¿Buscas un celular con super batería y funciones avanzadas?",
+            "sub": "¿Buscas un celular con super batería y funciones avanzadas?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "Mate 80 Pro Dorado",
+            "detalle": "16GB RAM y 512GB almacenamiento",
+            "voz": "Conoce el Huawei Mate 80 Pro Dorado, ideal para quienes exigen máxima potencia y estilo elegante.",
+            "sub": "Conoce el Huawei Mate 80 Pro Dorado, ideal para quienes exigen máxima potencia y estilo elegante."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Pantalla OLED 120Hz",
+                    "Pantalla LTPO OLED de 6.75 pulgadas y 120Hz"
+                ],
+                [
+                    "",
+                    "Batería gigante",
+                    "Pila de 5750 mAh con SuperCharge de 100 W"
+                ],
+                [
+                    "",
+                    "Cámara avanzada",
+                    "Cámara True-to-Colour con inteligencia artificial"
+                ]
+            ],
+            "voz": "Disfruta pantalla de seis punto setenta y cinco pulgadas a ciento veinte hertz. Batería de cinco mil setecientos cincuenta miliamperios con carga rápida. Y cámara True-to-Colour con inteligencia artificial.",
+            "sub": "Disfruta pantalla de 6.75 pulgadas a 120 Hz. Batería de 5750 mAh con carga rápida. Y cámara True-to-Colour con inteligencia artificial."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Fotografía",
+                "Gaming",
+                "Productividad"
+            ],
+            "voz": "Cómpralo ya en Ultra Ofertas y llévate tecnología de punta con dieciséis gigabytes de RAM y quinientos doce gigabytes.",
+            "sub": "Cómpralo ya en Ultra Ofertas y llévate tecnología de punta con 16 GB de RAM y 512 GB."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba veintinueve mil novecientos noventa y nueve pesos. Hoy está en trece mil doscientos sesenta y nueve pesos. Te ahorras dieciséis mil setecientos treinta.",
+            "sub": "Antes $29,999. Hoy $13,269. Te ahorras $16,730."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
