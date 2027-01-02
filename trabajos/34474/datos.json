@@ -1,0 +1,78 @@
+{
+    "id": 34474,
+    "marca": "JBL",
+    "modelo": "JBL Quantum Stream",
+    "antes": 2499,
+    "precio": 1099,
+    "color": "#22e584",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/31wLKxNFNkL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/515mpCthuUL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/41ox96lUBUL._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Cansado de que tu voz suene con eco?",
+            "voz": "¿Cansado de que tu voz suene con eco en tus transmisiones?",
+            "sub": "¿Cansado de que tu voz suene con eco en tus transmisiones?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "JBL Quantum Stream",
+            "detalle": "Micrófono USB con doble patrón de captura",
+            "voz": "Conoce este micrófono de escritorio ideal para mejorar tus llamadas y streams con audio profesional.",
+            "sub": "Conoce este micrófono de escritorio ideal para mejorar tus llamadas y streams con audio profesional."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Doble patrón",
+                    "Modo cardioide y omnidireccional"
+                ],
+                [
+                    "",
+                    "Alta fidelidad",
+                    "Condensador doble de 14 mm y 96 kHz"
+                ],
+                [
+                    "",
+                    "Control total",
+                    "Indicador RGB y soporte reversible 360 grados"
+                ]
+            ],
+            "voz": "Cambia entre modo cardioide y omnidireccional fácilmente. Disfruta un condensador doble de 14 mm con 96 kHz. Controla todo con su indicador RGB y soporte reversible de 360 grados.",
+            "sub": "Cambia entre modo cardioide y omnidireccional fácilmente. Disfruta un condensador doble de 14 mm con 96 kHz. Controla todo con su indicador RGB y soporte reversible de 360 grados."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Streaming",
+                "Juegos",
+                "Oficina"
+            ],
+            "voz": "Cómpralo ya para olvidarte del ruido ambiental y llevar la calidad de tu voz al siguiente nivel.",
+            "sub": "Cómpralo ya para olvidarte del ruido ambiental y llevar la calidad de tu voz al siguiente nivel."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba dos mil cuatrocientos noventa y nueve pesos. Hoy está en mil noventa y nueve pesos. Te ahorras mil cuatrocientos.",
+            "sub": "Antes $2,499. Hoy $1,099. Te ahorras $1,400."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
