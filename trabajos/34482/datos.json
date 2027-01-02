@@ -1,0 +1,78 @@
+{
+    "id": 34482,
+    "marca": "JBL",
+    "modelo": "JBL PartyBox Ultimate",
+    "antes": 35999,
+    "precio": 20656.61,
+    "color": "#22e584",
+    "voz": "Kore",
+    "pie": "#Publicidad · Como afiliado de Amazon gano por compras que cumplan los requisitos. Precio al momento de publicar; puede cambiar.",
+    "fotos_url": [
+        "https:\/\/m.media-amazon.com\/images\/I\/31CsOl3fD1L._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31aJ40GW3yL._SL500_.jpg",
+        "https:\/\/m.media-amazon.com\/images\/I\/31D3S+qTR6L._SL500_.jpg"
+    ],
+    "segs": [
+        {
+            "tipo": "gancho",
+            "img": "img_0.jpg",
+            "titulo": "¿Tu fiesta necesita más potencia?",
+            "voz": "¿Quieres que tu fiesta suene increíblemente fuerte?",
+            "sub": "¿Quieres que tu fiesta suene increíblemente fuerte?"
+        },
+        {
+            "tipo": "foto",
+            "img": "img_1.jpg",
+            "rotulo": "JBL PartyBox Ultimate",
+            "detalle": "Bocina con 1100 W y luces LED",
+            "voz": "Conoce la bocina JBL PartyBox Ultimate con mil cien watts de potencia, perfecta para tus reuniones.",
+            "sub": "Conoce la bocina JBL PartyBox Ultimate con 1100 W de potencia, perfecta para tus reuniones."
+        },
+        {
+            "tipo": "specs",
+            "img": "img_2.jpg",
+            "specs": [
+                [
+                    "",
+                    "Potencia",
+                    "1100 W de sonido envolvente"
+                ],
+                [
+                    "",
+                    "Conectividad",
+                    "Bluetooth sin cables molestos"
+                ],
+                [
+                    "",
+                    "Protección",
+                    "Resistencia contra salpicaduras IPX4"
+                ]
+            ],
+            "voz": "Disfruta mil cien watts de potencia, conexión bluetooth sin cables y protección contra salpicaduras de agua.",
+            "sub": "Disfruta 1100 W de potencia, conexión Bluetooth sin cables y protección contra salpicaduras de agua."
+        },
+        {
+            "tipo": "ideal",
+            "img": "img_0.jpg",
+            "chips": [
+                "Patio",
+                "Reunión",
+                "Fiesta"
+            ],
+            "voz": "Cómprala ahora en Ultra Ofertas punto eme equis para llenar cualquier espacio con tu música favorita.",
+            "sub": "Cómprala ahora en UltraOfertas.mx para llenar cualquier espacio con tu música favorita."
+        },
+        {
+            "tipo": "precio",
+            "voz": "Antes costaba treinta y cinco mil novecientos noventa y nueve pesos. Hoy está en veinte mil seiscientos cincuenta y siete pesos. Te ahorras quince mil trescientos cuarenta y dos.",
+            "sub": "Antes $35,999. Hoy $20,657. Te ahorras $15,342."
+        },
+        {
+            "tipo": "cierre",
+            "voz": "El enlace está en ultraofertas punto eme equis y en nuestro Telegram. ¡Corre, que los precios cambian rápido!",
+            "sub": "Enlace en ultraofertas.mx y en nuestro Telegram. ¡Los precios cambian rápido!"
+        }
+    ],
+    "audio_unico": "voz_completa.wav",
+    "tts": "gemini"
+}
