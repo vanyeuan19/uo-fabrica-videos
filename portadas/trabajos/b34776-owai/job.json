@@ -1,0 +1,28 @@
+{
+    "estilo": "F",
+    "col": "#b0164f",
+    "w": [
+        "CAL",
+        "CE",
+        "TAS"
+    ],
+    "wf": "CALCETAS DEPORTIVAS",
+    "sec": "Moda y belleza",
+    "g": "¡NO TIRES TU DINERO!",
+    "tit": [
+        {
+            "e": "ESTUDIO DE CALIDAD",
+            "t": "¿Cuáles son las mejores calcetas deportivas?"
+        },
+        {
+            "e": "MARCAS REPROBADAS",
+            "t": "¿Qué marcas no cumplieron con su etiqueta?"
+        },
+        {
+            "e": "PRECIOS Y GASTOS",
+            "t": "¿Cuánto cuestan las calcetas deportivas?"
+        }
+    ],
+    "imgs": [],
+    "foto": "foto.jpg"
+}
