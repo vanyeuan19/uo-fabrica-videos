@@ -99,6 +99,10 @@
   "estudio-cartel": {
    "n": "Estudio: cartel que cambia",
    "d": "Videos hechos con tu idea en el Estudio de videos."
+  },
+  "estudio-tinta": {
+   "n": "Estudio: Historieta",
+   "d": "Videos hechos con tu idea en el Estudio de videos."
   }
  },
  "videos": [
@@ -1040,6 +1044,17 @@
    "mp4": "repo:salida-3d/869.mp4",
    "img": "sala/p/869.jpg",
    "v": 1
+  },
+  {
+   "id": "e7",
+   "titulo": "El perro que bajó la luna",
+   "estilo": "estudio-tinta",
+   "estado": "Hecho en el Estudio, sin publicar",
+   "seg": 24,
+   "ancho": 0,
+   "mp4": "repo:salida-3d/e7.mp4",
+   "img": "sala/p/e7.jpg",
+   "v": 2
   }
  ]
 }
