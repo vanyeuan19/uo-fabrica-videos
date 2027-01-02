@@ -2,10 +2,10 @@
    Sergio, por voz: «quiero que mejores las dos, como tenemos el rediseño del sitio y cómo están las fichas de las ofertas… siento que están simples».
    - Solo cambia lo que se pinta: las páginas, su dirección, su título en Google y los datos (821: uoryd_estudio, uoryd_datos) siguen igual.
    - Las ofertas usan la ficha de la portada (uomv_carta + .uofg de 975). Las de «cuestan menos que lo habitual» salen del historial propio (852, uomon3_reb, h=1); Amazon no entra ahí.
-   - Los ejemplos de error son inventados y lo dicen. Apagar: uopp_off=1 (vuelve lo de antes). */
+   - Los ejemplos de error son inventados y lo dicen. Apagar: uopp_off=1 (vuelve lo de antes). uopp_previa=1: solo la ve Sergio. */
 if (!defined('ABSPATH')) { return; }
 if (!function_exists('uopp_on')) {
-function uopp_on() { return !get_option('uopp_off') && function_exists('uodi_css') && function_exists('uoryd_estudio') && function_exists('uomv_carta'); }
+function uopp_on() { return !get_option('uopp_off') && (!get_option('uopp_previa') || function_exists('uobal_dueno') && uobal_dueno()) && function_exists('uodi_css') && function_exists('uoryd_estudio') && function_exists('uomv_carta'); }
 function uopp_dudas() { return array(
     'Errores de precio' => array(
         'que-es-exactamente-un-error-de-precio' => array('¿Qué es exactamente un error de precio?', 'Es una falla por la que una tienda en línea muestra un producto mucho más barato de lo que cuesta: un número mal escrito, un descuento mal aplicado o una conversión de moneda equivocada. Dura hasta que la tienda lo corrige, casi siempre minutos u horas.'),
