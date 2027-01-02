@@ -842,6 +842,7 @@
             "wa": "ok",
             "g_wag1": "ok",
             "g_wag2": "ok",
+            "wah": "ok",
             "tiktok ultraofertas.mx": "sent https://tiktok.com/@ultraofertas.mx/video/7726009251323219221"
         },
         "300": {
@@ -1339,9 +1340,16 @@
             "n": 1,
             "ok": 1,
             "t": "2027-01-03 17:30"
+        },
+        "523": {
+            "k": "ad3ef93c9439e817483edf3501d66d04",
+            "n": 1,
+            "ok": 1,
+            "t": "2027-01-04 14:30"
         }
     },
     "registro": [
+        "2027-01-01 20:31 · #523 programado",
         "2027-01-01 20:26 · #522 programado",
         "2027-01-01 18:12 · #869 programado",
         "2027-01-01 18:05 · #868 programado",
@@ -1365,7 +1373,6 @@
         "2026-12-28 18:00 · #860 programado",
         "2026-12-28 16:01 · #703 programado",
         "2026-12-28 15:52 · #893 programado",
-        "2026-12-28 11:40 · #892 programado",
-        "2026-12-28 11:36 · #891 programado"
+        "2026-12-28 11:40 · #892 programado"
     ]
 }
